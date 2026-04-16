@@ -1,8 +1,8 @@
 import 'dart:developer' as developer;
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hoomi_app/src/features/authentication/presentation/auth_controller.dart';
 import '../env.dart';
-import '../features/authentication/data/auth_repository.dart';
 import '../utils/exceptions.dart';
 
 /// Provider for the Dio HTTP client configured with interceptors.
@@ -24,19 +24,56 @@ final dioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
-/// Interceptor that adds the authentication token to requests.
-class AuthInterceptor extends Interceptor {
+/// Interceptor that adds the authentication token to requests and handles 401 errors.
+class AuthInterceptor extends QueuedInterceptor {
   final Ref ref;
 
   AuthInterceptor(this.ref);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = ref.read(authTokenProvider);
+    final state = ref.read(authControllerProvider);
+    final token = state.token;
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';
     }
     handler.next(options);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
+    // Check if error is 401 Unauthorized and not already a refresh request
+    if (err.response?.statusCode == 401 && 
+        !err.requestOptions.path.contains('/v1/users/refresh')) {
+      
+      developer.log('401 error detected. Attempting token refresh...');
+      
+      try {
+        final authController = ref.read(authControllerProvider.notifier);
+        // Attempt to refresh the token
+        final newToken = await authController.refreshToken();
+        
+        if (newToken != null) {
+          developer.log('Token refreshed successfully. Retrying request.');
+          
+          // Update the authorization header for the original request
+          final options = err.requestOptions;
+          options.headers['Authorization'] = 'Bearer $newToken';
+          
+          // Re-execute the request with the new token
+          // We use the dioProvider directly to ensure we use the same configured Dio instance
+          final dio = ref.read(dioProvider);
+          final response = await dio.fetch(options);
+          
+          return handler.resolve(response);
+        }
+      } catch (e) {
+        developer.log('Error during token refresh/retry: $e');
+      }
+    }
+    
+    // If we reach here, either it wasn't a 401 or refresh failed
+    handler.next(err);
   }
 }
 
