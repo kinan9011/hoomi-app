@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'adaptive_shell.dart';
 import '../features/authentication/domain/auth_state.dart';
 import '../features/authentication/presentation/auth_controller.dart';
 import '../features/authentication/presentation/login_screen.dart';
@@ -53,9 +54,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          // Temporarily return just the navigationShell.
-          // The actual shell with BottomNavigationBar/NavigationRail will be added in Plan 02.
-          return navigationShell;
+          return AdaptiveShell(navigationShell: navigationShell);
         },
         branches: [
           StatefulShellBranch(
