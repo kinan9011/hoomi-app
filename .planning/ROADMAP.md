@@ -9,7 +9,7 @@
 |-------|------|-------------|-------------|-------------|
 | 01 | Core Infrastructure | 3/5 | In Progress|  |
 | 02 | Authentication | Login, register, secure token, 2FA, session management | AUTH-01–08 | Medium |
-| 03 | Adaptive Shell | Responsive navigation scaffold with shell routes | NAV-01–05 | Medium |
+| 03 | Adaptive Shell | 2/3 | In Progress|  |
 | 04 | Dashboard | Statistics overview, recent items, maintenance alerts | DASH-01–04 | Low |
 | 05 | Items List & Search | Items list, search, filters, sort, pagination, responsive grid | ITEM-01–04, ITEM-14 | Medium |
 | 06 | Item Detail & CRUD | Item detail view, create, edit, delete, photos, attachments | ITEM-05–13 | High |
@@ -98,9 +98,9 @@
 
 **Depends on:** Phase 02
 
-**Plans:** 3 plans defined
-- [ ] 03-01-PLAN.md — Routes & Branches Foundation
-- [ ] 03-02-PLAN.md — Adaptive Shell Widget
+**Plans:** 2/3 plans executed
+- [x] 03-01-PLAN.md — Routes & Branches Foundation
+- [x] 03-02-PLAN.md — Adaptive Shell Widget
 - [ ] 03-03-PLAN.md — Navigation Refinement & State Verification
 
 ---

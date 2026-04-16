@@ -29,9 +29,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Adaptive Navigation
 
-- [ ] **NAV-01**: Bottom navigation bar on compact (phone) layout
-- [ ] **NAV-02**: Navigation rail on medium (tablet) layout
-- [ ] **NAV-03**: Sidebar navigation on expanded (desktop) layout
+- [x] **NAV-01**: Bottom navigation bar on compact (phone) layout
+- [x] **NAV-02**: Navigation rail on medium (tablet) layout
+- [x] **NAV-03**: Sidebar navigation on expanded (desktop) layout
 - [ ] **NAV-04**: Navigation state preserved across layout changes (resize/rotation)
 - [ ] **NAV-05**: Deep linking support for all major screens
 
