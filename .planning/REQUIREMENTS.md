@@ -40,7 +40,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DASH-01**: Dashboard shows inventory summary statistics (total items, total value, items per location)
 - [x] **DASH-02**: Dashboard shows recent activity / recently added items
 - [ ] **DASH-03**: Dashboard shows maintenance reminders due soon
-- [ ] **DASH-04**: Dashboard layout adapts to screen size (cards rearrange)
+- [x] **DASH-04**: Dashboard layout adapts to screen size (cards rearrange)
 
 ### Items
 
