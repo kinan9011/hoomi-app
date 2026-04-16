@@ -1,0 +1,2 @@
+# Add real config.properties with actual secrets to gitignore
+# config.properties.local
