@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+  "appTitle": "Hoomi",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "loading": "Loading content...",
+  "@loading": {
+    "description": "Generic loading message"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button label"
+  },
+  "loginAgain": "Log in again",
+  "@loginAgain": {
+    "description": "Login again button label"
+  },
+  "nothingHereYet": "Nothing here yet",
+  "@nothingHereYet": {
+    "description": "Empty state heading"
+  },
+  "getStartedBody": "Get started by adding your first item.",
+  "@getStartedBody": {
+    "description": "Empty state body"
+  },
+  "networkError": "No internet connection. Check your network and try again.",
+  "@networkError": {
+    "description": "Network error message"
+  },
+  "sessionExpired": "Your session expired. Please log in again.",
+  "@sessionExpired": {
+    "description": "Auth error message"
+  },
+  "serverError": "Something went wrong on our end. Please try again shortly.",
+  "@serverError": {
+    "description": "Server error message"
+  },
+  "validationError": "Check your input and try again.",
+  "@validationError": {
+    "description": "Validation error message"
+  }
+}
