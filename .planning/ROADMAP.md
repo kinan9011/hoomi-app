@@ -47,6 +47,13 @@
 
 **Depends on:** Nothing (first phase)
 
+**Plans:** 5 plans
+- [ ] 01-01-PLAN.md — Design Tokens, Pubspec, & Theme Foundation
+- [ ] 01-02-PLAN.md — Persistence & Exceptions Framework
+- [ ] 01-03-PLAN.md — Dio Networking Layer
+- [ ] 01-04-PLAN.md — Localization & Breakpoints
+- [ ] 01-05-PLAN.md — Foundation Widgets
+
 ---
 
 ## Phase 02 — Authentication
