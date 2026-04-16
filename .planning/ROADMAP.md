@@ -7,7 +7,7 @@
 
 | Phase | Name | Description | Requirements | Est. Effort |
 |-------|------|-------------|-------------|-------------|
-| 01 | Core Infrastructure | 1/5 | In Progress|  |
+| 01 | Core Infrastructure | 2/5 | In Progress|  |
 | 02 | Authentication | Login, register, secure token, 2FA, session management | AUTH-01–08 | Medium |
 | 03 | Adaptive Shell | Responsive navigation scaffold with shell routes | NAV-01–05 | Medium |
 | 04 | Dashboard | Statistics overview, recent items, maintenance alerts | DASH-01–04 | Low |
@@ -47,10 +47,10 @@
 
 **Depends on:** Nothing (first phase)
 
-**Plans:** 1/5 plans executed
+**Plans:** 2/5 plans executed
 - [ ] 01-01-PLAN.md — Design Tokens, Pubspec, & Theme Foundation
 - [x] 01-02-PLAN.md — Persistence & Exceptions Framework
-- [ ] 01-03-PLAN.md — Dio Networking Layer
+- [x] 01-03-PLAN.md — Dio Networking Layer
 - [ ] 01-04-PLAN.md — Localization & Breakpoints
 - [ ] 01-05-PLAN.md — Foundation Widgets
 

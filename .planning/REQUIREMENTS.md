@@ -11,8 +11,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **CORE-01**: App uses Material 3 theme with light/dark mode support
 - [ ] **CORE-02**: App has consistent design tokens (colors, typography, spacing, radius)
-- [ ] **CORE-03**: Dio HTTP client configured with auth interceptors, error handling, and timeout
-- [ ] **CORE-04**: Common error types mapped from API HTTP status codes (401, 403, 404, 500)
+- [x] **CORE-03**: Dio HTTP client configured with auth interceptors, error handling, and timeout
+- [x] **CORE-04**: Common error types mapped from API HTTP status codes (401, 403, 404, 500)
 - [ ] **CORE-05**: Reusable loading, error, and empty state widgets
 - [ ] **CORE-06**: Responsive breakpoint system (compact <600px, medium 600-900px, expanded >900px)
 
@@ -20,10 +20,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **AUTH-01**: User can log in with email and password
 - [ ] **AUTH-02**: User can register a new account
-- [ ] **AUTH-03**: Auth token stored securely (flutter_secure_storage)
+- [x] **AUTH-03**: Auth token stored securely (flutter_secure_storage)
 - [ ] **AUTH-04**: Token refresh handled automatically on 401 with request queueing
 - [ ] **AUTH-05**: User can log out (clears all local state)
-- [ ] **AUTH-06**: Session persists across app restart
+- [x] **AUTH-06**: Session persists across app restart
 - [ ] **AUTH-07**: User can set up 2FA (TOTP)
 - [ ] **AUTH-08**: User can verify 2FA during login
 
