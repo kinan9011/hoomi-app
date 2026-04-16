@@ -1,12 +1,12 @@
 ---
-status: partial
+status: diagnosed
 phase: 04-dashboard
 source:
   - 04-01-SUMMARY.md
   - 04-02-SUMMARY.md
   - 04-03-SUMMARY.md
 started: 2026-04-16T17:39:50+00:00
-updated: 2026-04-16T17:44:33+00:00
+updated: 2026-04-16T17:46:21+00:00
 ---
 
 ## Current Test
@@ -62,7 +62,18 @@ blocked: 4
   reason: "User reported: failed to load dashboard: Apiexception 401: {\"error\":\"authorization header or query is required\"}"
   severity: blocker
   test: 1
-  root_cause: ""
-  artifacts: []
-  missing: []
-  debug_session: ""
+  root_cause: "The dashboard renders and starts protected API requests before persisted auth has been hydrated into authControllerProvider, so the Dio auth interceptor sends the initial statistics request without an Authorization header and the backend returns 401."
+  artifacts:
+    - path: "lib/src/routing/app_router.dart"
+      issue: "Keeps /dashboard active while auth status is initial, allowing protected UI to build before auth hydration completes."
+    - path: "lib/src/features/authentication/presentation/auth_controller.dart"
+      issue: "Loads the persisted token asynchronously after returning AuthState.initial(), creating a startup window with no in-memory token."
+    - path: "lib/src/services/dio_provider.dart"
+      issue: "Adds Authorization only from the current in-memory auth state, which is null during startup."
+    - path: "lib/src/features/dashboard/presentation/dashboard_screen.dart"
+      issue: "Starts the dashboard stats provider immediately on build, before auth readiness is guaranteed."
+  missing:
+    - "Gate protected route rendering or dashboard data fetching until auth initialization completes."
+    - "Ensure the initial dashboard request cannot be sent without a hydrated bearer token."
+    - "Add verification coverage for cold-start authenticated launch into the dashboard."
+  debug_session: ".planning/debug/dashboard-auth-401.md"
