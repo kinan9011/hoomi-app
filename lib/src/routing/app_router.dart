@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/authentication/data/auth_repository.dart';
+import '../features/authentication/domain/auth_state.dart';
+import '../features/authentication/presentation/auth_controller.dart';
 import '../features/authentication/presentation/login_screen.dart';
 import '../features/settings/presentation/paywall_screen.dart';
 import '../features/settings/presentation/custom_server_screen.dart';
 
 final goRouterProvider = Provider<GoRouter>((ref) {
-  final authRepo = ref.watch(authRepositoryProvider);
+  final authState = ref.watch(authControllerProvider);
+  final authController = ref.watch(authControllerProvider.notifier);
 
   return GoRouter(
     initialLocation: '/',
+    refreshListenable: authController,
     redirect: (context, state) {
-      final isLoggedIn = authRepo.authToken != null;
+      // While we are initializing the auth state, stay put.
+      if (authState.status == AuthStatus.initial) return null;
+
+      final isLoggedIn = authState.status == AuthStatus.authenticated;
       final isGoingToLogin = state.matchedLocation == '/login';
       final isGoingToSettings = state.matchedLocation.startsWith('/settings');
 
@@ -61,8 +67,8 @@ class PlaceholderHome extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () async {
-              await ref.read(authRepositoryProvider).clearAuthToken();
-              if (context.mounted) context.go('/login');
+              await ref.read(authControllerProvider.notifier).logout();
+              // Note: GoRouter redirect will handle navigation to /login
             },
           )
         ],

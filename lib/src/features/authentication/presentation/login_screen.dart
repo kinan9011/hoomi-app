@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_api/api.dart';
 import '../../../services/api_client_provider.dart';
-import '../data/auth_repository.dart';
+import 'auth_controller.dart';
 import '../../settings/data/settings_repository.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -40,8 +40,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
       final token = response?.token;
       if (token != null) {
-        await ref.read(authRepositoryProvider).setAuthToken(token);
-        if (mounted) context.go('/');
+        // Use AuthController to handle state and persistence
+        await ref.read(authControllerProvider.notifier).setAuthenticated(token);
+        // GoRouter redirect will handle navigation to '/'
       } else {
         _showError('Did not receive an access token.');
       }
