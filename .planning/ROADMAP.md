@@ -36,11 +36,14 @@
 **Details:**
 - Refine Material 3 theme with comprehensive design tokens (colors, typography, spacing, radius)
 - Light and dark mode ColorScheme definitions
+- Multi language app definitions, supported languages now are english and arabic
 - Configure Dio with base URL, auth token interceptor, error mapping interceptor, logging interceptor
 - Map API error responses to typed error classes (AuthError, NetworkError, ServerError, ValidationError)
 - Build reusable state widgets: `LoadingView`, `ErrorView`, `EmptyStateView`
 - Define responsive breakpoint constants and `LayoutBreakpoint` helper
 - Set up `flutter_secure_storage` for token persistence foundation
+- make env.dart file where we define all variables centerlized
+- make config golder which will contains all secrets in config.props and will have google configs,
 
 **Depends on:** Nothing (first phase)
 

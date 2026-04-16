@@ -1,5 +1,5 @@
 {
-  "model_profile": "balanced",
+  "model_profile": "quality",
   "commit_docs": true,
   "parallelization": true,
   "search_gitignored": false,
@@ -49,5 +49,8 @@
   "granularity": "fine",
   "branching_strategy": "none",
   "quick_branch_template": null,
-  "resolve_model_ids": "omit"
+  "resolve_model_ids": "omit",
+  "graphify": {
+    "enabled": true
+  }
 }
