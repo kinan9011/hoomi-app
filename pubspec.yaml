@@ -41,9 +41,12 @@ dependencies:
   hoomi_api:
     path: packages/hoomi_api
   http: ^1.2.1
-  flutter_secure_storage: ^9.2.2
+  flutter_secure_storage: ^10.0.0
   google_fonts: ^6.2.1
   shimmer: ^3.0.0
+  intl: ^0.20.2
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
