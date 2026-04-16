@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **CORE-02**: App has consistent design tokens (colors, typography, spacing, radius)
 - [x] **CORE-03**: Dio HTTP client configured with auth interceptors, error handling, and timeout
 - [x] **CORE-04**: Common error types mapped from API HTTP status codes (401, 403, 404, 500)
-- [ ] **CORE-05**: Reusable loading, error, and empty state widgets
+- [x] **CORE-05**: Reusable loading, error, and empty state widgets
 - [ ] **CORE-06**: Responsive breakpoint system (compact <600px, medium 600-900px, expanded >900px)
 
 ### Authentication
