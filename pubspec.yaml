@@ -40,9 +40,9 @@ dependencies:
   shared_preferences: ^2.2.3
   hoomi_api:
     path: packages/hoomi_api
-  http: ^0.13.6
+  http: ^1.2.1
   flutter_secure_storage: ^9.2.2
-  google_fonts: ^4.0.4
+  google_fonts: ^6.2.1
   shimmer: ^3.0.0
 
 dev_dependencies:
