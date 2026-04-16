@@ -74,6 +74,11 @@
 
 **Depends on:** Phase 01
 
+**Plans:** 3 plans defined
+- [ ] 02-01-PLAN.md — Auth Infrastructure & Reactive State
+- [ ] 02-02-PLAN.md — Auth UI (Login & Registration)
+- [ ] 02-03-PLAN.md — Token Refresh & 2FA
+
 ---
 
 ## Phase 03 — Adaptive Shell
@@ -92,6 +97,11 @@
 - Deep link support for all top-level and nested routes
 
 **Depends on:** Phase 02
+
+**Plans:** 3 plans defined
+- [ ] 03-01-PLAN.md — Routes & Branches Foundation
+- [ ] 03-02-PLAN.md — Adaptive Shell Widget
+- [ ] 03-03-PLAN.md — Navigation Refinement & State Verification
 
 ---
 
