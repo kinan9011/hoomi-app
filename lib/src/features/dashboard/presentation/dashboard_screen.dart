@@ -6,6 +6,9 @@ import 'widgets/recent_items_list.dart';
 import 'widgets/maintenance_alerts.dart';
 import 'dashboard_controller.dart';
 import '../../../theme/hoomi_spacing.dart';
+import '../../../utils/breakpoints.dart';
+import '../../../common_widgets/loading_view.dart';
+import '../../../common_widgets/error_view.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -13,7 +16,6 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final statsAsync = ref.watch(dashboardStatsProvider);
-    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -29,7 +31,11 @@ class DashboardScreen extends ConsumerWidget {
       ),
       body: statsAsync.when(
         data: (stats) => RefreshIndicator(
-          onRefresh: () => ref.refresh(dashboardStatsProvider.future),
+          onRefresh: () => Future.wait([
+            ref.refresh(dashboardStatsProvider.future),
+            ref.refresh(recentItemsProvider.future),
+            ref.refresh(locationStatsProvider.future),
+          ]),
           child: ListView(
             padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
             children: [
@@ -42,8 +48,11 @@ class DashboardScreen extends ConsumerWidget {
             ],
           ),
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Error: $err')),
+        loading: () => const _DashboardLoadingSkeleton(),
+        error: (err, stack) => ErrorView(
+          message: 'Failed to load dashboard: $err',
+          onRetry: () => ref.invalidate(dashboardStatsProvider),
+        ),
       ),
     );
   }
@@ -54,15 +63,34 @@ class DashboardScreen extends ConsumerWidget {
     final totalValue = stats?.totalValue ?? 0;
     final totalLocations = stats?.totalLocations ?? 0;
 
+    final breakpoint = context.breakpoint;
+    int crossAxisCount;
+    double aspectRatio;
+
+    switch (breakpoint) {
+      case LayoutBreakpoint.compact:
+        crossAxisCount = 1;
+        aspectRatio = 3.0; // More horizontal for single column
+        break;
+      case LayoutBreakpoint.medium:
+        crossAxisCount = 2;
+        aspectRatio = 1.5;
+        break;
+      case LayoutBreakpoint.expanded:
+        crossAxisCount = 4;
+        aspectRatio = 1.2;
+        break;
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
       child: GridView.count(
-        crossAxisCount: 2,
+        crossAxisCount: crossAxisCount,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         mainAxisSpacing: HoomiSpacing.md,
         crossAxisSpacing: HoomiSpacing.md,
-        childAspectRatio: 1.5,
+        childAspectRatio: aspectRatio,
         children: [
           StatCard(
             label: 'Total Items',
@@ -89,6 +117,67 @@ class DashboardScreen extends ConsumerWidget {
             color: Colors.blue,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DashboardLoadingSkeleton extends StatelessWidget {
+  const _DashboardLoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final breakpoint = constraints.breakpoint;
+              final crossAxisCount = breakpoint == LayoutBreakpoint.compact
+                  ? 1
+                  : breakpoint == LayoutBreakpoint.medium
+                      ? 2
+                      : 4;
+              
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  mainAxisSpacing: HoomiSpacing.md,
+                  crossAxisSpacing: HoomiSpacing.md,
+                  childAspectRatio:
+                      breakpoint == LayoutBreakpoint.compact ? 3.0 : 1.5,
+                ),
+                itemCount: 4,
+                itemBuilder: (context, index) => const _StatCardSkeleton(),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.lg),
+        LoadingView.listTile(),
+        LoadingView.listTile(),
+        LoadingView.listTile(),
+      ],
+    );
+  }
+}
+
+class _StatCardSkeleton extends StatelessWidget {
+  const _StatCardSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return LoadingView(
+      child: Card(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+        ),
+        child: const SizedBox.expand(),
       ),
     );
   }
