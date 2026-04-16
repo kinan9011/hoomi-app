@@ -11,7 +11,7 @@
 | 02 | Authentication | Login, register, secure token, 2FA, session management | AUTH-01–08 | Medium |
 | 03 | Adaptive Shell | 2/3 | In Progress|  |
 | 04 | Dashboard | 3/3 | Complete   | 2026-04-16 |
-| 05 | Items List & Search | Items list, search, filters, sort, pagination, responsive grid | ITEM-01–04, ITEM-14 | Medium |
+| 05 | Items List & Search | 1/1 | Complete   | 2026-04-16 |
 | 06 | Item Detail & CRUD | Item detail view, create, edit, delete, photos, attachments | ITEM-05–13 | High |
 | 07 | Locations & Tags | Tree view locations, tag management, filtering integration | LOC-01–06, TAG-01–04 | Medium |
 | 08 | Maintenance & Lending | Maintenance schedules/history, lending/checkout flows | MAINT-01–05, LEND-01–04 | Medium |

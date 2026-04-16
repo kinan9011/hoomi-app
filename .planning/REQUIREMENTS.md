@@ -44,7 +44,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Items
 
-- [ ] **ITEM-01**: User can view items list with pagination
+- [x] **ITEM-01**: User can view items list with pagination
 - [ ] **ITEM-02**: User can search items by name and description
 - [ ] **ITEM-03**: User can filter items by location, tag, and status
 - [ ] **ITEM-04**: User can sort items (name, date, value)
