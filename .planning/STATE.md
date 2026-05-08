@@ -1,62 +1,57 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: milestone
-status: planning
-last_updated: "2026-04-16T16:01:22.201Z"
+milestone_name: Hoomi Flutter App MVP
+current_phase: 01
+current_plan: null
+status: initialized
+last_updated: "2026-05-08T22:43:35+02:00"
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 15
-  completed_plans: 15
-  percent: 100
+  total_phases: 10
+  completed_phases: 0
+  total_plans: 50
+  completed_plans: 0
+  percent: 0
 ---
 
-# Project State: Hoomi App
+# Project State: Hoomi Flutter App MVP
 
-## Current Phase: 05 — Items List & Search
+## Project Reference
 
-- **Status:** Planning
-- **Goal:** Build the items listing screen with search, filtering, sorting, and pagination.
-- **Requirement Coverage:** ITEM-01–04, ITEM-14
+See: `.planning/PROJECT.md` (updated 2026-05-08)
 
----
+**Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
+**Current focus:** Phase 1 - Project Setup and Design System
 
-## Phase 01 — Core Infrastructure
+## Current Phase: 01 - Project Setup and Design System
 
-- **Status:** COMPLETED (with gaps)
-- **Completed On:** 2026-04-16
+- **Status:** Ready for planning
+- **Goal:** Clean project structure, updated dependencies, refined design tokens, and foundation widgets.
+- **Requirement Coverage:** FOUND-01 to FOUND-05, DSGN-01 to DSGN-04, L10N-01 to L10N-02
+- **Current Plan:** None yet
+- **Total Plans in Phase:** 6 expected from source plan
 
----
+## Phase Status
 
-## Phase 02 — Authentication
+| Phase | Name | Status | Progress |
+|-------|------|--------|----------|
+| 01 | Project Setup and Design System | Ready for planning | 0% |
+| 02 | Networking and Authentication | Pending | 0% |
+| 03 | Adaptive Shell and Navigation | Pending | 0% |
+| 04 | Dashboard | Pending | 0% |
+| 05 | Items List and Search | Pending | 0% |
+| 06 | Locations and Tags | Pending | 0% |
+| 07 | Item Detail and CRUD | Pending | 0% |
+| 08 | Settings and Profile | Pending | 0% |
+| 09 | Payments and Subscriptions | Pending | 0% |
+| 10 | Scanner and Barcode | Pending | 0% |
 
-- **Status:** COMPLETED (with gaps)
-- **Completed On:** 2026-04-16
+## Reinitialization Notes
 
----
+- Previous planning tree preserved at `.planning.backup-20260508-224335`.
+- Fresh planning state was generated from `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`.
+- App source code was not modified during reinitialization.
 
-## Phase 03 — Adaptive Shell
+## Next Command
 
-- **Status:** COMPLETED
-- **Completed On:** 2026-04-16
-
----
-
-## Phase 04 — Dashboard
-
-- **Status:** COMPLETED (with gaps)
-- **Completed On:** 2026-04-16
-- **Gaps Identified:**
-  - [ ] Maintenance alerts use placeholder data (Phase 08 dependency).
-- **Artifacts Created:**
-  - `lib/src/features/dashboard/` (Repository, Controller, Widgets, Screen)
-  - `StatCard`, `RecentItemsList`, `MaintenanceAlerts` components.
-
----
-
-## Active Milestone: v1.0
-
-- **Overall Progress:** ~45%
-- **Next Phase:** 05 — Items List & Search
-- **Dependencies:** Phase 04 (fulfilled)
+`$gsd-plan-phase 1`
