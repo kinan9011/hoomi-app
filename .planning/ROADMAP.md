@@ -13,12 +13,26 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Clean project structure, updated dependencies, refined design tokens, and foundation widgets.
 
 **Plans:**
-- 1.1 Clean up old generated and stale project code.
-- 1.2 Update `pubspec.yaml` dependencies and asset directories.
-- 1.3 Refine design tokens from mockups.
-- 1.4 Add foundation widgets.
-- 1.5 Extend localization.
-- 1.6 Verify Phase 1.
+**Wave 1**
+- 1.1 Clean up old generated and stale project code. (`01-01-clean-project-structure`)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- 1.2 Update `pubspec.yaml` dependencies and asset directories. (`01-02-update-dependencies-assets`)
+
+**Wave 3** *(blocked on Wave 1 completion; can run in parallel after cleanup)*
+- 1.3 Refine design tokens from mockups. (`01-03-refine-theme-tokens`)
+- 1.5 Extend localization. (`01-05-extend-localization`)
+
+**Wave 4** *(blocked on theme tokens and localization)*
+- 1.4 Add foundation widgets. (`01-04-add-foundation-widgets`)
+
+**Wave 5** *(blocked on all implementation plans)*
+- 1.6 Verify Phase 1. (`01-06-verify-phase-1`)
+
+**Cross-cutting constraints:**
+- Preserve current `.planning/` even though the older source plan says to remove planning artifacts.
+- Keep Phase 1 UI minimal: localized app title plus setup-complete placeholder only.
+- Use Terracotta design tokens and localized copy throughout new core app code.
 
 **Requirements:** FOUND-01 to FOUND-05, DSGN-01 to DSGN-04, L10N-01 to L10N-02
 
@@ -177,9 +191,9 @@ Use platform-appropriate alternatives when Linux smoke testing is unavailable.
 
 ## Next Up
 
-**Phase 1: Project Setup and Design System** - clean structure, dependencies, design tokens, foundation widgets, localization, and verification.
+**Execute Phase 1: Project Setup and Design System** - run the six setup and design-system plans.
 
-`$gsd-plan-phase 1`
+`$gsd-execute-phase 1`
 
 ---
 *Roadmap created: 2026-05-08*
