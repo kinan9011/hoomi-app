@@ -103,12 +103,29 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Dashboard home screen with stats cards, recent items, maintenance alerts, and responsive layout.
 
 **Plans:**
-- 4.1 Add dashboard models.
-- 4.2 Add dashboard repository.
-- 4.3 Add dashboard controller.
-- 4.4 Build dashboard stats cards.
-- 4.5 Build recent items and maintenance alert sections.
-- 4.6 Add pull-to-refresh and responsive layout.
+**Wave 1**
+- 4.1 Add dashboard models. (`04-01-add-dashboard-models`)
+
+**Wave 2** *(blocked on dashboard models)*
+- 4.2 Add dashboard repository. (`04-02-add-dashboard-repository`)
+
+**Wave 3** *(blocked on dashboard repository)*
+- 4.3 Add dashboard controller. (`04-03-add-dashboard-controller`)
+
+**Wave 4** *(blocked on dashboard controller)*
+- 4.4 Build dashboard shell and stats. (`04-04-build-dashboard-shell-and-stats`)
+
+**Wave 5** *(blocked on dashboard shell and stats)*
+- 4.5 Build recent items and maintenance alert sections. (`04-05-build-recent-and-maintenance-sections`)
+
+**Wave 6** *(blocked on all dashboard sections)*
+- 4.6 Add refresh, responsive layout, and verification. (`04-06-add-refresh-responsive-layout-and-verify`)
+
+**Cross-cutting constraints:**
+- Use `GET /api/v1/maintenance?status=scheduled` for maintenance due alerts; do not use the unregistered `/groups/statistics/maintenance` path or warranty-expiring statistics.
+- Keep recent items and maintenance rows display-only until later item detail and maintenance workflows exist.
+- Preserve successful dashboard sections during partial failures and pull-to-refresh.
+- Localize all dashboard copy in English and Arabic.
 
 **Requirements:** DASH-01 to DASH-05
 **Can run with:** Phases 5 and 6
