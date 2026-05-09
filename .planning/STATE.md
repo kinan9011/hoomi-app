@@ -71,5 +71,5 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 3 planned
-- **Resume file:** `.planning/phases/03-adaptive-shell-and-navigation/03-05-wire-router-into-app-and-verify-PLAN.md`
+- **Stopped at:** Phase 4 context gathered
+- **Resume file:** `.planning/phases/04-dashboard/04-CONTEXT.md`
