@@ -76,11 +76,25 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** GoRouter with authenticated shell routes, adaptive navigation, module drawer, tab placeholders, and deep-link-ready structure.
 
 **Plans:**
-- 3.1 Configure GoRouter.
-- 3.2 Build AdaptiveShell.
-- 3.3 Build module drawer.
-- 3.4 Add placeholder screens for all tab targets.
-- 3.5 Wire router into app and verify.
+**Wave 1**
+- 3.4 Add placeholder screens for all tab targets. (`03-04-add-placeholder-screens-for-all-tab-targets`)
+- 3.3 Build module drawer. (`03-03-build-module-drawer`)
+
+**Wave 2** *(blocked on placeholders and destination metadata)*
+- 3.1 Configure GoRouter. (`03-01-configure-gorouter`)
+
+**Wave 3** *(blocked on GoRouter and module drawer)*
+- 3.2 Build AdaptiveShell. (`03-02-build-adaptive-shell`)
+
+**Wave 4** *(blocked on all routing, shell, drawer, and placeholder plans)*
+- 3.5 Wire router into app and verify. (`03-05-wire-router-into-app-and-verify`)
+
+**Cross-cutting constraints:**
+- Preserve intended protected locations through login, but never restore auth-only, loading, empty, or malformed locations.
+- Do not show protected shell content while session auth is checking or while 2FA is required.
+- Keep Phase 3 placeholders route-ready and localized without real dashboard, item, scanner, analytics, profile, settings, subscription, or module feature behavior.
+- Use the static destination registry as the shared source of truth for router, shell, drawer, and sidebar destinations.
+- Keep module drawer/sidebar free of dynamic counts, badges, subscription tiers, and upgrade prompts until later phases.
 
 **Requirements:** NAV-01 to NAV-06
 

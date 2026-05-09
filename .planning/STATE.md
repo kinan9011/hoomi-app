@@ -39,7 +39,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 |-------|------|--------|----------|
 | 01 | Project Setup and Design System | Completed | 100% |
 | 02 | Networking and Authentication | Ready to execute | 0% |
-| 03 | Adaptive Shell and Navigation | Pending | 0% |
+| 03 | Adaptive Shell and Navigation | Planned ahead | 0% |
 | 04 | Dashboard | Pending | 0% |
 | 05 | Items List and Search | Pending | 0% |
 | 06 | Locations and Tags | Pending | 0% |
@@ -58,7 +58,18 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 `$gsd-execute-phase 2`
 
+## Preplanned Phase 03
+
+- **Status:** Planned ahead; current executable focus remains Phase 2 until Phase 2 is complete.
+- **Goal:** GoRouter with authenticated shell routes, adaptive navigation, module drawer, tab placeholders, and deep-link-ready structure.
+- **Requirement Coverage:** NAV-01 to NAV-06
+- **Context:** `.planning/phases/03-adaptive-shell-and-navigation/03-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/03-adaptive-shell-and-navigation/03-UI-SPEC.md`
+- **Research:** `.planning/phases/03-adaptive-shell-and-navigation/03-RESEARCH.md`
+- **Validation:** `.planning/phases/03-adaptive-shell-and-navigation/03-VALIDATION.md`
+- **Plans:** 5
+
 ## Last Session
 
-- **Stopped at:** Phase 3 UI-SPEC approved
-- **Resume file:** `.planning/phases/03-adaptive-shell-and-navigation/03-UI-SPEC.md`
+- **Stopped at:** Phase 3 planned
+- **Resume file:** `.planning/phases/03-adaptive-shell-and-navigation/03-05-wire-router-into-app-and-verify-PLAN.md`
