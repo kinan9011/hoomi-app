@@ -135,11 +135,34 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Items grid/list view with search, filter panel, sort, pagination, and bulk selection.
 
 **Plans:**
-- 5.1 Add item models.
-- 5.2 Add items repository.
-- 5.3 Add items controller.
-- 5.4 Build items list screen.
-- 5.5 Add bulk selection mode.
+**Wave 1**
+- 5.1 Add item models. (`05-01-add-item-models`)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- 5.2 Add items repository. (`05-02-add-items-repository`)
+
+**Wave 3** *(blocked on items repository)*
+- 5.3 Add items controller. (`05-03-add-items-controller`)
+
+**Wave 4** *(blocked on items controller)*
+- 5.4 Build items list shell and filters. (`05-04-build-items-list-shell-and-filters`)
+
+**Wave 5** *(blocked on items list shell and filters)*
+- 5.5 Build item cards, responsive grid, and pagination. (`05-05-build-item-cards-grid-and-pagination`)
+
+**Wave 6** *(blocked on item cards, grid, and pagination)*
+- 5.6 Add bulk selection and actions. (`05-06-add-bulk-selection-and-actions`)
+
+**Wave 7** *(blocked on all items implementation plans)*
+- 5.7 Wire localization and verify. (`05-07-wire-localization-and-verify`)
+
+**Cross-cutting constraints:**
+- Use `GET /api/v1/items` with backend query parameter names `q`, `locations`, `tags`, `includeArchived`, `onlyWithPhoto`, `onlyWithoutPhoto`, `orderBy`, `page`, and `pageSize`.
+- Use `POST /api/v1/items/bulk-edit` only for supported actions: `set_location`, `add_tags`, `remove_tags`, and `set_field`.
+- Keep item cards display-only until Phase 7; long-press selection is the only card interaction introduced in Phase 5.
+- Preserve loaded results during refresh and append failures.
+- Keep location/tag pickers manual tokenized ID inputs until Phase 6.
+- Localize all new items copy in English and Arabic.
 
 **Requirements:** ITEM-01 to ITEM-05
 **Can run with:** Phases 4 and 6

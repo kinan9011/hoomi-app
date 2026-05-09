@@ -5,7 +5,7 @@ milestone_name: Hoomi Flutter App MVP
 current_phase: 02
 current_plan: null
 status: ready_to_execute
-last_updated: "2026-05-09T22:11:12+02:00"
+last_updated: "2026-05-09T22:24:20+02:00"
 progress:
   total_phases: 10
   completed_phases: 1
@@ -71,8 +71,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 5 UI-SPEC approved
-- **Resume file:** `.planning/phases/05-items-list-and-search/05-UI-SPEC.md`
+- **Stopped at:** Phase 5 planned
+- **Resume file:** `.planning/phases/05-items-list-and-search/05-07-wire-localization-and-verify-PLAN.md`
 
 ## Preplanned Phase 04
 
@@ -88,8 +88,12 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Preplanned Phase 05
 
-- **Status:** UI-SPEC approved; ready for planning when Phase 3 prerequisite is in place.
+- **Status:** Planned ahead; current executable focus remains Phase 2 until Phase 2 and Phase 3 prerequisites are complete.
 - **Goal:** Items grid/list view with search, filter panel, sort, pagination, and bulk selection.
 - **Requirement Coverage:** ITEM-01 to ITEM-05
 - **Context:** `.planning/phases/05-items-list-and-search/05-CONTEXT.md`
 - **UI-SPEC:** `.planning/phases/05-items-list-and-search/05-UI-SPEC.md`
+- **Research:** `.planning/phases/05-items-list-and-search/05-RESEARCH.md`
+- **Validation:** `.planning/phases/05-items-list-and-search/05-VALIDATION.md`
+- **Patterns:** `.planning/phases/05-items-list-and-search/05-PATTERNS.md`
+- **Plans:** 7
