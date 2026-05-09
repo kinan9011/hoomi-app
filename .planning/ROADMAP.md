@@ -41,15 +41,33 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
 
 **Plans:**
-- 2.1 Add typed exceptions.
-- 2.2 Add Dio client and interceptors.
-- 2.3 Add auth models.
-- 2.4 Add auth repository.
-- 2.5 Add auth state provider.
-- 2.6 Build login screen.
-- 2.7 Build register screen.
-- 2.8 Build 2FA verification screen.
-- 2.9 Wire auth into the app and verify.
+**Wave 1**
+- 2.1 Add typed exceptions. (`02-01-add-typed-exceptions`)
+- 2.3 Add auth models. (`02-03-add-auth-models`)
+
+**Wave 2** *(blocked on typed exceptions)*
+- 2.2 Add Dio client and interceptors. (`02-02-add-dio-client-and-interceptors`)
+
+**Wave 3** *(blocked on exceptions, Dio client, and auth models)*
+- 2.4 Add auth repository. (`02-04-add-auth-repository`)
+
+**Wave 4** *(blocked on repository and token/network infrastructure)*
+- 2.5 Add auth state provider. (`02-05-add-auth-state-provider`)
+
+**Wave 5** *(blocked on auth state provider; can run in parallel)*
+- 2.6 Build login screen. (`02-06-build-login-screen`)
+- 2.7 Build register screen. (`02-07-build-register-screen`)
+- 2.8 Build 2FA verification screen. (`02-08-build-2fa-verification-screen`)
+
+**Wave 6** *(blocked on all auth screens)*
+- 2.9 Wire auth into the app and verify. (`02-09-wire-auth-into-app-and-verify`)
+
+**Cross-cutting constraints:**
+- Store and send `TokenResponse.token` exactly as returned, including the `Bearer ` prefix; never double-prefix authorization headers.
+- Persist only the final auth token in secure storage and only when keep-me-signed-in is checked; pending 2FA token remains memory-only.
+- Persist custom server URL in non-secure preferences; credentials and tokens stay in secure storage.
+- Keep Phase 2 wiring to `MaterialApp` home switching only; GoRouter shell, dashboard, and module navigation remain Phase 3.
+- Localize all new user-facing auth copy in English and Arabic.
 
 **Requirements:** AUTH-01 to AUTH-08
 
@@ -191,9 +209,9 @@ Use platform-appropriate alternatives when Linux smoke testing is unavailable.
 
 ## Next Up
 
-**Execute Phase 1: Project Setup and Design System** - run the six setup and design-system plans.
+**Execute Phase 2: Networking and Authentication** - run the nine network/auth plans.
 
-`$gsd-execute-phase 1`
+`$gsd-execute-phase 2`
 
 ---
 *Roadmap created: 2026-05-08*

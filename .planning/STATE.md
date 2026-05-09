@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Hoomi Flutter App MVP
-current_phase: 01
-current_plan: 01-01-clean-project-structure
+current_phase: 02
+current_plan: null
 status: ready_to_execute
-last_updated: "2026-05-09T00:18:27+02:00"
+last_updated: "2026-05-09T09:29:21+02:00"
 progress:
   total_phases: 10
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 50
-  completed_plans: 0
-  percent: 0
+  completed_plans: 6
+  percent: 10
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -21,22 +21,24 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 1 - Project Setup and Design System
+**Current focus:** Phase 2 planned - ready to execute
 
-## Current Phase: 01 - Project Setup and Design System
+## Current Phase: 02 - Networking and Authentication
 
-- **Status:** Planned; ready to execute
-- **Goal:** Clean project structure, updated dependencies, refined design tokens, and foundation widgets.
-- **Requirement Coverage:** FOUND-01 to FOUND-05, DSGN-01 to DSGN-04, L10N-01 to L10N-02
-- **Current Plan:** 01-01-clean-project-structure
-- **Total Plans in Phase:** 6
+- **Status:** Ready to execute
+- **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
+- **Requirement Coverage:** AUTH-01 to AUTH-08
+- **Context:** `.planning/phases/02-networking-and-authentication/02-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/02-networking-and-authentication/02-UI-SPEC.md`
+- **Research:** `.planning/phases/02-networking-and-authentication/02-RESEARCH.md`
+- **Plans:** 9
 
 ## Phase Status
 
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
-| 01 | Project Setup and Design System | Planned; ready to execute | 0% |
-| 02 | Networking and Authentication | Pending | 0% |
+| 01 | Project Setup and Design System | Completed | 100% |
+| 02 | Networking and Authentication | Ready to execute | 0% |
 | 03 | Adaptive Shell and Navigation | Pending | 0% |
 | 04 | Dashboard | Pending | 0% |
 | 05 | Items List and Search | Pending | 0% |
@@ -54,9 +56,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Next Command
 
-`$gsd-execute-phase 1`
+`$gsd-execute-phase 2`
 
 ## Last Session
 
-- **Stopped at:** Phase 1 planned
-- **Resume file:** `.planning/phases/01-project-setup-and-design-system/01-01-clean-project-structure-PLAN.md`
+- **Stopped at:** Phase 2 planned and ready to execute
+- **Resume file:** `.planning/phases/02-networking-and-authentication/02-09-wire-auth-into-app-and-verify-PLAN.md`
