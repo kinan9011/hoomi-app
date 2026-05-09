@@ -5,7 +5,7 @@ milestone_name: Hoomi Flutter App MVP
 current_phase: 02
 current_plan: null
 status: ready_to_execute
-last_updated: "2026-05-09T09:29:21+02:00"
+last_updated: "2026-05-09T10:24:57+02:00"
 progress:
   total_phases: 10
   completed_phases: 1
@@ -60,5 +60,5 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 2 planned and ready to execute
-- **Resume file:** `.planning/phases/02-networking-and-authentication/02-09-wire-auth-into-app-and-verify-PLAN.md`
+- **Stopped at:** Phase 3 UI-SPEC approved
+- **Resume file:** `.planning/phases/03-adaptive-shell-and-navigation/03-UI-SPEC.md`
