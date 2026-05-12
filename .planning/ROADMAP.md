@@ -172,12 +172,34 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Location tree view, CRUD for locations, tag management, and tag-based filtering integration.
 
 **Plans:**
-- 6.1 Add location and tag models.
-- 6.2 Add locations and tags repositories.
-- 6.3 Build location tree screen.
-- 6.4 Build tag management UI.
+**Wave 1**
+- 6.1 Add location and tag models. (`06-01-add-location-and-tag-models`)
 
-**Requirements:** LOCT-01 to LOCT-04
+**Wave 2** *(blocked on Wave 1 completion)*
+- 6.2 Add taxonomy repositories and controller. (`06-02-add-taxonomy-repositories-and-controller`)
+
+**Wave 3** *(blocked on taxonomy repositories and controller)*
+- 6.3 Build location tree management. (`06-03-build-location-tree-management`)
+
+**Wave 4** *(blocked on taxonomy repositories and location screen shell)*
+- 6.4 Build tag board management. (`06-04-build-tag-board-management`)
+
+**Wave 5** *(blocked on taxonomy repositories and controller)*
+- 6.5 Add reusable taxonomy pickers. (`06-05-add-reusable-taxonomy-pickers`)
+
+**Wave 6** *(blocked on location tree, tag board, and reusable pickers)*
+- 6.6 Integrate item filters, routing, localization, and verification. (`06-06-integrate-items-filters-routing-and-verify`)
+
+**Cross-cutting constraints:**
+- Use `/api/v1/tags`, not stale label endpoints.
+- Use `/api/v1/locations/tree` with `withItems=true` and compute recursive location item totals client-side.
+- Preserve Phase 5 item query semantics: selected location IDs feed `locations`, and selected tag IDs feed `tags`.
+- Replace manual Phase 5 taxonomy ID inputs with searchable picker widgets owned by the locations/tags feature.
+- After taxonomy mutations, refresh options, preserve expansion state where possible, prune deleted IDs from active item filters, and show a visible localized note.
+- Keep floor-plan, labelmaker, QR, scanner, item detail, item create/edit, photo, attachment, subscription, and backend changes out of Phase 6.
+- Localize all new Phase 6 copy in English and Arabic.
+
+**Requirements:** LOCT-01 to LOCT-04, INTG-02, INTG-03, INTG-05
 **Can run with:** Phases 4 and 5
 
 ## Phase 7: Item Detail and CRUD

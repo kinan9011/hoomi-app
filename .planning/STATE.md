@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 6 UI-SPEC approved
-last_updated: "2026-05-12T12:07:51.000Z"
+stopped_at: Phase 6 planned
+last_updated: "2026-05-12T14:36:08+02:00"
 progress:
   total_phases: 10
   completed_phases: 0
-  total_plans: 33
+  total_plans: 39
   completed_plans: 5
   percent: 0
 ---
@@ -41,7 +41,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 03 | Adaptive Shell and Navigation | Planned ahead | 0% |
 | 04 | Dashboard | Planned ahead | 0% |
 | 05 | Items List and Search | Pending | 0% |
-| 06 | Locations and Tags | Pending | 0% |
+| 06 | Locations and Tags | Planned ahead | 0% |
 | 07 | Item Detail and CRUD | Pending | 0% |
 | 08 | Settings and Profile | Pending | 0% |
 | 09 | Payments and Subscriptions | Pending | 0% |
@@ -99,9 +99,12 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Preplanned Phase 06
 
-- **Status:** UI-SPEC ready; current executable focus remains Phase 2 until Phase 2 and Phase 3 prerequisites are complete.
+- **Status:** Planned ahead; current executable focus remains Phase 2 until Phase 2 and Phase 3 prerequisites are complete.
 - **Goal:** Location tree view, CRUD for locations, tag management, and tag-based filtering integration.
-- **Requirement Coverage:** LOCT-01 to LOCT-04
+- **Requirement Coverage:** LOCT-01 to LOCT-04, INTG-02, INTG-03, INTG-05
 - **Context:** `.planning/phases/06-locations-and-tags/06-CONTEXT.md`
 - **UI-SPEC:** `.planning/phases/06-locations-and-tags/06-UI-SPEC.md`
-- **Plans:** 4 planned in roadmap, not yet expanded into PLAN.md files
+- **Research:** `.planning/phases/06-locations-and-tags/06-RESEARCH.md`
+- **Validation:** `.planning/phases/06-locations-and-tags/06-VALIDATION.md`
+- **Patterns:** `.planning/phases/06-locations-and-tags/06-PATTERNS.md`
+- **Plans:** 6
