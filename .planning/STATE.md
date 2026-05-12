@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 7 context gathered
-last_updated: "2026-05-12T18:18:40.193Z"
+stopped_at: Phase 7 UI-SPEC approved
+last_updated: "2026-05-12T18:39:19.995Z"
 progress:
   total_phases: 10
   completed_phases: 1
@@ -70,8 +70,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 7 context gathered
-- **Resume file:** .planning/phases/07-item-detail-and-crud/07-CONTEXT.md
+- **Stopped at:** Phase 7 UI-SPEC approved
+- **Resume file:** .planning/phases/07-item-detail-and-crud/07-UI-SPEC.md
 
 ## Preplanned Phase 04
 
