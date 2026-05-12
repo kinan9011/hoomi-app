@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 6 context gathered
-last_updated: "2026-05-12T12:01:32.080Z"
+stopped_at: Phase 6 UI-SPEC approved
+last_updated: "2026-05-12T12:07:51.000Z"
 progress:
   total_phases: 10
   completed_phases: 0
@@ -70,8 +70,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 6 context gathered
-- **Resume file:** .planning/phases/06-locations-and-tags/06-CONTEXT.md
+- **Stopped at:** Phase 6 UI-SPEC approved
+- **Resume file:** .planning/phases/06-locations-and-tags/06-UI-SPEC.md
 
 ## Preplanned Phase 04
 
@@ -96,3 +96,12 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Validation:** `.planning/phases/05-items-list-and-search/05-VALIDATION.md`
 - **Patterns:** `.planning/phases/05-items-list-and-search/05-PATTERNS.md`
 - **Plans:** 7
+
+## Preplanned Phase 06
+
+- **Status:** UI-SPEC ready; current executable focus remains Phase 2 until Phase 2 and Phase 3 prerequisites are complete.
+- **Goal:** Location tree view, CRUD for locations, tag management, and tag-based filtering integration.
+- **Requirement Coverage:** LOCT-01 to LOCT-04
+- **Context:** `.planning/phases/06-locations-and-tags/06-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/06-locations-and-tags/06-UI-SPEC.md`
+- **Plans:** 4 planned in roadmap, not yet expanded into PLAN.md files
