@@ -1045,4 +1045,110 @@ class AppLocalizationsAr extends AppLocalizations {
   String totalValue(String value) {
     return 'القيمة الإجمالية: $value';
   }
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get changePasswordAction => 'تغيير كلمة المرور';
+
+  @override
+  String get updatePassword => 'تحديث كلمة المرور';
+
+  @override
+  String get currentPasswordLabel => 'كلمة المرور الحالية';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmNewPasswordLabel => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get passwordMismatchError =>
+      'كلمة المرور الجديدة وتأكيدها غير متطابقتين.';
+
+  @override
+  String get passwordUpdatedNote => 'تم تغيير كلمة المرور بنجاح.';
+
+  @override
+  String get changePasswordError =>
+      'تعذر على هومي تغيير كلمة مرورك. تحقق من كلمة مرورك الحالية وحاول مرة أخرى.';
+
+  @override
+  String get requiredDisplayNameError => 'أدخل اسمًا معروضًا قبل الحفظ.';
+
+  @override
+  String get requiredCurrentPasswordError => 'أدخل كلمة مرورك الحالية.';
+
+  @override
+  String get requiredNewPasswordError => 'أدخل كلمة مرور جديدة.';
+
+  @override
+  String get requiredConfirmPasswordError => 'أكّد كلمة مرورك الجديدة.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsSectionAccount => 'الحساب';
+
+  @override
+  String get settingsSectionAppearance => 'المظهر';
+
+  @override
+  String get settingsSectionNotifications => 'الإشعارات';
+
+  @override
+  String get settingsSectionServer => 'الخادم';
+
+  @override
+  String get changePasswordTileLabel => 'تغيير كلمة المرور';
+
+  @override
+  String get themeLabel => 'المظهر';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get languageEnglish => 'الإنجليزية';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get notificationsToggleLabel => 'الإشعارات الفورية';
+
+  @override
+  String get notificationsToggleDescription =>
+      'تلقي تنبيهات للصيانة والتحديثات والنشاط.';
+
+  @override
+  String get serverUrlStubCaption =>
+      'يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.';
+
+  @override
+  String get aboutTitle => 'حول';
+
+  @override
+  String get appVersionLabel => 'الإصدار';
+
+  @override
+  String get openSourceLicensesLabel => 'تراخيص المصدر المفتوح';
+
+  @override
+  String get privacyPolicyLabel => 'سياسة الخصوصية';
+
+  @override
+  String get termsOfServiceLabel => 'شروط الخدمة';
 }

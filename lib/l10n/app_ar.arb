@@ -444,5 +444,42 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "changePasswordAction": "تغيير كلمة المرور",
+  "updatePassword": "تحديث كلمة المرور",
+  "currentPasswordLabel": "كلمة المرور الحالية",
+  "newPasswordLabel": "كلمة المرور الجديدة",
+  "confirmNewPasswordLabel": "تأكيد كلمة المرور الجديدة",
+  "passwordMismatchError": "كلمة المرور الجديدة وتأكيدها غير متطابقتين.",
+  "passwordUpdatedNote": "تم تغيير كلمة المرور بنجاح.",
+  "changePasswordError": "تعذر على هومي تغيير كلمة مرورك. تحقق من كلمة مرورك الحالية وحاول مرة أخرى.",
+  "requiredDisplayNameError": "أدخل اسمًا معروضًا قبل الحفظ.",
+  "requiredCurrentPasswordError": "أدخل كلمة مرورك الحالية.",
+  "requiredNewPasswordError": "أدخل كلمة مرور جديدة.",
+  "requiredConfirmPasswordError": "أكّد كلمة مرورك الجديدة.",
+
+  "settingsTitle": "الإعدادات",
+  "settingsSectionAccount": "الحساب",
+  "settingsSectionAppearance": "المظهر",
+  "settingsSectionNotifications": "الإشعارات",
+  "settingsSectionServer": "الخادم",
+  "changePasswordTileLabel": "تغيير كلمة المرور",
+  "themeLabel": "المظهر",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSystem": "النظام",
+  "languageLabel": "اللغة",
+  "languageEnglish": "الإنجليزية",
+  "languageArabic": "العربية",
+  "notificationsToggleLabel": "الإشعارات الفورية",
+  "notificationsToggleDescription": "تلقي تنبيهات للصيانة والتحديثات والنشاط.",
+  "serverUrlStubCaption": "يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.",
+
+  "aboutTitle": "حول",
+  "appVersionLabel": "الإصدار",
+  "openSourceLicensesLabel": "تراخيص المصدر المفتوح",
+  "privacyPolicyLabel": "سياسة الخصوصية",
+  "termsOfServiceLabel": "شروط الخدمة"
 }

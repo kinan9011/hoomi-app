@@ -1034,4 +1034,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String totalValue(String value) {
     return 'Total value: $value';
   }
+
+  @override
+  String get changePasswordTitle => 'Change Password';
+
+  @override
+  String get changePasswordAction => 'Change Password';
+
+  @override
+  String get updatePassword => 'Update Password';
+
+  @override
+  String get currentPasswordLabel => 'Current Password';
+
+  @override
+  String get newPasswordLabel => 'New Password';
+
+  @override
+  String get confirmNewPasswordLabel => 'Confirm New Password';
+
+  @override
+  String get passwordMismatchError =>
+      'New password and confirmation do not match.';
+
+  @override
+  String get passwordUpdatedNote => 'Password changed successfully.';
+
+  @override
+  String get changePasswordError =>
+      'Hoomi could not change your password. Check your current password and try again.';
+
+  @override
+  String get requiredDisplayNameError => 'Enter a display name before saving.';
+
+  @override
+  String get requiredCurrentPasswordError => 'Enter your current password.';
+
+  @override
+  String get requiredNewPasswordError => 'Enter a new password.';
+
+  @override
+  String get requiredConfirmPasswordError => 'Confirm your new password.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSectionAccount => 'Account';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsSectionNotifications => 'Notifications';
+
+  @override
+  String get settingsSectionServer => 'Server';
+
+  @override
+  String get changePasswordTileLabel => 'Change Password';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageArabic => 'Arabic';
+
+  @override
+  String get notificationsToggleLabel => 'Push Notifications';
+
+  @override
+  String get notificationsToggleDescription =>
+      'Receive alerts for maintenance, updates, and activity.';
+
+  @override
+  String get serverUrlStubCaption =>
+      'Requires self-hosted plan. Upgrade to configure a custom server.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get appVersionLabel => 'Version';
+
+  @override
+  String get openSourceLicensesLabel => 'Open Source Licenses';
+
+  @override
+  String get privacyPolicyLabel => 'Privacy Policy';
+
+  @override
+  String get termsOfServiceLabel => 'Terms of Service';
 }
