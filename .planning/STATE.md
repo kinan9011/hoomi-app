@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 7 UI-SPEC approved
-last_updated: "2026-05-12T18:39:19.995Z"
+stopped_at: Phase 7 planned
+last_updated: "2026-05-13T19:53:20.424Z"
 progress:
   total_phases: 10
   completed_phases: 1
-  total_plans: 39
+  total_plans: 46
   completed_plans: 12
   percent: 10
 ---
@@ -42,7 +42,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 04 | Dashboard | Planned ahead | 0% |
 | 05 | Items List and Search | Pending | 0% |
 | 06 | Locations and Tags | Planned ahead | 0% |
-| 07 | Item Detail and CRUD | Pending | 0% |
+| 07 | Item Detail and CRUD | Planned ahead | 0% |
 | 08 | Settings and Profile | Pending | 0% |
 | 09 | Payments and Subscriptions | Pending | 0% |
 | 10 | Scanner and Barcode | Pending | 0% |
@@ -108,3 +108,15 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Validation:** `.planning/phases/06-locations-and-tags/06-VALIDATION.md`
 - **Patterns:** `.planning/phases/06-locations-and-tags/06-PATTERNS.md`
 - **Plans:** 6
+
+## Preplanned Phase 07
+
+- **Status:** Planned ahead; current executable focus remains Phase 2 until Phase 2 through Phase 6 prerequisites are complete.
+- **Goal:** Full item detail screen, create/edit forms, photo capture and gallery, attachment upload, and delete.
+- **Requirement Coverage:** CRUD-01 to CRUD-04, INTG-01 to INTG-03
+- **Context:** `.planning/phases/07-item-detail-and-crud/07-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/07-item-detail-and-crud/07-UI-SPEC.md`
+- **Research:** `.planning/phases/07-item-detail-and-crud/07-RESEARCH.md`
+- **Validation:** `.planning/phases/07-item-detail-and-crud/07-VALIDATION.md`
+- **Patterns:** `.planning/phases/07-item-detail-and-crud/07-PATTERNS.md`
+- **Plans:** 7

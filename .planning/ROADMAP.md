@@ -13,6 +13,7 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Clean project structure, updated dependencies, refined design tokens, and foundation widgets.
 
 **Plans:**
+
 **Wave 1**
 - 1.1 Clean up old generated and stale project code. (`01-01-clean-project-structure`)
 
@@ -207,10 +208,32 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 **Goal:** Full item detail screen, create/edit forms, photo capture and gallery, attachment upload, and delete.
 
 **Plans:**
-- 7.1 Add full item model.
-- 7.2 Build item detail screen.
-- 7.3 Build create/edit item form.
-- 7.4 Add photo and attachment handling.
+**Wave 1**
+- 7.1 Add full item models and repository. (`07-01-add-full-item-models-and-repository`)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- 7.2 Add item detail and form controllers. (`07-02-add-item-detail-and-form-controllers`)
+
+**Wave 3** *(blocked on controllers; can run in parallel)*
+- 7.3 Build item detail screen. (`07-03-build-item-detail-screen`)
+- 7.4 Build create/edit item form. (`07-04-build-create-edit-item-form`)
+
+**Wave 4** *(blocked on detail screen and form)*
+- 7.5 Add photo and attachment flows. (`07-05-add-photo-and-attachment-flows`)
+
+**Wave 5** *(blocked on detail, form, and media flows)*
+- 7.6 Wire routing, entry points, and refresh integration. (`07-06-wire-routing-entrypoints-and-refresh`)
+
+**Wave 6** *(blocked on all implementation plans)*
+- 7.7 Add localization and final verification. (`07-07-localization-and-final-verification`)
+
+**Cross-cutting constraints:**
+- Use `/api/v1/items/{id}/path`, not stale `/api/v1/items/{id}/full-path`.
+- Preserve Phase 5 long-press selection behavior; normal card tap navigates only outside selection mode.
+- Reuse Phase 6 taxonomy pickers for create/edit location and tag selection.
+- Keep duplicate, QR, move, lend, scanner add/find, floor plan, import/export, subscription gating, backend changes, and maintenance editing out of Phase 7.
+- Save items before uploading queued media, then upload against the returned item ID.
+- After create, edit, delete, and media mutations, refresh or invalidate item list, dashboard recent items, and taxonomy count surfaces where relevant.
 
 **Requirements:** CRUD-01 to CRUD-04, INTG-01 to INTG-03
 **Depends on:** Phases 4, 5, and 6
