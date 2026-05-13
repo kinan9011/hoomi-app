@@ -1,0 +1,337 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/analytics/ui/analytics_screen.dart';
+import '../../features/auth/auth_controller.dart';
+import '../../features/auth/ui/login_screen.dart';
+import '../../features/auth/ui/register_screen.dart';
+import '../../features/auth/ui/two_factor_screen.dart';
+import '../../features/dashboard/ui/dashboard_screen.dart';
+import '../../features/items/data/item_form_controller.dart';
+import '../../features/items/ui/item_detail_screen.dart';
+import '../../features/items/ui/item_form_screen.dart';
+import '../../features/items/ui/items_list_screen.dart';
+import '../../features/locations/ui/locations_screen.dart';
+import '../../features/profile/ui/profile_screen.dart';
+import '../../features/scanner/ui/scanner_screen.dart';
+import '../../l10n/app_localizations.dart';
+import '../widgets/feature_placeholder_view.dart';
+import '../widgets/loading_view.dart';
+import 'adaptive_shell.dart';
+import 'navigation_destinations.dart';
+
+final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
+
+final goRouterProvider = Provider<GoRouter>((ref) {
+  final refresh = _RouterRefreshNotifier();
+  ref.listen<AuthState>(authControllerProvider, (previous, next) {
+    refresh.notify();
+  });
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    initialLocation:
+        ref.watch(appRouterInitialLocationProvider) ?? AppRoutes.dashboard,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final auth = ref.read(authControllerProvider);
+      final currentLocation = state.uri.path;
+      final isProtected = _isProtectedPath(currentLocation);
+      final redirectTarget = _sanitizeRestoreTarget(
+        state.uri.queryParameters['from'],
+      );
+
+      if (auth.status == AuthStatus.checkingSession &&
+          currentLocation != AppRoutes.loading) {
+        final from = Uri.encodeComponent(state.uri.toString());
+        return '${AppRoutes.loading}?from=$from';
+      }
+
+      if (auth.status == AuthStatus.twoFactorRequired &&
+          currentLocation != AppRoutes.verifyTwoFactor) {
+        return AppRoutes.verifyTwoFactor;
+      }
+
+      if (auth.status == AuthStatus.authenticated) {
+        if (_authOnlyPaths.contains(currentLocation) ||
+            currentLocation == AppRoutes.loading) {
+          return redirectTarget ?? AppRoutes.dashboard;
+        }
+      }
+
+      if (auth.status == AuthStatus.unauthenticated ||
+          auth.status == AuthStatus.failure) {
+        if (currentLocation == AppRoutes.loading && redirectTarget != null) {
+          final from = Uri.encodeComponent(redirectTarget);
+          return '${AppRoutes.login}?from=$from';
+        }
+        if (isProtected) {
+          final from = Uri.encodeComponent(state.uri.toString());
+          return '${AppRoutes.login}?from=$from';
+        }
+        if (currentLocation == AppRoutes.loading) {
+          return AppRoutes.login;
+        }
+      }
+
+      if (auth.status == AuthStatus.authenticating) {
+        return null;
+      }
+
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: AppRoutes.loading,
+        builder: (context, state) {
+          final l10n = AppLocalizations.of(context)!;
+          return Scaffold(
+            body: LoadingView(
+              message: l10n.sessionLoading,
+              semanticsLabel: l10n.sessionLoading,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) =>
+            LoginScreen(onCreateAccount: () => context.go(AppRoutes.register)),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) =>
+            RegisterScreen(onSignIn: () => context.go(AppRoutes.login)),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyTwoFactor,
+        builder: (context, state) => const TwoFactorScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return AdaptiveShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.dashboard,
+                builder: (context, state) => const DashboardScreen(),
+              ),
+              GoRoute(
+                path: AppRoutes.settings,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.settings),
+              ),
+              GoRoute(
+                path: AppRoutes.pantry,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.pantry),
+              ),
+              GoRoute(
+                path: AppRoutes.shopping,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.shopping),
+              ),
+              GoRoute(
+                path: AppRoutes.recipes,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.recipes),
+              ),
+              GoRoute(
+                path: AppRoutes.threeDPrinting,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.threeDPrinting),
+              ),
+              GoRoute(
+                path: AppRoutes.subscriptions,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.subscriptions),
+              ),
+              GoRoute(
+                path: AppRoutes.chores,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.chores),
+              ),
+              GoRoute(
+                path: AppRoutes.equipment,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.equipment),
+              ),
+              GoRoute(
+                path: AppRoutes.backups,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.backups),
+              ),
+              GoRoute(
+                path: AppRoutes.notifications,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.notifications),
+              ),
+              GoRoute(
+                path: AppRoutes.collections,
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.collections),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.items,
+                builder: (context, state) => const ItemsListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (context, state) =>
+                        const ItemFormScreen(args: ItemFormArgs.create()),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) =>
+                        ItemDetailScreen(itemId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (context, state) => ItemFormScreen(
+                          args: ItemFormArgs.edit(state.pathParameters['id']!),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.locations,
+                builder: (context, state) => const LocationsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.scan,
+                builder: (context, state) => const ScannerScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.analytics,
+                builder: (context, state) => const AnalyticsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+abstract final class AppRoutes {
+  static const loading = '/loading';
+  static const login = '/login';
+  static const register = '/register';
+  static const verifyTwoFactor = '/verify-2fa';
+  static const dashboard = '/dashboard';
+  static const items = '/items';
+  static const itemsNew = '/items/new';
+  static const locations = '/locations';
+  static const scan = '/scan';
+  static const analytics = '/analytics';
+  static const profile = '/profile';
+  static const settings = '/settings';
+  static const pantry = '/pantry';
+  static const shopping = '/shopping';
+  static const recipes = '/recipes';
+  static const threeDPrinting = '/3d-printing';
+  static const subscriptions = '/subscriptions';
+  static const chores = '/chores';
+  static const equipment = '/equipment';
+  static const backups = '/backups';
+  static const notifications = '/notifications';
+  static const collections = '/collections';
+
+  static String itemDetail(String id) => '/items/$id';
+
+  static String itemEdit(String id) => '/items/$id/edit';
+}
+
+class _RouterRefreshNotifier extends ChangeNotifier {
+  void notify() {
+    notifyListeners();
+  }
+}
+
+const _authOnlyPaths = <String>{
+  AppRoutes.login,
+  AppRoutes.register,
+  AppRoutes.verifyTwoFactor,
+};
+
+const _protectedPaths = <String>{
+  AppRoutes.dashboard,
+  AppRoutes.items,
+  AppRoutes.locations,
+  AppRoutes.scan,
+  AppRoutes.analytics,
+  AppRoutes.profile,
+  AppRoutes.settings,
+  AppRoutes.pantry,
+  AppRoutes.shopping,
+  AppRoutes.recipes,
+  AppRoutes.threeDPrinting,
+  AppRoutes.subscriptions,
+  AppRoutes.chores,
+  AppRoutes.equipment,
+  AppRoutes.backups,
+  AppRoutes.notifications,
+  AppRoutes.collections,
+};
+
+String? _sanitizeRestoreTarget(String? value) {
+  if (value == null || value.isEmpty || !value.startsWith('/')) {
+    return null;
+  }
+
+  final uri = Uri.tryParse(value);
+  final path = uri?.path ?? value;
+  if (_isProtectedPath(path)) {
+    return uri?.toString() ?? value;
+  }
+
+  return null;
+}
+
+bool _isProtectedPath(String path) {
+  return _protectedPaths.contains(path) || path.startsWith('${AppRoutes.items}/');
+}
+
+Widget _buildPlaceholderScreen(BuildContext context, String route) {
+  final l10n = AppLocalizations.of(context)!;
+  final destination = destinationByRoute(route);
+
+  return FeaturePlaceholderView(
+    icon: destination?.icon ?? Icons.apps_outlined,
+    title:
+        destination?.placeholderTitleBuilder?.call(l10n) ??
+        destination?.labelBuilder(l10n) ??
+        l10n.featureComingNext,
+    body:
+        destination?.placeholderBodyBuilder?.call(l10n) ??
+        l10n.modulePlaceholderBody,
+    actionLabel: l10n.comingSoon,
+  );
+}

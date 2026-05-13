@@ -104,59 +104,1739 @@ abstract class AppLocalizations {
   /// **'Hoomi'**
   String get appTitle;
 
-  /// Generic loading message
+  /// No description provided for @setupCompleteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Loading content...'**
-  String get loading;
+  /// **'Hoomi is ready'**
+  String get setupCompleteTitle;
 
-  /// Retry button label
+  /// No description provided for @setupCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app foundation is set up. Inventory features will appear as they are added.'**
+  String get setupCompleteBody;
+
+  /// No description provided for @setupStatusAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Setup Status'**
+  String get setupStatusAction;
+
+  /// No description provided for @settingUpHoomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up Hoomi...'**
+  String get settingUpHoomi;
+
+  /// No description provided for @emptyInventoryScreensTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory screens yet'**
+  String get emptyInventoryScreensTitle;
+
+  /// No description provided for @emptyInventoryScreensBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The foundation is ready. Feature screens will appear in the next phases.'**
+  String get emptyInventoryScreensBody;
+
+  /// No description provided for @setupScreenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load the setup screen. Try again.'**
+  String get setupScreenError;
+
+  /// No description provided for @tryLoadingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Loading Again'**
+  String get tryLoadingAgain;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// No description provided for @keepMeSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep me signed in'**
+  String get keepMeSignedIn;
+
+  /// No description provided for @serverUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get serverUrl;
+
+  /// No description provided for @serverUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your Hoomi cloud or self-hosted server URL.'**
+  String get serverUrlHelper;
+
+  /// No description provided for @checkServerConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Server Connection'**
+  String get checkServerConnection;
+
+  /// No description provided for @connectionChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking server connection...'**
+  String get connectionChecking;
+
+  /// No description provided for @connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get connected;
+
+  /// No description provided for @serverNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Not Reachable'**
+  String get serverNotReachable;
+
+  /// No description provided for @invalidServerUrlError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid server URL starting with http:// or https://.'**
+  String get invalidServerUrlError;
+
+  /// No description provided for @insecureHttpWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This server uses HTTP. Use it only for local or trusted development servers.'**
+  String get insecureHttpWarning;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get noAccount;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @twoFactorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-Factor Verification'**
+  String get twoFactorTitle;
+
+  /// No description provided for @twoFactorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get twoFactorSubtitle;
+
+  /// No description provided for @verifyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Code'**
+  String get verifyCode;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Password'**
+  String get hidePassword;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @signInToHoomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In to Hoomi'**
+  String get signInToHoomi;
+
+  /// No description provided for @newToHoomi.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Hoomi?'**
+  String get newToHoomi;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @signingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in...'**
+  String get signingIn;
+
+  /// No description provided for @loginHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginHeading;
+
+  /// No description provided for @loginBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Hoomi server. Your data stays where you host it.'**
+  String get loginBody;
+
+  /// No description provided for @loginBackendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not sign you in. Check your details and try again.'**
+  String get loginBackendError;
+
+  /// No description provided for @registerHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your Hoomi account'**
+  String get registerHeading;
+
+  /// No description provided for @registerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up access to your home inventory server.'**
+  String get registerBody;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @groupTokenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Token'**
+  String get groupTokenLabel;
+
+  /// No description provided for @groupTokenHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional invitation token from your household.'**
+  String get groupTokenHelper;
+
+  /// No description provided for @createAccountCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccountCta;
+
+  /// No description provided for @registerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating account...'**
+  String get registerLoading;
+
+  /// No description provided for @registerSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Sign in to continue.'**
+  String get registerSuccess;
+
+  /// No description provided for @registerBackendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not create the account. Review the highlighted fields and try again.'**
+  String get registerBackendError;
+
+  /// No description provided for @alreadyHaveAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccountPrompt;
+
+  /// No description provided for @signInInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In Instead'**
+  String get signInInstead;
+
+  /// No description provided for @twoFactorCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication Code'**
+  String get twoFactorCodeLabel;
+
+  /// No description provided for @useRecoveryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Recovery Code'**
+  String get useRecoveryCode;
+
+  /// No description provided for @useAuthenticatorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Authenticator Code'**
+  String get useAuthenticatorCode;
+
+  /// No description provided for @recoveryCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery Code'**
+  String get recoveryCodeLabel;
+
+  /// No description provided for @verifyLoginCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Login Code'**
+  String get verifyLoginCode;
+
+  /// No description provided for @twoFactorLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying code...'**
+  String get twoFactorLoading;
+
+  /// No description provided for @twoFactorBackendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not verify that code. Check it and try again.'**
+  String get twoFactorBackendError;
+
+  /// No description provided for @sessionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your Hoomi session...'**
+  String get sessionLoading;
+
+  /// No description provided for @authenticatedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re signed in'**
+  String get authenticatedHeading;
+
+  /// No description provided for @authenticatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Hoomi account is connected. Inventory screens will arrive in the next phase.'**
+  String get authenticatedBody;
+
+  /// No description provided for @signOutOfHoomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out of Hoomi'**
+  String get signOutOfHoomi;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// No description provided for @analytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analytics;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @openModuleDrawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Module Drawer'**
+  String get openModuleDrawer;
+
+  /// No description provided for @pinnedModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned Modules'**
+  String get pinnedModules;
+
+  /// No description provided for @allModules.
+  ///
+  /// In en, this message translates to:
+  /// **'All Modules'**
+  String get allModules;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get comingSoon;
+
+  /// No description provided for @returnToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to Dashboard'**
+  String get returnToDashboard;
+
+  /// No description provided for @routeOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not open that route right now.'**
+  String get routeOpenError;
+
+  /// No description provided for @featureComingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature Coming Next'**
+  String get featureComingNext;
+
+  /// No description provided for @dashboardPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard Coming Next'**
+  String get dashboardPlaceholderTitle;
+
+  /// No description provided for @dashboardPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home inventory overview will appear here after the dashboard phase.'**
+  String get dashboardPlaceholderBody;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get dashboardWelcomeBack;
+
+  /// No description provided for @dashboardGreetingWithUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {firstName}'**
+  String dashboardGreetingWithUser(String firstName);
+
+  /// No description provided for @dashboardGreetingWithoutUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get dashboardGreetingWithoutUser;
+
+  /// No description provided for @dashboardHomeInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Home inventory'**
+  String get dashboardHomeInventory;
+
+  /// No description provided for @dashboardHomePulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Pulse'**
+  String get dashboardHomePulse;
+
+  /// No description provided for @dashboardInsuredValue.
+  ///
+  /// In en, this message translates to:
+  /// **'insured value'**
+  String get dashboardInsuredValue;
+
+  /// No description provided for @dashboardRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Dashboard'**
+  String get dashboardRefresh;
+
+  /// No description provided for @dashboardRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing dashboard data'**
+  String get dashboardRefreshing;
+
+  /// No description provided for @dashboardInventorySnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory Snapshot'**
+  String get dashboardInventorySnapshot;
+
+  /// No description provided for @dashboardTotalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items'**
+  String get dashboardTotalItems;
+
+  /// No description provided for @dashboardTotalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Value'**
+  String get dashboardTotalValue;
+
+  /// No description provided for @dashboardLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get dashboardLocations;
+
+  /// No description provided for @dashboardMaintenanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Due'**
+  String get dashboardMaintenanceDue;
+
+  /// No description provided for @dashboardRecentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Items'**
+  String get dashboardRecentItems;
+
+  /// No description provided for @dashboardRecentEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent inventory yet'**
+  String get dashboardRecentEmptyTitle;
+
+  /// No description provided for @dashboardRecentEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New inventory items will appear here after they are added.'**
+  String get dashboardRecentEmptyBody;
+
+  /// No description provided for @dashboardRecentError.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent items could not load. Try refreshing this section.'**
+  String get dashboardRecentError;
+
+  /// No description provided for @dashboardRecentRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Recent Items'**
+  String get dashboardRecentRetry;
+
+  /// No description provided for @dashboardMaintenanceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance due'**
+  String get dashboardMaintenanceEmptyTitle;
+
+  /// No description provided for @dashboardMaintenanceEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items with upcoming maintenance will appear here when they need attention.'**
+  String get dashboardMaintenanceEmptyBody;
+
+  /// No description provided for @dashboardMaintenanceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance alerts could not load. Try refreshing this section.'**
+  String get dashboardMaintenanceError;
+
+  /// No description provided for @dashboardMaintenanceRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Maintenance Alerts'**
+  String get dashboardMaintenanceRetry;
+
+  /// No description provided for @dashboardStatsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory stats could not load. Try refreshing the dashboard.'**
+  String get dashboardStatsError;
+
+  /// No description provided for @dashboardStatsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Dashboard Stats'**
+  String get dashboardStatsRetry;
+
+  /// No description provided for @dashboardLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your dashboard...'**
+  String get dashboardLoading;
+
+  /// No description provided for @dashboardError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load your dashboard. Check the connection and try again.'**
+  String get dashboardError;
+
+  /// No description provided for @dashboardRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Dashboard'**
+  String get dashboardRetry;
+
+  /// No description provided for @dashboardComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get dashboardComingSoon;
+
+  /// No description provided for @itemsPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items Coming Next'**
+  String get itemsPlaceholderTitle;
+
+  /// No description provided for @itemsPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, filters, and inventory lists will appear here after the items phase.'**
+  String get itemsPlaceholderBody;
+
+  /// No description provided for @itemsInventoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get itemsInventoryTitle;
+
+  /// No description provided for @itemsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your inventory...'**
+  String get itemsLoading;
+
+  /// No description provided for @itemsRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing inventory'**
+  String get itemsRefreshing;
+
+  /// No description provided for @itemsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load your inventory. Check the connection and try again.'**
+  String get itemsError;
+
+  /// No description provided for @itemsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Inventory'**
+  String get itemsRetry;
+
+  /// No description provided for @itemsQueryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory results could not refresh. The current results are still available.'**
+  String get itemsQueryError;
+
+  /// No description provided for @itemsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items, tags, locations'**
+  String get itemsSearchHint;
+
+  /// No description provided for @itemsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Item Search'**
+  String get itemsClearSearch;
+
+  /// No description provided for @itemsFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Item Filters'**
+  String get itemsFilterTooltip;
+
+  /// No description provided for @itemsSortTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Inventory Results'**
+  String get itemsSortTooltip;
+
+  /// No description provided for @itemsFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Item Filters'**
+  String get itemsFilterTitle;
+
+  /// No description provided for @itemsLocationIdsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get itemsLocationIdsLabel;
+
+  /// No description provided for @itemsTagIdsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get itemsTagIdsLabel;
+
+  /// No description provided for @itemsIncludeArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Include Archived Items'**
+  String get itemsIncludeArchived;
+
+  /// No description provided for @itemsPhotoFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Has Photos'**
+  String get itemsPhotoFilterLabel;
+
+  /// No description provided for @itemsPhotoFilterAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get itemsPhotoFilterAny;
+
+  /// No description provided for @itemsHasPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Has Photos'**
+  String get itemsHasPhotos;
+
+  /// No description provided for @itemsWithoutPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Photos'**
+  String get itemsWithoutPhotos;
+
+  /// No description provided for @itemsPerPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Items Per Page'**
+  String get itemsPerPageLabel;
+
+  /// No description provided for @itemsApplyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Item Filters'**
+  String get itemsApplyFilters;
+
+  /// No description provided for @itemsAddFilterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get itemsAddFilterValue;
+
+  /// No description provided for @itemsInvalidId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid ID before adding this filter.'**
+  String get itemsInvalidId;
+
+  /// No description provided for @itemsClearAllFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get itemsClearAllFilters;
+
+  /// No description provided for @itemsLocationChipPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get itemsLocationChipPrefix;
+
+  /// No description provided for @itemsTagChipPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get itemsTagChipPrefix;
+
+  /// No description provided for @itemsSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest Items'**
+  String get itemsSortNewest;
+
+  /// No description provided for @itemsSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Updated'**
+  String get itemsSortUpdated;
+
+  /// No description provided for @itemsSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get itemsSortName;
+
+  /// No description provided for @itemsSortValueHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Value: High to Low'**
+  String get itemsSortValueHigh;
+
+  /// No description provided for @itemsSortValueLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Value: Low to High'**
+  String get itemsSortValueLow;
+
+  /// No description provided for @itemsNoResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching inventory items'**
+  String get itemsNoResultsTitle;
+
+  /// No description provided for @itemsNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing the search, filters, or sorting to see more inventory.'**
+  String get itemsNoResultsBody;
+
+  /// No description provided for @itemsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory yet'**
+  String get itemsEmptyTitle;
+
+  /// No description provided for @itemsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory items will appear here after they are added.'**
+  String get itemsEmptyBody;
+
+  /// No description provided for @itemsNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get itemsNoLocation;
+
+  /// No description provided for @itemsNoLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'No locations selected'**
+  String get itemsNoLocations;
+
+  /// No description provided for @itemsNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'No value'**
+  String get itemsNoValue;
+
+  /// No description provided for @itemsNoTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags'**
+  String get itemsNoTags;
+
+  /// No description provided for @itemsTaxonomyFiltersUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved taxonomy filters were removed because they no longer exist.'**
+  String get itemsTaxonomyFiltersUpdated;
+
+  /// No description provided for @itemsQuantityFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get itemsQuantityFieldLabel;
+
+  /// No description provided for @itemsQuantityFieldHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Custom Field only supports quantity in Phase 5.'**
+  String get itemsQuantityFieldHelper;
+
+  /// No description provided for @itemsQuantityValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity: {count}'**
+  String itemsQuantityValue(int count);
+
+  /// No description provided for @itemsShownCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{shownCount} of {totalCount} items shown'**
+  String itemsShownCount(int shownCount, int totalCount);
+
+  /// No description provided for @itemsLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More Items'**
+  String get itemsLoadMore;
+
+  /// No description provided for @itemsLoadingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more inventory items...'**
+  String get itemsLoadingMore;
+
+  /// No description provided for @itemsAppendError.
+  ///
+  /// In en, this message translates to:
+  /// **'More inventory items could not load. The current results are still available.'**
+  String get itemsAppendError;
+
+  /// No description provided for @itemsRetryLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Loading More Items'**
+  String get itemsRetryLoadMore;
+
+  /// No description provided for @itemsAllShown.
+  ///
+  /// In en, this message translates to:
+  /// **'All matching inventory items are shown'**
+  String get itemsAllShown;
+
+  /// No description provided for @itemsSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No items selected} =1 {1 item selected} other {{count} items selected}}'**
+  String itemsSelectedCount(int count);
+
+  /// No description provided for @itemsClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Item Selection'**
+  String get itemsClearSelection;
+
+  /// No description provided for @itemsBulkChooseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Bulk Edit Action'**
+  String get itemsBulkChooseAction;
+
+  /// No description provided for @itemsBulkActionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk Edit Items'**
+  String get itemsBulkActionTitle;
+
+  /// No description provided for @itemsBulkSetLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Item Location'**
+  String get itemsBulkSetLocation;
+
+  /// No description provided for @itemsBulkAddTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tags to Items'**
+  String get itemsBulkAddTags;
+
+  /// No description provided for @itemsBulkRemoveTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Tags from Items'**
+  String get itemsBulkRemoveTags;
+
+  /// No description provided for @itemsBulkSetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Custom Field'**
+  String get itemsBulkSetField;
+
+  /// No description provided for @itemsBulkApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Bulk Edit'**
+  String get itemsBulkApply;
+
+  /// No description provided for @itemsBulkSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying bulk edit...'**
+  String get itemsBulkSubmitting;
+
+  /// No description provided for @itemsBulkFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk edit could not be completed.'**
+  String get itemsBulkFailure;
+
+  /// No description provided for @itemsBulkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{updatedCount, plural, =0 {No items were updated} =1 {1 item updated successfully} other {{updatedCount} items updated successfully}}'**
+  String itemsBulkSuccess(int updatedCount);
+
+  /// No description provided for @itemsBulkPartialSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{updatedCount, plural, =0 {Bulk edit completed with errors} =1 {1 item updated with some errors} other {{updatedCount} items updated with some errors}}'**
+  String itemsBulkPartialSuccess(int updatedCount);
+
+  /// No description provided for @itemsPerPageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} per page'**
+  String itemsPerPageValue(int count);
+
+  /// No description provided for @scannerPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner Coming Next'**
+  String get scannerPlaceholderTitle;
+
+  /// No description provided for @scannerPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode and QR scanning will appear here after the scanner phase.'**
+  String get scannerPlaceholderBody;
+
+  /// No description provided for @analyticsPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics Coming Next'**
+  String get analyticsPlaceholderTitle;
+
+  /// No description provided for @analyticsPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts and inventory insights will appear here after the analytics work is ready.'**
+  String get analyticsPlaceholderBody;
+
+  /// No description provided for @profilePlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Coming Next'**
+  String get profilePlaceholderTitle;
+
+  /// No description provided for @profilePlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile details and account controls will appear here after the profile phase.'**
+  String get profilePlaceholderBody;
+
+  /// No description provided for @settingsPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings Coming Next'**
+  String get settingsPlaceholderTitle;
+
+  /// No description provided for @settingsPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'App settings and account preferences will appear here after the settings phase.'**
+  String get settingsPlaceholderBody;
+
+  /// No description provided for @modulePlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Module Coming Next'**
+  String get modulePlaceholderTitle;
+
+  /// No description provided for @modulePlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This module route is ready now. Its full workflow will arrive in a later phase.'**
+  String get modulePlaceholderBody;
+
+  /// No description provided for @inventoryModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get inventoryModule;
+
+  /// No description provided for @locationsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get locationsModule;
+
+  /// No description provided for @pantryModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get pantryModule;
+
+  /// No description provided for @shoppingModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get shoppingModule;
+
+  /// No description provided for @recipesModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesModule;
+
+  /// No description provided for @threeDPrintingModule.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Printing'**
+  String get threeDPrintingModule;
+
+  /// No description provided for @subscriptionsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsModule;
+
+  /// No description provided for @choresModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Chores'**
+  String get choresModule;
+
+  /// No description provided for @equipmentModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get equipmentModule;
+
+  /// No description provided for @backupsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get backupsModule;
+
+  /// No description provided for @notificationsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsModule;
+
+  /// No description provided for @collectionsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get collectionsModule;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @retry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
 
-  /// Login again button label
+  /// No description provided for @dismiss.
   ///
   /// In en, this message translates to:
-  /// **'Log in again'**
-  String get loginAgain;
+  /// **'Dismiss'**
+  String get dismiss;
 
-  /// Empty state heading
+  /// No description provided for @itemDetailLoading.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get nothingHereYet;
+  /// **'Loading item details...'**
+  String get itemDetailLoading;
 
-  /// Empty state body
+  /// No description provided for @itemDetailNotFoundTitle.
   ///
   /// In en, this message translates to:
-  /// **'Get started by adding your first item.'**
-  String get getStartedBody;
+  /// **'Item not found'**
+  String get itemDetailNotFoundTitle;
 
-  /// Network error message
+  /// No description provided for @itemDetailNotFoundBody.
   ///
   /// In en, this message translates to:
-  /// **'No internet connection. Check your network and try again.'**
-  String get networkError;
+  /// **'This item is no longer available.'**
+  String get itemDetailNotFoundBody;
 
-  /// Auth error message
+  /// No description provided for @itemBackToInventory.
   ///
   /// In en, this message translates to:
-  /// **'Your session expired. Please log in again.'**
-  String get sessionExpired;
+  /// **'Back to Inventory'**
+  String get itemBackToInventory;
 
-  /// Server error message
+  /// No description provided for @itemDetailLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong on our end. Please try again shortly.'**
-  String get serverError;
+  /// **'Hoomi could not load this item.'**
+  String get itemDetailLoadError;
 
-  /// Validation error message
+  /// No description provided for @itemDetailRetry.
   ///
   /// In en, this message translates to:
-  /// **'Check your input and try again.'**
-  String get validationError;
+  /// **'Reload Item Details'**
+  String get itemDetailRetry;
+
+  /// No description provided for @itemDetailStaleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Item details may be out of date. Pull to refresh again.'**
+  String get itemDetailStaleWarning;
+
+  /// No description provided for @itemMediaMutationFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Media changes failed. The saved item details are still visible.'**
+  String get itemMediaMutationFailure;
+
+  /// No description provided for @itemShareTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Item'**
+  String get itemShareTooltip;
+
+  /// No description provided for @itemEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get itemEditTooltip;
+
+  /// No description provided for @itemDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get itemDeleteTooltip;
+
+  /// No description provided for @itemQuantityChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {count}'**
+  String itemQuantityChip(int count);
+
+  /// No description provided for @itemDetailsNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'No value'**
+  String get itemDetailsNoValue;
+
+  /// No description provided for @itemDetailsNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No location'**
+  String get itemDetailsNoLocation;
+
+  /// No description provided for @itemAssetId.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset ID: {assetId}'**
+  String itemAssetId(String assetId);
+
+  /// No description provided for @itemLocationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Location'**
+  String get itemLocationSection;
+
+  /// No description provided for @itemInformationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Information'**
+  String get itemInformationSection;
+
+  /// No description provided for @itemSerialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial: {value}'**
+  String itemSerialLabel(String value);
+
+  /// No description provided for @itemModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model: {value}'**
+  String itemModelLabel(String value);
+
+  /// No description provided for @itemManufacturerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer: {value}'**
+  String itemManufacturerLabel(String value);
+
+  /// No description provided for @purchaseSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get purchaseSection;
+
+  /// No description provided for @warrantySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get warrantySection;
+
+  /// No description provided for @insuranceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get insuranceSection;
+
+  /// No description provided for @customFieldsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Fields'**
+  String get customFieldsSection;
+
+  /// No description provided for @notesAttachmentsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes & Attachments'**
+  String get notesAttachmentsSection;
+
+  /// No description provided for @itemValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value: {value}'**
+  String itemValueLabel(String value);
+
+  /// No description provided for @itemPurchaseFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From: {value}'**
+  String itemPurchaseFromLabel(String value);
+
+  /// No description provided for @itemInsuranceProviderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider: {value}'**
+  String itemInsuranceProviderLabel(String value);
+
+  /// No description provided for @itemInsuranceCoverageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coverage: {value}'**
+  String itemInsuranceCoverageLabel(String value);
+
+  /// No description provided for @noCustomFields.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom fields'**
+  String get noCustomFields;
+
+  /// No description provided for @noAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments'**
+  String get noAttachments;
+
+  /// No description provided for @maintenanceHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance History'**
+  String get maintenanceHistoryTitle;
+
+  /// No description provided for @noMaintenanceHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance history yet'**
+  String get noMaintenanceHistoryTitle;
+
+  /// No description provided for @noMaintenanceHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance records for this item will appear here.'**
+  String get noMaintenanceHistoryBody;
+
+  /// No description provided for @noDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get noDate;
+
+  /// No description provided for @deleteItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {itemName}'**
+  String deleteItemTitle(String itemName);
+
+  /// No description provided for @deleteItemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item from your inventory? This action cannot be undone.'**
+  String get deleteItemBody;
+
+  /// No description provided for @deleteItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItemAction;
+
+  /// No description provided for @itemPhotosSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Photos'**
+  String get itemPhotosSection;
+
+  /// No description provided for @noItemPhotosYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No item photos yet'**
+  String get noItemPhotosYet;
+
+  /// No description provided for @addItemPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item Photo'**
+  String get addItemPhoto;
+
+  /// No description provided for @changeItemPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Item Photo'**
+  String get changeItemPhoto;
+
+  /// No description provided for @primaryPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Photo'**
+  String get primaryPhoto;
+
+  /// No description provided for @itemPhotosQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 photo queued} other {{count} photos queued}}'**
+  String itemPhotosQueued(int count);
+
+  /// No description provided for @saveItemToUploadMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the item to upload queued media.'**
+  String get saveItemToUploadMedia;
+
+  /// No description provided for @attachmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsTitle;
+
+  /// No description provided for @closeAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Attachments'**
+  String get closeAttachments;
+
+  /// No description provided for @attachmentsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Attachment from the item form or detail media actions.'**
+  String get attachmentsEmptyBody;
+
+  /// No description provided for @previewAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Attachment'**
+  String get previewAttachment;
+
+  /// No description provided for @downloadAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Attachment'**
+  String get downloadAttachment;
+
+  /// No description provided for @deleteAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Attachment'**
+  String get deleteAttachment;
+
+  /// No description provided for @itemFormLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading item form...'**
+  String get itemFormLoading;
+
+  /// No description provided for @itemFormLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load this item form.'**
+  String get itemFormLoadError;
+
+  /// No description provided for @itemFormTitleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Item'**
+  String get itemFormTitleCreate;
+
+  /// No description provided for @itemFormTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get itemFormTitleEdit;
+
+  /// No description provided for @saveItemChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Item Changes'**
+  String get saveItemChanges;
+
+  /// No description provided for @itemSaveFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The item could not be saved. Your changes are still here.'**
+  String get itemSaveFailure;
+
+  /// No description provided for @itemPartialMediaFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was saved, but some media still needs attention.'**
+  String get itemPartialMediaFailure;
+
+  /// No description provided for @itemNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Name'**
+  String get itemNameLabel;
+
+  /// No description provided for @itemFormLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get itemFormLocationLabel;
+
+  /// No description provided for @itemFormNoLocationSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No location selected'**
+  String get itemFormNoLocationSelected;
+
+  /// No description provided for @itemFormQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get itemFormQuantityLabel;
+
+  /// No description provided for @itemFormValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get itemFormValueLabel;
+
+  /// No description provided for @itemFormTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get itemFormTagsLabel;
+
+  /// No description provided for @itemFormNoTagsSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags selected'**
+  String get itemFormNoTagsSelected;
+
+  /// No description provided for @itemFormConditionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get itemFormConditionLabel;
+
+  /// No description provided for @itemFormDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get itemFormDescriptionLabel;
+
+  /// No description provided for @itemFormSerialNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial Number'**
+  String get itemFormSerialNumberLabel;
+
+  /// No description provided for @itemFormModelNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model Number'**
+  String get itemFormModelNumberLabel;
+
+  /// No description provided for @itemFormManufacturerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get itemFormManufacturerLabel;
+
+  /// No description provided for @itemFormTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Type'**
+  String get itemFormTypeLabel;
+
+  /// No description provided for @itemFormLowStockThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-Stock Threshold'**
+  String get itemFormLowStockThresholdLabel;
+
+  /// No description provided for @itemFormPurchaseFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase From'**
+  String get itemFormPurchaseFromLabel;
+
+  /// No description provided for @itemFormLifetimeWarrantyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Warranty'**
+  String get itemFormLifetimeWarrantyLabel;
+
+  /// No description provided for @itemFormWarrantyDetailsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty Details'**
+  String get itemFormWarrantyDetailsLabel;
+
+  /// No description provided for @itemFormInsuranceProviderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Provider'**
+  String get itemFormInsuranceProviderLabel;
+
+  /// No description provided for @itemFormPolicyNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Number'**
+  String get itemFormPolicyNumberLabel;
+
+  /// No description provided for @itemFormInsuranceValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Value'**
+  String get itemFormInsuranceValueLabel;
+
+  /// No description provided for @itemFormInsuranceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Notes'**
+  String get itemFormInsuranceNotesLabel;
+
+  /// No description provided for @itemFormCustomFieldEditingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom field editing will appear here.'**
+  String get itemFormCustomFieldEditingSoon;
+
+  /// No description provided for @itemFormNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get itemFormNotesLabel;
+
+  /// No description provided for @itemFormAttachmentsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments open from the detail media sheet.'**
+  String get itemFormAttachmentsHelp;
+
+  /// No description provided for @itemValidationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an item name before saving.'**
+  String get itemValidationNameRequired;
+
+  /// No description provided for @itemValidationLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location before saving this item.'**
+  String get itemValidationLocationRequired;
+
+  /// No description provided for @itemValidationQuantityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity before saving this item.'**
+  String get itemValidationQuantityRequired;
+
+  /// No description provided for @itemValidationValueRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value before saving this item.'**
+  String get itemValidationValueRequired;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No Results'**
+  String get noResults;
+
+  /// No description provided for @totalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No items} =1 {1 item} other {{count} items}}'**
+  String totalItems(int count);
+
+  /// No description provided for @totalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value: {value}'**
+  String totalValue(String value);
 }
 
 class _AppLocalizationsDelegate

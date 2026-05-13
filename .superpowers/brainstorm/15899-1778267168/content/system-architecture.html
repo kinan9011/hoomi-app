@@ -1,0 +1,128 @@
+<h2>System Architecture Overview</h2>
+<p class="subtitle">How all the pieces connect — from UI to server</p>
+
+<div class="mockup">
+  <div class="mockup-header">Hoomi Flutter App — System Architecture</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:12px;line-height:1.5;padding:20px">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+┌─────────────────────────────────────────────────────────────────────┐
+│                        PRESENTATION LAYER                          │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌─────────┐ │
+│  │Dashboard │ │ Items    │ │ Scanner  │ │Analytics │ │ Profile │ │
+│  │  Screen  │ │  Screen  │ │  Screen  │ │  Screen  │ │ Screen  │ │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬────┘ │
+│       │             │            │             │            │      │
+│  ┌────┴─────────────┴────────────┴─────────────┴────────────┴────┐ │
+│  │              AdaptiveShell (GoRouter)                          │ │
+│  │   Phone: BottomNav  │  Tablet: NavRail  │  Desktop: Sidebar   │ │
+│  └───────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│  Module Screens (via Drawer):                                       │
+│  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐          │
+│  │ Pantry │ │Shopping│ │Recipes │ │Printing│ │  Subs  │ ...      │
+│  └────────┘ └────────┘ └────────┘ └────────┘ └────────┘          │
+└─────────────────────────┬───────────────────────────────────────────┘
+                          │ Riverpod Providers
+┌─────────────────────────┴───────────────────────────────────────────┐
+│                          STATE LAYER                                │
+│  ┌────────────────┐  ┌──────────────────┐  ┌────────────────────┐  │
+│  │ Auth Provider   │  │ Feature Providers │  │ Module Providers   │  │
+│  │ (AuthNotifier)  │  │ (per feature)     │  │ (gated by tier)   │  │
+│  └───────┬────────┘  └────────┬──────────┘  └─────────┬─────────┘  │
+│          │                    │                        │            │
+│  ┌───────┴────────────────────┴────────────────────────┴─────────┐  │
+│  │                  Subscription Guard                            │  │
+│  │  Checks user tier → allows/blocks module access               │  │
+│  └───────────────────────────┬───────────────────────────────────┘  │
+└──────────────────────────────┼──────────────────────────────────────┘
+                               │
+┌──────────────────────────────┼──────────────────────────────────────┐
+│                          DATA LAYER                                 │
+│  ┌───────────────────┐  ┌────┴──────────────┐  ┌────────────────┐  │
+│  │  Hand-crafted      │  │  Local Cache       │  │  Secure Store  │  │
+│  │  Repositories      │  │  (Drift/Hive)      │  │  (tokens,keys) │  │
+│  │  ┌──────────────┐  │  │  ┌──────────────┐  │  │                │  │
+│  │  │ ItemsRepo    │  │  │  │ CacheManager │  │  │  flutter_      │  │
+│  │  │ LocationsRepo│  │  │  │ TTL-based    │  │  │  secure_       │  │
+│  │  │ DashboardRepo│  │  │  │ invalidation │  │  │  storage       │  │
+│  │  │ PaymentsRepo │  │  │  └──────────────┘  │  │                │  │
+│  │  │ ...per feature│  │  │                    │  │                │  │
+│  │  └──────────────┘  │  └────────────────────┘  └────────────────┘  │
+│  └─────────┬─────────┘                                              │
+└────────────┼────────────────────────────────────────────────────────┘
+             │ Dio HTTP Client
+┌────────────┼────────────────────────────────────────────────────────┐
+│            │           NETWORK LAYER                                │
+│  ┌─────────┴──────────────────────────────────────────────────────┐ │
+│  │  Dio Instance                                                   │ │
+│  │  ├─ AuthInterceptor (inject token, handle 401 refresh)         │ │
+│  │  ├─ ErrorInterceptor (map HTTP errors → typed exceptions)      │ │
+│  │  ├─ CacheInterceptor (read/write local cache)                  │ │
+│  │  └─ LogInterceptor (debug only)                                │ │
+│  └────────────────────────────────────────────────────────────────┘ │
+│                               │                                     │
+│  ┌────────────────────────────┴───────────────────────────────────┐ │
+│  │  Base URL resolver                                              │ │
+│  │  Cloud: http://localhost:7745  ←→  Self-hosted: user's URL    │ │
+│  └────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+             │
+             ▼
+    ┌─────────────────┐
+    │  Hoomi Backend   │
+    │  (Go/Chi/Ent)    │
+    │  REST API v1     │
+    └─────────────────┘
+</pre>
+  </div>
+</div>
+
+<div style="margin-top:24px">
+  <h3>Key Design Decisions</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px">
+    <div class="mockup">
+      <div class="mockup-header">Payment Flow</div>
+      <div class="mockup-body" style="font-family:monospace;font-size:11px;line-height:1.5">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+Mobile (iOS/Android):
+  Subscribe → StoreKit/Google Billing
+  Self-host → One-time purchase via store
+  Receipt → Backend validates → unlocks
+
+Desktop (Linux/Win/Mac):
+  Subscribe → Stripe Checkout (browser)
+  Self-host → Stripe one-time (browser)
+  Webhook → Backend validates → unlocks
+
+Both:
+  App checks /api/v1/users/self for tier
+  SubscriptionGuard gates module access
+</pre>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Server URL Resolution</div>
+      <div class="mockup-body" style="font-family:monospace;font-size:11px;line-height:1.5">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+App Launch:
+  1. Read stored server URL
+  2. Default: http://localhost:7745
+  3. Self-hoster: custom URL (unlocked
+     after one-time purchase verified)
+
+Settings → Server URL:
+  - Locked behind self-hoster purchase
+  - Validate URL before saving (health check)
+  - Clear all cached data on URL change
+  - Re-authenticate on new server
+
+E2EE-ready:
+  - Repos accept encrypted payloads
+  - Model layer can wrap/unwrap later
+  - Key management interface defined
+    (implementation deferred)
+</pre>
+      </div>
+    </div>
+  </div>
+</div>

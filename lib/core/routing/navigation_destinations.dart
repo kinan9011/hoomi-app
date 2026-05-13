@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/app_localizations.dart';
+
+enum HoomiDestinationSection { primary, pinnedModules, allModules, footer }
+
+class HoomiNavigationDestination {
+  const HoomiNavigationDestination({
+    required this.id,
+    required this.route,
+    required this.icon,
+    required this.section,
+    required this.labelBuilder,
+    this.placeholderTitleBuilder,
+    this.placeholderBodyBuilder,
+  });
+
+  final String id;
+  final String route;
+  final IconData icon;
+  final HoomiDestinationSection section;
+  final String Function(AppLocalizations l10n) labelBuilder;
+  final String Function(AppLocalizations l10n)? placeholderTitleBuilder;
+  final String Function(AppLocalizations l10n)? placeholderBodyBuilder;
+}
+
+const signOutRoute = 'sign-out';
+
+const primaryDestinations = <HoomiNavigationDestination>[
+  HoomiNavigationDestination(
+    id: 'dashboard',
+    route: '/dashboard',
+    icon: Icons.dashboard_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _dashboardLabel,
+    placeholderTitleBuilder: _dashboardPlaceholderTitle,
+    placeholderBodyBuilder: _dashboardPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'items',
+    route: '/items',
+    icon: Icons.inventory_2_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _itemsLabel,
+    placeholderTitleBuilder: _itemsPlaceholderTitle,
+    placeholderBodyBuilder: _itemsPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'scan',
+    route: '/scan',
+    icon: Icons.qr_code_scanner_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _scanLabel,
+    placeholderTitleBuilder: _scannerPlaceholderTitle,
+    placeholderBodyBuilder: _scannerPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'analytics',
+    route: '/analytics',
+    icon: Icons.analytics_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _analyticsLabel,
+    placeholderTitleBuilder: _analyticsPlaceholderTitle,
+    placeholderBodyBuilder: _analyticsPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'profile',
+    route: '/profile',
+    icon: Icons.person_outline,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _profileLabel,
+    placeholderTitleBuilder: _profilePlaceholderTitle,
+    placeholderBodyBuilder: _profilePlaceholderBody,
+  ),
+];
+
+const pinnedModuleDestinations = <HoomiNavigationDestination>[
+  HoomiNavigationDestination(
+    id: 'inventory',
+    route: '/items',
+    icon: Icons.inventory_2_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _inventoryModuleLabel,
+  ),
+  HoomiNavigationDestination(
+    id: 'locations',
+    route: '/locations',
+    icon: Icons.account_tree_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _locationsModuleLabel,
+  ),
+  HoomiNavigationDestination(
+    id: 'pantry',
+    route: '/pantry',
+    icon: Icons.kitchen_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _pantryModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'shopping',
+    route: '/shopping',
+    icon: Icons.shopping_cart_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _shoppingModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'recipes',
+    route: '/recipes',
+    icon: Icons.menu_book_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _recipesModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+];
+
+const allModuleDestinations = <HoomiNavigationDestination>[
+  HoomiNavigationDestination(
+    id: 'threeDPrinting',
+    route: '/3d-printing',
+    icon: Icons.precision_manufacturing_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _threeDPrintingModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'subscriptions',
+    route: '/subscriptions',
+    icon: Icons.receipt_long_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _subscriptionsModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'chores',
+    route: '/chores',
+    icon: Icons.checklist_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _choresModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'equipment',
+    route: '/equipment',
+    icon: Icons.handyman_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _equipmentModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'backups',
+    route: '/backups',
+    icon: Icons.backup_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _backupsModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'notifications',
+    route: '/notifications',
+    icon: Icons.notifications_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _notificationsModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'collections',
+    route: '/collections',
+    icon: Icons.collections_bookmark_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _collectionsModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+  ),
+];
+
+const footerDestinations = <HoomiNavigationDestination>[
+  HoomiNavigationDestination(
+    id: 'settings',
+    route: '/settings',
+    icon: Icons.settings_outlined,
+    section: HoomiDestinationSection.footer,
+    labelBuilder: _settingsLabel,
+    placeholderTitleBuilder: _settingsPlaceholderTitle,
+    placeholderBodyBuilder: _settingsPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'signOut',
+    route: signOutRoute,
+    icon: Icons.logout_outlined,
+    section: HoomiDestinationSection.footer,
+    labelBuilder: _signOutLabel,
+  ),
+];
+
+const moduleDestinations = <HoomiNavigationDestination>[
+  ...pinnedModuleDestinations,
+  ...allModuleDestinations,
+];
+
+const allNavigationDestinations = <HoomiNavigationDestination>[
+  ...primaryDestinations,
+  ...pinnedModuleDestinations,
+  ...allModuleDestinations,
+  ...footerDestinations,
+];
+
+HoomiNavigationDestination? destinationByRoute(String route) {
+  for (final destination in allNavigationDestinations) {
+    if (destination.route == route) {
+      return destination;
+    }
+  }
+  return null;
+}
+
+String _dashboardLabel(AppLocalizations l10n) => l10n.dashboard;
+String _itemsLabel(AppLocalizations l10n) => l10n.items;
+String _scanLabel(AppLocalizations l10n) => l10n.scan;
+String _analyticsLabel(AppLocalizations l10n) => l10n.analytics;
+String _profileLabel(AppLocalizations l10n) => l10n.profile;
+String _settingsLabel(AppLocalizations l10n) => l10n.settings;
+String _signOutLabel(AppLocalizations l10n) => l10n.signOut;
+String _dashboardPlaceholderTitle(AppLocalizations l10n) =>
+    l10n.dashboardPlaceholderTitle;
+String _dashboardPlaceholderBody(AppLocalizations l10n) =>
+    l10n.dashboardPlaceholderBody;
+String _itemsPlaceholderTitle(AppLocalizations l10n) =>
+    l10n.itemsPlaceholderTitle;
+String _itemsPlaceholderBody(AppLocalizations l10n) =>
+    l10n.itemsPlaceholderBody;
+String _scannerPlaceholderTitle(AppLocalizations l10n) =>
+    l10n.scannerPlaceholderTitle;
+String _scannerPlaceholderBody(AppLocalizations l10n) =>
+    l10n.scannerPlaceholderBody;
+String _analyticsPlaceholderTitle(AppLocalizations l10n) =>
+    l10n.analyticsPlaceholderTitle;
+String _analyticsPlaceholderBody(AppLocalizations l10n) =>
+    l10n.analyticsPlaceholderBody;
+String _profilePlaceholderTitle(AppLocalizations l10n) =>
+    l10n.profilePlaceholderTitle;
+String _profilePlaceholderBody(AppLocalizations l10n) =>
+    l10n.profilePlaceholderBody;
+String _settingsPlaceholderTitle(AppLocalizations l10n) =>
+    l10n.settingsPlaceholderTitle;
+String _settingsPlaceholderBody(AppLocalizations l10n) =>
+    l10n.settingsPlaceholderBody;
+String _modulePlaceholderTitle(AppLocalizations l10n) =>
+    l10n.modulePlaceholderTitle;
+String _modulePlaceholderBody(AppLocalizations l10n) =>
+    l10n.modulePlaceholderBody;
+String _inventoryModuleLabel(AppLocalizations l10n) => l10n.inventoryModule;
+String _locationsModuleLabel(AppLocalizations l10n) => l10n.locationsModule;
+String _pantryModuleLabel(AppLocalizations l10n) => l10n.pantryModule;
+String _shoppingModuleLabel(AppLocalizations l10n) => l10n.shoppingModule;
+String _recipesModuleLabel(AppLocalizations l10n) => l10n.recipesModule;
+String _threeDPrintingModuleLabel(AppLocalizations l10n) =>
+    l10n.threeDPrintingModule;
+String _subscriptionsModuleLabel(AppLocalizations l10n) =>
+    l10n.subscriptionsModule;
+String _choresModuleLabel(AppLocalizations l10n) => l10n.choresModule;
+String _equipmentModuleLabel(AppLocalizations l10n) => l10n.equipmentModule;
+String _backupsModuleLabel(AppLocalizations l10n) => l10n.backupsModule;
+String _notificationsModuleLabel(AppLocalizations l10n) =>
+    l10n.notificationsModule;
+String _collectionsModuleLabel(AppLocalizations l10n) => l10n.collectionsModule;

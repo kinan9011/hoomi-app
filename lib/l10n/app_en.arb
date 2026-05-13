@@ -4,40 +4,436 @@
   "@appTitle": {
     "description": "The title of the application"
   },
-  "loading": "Loading content...",
-  "@loading": {
-    "description": "Generic loading message"
+  "setupCompleteTitle": "Hoomi is ready",
+  "setupCompleteBody": "The app foundation is set up. Inventory features will appear as they are added.",
+  "setupStatusAction": "Check Setup Status",
+  "settingUpHoomi": "Setting up Hoomi...",
+  "emptyInventoryScreensTitle": "No inventory screens yet",
+  "emptyInventoryScreensBody": "The foundation is ready. Feature screens will appear in the next phases.",
+  "setupScreenError": "Hoomi could not load the setup screen. Try again.",
+  "tryLoadingAgain": "Try Loading Again",
+  "signIn": "Sign In",
+  "signUp": "Sign Up",
+  "email": "Email",
+  "password": "Password",
+  "forgotPassword": "Forgot Password?",
+  "keepMeSignedIn": "Keep me signed in",
+  "serverUrl": "Server URL",
+  "serverUrlHelper": "Use your Hoomi cloud or self-hosted server URL.",
+  "checkServerConnection": "Check Server Connection",
+  "connectionChecking": "Checking server connection...",
+  "connected": "Connected",
+  "serverNotReachable": "Server Not Reachable",
+  "invalidServerUrlError": "Enter a valid server URL starting with http:// or https://.",
+  "insecureHttpWarning": "This server uses HTTP. Use it only for local or trusted development servers.",
+  "noAccount": "Don't have an account?",
+  "alreadyHaveAccount": "Already have an account?",
+  "twoFactorTitle": "Two-Factor Verification",
+  "twoFactorSubtitle": "Enter the 6-digit code from your authenticator app.",
+  "verifyCode": "Verify Code",
+  "showPassword": "Show Password",
+  "hidePassword": "Hide Password",
+  "resetPassword": "Reset Password",
+  "signInToHoomi": "Sign In to Hoomi",
+  "newToHoomi": "New to Hoomi?",
+  "createAccount": "Create Account",
+  "signingIn": "Signing in...",
+  "loginHeading": "Welcome back",
+  "loginBody": "Sign in to your Hoomi server. Your data stays where you host it.",
+  "loginBackendError": "Hoomi could not sign you in. Check your details and try again.",
+  "registerHeading": "Create your Hoomi account",
+  "registerBody": "Set up access to your home inventory server.",
+  "nameLabel": "Name",
+  "groupTokenLabel": "Group Token",
+  "groupTokenHelper": "Optional invitation token from your household.",
+  "createAccountCta": "Create Account",
+  "registerLoading": "Creating account...",
+  "registerSuccess": "Account created. Sign in to continue.",
+  "registerBackendError": "Hoomi could not create the account. Review the highlighted fields and try again.",
+  "alreadyHaveAccountPrompt": "Already have an account?",
+  "signInInstead": "Sign In Instead",
+  "twoFactorCodeLabel": "Authentication Code",
+  "useRecoveryCode": "Use Recovery Code",
+  "useAuthenticatorCode": "Use Authenticator Code",
+  "recoveryCodeLabel": "Recovery Code",
+  "verifyLoginCode": "Verify Login Code",
+  "twoFactorLoading": "Verifying code...",
+  "twoFactorBackendError": "Hoomi could not verify that code. Check it and try again.",
+  "sessionLoading": "Checking your Hoomi session...",
+  "authenticatedHeading": "You're signed in",
+  "authenticatedBody": "Your Hoomi account is connected. Inventory screens will arrive in the next phase.",
+  "signOutOfHoomi": "Sign Out of Hoomi",
+  "dashboard": "Dashboard",
+  "items": "Items",
+  "scan": "Scan",
+  "analytics": "Analytics",
+  "profile": "Profile",
+  "settings": "Settings",
+  "signOut": "Sign Out",
+  "openModuleDrawer": "Open Module Drawer",
+  "pinnedModules": "Pinned Modules",
+  "allModules": "All Modules",
+  "comingSoon": "Coming Soon",
+  "returnToDashboard": "Return to Dashboard",
+  "routeOpenError": "Hoomi could not open that route right now.",
+  "featureComingNext": "Feature Coming Next",
+  "dashboardPlaceholderTitle": "Dashboard Coming Next",
+  "dashboardPlaceholderBody": "Your home inventory overview will appear here after the dashboard phase.",
+  "dashboardTitle": "Dashboard",
+  "dashboardWelcomeBack": "Welcome back",
+  "dashboardGreetingWithUser": "Good morning, {firstName}",
+  "@dashboardGreetingWithUser": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
   },
+  "dashboardGreetingWithoutUser": "Good morning",
+  "dashboardHomeInventory": "Home inventory",
+  "dashboardHomePulse": "Home Pulse",
+  "dashboardInsuredValue": "insured value",
+  "dashboardRefresh": "Refresh Dashboard",
+  "dashboardRefreshing": "Refreshing dashboard data",
+  "dashboardInventorySnapshot": "Inventory Snapshot",
+  "dashboardTotalItems": "Total Items",
+  "dashboardTotalValue": "Total Value",
+  "dashboardLocations": "Locations",
+  "dashboardMaintenanceDue": "Maintenance Due",
+  "dashboardRecentItems": "Recent Items",
+  "dashboardRecentEmptyTitle": "No recent inventory yet",
+  "dashboardRecentEmptyBody": "New inventory items will appear here after they are added.",
+  "dashboardRecentError": "Recent items could not load. Try refreshing this section.",
+  "dashboardRecentRetry": "Reload Recent Items",
+  "dashboardMaintenanceEmptyTitle": "No maintenance due",
+  "dashboardMaintenanceEmptyBody": "Items with upcoming maintenance will appear here when they need attention.",
+  "dashboardMaintenanceError": "Maintenance alerts could not load. Try refreshing this section.",
+  "dashboardMaintenanceRetry": "Reload Maintenance Alerts",
+  "dashboardStatsError": "Inventory stats could not load. Try refreshing the dashboard.",
+  "dashboardStatsRetry": "Reload Dashboard Stats",
+  "dashboardLoading": "Loading your dashboard...",
+  "dashboardError": "Hoomi could not load your dashboard. Check the connection and try again.",
+  "dashboardRetry": "Reload Dashboard",
+  "dashboardComingSoon": "Coming Soon",
+  "itemsPlaceholderTitle": "Items Coming Next",
+  "itemsPlaceholderBody": "Search, filters, and inventory lists will appear here after the items phase.",
+  "itemsInventoryTitle": "Inventory",
+  "itemsLoading": "Loading your inventory...",
+  "itemsRefreshing": "Refreshing inventory",
+  "itemsError": "Hoomi could not load your inventory. Check the connection and try again.",
+  "itemsRetry": "Reload Inventory",
+  "itemsQueryError": "Inventory results could not refresh. The current results are still available.",
+  "itemsSearchHint": "Search items, tags, locations",
+  "itemsClearSearch": "Clear Item Search",
+  "itemsFilterTooltip": "Open Item Filters",
+  "itemsSortTooltip": "Sort Inventory Results",
+  "itemsFilterTitle": "Apply Item Filters",
+  "itemsLocationIdsLabel": "Locations",
+  "itemsTagIdsLabel": "Tags",
+  "itemsIncludeArchived": "Include Archived Items",
+  "itemsPhotoFilterLabel": "Has Photos",
+  "itemsPhotoFilterAny": "Any",
+  "itemsHasPhotos": "Has Photos",
+  "itemsWithoutPhotos": "Without Photos",
+  "itemsPerPageLabel": "Items Per Page",
+  "itemsApplyFilters": "Apply Item Filters",
+  "itemsAddFilterValue": "Add",
+  "itemsInvalidId": "Enter a valid ID before adding this filter.",
+  "itemsClearAllFilters": "Clear All",
+  "itemsLocationChipPrefix": "Location",
+  "itemsTagChipPrefix": "Tag",
+  "itemsSortNewest": "Newest Items",
+  "itemsSortUpdated": "Recently Updated",
+  "itemsSortName": "Name",
+  "itemsSortValueHigh": "Value: High to Low",
+  "itemsSortValueLow": "Value: Low to High",
+  "itemsNoResultsTitle": "No matching inventory items",
+  "itemsNoResultsBody": "Try changing the search, filters, or sorting to see more inventory.",
+  "itemsEmptyTitle": "No inventory yet",
+  "itemsEmptyBody": "Inventory items will appear here after they are added.",
+  "itemsNoLocation": "No location",
+  "itemsNoLocations": "No locations selected",
+  "itemsNoValue": "No value",
+  "itemsNoTags": "No tags",
+  "itemsTaxonomyFiltersUpdated": "Some saved taxonomy filters were removed because they no longer exist.",
+  "itemsQuantityFieldLabel": "Quantity",
+  "itemsQuantityFieldHelper": "Set Custom Field only supports quantity in Phase 5.",
+  "itemsQuantityValue": "Quantity: {count}",
+  "@itemsQuantityValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsShownCount": "{shownCount} of {totalCount} items shown",
+  "@itemsShownCount": {
+    "placeholders": {
+      "shownCount": {
+        "type": "int"
+      },
+      "totalCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsLoadMore": "Load More Items",
+  "itemsLoadingMore": "Loading more inventory items...",
+  "itemsAppendError": "More inventory items could not load. The current results are still available.",
+  "itemsRetryLoadMore": "Retry Loading More Items",
+  "itemsAllShown": "All matching inventory items are shown",
+  "itemsSelectedCount": "{count, plural, =0 {No items selected} =1 {1 item selected} other {{count} items selected}}",
+  "@itemsSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsClearSelection": "Clear Item Selection",
+  "itemsBulkChooseAction": "Choose Bulk Edit Action",
+  "itemsBulkActionTitle": "Bulk Edit Items",
+  "itemsBulkSetLocation": "Set Item Location",
+  "itemsBulkAddTags": "Add Tags to Items",
+  "itemsBulkRemoveTags": "Remove Tags from Items",
+  "itemsBulkSetField": "Set Custom Field",
+  "itemsBulkApply": "Apply Bulk Edit",
+  "itemsBulkSubmitting": "Applying bulk edit...",
+  "itemsBulkFailure": "Bulk edit could not be completed.",
+  "itemsBulkSuccess": "{updatedCount, plural, =0 {No items were updated} =1 {1 item updated successfully} other {{updatedCount} items updated successfully}}",
+  "@itemsBulkSuccess": {
+    "placeholders": {
+      "updatedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsBulkPartialSuccess": "{updatedCount, plural, =0 {Bulk edit completed with errors} =1 {1 item updated with some errors} other {{updatedCount} items updated with some errors}}",
+  "@itemsBulkPartialSuccess": {
+    "placeholders": {
+      "updatedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsPerPageValue": "{count} per page",
+  "@itemsPerPageValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerPlaceholderTitle": "Scanner Coming Next",
+  "scannerPlaceholderBody": "Barcode and QR scanning will appear here after the scanner phase.",
+  "analyticsPlaceholderTitle": "Analytics Coming Next",
+  "analyticsPlaceholderBody": "Charts and inventory insights will appear here after the analytics work is ready.",
+  "profilePlaceholderTitle": "Profile Coming Next",
+  "profilePlaceholderBody": "Profile details and account controls will appear here after the profile phase.",
+  "settingsPlaceholderTitle": "Settings Coming Next",
+  "settingsPlaceholderBody": "App settings and account preferences will appear here after the settings phase.",
+  "modulePlaceholderTitle": "Module Coming Next",
+  "modulePlaceholderBody": "This module route is ready now. Its full workflow will arrive in a later phase.",
+  "inventoryModule": "Inventory",
+  "locationsModule": "Locations",
+  "pantryModule": "Pantry",
+  "shoppingModule": "Shopping",
+  "recipesModule": "Recipes",
+  "threeDPrintingModule": "3D Printing",
+  "subscriptionsModule": "Subscriptions",
+  "choresModule": "Chores",
+  "equipmentModule": "Equipment",
+  "backupsModule": "Backups",
+  "notificationsModule": "Notifications",
+  "collectionsModule": "Collections",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
   "retry": "Retry",
-  "@retry": {
-    "description": "Retry button label"
+  "dismiss": "Dismiss",
+  "itemDetailLoading": "Loading item details...",
+  "itemDetailNotFoundTitle": "Item not found",
+  "itemDetailNotFoundBody": "This item is no longer available.",
+  "itemBackToInventory": "Back to Inventory",
+  "itemDetailLoadError": "Hoomi could not load this item.",
+  "itemDetailRetry": "Reload Item Details",
+  "itemDetailStaleWarning": "Item details may be out of date. Pull to refresh again.",
+  "itemMediaMutationFailure": "Media changes failed. The saved item details are still visible.",
+  "itemShareTooltip": "Share Item",
+  "itemEditTooltip": "Edit Item",
+  "itemDeleteTooltip": "Delete Item",
+  "itemQuantityChip": "Qty {count}",
+  "@itemQuantityChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-  "loginAgain": "Log in again",
-  "@loginAgain": {
-    "description": "Login again button label"
+  "itemDetailsNoValue": "No value",
+  "itemDetailsNoLocation": "No location",
+  "itemAssetId": "Asset ID: {assetId}",
+  "@itemAssetId": {
+    "placeholders": {
+      "assetId": {
+        "type": "String"
+      }
+    }
   },
-  "nothingHereYet": "Nothing here yet",
-  "@nothingHereYet": {
-    "description": "Empty state heading"
+  "itemLocationSection": "Item Location",
+  "itemInformationSection": "Item Information",
+  "itemSerialLabel": "Serial: {value}",
+  "@itemSerialLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
-  "getStartedBody": "Get started by adding your first item.",
-  "@getStartedBody": {
-    "description": "Empty state body"
+  "itemModelLabel": "Model: {value}",
+  "@itemModelLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
-  "networkError": "No internet connection. Check your network and try again.",
-  "@networkError": {
-    "description": "Network error message"
+  "itemManufacturerLabel": "Manufacturer: {value}",
+  "@itemManufacturerLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
-  "sessionExpired": "Your session expired. Please log in again.",
-  "@sessionExpired": {
-    "description": "Auth error message"
+  "purchaseSection": "Purchase",
+  "warrantySection": "Warranty",
+  "insuranceSection": "Insurance",
+  "customFieldsSection": "Custom Fields",
+  "notesAttachmentsSection": "Notes & Attachments",
+  "itemValueLabel": "Value: {value}",
+  "@itemValueLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
-  "serverError": "Something went wrong on our end. Please try again shortly.",
-  "@serverError": {
-    "description": "Server error message"
+  "itemPurchaseFromLabel": "From: {value}",
+  "@itemPurchaseFromLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
-  "validationError": "Check your input and try again.",
-  "@validationError": {
-    "description": "Validation error message"
+  "itemInsuranceProviderLabel": "Provider: {value}",
+  "@itemInsuranceProviderLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemInsuranceCoverageLabel": "Coverage: {value}",
+  "@itemInsuranceCoverageLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noCustomFields": "No custom fields",
+  "noAttachments": "No attachments",
+  "maintenanceHistoryTitle": "Maintenance History",
+  "noMaintenanceHistoryTitle": "No maintenance history yet",
+  "noMaintenanceHistoryBody": "Maintenance records for this item will appear here.",
+  "noDate": "No date",
+  "deleteItemTitle": "Delete {itemName}",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItemBody": "Delete this item from your inventory? This action cannot be undone.",
+  "deleteItemAction": "Delete Item",
+  "itemPhotosSection": "Item Photos",
+  "noItemPhotosYet": "No item photos yet",
+  "addItemPhoto": "Add Item Photo",
+  "changeItemPhoto": "Change Item Photo",
+  "primaryPhoto": "Primary Photo",
+  "itemPhotosQueued": "{count, plural, =1 {1 photo queued} other {{count} photos queued}}",
+  "@itemPhotosQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveItemToUploadMedia": "Save the item to upload queued media.",
+  "attachmentsTitle": "Attachments",
+  "closeAttachments": "Close Attachments",
+  "attachmentsEmptyBody": "Add Attachment from the item form or detail media actions.",
+  "previewAttachment": "Preview Attachment",
+  "downloadAttachment": "Download Attachment",
+  "deleteAttachment": "Delete Attachment",
+  "itemFormLoading": "Loading item form...",
+  "itemFormLoadError": "Hoomi could not load this item form.",
+  "itemFormTitleCreate": "Create Item",
+  "itemFormTitleEdit": "Edit Item",
+  "saveItemChanges": "Save Item Changes",
+  "itemSaveFailure": "The item could not be saved. Your changes are still here.",
+  "itemPartialMediaFailure": "The item was saved, but some media still needs attention.",
+  "itemNameLabel": "Item Name",
+  "itemFormLocationLabel": "Location",
+  "itemFormNoLocationSelected": "No location selected",
+  "itemFormQuantityLabel": "Quantity",
+  "itemFormValueLabel": "Value",
+  "itemFormTagsLabel": "Tags",
+  "itemFormNoTagsSelected": "No tags selected",
+  "itemFormConditionLabel": "Condition",
+  "itemFormDescriptionLabel": "Description",
+  "itemFormSerialNumberLabel": "Serial Number",
+  "itemFormModelNumberLabel": "Model Number",
+  "itemFormManufacturerLabel": "Manufacturer",
+  "itemFormTypeLabel": "Item Type",
+  "itemFormLowStockThresholdLabel": "Low-Stock Threshold",
+  "itemFormPurchaseFromLabel": "Purchase From",
+  "itemFormLifetimeWarrantyLabel": "Lifetime Warranty",
+  "itemFormWarrantyDetailsLabel": "Warranty Details",
+  "itemFormInsuranceProviderLabel": "Insurance Provider",
+  "itemFormPolicyNumberLabel": "Policy Number",
+  "itemFormInsuranceValueLabel": "Insurance Value",
+  "itemFormInsuranceNotesLabel": "Insurance Notes",
+  "itemFormCustomFieldEditingSoon": "Custom field editing will appear here.",
+  "itemFormNotesLabel": "Notes",
+  "itemFormAttachmentsHelp": "Attachments open from the detail media sheet.",
+  "itemValidationNameRequired": "Enter an item name before saving.",
+  "itemValidationLocationRequired": "Choose a location before saving this item.",
+  "itemValidationQuantityRequired": "Enter a quantity before saving this item.",
+  "itemValidationValueRequired": "Enter a value before saving this item.",
+  "edit": "Edit",
+  "search": "Search",
+  "filter": "Filter",
+  "sort": "Sort",
+  "all": "All",
+  "noResults": "No Results",
+  "totalItems": "{count, plural, =0 {No items} =1 {1 item} other {{count} items}}",
+  "@totalItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalValue": "Total value: {value}",
+  "@totalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

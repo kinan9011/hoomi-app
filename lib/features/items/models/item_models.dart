@@ -1,0 +1,536 @@
+// ignore_for_file: invalid_annotation_target
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'item_models.freezed.dart';
+part 'item_models.g.dart';
+
+@freezed
+class ItemLocationSummary with _$ItemLocationSummary {
+  const factory ItemLocationSummary({
+    required String id,
+    required String name,
+  }) = _ItemLocationSummary;
+
+  factory ItemLocationSummary.fromJson(Map<String, dynamic> json) =>
+      _$ItemLocationSummaryFromJson(json);
+}
+
+@freezed
+class ItemTagSummary with _$ItemTagSummary {
+  const factory ItemTagSummary({
+    required String id,
+    required String name,
+    String? color,
+  }) = _ItemTagSummary;
+
+  factory ItemTagSummary.fromJson(Map<String, dynamic> json) =>
+      _$ItemTagSummaryFromJson(json);
+}
+
+@freezed
+class ItemSummary with _$ItemSummary {
+  const factory ItemSummary({
+    required String id,
+    required String assetId,
+    required String name,
+    String? description,
+    required int quantity,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    @Default(false) bool archived,
+    String? itemType,
+    String? condition,
+    @Default(0) int lowStockThreshold,
+    ItemLocationSummary? location,
+    @Default(<ItemTagSummary>[]) List<ItemTagSummary> tags,
+    String? imageId,
+    @JsonKey(name: 'thumbnailId') String? thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+  }) = _ItemSummary;
+
+  factory ItemSummary.fromJson(Map<String, dynamic> json) =>
+      _$ItemSummaryFromJson(json);
+}
+
+@freezed
+class ItemCustomField with _$ItemCustomField {
+  const factory ItemCustomField({
+    String? id,
+    required String type,
+    required String name,
+    @Default('') String textValue,
+    @Default(0) int numberValue,
+    @Default(false) bool booleanValue,
+  }) = _ItemCustomField;
+
+  factory ItemCustomField.fromJson(Map<String, dynamic> json) =>
+      _$ItemCustomFieldFromJson(json);
+}
+
+@freezed
+class ItemAttachmentThumbnail with _$ItemAttachmentThumbnail {
+  const factory ItemAttachmentThumbnail({
+    required String id,
+    required String path,
+    String? title,
+    String? mimeType,
+  }) = _ItemAttachmentThumbnail;
+
+  factory ItemAttachmentThumbnail.fromJson(Map<String, dynamic> json) =>
+      _$ItemAttachmentThumbnailFromJson(json);
+}
+
+@freezed
+class ItemAttachment with _$ItemAttachment {
+  const ItemAttachment._();
+
+  const factory ItemAttachment({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required String type,
+    @Default(false) bool primary,
+    required String path,
+    required String title,
+    String? mimeType,
+    ItemAttachmentThumbnail? thumbnail,
+  }) = _ItemAttachment;
+
+  factory ItemAttachment.fromJson(Map<String, dynamic> json) =>
+      _$ItemAttachmentFromJson(json);
+
+  bool get isPhoto => type == 'photo';
+}
+
+@freezed
+class ItemDetail with _$ItemDetail {
+  const ItemDetail._();
+
+  const factory ItemDetail({
+    required String id,
+    required String assetId,
+    required String name,
+    String? description,
+    required int quantity,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseTime,
+    String? purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    @Default(false) bool insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceEndDate,
+    String? insuranceNotes,
+    @Default(false) bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+    String? warrantyDetails,
+    String? serialNumber,
+    String? modelNumber,
+    String? manufacturer,
+    String? itemType,
+    String? condition,
+    @Default(0) int lowStockThreshold,
+    String? notes,
+    ItemLocationSummary? location,
+    @Default(<ItemTagSummary>[]) List<ItemTagSummary> tags,
+    ItemSummary? parent,
+    @Default(<ItemAttachment>[]) List<ItemAttachment> attachments,
+    @Default(<ItemCustomField>[]) List<ItemCustomField> fields,
+    @Default(false) bool archived,
+    @Default(false) bool syncChildItemsLocations,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? soldTime,
+    String? soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    String? soldNotes,
+  }) = _ItemDetail;
+
+  factory ItemDetail.fromJson(Map<String, dynamic> json) =>
+      _$ItemDetailFromJson(json);
+
+  List<ItemAttachment> get photos =>
+      attachments.where((attachment) => attachment.isPhoto).toList(growable: false);
+
+  List<ItemAttachment> get nonPhotoAttachments => attachments
+      .where((attachment) => !attachment.isPhoto)
+      .toList(growable: false);
+
+  ItemAttachment? get primaryPhoto {
+    for (final attachment in photos) {
+      if (attachment.primary) {
+        return attachment;
+      }
+    }
+    return photos.isEmpty ? null : photos.first;
+  }
+}
+
+@freezed
+class ItemsPage with _$ItemsPage {
+  const factory ItemsPage({
+    required int page,
+    required int pageSize,
+    required int total,
+    required List<ItemSummary> items,
+  }) = _ItemsPage;
+
+  factory ItemsPage.fromJson(Map<String, dynamic> json) =>
+      _$ItemsPageFromJson(json);
+}
+
+enum ItemsSort { newest, updated, name, valueHigh, valueLow }
+
+extension ItemsSortX on ItemsSort {
+  String? get backendOrderBy => switch (this) {
+    ItemsSort.newest => 'createdAt',
+    ItemsSort.updated => 'updatedAt',
+    ItemsSort.name || ItemsSort.valueHigh || ItemsSort.valueLow => null,
+  };
+}
+
+enum PhotoFilter { any, withPhoto, withoutPhoto }
+
+@freezed
+class ItemsQuery with _$ItemsQuery {
+  const ItemsQuery._();
+
+  const factory ItemsQuery({
+    @Default('') String search,
+    @Default(<String>[]) List<String> locationIds,
+    @Default(<String>[]) List<String> tagIds,
+    @Default(false) bool includeArchived,
+    @Default(PhotoFilter.any) PhotoFilter photoFilter,
+    @Default(ItemsSort.newest) ItemsSort sort,
+    @Default(1) int page,
+    @Default(25) int pageSize,
+  }) = _ItemsQuery;
+
+  Map<String, dynamic> toQueryParameters() {
+    final query = <String, dynamic>{'page': page, 'pageSize': pageSize};
+
+    final trimmedSearch = search.trim();
+    if (trimmedSearch.isNotEmpty) {
+      query['q'] = trimmedSearch;
+    }
+    if (locationIds.isNotEmpty) {
+      query['locations'] = locationIds;
+    }
+    if (tagIds.isNotEmpty) {
+      query['tags'] = tagIds;
+    }
+    if (includeArchived) {
+      query['includeArchived'] = true;
+    }
+
+    switch (photoFilter) {
+      case PhotoFilter.any:
+        break;
+      case PhotoFilter.withPhoto:
+        query['onlyWithPhoto'] = true;
+      case PhotoFilter.withoutPhoto:
+        query['onlyWithoutPhoto'] = true;
+    }
+
+    final orderBy = sort.backendOrderBy;
+    if (orderBy != null) {
+      query['orderBy'] = orderBy;
+    }
+
+    return query;
+  }
+}
+
+enum BulkEditAction {
+  @JsonValue('set_location')
+  setLocation,
+  @JsonValue('add_tags')
+  addTags,
+  @JsonValue('remove_tags')
+  removeTags,
+  @JsonValue('set_field')
+  setField,
+}
+
+@freezed
+class BulkEditRequest with _$BulkEditRequest {
+  const factory BulkEditRequest({
+    required List<String> itemIds,
+    required BulkEditAction action,
+    required String value,
+  }) = _BulkEditRequest;
+
+  factory BulkEditRequest.fromJson(Map<String, dynamic> json) =>
+      _$BulkEditRequestFromJson(json);
+}
+
+@freezed
+class BulkEditResult with _$BulkEditResult {
+  const factory BulkEditResult({
+    @Default(0) int updated,
+    @Default(<String>[]) List<String> errors,
+  }) = _BulkEditResult;
+
+  factory BulkEditResult.fromJson(Map<String, dynamic> json) =>
+      _$BulkEditResultFromJson(json);
+}
+
+enum ItemPathEntryType {
+  @JsonValue('location')
+  location,
+  @JsonValue('item')
+  item,
+}
+
+@freezed
+class ItemPathEntry with _$ItemPathEntry {
+  const factory ItemPathEntry({
+    required ItemPathEntryType type,
+    required String id,
+    required String name,
+  }) = _ItemPathEntry;
+
+  factory ItemPathEntry.fromJson(Map<String, dynamic> json) =>
+      _$ItemPathEntryFromJson(json);
+}
+
+@freezed
+class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
+  const factory MaintenanceEntrySummary({
+    required String id,
+    required String itemId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? completedDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? scheduledDate,
+    required String name,
+    String? description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
+    @Default(0) int recurringIntervalDays,
+    String? itemName,
+    String? itemID,
+  }) = _MaintenanceEntrySummary;
+
+  factory MaintenanceEntrySummary.fromJson(Map<String, dynamic> json) =>
+      _$MaintenanceEntrySummaryFromJson(json);
+}
+
+@freezed
+class ItemCreateRequest with _$ItemCreateRequest {
+  const factory ItemCreateRequest({
+    @JsonKey(includeIfNull: false) String? parentId,
+    required String name,
+    @Default(1) int quantity,
+    @Default('') String description,
+    required String locationId,
+    @Default(<String>[]) List<String> tagIds,
+    @Default('') String serialNumber,
+    @Default('') String itemType,
+    @Default('') String condition,
+    @Default(false) bool skipDuplicateCheck,
+  }) = _ItemCreateRequest;
+
+  factory ItemCreateRequest.fromJson(Map<String, dynamic> json) =>
+      _$ItemCreateRequestFromJson(json);
+}
+
+@freezed
+class ItemUpdateRequest with _$ItemUpdateRequest {
+  @JsonSerializable(explicitToJson: true)
+  const factory ItemUpdateRequest({
+    @JsonKey(includeIfNull: false) String? parentId,
+    @JsonKey(includeIfNull: false) String? assetId,
+    required String name,
+    @Default('') String description,
+    @Default(1) int quantity,
+    @Default(false) bool insured,
+    @Default('') String insuranceProvider,
+    @Default('') String insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceEndDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    @Default('') String insuranceNotes,
+    @Default(false) bool archived,
+    @Default(false) bool syncChildItemsLocations,
+    required String locationId,
+    @Default(<String>[]) List<String> tagIds,
+    @Default('') String serialNumber,
+    @Default('') String modelNumber,
+    @Default('') String manufacturer,
+    @Default(false) bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? warrantyExpires,
+    @Default('') String warrantyDetails,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseTime,
+    @Default('') String purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? soldTime,
+    @Default('') String soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    @Default('') String soldNotes,
+    @Default('') String notes,
+    @Default(<ItemCustomField>[]) List<ItemCustomField> fields,
+    @Default('') String itemType,
+    @Default('') String condition,
+    @Default(0) int lowStockThreshold,
+    @Default(false) bool skipDuplicateCheck,
+  }) = _ItemUpdateRequest;
+
+  factory ItemUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      _$ItemUpdateRequestFromJson(json);
+}
+
+@freezed
+class ItemPatchRequest with _$ItemPatchRequest {
+  const factory ItemPatchRequest({
+    int? quantity,
+    @JsonKey(includeIfNull: false) String? locationId,
+    @JsonKey(includeIfNull: false) List<String>? tagIds,
+  }) = _ItemPatchRequest;
+
+  factory ItemPatchRequest.fromJson(Map<String, dynamic> json) =>
+      _$ItemPatchRequestFromJson(json);
+}
+
+@freezed
+class ItemAttachmentUpdateRequest with _$ItemAttachmentUpdateRequest {
+  const factory ItemAttachmentUpdateRequest({
+    required String type,
+    required String title,
+    @Default(false) bool primary,
+  }) = _ItemAttachmentUpdateRequest;
+
+  factory ItemAttachmentUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      _$ItemAttachmentUpdateRequestFromJson(json);
+}
+
+@freezed
+class ItemMediaUploadDraft with _$ItemMediaUploadDraft {
+  const factory ItemMediaUploadDraft({
+    required String name,
+    required String filePath,
+    @Default('attachment') String type,
+    @Default(false) bool primary,
+    String? mimeType,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+  }) = _ItemMediaUploadDraft;
+
+  factory ItemMediaUploadDraft.fromJson(Map<String, dynamic> json) =>
+      _$ItemMediaUploadDraftFromJson(json);
+}
+
+DateTime? _nullableDateTimeFromJson(Object? value) {
+  if (value == null) {
+    return null;
+  }
+
+  if (value is String) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty ||
+        trimmed == '0001-01-01T00:00:00Z' ||
+        trimmed == '0001-01-01T00:00:00.000Z' ||
+        trimmed == '0001-01-01T00:00:00+00:00' ||
+        trimmed == '0001-01-01T00:00:00.000+00:00' ||
+        trimmed == '0001-01-01') {
+      return null;
+    }
+
+    return DateTime.parse(trimmed);
+  }
+
+  return null;
+}
+
+String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
+
+num? _nullableNumFromJson(Object? value) {
+  if (value == null) {
+    return null;
+  }
+
+  if (value is num) {
+    return value;
+  }
+
+  if (value is String) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    return num.tryParse(trimmed);
+  }
+
+  return null;
+}
+
+Object? _nullableNumToJson(num? value) => value;
+
+num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
+
+Object _numToJson(num value) => value;

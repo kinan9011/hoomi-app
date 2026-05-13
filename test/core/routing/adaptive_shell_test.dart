@@ -1,0 +1,276 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/features/auth/auth_controller.dart';
+import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+import 'package:hoomi_app/features/items/data/items_controller.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+
+class _MemoryStorage {
+  String? token;
+
+  Future<String?> read({required String key}) async => token;
+
+  Future<void> write({required String key, required String value}) async {
+    token = value;
+  }
+
+  Future<void> delete({required String key}) async {
+    token = null;
+  }
+}
+
+class _FakeTokenStore extends AuthTokenStore {
+  _FakeTokenStore() : super(_MemoryStorage());
+}
+
+class _FakeRepository extends AuthRepository {
+  _FakeRepository() : super(Dio());
+}
+
+class _FakeDashboardRepository extends DashboardRepository {
+  _FakeDashboardRepository() : super(Dio());
+}
+
+class _FakeItemsRepository extends ItemsRepository {
+  _FakeItemsRepository() : super(Dio());
+}
+
+class _FakeServerPreferencesStore implements ServerPreferencesStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+}
+
+class _TestServerConfigController extends ServerConfigController {
+  _TestServerConfigController(String url)
+    : super(_FakeServerPreferencesStore()) {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: url,
+        validation: validateServerUrl(url),
+        usesCustomUrl: false,
+      ),
+    );
+  }
+}
+
+class _ShellTestController extends AuthController {
+  _ShellTestController({
+    required super.read,
+    required super.repository,
+    required super.tokenStore,
+  }) {
+    state = const AuthState(
+      status: AuthStatus.authenticated,
+      user: _authenticatedUser,
+    );
+  }
+
+  @override
+  Future<void> checkSession() async {}
+}
+
+class _ShellDashboardController extends DashboardController {
+  _ShellDashboardController() : super(repository: _FakeDashboardRepository()) {
+    state = DashboardState(
+      stats: DashboardSection<GroupStatistics>.loaded(
+        GroupStatistics(
+          totalUsers: 2,
+          totalItems: 48,
+          totalLocations: 6,
+          totalTags: 10,
+          totalItemPrice: 13499,
+          totalWithWarranty: 12,
+        ),
+      ),
+      recentItems: DashboardSection<List<RecentDashboardItem>>.loaded([
+        RecentDashboardItem(
+          id: 'item-1',
+          assetId: 'A-100',
+          name: 'Espresso Machine',
+          quantity: 1,
+          purchasePrice: 799,
+          insuranceValue: 900,
+          createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+        ),
+      ]),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded([
+        MaintenanceAlert(
+          id: 'maintenance-1',
+          itemId: 'item-9',
+          itemName: 'Boiler',
+          name: 'Annual service',
+          scheduledDate: DateTime.parse('2026-06-10T00:00:00.000Z'),
+          completedDate: null,
+        ),
+      ]),
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+class _ShellItemsController extends ItemsController {
+  _ShellItemsController() : super(repository: _FakeItemsRepository()) {
+    state = ItemsState(
+      query: const ItemsQuery(),
+      items: const <ItemSummary>[],
+      total: 0,
+      status: ItemsStatus.empty,
+      isRefreshing: false,
+      isLoadingMore: false,
+      selectedItemIds: const <String>{},
+      bulkEditStatus: BulkEditStatus.idle,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+const _authenticatedUser = AuthUser(
+  id: 'user-1',
+  name: 'Test User',
+  email: 'user@example.com',
+  isSuperuser: false,
+  isBlocked: false,
+  defaultGroupId: null,
+  groupIds: <String>[],
+  isOwner: false,
+  oidcIssuer: null,
+  oidcSubject: null,
+  permissions: <String>[],
+  groupRole: '',
+);
+
+void main() {
+  Future<void> pumpShellApp(
+    WidgetTester tester, {
+    required double width,
+    String initialLocation = AppRoutes.dashboard,
+  }) async {
+    tester.view.physicalSize = Size(width, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _ShellTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+    );
+    final dashboardController = _ShellDashboardController();
+    final itemsController = _ShellItemsController();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          dashboardControllerProvider.overrideWith(
+            (ref) => dashboardController,
+          ),
+          itemsControllerProvider.overrideWith((ref) => itemsController),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          appRouterInitialLocationProvider.overrideWith(
+            (ref) => initialLocation,
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  String currentLocation(WidgetTester tester, Finder finder) {
+    final context = tester.element(finder);
+    return GoRouter.of(context).routeInformationProvider.value.uri.path;
+  }
+
+  testWidgets('390 width renders NavigationBar and module drawer button', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390);
+
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
+  });
+
+  testWidgets('700 width renders NavigationRail and module drawer button', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 700);
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
+  });
+
+  testWidgets('1200 width renders desktop sidebar without drawer button', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 1200);
+
+    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.text('Items'), findsOneWidget);
+    expect(find.text('Pantry'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Sign Out'), findsOneWidget);
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+  });
+
+  testWidgets('tapping primary destinations switches route content', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390);
+
+    await tester.tap(find.text('Items'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Inventory'), findsOneWidget);
+    expect(currentLocation(tester, find.text('Inventory')), '/items');
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Profile Coming Next'), findsOneWidget);
+    expect(
+      currentLocation(tester, find.text('Profile Coming Next')),
+      '/profile',
+    );
+  });
+}

@@ -12,32 +12,999 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'هومي';
 
   @override
-  String get loading => 'جاري التحميل...';
+  String get setupCompleteTitle => 'هومي جاهز';
+
+  @override
+  String get setupCompleteBody =>
+      'تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.';
+
+  @override
+  String get setupStatusAction => 'تحقق من حالة الإعداد';
+
+  @override
+  String get settingUpHoomi => 'جاري إعداد هومي...';
+
+  @override
+  String get emptyInventoryScreensTitle => 'لا توجد شاشات مخزون بعد';
+
+  @override
+  String get emptyInventoryScreensBody =>
+      'الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.';
+
+  @override
+  String get setupScreenError =>
+      'تعذر على هومي تحميل شاشة الإعداد. حاول مرة أخرى.';
+
+  @override
+  String get tryLoadingAgain => 'حاول التحميل مرة أخرى';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get forgotPassword => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get keepMeSignedIn => 'إبقني مسجلاً للدخول';
+
+  @override
+  String get serverUrl => 'رابط الخادم';
+
+  @override
+  String get serverUrlHelper =>
+      'استخدم رابط هومي السحابي أو رابط خادمك المستضاف ذاتيًا.';
+
+  @override
+  String get checkServerConnection => 'تحقق من اتصال الخادم';
+
+  @override
+  String get connectionChecking => 'جارٍ التحقق من اتصال الخادم...';
+
+  @override
+  String get connected => 'متصل';
+
+  @override
+  String get serverNotReachable => 'الخادم غير متاح';
+
+  @override
+  String get invalidServerUrlError =>
+      'أدخل رابط خادم صالحًا يبدأ بـ http:// أو https://.';
+
+  @override
+  String get insecureHttpWarning =>
+      'يستخدم هذا الخادم HTTP. استخدمه فقط مع خوادم التطوير المحلية أو الموثوقة.';
+
+  @override
+  String get noAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get twoFactorTitle => 'التحقق بخطوتين';
+
+  @override
+  String get twoFactorSubtitle =>
+      'أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.';
+
+  @override
+  String get verifyCode => 'تحقق من الرمز';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get signInToHoomi => 'سجّل الدخول إلى هومي';
+
+  @override
+  String get newToHoomi => 'جديد على هومي؟';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get signingIn => 'جارٍ تسجيل الدخول...';
+
+  @override
+  String get loginHeading => 'مرحبًا بعودتك';
+
+  @override
+  String get loginBody =>
+      'سجّل الدخول إلى خادم هومي الخاص بك. تبقى بياناتك في مكان استضافتها.';
+
+  @override
+  String get loginBackendError =>
+      'تعذر على هومي تسجيل دخولك. تحقق من بياناتك وحاول مرة أخرى.';
+
+  @override
+  String get registerHeading => 'أنشئ حساب هومي الخاص بك';
+
+  @override
+  String get registerBody => 'قم بإعداد الوصول إلى خادم جرد المنزل الخاص بك.';
+
+  @override
+  String get nameLabel => 'الاسم';
+
+  @override
+  String get groupTokenLabel => 'رمز المجموعة';
+
+  @override
+  String get groupTokenHelper => 'رمز دعوة اختياري من أسرتك.';
+
+  @override
+  String get createAccountCta => 'إنشاء حساب';
+
+  @override
+  String get registerLoading => 'جارٍ إنشاء الحساب...';
+
+  @override
+  String get registerSuccess => 'تم إنشاء الحساب. سجّل الدخول للمتابعة.';
+
+  @override
+  String get registerBackendError =>
+      'تعذر على هومي إنشاء الحساب. راجع الحقول المميزة وحاول مرة أخرى.';
+
+  @override
+  String get alreadyHaveAccountPrompt => 'لديك حساب بالفعل؟';
+
+  @override
+  String get signInInstead => 'العودة لتسجيل الدخول';
+
+  @override
+  String get twoFactorCodeLabel => 'رمز المصادقة';
+
+  @override
+  String get useRecoveryCode => 'استخدم رمز الاسترداد';
+
+  @override
+  String get useAuthenticatorCode => 'استخدم رمز تطبيق المصادقة';
+
+  @override
+  String get recoveryCodeLabel => 'رمز الاسترداد';
+
+  @override
+  String get verifyLoginCode => 'تحقق من رمز الدخول';
+
+  @override
+  String get twoFactorLoading => 'جارٍ التحقق من الرمز...';
+
+  @override
+  String get twoFactorBackendError =>
+      'تعذر على هومي التحقق من هذا الرمز. افحصه وحاول مرة أخرى.';
+
+  @override
+  String get sessionLoading => 'جارٍ التحقق من جلسة هومي الخاصة بك...';
+
+  @override
+  String get authenticatedHeading => 'تم تسجيل دخولك';
+
+  @override
+  String get authenticatedBody =>
+      'تم ربط حساب هومي الخاص بك. ستصل شاشات الجرد في المرحلة التالية.';
+
+  @override
+  String get signOutOfHoomi => 'تسجيل الخروج من هومي';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get items => 'العناصر';
+
+  @override
+  String get scan => 'المسح';
+
+  @override
+  String get analytics => 'التحليلات';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get openModuleDrawer => 'افتح درج الوحدات';
+
+  @override
+  String get pinnedModules => 'الوحدات المثبتة';
+
+  @override
+  String get allModules => 'كل الوحدات';
+
+  @override
+  String get comingSoon => 'قريبًا';
+
+  @override
+  String get returnToDashboard => 'العودة إلى لوحة التحكم';
+
+  @override
+  String get routeOpenError => 'تعذر على هومي فتح هذا المسار الآن.';
+
+  @override
+  String get featureComingNext => 'الميزة قادمة لاحقًا';
+
+  @override
+  String get dashboardPlaceholderTitle => 'لوحة التحكم قريبًا';
+
+  @override
+  String get dashboardPlaceholderBody =>
+      'سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.';
+
+  @override
+  String get dashboardTitle => 'لوحة التحكم';
+
+  @override
+  String get dashboardWelcomeBack => 'مرحبًا بعودتك';
+
+  @override
+  String dashboardGreetingWithUser(String firstName) {
+    return 'صباح الخير، $firstName';
+  }
+
+  @override
+  String get dashboardGreetingWithoutUser => 'صباح الخير';
+
+  @override
+  String get dashboardHomeInventory => 'مخزون المنزل';
+
+  @override
+  String get dashboardHomePulse => 'نبض المنزل';
+
+  @override
+  String get dashboardInsuredValue => 'القيمة المؤمنة';
+
+  @override
+  String get dashboardRefresh => 'تحديث لوحة التحكم';
+
+  @override
+  String get dashboardRefreshing => 'جارٍ تحديث بيانات لوحة التحكم';
+
+  @override
+  String get dashboardInventorySnapshot => 'لقطة المخزون';
+
+  @override
+  String get dashboardTotalItems => 'إجمالي العناصر';
+
+  @override
+  String get dashboardTotalValue => 'القيمة الإجمالية';
+
+  @override
+  String get dashboardLocations => 'المواقع';
+
+  @override
+  String get dashboardMaintenanceDue => 'الصيانة المستحقة';
+
+  @override
+  String get dashboardRecentItems => 'العناصر الحديثة';
+
+  @override
+  String get dashboardRecentEmptyTitle => 'لا توجد عناصر حديثة بعد';
+
+  @override
+  String get dashboardRecentEmptyBody =>
+      'ستظهر عناصر المخزون الجديدة هنا بعد إضافتها.';
+
+  @override
+  String get dashboardRecentError =>
+      'تعذر تحميل العناصر الحديثة. حاول تحديث هذا القسم.';
+
+  @override
+  String get dashboardRecentRetry => 'إعادة تحميل العناصر الحديثة';
+
+  @override
+  String get dashboardMaintenanceEmptyTitle => 'لا توجد صيانة مستحقة';
+
+  @override
+  String get dashboardMaintenanceEmptyBody =>
+      'ستظهر العناصر التي تحتاج إلى صيانة هنا عندما يحين وقتها.';
+
+  @override
+  String get dashboardMaintenanceError =>
+      'تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.';
+
+  @override
+  String get dashboardMaintenanceRetry => 'إعادة تحميل تنبيهات الصيانة';
+
+  @override
+  String get dashboardStatsError =>
+      'تعذر تحميل إحصاءات المخزون. حاول تحديث لوحة التحكم.';
+
+  @override
+  String get dashboardStatsRetry => 'إعادة تحميل إحصاءات لوحة التحكم';
+
+  @override
+  String get dashboardLoading => 'جارٍ تحميل لوحة التحكم...';
+
+  @override
+  String get dashboardError =>
+      'تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get dashboardRetry => 'إعادة تحميل لوحة التحكم';
+
+  @override
+  String get dashboardComingSoon => 'قريبًا';
+
+  @override
+  String get itemsPlaceholderTitle => 'العناصر قريبًا';
+
+  @override
+  String get itemsPlaceholderBody =>
+      'سيظهر البحث والفلاتر وقوائم المخزون هنا بعد مرحلة العناصر.';
+
+  @override
+  String get itemsInventoryTitle => 'المخزون';
+
+  @override
+  String get itemsLoading => 'جارٍ تحميل المخزون...';
+
+  @override
+  String get itemsRefreshing => 'جارٍ تحديث المخزون';
+
+  @override
+  String get itemsError =>
+      'تعذر على هومي تحميل المخزون. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get itemsRetry => 'إعادة تحميل المخزون';
+
+  @override
+  String get itemsQueryError =>
+      'تعذر تحديث نتائج المخزون. لا تزال النتائج الحالية متاحة.';
+
+  @override
+  String get itemsSearchHint => 'ابحث في العناصر والوسوم والمواقع';
+
+  @override
+  String get itemsClearSearch => 'مسح بحث العناصر';
+
+  @override
+  String get itemsFilterTooltip => 'فتح فلاتر العناصر';
+
+  @override
+  String get itemsSortTooltip => 'ترتيب نتائج المخزون';
+
+  @override
+  String get itemsFilterTitle => 'تطبيق فلاتر العناصر';
+
+  @override
+  String get itemsLocationIdsLabel => 'المواقع';
+
+  @override
+  String get itemsTagIdsLabel => 'الوسوم';
+
+  @override
+  String get itemsIncludeArchived => 'تضمين العناصر المؤرشفة';
+
+  @override
+  String get itemsPhotoFilterLabel => 'وجود صور';
+
+  @override
+  String get itemsPhotoFilterAny => 'الكل';
+
+  @override
+  String get itemsHasPhotos => 'تحتوي على صور';
+
+  @override
+  String get itemsWithoutPhotos => 'بدون صور';
+
+  @override
+  String get itemsPerPageLabel => 'عدد العناصر في الصفحة';
+
+  @override
+  String get itemsApplyFilters => 'تطبيق فلاتر العناصر';
+
+  @override
+  String get itemsAddFilterValue => 'إضافة';
+
+  @override
+  String get itemsInvalidId => 'أدخل معرفًا صالحًا قبل إضافة هذا الفلتر.';
+
+  @override
+  String get itemsClearAllFilters => 'مسح الكل';
+
+  @override
+  String get itemsLocationChipPrefix => 'موقع';
+
+  @override
+  String get itemsTagChipPrefix => 'وسم';
+
+  @override
+  String get itemsSortNewest => 'الأحدث';
+
+  @override
+  String get itemsSortUpdated => 'المحدثة مؤخرًا';
+
+  @override
+  String get itemsSortName => 'الاسم';
+
+  @override
+  String get itemsSortValueHigh => 'القيمة: من الأعلى إلى الأقل';
+
+  @override
+  String get itemsSortValueLow => 'القيمة: من الأقل إلى الأعلى';
+
+  @override
+  String get itemsNoResultsTitle => 'لا توجد عناصر مخزون مطابقة';
+
+  @override
+  String get itemsNoResultsBody =>
+      'جرّب تغيير البحث أو الفلاتر أو الترتيب لرؤية المزيد من المخزون.';
+
+  @override
+  String get itemsEmptyTitle => 'لا يوجد مخزون بعد';
+
+  @override
+  String get itemsEmptyBody => 'ستظهر عناصر المخزون هنا بعد إضافتها.';
+
+  @override
+  String get itemsNoLocation => 'لا يوجد موقع';
+
+  @override
+  String get itemsNoLocations => 'لم يتم تحديد مواقع';
+
+  @override
+  String get itemsNoValue => 'لا توجد قيمة';
+
+  @override
+  String get itemsNoTags => 'لا توجد وسوم';
+
+  @override
+  String get itemsTaxonomyFiltersUpdated =>
+      'تمت إزالة بعض فلاتر التصنيف المحفوظة لأنها لم تعد موجودة.';
+
+  @override
+  String get itemsQuantityFieldLabel => 'الكمية';
+
+  @override
+  String get itemsQuantityFieldHelper =>
+      'حقل التخصيص المدعوم في المرحلة 5 هو quantity فقط.';
+
+  @override
+  String itemsQuantityValue(int count) {
+    return 'الكمية: $count';
+  }
+
+  @override
+  String itemsShownCount(int shownCount, int totalCount) {
+    return 'تم عرض $shownCount من أصل $totalCount عنصر';
+  }
+
+  @override
+  String get itemsLoadMore => 'تحميل المزيد من العناصر';
+
+  @override
+  String get itemsLoadingMore => 'جارٍ تحميل المزيد من عناصر المخزون...';
+
+  @override
+  String get itemsAppendError =>
+      'تعذر تحميل المزيد من عناصر المخزون. لا تزال النتائج الحالية متاحة.';
+
+  @override
+  String get itemsRetryLoadMore => 'إعادة محاولة تحميل المزيد';
+
+  @override
+  String get itemsAllShown => 'تم عرض جميع عناصر المخزون المطابقة';
+
+  @override
+  String itemsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تحديد $count عنصر',
+      many: 'تم تحديد $count عنصرًا',
+      few: 'تم تحديد $count عناصر',
+      two: 'تم تحديد عنصرين',
+      one: 'تم تحديد عنصر واحد',
+      zero: 'لا توجد عناصر محددة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsClearSelection => 'مسح تحديد العناصر';
+
+  @override
+  String get itemsBulkChooseAction => 'اختر إجراء التعديل الجماعي';
+
+  @override
+  String get itemsBulkActionTitle => 'تعديل العناصر جماعيًا';
+
+  @override
+  String get itemsBulkSetLocation => 'تعيين موقع العنصر';
+
+  @override
+  String get itemsBulkAddTags => 'إضافة وسوم إلى العناصر';
+
+  @override
+  String get itemsBulkRemoveTags => 'إزالة وسوم من العناصر';
+
+  @override
+  String get itemsBulkSetField => 'تعيين حقل مخصص';
+
+  @override
+  String get itemsBulkApply => 'تطبيق التعديل الجماعي';
+
+  @override
+  String get itemsBulkSubmitting => 'جارٍ تطبيق التعديل الجماعي...';
+
+  @override
+  String get itemsBulkFailure => 'تعذر إكمال التعديل الجماعي.';
+
+  @override
+  String itemsBulkSuccess(int updatedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updatedCount,
+      locale: localeName,
+      other: 'تم تحديث $updatedCount عنصر بنجاح',
+      many: 'تم تحديث $updatedCount عنصرًا بنجاح',
+      few: 'تم تحديث $updatedCount عناصر بنجاح',
+      two: 'تم تحديث عنصرين بنجاح',
+      one: 'تم تحديث عنصر واحد بنجاح',
+      zero: 'لم يتم تحديث أي عنصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsBulkPartialSuccess(int updatedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updatedCount,
+      locale: localeName,
+      other: 'تم تحديث $updatedCount عنصر مع بعض الأخطاء',
+      many: 'تم تحديث $updatedCount عنصرًا مع بعض الأخطاء',
+      few: 'تم تحديث $updatedCount عناصر مع بعض الأخطاء',
+      two: 'تم تحديث عنصرين مع بعض الأخطاء',
+      one: 'تم تحديث عنصر واحد مع بعض الأخطاء',
+      zero: 'اكتمل التعديل الجماعي مع أخطاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsPerPageValue(int count) {
+    return '$count لكل صفحة';
+  }
+
+  @override
+  String get scannerPlaceholderTitle => 'الماسح قريبًا';
+
+  @override
+  String get scannerPlaceholderBody =>
+      'سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.';
+
+  @override
+  String get analyticsPlaceholderTitle => 'التحليلات قريبًا';
+
+  @override
+  String get analyticsPlaceholderBody =>
+      'ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.';
+
+  @override
+  String get profilePlaceholderTitle => 'الملف الشخصي قريبًا';
+
+  @override
+  String get profilePlaceholderBody =>
+      'ستظهر تفاصيل الملف الشخصي وعناصر التحكم بالحساب هنا بعد مرحلة الملف الشخصي.';
+
+  @override
+  String get settingsPlaceholderTitle => 'الإعدادات قريبًا';
+
+  @override
+  String get settingsPlaceholderBody =>
+      'ستظهر إعدادات التطبيق وتفضيلات الحساب هنا بعد مرحلة الإعدادات.';
+
+  @override
+  String get modulePlaceholderTitle => 'الوحدة قريبًا';
+
+  @override
+  String get modulePlaceholderBody =>
+      'مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.';
+
+  @override
+  String get inventoryModule => 'المخزون';
+
+  @override
+  String get locationsModule => 'المواقع';
+
+  @override
+  String get pantryModule => 'المؤن';
+
+  @override
+  String get shoppingModule => 'التسوق';
+
+  @override
+  String get recipesModule => 'الوصفات';
+
+  @override
+  String get threeDPrintingModule => 'الطباعة ثلاثية الأبعاد';
+
+  @override
+  String get subscriptionsModule => 'الاشتراكات';
+
+  @override
+  String get choresModule => 'المهام المنزلية';
+
+  @override
+  String get equipmentModule => 'المعدات';
+
+  @override
+  String get backupsModule => 'النسخ الاحتياطية';
+
+  @override
+  String get notificationsModule => 'الإشعارات';
+
+  @override
+  String get collectionsModule => 'المجموعات';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
 
   @override
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get loginAgain => 'تسجيل الدخول مرة أخرى';
+  String get dismiss => 'إخفاء';
 
   @override
-  String get nothingHereYet => 'لا يوجد شيء هنا بعد';
+  String get itemDetailLoading => 'جارٍ تحميل تفاصيل العنصر...';
 
   @override
-  String get getStartedBody => 'ابدأ بإضافة أول عنصر لك.';
+  String get itemDetailNotFoundTitle => 'العنصر غير موجود';
 
   @override
-  String get networkError =>
-      'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.';
+  String get itemDetailNotFoundBody => 'لم يعد هذا العنصر متاحًا.';
 
   @override
-  String get sessionExpired =>
-      'انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.';
+  String get itemBackToInventory => 'العودة إلى المخزون';
 
   @override
-  String get serverError =>
-      'حدث خطأ ما من جانبنا. يرجى المحاولة مرة أخرى قريباً.';
+  String get itemDetailLoadError => 'تعذر على هومي تحميل هذا العنصر.';
 
   @override
-  String get validationError => 'تحقق من مدخلاتك وحاول مرة أخرى.';
+  String get itemDetailRetry => 'إعادة تحميل تفاصيل العنصر';
+
+  @override
+  String get itemDetailStaleWarning =>
+      'قد تكون تفاصيل العنصر غير محدثة. اسحب للتحديث مرة أخرى.';
+
+  @override
+  String get itemMediaMutationFailure =>
+      'فشلت تغييرات الوسائط، لكن تفاصيل العنصر المحفوظة لا تزال ظاهرة.';
+
+  @override
+  String get itemShareTooltip => 'مشاركة العنصر';
+
+  @override
+  String get itemEditTooltip => 'تعديل العنصر';
+
+  @override
+  String get itemDeleteTooltip => 'حذف العنصر';
+
+  @override
+  String itemQuantityChip(int count) {
+    return 'الكمية $count';
+  }
+
+  @override
+  String get itemDetailsNoValue => 'لا توجد قيمة';
+
+  @override
+  String get itemDetailsNoLocation => 'لا يوجد موقع';
+
+  @override
+  String itemAssetId(String assetId) {
+    return 'معرّف الأصل: $assetId';
+  }
+
+  @override
+  String get itemLocationSection => 'موقع العنصر';
+
+  @override
+  String get itemInformationSection => 'معلومات العنصر';
+
+  @override
+  String itemSerialLabel(String value) {
+    return 'الرقم التسلسلي: $value';
+  }
+
+  @override
+  String itemModelLabel(String value) {
+    return 'الطراز: $value';
+  }
+
+  @override
+  String itemManufacturerLabel(String value) {
+    return 'الشركة المصنّعة: $value';
+  }
+
+  @override
+  String get purchaseSection => 'الشراء';
+
+  @override
+  String get warrantySection => 'الضمان';
+
+  @override
+  String get insuranceSection => 'التأمين';
+
+  @override
+  String get customFieldsSection => 'الحقول المخصصة';
+
+  @override
+  String get notesAttachmentsSection => 'الملاحظات والمرفقات';
+
+  @override
+  String itemValueLabel(String value) {
+    return 'القيمة: $value';
+  }
+
+  @override
+  String itemPurchaseFromLabel(String value) {
+    return 'من: $value';
+  }
+
+  @override
+  String itemInsuranceProviderLabel(String value) {
+    return 'المزوّد: $value';
+  }
+
+  @override
+  String itemInsuranceCoverageLabel(String value) {
+    return 'التغطية: $value';
+  }
+
+  @override
+  String get noCustomFields => 'لا توجد حقول مخصصة';
+
+  @override
+  String get noAttachments => 'لا توجد مرفقات';
+
+  @override
+  String get maintenanceHistoryTitle => 'سجل الصيانة';
+
+  @override
+  String get noMaintenanceHistoryTitle => 'لا يوجد سجل صيانة بعد';
+
+  @override
+  String get noMaintenanceHistoryBody => 'ستظهر سجلات الصيانة لهذا العنصر هنا.';
+
+  @override
+  String get noDate => 'لا يوجد تاريخ';
+
+  @override
+  String deleteItemTitle(String itemName) {
+    return 'حذف $itemName';
+  }
+
+  @override
+  String get deleteItemBody =>
+      'هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get deleteItemAction => 'حذف العنصر';
+
+  @override
+  String get itemPhotosSection => 'صور العنصر';
+
+  @override
+  String get noItemPhotosYet => 'لا توجد صور لهذا العنصر بعد';
+
+  @override
+  String get addItemPhoto => 'إضافة صورة للعنصر';
+
+  @override
+  String get changeItemPhoto => 'تغيير صورة العنصر';
+
+  @override
+  String get primaryPhoto => 'الصورة الأساسية';
+
+  @override
+  String itemPhotosQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صورة في الانتظار',
+      many: '$count صورة في الانتظار',
+      few: '$count صور في الانتظار',
+      two: 'صورتان في الانتظار',
+      one: 'صورة واحدة في الانتظار',
+      zero: 'لا توجد صور في الانتظار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveItemToUploadMedia =>
+      'احفظ العنصر لرفع الوسائط الموجودة في الانتظار.';
+
+  @override
+  String get attachmentsTitle => 'المرفقات';
+
+  @override
+  String get closeAttachments => 'إغلاق المرفقات';
+
+  @override
+  String get attachmentsEmptyBody =>
+      'أضف مرفقًا من نموذج العنصر أو من إجراءات الوسائط في شاشة التفاصيل.';
+
+  @override
+  String get previewAttachment => 'معاينة المرفق';
+
+  @override
+  String get downloadAttachment => 'تنزيل المرفق';
+
+  @override
+  String get deleteAttachment => 'حذف المرفق';
+
+  @override
+  String get itemFormLoading => 'جارٍ تحميل نموذج العنصر...';
+
+  @override
+  String get itemFormLoadError => 'تعذر على هومي تحميل نموذج هذا العنصر.';
+
+  @override
+  String get itemFormTitleCreate => 'إنشاء عنصر';
+
+  @override
+  String get itemFormTitleEdit => 'تعديل العنصر';
+
+  @override
+  String get saveItemChanges => 'حفظ تغييرات العنصر';
+
+  @override
+  String get itemSaveFailure => 'تعذر حفظ العنصر. لا تزال تغييراتك موجودة.';
+
+  @override
+  String get itemPartialMediaFailure =>
+      'تم حفظ العنصر، لكن بعض الوسائط ما زالت بحاجة إلى معالجة.';
+
+  @override
+  String get itemNameLabel => 'اسم العنصر';
+
+  @override
+  String get itemFormLocationLabel => 'الموقع';
+
+  @override
+  String get itemFormNoLocationSelected => 'لم يتم تحديد موقع';
+
+  @override
+  String get itemFormQuantityLabel => 'الكمية';
+
+  @override
+  String get itemFormValueLabel => 'القيمة';
+
+  @override
+  String get itemFormTagsLabel => 'الوسوم';
+
+  @override
+  String get itemFormNoTagsSelected => 'لم يتم تحديد وسوم';
+
+  @override
+  String get itemFormConditionLabel => 'الحالة';
+
+  @override
+  String get itemFormDescriptionLabel => 'الوصف';
+
+  @override
+  String get itemFormSerialNumberLabel => 'الرقم التسلسلي';
+
+  @override
+  String get itemFormModelNumberLabel => 'رقم الطراز';
+
+  @override
+  String get itemFormManufacturerLabel => 'الشركة المصنّعة';
+
+  @override
+  String get itemFormTypeLabel => 'نوع العنصر';
+
+  @override
+  String get itemFormLowStockThresholdLabel => 'حد انخفاض المخزون';
+
+  @override
+  String get itemFormPurchaseFromLabel => 'تم الشراء من';
+
+  @override
+  String get itemFormLifetimeWarrantyLabel => 'ضمان مدى الحياة';
+
+  @override
+  String get itemFormWarrantyDetailsLabel => 'تفاصيل الضمان';
+
+  @override
+  String get itemFormInsuranceProviderLabel => 'مزوّد التأمين';
+
+  @override
+  String get itemFormPolicyNumberLabel => 'رقم الوثيقة';
+
+  @override
+  String get itemFormInsuranceValueLabel => 'قيمة التأمين';
+
+  @override
+  String get itemFormInsuranceNotesLabel => 'ملاحظات التأمين';
+
+  @override
+  String get itemFormCustomFieldEditingSoon =>
+      'سيظهر تعديل الحقول المخصصة هنا.';
+
+  @override
+  String get itemFormNotesLabel => 'الملاحظات';
+
+  @override
+  String get itemFormAttachmentsHelp =>
+      'تُفتح المرفقات من ورقة وسائط التفاصيل.';
+
+  @override
+  String get itemValidationNameRequired => 'أدخل اسم العنصر قبل الحفظ.';
+
+  @override
+  String get itemValidationLocationRequired =>
+      'اختر موقعًا قبل حفظ هذا العنصر.';
+
+  @override
+  String get itemValidationQuantityRequired => 'أدخل كمية قبل حفظ هذا العنصر.';
+
+  @override
+  String get itemValidationValueRequired => 'أدخل قيمة قبل حفظ هذا العنصر.';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get filter => 'تصفية';
+
+  @override
+  String get sort => 'ترتيب';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String totalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر',
+      many: '$count عنصرًا',
+      few: '$count عناصر',
+      two: 'عنصران',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String totalValue(String value) {
+    return 'القيمة الإجمالية: $value';
+  }
 }

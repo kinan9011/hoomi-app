@@ -1,0 +1,205 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../dashboard/data/dashboard_controller.dart';
+import '../../locations/data/taxonomy_controller.dart';
+import '../data/item_form_controller.dart';
+import '../data/items_controller.dart';
+import 'widgets/item_form_advanced_sections.dart';
+import 'widgets/item_form_fields.dart';
+import 'widgets/item_form_media_preview.dart';
+
+class ItemFormScreen extends ConsumerWidget {
+  const ItemFormScreen({super.key, required this.args});
+
+  final ItemFormArgs args;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(itemFormControllerProvider(args));
+    final controller = ref.read(itemFormControllerProvider(args).notifier);
+
+    if (state.status == ItemFormStatus.loading) {
+      return Scaffold(
+        body: LoadingView(
+          message: l10n.itemFormLoading,
+          semanticsLabel: l10n.itemFormLoading,
+        ),
+      );
+    }
+
+    if (state.status == ItemFormStatus.failure &&
+        state.isEditMode &&
+        state.itemId == null) {
+      return Scaffold(
+        body: ErrorView(
+          message: l10n.itemFormLoadError,
+          retryLabel: l10n.retry,
+          onRetry: controller.load,
+        ),
+      );
+    }
+
+    final title = state.isCreateMode
+        ? l10n.itemFormTitleCreate
+        : l10n.itemFormTitleEdit;
+    final primaryAction = state.isCreateMode
+        ? l10n.itemFormTitleCreate
+        : l10n.saveItemChanges;
+    final isSubmitting = state.status == ItemFormStatus.submitting;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: HoomiSpacing.md),
+            child: FilledButton(
+              onPressed: isSubmitting
+                  ? null
+                  : () async {
+                      await controller.save();
+                      final savedItemId = ref
+                          .read(itemFormControllerProvider(args))
+                          .savedItemId;
+                      if (!context.mounted || savedItemId == null) {
+                        return;
+                      }
+
+                      await ref
+                          .read(itemsControllerProvider.notifier)
+                          .refreshAfterItemMutation();
+                      await ref
+                          .read(dashboardControllerProvider.notifier)
+                          .refresh();
+                      await ref
+                          .read(taxonomyControllerProvider.notifier)
+                          .refresh();
+                      if (context.mounted) {
+                        context.go(AppRoutes.itemDetail(savedItemId));
+                      }
+                    },
+              child: Text(primaryAction),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.lg),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 960),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (state.error != null &&
+                      state.status == ItemFormStatus.failure) ...[
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.error_outline),
+                        title: Text(l10n.itemSaveFailure),
+                        trailing: TextButton(
+                          onPressed: controller.save,
+                          child: Text(l10n.retry),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                  ],
+                  if (state.hasPartialMediaFailure) ...[
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.warning_amber_outlined),
+                        title: Text(l10n.itemPartialMediaFailure),
+                        subtitle: Text(
+                          state.failedMedia.map((item) => item.name).join(', '),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.md),
+                  ],
+                  ItemFormMediaPreview(
+                    queuedMedia: state.queuedMedia,
+                    onMediaChanged: controller.setQueuedMedia,
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  ItemFormFields(
+                    state: state,
+                    onChanged:
+                        ({
+                          String? name,
+                          String? locationId,
+                          String? quantityText,
+                          String? valueText,
+                          List<String>? tagIds,
+                          String? condition,
+                          String? description,
+                          String? serialNumber,
+                          String? modelNumber,
+                          String? manufacturer,
+                          String? itemType,
+                          String? lowStockThresholdText,
+                        }) {
+                          controller.updateForm(
+                            name: name,
+                            locationId: locationId,
+                            quantityText: quantityText,
+                            valueText: valueText,
+                            tagIds: tagIds,
+                            condition: condition,
+                            description: description,
+                            serialNumber: serialNumber,
+                            modelNumber: modelNumber,
+                            manufacturer: manufacturer,
+                            itemType: itemType,
+                            lowStockThresholdText: lowStockThresholdText,
+                          );
+                        },
+                  ),
+                  const SizedBox(height: HoomiSpacing.md),
+                  ItemFormAdvancedSections(
+                    state: state,
+                    onChanged:
+                        ({
+                          String? purchaseFrom,
+                          DateTime? purchaseTime,
+                          bool setPurchaseTime = false,
+                          String? insuranceProvider,
+                          String? insurancePolicyNumber,
+                          String? insuranceValueText,
+                          String? insuranceNotes,
+                          bool? lifetimeWarranty,
+                          String? warrantyDetails,
+                          String? notes,
+                        }) {
+                          controller.updateForm(
+                            purchaseFrom: purchaseFrom,
+                            purchaseTime: purchaseTime,
+                            setPurchaseTime: setPurchaseTime,
+                            insuranceProvider: insuranceProvider,
+                            insurancePolicyNumber: insurancePolicyNumber,
+                            insuranceValueText: insuranceValueText,
+                            insuranceNotes: insuranceNotes,
+                            lifetimeWarranty: lifetimeWarranty,
+                            warrantyDetails: warrantyDetails,
+                            notes: notes,
+                          );
+                        },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

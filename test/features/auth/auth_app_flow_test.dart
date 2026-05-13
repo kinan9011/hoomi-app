@@ -1,0 +1,294 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/features/auth/auth_controller.dart';
+import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+
+class _MemoryStorage {
+  String? token;
+  Future<String?> read({required String key}) async => token;
+  Future<void> write({required String key, required String value}) async {
+    token = value;
+  }
+
+  Future<void> delete({required String key}) async {
+    token = null;
+  }
+}
+
+class _FakeTokenStore extends AuthTokenStore {
+  _FakeTokenStore() : super(_MemoryStorage());
+}
+
+class _FakeRepository extends AuthRepository {
+  _FakeRepository() : super(Dio());
+}
+
+class _FakeDashboardRepository extends DashboardRepository {
+  _FakeDashboardRepository() : super(Dio());
+}
+
+class _AppTestController extends AuthController {
+  _AppTestController({
+    required super.read,
+    required super.repository,
+    required super.tokenStore,
+    required AuthState initialState,
+  }) {
+    state = initialState;
+  }
+
+  bool didLogout = false;
+
+  @override
+  Future<void> checkSession() async {}
+
+  @override
+  Future<void> logout() async {
+    didLogout = true;
+    state = const AuthState(status: AuthStatus.unauthenticated);
+  }
+}
+
+class _FakeServerPreferencesStore implements ServerPreferencesStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+}
+
+class _TestServerConfigController extends ServerConfigController {
+  _TestServerConfigController(String url)
+    : super(_FakeServerPreferencesStore()) {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: url,
+        validation: validateServerUrl(url),
+        usesCustomUrl: false,
+      ),
+    );
+  }
+}
+
+class _AuthFlowDashboardController extends DashboardController {
+  _AuthFlowDashboardController()
+    : super(repository: _FakeDashboardRepository()) {
+    state = DashboardState(
+      stats: DashboardSection<GroupStatistics>.loaded(
+        const GroupStatistics(
+          totalUsers: 2,
+          totalItems: 48,
+          totalLocations: 6,
+          totalTags: 10,
+          totalItemPrice: 13499,
+          totalWithWarranty: 12,
+        ),
+      ),
+      recentItems: DashboardSection<List<RecentDashboardItem>>.loaded([
+        RecentDashboardItem(
+          id: 'item-1',
+          assetId: 'A-100',
+          name: 'Espresso Machine',
+          quantity: 1,
+          purchasePrice: 799,
+          insuranceValue: 900,
+          createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+        ),
+      ]),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded([
+        MaintenanceAlert(
+          id: 'maintenance-1',
+          itemId: 'item-9',
+          itemName: 'Boiler',
+          name: 'Annual service',
+          scheduledDate: DateTime.parse('2026-06-10T00:00:00.000Z'),
+          completedDate: null,
+        ),
+      ]),
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+void main() {
+  testWidgets('checking state renders sessionLoading', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _AppTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+      initialState: const AuthState(status: AuthStatus.checkingSession),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+  });
+
+  testWidgets(
+    'unauthenticated state renders login and register can be reached',
+    (tester) async {
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final controller = _AppTestController(
+        read: container.read,
+        repository: _FakeRepository(),
+        tokenStore: _FakeTokenStore(),
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith((ref) => controller),
+            serverConfigControllerProvider.overrideWith(
+              (ref) => _TestServerConfigController('http://localhost:7745'),
+            ),
+          ],
+          child: const HoomiApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Welcome back'), findsOneWidget);
+      await tester.tap(find.text('Create Account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Create your Hoomi account'), findsOneWidget);
+    },
+  );
+
+  testWidgets('2FA state renders TwoFactorScreen', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _AppTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+      initialState: const AuthState(status: AuthStatus.twoFactorRequired),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Two-Factor Verification'), findsOneWidget);
+  });
+
+  testWidgets('authenticated state renders user summary and logout', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    const user = AuthUser(
+      id: 'user-1',
+      name: 'Test User',
+      email: 'user@example.com',
+      isSuperuser: false,
+      isBlocked: false,
+      defaultGroupId: null,
+      groupIds: <String>[],
+      isOwner: false,
+      oidcIssuer: null,
+      oidcSubject: null,
+      permissions: <String>[],
+      groupRole: '',
+    );
+    final controller = _AppTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+      ),
+    );
+    final dashboardController = _AuthFlowDashboardController();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          dashboardControllerProvider.overrideWith(
+            (ref) => dashboardController,
+          ),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home Pulse'), findsOneWidget);
+    expect(find.text('Sign Out'), findsOneWidget);
+
+    await tester.tap(find.text('Sign Out'));
+    await tester.pumpAndSettle();
+
+    expect(controller.didLogout, isTrue);
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
+}

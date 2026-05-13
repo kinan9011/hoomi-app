@@ -1,0 +1,648 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../models/item_models.dart';
+import 'items_repository.dart';
+
+enum ItemFormMode { create, edit }
+
+enum ItemFormStatus { initial, loading, ready, submitting, success, failure }
+
+enum ItemFormValidationError {
+  requiredName,
+  requiredLocation,
+  requiredQuantity,
+  requiredValue,
+}
+
+class ItemFormArgs {
+  const ItemFormArgs.create() : mode = ItemFormMode.create, itemId = null;
+
+  const ItemFormArgs.edit(this.itemId) : mode = ItemFormMode.edit;
+
+  final ItemFormMode mode;
+  final String? itemId;
+
+  bool get isEdit => mode == ItemFormMode.edit;
+
+  @override
+  bool operator ==(Object other) {
+    return other is ItemFormArgs &&
+        other.mode == mode &&
+        other.itemId == itemId;
+  }
+
+  @override
+  int get hashCode => Object.hash(mode, itemId);
+}
+
+class ItemFormValidationErrors {
+  const ItemFormValidationErrors({
+    this.name,
+    this.locationId,
+    this.quantity,
+    this.value,
+  });
+
+  final ItemFormValidationError? name;
+  final ItemFormValidationError? locationId;
+  final ItemFormValidationError? quantity;
+  final ItemFormValidationError? value;
+
+  bool get hasAny =>
+      name != null || locationId != null || quantity != null || value != null;
+
+  ItemFormValidationErrors copyWith({
+    ItemFormValidationError? name,
+    bool clearName = false,
+    ItemFormValidationError? locationId,
+    bool clearLocationId = false,
+    ItemFormValidationError? quantity,
+    bool clearQuantity = false,
+    ItemFormValidationError? value,
+    bool clearValue = false,
+  }) {
+    return ItemFormValidationErrors(
+      name: clearName ? null : (name ?? this.name),
+      locationId: clearLocationId ? null : (locationId ?? this.locationId),
+      quantity: clearQuantity ? null : (quantity ?? this.quantity),
+      value: clearValue ? null : (value ?? this.value),
+    );
+  }
+}
+
+class ItemFormState {
+  const ItemFormState({
+    required this.args,
+    required this.status,
+    this.itemId,
+    required this.name,
+    required this.locationId,
+    required this.quantityText,
+    required this.valueText,
+    required this.tagIds,
+    required this.condition,
+    required this.description,
+    required this.notes,
+    required this.purchaseFrom,
+    this.purchaseTime,
+    required this.serialNumber,
+    required this.modelNumber,
+    required this.manufacturer,
+    required this.itemType,
+    required this.lowStockThresholdText,
+    required this.insured,
+    required this.insuranceProvider,
+    required this.insurancePolicyNumber,
+    this.insuranceStartDate,
+    this.insuranceEndDate,
+    required this.insuranceValueText,
+    required this.insuranceNotes,
+    required this.lifetimeWarranty,
+    this.warrantyExpires,
+    required this.warrantyDetails,
+    required this.archived,
+    required this.syncChildItemsLocations,
+    required this.customFields,
+    required this.queuedMedia,
+    required this.validationErrors,
+    this.savedItemId,
+    this.error,
+    required this.hasPartialMediaFailure,
+    required this.failedMedia,
+  });
+
+  const ItemFormState.initial(this.args)
+    : status = ItemFormStatus.initial,
+      itemId = null,
+      name = '',
+      locationId = '',
+      quantityText = '',
+      valueText = '',
+      tagIds = const <String>[],
+      condition = '',
+      description = '',
+      notes = '',
+      purchaseFrom = '',
+      purchaseTime = null,
+      serialNumber = '',
+      modelNumber = '',
+      manufacturer = '',
+      itemType = '',
+      lowStockThresholdText = '',
+      insured = false,
+      insuranceProvider = '',
+      insurancePolicyNumber = '',
+      insuranceStartDate = null,
+      insuranceEndDate = null,
+      insuranceValueText = '',
+      insuranceNotes = '',
+      lifetimeWarranty = false,
+      warrantyExpires = null,
+      warrantyDetails = '',
+      archived = false,
+      syncChildItemsLocations = false,
+      customFields = const <ItemCustomField>[],
+      queuedMedia = const <ItemMediaUploadDraft>[],
+      validationErrors = const ItemFormValidationErrors(),
+      savedItemId = null,
+      error = null,
+      hasPartialMediaFailure = false,
+      failedMedia = const <ItemMediaUploadDraft>[];
+
+  final ItemFormArgs args;
+  final ItemFormStatus status;
+  final String? itemId;
+  final String name;
+  final String locationId;
+  final String quantityText;
+  final String valueText;
+  final List<String> tagIds;
+  final String condition;
+  final String description;
+  final String notes;
+  final String purchaseFrom;
+  final DateTime? purchaseTime;
+  final String serialNumber;
+  final String modelNumber;
+  final String manufacturer;
+  final String itemType;
+  final String lowStockThresholdText;
+  final bool insured;
+  final String insuranceProvider;
+  final String insurancePolicyNumber;
+  final DateTime? insuranceStartDate;
+  final DateTime? insuranceEndDate;
+  final String insuranceValueText;
+  final String insuranceNotes;
+  final bool lifetimeWarranty;
+  final DateTime? warrantyExpires;
+  final String warrantyDetails;
+  final bool archived;
+  final bool syncChildItemsLocations;
+  final List<ItemCustomField> customFields;
+  final List<ItemMediaUploadDraft> queuedMedia;
+  final ItemFormValidationErrors validationErrors;
+  final String? savedItemId;
+  final Object? error;
+  final bool hasPartialMediaFailure;
+  final List<ItemMediaUploadDraft> failedMedia;
+
+  bool get isCreateMode => args.mode == ItemFormMode.create;
+  bool get isEditMode => args.mode == ItemFormMode.edit;
+
+  ItemFormState copyWith({
+    ItemFormStatus? status,
+    String? itemId,
+    String? name,
+    String? locationId,
+    String? quantityText,
+    String? valueText,
+    List<String>? tagIds,
+    String? condition,
+    String? description,
+    String? notes,
+    String? purchaseFrom,
+    DateTime? purchaseTime,
+    bool setPurchaseTime = false,
+    String? serialNumber,
+    String? modelNumber,
+    String? manufacturer,
+    String? itemType,
+    String? lowStockThresholdText,
+    bool? insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    DateTime? insuranceStartDate,
+    bool setInsuranceStartDate = false,
+    DateTime? insuranceEndDate,
+    bool setInsuranceEndDate = false,
+    String? insuranceValueText,
+    String? insuranceNotes,
+    bool? lifetimeWarranty,
+    DateTime? warrantyExpires,
+    bool setWarrantyExpires = false,
+    String? warrantyDetails,
+    bool? archived,
+    bool? syncChildItemsLocations,
+    List<ItemCustomField>? customFields,
+    List<ItemMediaUploadDraft>? queuedMedia,
+    ItemFormValidationErrors? validationErrors,
+    String? savedItemId,
+    bool clearSavedItemId = false,
+    Object? error,
+    bool clearError = false,
+    bool? hasPartialMediaFailure,
+    List<ItemMediaUploadDraft>? failedMedia,
+  }) {
+    return ItemFormState(
+      args: args,
+      status: status ?? this.status,
+      itemId: itemId ?? this.itemId,
+      name: name ?? this.name,
+      locationId: locationId ?? this.locationId,
+      quantityText: quantityText ?? this.quantityText,
+      valueText: valueText ?? this.valueText,
+      tagIds: tagIds ?? this.tagIds,
+      condition: condition ?? this.condition,
+      description: description ?? this.description,
+      notes: notes ?? this.notes,
+      purchaseFrom: purchaseFrom ?? this.purchaseFrom,
+      purchaseTime: setPurchaseTime
+          ? purchaseTime
+          : (purchaseTime ?? this.purchaseTime),
+      serialNumber: serialNumber ?? this.serialNumber,
+      modelNumber: modelNumber ?? this.modelNumber,
+      manufacturer: manufacturer ?? this.manufacturer,
+      itemType: itemType ?? this.itemType,
+      lowStockThresholdText:
+          lowStockThresholdText ?? this.lowStockThresholdText,
+      insured: insured ?? this.insured,
+      insuranceProvider: insuranceProvider ?? this.insuranceProvider,
+      insurancePolicyNumber:
+          insurancePolicyNumber ?? this.insurancePolicyNumber,
+      insuranceStartDate: setInsuranceStartDate
+          ? insuranceStartDate
+          : (insuranceStartDate ?? this.insuranceStartDate),
+      insuranceEndDate: setInsuranceEndDate
+          ? insuranceEndDate
+          : (insuranceEndDate ?? this.insuranceEndDate),
+      insuranceValueText: insuranceValueText ?? this.insuranceValueText,
+      insuranceNotes: insuranceNotes ?? this.insuranceNotes,
+      lifetimeWarranty: lifetimeWarranty ?? this.lifetimeWarranty,
+      warrantyExpires: setWarrantyExpires
+          ? warrantyExpires
+          : (warrantyExpires ?? this.warrantyExpires),
+      warrantyDetails: warrantyDetails ?? this.warrantyDetails,
+      archived: archived ?? this.archived,
+      syncChildItemsLocations:
+          syncChildItemsLocations ?? this.syncChildItemsLocations,
+      customFields: customFields ?? this.customFields,
+      queuedMedia: queuedMedia ?? this.queuedMedia,
+      validationErrors: validationErrors ?? this.validationErrors,
+      savedItemId: clearSavedItemId ? null : (savedItemId ?? this.savedItemId),
+      error: clearError ? null : (error ?? this.error),
+      hasPartialMediaFailure:
+          hasPartialMediaFailure ?? this.hasPartialMediaFailure,
+      failedMedia: failedMedia ?? this.failedMedia,
+    );
+  }
+}
+
+final itemFormControllerProvider =
+    StateNotifierProvider.family<
+      ItemFormController,
+      ItemFormState,
+      ItemFormArgs
+    >((ref, args) {
+      return ItemFormController(
+        args: args,
+        repository: ref.read(itemsRepositoryProvider),
+      )..load();
+    });
+
+class ItemFormController extends StateNotifier<ItemFormState> {
+  ItemFormController({
+    required ItemFormArgs args,
+    required ItemsRepository repository,
+  }) : _repository = repository,
+       super(ItemFormState.initial(args));
+
+  final ItemsRepository _repository;
+
+  Future<void> load() async {
+    if (!state.isEditMode || state.args.itemId == null) {
+      state = state.copyWith(status: ItemFormStatus.ready, clearError: true);
+      return;
+    }
+
+    state = state.copyWith(status: ItemFormStatus.loading, clearError: true);
+
+    try {
+      final detail = await _repository.fetchItem(state.args.itemId!);
+      state = _stateFromDetail(detail);
+    } catch (error) {
+      state = state.copyWith(status: ItemFormStatus.failure, error: error);
+    }
+  }
+
+  void updateForm({
+    String? name,
+    String? locationId,
+    String? quantityText,
+    String? valueText,
+    List<String>? tagIds,
+    String? condition,
+    String? description,
+    String? notes,
+    String? purchaseFrom,
+    DateTime? purchaseTime,
+    bool setPurchaseTime = false,
+    String? serialNumber,
+    String? modelNumber,
+    String? manufacturer,
+    String? itemType,
+    String? lowStockThresholdText,
+    bool? insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    DateTime? insuranceStartDate,
+    bool setInsuranceStartDate = false,
+    DateTime? insuranceEndDate,
+    bool setInsuranceEndDate = false,
+    String? insuranceValueText,
+    String? insuranceNotes,
+    bool? lifetimeWarranty,
+    DateTime? warrantyExpires,
+    bool setWarrantyExpires = false,
+    String? warrantyDetails,
+    bool? archived,
+    bool? syncChildItemsLocations,
+    List<ItemCustomField>? customFields,
+  }) {
+    state = state.copyWith(
+      name: name,
+      locationId: locationId,
+      quantityText: quantityText,
+      valueText: valueText,
+      tagIds: tagIds,
+      condition: condition,
+      description: description,
+      notes: notes,
+      purchaseFrom: purchaseFrom,
+      purchaseTime: purchaseTime,
+      setPurchaseTime: setPurchaseTime,
+      serialNumber: serialNumber,
+      modelNumber: modelNumber,
+      manufacturer: manufacturer,
+      itemType: itemType,
+      lowStockThresholdText: lowStockThresholdText,
+      insured: insured,
+      insuranceProvider: insuranceProvider,
+      insurancePolicyNumber: insurancePolicyNumber,
+      insuranceStartDate: insuranceStartDate,
+      setInsuranceStartDate: setInsuranceStartDate,
+      insuranceEndDate: insuranceEndDate,
+      setInsuranceEndDate: setInsuranceEndDate,
+      insuranceValueText: insuranceValueText,
+      insuranceNotes: insuranceNotes,
+      lifetimeWarranty: lifetimeWarranty,
+      warrantyExpires: warrantyExpires,
+      setWarrantyExpires: setWarrantyExpires,
+      warrantyDetails: warrantyDetails,
+      archived: archived,
+      syncChildItemsLocations: syncChildItemsLocations,
+      customFields: customFields,
+      validationErrors: state.validationErrors.copyWith(
+        clearName: name != null,
+        clearLocationId: locationId != null,
+        clearQuantity: quantityText != null,
+        clearValue: valueText != null,
+      ),
+      clearError: true,
+      hasPartialMediaFailure: false,
+      failedMedia: const <ItemMediaUploadDraft>[],
+    );
+  }
+
+  void setQueuedMedia(List<ItemMediaUploadDraft> drafts) {
+    state = state.copyWith(
+      queuedMedia: drafts,
+      hasPartialMediaFailure: false,
+      failedMedia: const <ItemMediaUploadDraft>[],
+    );
+  }
+
+  void setDraftPrimary(String draftName) {
+    final nextDrafts = <ItemMediaUploadDraft>[];
+    for (final draft in state.queuedMedia) {
+      if (draft.type != 'photo') {
+        nextDrafts.add(draft);
+        continue;
+      }
+
+      nextDrafts.add(draft.copyWith(primary: draft.name == draftName));
+    }
+
+    state = state.copyWith(queuedMedia: nextDrafts);
+  }
+
+  Future<void> save() async {
+    final validationErrors = _validate();
+    if (validationErrors.hasAny) {
+      state = state.copyWith(validationErrors: validationErrors);
+      return;
+    }
+
+    state = state.copyWith(
+      status: ItemFormStatus.submitting,
+      validationErrors: const ItemFormValidationErrors(),
+      clearError: true,
+      clearSavedItemId: true,
+      hasPartialMediaFailure: false,
+      failedMedia: const <ItemMediaUploadDraft>[],
+    );
+
+    try {
+      final savedItemId = state.isCreateMode
+          ? await _createThenUpload()
+          : await _updateThenUpload();
+
+      state = state.copyWith(
+        status: ItemFormStatus.success,
+        savedItemId: savedItemId,
+      );
+    } catch (error) {
+      state = state.copyWith(status: ItemFormStatus.failure, error: error);
+    }
+  }
+
+  Future<String> _createThenUpload() async {
+    final created = await _repository.createItem(
+      ItemCreateRequest(
+        name: state.name.trim(),
+        quantity: int.parse(state.quantityText.trim()),
+        description: state.description.trim(),
+        locationId: state.locationId.trim(),
+        tagIds: state.tagIds,
+        serialNumber: state.serialNumber.trim(),
+        itemType: state.itemType.trim(),
+        condition: state.condition.trim(),
+      ),
+    );
+
+    final updated = await _repository.updateItem(
+      created.id,
+      _buildUpdateRequest(itemId: created.id, assetId: created.assetId),
+    );
+
+    await _uploadQueuedMedia(updated.id);
+    return updated.id;
+  }
+
+  Future<String> _updateThenUpload() async {
+    final itemId = state.itemId ?? state.args.itemId;
+    if (itemId == null) {
+      throw StateError('Edit mode requires an item ID.');
+    }
+
+    final updated = await _repository.updateItem(
+      itemId,
+      _buildUpdateRequest(itemId: itemId),
+    );
+
+    await _uploadQueuedMedia(updated.id);
+    return updated.id;
+  }
+
+  ItemUpdateRequest _buildUpdateRequest({
+    required String itemId,
+    String? assetId,
+  }) {
+    return ItemUpdateRequest(
+      assetId: assetId,
+      name: state.name.trim(),
+      description: state.description.trim(),
+      quantity: int.parse(state.quantityText.trim()),
+      insured: state.insured,
+      insuranceProvider: state.insuranceProvider.trim(),
+      insurancePolicyNumber: state.insurancePolicyNumber.trim(),
+      insuranceStartDate: state.insuranceStartDate,
+      insuranceEndDate: state.insuranceEndDate,
+      insuranceValue: _parseNum(state.insuranceValueText),
+      insuranceNotes: state.insuranceNotes.trim(),
+      archived: state.archived,
+      syncChildItemsLocations: state.syncChildItemsLocations,
+      locationId: state.locationId.trim(),
+      tagIds: state.tagIds,
+      serialNumber: state.serialNumber.trim(),
+      modelNumber: state.modelNumber.trim(),
+      manufacturer: state.manufacturer.trim(),
+      lifetimeWarranty: state.lifetimeWarranty,
+      warrantyExpires: state.warrantyExpires,
+      warrantyDetails: state.warrantyDetails.trim(),
+      purchaseTime: state.purchaseTime,
+      purchaseFrom: state.purchaseFrom.trim(),
+      purchasePrice: _parseNum(state.valueText),
+      notes: state.notes.trim(),
+      fields: state.customFields,
+      itemType: state.itemType.trim(),
+      condition: state.condition.trim(),
+      lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
+    );
+  }
+
+  Future<void> _uploadQueuedMedia(String itemId) async {
+    if (state.queuedMedia.isEmpty) {
+      return;
+    }
+
+    final failed = <ItemMediaUploadDraft>[];
+    final drafts = _resolvePrimaryDrafts(state.queuedMedia);
+
+    for (final draft in drafts) {
+      try {
+        await _repository.uploadAttachment(itemId, draft);
+      } catch (_) {
+        failed.add(draft);
+      }
+    }
+
+    if (failed.isNotEmpty) {
+      state = state.copyWith(
+        hasPartialMediaFailure: true,
+        failedMedia: failed,
+        savedItemId: itemId,
+      );
+    }
+  }
+
+  List<ItemMediaUploadDraft> _resolvePrimaryDrafts(
+    List<ItemMediaUploadDraft> drafts,
+  ) {
+    final hasPrimaryPhoto = drafts.any(
+      (draft) => draft.type == 'photo' && draft.primary,
+    );
+    if (hasPrimaryPhoto) {
+      return drafts;
+    }
+
+    var promoted = false;
+    return drafts
+        .map((draft) {
+          if (draft.type != 'photo' || promoted) {
+            return draft;
+          }
+
+          promoted = true;
+          return draft.copyWith(primary: true);
+        })
+        .toList(growable: false);
+  }
+
+  ItemFormValidationErrors _validate() {
+    final quantity = _parseInt(state.quantityText);
+    final value = _parseNum(state.valueText);
+
+    return ItemFormValidationErrors(
+      name: state.name.trim().isEmpty
+          ? ItemFormValidationError.requiredName
+          : null,
+      locationId: state.locationId.trim().isEmpty
+          ? ItemFormValidationError.requiredLocation
+          : null,
+      quantity: quantity == null
+          ? ItemFormValidationError.requiredQuantity
+          : null,
+      value: value == null ? ItemFormValidationError.requiredValue : null,
+    );
+  }
+
+  int? _parseInt(String value) => int.tryParse(value.trim());
+
+  num? _parseNum(String value) => num.tryParse(value.trim());
+
+  ItemFormState _stateFromDetail(ItemDetail detail) {
+    return state.copyWith(
+      status: ItemFormStatus.ready,
+      itemId: detail.id,
+      name: detail.name,
+      locationId: detail.location?.id ?? '',
+      quantityText: detail.quantity.toString(),
+      valueText: detail.purchasePrice?.toString() ?? '',
+      tagIds: detail.tags.map((tag) => tag.id).toList(growable: false),
+      condition: detail.condition ?? '',
+      description: detail.description ?? '',
+      notes: detail.notes ?? '',
+      purchaseFrom: detail.purchaseFrom ?? '',
+      purchaseTime: detail.purchaseTime,
+      setPurchaseTime: true,
+      serialNumber: detail.serialNumber ?? '',
+      modelNumber: detail.modelNumber ?? '',
+      manufacturer: detail.manufacturer ?? '',
+      itemType: detail.itemType ?? '',
+      lowStockThresholdText: detail.lowStockThreshold == 0
+          ? ''
+          : detail.lowStockThreshold.toString(),
+      insured: detail.insured,
+      insuranceProvider: detail.insuranceProvider ?? '',
+      insurancePolicyNumber: detail.insurancePolicyNumber ?? '',
+      insuranceStartDate: detail.insuranceStartDate,
+      setInsuranceStartDate: true,
+      insuranceEndDate: detail.insuranceEndDate,
+      setInsuranceEndDate: true,
+      insuranceValueText: detail.insuranceValue?.toString() ?? '',
+      insuranceNotes: detail.insuranceNotes ?? '',
+      lifetimeWarranty: detail.lifetimeWarranty,
+      warrantyExpires: detail.warrantyExpires,
+      setWarrantyExpires: true,
+      warrantyDetails: detail.warrantyDetails ?? '',
+      archived: detail.archived,
+      syncChildItemsLocations: detail.syncChildItemsLocations,
+      customFields: detail.fields,
+      validationErrors: const ItemFormValidationErrors(),
+      clearError: true,
+      hasPartialMediaFailure: false,
+      failedMedia: const <ItemMediaUploadDraft>[],
+    );
+  }
+}

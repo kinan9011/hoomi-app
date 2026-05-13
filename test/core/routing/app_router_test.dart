@@ -1,0 +1,527 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/features/auth/auth_controller.dart';
+import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+import 'package:hoomi_app/features/items/data/items_controller.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
+import 'package:hoomi_app/features/locations/models/location_models.dart';
+import 'package:hoomi_app/features/locations/ui/locations_screen.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
+import 'package:hoomi_app/features/tags/models/tag_models.dart';
+
+class _MemoryStorage {
+  String? token;
+
+  Future<String?> read({required String key}) async => token;
+
+  Future<void> write({required String key, required String value}) async {
+    token = value;
+  }
+
+  Future<void> delete({required String key}) async {
+    token = null;
+  }
+}
+
+class _FakeTokenStore extends AuthTokenStore {
+  _FakeTokenStore() : super(_MemoryStorage());
+}
+
+class _FakeRepository extends AuthRepository {
+  _FakeRepository() : super(Dio());
+}
+
+class _FakeDashboardRepository extends DashboardRepository {
+  _FakeDashboardRepository() : super(Dio());
+}
+
+class _FakeItemsRepository extends ItemsRepository {
+  _FakeItemsRepository() : super(Dio());
+
+  @override
+  Future<ItemDetail> fetchItem(String id) async {
+    return ItemDetail(
+      id: id,
+      assetId: 'A-100',
+      name: 'Espresso Machine',
+      quantity: 1,
+      createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+      updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+      location: const ItemLocationSummary(id: 'location-1', name: 'Kitchen'),
+    );
+  }
+
+  @override
+  Future<List<ItemPathEntry>> fetchItemPath(String id) async {
+    return [
+      const ItemPathEntry(
+        type: ItemPathEntryType.location,
+        id: 'location-1',
+        name: 'Kitchen',
+      ),
+      ItemPathEntry(type: ItemPathEntryType.item, id: id, name: 'Espresso Machine'),
+    ];
+  }
+
+  @override
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id) async {
+    return const [
+      MaintenanceEntrySummary(
+        id: 'maint-1',
+        itemId: 'item-1',
+        name: 'Annual descale',
+      ),
+    ];
+  }
+}
+
+class _FakeLocationsRepository extends LocationsRepository {
+  _FakeLocationsRepository() : super(Dio());
+}
+
+class _FakeTagsRepository extends TagsRepository {
+  _FakeTagsRepository() : super(Dio());
+}
+
+class _FakeServerPreferencesStore implements ServerPreferencesStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+}
+
+class _TestServerConfigController extends ServerConfigController {
+  _TestServerConfigController(String url)
+    : super(_FakeServerPreferencesStore()) {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: url,
+        validation: validateServerUrl(url),
+        usesCustomUrl: false,
+      ),
+    );
+  }
+}
+
+class _RouterTestController extends AuthController {
+  _RouterTestController({
+    required super.read,
+    required super.repository,
+    required super.tokenStore,
+    required AuthState initialState,
+  }) {
+    state = initialState;
+  }
+
+  @override
+  Future<void> checkSession() async {}
+}
+
+class _RouterDashboardController extends DashboardController {
+  _RouterDashboardController() : super(repository: _FakeDashboardRepository()) {
+    state = DashboardState(
+      stats: DashboardSection<GroupStatistics>.loaded(
+        GroupStatistics(
+          totalUsers: 2,
+          totalItems: 48,
+          totalLocations: 6,
+          totalTags: 10,
+          totalItemPrice: 13499,
+          totalWithWarranty: 12,
+        ),
+      ),
+      recentItems: DashboardSection<List<RecentDashboardItem>>.loaded([
+        RecentDashboardItem(
+          id: 'item-1',
+          assetId: 'A-100',
+          name: 'Espresso Machine',
+          quantity: 1,
+          purchasePrice: 799,
+          insuranceValue: 900,
+          createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+        ),
+      ]),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded([
+        MaintenanceAlert(
+          id: 'maintenance-1',
+          itemId: 'item-9',
+          itemName: 'Boiler',
+          name: 'Annual service',
+          scheduledDate: DateTime.parse('2026-06-10T00:00:00.000Z'),
+          completedDate: null,
+        ),
+      ]),
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+class _RouterItemsController extends ItemsController {
+  _RouterItemsController() : super(repository: _FakeItemsRepository()) {
+    state = ItemsState(
+      query: const ItemsQuery(),
+      items: const <ItemSummary>[],
+      total: 0,
+      status: ItemsStatus.empty,
+      isRefreshing: false,
+      isLoadingMore: false,
+      selectedItemIds: const <String>{},
+      bulkEditStatus: BulkEditStatus.idle,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+class _RouterTaxonomyController extends TaxonomyController {
+  _RouterTaxonomyController()
+    : super(
+        locationsRepository: _FakeLocationsRepository(),
+        tagsRepository: _FakeTagsRepository(),
+      ) {
+    state = TaxonomyState(
+      locationTree: const <LocationTreeNode>[],
+      tags: <InventoryTag>[],
+      locationsStatus: TaxonomyLoadStatus.empty,
+      tagsStatus: TaxonomyLoadStatus.empty,
+      isRefreshing: false,
+      mutationStatus: TaxonomyMutationStatus.idle,
+      expandedLocationIds: const <String>{},
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+const _authenticatedUser = AuthUser(
+  id: 'user-1',
+  name: 'Test User',
+  email: 'user@example.com',
+  isSuperuser: false,
+  isBlocked: false,
+  defaultGroupId: null,
+  groupIds: <String>[],
+  isOwner: false,
+  oidcIssuer: null,
+  oidcSubject: null,
+  permissions: <String>[],
+  groupRole: '',
+);
+
+void main() {
+  Future<void> pumpRouterApp(
+    WidgetTester tester, {
+    required AuthState initialState,
+    required String initialLocation,
+    Size size = const Size(1200, 2400),
+  }) async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _RouterTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+      initialState: initialState,
+    );
+    final dashboardController = _RouterDashboardController();
+    final itemsController = _RouterItemsController();
+    final taxonomyController = _RouterTaxonomyController();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          dashboardControllerProvider.overrideWith(
+            (ref) => dashboardController,
+          ),
+          itemsRepositoryProvider.overrideWithValue(_FakeItemsRepository()),
+          itemsControllerProvider.overrideWith((ref) => itemsController),
+          taxonomyControllerProvider.overrideWith((ref) => taxonomyController),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          appRouterInitialLocationProvider.overrideWith(
+            (ref) => initialLocation,
+          ),
+        ],
+        child: KeyedSubtree(
+          key: ValueKey(initialLocation),
+          child: const HoomiApp(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+
+  String currentLocation(WidgetTester tester, Finder finder) {
+    final context = tester.element(finder);
+    return GoRouter.of(context).routeInformationProvider.value.uri.toString();
+  }
+
+  testWidgets('unauthenticated direct /dashboard shows login', (tester) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+      initialLocation: AppRoutes.dashboard,
+    );
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(
+      currentLocation(tester, find.text('Welcome back')),
+      contains('/login'),
+    );
+  });
+
+  testWidgets('unauthenticated direct /pantry preserves from query', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+      initialLocation: AppRoutes.pantry,
+    );
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(
+      currentLocation(tester, find.text('Welcome back')),
+      contains('from=%2Fpantry'),
+    );
+  });
+
+  testWidgets('unauthenticated direct /items/new preserves from query', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.unauthenticated),
+      initialLocation: AppRoutes.itemsNew,
+    );
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(
+      currentLocation(tester, find.text('Welcome back')),
+      contains('from=%2Fitems%2Fnew'),
+    );
+  });
+
+  testWidgets('authenticated direct /login redirects to dashboard', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: AppRoutes.login,
+    );
+
+    expect(find.text('Home Pulse'), findsOneWidget);
+    expect(
+      currentLocation(tester, find.text('Home Pulse')),
+      AppRoutes.dashboard,
+    );
+  });
+
+  testWidgets('checking session direct /dashboard renders loading', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.checkingSession),
+      initialLocation: AppRoutes.dashboard,
+    );
+
+    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+  });
+
+  testWidgets('checking session resolving to unauthenticated leaves loading', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _RouterTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+      initialState: const AuthState(status: AuthStatus.checkingSession),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          itemsControllerProvider.overrideWith(
+            (ref) => _RouterItemsController(),
+          ),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          appRouterInitialLocationProvider.overrideWith(
+            (ref) => AppRoutes.dashboard,
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Checking your Hoomi session...'), findsOneWidget);
+
+    controller.state = const AuthState(status: AuthStatus.unauthenticated);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('two-factor-required direct /dashboard renders 2FA', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(status: AuthStatus.twoFactorRequired),
+      initialLocation: AppRoutes.dashboard,
+    );
+
+    expect(find.text('Two-Factor Verification'), findsOneWidget);
+  });
+
+  testWidgets('authenticated direct routes render placeholders', (
+    tester,
+  ) async {
+    final routes = <String, String>{
+      AppRoutes.dashboard: 'Home Pulse',
+      AppRoutes.items: 'No inventory yet',
+      AppRoutes.scan: 'Scanner Coming Next',
+      AppRoutes.analytics: 'Analytics Coming Next',
+      AppRoutes.profile: 'Profile Coming Next',
+      AppRoutes.settings: 'Settings Coming Next',
+      AppRoutes.pantry: 'Module Coming Next',
+      AppRoutes.shopping: 'Module Coming Next',
+      AppRoutes.recipes: 'Module Coming Next',
+    };
+
+    for (final entry in routes.entries) {
+      await pumpRouterApp(
+        tester,
+        initialState: const AuthState(
+          status: AuthStatus.authenticated,
+          user: _authenticatedUser,
+        ),
+        initialLocation: entry.key,
+      );
+
+      expect(find.text(entry.value), findsOneWidget);
+      expect(currentLocation(tester, find.text(entry.value)), entry.key);
+    }
+  });
+
+  testWidgets('authenticated direct /locations renders locations screen', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: AppRoutes.locations,
+    );
+
+    expect(find.byType(LocationsScreen), findsOneWidget);
+    expect(currentLocation(tester, find.byType(LocationsScreen)), AppRoutes.locations);
+  });
+
+  testWidgets('authenticated direct /items/new renders create form', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: AppRoutes.itemsNew,
+    );
+
+    expect(find.text('Create Item'), findsWidgets);
+    expect(
+      currentLocation(tester, find.text('Create Item').first),
+      AppRoutes.itemsNew,
+    );
+  });
+
+  testWidgets('authenticated direct /items/:id renders detail screen', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: AppRoutes.itemDetail('item-1'),
+    );
+
+    expect(find.text('Espresso Machine'), findsWidgets);
+    expect(
+      currentLocation(tester, find.text('Espresso Machine').first),
+      AppRoutes.itemDetail('item-1'),
+    );
+  });
+}

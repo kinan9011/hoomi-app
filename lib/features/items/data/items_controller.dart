@@ -1,0 +1,446 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../models/item_models.dart';
+import 'items_repository.dart';
+
+enum ItemsStatus { initial, loading, loaded, empty, failure }
+
+enum BulkEditStatus { idle, submitting, success, partialSuccess, failure }
+
+class ItemsState {
+  const ItemsState({
+    required this.query,
+    required this.items,
+    required this.total,
+    required this.status,
+    required this.isRefreshing,
+    required this.isLoadingMore,
+    this.error,
+    this.appendError,
+    required this.selectedItemIds,
+    required this.bulkEditStatus,
+    this.lastBulkEditResult,
+    this.bulkEditError,
+  });
+
+  const ItemsState.initial()
+    : query = const ItemsQuery(),
+      items = const <ItemSummary>[],
+      total = 0,
+      status = ItemsStatus.initial,
+      isRefreshing = false,
+      isLoadingMore = false,
+      error = null,
+      appendError = null,
+      selectedItemIds = const <String>{},
+      bulkEditStatus = BulkEditStatus.idle,
+      lastBulkEditResult = null,
+      bulkEditError = null;
+
+  final ItemsQuery query;
+  final List<ItemSummary> items;
+  final int total;
+  final ItemsStatus status;
+  final bool isRefreshing;
+  final bool isLoadingMore;
+  final Object? error;
+  final Object? appendError;
+  final Set<String> selectedItemIds;
+  final BulkEditStatus bulkEditStatus;
+  final BulkEditResult? lastBulkEditResult;
+  final Object? bulkEditError;
+
+  bool get hasActiveQuery =>
+      query.search.trim().isNotEmpty ||
+      query.locationIds.isNotEmpty ||
+      query.tagIds.isNotEmpty ||
+      query.includeArchived ||
+      query.photoFilter != PhotoFilter.any ||
+      query.sort != ItemsSort.newest ||
+      query.pageSize != 25;
+
+  bool get hasMore => items.length < total;
+  bool get isSelectionMode => selectedItemIds.isNotEmpty;
+  int get shownCount => items.length;
+
+  ItemsState copyWith({
+    ItemsQuery? query,
+    List<ItemSummary>? items,
+    int? total,
+    ItemsStatus? status,
+    bool? isRefreshing,
+    bool? isLoadingMore,
+    Object? error,
+    bool clearError = false,
+    Object? appendError,
+    bool clearAppendError = false,
+    Set<String>? selectedItemIds,
+    BulkEditStatus? bulkEditStatus,
+    BulkEditResult? lastBulkEditResult,
+    bool clearLastBulkEditResult = false,
+    Object? bulkEditError,
+    bool clearBulkEditError = false,
+  }) {
+    return ItemsState(
+      query: query ?? this.query,
+      items: items ?? this.items,
+      total: total ?? this.total,
+      status: status ?? this.status,
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      error: clearError ? null : (error ?? this.error),
+      appendError: clearAppendError ? null : (appendError ?? this.appendError),
+      selectedItemIds: selectedItemIds ?? this.selectedItemIds,
+      bulkEditStatus: bulkEditStatus ?? this.bulkEditStatus,
+      lastBulkEditResult: clearLastBulkEditResult
+          ? null
+          : (lastBulkEditResult ?? this.lastBulkEditResult),
+      bulkEditError: clearBulkEditError
+          ? null
+          : (bulkEditError ?? this.bulkEditError),
+    );
+  }
+}
+
+final itemsControllerProvider =
+    StateNotifierProvider<ItemsController, ItemsState>((ref) {
+      return ItemsController(repository: ref.read(itemsRepositoryProvider))
+        ..load();
+    });
+
+class ItemsController extends StateNotifier<ItemsState> {
+  ItemsController({required ItemsRepository repository})
+    : _repository = repository,
+      super(const ItemsState.initial());
+
+  final ItemsRepository _repository;
+
+  Timer? _searchDebounce;
+  int _requestId = 0;
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    super.dispose();
+  }
+
+  Future<void> load() async {
+    await _loadPage(
+      query: state.query.copyWith(page: 1),
+      showLoadingState: true,
+      refreshing: false,
+    );
+  }
+
+  Future<void> refresh() async {
+    state = state.copyWith(
+      isRefreshing: true,
+      clearError: true,
+      clearAppendError: true,
+    );
+
+    try {
+      await _loadPage(
+        query: state.query.copyWith(page: 1),
+        showLoadingState: state.items.isEmpty,
+        refreshing: true,
+      );
+    } finally {
+      state = state.copyWith(isRefreshing: false);
+    }
+  }
+
+  Future<void> retry() => load();
+
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) {
+      return;
+    }
+
+    state = state.copyWith(isLoadingMore: true, clearAppendError: true);
+    try {
+      final nextQuery = state.query.copyWith(page: state.query.page + 1);
+      final page = await _repository.fetchItems(nextQuery);
+      final combined = _sortItems([
+        ...state.items,
+        ...page.items,
+      ], nextQuery.sort);
+      state = state.copyWith(
+        query: nextQuery,
+        items: combined,
+        total: page.total,
+        status: combined.isEmpty ? ItemsStatus.empty : ItemsStatus.loaded,
+        isLoadingMore: false,
+      );
+    } catch (error) {
+      state = state.copyWith(isLoadingMore: false, appendError: error);
+    }
+  }
+
+  Future<void> retryLoadMore() => loadMore();
+
+  void updateSearch(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 350), () {
+      unawaited(
+        _applyQuery(state.query.copyWith(search: value.trim(), page: 1)),
+      );
+    });
+  }
+
+  Future<void> applyFilters({
+    List<String>? locationIds,
+    List<String>? tagIds,
+    bool? includeArchived,
+    PhotoFilter? photoFilter,
+    int? pageSize,
+  }) {
+    return _applyQuery(
+      state.query.copyWith(
+        locationIds: locationIds ?? state.query.locationIds,
+        tagIds: tagIds ?? state.query.tagIds,
+        includeArchived: includeArchived ?? state.query.includeArchived,
+        photoFilter: photoFilter ?? state.query.photoFilter,
+        pageSize: pageSize ?? state.query.pageSize,
+        page: 1,
+      ),
+    );
+  }
+
+  Future<void> applySort(ItemsSort sort) {
+    return _applyQuery(state.query.copyWith(sort: sort, page: 1));
+  }
+
+  Future<void> clearFilters() {
+    return _applyQuery(
+      state.query.copyWith(
+        search: '',
+        locationIds: const <String>[],
+        tagIds: const <String>[],
+        includeArchived: false,
+        photoFilter: PhotoFilter.any,
+        sort: ItemsSort.newest,
+        page: 1,
+        pageSize: 25,
+      ),
+    );
+  }
+
+  void enterSelection(String itemId) {
+    state = state.copyWith(selectedItemIds: {itemId});
+  }
+
+  void toggleSelection(String itemId) {
+    final next = {...state.selectedItemIds};
+    if (!next.add(itemId)) {
+      next.remove(itemId);
+    }
+    state = state.copyWith(selectedItemIds: next);
+  }
+
+  void clearSelection() {
+    state = state.copyWith(selectedItemIds: const <String>{});
+  }
+
+  Future<void> refreshAfterItemMutation() async {
+    final requestId = ++_requestId;
+    final query = state.query.copyWith(page: 1);
+    final previousItems = state.items;
+
+    state = state.copyWith(
+      query: query,
+      isRefreshing: true,
+      clearError: true,
+      clearAppendError: true,
+    );
+
+    try {
+      final page = await _repository.fetchItems(query);
+      if (requestId != _requestId) {
+        return;
+      }
+
+      final items = _sortItems(page.items, query.sort);
+      final visibleIds = items.map((item) => item.id).toSet();
+      final selectedItemIds = state.selectedItemIds
+          .where(visibleIds.contains)
+          .toSet();
+
+      state = state.copyWith(
+        query: query,
+        items: items,
+        total: page.total,
+        status: items.isEmpty ? ItemsStatus.empty : ItemsStatus.loaded,
+        isRefreshing: false,
+        selectedItemIds: selectedItemIds,
+        clearError: true,
+        clearAppendError: true,
+      );
+    } catch (error) {
+      if (requestId != _requestId) {
+        return;
+      }
+
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? ItemsStatus.failure : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+
+  Future<void> applyBulkEdit(BulkEditAction action, String value) async {
+    final selectedIds = state.selectedItemIds.toList(growable: false);
+    if (selectedIds.isEmpty) {
+      return;
+    }
+
+    final normalizedValue = value.trim();
+    if (action == BulkEditAction.setField &&
+        !_isSupportedSetFieldValue(normalizedValue)) {
+      state = state.copyWith(
+        bulkEditStatus: BulkEditStatus.failure,
+        bulkEditError: const FormatException('Unsupported custom field value.'),
+        clearLastBulkEditResult: true,
+      );
+      return;
+    }
+
+    state = state.copyWith(
+      bulkEditStatus: BulkEditStatus.submitting,
+      clearBulkEditError: true,
+      clearLastBulkEditResult: true,
+    );
+
+    try {
+      final result = await _repository.bulkEdit(
+        BulkEditRequest(
+          itemIds: selectedIds,
+          action: action,
+          value: normalizedValue,
+        ),
+      );
+
+      final bulkStatus = result.errors.isEmpty
+          ? BulkEditStatus.success
+          : BulkEditStatus.partialSuccess;
+
+      state = state.copyWith(
+        bulkEditStatus: bulkStatus,
+        lastBulkEditResult: result,
+        selectedItemIds: const <String>{},
+      );
+
+      await _loadPage(
+        query: state.query.copyWith(page: 1),
+        showLoadingState: false,
+        refreshing: true,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        bulkEditStatus: BulkEditStatus.failure,
+        bulkEditError: error,
+      );
+    }
+  }
+
+  void clearBulkEditFeedback() {
+    state = state.copyWith(
+      bulkEditStatus: BulkEditStatus.idle,
+      clearLastBulkEditResult: true,
+      clearBulkEditError: true,
+    );
+  }
+
+  Future<void> _applyQuery(ItemsQuery query) async {
+    _searchDebounce?.cancel();
+    await _loadPage(query: query, showLoadingState: true, refreshing: false);
+  }
+
+  Future<void> _loadPage({
+    required ItemsQuery query,
+    required bool showLoadingState,
+    required bool refreshing,
+  }) async {
+    final requestId = ++_requestId;
+    final previousItems = state.items;
+
+    if (showLoadingState) {
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? ItemsStatus.loading : state.status,
+        clearError: true,
+        clearAppendError: true,
+      );
+    } else {
+      state = state.copyWith(
+        query: query,
+        clearError: true,
+        clearAppendError: true,
+      );
+    }
+
+    try {
+      final page = await _repository.fetchItems(query);
+      if (requestId != _requestId) {
+        return;
+      }
+
+      final items = _sortItems(page.items, query.sort);
+      state = state.copyWith(
+        query: query,
+        items: items,
+        total: page.total,
+        status: items.isEmpty ? ItemsStatus.empty : ItemsStatus.loaded,
+        isRefreshing: refreshing ? false : state.isRefreshing,
+        clearError: true,
+        clearAppendError: true,
+      );
+    } catch (error) {
+      if (requestId != _requestId) {
+        return;
+      }
+
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? ItemsStatus.failure : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+
+  List<ItemSummary> _sortItems(List<ItemSummary> items, ItemsSort sort) {
+    final sorted = [...items];
+
+    num itemValue(ItemSummary item) =>
+        item.insuranceValue ?? item.purchasePrice ?? 0;
+
+    switch (sort) {
+      case ItemsSort.valueHigh:
+        sorted.sort((a, b) => itemValue(b).compareTo(itemValue(a)));
+      case ItemsSort.valueLow:
+        sorted.sort((a, b) => itemValue(a).compareTo(itemValue(b)));
+      case ItemsSort.name:
+        sorted.sort(
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
+      case ItemsSort.newest || ItemsSort.updated:
+        break;
+    }
+
+    return sorted;
+  }
+
+  bool _isSupportedSetFieldValue(String value) {
+    final parts = value.split(':');
+    if (parts.length != 2 || parts.first != 'quantity') {
+      return false;
+    }
+
+    return num.tryParse(parts.last) != null;
+  }
+}

@@ -1,0 +1,84 @@
+// ignore_for_file: invalid_annotation_target
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'auth_models.freezed.dart';
+part 'auth_models.g.dart';
+
+@freezed
+class LoginRequest with _$LoginRequest {
+  const factory LoginRequest({
+    @JsonKey(name: 'username') required String email,
+    required String password,
+    required bool stayLoggedIn,
+  }) = _LoginRequest;
+
+  factory LoginRequest.fromJson(Map<String, dynamic> json) =>
+      _$LoginRequestFromJson(json);
+}
+
+@freezed
+class RegisterRequest with _$RegisterRequest {
+  const factory RegisterRequest({
+    String? token,
+    required String name,
+    required String email,
+    required String password,
+  }) = _RegisterRequest;
+
+  factory RegisterRequest.fromJson(Map<String, dynamic> json) =>
+      _$RegisterRequestFromJson(json);
+}
+
+@freezed
+class TokenResponse with _$TokenResponse {
+  const factory TokenResponse({
+    required String token,
+    required DateTime expiresAt,
+    String? attachmentToken,
+    @Default(false) bool twoFactorRequired,
+  }) = _TokenResponse;
+
+  factory TokenResponse.fromJson(Map<String, dynamic> json) =>
+      _$TokenResponseFromJson(json);
+}
+
+@freezed
+class AuthUser with _$AuthUser {
+  const factory AuthUser({
+    required String id,
+    required String name,
+    required String email,
+    required bool isSuperuser,
+    required bool isBlocked,
+    String? defaultGroupId,
+    @Default(<String>[]) List<String> groupIds,
+    required bool isOwner,
+    String? oidcIssuer,
+    String? oidcSubject,
+    @Default(<String>[]) List<String> permissions,
+    @Default('') String groupRole,
+  }) = _AuthUser;
+
+  factory AuthUser.fromJson(Map<String, dynamic> json) =>
+      _$AuthUserFromJson(json);
+}
+
+@freezed
+class WrappedAuthUser with _$WrappedAuthUser {
+  const factory WrappedAuthUser({required AuthUser item}) = _WrappedAuthUser;
+
+  factory WrappedAuthUser.fromJson(Map<String, dynamic> json) =>
+      _$WrappedAuthUserFromJson(json);
+}
+
+@freezed
+class TwoFactorVerifyRequest with _$TwoFactorVerifyRequest {
+  const factory TwoFactorVerifyRequest({
+    required String method,
+    required String code,
+  }) = _TwoFactorVerifyRequest;
+
+  factory TwoFactorVerifyRequest.fromJson(Map<String, dynamic> json) =>
+      _$TwoFactorVerifyRequestFromJson(json);
+}

@@ -1,13 +1,436 @@
 {
   "@@locale": "ar",
   "appTitle": "هومي",
-  "loading": "جاري التحميل...",
+  "setupCompleteTitle": "هومي جاهز",
+  "setupCompleteBody": "تم إعداد أساس التطبيق. ستظهر ميزات المخزون عند إضافتها.",
+  "setupStatusAction": "تحقق من حالة الإعداد",
+  "settingUpHoomi": "جاري إعداد هومي...",
+  "emptyInventoryScreensTitle": "لا توجد شاشات مخزون بعد",
+  "emptyInventoryScreensBody": "الأساس جاهز. ستظهر شاشات الميزات في المراحل التالية.",
+  "setupScreenError": "تعذر على هومي تحميل شاشة الإعداد. حاول مرة أخرى.",
+  "tryLoadingAgain": "حاول التحميل مرة أخرى",
+  "signIn": "تسجيل الدخول",
+  "signUp": "إنشاء حساب",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "keepMeSignedIn": "إبقني مسجلاً للدخول",
+  "serverUrl": "رابط الخادم",
+  "serverUrlHelper": "استخدم رابط هومي السحابي أو رابط خادمك المستضاف ذاتيًا.",
+  "checkServerConnection": "تحقق من اتصال الخادم",
+  "connectionChecking": "جارٍ التحقق من اتصال الخادم...",
+  "connected": "متصل",
+  "serverNotReachable": "الخادم غير متاح",
+  "invalidServerUrlError": "أدخل رابط خادم صالحًا يبدأ بـ http:// أو https://.",
+  "insecureHttpWarning": "يستخدم هذا الخادم HTTP. استخدمه فقط مع خوادم التطوير المحلية أو الموثوقة.",
+  "noAccount": "ليس لديك حساب؟",
+  "alreadyHaveAccount": "لديك حساب بالفعل؟",
+  "twoFactorTitle": "التحقق بخطوتين",
+  "twoFactorSubtitle": "أدخل الرمز المكون من 6 أرقام من تطبيق المصادقة.",
+  "verifyCode": "تحقق من الرمز",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "signInToHoomi": "سجّل الدخول إلى هومي",
+  "newToHoomi": "جديد على هومي؟",
+  "createAccount": "إنشاء حساب",
+  "signingIn": "جارٍ تسجيل الدخول...",
+  "loginHeading": "مرحبًا بعودتك",
+  "loginBody": "سجّل الدخول إلى خادم هومي الخاص بك. تبقى بياناتك في مكان استضافتها.",
+  "loginBackendError": "تعذر على هومي تسجيل دخولك. تحقق من بياناتك وحاول مرة أخرى.",
+  "registerHeading": "أنشئ حساب هومي الخاص بك",
+  "registerBody": "قم بإعداد الوصول إلى خادم جرد المنزل الخاص بك.",
+  "nameLabel": "الاسم",
+  "groupTokenLabel": "رمز المجموعة",
+  "groupTokenHelper": "رمز دعوة اختياري من أسرتك.",
+  "createAccountCta": "إنشاء حساب",
+  "registerLoading": "جارٍ إنشاء الحساب...",
+  "registerSuccess": "تم إنشاء الحساب. سجّل الدخول للمتابعة.",
+  "registerBackendError": "تعذر على هومي إنشاء الحساب. راجع الحقول المميزة وحاول مرة أخرى.",
+  "alreadyHaveAccountPrompt": "لديك حساب بالفعل؟",
+  "signInInstead": "العودة لتسجيل الدخول",
+  "twoFactorCodeLabel": "رمز المصادقة",
+  "useRecoveryCode": "استخدم رمز الاسترداد",
+  "useAuthenticatorCode": "استخدم رمز تطبيق المصادقة",
+  "recoveryCodeLabel": "رمز الاسترداد",
+  "verifyLoginCode": "تحقق من رمز الدخول",
+  "twoFactorLoading": "جارٍ التحقق من الرمز...",
+  "twoFactorBackendError": "تعذر على هومي التحقق من هذا الرمز. افحصه وحاول مرة أخرى.",
+  "sessionLoading": "جارٍ التحقق من جلسة هومي الخاصة بك...",
+  "authenticatedHeading": "تم تسجيل دخولك",
+  "authenticatedBody": "تم ربط حساب هومي الخاص بك. ستصل شاشات الجرد في المرحلة التالية.",
+  "signOutOfHoomi": "تسجيل الخروج من هومي",
+  "dashboard": "لوحة التحكم",
+  "items": "العناصر",
+  "scan": "المسح",
+  "analytics": "التحليلات",
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "signOut": "تسجيل الخروج",
+  "openModuleDrawer": "افتح درج الوحدات",
+  "pinnedModules": "الوحدات المثبتة",
+  "allModules": "كل الوحدات",
+  "comingSoon": "قريبًا",
+  "returnToDashboard": "العودة إلى لوحة التحكم",
+  "routeOpenError": "تعذر على هومي فتح هذا المسار الآن.",
+  "featureComingNext": "الميزة قادمة لاحقًا",
+  "dashboardPlaceholderTitle": "لوحة التحكم قريبًا",
+  "dashboardPlaceholderBody": "سيظهر ملخص مخزون منزلك هنا بعد مرحلة لوحة التحكم.",
+  "dashboardTitle": "لوحة التحكم",
+  "dashboardWelcomeBack": "مرحبًا بعودتك",
+  "dashboardGreetingWithUser": "صباح الخير، {firstName}",
+  "@dashboardGreetingWithUser": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardGreetingWithoutUser": "صباح الخير",
+  "dashboardHomeInventory": "مخزون المنزل",
+  "dashboardHomePulse": "نبض المنزل",
+  "dashboardInsuredValue": "القيمة المؤمنة",
+  "dashboardRefresh": "تحديث لوحة التحكم",
+  "dashboardRefreshing": "جارٍ تحديث بيانات لوحة التحكم",
+  "dashboardInventorySnapshot": "لقطة المخزون",
+  "dashboardTotalItems": "إجمالي العناصر",
+  "dashboardTotalValue": "القيمة الإجمالية",
+  "dashboardLocations": "المواقع",
+  "dashboardMaintenanceDue": "الصيانة المستحقة",
+  "dashboardRecentItems": "العناصر الحديثة",
+  "dashboardRecentEmptyTitle": "لا توجد عناصر حديثة بعد",
+  "dashboardRecentEmptyBody": "ستظهر عناصر المخزون الجديدة هنا بعد إضافتها.",
+  "dashboardRecentError": "تعذر تحميل العناصر الحديثة. حاول تحديث هذا القسم.",
+  "dashboardRecentRetry": "إعادة تحميل العناصر الحديثة",
+  "dashboardMaintenanceEmptyTitle": "لا توجد صيانة مستحقة",
+  "dashboardMaintenanceEmptyBody": "ستظهر العناصر التي تحتاج إلى صيانة هنا عندما يحين وقتها.",
+  "dashboardMaintenanceError": "تعذر تحميل تنبيهات الصيانة. حاول تحديث هذا القسم.",
+  "dashboardMaintenanceRetry": "إعادة تحميل تنبيهات الصيانة",
+  "dashboardStatsError": "تعذر تحميل إحصاءات المخزون. حاول تحديث لوحة التحكم.",
+  "dashboardStatsRetry": "إعادة تحميل إحصاءات لوحة التحكم",
+  "dashboardLoading": "جارٍ تحميل لوحة التحكم...",
+  "dashboardError": "تعذر على هومي تحميل لوحة التحكم. تحقق من الاتصال وحاول مرة أخرى.",
+  "dashboardRetry": "إعادة تحميل لوحة التحكم",
+  "dashboardComingSoon": "قريبًا",
+  "itemsPlaceholderTitle": "العناصر قريبًا",
+  "itemsPlaceholderBody": "سيظهر البحث والفلاتر وقوائم المخزون هنا بعد مرحلة العناصر.",
+  "itemsInventoryTitle": "المخزون",
+  "itemsLoading": "جارٍ تحميل المخزون...",
+  "itemsRefreshing": "جارٍ تحديث المخزون",
+  "itemsError": "تعذر على هومي تحميل المخزون. تحقق من الاتصال وحاول مرة أخرى.",
+  "itemsRetry": "إعادة تحميل المخزون",
+  "itemsQueryError": "تعذر تحديث نتائج المخزون. لا تزال النتائج الحالية متاحة.",
+  "itemsSearchHint": "ابحث في العناصر والوسوم والمواقع",
+  "itemsClearSearch": "مسح بحث العناصر",
+  "itemsFilterTooltip": "فتح فلاتر العناصر",
+  "itemsSortTooltip": "ترتيب نتائج المخزون",
+  "itemsFilterTitle": "تطبيق فلاتر العناصر",
+  "itemsLocationIdsLabel": "المواقع",
+  "itemsTagIdsLabel": "الوسوم",
+  "itemsIncludeArchived": "تضمين العناصر المؤرشفة",
+  "itemsPhotoFilterLabel": "وجود صور",
+  "itemsPhotoFilterAny": "الكل",
+  "itemsHasPhotos": "تحتوي على صور",
+  "itemsWithoutPhotos": "بدون صور",
+  "itemsPerPageLabel": "عدد العناصر في الصفحة",
+  "itemsApplyFilters": "تطبيق فلاتر العناصر",
+  "itemsAddFilterValue": "إضافة",
+  "itemsInvalidId": "أدخل معرفًا صالحًا قبل إضافة هذا الفلتر.",
+  "itemsClearAllFilters": "مسح الكل",
+  "itemsLocationChipPrefix": "موقع",
+  "itemsTagChipPrefix": "وسم",
+  "itemsSortNewest": "الأحدث",
+  "itemsSortUpdated": "المحدثة مؤخرًا",
+  "itemsSortName": "الاسم",
+  "itemsSortValueHigh": "القيمة: من الأعلى إلى الأقل",
+  "itemsSortValueLow": "القيمة: من الأقل إلى الأعلى",
+  "itemsNoResultsTitle": "لا توجد عناصر مخزون مطابقة",
+  "itemsNoResultsBody": "جرّب تغيير البحث أو الفلاتر أو الترتيب لرؤية المزيد من المخزون.",
+  "itemsEmptyTitle": "لا يوجد مخزون بعد",
+  "itemsEmptyBody": "ستظهر عناصر المخزون هنا بعد إضافتها.",
+  "itemsNoLocation": "لا يوجد موقع",
+  "itemsNoLocations": "لم يتم تحديد مواقع",
+  "itemsNoValue": "لا توجد قيمة",
+  "itemsNoTags": "لا توجد وسوم",
+  "itemsTaxonomyFiltersUpdated": "تمت إزالة بعض فلاتر التصنيف المحفوظة لأنها لم تعد موجودة.",
+  "itemsQuantityFieldLabel": "الكمية",
+  "itemsQuantityFieldHelper": "حقل التخصيص المدعوم في المرحلة 5 هو quantity فقط.",
+  "itemsQuantityValue": "الكمية: {count}",
+  "@itemsQuantityValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsShownCount": "تم عرض {shownCount} من أصل {totalCount} عنصر",
+  "@itemsShownCount": {
+    "placeholders": {
+      "shownCount": {
+        "type": "int"
+      },
+      "totalCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsLoadMore": "تحميل المزيد من العناصر",
+  "itemsLoadingMore": "جارٍ تحميل المزيد من عناصر المخزون...",
+  "itemsAppendError": "تعذر تحميل المزيد من عناصر المخزون. لا تزال النتائج الحالية متاحة.",
+  "itemsRetryLoadMore": "إعادة محاولة تحميل المزيد",
+  "itemsAllShown": "تم عرض جميع عناصر المخزون المطابقة",
+  "itemsSelectedCount": "{count, plural, =0 {لا توجد عناصر محددة} =1 {تم تحديد عنصر واحد} =2 {تم تحديد عنصرين} few {تم تحديد {count} عناصر} many {تم تحديد {count} عنصرًا} other {تم تحديد {count} عنصر}}",
+  "@itemsSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsClearSelection": "مسح تحديد العناصر",
+  "itemsBulkChooseAction": "اختر إجراء التعديل الجماعي",
+  "itemsBulkActionTitle": "تعديل العناصر جماعيًا",
+  "itemsBulkSetLocation": "تعيين موقع العنصر",
+  "itemsBulkAddTags": "إضافة وسوم إلى العناصر",
+  "itemsBulkRemoveTags": "إزالة وسوم من العناصر",
+  "itemsBulkSetField": "تعيين حقل مخصص",
+  "itemsBulkApply": "تطبيق التعديل الجماعي",
+  "itemsBulkSubmitting": "جارٍ تطبيق التعديل الجماعي...",
+  "itemsBulkFailure": "تعذر إكمال التعديل الجماعي.",
+  "itemsBulkSuccess": "{updatedCount, plural, =0 {لم يتم تحديث أي عنصر} =1 {تم تحديث عنصر واحد بنجاح} =2 {تم تحديث عنصرين بنجاح} few {تم تحديث {updatedCount} عناصر بنجاح} many {تم تحديث {updatedCount} عنصرًا بنجاح} other {تم تحديث {updatedCount} عنصر بنجاح}}",
+  "@itemsBulkSuccess": {
+    "placeholders": {
+      "updatedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsBulkPartialSuccess": "{updatedCount, plural, =0 {اكتمل التعديل الجماعي مع أخطاء} =1 {تم تحديث عنصر واحد مع بعض الأخطاء} =2 {تم تحديث عنصرين مع بعض الأخطاء} few {تم تحديث {updatedCount} عناصر مع بعض الأخطاء} many {تم تحديث {updatedCount} عنصرًا مع بعض الأخطاء} other {تم تحديث {updatedCount} عنصر مع بعض الأخطاء}}",
+  "@itemsBulkPartialSuccess": {
+    "placeholders": {
+      "updatedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsPerPageValue": "{count} لكل صفحة",
+  "@itemsPerPageValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerPlaceholderTitle": "الماسح قريبًا",
+  "scannerPlaceholderBody": "سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.",
+  "analyticsPlaceholderTitle": "التحليلات قريبًا",
+  "analyticsPlaceholderBody": "ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.",
+  "profilePlaceholderTitle": "الملف الشخصي قريبًا",
+  "profilePlaceholderBody": "ستظهر تفاصيل الملف الشخصي وعناصر التحكم بالحساب هنا بعد مرحلة الملف الشخصي.",
+  "settingsPlaceholderTitle": "الإعدادات قريبًا",
+  "settingsPlaceholderBody": "ستظهر إعدادات التطبيق وتفضيلات الحساب هنا بعد مرحلة الإعدادات.",
+  "modulePlaceholderTitle": "الوحدة قريبًا",
+  "modulePlaceholderBody": "مسار هذه الوحدة جاهز الآن، وستصل تجربتها الكاملة في مرحلة لاحقة.",
+  "inventoryModule": "المخزون",
+  "locationsModule": "المواقع",
+  "pantryModule": "المؤن",
+  "shoppingModule": "التسوق",
+  "recipesModule": "الوصفات",
+  "threeDPrintingModule": "الطباعة ثلاثية الأبعاد",
+  "subscriptionsModule": "الاشتراكات",
+  "choresModule": "المهام المنزلية",
+  "equipmentModule": "المعدات",
+  "backupsModule": "النسخ الاحتياطية",
+  "notificationsModule": "الإشعارات",
+  "collectionsModule": "المجموعات",
+  "cancel": "إلغاء",
+  "save": "حفظ",
+  "delete": "حذف",
   "retry": "إعادة المحاولة",
-  "loginAgain": "تسجيل الدخول مرة أخرى",
-  "nothingHereYet": "لا يوجد شيء هنا بعد",
-  "getStartedBody": "ابدأ بإضافة أول عنصر لك.",
-  "networkError": "لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.",
-  "sessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
-  "serverError": "حدث خطأ ما من جانبنا. يرجى المحاولة مرة أخرى قريباً.",
-  "validationError": "تحقق من مدخلاتك وحاول مرة أخرى."
+  "dismiss": "إخفاء",
+  "itemDetailLoading": "جارٍ تحميل تفاصيل العنصر...",
+  "itemDetailNotFoundTitle": "العنصر غير موجود",
+  "itemDetailNotFoundBody": "لم يعد هذا العنصر متاحًا.",
+  "itemBackToInventory": "العودة إلى المخزون",
+  "itemDetailLoadError": "تعذر على هومي تحميل هذا العنصر.",
+  "itemDetailRetry": "إعادة تحميل تفاصيل العنصر",
+  "itemDetailStaleWarning": "قد تكون تفاصيل العنصر غير محدثة. اسحب للتحديث مرة أخرى.",
+  "itemMediaMutationFailure": "فشلت تغييرات الوسائط، لكن تفاصيل العنصر المحفوظة لا تزال ظاهرة.",
+  "itemShareTooltip": "مشاركة العنصر",
+  "itemEditTooltip": "تعديل العنصر",
+  "itemDeleteTooltip": "حذف العنصر",
+  "itemQuantityChip": "الكمية {count}",
+  "@itemQuantityChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemDetailsNoValue": "لا توجد قيمة",
+  "itemDetailsNoLocation": "لا يوجد موقع",
+  "itemAssetId": "معرّف الأصل: {assetId}",
+  "@itemAssetId": {
+    "placeholders": {
+      "assetId": {
+        "type": "String"
+      }
+    }
+  },
+  "itemLocationSection": "موقع العنصر",
+  "itemInformationSection": "معلومات العنصر",
+  "itemSerialLabel": "الرقم التسلسلي: {value}",
+  "@itemSerialLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemModelLabel": "الطراز: {value}",
+  "@itemModelLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemManufacturerLabel": "الشركة المصنّعة: {value}",
+  "@itemManufacturerLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseSection": "الشراء",
+  "warrantySection": "الضمان",
+  "insuranceSection": "التأمين",
+  "customFieldsSection": "الحقول المخصصة",
+  "notesAttachmentsSection": "الملاحظات والمرفقات",
+  "itemValueLabel": "القيمة: {value}",
+  "@itemValueLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemPurchaseFromLabel": "من: {value}",
+  "@itemPurchaseFromLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemInsuranceProviderLabel": "المزوّد: {value}",
+  "@itemInsuranceProviderLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemInsuranceCoverageLabel": "التغطية: {value}",
+  "@itemInsuranceCoverageLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noCustomFields": "لا توجد حقول مخصصة",
+  "noAttachments": "لا توجد مرفقات",
+  "maintenanceHistoryTitle": "سجل الصيانة",
+  "noMaintenanceHistoryTitle": "لا يوجد سجل صيانة بعد",
+  "noMaintenanceHistoryBody": "ستظهر سجلات الصيانة لهذا العنصر هنا.",
+  "noDate": "لا يوجد تاريخ",
+  "deleteItemTitle": "حذف {itemName}",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItemBody": "هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.",
+  "deleteItemAction": "حذف العنصر",
+  "itemPhotosSection": "صور العنصر",
+  "noItemPhotosYet": "لا توجد صور لهذا العنصر بعد",
+  "addItemPhoto": "إضافة صورة للعنصر",
+  "changeItemPhoto": "تغيير صورة العنصر",
+  "primaryPhoto": "الصورة الأساسية",
+  "itemPhotosQueued": "{count, plural, =0 {لا توجد صور في الانتظار} =1 {صورة واحدة في الانتظار} =2 {صورتان في الانتظار} few {{count} صور في الانتظار} many {{count} صورة في الانتظار} other {{count} صورة في الانتظار}}",
+  "@itemPhotosQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveItemToUploadMedia": "احفظ العنصر لرفع الوسائط الموجودة في الانتظار.",
+  "attachmentsTitle": "المرفقات",
+  "closeAttachments": "إغلاق المرفقات",
+  "attachmentsEmptyBody": "أضف مرفقًا من نموذج العنصر أو من إجراءات الوسائط في شاشة التفاصيل.",
+  "previewAttachment": "معاينة المرفق",
+  "downloadAttachment": "تنزيل المرفق",
+  "deleteAttachment": "حذف المرفق",
+  "itemFormLoading": "جارٍ تحميل نموذج العنصر...",
+  "itemFormLoadError": "تعذر على هومي تحميل نموذج هذا العنصر.",
+  "itemFormTitleCreate": "إنشاء عنصر",
+  "itemFormTitleEdit": "تعديل العنصر",
+  "saveItemChanges": "حفظ تغييرات العنصر",
+  "itemSaveFailure": "تعذر حفظ العنصر. لا تزال تغييراتك موجودة.",
+  "itemPartialMediaFailure": "تم حفظ العنصر، لكن بعض الوسائط ما زالت بحاجة إلى معالجة.",
+  "itemNameLabel": "اسم العنصر",
+  "itemFormLocationLabel": "الموقع",
+  "itemFormNoLocationSelected": "لم يتم تحديد موقع",
+  "itemFormQuantityLabel": "الكمية",
+  "itemFormValueLabel": "القيمة",
+  "itemFormTagsLabel": "الوسوم",
+  "itemFormNoTagsSelected": "لم يتم تحديد وسوم",
+  "itemFormConditionLabel": "الحالة",
+  "itemFormDescriptionLabel": "الوصف",
+  "itemFormSerialNumberLabel": "الرقم التسلسلي",
+  "itemFormModelNumberLabel": "رقم الطراز",
+  "itemFormManufacturerLabel": "الشركة المصنّعة",
+  "itemFormTypeLabel": "نوع العنصر",
+  "itemFormLowStockThresholdLabel": "حد انخفاض المخزون",
+  "itemFormPurchaseFromLabel": "تم الشراء من",
+  "itemFormLifetimeWarrantyLabel": "ضمان مدى الحياة",
+  "itemFormWarrantyDetailsLabel": "تفاصيل الضمان",
+  "itemFormInsuranceProviderLabel": "مزوّد التأمين",
+  "itemFormPolicyNumberLabel": "رقم الوثيقة",
+  "itemFormInsuranceValueLabel": "قيمة التأمين",
+  "itemFormInsuranceNotesLabel": "ملاحظات التأمين",
+  "itemFormCustomFieldEditingSoon": "سيظهر تعديل الحقول المخصصة هنا.",
+  "itemFormNotesLabel": "الملاحظات",
+  "itemFormAttachmentsHelp": "تُفتح المرفقات من ورقة وسائط التفاصيل.",
+  "itemValidationNameRequired": "أدخل اسم العنصر قبل الحفظ.",
+  "itemValidationLocationRequired": "اختر موقعًا قبل حفظ هذا العنصر.",
+  "itemValidationQuantityRequired": "أدخل كمية قبل حفظ هذا العنصر.",
+  "itemValidationValueRequired": "أدخل قيمة قبل حفظ هذا العنصر.",
+  "edit": "تعديل",
+  "search": "بحث",
+  "filter": "تصفية",
+  "sort": "ترتيب",
+  "all": "الكل",
+  "noResults": "لا توجد نتائج",
+  "totalItems": "{count, plural, =0 {لا توجد عناصر} =1 {عنصر واحد} =2 {عنصران} few {{count} عناصر} many {{count} عنصرًا} other {{count} عنصر}}",
+  "@totalItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalValue": "القيمة الإجمالية: {value}",
+  "@totalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

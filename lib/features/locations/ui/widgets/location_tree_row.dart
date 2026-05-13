@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_card.dart';
+import '../../models/location_models.dart';
+import 'location_delete_dialog.dart';
+import 'location_form_sheet.dart';
+
+class LocationTreeRow extends StatelessWidget {
+  const LocationTreeRow({
+    super.key,
+    required this.node,
+    required this.expandedIds,
+    required this.onToggleExpanded,
+    this.level = 0,
+  });
+
+  final LocationTreeNode node;
+  final Set<String> expandedIds;
+  final ValueChanged<String> onToggleExpanded;
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    final expanded = expandedIds.contains(node.id);
+    final hasChildren = node.children.isNotEmpty;
+    final indent = (level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg).toDouble();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsDirectional.only(start: indent),
+          child: HoomiCard(
+            style: HoomiCardStyle.outlined,
+            padding: const EdgeInsets.all(HoomiSpacing.sm),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 40,
+                  child: hasChildren
+                      ? IconButton(
+                          tooltip: expanded ? 'Collapse' : 'Expand',
+                          onPressed: () => onToggleExpanded(node.id),
+                          icon: Icon(
+                            expanded
+                                ? Icons.expand_more
+                                : Icons.chevron_right,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(node.name),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Text(
+                        '${node.recursiveItemCount} items',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Edit Location',
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(HoomiSpacing.radiusXl),
+                      ),
+                    ),
+                    builder: (context) => LocationFormSheet(
+                      initialName: node.name,
+                      editingLocationId: node.id,
+                    ),
+                  ),
+                  icon: const Icon(Icons.edit_outlined),
+                ),
+                IconButton(
+                  tooltip: 'Delete Location',
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => LocationDeleteDialog(
+                      locationName: node.name,
+                      childCount: node.children.length,
+                      itemCount: node.recursiveItemCount,
+                    ),
+                  ),
+                  icon: const Icon(Icons.delete_outline),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (expanded)
+          for (final child in node.children) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            LocationTreeRow(
+              node: child,
+              expandedIds: expandedIds,
+              onToggleExpanded: onToggleExpanded,
+              level: level + 1,
+            ),
+          ],
+      ],
+    );
+  }
+}

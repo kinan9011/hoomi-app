@@ -1,0 +1,218 @@
+<h2>Technology Stack & Patterns</h2>
+<p class="subtitle">Concrete choices for every layer — what packages, what patterns, what conventions</p>
+
+<div style="display:grid;gap:16px">
+
+  <div class="mockup">
+    <div class="mockup-header">Core Dependencies</div>
+    <div class="mockup-body" style="font-size:13px;line-height:1.7">
+      <table style="width:100%;border-collapse:collapse;color:#e0e0e0">
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700;width:160px">State Management</td>
+          <td style="padding:6px 8px"><code>flutter_riverpod</code> + <code>riverpod_annotation</code> — code-gen providers, AsyncNotifier for async state</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Routing</td>
+          <td style="padding:6px 8px"><code>go_router</code> — StatefulShellRoute for tab persistence, typed routes</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">HTTP</td>
+          <td style="padding:6px 8px"><code>dio</code> — interceptor chain, multipart uploads, cancel tokens</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Local Cache</td>
+          <td style="padding:6px 8px"><code>drift</code> (SQLite) — typed queries, migrations, works on all platforms</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Secure Storage</td>
+          <td style="padding:6px 8px"><code>flutter_secure_storage</code> — auth tokens, server URL, purchase receipts</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Models</td>
+          <td style="padding:6px 8px"><code>freezed</code> + <code>json_serializable</code> — immutable models, union types, JSON serialization</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">iOS Payments</td>
+          <td style="padding:6px 8px"><code>in_app_purchase</code> (official Flutter plugin) — StoreKit 2</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Android Payments</td>
+          <td style="padding:6px 8px"><code>in_app_purchase</code> (official Flutter plugin) — Google Play Billing</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Desktop Payments</td>
+          <td style="padding:6px 8px"><code>url_launcher</code> → Stripe Checkout session URL. Backend webhook confirms.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Camera/Scanner</td>
+          <td style="padding:6px 8px"><code>mobile_scanner</code> — ML Kit barcode scanning, works on mobile + desktop webcams</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Image Picker</td>
+          <td style="padding:6px 8px"><code>image_picker</code> — camera capture + gallery for item photos</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">Charts</td>
+          <td style="padding:6px 8px"><code>fl_chart</code> — analytics charts (lighter than chart.js port)</td>
+        </tr>
+        <tr style="border-bottom:1px solid #333">
+          <td style="padding:6px 8px;font-weight:700">QR Generation</td>
+          <td style="padding:6px 8px"><code>qr_flutter</code> — already in existing app</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 8px;font-weight:700">Localization</td>
+          <td style="padding:6px 8px"><code>flutter_localizations</code> + <code>intl</code> — ARB files, English + Arabic (RTL)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">Repository Pattern</div>
+    <div class="mockup-body" style="font-family:monospace;font-size:12px;line-height:1.5;padding:16px">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+// Every feature follows this pattern:
+
+// 1. MODEL — freezed data class
+@freezed
+class Item with _$Item {
+  factory Item({
+    required String id,
+    required String name,
+    String? description,
+    Location? location,
+    List&lt;String&gt; labelIds,
+    List&lt;Attachment&gt; attachments,
+    DateTime createdAt,
+  }) = _Item;
+  factory Item.fromJson(Map&lt;String, dynamic&gt; json) =&gt;
+      _$ItemFromJson(json);
+}
+
+// 2. REPOSITORY — hand-crafted Dio calls
+class ItemsRepository {
+  ItemsRepository(this._dio);
+  final Dio _dio;
+
+  Future&lt;PaginatedResult&lt;Item&gt;&gt; getItems({
+    int page = 1,
+    int pageSize = 25,
+    ItemFilter? filter,
+  }) async {
+    final response = await _dio.get('/api/v1/items',
+      queryParameters: filter?.toQueryParams());
+    return PaginatedResult.fromJson(
+      response.data, Item.fromJson);
+  }
+
+  Future&lt;Item&gt; getItem(String id) async { ... }
+  Future&lt;Item&gt; createItem(ItemCreate data) async { ... }
+  Future&lt;Item&gt; updateItem(String id, ItemUpdate data) async { ... }
+  Future&lt;void&gt; deleteItem(String id) async { ... }
+}
+
+// 3. PROVIDER — Riverpod annotation
+@riverpod
+ItemsRepository itemsRepository(Ref ref) {
+  return ItemsRepository(ref.watch(dioProvider));
+}
+
+@riverpod
+class ItemsController extends _$ItemsController {
+  @override
+  FutureOr&lt;List&lt;Item&gt;&gt; build() =&gt; _fetch();
+
+  Future&lt;List&lt;Item&gt;&gt; _fetch() async {
+    final repo = ref.watch(itemsRepositoryProvider);
+    return repo.getItems();
+  }
+}
+
+// 4. UI — consumes provider
+class ItemsListScreen extends ConsumerWidget {
+  Widget build(context, ref) {
+    final items = ref.watch(itemsControllerProvider);
+    return items.when(
+      data: (list) =&gt; ItemsGrid(items: list),
+      loading: () =&gt; LoadingView(),
+      error: (e, _) =&gt; ErrorView(error: e),
+    );
+  }
+}
+</pre>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="mockup">
+      <div class="mockup-header">Subscription Guard Pattern</div>
+      <div class="mockup-body" style="font-family:monospace;font-size:11px;line-height:1.5;padding:12px">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+// Widget that gates module access
+class SubscriptionGuard extends ConsumerWidget {
+  final String requiredModule;
+  final Widget child;
+  final Widget? lockedFallback;
+
+  Widget build(context, ref) {
+    final sub = ref.watch(subscriptionProvider);
+    if (sub.allowsModule(requiredModule)) {
+      return child;
+    }
+    return lockedFallback ??
+      UpgradePrompt(module: requiredModule);
+  }
+}
+
+// Usage in drawer:
+SubscriptionGuard(
+  requiredModule: 'pantry',
+  child: PantryScreen(),
+)
+</pre>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">Cache Strategy</div>
+      <div class="mockup-body" style="font-family:monospace;font-size:11px;line-height:1.5;padding:12px">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+// Online-first with cache fallback:
+
+1. Request → API
+2. Success → cache response → return
+3. Failure (offline/timeout):
+   → Read from Drift cache
+   → Show stale indicator in UI
+4. TTL-based invalidation
+   → Dashboard: 5 min
+   → Items list: 10 min
+   → Item detail: 30 min
+   → Settings: 1 hour
+
+// Cache cleared on:
+  - Server URL change
+  - Logout
+  - Manual "clear cache" in settings
+  - App version upgrade (schema change)
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">Conventions & Rules</div>
+    <div class="mockup-body" style="font-size:13px;line-height:1.8;padding:16px;color:#e0e0e0">
+      <ul style="margin:0;padding-left:20px">
+        <li><strong>File naming:</strong> <code>feature_name_screen.dart</code>, <code>feature_name_repository.dart</code>, <code>feature_name_controller.dart</code></li>
+        <li><strong>All user-facing strings</strong> go through ARB localization — no hardcoded text</li>
+        <li><strong>Design tokens only</strong> — no raw colors/sizes in widgets. Use <code>theme.colorScheme</code> + custom extensions</li>
+        <li><strong>Models are immutable</strong> — freezed classes, no mutable state outside Riverpod</li>
+        <li><strong>Errors are typed</strong> — <code>AuthException</code>, <code>NetworkException</code>, <code>ServerException</code>, <code>ValidationException</code></li>
+        <li><strong>No God widgets</strong> — extract when a widget exceeds ~150 lines</li>
+        <li><strong>Platform checks</strong> via <code>defaultTargetPlatform</code> for payment provider selection</li>
+        <li><strong>E2EE readiness</strong> — repositories accept/return model objects, never raw JSON in UI layer</li>
+      </ul>
+    </div>
+  </div>
+
+</div>

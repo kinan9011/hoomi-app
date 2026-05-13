@@ -1,0 +1,537 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'item_models.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$ItemLocationSummaryImpl _$$ItemLocationSummaryImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemLocationSummaryImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+);
+
+Map<String, dynamic> _$$ItemLocationSummaryImplToJson(
+  _$ItemLocationSummaryImpl instance,
+) => <String, dynamic>{'id': instance.id, 'name': instance.name};
+
+_$ItemTagSummaryImpl _$$ItemTagSummaryImplFromJson(Map<String, dynamic> json) =>
+    _$ItemTagSummaryImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      color: json['color'] as String?,
+    );
+
+Map<String, dynamic> _$$ItemTagSummaryImplToJson(
+  _$ItemTagSummaryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'color': instance.color,
+};
+
+_$ItemSummaryImpl _$$ItemSummaryImplFromJson(Map<String, dynamic> json) =>
+    _$ItemSummaryImpl(
+      id: json['id'] as String,
+      assetId: json['assetId'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String?,
+      quantity: (json['quantity'] as num).toInt(),
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      purchasePrice: _nullableNumFromJson(json['purchasePrice']),
+      insuranceValue: _nullableNumFromJson(json['insuranceValue']),
+      archived: json['archived'] as bool? ?? false,
+      itemType: json['itemType'] as String?,
+      condition: json['condition'] as String?,
+      lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
+      location: json['location'] == null
+          ? null
+          : ItemLocationSummary.fromJson(
+              json['location'] as Map<String, dynamic>,
+            ),
+      tags:
+          (json['tags'] as List<dynamic>?)
+              ?.map((e) => ItemTagSummary.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ItemTagSummary>[],
+      imageId: json['imageId'] as String?,
+      thumbnailId: json['thumbnailId'] as String?,
+      warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+    );
+
+Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'assetId': instance.assetId,
+      'name': instance.name,
+      'description': instance.description,
+      'quantity': instance.quantity,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'purchasePrice': _nullableNumToJson(instance.purchasePrice),
+      'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+      'archived': instance.archived,
+      'itemType': instance.itemType,
+      'condition': instance.condition,
+      'lowStockThreshold': instance.lowStockThreshold,
+      'location': instance.location,
+      'tags': instance.tags,
+      'imageId': instance.imageId,
+      'thumbnailId': instance.thumbnailId,
+      'warrantyExpires': _nullableDateTimeToJson(instance.warrantyExpires),
+    };
+
+_$ItemCustomFieldImpl _$$ItemCustomFieldImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemCustomFieldImpl(
+  id: json['id'] as String?,
+  type: json['type'] as String,
+  name: json['name'] as String,
+  textValue: json['textValue'] as String? ?? '',
+  numberValue: (json['numberValue'] as num?)?.toInt() ?? 0,
+  booleanValue: json['booleanValue'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$ItemCustomFieldImplToJson(
+  _$ItemCustomFieldImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'type': instance.type,
+  'name': instance.name,
+  'textValue': instance.textValue,
+  'numberValue': instance.numberValue,
+  'booleanValue': instance.booleanValue,
+};
+
+_$ItemAttachmentThumbnailImpl _$$ItemAttachmentThumbnailImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemAttachmentThumbnailImpl(
+  id: json['id'] as String,
+  path: json['path'] as String,
+  title: json['title'] as String?,
+  mimeType: json['mimeType'] as String?,
+);
+
+Map<String, dynamic> _$$ItemAttachmentThumbnailImplToJson(
+  _$ItemAttachmentThumbnailImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'path': instance.path,
+  'title': instance.title,
+  'mimeType': instance.mimeType,
+};
+
+_$ItemAttachmentImpl _$$ItemAttachmentImplFromJson(Map<String, dynamic> json) =>
+    _$ItemAttachmentImpl(
+      id: json['id'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      type: json['type'] as String,
+      primary: json['primary'] as bool? ?? false,
+      path: json['path'] as String,
+      title: json['title'] as String,
+      mimeType: json['mimeType'] as String?,
+      thumbnail: json['thumbnail'] == null
+          ? null
+          : ItemAttachmentThumbnail.fromJson(
+              json['thumbnail'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$$ItemAttachmentImplToJson(
+  _$ItemAttachmentImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+  'type': instance.type,
+  'primary': instance.primary,
+  'path': instance.path,
+  'title': instance.title,
+  'mimeType': instance.mimeType,
+  'thumbnail': instance.thumbnail,
+};
+
+_$ItemDetailImpl _$$ItemDetailImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemDetailImpl(
+  id: json['id'] as String,
+  assetId: json['assetId'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  quantity: (json['quantity'] as num).toInt(),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+  purchasePrice: _nullableNumFromJson(json['purchasePrice']),
+  purchaseTime: _nullableDateTimeFromJson(json['purchaseTime']),
+  purchaseFrom: json['purchaseFrom'] as String?,
+  insuranceValue: _nullableNumFromJson(json['insuranceValue']),
+  insured: json['insured'] as bool? ?? false,
+  insuranceProvider: json['insuranceProvider'] as String?,
+  insurancePolicyNumber: json['insurancePolicyNumber'] as String?,
+  insuranceStartDate: _nullableDateTimeFromJson(json['insuranceStartDate']),
+  insuranceEndDate: _nullableDateTimeFromJson(json['insuranceEndDate']),
+  insuranceNotes: json['insuranceNotes'] as String?,
+  lifetimeWarranty: json['lifetimeWarranty'] as bool? ?? false,
+  warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+  warrantyDetails: json['warrantyDetails'] as String?,
+  serialNumber: json['serialNumber'] as String?,
+  modelNumber: json['modelNumber'] as String?,
+  manufacturer: json['manufacturer'] as String?,
+  itemType: json['itemType'] as String?,
+  condition: json['condition'] as String?,
+  lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
+  notes: json['notes'] as String?,
+  location: json['location'] == null
+      ? null
+      : ItemLocationSummary.fromJson(json['location'] as Map<String, dynamic>),
+  tags:
+      (json['tags'] as List<dynamic>?)
+          ?.map((e) => ItemTagSummary.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemTagSummary>[],
+  parent: json['parent'] == null
+      ? null
+      : ItemSummary.fromJson(json['parent'] as Map<String, dynamic>),
+  attachments:
+      (json['attachments'] as List<dynamic>?)
+          ?.map((e) => ItemAttachment.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemAttachment>[],
+  fields:
+      (json['fields'] as List<dynamic>?)
+          ?.map((e) => ItemCustomField.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemCustomField>[],
+  archived: json['archived'] as bool? ?? false,
+  syncChildItemsLocations: json['syncChildItemsLocations'] as bool? ?? false,
+  soldTime: _nullableDateTimeFromJson(json['soldTime']),
+  soldTo: json['soldTo'] as String?,
+  soldPrice: _nullableNumFromJson(json['soldPrice']),
+  soldNotes: json['soldNotes'] as String?,
+);
+
+Map<String, dynamic> _$$ItemDetailImplToJson(
+  _$ItemDetailImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'assetId': instance.assetId,
+  'name': instance.name,
+  'description': instance.description,
+  'quantity': instance.quantity,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+  'purchasePrice': _nullableNumToJson(instance.purchasePrice),
+  'purchaseTime': _nullableDateTimeToJson(instance.purchaseTime),
+  'purchaseFrom': instance.purchaseFrom,
+  'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+  'insured': instance.insured,
+  'insuranceProvider': instance.insuranceProvider,
+  'insurancePolicyNumber': instance.insurancePolicyNumber,
+  'insuranceStartDate': _nullableDateTimeToJson(instance.insuranceStartDate),
+  'insuranceEndDate': _nullableDateTimeToJson(instance.insuranceEndDate),
+  'insuranceNotes': instance.insuranceNotes,
+  'lifetimeWarranty': instance.lifetimeWarranty,
+  'warrantyExpires': _nullableDateTimeToJson(instance.warrantyExpires),
+  'warrantyDetails': instance.warrantyDetails,
+  'serialNumber': instance.serialNumber,
+  'modelNumber': instance.modelNumber,
+  'manufacturer': instance.manufacturer,
+  'itemType': instance.itemType,
+  'condition': instance.condition,
+  'lowStockThreshold': instance.lowStockThreshold,
+  'notes': instance.notes,
+  'location': instance.location,
+  'tags': instance.tags,
+  'parent': instance.parent,
+  'attachments': instance.attachments,
+  'fields': instance.fields,
+  'archived': instance.archived,
+  'syncChildItemsLocations': instance.syncChildItemsLocations,
+  'soldTime': _nullableDateTimeToJson(instance.soldTime),
+  'soldTo': instance.soldTo,
+  'soldPrice': _nullableNumToJson(instance.soldPrice),
+  'soldNotes': instance.soldNotes,
+};
+
+_$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
+    _$ItemsPageImpl(
+      page: (json['page'] as num).toInt(),
+      pageSize: (json['pageSize'] as num).toInt(),
+      total: (json['total'] as num).toInt(),
+      items: (json['items'] as List<dynamic>)
+          .map((e) => ItemSummary.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$ItemsPageImplToJson(_$ItemsPageImpl instance) =>
+    <String, dynamic>{
+      'page': instance.page,
+      'pageSize': instance.pageSize,
+      'total': instance.total,
+      'items': instance.items,
+    };
+
+_$BulkEditRequestImpl _$$BulkEditRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$BulkEditRequestImpl(
+  itemIds: (json['itemIds'] as List<dynamic>).map((e) => e as String).toList(),
+  action: $enumDecode(_$BulkEditActionEnumMap, json['action']),
+  value: json['value'] as String,
+);
+
+Map<String, dynamic> _$$BulkEditRequestImplToJson(
+  _$BulkEditRequestImpl instance,
+) => <String, dynamic>{
+  'itemIds': instance.itemIds,
+  'action': _$BulkEditActionEnumMap[instance.action]!,
+  'value': instance.value,
+};
+
+const _$BulkEditActionEnumMap = {
+  BulkEditAction.setLocation: 'set_location',
+  BulkEditAction.addTags: 'add_tags',
+  BulkEditAction.removeTags: 'remove_tags',
+  BulkEditAction.setField: 'set_field',
+};
+
+_$BulkEditResultImpl _$$BulkEditResultImplFromJson(Map<String, dynamic> json) =>
+    _$BulkEditResultImpl(
+      updated: (json['updated'] as num?)?.toInt() ?? 0,
+      errors:
+          (json['errors'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+    );
+
+Map<String, dynamic> _$$BulkEditResultImplToJson(
+  _$BulkEditResultImpl instance,
+) => <String, dynamic>{'updated': instance.updated, 'errors': instance.errors};
+
+_$ItemPathEntryImpl _$$ItemPathEntryImplFromJson(Map<String, dynamic> json) =>
+    _$ItemPathEntryImpl(
+      type: $enumDecode(_$ItemPathEntryTypeEnumMap, json['type']),
+      id: json['id'] as String,
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic> _$$ItemPathEntryImplToJson(_$ItemPathEntryImpl instance) =>
+    <String, dynamic>{
+      'type': _$ItemPathEntryTypeEnumMap[instance.type]!,
+      'id': instance.id,
+      'name': instance.name,
+    };
+
+const _$ItemPathEntryTypeEnumMap = {
+  ItemPathEntryType.location: 'location',
+  ItemPathEntryType.item: 'item',
+};
+
+_$MaintenanceEntrySummaryImpl _$$MaintenanceEntrySummaryImplFromJson(
+  Map<String, dynamic> json,
+) => _$MaintenanceEntrySummaryImpl(
+  id: json['id'] as String,
+  itemId: json['itemId'] as String,
+  completedDate: _nullableDateTimeFromJson(json['completedDate']),
+  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
+  recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
+  itemName: json['itemName'] as String?,
+  itemID: json['itemID'] as String?,
+);
+
+Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
+  _$MaintenanceEntrySummaryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'itemId': instance.itemId,
+  'completedDate': _nullableDateTimeToJson(instance.completedDate),
+  'scheduledDate': _nullableDateTimeToJson(instance.scheduledDate),
+  'name': instance.name,
+  'description': instance.description,
+  'cost': _numToJson(instance.cost),
+  'recurringIntervalDays': instance.recurringIntervalDays,
+  'itemName': instance.itemName,
+  'itemID': instance.itemID,
+};
+
+_$ItemCreateRequestImpl _$$ItemCreateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemCreateRequestImpl(
+  parentId: json['parentId'] as String?,
+  name: json['name'] as String,
+  quantity: (json['quantity'] as num?)?.toInt() ?? 1,
+  description: json['description'] as String? ?? '',
+  locationId: json['locationId'] as String,
+  tagIds:
+      (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  serialNumber: json['serialNumber'] as String? ?? '',
+  itemType: json['itemType'] as String? ?? '',
+  condition: json['condition'] as String? ?? '',
+  skipDuplicateCheck: json['skipDuplicateCheck'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$ItemCreateRequestImplToJson(
+  _$ItemCreateRequestImpl instance,
+) => <String, dynamic>{
+  if (instance.parentId case final value?) 'parentId': value,
+  'name': instance.name,
+  'quantity': instance.quantity,
+  'description': instance.description,
+  'locationId': instance.locationId,
+  'tagIds': instance.tagIds,
+  'serialNumber': instance.serialNumber,
+  'itemType': instance.itemType,
+  'condition': instance.condition,
+  'skipDuplicateCheck': instance.skipDuplicateCheck,
+};
+
+_$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemUpdateRequestImpl(
+  parentId: json['parentId'] as String?,
+  assetId: json['assetId'] as String?,
+  name: json['name'] as String,
+  description: json['description'] as String? ?? '',
+  quantity: (json['quantity'] as num?)?.toInt() ?? 1,
+  insured: json['insured'] as bool? ?? false,
+  insuranceProvider: json['insuranceProvider'] as String? ?? '',
+  insurancePolicyNumber: json['insurancePolicyNumber'] as String? ?? '',
+  insuranceStartDate: _nullableDateTimeFromJson(json['insuranceStartDate']),
+  insuranceEndDate: _nullableDateTimeFromJson(json['insuranceEndDate']),
+  insuranceValue: _nullableNumFromJson(json['insuranceValue']),
+  insuranceNotes: json['insuranceNotes'] as String? ?? '',
+  archived: json['archived'] as bool? ?? false,
+  syncChildItemsLocations: json['syncChildItemsLocations'] as bool? ?? false,
+  locationId: json['locationId'] as String,
+  tagIds:
+      (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  serialNumber: json['serialNumber'] as String? ?? '',
+  modelNumber: json['modelNumber'] as String? ?? '',
+  manufacturer: json['manufacturer'] as String? ?? '',
+  lifetimeWarranty: json['lifetimeWarranty'] as bool? ?? false,
+  warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+  warrantyDetails: json['warrantyDetails'] as String? ?? '',
+  purchaseTime: _nullableDateTimeFromJson(json['purchaseTime']),
+  purchaseFrom: json['purchaseFrom'] as String? ?? '',
+  purchasePrice: _nullableNumFromJson(json['purchasePrice']),
+  soldTime: _nullableDateTimeFromJson(json['soldTime']),
+  soldTo: json['soldTo'] as String? ?? '',
+  soldPrice: _nullableNumFromJson(json['soldPrice']),
+  soldNotes: json['soldNotes'] as String? ?? '',
+  notes: json['notes'] as String? ?? '',
+  fields:
+      (json['fields'] as List<dynamic>?)
+          ?.map((e) => ItemCustomField.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemCustomField>[],
+  itemType: json['itemType'] as String? ?? '',
+  condition: json['condition'] as String? ?? '',
+  lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
+  skipDuplicateCheck: json['skipDuplicateCheck'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
+  _$ItemUpdateRequestImpl instance,
+) => <String, dynamic>{
+  if (instance.parentId case final value?) 'parentId': value,
+  if (instance.assetId case final value?) 'assetId': value,
+  'name': instance.name,
+  'description': instance.description,
+  'quantity': instance.quantity,
+  'insured': instance.insured,
+  'insuranceProvider': instance.insuranceProvider,
+  'insurancePolicyNumber': instance.insurancePolicyNumber,
+  if (_nullableDateTimeToJson(instance.insuranceStartDate) case final value?)
+    'insuranceStartDate': value,
+  if (_nullableDateTimeToJson(instance.insuranceEndDate) case final value?)
+    'insuranceEndDate': value,
+  'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+  'insuranceNotes': instance.insuranceNotes,
+  'archived': instance.archived,
+  'syncChildItemsLocations': instance.syncChildItemsLocations,
+  'locationId': instance.locationId,
+  'tagIds': instance.tagIds,
+  'serialNumber': instance.serialNumber,
+  'modelNumber': instance.modelNumber,
+  'manufacturer': instance.manufacturer,
+  'lifetimeWarranty': instance.lifetimeWarranty,
+  if (_nullableDateTimeToJson(instance.warrantyExpires) case final value?)
+    'warrantyExpires': value,
+  'warrantyDetails': instance.warrantyDetails,
+  if (_nullableDateTimeToJson(instance.purchaseTime) case final value?)
+    'purchaseTime': value,
+  'purchaseFrom': instance.purchaseFrom,
+  'purchasePrice': _nullableNumToJson(instance.purchasePrice),
+  if (_nullableDateTimeToJson(instance.soldTime) case final value?)
+    'soldTime': value,
+  'soldTo': instance.soldTo,
+  'soldPrice': _nullableNumToJson(instance.soldPrice),
+  'soldNotes': instance.soldNotes,
+  'notes': instance.notes,
+  'fields': instance.fields.map((e) => e.toJson()).toList(),
+  'itemType': instance.itemType,
+  'condition': instance.condition,
+  'lowStockThreshold': instance.lowStockThreshold,
+  'skipDuplicateCheck': instance.skipDuplicateCheck,
+};
+
+_$ItemPatchRequestImpl _$$ItemPatchRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemPatchRequestImpl(
+  quantity: (json['quantity'] as num?)?.toInt(),
+  locationId: json['locationId'] as String?,
+  tagIds: (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+);
+
+Map<String, dynamic> _$$ItemPatchRequestImplToJson(
+  _$ItemPatchRequestImpl instance,
+) => <String, dynamic>{
+  'quantity': instance.quantity,
+  if (instance.locationId case final value?) 'locationId': value,
+  if (instance.tagIds case final value?) 'tagIds': value,
+};
+
+_$ItemAttachmentUpdateRequestImpl _$$ItemAttachmentUpdateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemAttachmentUpdateRequestImpl(
+  type: json['type'] as String,
+  title: json['title'] as String,
+  primary: json['primary'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$ItemAttachmentUpdateRequestImplToJson(
+  _$ItemAttachmentUpdateRequestImpl instance,
+) => <String, dynamic>{
+  'type': instance.type,
+  'title': instance.title,
+  'primary': instance.primary,
+};
+
+_$ItemMediaUploadDraftImpl _$$ItemMediaUploadDraftImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemMediaUploadDraftImpl(
+  name: json['name'] as String,
+  filePath: json['filePath'] as String,
+  type: json['type'] as String? ?? 'attachment',
+  primary: json['primary'] as bool? ?? false,
+  mimeType: json['mimeType'] as String?,
+);
+
+Map<String, dynamic> _$$ItemMediaUploadDraftImplToJson(
+  _$ItemMediaUploadDraftImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'filePath': instance.filePath,
+  'type': instance.type,
+  'primary': instance.primary,
+  'mimeType': instance.mimeType,
+};

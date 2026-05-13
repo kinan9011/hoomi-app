@@ -1,0 +1,328 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/features/auth/auth_controller.dart';
+import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/ui/login_screen.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+
+class _FakeAuthRepository extends AuthRepository {
+  _FakeAuthRepository(this._connected) : super(Dio());
+
+  final bool _connected;
+
+  @override
+  Future<bool> checkServerStatus() async => _connected;
+}
+
+class _TestAuthController extends AuthController {
+  _TestAuthController({
+    required super.read,
+    required super.repository,
+    required super.tokenStore,
+  });
+
+  @override
+  Future<void> login({
+    required String email,
+    required String password,
+    required bool keepSignedIn,
+  }) async {
+    state = AuthState(
+      status: AuthStatus.failure,
+      errorMessage: 'login',
+      keepSignedIn: keepSignedIn,
+      pendingEmail: email,
+    );
+  }
+}
+
+class _FakeTokenStore extends AuthTokenStore {
+  _FakeTokenStore() : super(_MemoryStorage());
+}
+
+class _MemoryStorage {
+  String? token;
+
+  Future<String?> read({required String key}) async => token;
+  Future<void> write({required String key, required String value}) async {
+    token = value;
+  }
+
+  Future<void> delete({required String key}) async {
+    token = null;
+  }
+}
+
+class _TestServerConfigController extends ServerConfigController {
+  _TestServerConfigController(String url)
+    : super(_FakeServerPreferencesStore()) {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: url,
+        validation: validateServerUrl(url),
+        usesCustomUrl: false,
+      ),
+    );
+  }
+
+  @override
+  Future<void> saveServerUrl(String value) async {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: value,
+        validation: validateServerUrl(value),
+        usesCustomUrl: true,
+      ),
+    );
+  }
+}
+
+class _FakeServerPreferencesStore implements ServerPreferencesStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+}
+
+Widget _wrap(Widget child, List<Override> overrides) {
+  return ProviderScope(
+    overrides: overrides,
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: child,
+    ),
+  );
+}
+
+void _setLargeSurface(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1200, 2400);
+  tester.view.devicePixelRatio = 1;
+}
+
+void main() {
+  testWidgets('login heading and server field render', (tester) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Server URL'), findsOneWidget);
+  });
+
+  testWidgets('invalid server url shows invalidServerUrlError', (tester) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+      ]),
+    );
+
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'ftp://example.com',
+    );
+    await tester.tap(find.text('Check Server Connection'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Enter a valid server URL starting with http:// or https://.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('http url shows insecureHttpWarning', (tester) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:8080'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'This server uses HTTP. Use it only for local or trusted development servers.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('password toggle changes obscure state', (tester) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText).last).obscureText,
+      isTrue,
+    );
+
+    await tester.ensureVisible(find.byTooltip('Show Password'));
+    await tester.tap(find.byTooltip('Show Password'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText).last).obscureText,
+      isFalse,
+    );
+  });
+
+  testWidgets('submit with empty fields shows validation', (tester) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Sign In to Hoomi'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Email'), findsAtLeastNWidgets(1));
+    expect(find.text('Password'), findsAtLeastNWidgets(1));
+  });
+
+  testWidgets('auth failure shows backend error and preserves inputs', (
+    tester,
+  ) async {
+    _setLargeSurface(tester);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _TestAuthController(
+      read: container.read,
+      repository: _FakeAuthRepository(true),
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      _wrap(const LoginScreen(onCreateAccount: _noop), [
+        authControllerProvider.overrideWith((ref) => controller),
+        authRepositoryProvider.overrideWithValue(_FakeAuthRepository(true)),
+        serverConfigControllerProvider.overrideWith(
+          (ref) => _TestServerConfigController('http://localhost:7745'),
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'https://demo.hoomi.app',
+    );
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'user@example.com',
+    );
+    await tester.enterText(find.byType(TextFormField).at(2), 'secret');
+    await tester.tap(find.text('Sign In to Hoomi'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Hoomi could not sign you in. Check your details and try again.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('https://demo.hoomi.app'), findsOneWidget);
+    expect(find.text('user@example.com'), findsOneWidget);
+  });
+}
+
+void _noop() {}

@@ -1,0 +1,228 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/app_exception.dart';
+import 'package:hoomi_app/features/items/data/items_controller.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockItemsRepository extends Mock implements ItemsRepository {}
+
+void main() {
+  late _MockItemsRepository repository;
+  late ItemsController controller;
+
+  setUpAll(() {
+    registerFallbackValue(const ItemsQuery());
+    registerFallbackValue(
+      const BulkEditRequest(
+        itemIds: <String>[],
+        action: BulkEditAction.setLocation,
+        value: '',
+      ),
+    );
+  });
+
+  final items = [
+    ItemSummary(
+      id: 'item-1',
+      assetId: 'A-101',
+      name: 'Workshop Lamp',
+      quantity: 2,
+      purchasePrice: 45,
+      insuranceValue: 80,
+      createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+      updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+      location: const ItemLocationSummary(id: 'location-1', name: 'Garage'),
+      tags: const [ItemTagSummary(id: 'tag-1', name: 'Lighting')],
+    ),
+    ItemSummary(
+      id: 'item-2',
+      assetId: 'A-102',
+      name: 'Bin',
+      quantity: 1,
+      purchasePrice: 20,
+      insuranceValue: 25,
+      createdAt: DateTime.parse('2026-05-03T08:30:00.000Z'),
+      updatedAt: DateTime.parse('2026-05-04T09:45:00.000Z'),
+    ),
+  ];
+
+  setUp(() {
+    repository = _MockItemsRepository();
+    controller = ItemsController(repository: repository);
+  });
+
+  test('load fetches first page with default page size 25', () async {
+    when(() => repository.fetchItems(any())).thenAnswer(
+      (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+    );
+
+    await controller.load();
+
+    final captured =
+        verify(() => repository.fetchItems(captureAny())).captured.single
+            as ItemsQuery;
+    expect(captured.page, 1);
+    expect(captured.pageSize, 25);
+    expect(controller.state.status, ItemsStatus.loaded);
+  });
+
+  test('updateSearch debounces and uses backend q parameter state', () async {
+    when(() => repository.fetchItems(any())).thenAnswer(
+      (_) async =>
+          ItemsPage(page: 1, pageSize: 25, total: 1, items: [items.first]),
+    );
+
+    controller.updateSearch('lamp');
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+
+    final captured =
+        verify(() => repository.fetchItems(captureAny())).captured.single
+            as ItemsQuery;
+    expect(captured.search, 'lamp');
+    expect(captured.page, 1);
+  });
+
+  test(
+    'applySort resets page 1 and sorts loaded valueHigh in controller',
+    () async {
+      when(() => repository.fetchItems(any())).thenAnswer(
+        (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+      );
+
+      await controller.applySort(ItemsSort.valueHigh);
+
+      expect(controller.state.query.page, 1);
+      expect(controller.state.items.first.id, 'item-1');
+    },
+  );
+
+  test(
+    'loadMore appends and append failure preserves existing items',
+    () async {
+      when(() => repository.fetchItems(const ItemsQuery())).thenAnswer(
+        (_) async => ItemsPage(page: 1, pageSize: 25, total: 4, items: items),
+      );
+      when(() => repository.fetchItems(const ItemsQuery(page: 2))).thenAnswer(
+        (_) async => ItemsPage(
+          page: 2,
+          pageSize: 25,
+          total: 4,
+          items: [
+            ItemSummary(
+              id: 'item-3',
+              assetId: 'A-103',
+              name: 'Shelf',
+              quantity: 1,
+              createdAt: DateTime.parse('2026-05-05T08:30:00.000Z'),
+              updatedAt: DateTime.parse('2026-05-06T09:45:00.000Z'),
+            ),
+          ],
+        ),
+      );
+
+      await controller.load();
+      await controller.loadMore();
+
+      expect(controller.state.items, hasLength(3));
+
+      when(
+        () => repository.fetchItems(const ItemsQuery(page: 3)),
+      ).thenThrow(const NetworkException(message: 'offline'));
+
+      await controller.loadMore();
+
+      expect(controller.state.items, hasLength(3));
+      expect(controller.state.appendError, isA<NetworkException>());
+    },
+  );
+
+  test('refresh preserves prior loaded data while refreshing', () async {
+    when(() => repository.fetchItems(any())).thenAnswer(
+      (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+    );
+    await controller.load();
+
+    final completer = Completer<ItemsPage>();
+    when(
+      () => repository.fetchItems(any()),
+    ).thenAnswer((_) => completer.future);
+
+    final refreshFuture = controller.refresh();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(controller.state.isRefreshing, isTrue);
+    expect(controller.state.items, isNotEmpty);
+
+    completer.complete(
+      ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+    );
+    await refreshFuture;
+
+    expect(controller.state.isRefreshing, isFalse);
+  });
+
+  test(
+    'selection and successful bulk edit clear selected IDs and refresh',
+    () async {
+      when(() => repository.fetchItems(any())).thenAnswer(
+        (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+      );
+      when(
+        () => repository.bulkEdit(any()),
+      ).thenAnswer((_) async => const BulkEditResult(updated: 2));
+
+      await controller.load();
+      controller.enterSelection('item-1');
+      controller.toggleSelection('item-2');
+
+      await controller.applyBulkEdit(BulkEditAction.addTags, 'tag-1,tag-2');
+
+      expect(controller.state.selectedItemIds, isEmpty);
+      expect(controller.state.bulkEditStatus, BulkEditStatus.success);
+      verify(() => repository.bulkEdit(any())).called(1);
+    },
+  );
+
+  test(
+    'refreshAfterItemMutation reloads page 1 and prunes missing selected ids',
+    () async {
+      when(() => repository.fetchItems(const ItemsQuery())).thenAnswer(
+        (_) async => ItemsPage(page: 1, pageSize: 25, total: 2, items: items),
+      );
+      await controller.load();
+
+      controller.enterSelection('item-1');
+      controller.toggleSelection('item-2');
+
+      when(() => repository.fetchItems(const ItemsQuery())).thenAnswer(
+        (_) async => ItemsPage(
+          page: 1,
+          pageSize: 25,
+          total: 1,
+          items: [items.first],
+        ),
+      );
+
+      await controller.refreshAfterItemMutation();
+
+      expect(controller.state.query.page, 1);
+      expect(controller.state.items, hasLength(1));
+      expect(controller.state.selectedItemIds, {'item-1'});
+    },
+  );
+
+  test(
+    'invalid set_field bulk edit fails before repository submission',
+    () async {
+      controller.enterSelection('item-1');
+
+      await controller.applyBulkEdit(BulkEditAction.setField, 'price:3');
+
+      expect(controller.state.bulkEditStatus, BulkEditStatus.failure);
+      verifyNever(() => repository.bulkEdit(any()));
+    },
+  );
+}

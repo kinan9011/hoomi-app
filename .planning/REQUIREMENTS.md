@@ -7,23 +7,23 @@
 
 ### Project Foundation
 
-- [ ] **FOUND-01**: The app uses the new `lib/core/` and `lib/features/` feature-first structure.
-- [ ] **FOUND-02**: Old generated API client, stale features, stale routing, conductor, tools, configs, and prior planning artifacts are removed during Phase 1 execution.
-- [ ] **FOUND-03**: Dependencies match the MVP stack, including Riverpod codegen, GoRouter, Dio, Drift, freezed/json_serializable, payments, scanner, charts, image handling, QR generation, fonts, and localization.
-- [ ] **FOUND-04**: Existing theme, env, secure storage, l10n, platform directories, and assets are preserved and moved/refined as needed.
-- [ ] **FOUND-05**: Foundation widgets exist for loading, error, empty-state, and Hoomi card UI patterns.
+- [x] **FOUND-01**: The app uses the new `lib/core/` and `lib/features/` feature-first structure.
+- [x] **FOUND-02**: Old generated API client, stale features, stale routing, conductor, tools, configs, and prior planning artifacts are removed during Phase 1 execution.
+- [x] **FOUND-03**: Dependencies match the MVP stack, including Riverpod codegen, GoRouter, Dio, Drift, freezed/json_serializable, payments, scanner, charts, image handling, QR generation, fonts, and localization.
+- [x] **FOUND-04**: Existing theme, env, secure storage, l10n, platform directories, and assets are preserved and moved/refined as needed.
+- [x] **FOUND-05**: Foundation widgets exist for loading, error, empty-state, and Hoomi card UI patterns.
 
 ### Design System
 
-- [ ] **DSGN-01**: Theme tokens include semantic success, warning, danger, and info colors.
-- [ ] **DSGN-02**: Density presets support compact, comfortable, and cozy layouts.
-- [ ] **DSGN-03**: Shadow/card tokens support flat, outlined, and elevated card styles.
-- [ ] **DSGN-04**: UI implementation follows the provided Hoomi design references.
+- [x] **DSGN-01**: Theme tokens include semantic success, warning, danger, and info colors.
+- [x] **DSGN-02**: Density presets support compact, comfortable, and cozy layouts.
+- [x] **DSGN-03**: Shadow/card tokens support flat, outlined, and elevated card styles.
+- [x] **DSGN-04**: UI implementation follows the provided Hoomi design references.
 
 ### Localization
 
-- [ ] **L10N-01**: English and Arabic ARB files include auth, navigation, settings, common actions, item count, and total value strings.
-- [ ] **L10N-02**: Flutter localization generation succeeds without errors.
+- [x] **L10N-01**: English and Arabic ARB files include auth, navigation, settings, common actions, item count, and total value strings.
+- [x] **L10N-02**: Flutter localization generation succeeds without errors.
 
 ### Networking and Auth
 
@@ -130,9 +130,9 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01, FOUND-02, FOUND-03, FOUND-04, FOUND-05 | Phase 1 | Pending |
-| DSGN-01, DSGN-02, DSGN-03, DSGN-04 | Phase 1 | Pending |
-| L10N-01, L10N-02 | Phase 1 | Pending |
+| FOUND-01, FOUND-02, FOUND-03, FOUND-04, FOUND-05 | Phase 1 | Completed |
+| DSGN-01, DSGN-02, DSGN-03, DSGN-04 | Phase 1 | Completed |
+| L10N-01, L10N-02 | Phase 1 | Completed |
 | AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-06, AUTH-07, AUTH-08 | Phase 2 | Pending |
 | NAV-01, NAV-02, NAV-03, NAV-04, NAV-05, NAV-06 | Phase 3 | Pending |
 | DASH-01, DASH-02, DASH-03, DASH-04, DASH-05 | Phase 4 | Pending |

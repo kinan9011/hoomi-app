@@ -12,31 +12,988 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Hoomi';
 
   @override
-  String get loading => 'Loading content...';
+  String get setupCompleteTitle => 'Hoomi is ready';
+
+  @override
+  String get setupCompleteBody =>
+      'The app foundation is set up. Inventory features will appear as they are added.';
+
+  @override
+  String get setupStatusAction => 'Check Setup Status';
+
+  @override
+  String get settingUpHoomi => 'Setting up Hoomi...';
+
+  @override
+  String get emptyInventoryScreensTitle => 'No inventory screens yet';
+
+  @override
+  String get emptyInventoryScreensBody =>
+      'The foundation is ready. Feature screens will appear in the next phases.';
+
+  @override
+  String get setupScreenError =>
+      'Hoomi could not load the setup screen. Try again.';
+
+  @override
+  String get tryLoadingAgain => 'Try Loading Again';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get keepMeSignedIn => 'Keep me signed in';
+
+  @override
+  String get serverUrl => 'Server URL';
+
+  @override
+  String get serverUrlHelper =>
+      'Use your Hoomi cloud or self-hosted server URL.';
+
+  @override
+  String get checkServerConnection => 'Check Server Connection';
+
+  @override
+  String get connectionChecking => 'Checking server connection...';
+
+  @override
+  String get connected => 'Connected';
+
+  @override
+  String get serverNotReachable => 'Server Not Reachable';
+
+  @override
+  String get invalidServerUrlError =>
+      'Enter a valid server URL starting with http:// or https://.';
+
+  @override
+  String get insecureHttpWarning =>
+      'This server uses HTTP. Use it only for local or trusted development servers.';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get twoFactorTitle => 'Two-Factor Verification';
+
+  @override
+  String get twoFactorSubtitle =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get verifyCode => 'Verify Code';
+
+  @override
+  String get showPassword => 'Show Password';
+
+  @override
+  String get hidePassword => 'Hide Password';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get signInToHoomi => 'Sign In to Hoomi';
+
+  @override
+  String get newToHoomi => 'New to Hoomi?';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get signingIn => 'Signing in...';
+
+  @override
+  String get loginHeading => 'Welcome back';
+
+  @override
+  String get loginBody =>
+      'Sign in to your Hoomi server. Your data stays where you host it.';
+
+  @override
+  String get loginBackendError =>
+      'Hoomi could not sign you in. Check your details and try again.';
+
+  @override
+  String get registerHeading => 'Create your Hoomi account';
+
+  @override
+  String get registerBody => 'Set up access to your home inventory server.';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get groupTokenLabel => 'Group Token';
+
+  @override
+  String get groupTokenHelper =>
+      'Optional invitation token from your household.';
+
+  @override
+  String get createAccountCta => 'Create Account';
+
+  @override
+  String get registerLoading => 'Creating account...';
+
+  @override
+  String get registerSuccess => 'Account created. Sign in to continue.';
+
+  @override
+  String get registerBackendError =>
+      'Hoomi could not create the account. Review the highlighted fields and try again.';
+
+  @override
+  String get alreadyHaveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get signInInstead => 'Sign In Instead';
+
+  @override
+  String get twoFactorCodeLabel => 'Authentication Code';
+
+  @override
+  String get useRecoveryCode => 'Use Recovery Code';
+
+  @override
+  String get useAuthenticatorCode => 'Use Authenticator Code';
+
+  @override
+  String get recoveryCodeLabel => 'Recovery Code';
+
+  @override
+  String get verifyLoginCode => 'Verify Login Code';
+
+  @override
+  String get twoFactorLoading => 'Verifying code...';
+
+  @override
+  String get twoFactorBackendError =>
+      'Hoomi could not verify that code. Check it and try again.';
+
+  @override
+  String get sessionLoading => 'Checking your Hoomi session...';
+
+  @override
+  String get authenticatedHeading => 'You\'re signed in';
+
+  @override
+  String get authenticatedBody =>
+      'Your Hoomi account is connected. Inventory screens will arrive in the next phase.';
+
+  @override
+  String get signOutOfHoomi => 'Sign Out of Hoomi';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get scan => 'Scan';
+
+  @override
+  String get analytics => 'Analytics';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get openModuleDrawer => 'Open Module Drawer';
+
+  @override
+  String get pinnedModules => 'Pinned Modules';
+
+  @override
+  String get allModules => 'All Modules';
+
+  @override
+  String get comingSoon => 'Coming Soon';
+
+  @override
+  String get returnToDashboard => 'Return to Dashboard';
+
+  @override
+  String get routeOpenError => 'Hoomi could not open that route right now.';
+
+  @override
+  String get featureComingNext => 'Feature Coming Next';
+
+  @override
+  String get dashboardPlaceholderTitle => 'Dashboard Coming Next';
+
+  @override
+  String get dashboardPlaceholderBody =>
+      'Your home inventory overview will appear here after the dashboard phase.';
+
+  @override
+  String get dashboardTitle => 'Dashboard';
+
+  @override
+  String get dashboardWelcomeBack => 'Welcome back';
+
+  @override
+  String dashboardGreetingWithUser(String firstName) {
+    return 'Good morning, $firstName';
+  }
+
+  @override
+  String get dashboardGreetingWithoutUser => 'Good morning';
+
+  @override
+  String get dashboardHomeInventory => 'Home inventory';
+
+  @override
+  String get dashboardHomePulse => 'Home Pulse';
+
+  @override
+  String get dashboardInsuredValue => 'insured value';
+
+  @override
+  String get dashboardRefresh => 'Refresh Dashboard';
+
+  @override
+  String get dashboardRefreshing => 'Refreshing dashboard data';
+
+  @override
+  String get dashboardInventorySnapshot => 'Inventory Snapshot';
+
+  @override
+  String get dashboardTotalItems => 'Total Items';
+
+  @override
+  String get dashboardTotalValue => 'Total Value';
+
+  @override
+  String get dashboardLocations => 'Locations';
+
+  @override
+  String get dashboardMaintenanceDue => 'Maintenance Due';
+
+  @override
+  String get dashboardRecentItems => 'Recent Items';
+
+  @override
+  String get dashboardRecentEmptyTitle => 'No recent inventory yet';
+
+  @override
+  String get dashboardRecentEmptyBody =>
+      'New inventory items will appear here after they are added.';
+
+  @override
+  String get dashboardRecentError =>
+      'Recent items could not load. Try refreshing this section.';
+
+  @override
+  String get dashboardRecentRetry => 'Reload Recent Items';
+
+  @override
+  String get dashboardMaintenanceEmptyTitle => 'No maintenance due';
+
+  @override
+  String get dashboardMaintenanceEmptyBody =>
+      'Items with upcoming maintenance will appear here when they need attention.';
+
+  @override
+  String get dashboardMaintenanceError =>
+      'Maintenance alerts could not load. Try refreshing this section.';
+
+  @override
+  String get dashboardMaintenanceRetry => 'Reload Maintenance Alerts';
+
+  @override
+  String get dashboardStatsError =>
+      'Inventory stats could not load. Try refreshing the dashboard.';
+
+  @override
+  String get dashboardStatsRetry => 'Reload Dashboard Stats';
+
+  @override
+  String get dashboardLoading => 'Loading your dashboard...';
+
+  @override
+  String get dashboardError =>
+      'Hoomi could not load your dashboard. Check the connection and try again.';
+
+  @override
+  String get dashboardRetry => 'Reload Dashboard';
+
+  @override
+  String get dashboardComingSoon => 'Coming Soon';
+
+  @override
+  String get itemsPlaceholderTitle => 'Items Coming Next';
+
+  @override
+  String get itemsPlaceholderBody =>
+      'Search, filters, and inventory lists will appear here after the items phase.';
+
+  @override
+  String get itemsInventoryTitle => 'Inventory';
+
+  @override
+  String get itemsLoading => 'Loading your inventory...';
+
+  @override
+  String get itemsRefreshing => 'Refreshing inventory';
+
+  @override
+  String get itemsError =>
+      'Hoomi could not load your inventory. Check the connection and try again.';
+
+  @override
+  String get itemsRetry => 'Reload Inventory';
+
+  @override
+  String get itemsQueryError =>
+      'Inventory results could not refresh. The current results are still available.';
+
+  @override
+  String get itemsSearchHint => 'Search items, tags, locations';
+
+  @override
+  String get itemsClearSearch => 'Clear Item Search';
+
+  @override
+  String get itemsFilterTooltip => 'Open Item Filters';
+
+  @override
+  String get itemsSortTooltip => 'Sort Inventory Results';
+
+  @override
+  String get itemsFilterTitle => 'Apply Item Filters';
+
+  @override
+  String get itemsLocationIdsLabel => 'Locations';
+
+  @override
+  String get itemsTagIdsLabel => 'Tags';
+
+  @override
+  String get itemsIncludeArchived => 'Include Archived Items';
+
+  @override
+  String get itemsPhotoFilterLabel => 'Has Photos';
+
+  @override
+  String get itemsPhotoFilterAny => 'Any';
+
+  @override
+  String get itemsHasPhotos => 'Has Photos';
+
+  @override
+  String get itemsWithoutPhotos => 'Without Photos';
+
+  @override
+  String get itemsPerPageLabel => 'Items Per Page';
+
+  @override
+  String get itemsApplyFilters => 'Apply Item Filters';
+
+  @override
+  String get itemsAddFilterValue => 'Add';
+
+  @override
+  String get itemsInvalidId => 'Enter a valid ID before adding this filter.';
+
+  @override
+  String get itemsClearAllFilters => 'Clear All';
+
+  @override
+  String get itemsLocationChipPrefix => 'Location';
+
+  @override
+  String get itemsTagChipPrefix => 'Tag';
+
+  @override
+  String get itemsSortNewest => 'Newest Items';
+
+  @override
+  String get itemsSortUpdated => 'Recently Updated';
+
+  @override
+  String get itemsSortName => 'Name';
+
+  @override
+  String get itemsSortValueHigh => 'Value: High to Low';
+
+  @override
+  String get itemsSortValueLow => 'Value: Low to High';
+
+  @override
+  String get itemsNoResultsTitle => 'No matching inventory items';
+
+  @override
+  String get itemsNoResultsBody =>
+      'Try changing the search, filters, or sorting to see more inventory.';
+
+  @override
+  String get itemsEmptyTitle => 'No inventory yet';
+
+  @override
+  String get itemsEmptyBody =>
+      'Inventory items will appear here after they are added.';
+
+  @override
+  String get itemsNoLocation => 'No location';
+
+  @override
+  String get itemsNoLocations => 'No locations selected';
+
+  @override
+  String get itemsNoValue => 'No value';
+
+  @override
+  String get itemsNoTags => 'No tags';
+
+  @override
+  String get itemsTaxonomyFiltersUpdated =>
+      'Some saved taxonomy filters were removed because they no longer exist.';
+
+  @override
+  String get itemsQuantityFieldLabel => 'Quantity';
+
+  @override
+  String get itemsQuantityFieldHelper =>
+      'Set Custom Field only supports quantity in Phase 5.';
+
+  @override
+  String itemsQuantityValue(int count) {
+    return 'Quantity: $count';
+  }
+
+  @override
+  String itemsShownCount(int shownCount, int totalCount) {
+    return '$shownCount of $totalCount items shown';
+  }
+
+  @override
+  String get itemsLoadMore => 'Load More Items';
+
+  @override
+  String get itemsLoadingMore => 'Loading more inventory items...';
+
+  @override
+  String get itemsAppendError =>
+      'More inventory items could not load. The current results are still available.';
+
+  @override
+  String get itemsRetryLoadMore => 'Retry Loading More Items';
+
+  @override
+  String get itemsAllShown => 'All matching inventory items are shown';
+
+  @override
+  String itemsSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items selected',
+      one: '1 item selected',
+      zero: 'No items selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get itemsClearSelection => 'Clear Item Selection';
+
+  @override
+  String get itemsBulkChooseAction => 'Choose Bulk Edit Action';
+
+  @override
+  String get itemsBulkActionTitle => 'Bulk Edit Items';
+
+  @override
+  String get itemsBulkSetLocation => 'Set Item Location';
+
+  @override
+  String get itemsBulkAddTags => 'Add Tags to Items';
+
+  @override
+  String get itemsBulkRemoveTags => 'Remove Tags from Items';
+
+  @override
+  String get itemsBulkSetField => 'Set Custom Field';
+
+  @override
+  String get itemsBulkApply => 'Apply Bulk Edit';
+
+  @override
+  String get itemsBulkSubmitting => 'Applying bulk edit...';
+
+  @override
+  String get itemsBulkFailure => 'Bulk edit could not be completed.';
+
+  @override
+  String itemsBulkSuccess(int updatedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updatedCount,
+      locale: localeName,
+      other: '$updatedCount items updated successfully',
+      one: '1 item updated successfully',
+      zero: 'No items were updated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsBulkPartialSuccess(int updatedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updatedCount,
+      locale: localeName,
+      other: '$updatedCount items updated with some errors',
+      one: '1 item updated with some errors',
+      zero: 'Bulk edit completed with errors',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemsPerPageValue(int count) {
+    return '$count per page';
+  }
+
+  @override
+  String get scannerPlaceholderTitle => 'Scanner Coming Next';
+
+  @override
+  String get scannerPlaceholderBody =>
+      'Barcode and QR scanning will appear here after the scanner phase.';
+
+  @override
+  String get analyticsPlaceholderTitle => 'Analytics Coming Next';
+
+  @override
+  String get analyticsPlaceholderBody =>
+      'Charts and inventory insights will appear here after the analytics work is ready.';
+
+  @override
+  String get profilePlaceholderTitle => 'Profile Coming Next';
+
+  @override
+  String get profilePlaceholderBody =>
+      'Profile details and account controls will appear here after the profile phase.';
+
+  @override
+  String get settingsPlaceholderTitle => 'Settings Coming Next';
+
+  @override
+  String get settingsPlaceholderBody =>
+      'App settings and account preferences will appear here after the settings phase.';
+
+  @override
+  String get modulePlaceholderTitle => 'Module Coming Next';
+
+  @override
+  String get modulePlaceholderBody =>
+      'This module route is ready now. Its full workflow will arrive in a later phase.';
+
+  @override
+  String get inventoryModule => 'Inventory';
+
+  @override
+  String get locationsModule => 'Locations';
+
+  @override
+  String get pantryModule => 'Pantry';
+
+  @override
+  String get shoppingModule => 'Shopping';
+
+  @override
+  String get recipesModule => 'Recipes';
+
+  @override
+  String get threeDPrintingModule => '3D Printing';
+
+  @override
+  String get subscriptionsModule => 'Subscriptions';
+
+  @override
+  String get choresModule => 'Chores';
+
+  @override
+  String get equipmentModule => 'Equipment';
+
+  @override
+  String get backupsModule => 'Backups';
+
+  @override
+  String get notificationsModule => 'Notifications';
+
+  @override
+  String get collectionsModule => 'Collections';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
 
   @override
   String get retry => 'Retry';
 
   @override
-  String get loginAgain => 'Log in again';
+  String get dismiss => 'Dismiss';
 
   @override
-  String get nothingHereYet => 'Nothing here yet';
+  String get itemDetailLoading => 'Loading item details...';
 
   @override
-  String get getStartedBody => 'Get started by adding your first item.';
+  String get itemDetailNotFoundTitle => 'Item not found';
 
   @override
-  String get networkError =>
-      'No internet connection. Check your network and try again.';
+  String get itemDetailNotFoundBody => 'This item is no longer available.';
 
   @override
-  String get sessionExpired => 'Your session expired. Please log in again.';
+  String get itemBackToInventory => 'Back to Inventory';
 
   @override
-  String get serverError =>
-      'Something went wrong on our end. Please try again shortly.';
+  String get itemDetailLoadError => 'Hoomi could not load this item.';
 
   @override
-  String get validationError => 'Check your input and try again.';
+  String get itemDetailRetry => 'Reload Item Details';
+
+  @override
+  String get itemDetailStaleWarning =>
+      'Item details may be out of date. Pull to refresh again.';
+
+  @override
+  String get itemMediaMutationFailure =>
+      'Media changes failed. The saved item details are still visible.';
+
+  @override
+  String get itemShareTooltip => 'Share Item';
+
+  @override
+  String get itemEditTooltip => 'Edit Item';
+
+  @override
+  String get itemDeleteTooltip => 'Delete Item';
+
+  @override
+  String itemQuantityChip(int count) {
+    return 'Qty $count';
+  }
+
+  @override
+  String get itemDetailsNoValue => 'No value';
+
+  @override
+  String get itemDetailsNoLocation => 'No location';
+
+  @override
+  String itemAssetId(String assetId) {
+    return 'Asset ID: $assetId';
+  }
+
+  @override
+  String get itemLocationSection => 'Item Location';
+
+  @override
+  String get itemInformationSection => 'Item Information';
+
+  @override
+  String itemSerialLabel(String value) {
+    return 'Serial: $value';
+  }
+
+  @override
+  String itemModelLabel(String value) {
+    return 'Model: $value';
+  }
+
+  @override
+  String itemManufacturerLabel(String value) {
+    return 'Manufacturer: $value';
+  }
+
+  @override
+  String get purchaseSection => 'Purchase';
+
+  @override
+  String get warrantySection => 'Warranty';
+
+  @override
+  String get insuranceSection => 'Insurance';
+
+  @override
+  String get customFieldsSection => 'Custom Fields';
+
+  @override
+  String get notesAttachmentsSection => 'Notes & Attachments';
+
+  @override
+  String itemValueLabel(String value) {
+    return 'Value: $value';
+  }
+
+  @override
+  String itemPurchaseFromLabel(String value) {
+    return 'From: $value';
+  }
+
+  @override
+  String itemInsuranceProviderLabel(String value) {
+    return 'Provider: $value';
+  }
+
+  @override
+  String itemInsuranceCoverageLabel(String value) {
+    return 'Coverage: $value';
+  }
+
+  @override
+  String get noCustomFields => 'No custom fields';
+
+  @override
+  String get noAttachments => 'No attachments';
+
+  @override
+  String get maintenanceHistoryTitle => 'Maintenance History';
+
+  @override
+  String get noMaintenanceHistoryTitle => 'No maintenance history yet';
+
+  @override
+  String get noMaintenanceHistoryBody =>
+      'Maintenance records for this item will appear here.';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String deleteItemTitle(String itemName) {
+    return 'Delete $itemName';
+  }
+
+  @override
+  String get deleteItemBody =>
+      'Delete this item from your inventory? This action cannot be undone.';
+
+  @override
+  String get deleteItemAction => 'Delete Item';
+
+  @override
+  String get itemPhotosSection => 'Item Photos';
+
+  @override
+  String get noItemPhotosYet => 'No item photos yet';
+
+  @override
+  String get addItemPhoto => 'Add Item Photo';
+
+  @override
+  String get changeItemPhoto => 'Change Item Photo';
+
+  @override
+  String get primaryPhoto => 'Primary Photo';
+
+  @override
+  String itemPhotosQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos queued',
+      one: '1 photo queued',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveItemToUploadMedia => 'Save the item to upload queued media.';
+
+  @override
+  String get attachmentsTitle => 'Attachments';
+
+  @override
+  String get closeAttachments => 'Close Attachments';
+
+  @override
+  String get attachmentsEmptyBody =>
+      'Add Attachment from the item form or detail media actions.';
+
+  @override
+  String get previewAttachment => 'Preview Attachment';
+
+  @override
+  String get downloadAttachment => 'Download Attachment';
+
+  @override
+  String get deleteAttachment => 'Delete Attachment';
+
+  @override
+  String get itemFormLoading => 'Loading item form...';
+
+  @override
+  String get itemFormLoadError => 'Hoomi could not load this item form.';
+
+  @override
+  String get itemFormTitleCreate => 'Create Item';
+
+  @override
+  String get itemFormTitleEdit => 'Edit Item';
+
+  @override
+  String get saveItemChanges => 'Save Item Changes';
+
+  @override
+  String get itemSaveFailure =>
+      'The item could not be saved. Your changes are still here.';
+
+  @override
+  String get itemPartialMediaFailure =>
+      'The item was saved, but some media still needs attention.';
+
+  @override
+  String get itemNameLabel => 'Item Name';
+
+  @override
+  String get itemFormLocationLabel => 'Location';
+
+  @override
+  String get itemFormNoLocationSelected => 'No location selected';
+
+  @override
+  String get itemFormQuantityLabel => 'Quantity';
+
+  @override
+  String get itemFormValueLabel => 'Value';
+
+  @override
+  String get itemFormTagsLabel => 'Tags';
+
+  @override
+  String get itemFormNoTagsSelected => 'No tags selected';
+
+  @override
+  String get itemFormConditionLabel => 'Condition';
+
+  @override
+  String get itemFormDescriptionLabel => 'Description';
+
+  @override
+  String get itemFormSerialNumberLabel => 'Serial Number';
+
+  @override
+  String get itemFormModelNumberLabel => 'Model Number';
+
+  @override
+  String get itemFormManufacturerLabel => 'Manufacturer';
+
+  @override
+  String get itemFormTypeLabel => 'Item Type';
+
+  @override
+  String get itemFormLowStockThresholdLabel => 'Low-Stock Threshold';
+
+  @override
+  String get itemFormPurchaseFromLabel => 'Purchase From';
+
+  @override
+  String get itemFormLifetimeWarrantyLabel => 'Lifetime Warranty';
+
+  @override
+  String get itemFormWarrantyDetailsLabel => 'Warranty Details';
+
+  @override
+  String get itemFormInsuranceProviderLabel => 'Insurance Provider';
+
+  @override
+  String get itemFormPolicyNumberLabel => 'Policy Number';
+
+  @override
+  String get itemFormInsuranceValueLabel => 'Insurance Value';
+
+  @override
+  String get itemFormInsuranceNotesLabel => 'Insurance Notes';
+
+  @override
+  String get itemFormCustomFieldEditingSoon =>
+      'Custom field editing will appear here.';
+
+  @override
+  String get itemFormNotesLabel => 'Notes';
+
+  @override
+  String get itemFormAttachmentsHelp =>
+      'Attachments open from the detail media sheet.';
+
+  @override
+  String get itemValidationNameRequired => 'Enter an item name before saving.';
+
+  @override
+  String get itemValidationLocationRequired =>
+      'Choose a location before saving this item.';
+
+  @override
+  String get itemValidationQuantityRequired =>
+      'Enter a quantity before saving this item.';
+
+  @override
+  String get itemValidationValueRequired =>
+      'Enter a value before saving this item.';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get noResults => 'No Results';
+
+  @override
+  String totalItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String totalValue(String value) {
+    return 'Total value: $value';
+  }
 }

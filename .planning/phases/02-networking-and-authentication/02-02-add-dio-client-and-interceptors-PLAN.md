@@ -194,7 +194,7 @@ Create:
 Add `test/core/api/server_url_test.dart` and `test/core/api/dio_provider_test.dart`.
 
 Tests must verify:
-- `https://api.hoomi.app` is valid HTTPS.
+- `http://localhost:7745` is valid HTTPS.
 - `http://localhost:8080` is valid HTTP insecure.
 - `ftp://example.com` is invalid.
 - whitespace is trimmed and trailing slash is normalized.

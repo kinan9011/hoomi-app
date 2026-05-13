@@ -1,0 +1,128 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../env.dart';
+import 'server_url.dart';
+
+abstract class ServerPreferencesStore {
+  Future<String?> getString(String key);
+  Future<void> setString(String key, String value);
+  Future<void> remove(String key);
+}
+
+class SharedPreferencesServerStore implements ServerPreferencesStore {
+  SharedPreferencesServerStore(this._preferences);
+
+  final SharedPreferencesAsync _preferences;
+
+  @override
+  Future<String?> getString(String key) => _preferences.getString(key);
+
+  @override
+  Future<void> setString(String key, String value) =>
+      _preferences.setString(key, value);
+
+  @override
+  Future<void> remove(String key) => _preferences.remove(key);
+}
+
+class ServerConfigState {
+  const ServerConfigState({
+    required this.currentBaseUrl,
+    required this.validation,
+    required this.usesCustomUrl,
+  });
+
+  final String currentBaseUrl;
+  final ServerUrlValidationResult validation;
+  final bool usesCustomUrl;
+}
+
+final serverPreferencesStoreProvider = Provider<ServerPreferencesStore>((ref) {
+  return SharedPreferencesServerStore(SharedPreferencesAsync());
+});
+
+final serverConfigControllerProvider =
+    StateNotifierProvider<
+      ServerConfigController,
+      AsyncValue<ServerConfigState>
+    >((ref) {
+      return ServerConfigController(ref.read(serverPreferencesStoreProvider));
+    });
+
+final currentBaseUrlProvider = Provider<String>((ref) {
+  return ref
+      .watch(serverConfigControllerProvider)
+      .maybeWhen(
+        data: (state) => state.currentBaseUrl,
+        orElse: () => Env.defaultBaseUrl,
+      );
+});
+
+final currentServerUrlValidationProvider = Provider<ServerUrlValidationResult>((
+  ref,
+) {
+  return ref
+      .watch(serverConfigControllerProvider)
+      .maybeWhen(
+        data: (state) => state.validation,
+        orElse: () => validateServerUrl(Env.defaultBaseUrl),
+      );
+});
+
+class ServerConfigController
+    extends StateNotifier<AsyncValue<ServerConfigState>> {
+  ServerConfigController(this._preferences) : super(const AsyncLoading()) {
+    _load();
+  }
+
+  final ServerPreferencesStore _preferences;
+
+  Future<void> _load() async {
+    try {
+      final customUrl = await _preferences.getString(Env.customServerUrlKey);
+      final resolvedUrl = (customUrl == null || customUrl.trim().isEmpty)
+          ? Env.defaultBaseUrl
+          : normalizeServerUrl(customUrl);
+
+      state = AsyncData(
+        ServerConfigState(
+          currentBaseUrl: resolvedUrl,
+          validation: validateServerUrl(resolvedUrl),
+          usesCustomUrl: customUrl != null && customUrl.trim().isNotEmpty,
+        ),
+      );
+    } catch (error, stackTrace) {
+      state = AsyncError(error, stackTrace);
+    }
+  }
+
+  Future<void> saveServerUrl(String value) async {
+    final result = validateServerUrl(value);
+    if (!result.isValid || result.normalizedValue == null) {
+      return;
+    }
+
+    final normalized = result.normalizedValue!;
+    if (normalized == Env.defaultBaseUrl) {
+      await _preferences.remove(Env.customServerUrlKey);
+      state = AsyncData(
+        ServerConfigState(
+          currentBaseUrl: Env.defaultBaseUrl,
+          validation: validateServerUrl(Env.defaultBaseUrl),
+          usesCustomUrl: false,
+        ),
+      );
+      return;
+    }
+
+    await _preferences.setString(Env.customServerUrlKey, normalized);
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: normalized,
+        validation: result,
+        usesCustomUrl: true,
+      ),
+    );
+  }
+}

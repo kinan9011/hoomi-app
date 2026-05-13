@@ -1,0 +1,6815 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'item_models.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
+
+ItemLocationSummary _$ItemLocationSummaryFromJson(Map<String, dynamic> json) {
+  return _ItemLocationSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemLocationSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemLocationSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemLocationSummaryCopyWith<ItemLocationSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemLocationSummaryCopyWith<$Res> {
+  factory $ItemLocationSummaryCopyWith(
+    ItemLocationSummary value,
+    $Res Function(ItemLocationSummary) then,
+  ) = _$ItemLocationSummaryCopyWithImpl<$Res, ItemLocationSummary>;
+  @useResult
+  $Res call({String id, String name});
+}
+
+/// @nodoc
+class _$ItemLocationSummaryCopyWithImpl<$Res, $Val extends ItemLocationSummary>
+    implements $ItemLocationSummaryCopyWith<$Res> {
+  _$ItemLocationSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemLocationSummaryImplCopyWith<$Res>
+    implements $ItemLocationSummaryCopyWith<$Res> {
+  factory _$$ItemLocationSummaryImplCopyWith(
+    _$ItemLocationSummaryImpl value,
+    $Res Function(_$ItemLocationSummaryImpl) then,
+  ) = __$$ItemLocationSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String name});
+}
+
+/// @nodoc
+class __$$ItemLocationSummaryImplCopyWithImpl<$Res>
+    extends _$ItemLocationSummaryCopyWithImpl<$Res, _$ItemLocationSummaryImpl>
+    implements _$$ItemLocationSummaryImplCopyWith<$Res> {
+  __$$ItemLocationSummaryImplCopyWithImpl(
+    _$ItemLocationSummaryImpl _value,
+    $Res Function(_$ItemLocationSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null}) {
+    return _then(
+      _$ItemLocationSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemLocationSummaryImpl implements _ItemLocationSummary {
+  const _$ItemLocationSummaryImpl({required this.id, required this.name});
+
+  factory _$ItemLocationSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemLocationSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'ItemLocationSummary(id: $id, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemLocationSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name);
+
+  /// Create a copy of ItemLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemLocationSummaryImplCopyWith<_$ItemLocationSummaryImpl> get copyWith =>
+      __$$ItemLocationSummaryImplCopyWithImpl<_$ItemLocationSummaryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemLocationSummaryImplToJson(this);
+  }
+}
+
+abstract class _ItemLocationSummary implements ItemLocationSummary {
+  const factory _ItemLocationSummary({
+    required final String id,
+    required final String name,
+  }) = _$ItemLocationSummaryImpl;
+
+  factory _ItemLocationSummary.fromJson(Map<String, dynamic> json) =
+      _$ItemLocationSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+
+  /// Create a copy of ItemLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemLocationSummaryImplCopyWith<_$ItemLocationSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemTagSummary _$ItemTagSummaryFromJson(Map<String, dynamic> json) {
+  return _ItemTagSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemTagSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get color => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemTagSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemTagSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemTagSummaryCopyWith<ItemTagSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemTagSummaryCopyWith<$Res> {
+  factory $ItemTagSummaryCopyWith(
+    ItemTagSummary value,
+    $Res Function(ItemTagSummary) then,
+  ) = _$ItemTagSummaryCopyWithImpl<$Res, ItemTagSummary>;
+  @useResult
+  $Res call({String id, String name, String? color});
+}
+
+/// @nodoc
+class _$ItemTagSummaryCopyWithImpl<$Res, $Val extends ItemTagSummary>
+    implements $ItemTagSummaryCopyWith<$Res> {
+  _$ItemTagSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemTagSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null, Object? color = freezed}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemTagSummaryImplCopyWith<$Res>
+    implements $ItemTagSummaryCopyWith<$Res> {
+  factory _$$ItemTagSummaryImplCopyWith(
+    _$ItemTagSummaryImpl value,
+    $Res Function(_$ItemTagSummaryImpl) then,
+  ) = __$$ItemTagSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String name, String? color});
+}
+
+/// @nodoc
+class __$$ItemTagSummaryImplCopyWithImpl<$Res>
+    extends _$ItemTagSummaryCopyWithImpl<$Res, _$ItemTagSummaryImpl>
+    implements _$$ItemTagSummaryImplCopyWith<$Res> {
+  __$$ItemTagSummaryImplCopyWithImpl(
+    _$ItemTagSummaryImpl _value,
+    $Res Function(_$ItemTagSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemTagSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null, Object? color = freezed}) {
+    return _then(
+      _$ItemTagSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemTagSummaryImpl implements _ItemTagSummary {
+  const _$ItemTagSummaryImpl({
+    required this.id,
+    required this.name,
+    this.color,
+  });
+
+  factory _$ItemTagSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemTagSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String? color;
+
+  @override
+  String toString() {
+    return 'ItemTagSummary(id: $id, name: $name, color: $color)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemTagSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.color, color) || other.color == color));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name, color);
+
+  /// Create a copy of ItemTagSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemTagSummaryImplCopyWith<_$ItemTagSummaryImpl> get copyWith =>
+      __$$ItemTagSummaryImplCopyWithImpl<_$ItemTagSummaryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemTagSummaryImplToJson(this);
+  }
+}
+
+abstract class _ItemTagSummary implements ItemTagSummary {
+  const factory _ItemTagSummary({
+    required final String id,
+    required final String name,
+    final String? color,
+  }) = _$ItemTagSummaryImpl;
+
+  factory _ItemTagSummary.fromJson(Map<String, dynamic> json) =
+      _$ItemTagSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String? get color;
+
+  /// Create a copy of ItemTagSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemTagSummaryImplCopyWith<_$ItemTagSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemSummary _$ItemSummaryFromJson(Map<String, dynamic> json) {
+  return _ItemSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get assetId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  int get quantity => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue => throw _privateConstructorUsedError;
+  bool get archived => throw _privateConstructorUsedError;
+  String? get itemType => throw _privateConstructorUsedError;
+  String? get condition => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  ItemLocationSummary? get location => throw _privateConstructorUsedError;
+  List<ItemTagSummary> get tags => throw _privateConstructorUsedError;
+  String? get imageId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'thumbnailId')
+  String? get thumbnailId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get warrantyExpires => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemSummaryCopyWith<ItemSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemSummaryCopyWith<$Res> {
+  factory $ItemSummaryCopyWith(
+    ItemSummary value,
+    $Res Function(ItemSummary) then,
+  ) = _$ItemSummaryCopyWithImpl<$Res, ItemSummary>;
+  @useResult
+  $Res call({
+    String id,
+    String assetId,
+    String name,
+    String? description,
+    int quantity,
+    DateTime createdAt,
+    DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    bool archived,
+    String? itemType,
+    String? condition,
+    int lowStockThreshold,
+    ItemLocationSummary? location,
+    List<ItemTagSummary> tags,
+    String? imageId,
+    @JsonKey(name: 'thumbnailId') String? thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+  });
+
+  $ItemLocationSummaryCopyWith<$Res>? get location;
+}
+
+/// @nodoc
+class _$ItemSummaryCopyWithImpl<$Res, $Val extends ItemSummary>
+    implements $ItemSummaryCopyWith<$Res> {
+  _$ItemSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? assetId = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? quantity = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? purchasePrice = freezed,
+    Object? insuranceValue = freezed,
+    Object? archived = null,
+    Object? itemType = freezed,
+    Object? condition = freezed,
+    Object? lowStockThreshold = null,
+    Object? location = freezed,
+    Object? tags = null,
+    Object? imageId = freezed,
+    Object? thumbnailId = freezed,
+    Object? warrantyExpires = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            assetId: null == assetId
+                ? _value.assetId
+                : assetId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            purchasePrice: freezed == purchasePrice
+                ? _value.purchasePrice
+                : purchasePrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            insuranceValue: freezed == insuranceValue
+                ? _value.insuranceValue
+                : insuranceValue // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            archived: null == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            itemType: freezed == itemType
+                ? _value.itemType
+                : itemType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            condition: freezed == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            location: freezed == location
+                ? _value.location
+                : location // ignore: cast_nullable_to_non_nullable
+                      as ItemLocationSummary?,
+            tags: null == tags
+                ? _value.tags
+                : tags // ignore: cast_nullable_to_non_nullable
+                      as List<ItemTagSummary>,
+            imageId: freezed == imageId
+                ? _value.imageId
+                : imageId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            thumbnailId: freezed == thumbnailId
+                ? _value.thumbnailId
+                : thumbnailId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            warrantyExpires: freezed == warrantyExpires
+                ? _value.warrantyExpires
+                : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemLocationSummaryCopyWith<$Res>? get location {
+    if (_value.location == null) {
+      return null;
+    }
+
+    return $ItemLocationSummaryCopyWith<$Res>(_value.location!, (value) {
+      return _then(_value.copyWith(location: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemSummaryImplCopyWith<$Res>
+    implements $ItemSummaryCopyWith<$Res> {
+  factory _$$ItemSummaryImplCopyWith(
+    _$ItemSummaryImpl value,
+    $Res Function(_$ItemSummaryImpl) then,
+  ) = __$$ItemSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String assetId,
+    String name,
+    String? description,
+    int quantity,
+    DateTime createdAt,
+    DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    bool archived,
+    String? itemType,
+    String? condition,
+    int lowStockThreshold,
+    ItemLocationSummary? location,
+    List<ItemTagSummary> tags,
+    String? imageId,
+    @JsonKey(name: 'thumbnailId') String? thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+  });
+
+  @override
+  $ItemLocationSummaryCopyWith<$Res>? get location;
+}
+
+/// @nodoc
+class __$$ItemSummaryImplCopyWithImpl<$Res>
+    extends _$ItemSummaryCopyWithImpl<$Res, _$ItemSummaryImpl>
+    implements _$$ItemSummaryImplCopyWith<$Res> {
+  __$$ItemSummaryImplCopyWithImpl(
+    _$ItemSummaryImpl _value,
+    $Res Function(_$ItemSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? assetId = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? quantity = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? purchasePrice = freezed,
+    Object? insuranceValue = freezed,
+    Object? archived = null,
+    Object? itemType = freezed,
+    Object? condition = freezed,
+    Object? lowStockThreshold = null,
+    Object? location = freezed,
+    Object? tags = null,
+    Object? imageId = freezed,
+    Object? thumbnailId = freezed,
+    Object? warrantyExpires = freezed,
+  }) {
+    return _then(
+      _$ItemSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        assetId: null == assetId
+            ? _value.assetId
+            : assetId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        purchasePrice: freezed == purchasePrice
+            ? _value.purchasePrice
+            : purchasePrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        insuranceValue: freezed == insuranceValue
+            ? _value.insuranceValue
+            : insuranceValue // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        archived: null == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        itemType: freezed == itemType
+            ? _value.itemType
+            : itemType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        condition: freezed == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        location: freezed == location
+            ? _value.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as ItemLocationSummary?,
+        tags: null == tags
+            ? _value._tags
+            : tags // ignore: cast_nullable_to_non_nullable
+                  as List<ItemTagSummary>,
+        imageId: freezed == imageId
+            ? _value.imageId
+            : imageId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        thumbnailId: freezed == thumbnailId
+            ? _value.thumbnailId
+            : thumbnailId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        warrantyExpires: freezed == warrantyExpires
+            ? _value.warrantyExpires
+            : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemSummaryImpl implements _ItemSummary {
+  const _$ItemSummaryImpl({
+    required this.id,
+    required this.assetId,
+    required this.name,
+    this.description,
+    required this.quantity,
+    required this.createdAt,
+    required this.updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.purchasePrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.insuranceValue,
+    this.archived = false,
+    this.itemType,
+    this.condition,
+    this.lowStockThreshold = 0,
+    this.location,
+    final List<ItemTagSummary> tags = const <ItemTagSummary>[],
+    this.imageId,
+    @JsonKey(name: 'thumbnailId') this.thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.warrantyExpires,
+  }) : _tags = tags;
+
+  factory _$ItemSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String assetId;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  final int quantity;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? purchasePrice;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? insuranceValue;
+  @override
+  @JsonKey()
+  final bool archived;
+  @override
+  final String? itemType;
+  @override
+  final String? condition;
+  @override
+  @JsonKey()
+  final int lowStockThreshold;
+  @override
+  final ItemLocationSummary? location;
+  final List<ItemTagSummary> _tags;
+  @override
+  @JsonKey()
+  List<ItemTagSummary> get tags {
+    if (_tags is EqualUnmodifiableListView) return _tags;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tags);
+  }
+
+  @override
+  final String? imageId;
+  @override
+  @JsonKey(name: 'thumbnailId')
+  final String? thumbnailId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? warrantyExpires;
+
+  @override
+  String toString() {
+    return 'ItemSummary(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, insuranceValue: $insuranceValue, archived: $archived, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, location: $location, tags: $tags, imageId: $imageId, thumbnailId: $thumbnailId, warrantyExpires: $warrantyExpires)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.assetId, assetId) || other.assetId == assetId) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.purchasePrice, purchasePrice) ||
+                other.purchasePrice == purchasePrice) &&
+            (identical(other.insuranceValue, insuranceValue) ||
+                other.insuranceValue == insuranceValue) &&
+            (identical(other.archived, archived) ||
+                other.archived == archived) &&
+            (identical(other.itemType, itemType) ||
+                other.itemType == itemType) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.location, location) ||
+                other.location == location) &&
+            const DeepCollectionEquality().equals(other._tags, _tags) &&
+            (identical(other.imageId, imageId) || other.imageId == imageId) &&
+            (identical(other.thumbnailId, thumbnailId) ||
+                other.thumbnailId == thumbnailId) &&
+            (identical(other.warrantyExpires, warrantyExpires) ||
+                other.warrantyExpires == warrantyExpires));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    assetId,
+    name,
+    description,
+    quantity,
+    createdAt,
+    updatedAt,
+    purchasePrice,
+    insuranceValue,
+    archived,
+    itemType,
+    condition,
+    lowStockThreshold,
+    location,
+    const DeepCollectionEquality().hash(_tags),
+    imageId,
+    thumbnailId,
+    warrantyExpires,
+  );
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemSummaryImplCopyWith<_$ItemSummaryImpl> get copyWith =>
+      __$$ItemSummaryImplCopyWithImpl<_$ItemSummaryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemSummaryImplToJson(this);
+  }
+}
+
+abstract class _ItemSummary implements ItemSummary {
+  const factory _ItemSummary({
+    required final String id,
+    required final String assetId,
+    required final String name,
+    final String? description,
+    required final int quantity,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? purchasePrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? insuranceValue,
+    final bool archived,
+    final String? itemType,
+    final String? condition,
+    final int lowStockThreshold,
+    final ItemLocationSummary? location,
+    final List<ItemTagSummary> tags,
+    final String? imageId,
+    @JsonKey(name: 'thumbnailId') final String? thumbnailId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? warrantyExpires,
+  }) = _$ItemSummaryImpl;
+
+  factory _ItemSummary.fromJson(Map<String, dynamic> json) =
+      _$ItemSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get assetId;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  int get quantity;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue;
+  @override
+  bool get archived;
+  @override
+  String? get itemType;
+  @override
+  String? get condition;
+  @override
+  int get lowStockThreshold;
+  @override
+  ItemLocationSummary? get location;
+  @override
+  List<ItemTagSummary> get tags;
+  @override
+  String? get imageId;
+  @override
+  @JsonKey(name: 'thumbnailId')
+  String? get thumbnailId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get warrantyExpires;
+
+  /// Create a copy of ItemSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemSummaryImplCopyWith<_$ItemSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemCustomField _$ItemCustomFieldFromJson(Map<String, dynamic> json) {
+  return _ItemCustomField.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemCustomField {
+  String? get id => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get textValue => throw _privateConstructorUsedError;
+  int get numberValue => throw _privateConstructorUsedError;
+  bool get booleanValue => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemCustomField to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemCustomField
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemCustomFieldCopyWith<ItemCustomField> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemCustomFieldCopyWith<$Res> {
+  factory $ItemCustomFieldCopyWith(
+    ItemCustomField value,
+    $Res Function(ItemCustomField) then,
+  ) = _$ItemCustomFieldCopyWithImpl<$Res, ItemCustomField>;
+  @useResult
+  $Res call({
+    String? id,
+    String type,
+    String name,
+    String textValue,
+    int numberValue,
+    bool booleanValue,
+  });
+}
+
+/// @nodoc
+class _$ItemCustomFieldCopyWithImpl<$Res, $Val extends ItemCustomField>
+    implements $ItemCustomFieldCopyWith<$Res> {
+  _$ItemCustomFieldCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemCustomField
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? type = null,
+    Object? name = null,
+    Object? textValue = null,
+    Object? numberValue = null,
+    Object? booleanValue = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            textValue: null == textValue
+                ? _value.textValue
+                : textValue // ignore: cast_nullable_to_non_nullable
+                      as String,
+            numberValue: null == numberValue
+                ? _value.numberValue
+                : numberValue // ignore: cast_nullable_to_non_nullable
+                      as int,
+            booleanValue: null == booleanValue
+                ? _value.booleanValue
+                : booleanValue // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemCustomFieldImplCopyWith<$Res>
+    implements $ItemCustomFieldCopyWith<$Res> {
+  factory _$$ItemCustomFieldImplCopyWith(
+    _$ItemCustomFieldImpl value,
+    $Res Function(_$ItemCustomFieldImpl) then,
+  ) = __$$ItemCustomFieldImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? id,
+    String type,
+    String name,
+    String textValue,
+    int numberValue,
+    bool booleanValue,
+  });
+}
+
+/// @nodoc
+class __$$ItemCustomFieldImplCopyWithImpl<$Res>
+    extends _$ItemCustomFieldCopyWithImpl<$Res, _$ItemCustomFieldImpl>
+    implements _$$ItemCustomFieldImplCopyWith<$Res> {
+  __$$ItemCustomFieldImplCopyWithImpl(
+    _$ItemCustomFieldImpl _value,
+    $Res Function(_$ItemCustomFieldImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemCustomField
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? type = null,
+    Object? name = null,
+    Object? textValue = null,
+    Object? numberValue = null,
+    Object? booleanValue = null,
+  }) {
+    return _then(
+      _$ItemCustomFieldImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        textValue: null == textValue
+            ? _value.textValue
+            : textValue // ignore: cast_nullable_to_non_nullable
+                  as String,
+        numberValue: null == numberValue
+            ? _value.numberValue
+            : numberValue // ignore: cast_nullable_to_non_nullable
+                  as int,
+        booleanValue: null == booleanValue
+            ? _value.booleanValue
+            : booleanValue // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemCustomFieldImpl implements _ItemCustomField {
+  const _$ItemCustomFieldImpl({
+    this.id,
+    required this.type,
+    required this.name,
+    this.textValue = '',
+    this.numberValue = 0,
+    this.booleanValue = false,
+  });
+
+  factory _$ItemCustomFieldImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemCustomFieldImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String type;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String textValue;
+  @override
+  @JsonKey()
+  final int numberValue;
+  @override
+  @JsonKey()
+  final bool booleanValue;
+
+  @override
+  String toString() {
+    return 'ItemCustomField(id: $id, type: $type, name: $name, textValue: $textValue, numberValue: $numberValue, booleanValue: $booleanValue)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemCustomFieldImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.textValue, textValue) ||
+                other.textValue == textValue) &&
+            (identical(other.numberValue, numberValue) ||
+                other.numberValue == numberValue) &&
+            (identical(other.booleanValue, booleanValue) ||
+                other.booleanValue == booleanValue));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    type,
+    name,
+    textValue,
+    numberValue,
+    booleanValue,
+  );
+
+  /// Create a copy of ItemCustomField
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemCustomFieldImplCopyWith<_$ItemCustomFieldImpl> get copyWith =>
+      __$$ItemCustomFieldImplCopyWithImpl<_$ItemCustomFieldImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemCustomFieldImplToJson(this);
+  }
+}
+
+abstract class _ItemCustomField implements ItemCustomField {
+  const factory _ItemCustomField({
+    final String? id,
+    required final String type,
+    required final String name,
+    final String textValue,
+    final int numberValue,
+    final bool booleanValue,
+  }) = _$ItemCustomFieldImpl;
+
+  factory _ItemCustomField.fromJson(Map<String, dynamic> json) =
+      _$ItemCustomFieldImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String get type;
+  @override
+  String get name;
+  @override
+  String get textValue;
+  @override
+  int get numberValue;
+  @override
+  bool get booleanValue;
+
+  /// Create a copy of ItemCustomField
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemCustomFieldImplCopyWith<_$ItemCustomFieldImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemAttachmentThumbnail _$ItemAttachmentThumbnailFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ItemAttachmentThumbnail.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemAttachmentThumbnail {
+  String get id => throw _privateConstructorUsedError;
+  String get path => throw _privateConstructorUsedError;
+  String? get title => throw _privateConstructorUsedError;
+  String? get mimeType => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemAttachmentThumbnail to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemAttachmentThumbnail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemAttachmentThumbnailCopyWith<ItemAttachmentThumbnail> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemAttachmentThumbnailCopyWith<$Res> {
+  factory $ItemAttachmentThumbnailCopyWith(
+    ItemAttachmentThumbnail value,
+    $Res Function(ItemAttachmentThumbnail) then,
+  ) = _$ItemAttachmentThumbnailCopyWithImpl<$Res, ItemAttachmentThumbnail>;
+  @useResult
+  $Res call({String id, String path, String? title, String? mimeType});
+}
+
+/// @nodoc
+class _$ItemAttachmentThumbnailCopyWithImpl<
+  $Res,
+  $Val extends ItemAttachmentThumbnail
+>
+    implements $ItemAttachmentThumbnailCopyWith<$Res> {
+  _$ItemAttachmentThumbnailCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemAttachmentThumbnail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? path = null,
+    Object? title = freezed,
+    Object? mimeType = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            path: null == path
+                ? _value.path
+                : path // ignore: cast_nullable_to_non_nullable
+                      as String,
+            title: freezed == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            mimeType: freezed == mimeType
+                ? _value.mimeType
+                : mimeType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemAttachmentThumbnailImplCopyWith<$Res>
+    implements $ItemAttachmentThumbnailCopyWith<$Res> {
+  factory _$$ItemAttachmentThumbnailImplCopyWith(
+    _$ItemAttachmentThumbnailImpl value,
+    $Res Function(_$ItemAttachmentThumbnailImpl) then,
+  ) = __$$ItemAttachmentThumbnailImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String path, String? title, String? mimeType});
+}
+
+/// @nodoc
+class __$$ItemAttachmentThumbnailImplCopyWithImpl<$Res>
+    extends
+        _$ItemAttachmentThumbnailCopyWithImpl<
+          $Res,
+          _$ItemAttachmentThumbnailImpl
+        >
+    implements _$$ItemAttachmentThumbnailImplCopyWith<$Res> {
+  __$$ItemAttachmentThumbnailImplCopyWithImpl(
+    _$ItemAttachmentThumbnailImpl _value,
+    $Res Function(_$ItemAttachmentThumbnailImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemAttachmentThumbnail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? path = null,
+    Object? title = freezed,
+    Object? mimeType = freezed,
+  }) {
+    return _then(
+      _$ItemAttachmentThumbnailImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        path: null == path
+            ? _value.path
+            : path // ignore: cast_nullable_to_non_nullable
+                  as String,
+        title: freezed == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        mimeType: freezed == mimeType
+            ? _value.mimeType
+            : mimeType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemAttachmentThumbnailImpl implements _ItemAttachmentThumbnail {
+  const _$ItemAttachmentThumbnailImpl({
+    required this.id,
+    required this.path,
+    this.title,
+    this.mimeType,
+  });
+
+  factory _$ItemAttachmentThumbnailImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemAttachmentThumbnailImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String path;
+  @override
+  final String? title;
+  @override
+  final String? mimeType;
+
+  @override
+  String toString() {
+    return 'ItemAttachmentThumbnail(id: $id, path: $path, title: $title, mimeType: $mimeType)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemAttachmentThumbnailImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.path, path) || other.path == path) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.mimeType, mimeType) ||
+                other.mimeType == mimeType));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, path, title, mimeType);
+
+  /// Create a copy of ItemAttachmentThumbnail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemAttachmentThumbnailImplCopyWith<_$ItemAttachmentThumbnailImpl>
+  get copyWith =>
+      __$$ItemAttachmentThumbnailImplCopyWithImpl<
+        _$ItemAttachmentThumbnailImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemAttachmentThumbnailImplToJson(this);
+  }
+}
+
+abstract class _ItemAttachmentThumbnail implements ItemAttachmentThumbnail {
+  const factory _ItemAttachmentThumbnail({
+    required final String id,
+    required final String path,
+    final String? title,
+    final String? mimeType,
+  }) = _$ItemAttachmentThumbnailImpl;
+
+  factory _ItemAttachmentThumbnail.fromJson(Map<String, dynamic> json) =
+      _$ItemAttachmentThumbnailImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get path;
+  @override
+  String? get title;
+  @override
+  String? get mimeType;
+
+  /// Create a copy of ItemAttachmentThumbnail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemAttachmentThumbnailImplCopyWith<_$ItemAttachmentThumbnailImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ItemAttachment _$ItemAttachmentFromJson(Map<String, dynamic> json) {
+  return _ItemAttachment.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemAttachment {
+  String get id => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  bool get primary => throw _privateConstructorUsedError;
+  String get path => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
+  String? get mimeType => throw _privateConstructorUsedError;
+  ItemAttachmentThumbnail? get thumbnail => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemAttachment to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemAttachmentCopyWith<ItemAttachment> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemAttachmentCopyWith<$Res> {
+  factory $ItemAttachmentCopyWith(
+    ItemAttachment value,
+    $Res Function(ItemAttachment) then,
+  ) = _$ItemAttachmentCopyWithImpl<$Res, ItemAttachment>;
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    DateTime updatedAt,
+    String type,
+    bool primary,
+    String path,
+    String title,
+    String? mimeType,
+    ItemAttachmentThumbnail? thumbnail,
+  });
+
+  $ItemAttachmentThumbnailCopyWith<$Res>? get thumbnail;
+}
+
+/// @nodoc
+class _$ItemAttachmentCopyWithImpl<$Res, $Val extends ItemAttachment>
+    implements $ItemAttachmentCopyWith<$Res> {
+  _$ItemAttachmentCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? type = null,
+    Object? primary = null,
+    Object? path = null,
+    Object? title = null,
+    Object? mimeType = freezed,
+    Object? thumbnail = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            primary: null == primary
+                ? _value.primary
+                : primary // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            path: null == path
+                ? _value.path
+                : path // ignore: cast_nullable_to_non_nullable
+                      as String,
+            title: null == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String,
+            mimeType: freezed == mimeType
+                ? _value.mimeType
+                : mimeType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            thumbnail: freezed == thumbnail
+                ? _value.thumbnail
+                : thumbnail // ignore: cast_nullable_to_non_nullable
+                      as ItemAttachmentThumbnail?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemAttachmentThumbnailCopyWith<$Res>? get thumbnail {
+    if (_value.thumbnail == null) {
+      return null;
+    }
+
+    return $ItemAttachmentThumbnailCopyWith<$Res>(_value.thumbnail!, (value) {
+      return _then(_value.copyWith(thumbnail: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemAttachmentImplCopyWith<$Res>
+    implements $ItemAttachmentCopyWith<$Res> {
+  factory _$$ItemAttachmentImplCopyWith(
+    _$ItemAttachmentImpl value,
+    $Res Function(_$ItemAttachmentImpl) then,
+  ) = __$$ItemAttachmentImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    DateTime createdAt,
+    DateTime updatedAt,
+    String type,
+    bool primary,
+    String path,
+    String title,
+    String? mimeType,
+    ItemAttachmentThumbnail? thumbnail,
+  });
+
+  @override
+  $ItemAttachmentThumbnailCopyWith<$Res>? get thumbnail;
+}
+
+/// @nodoc
+class __$$ItemAttachmentImplCopyWithImpl<$Res>
+    extends _$ItemAttachmentCopyWithImpl<$Res, _$ItemAttachmentImpl>
+    implements _$$ItemAttachmentImplCopyWith<$Res> {
+  __$$ItemAttachmentImplCopyWithImpl(
+    _$ItemAttachmentImpl _value,
+    $Res Function(_$ItemAttachmentImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? type = null,
+    Object? primary = null,
+    Object? path = null,
+    Object? title = null,
+    Object? mimeType = freezed,
+    Object? thumbnail = freezed,
+  }) {
+    return _then(
+      _$ItemAttachmentImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        primary: null == primary
+            ? _value.primary
+            : primary // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        path: null == path
+            ? _value.path
+            : path // ignore: cast_nullable_to_non_nullable
+                  as String,
+        title: null == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String,
+        mimeType: freezed == mimeType
+            ? _value.mimeType
+            : mimeType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        thumbnail: freezed == thumbnail
+            ? _value.thumbnail
+            : thumbnail // ignore: cast_nullable_to_non_nullable
+                  as ItemAttachmentThumbnail?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemAttachmentImpl extends _ItemAttachment {
+  const _$ItemAttachmentImpl({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.type,
+    this.primary = false,
+    required this.path,
+    required this.title,
+    this.mimeType,
+    this.thumbnail,
+  }) : super._();
+
+  factory _$ItemAttachmentImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemAttachmentImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+  @override
+  final String type;
+  @override
+  @JsonKey()
+  final bool primary;
+  @override
+  final String path;
+  @override
+  final String title;
+  @override
+  final String? mimeType;
+  @override
+  final ItemAttachmentThumbnail? thumbnail;
+
+  @override
+  String toString() {
+    return 'ItemAttachment(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, type: $type, primary: $primary, path: $path, title: $title, mimeType: $mimeType, thumbnail: $thumbnail)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemAttachmentImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.primary, primary) || other.primary == primary) &&
+            (identical(other.path, path) || other.path == path) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.mimeType, mimeType) ||
+                other.mimeType == mimeType) &&
+            (identical(other.thumbnail, thumbnail) ||
+                other.thumbnail == thumbnail));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    createdAt,
+    updatedAt,
+    type,
+    primary,
+    path,
+    title,
+    mimeType,
+    thumbnail,
+  );
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemAttachmentImplCopyWith<_$ItemAttachmentImpl> get copyWith =>
+      __$$ItemAttachmentImplCopyWithImpl<_$ItemAttachmentImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemAttachmentImplToJson(this);
+  }
+}
+
+abstract class _ItemAttachment extends ItemAttachment {
+  const factory _ItemAttachment({
+    required final String id,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+    required final String type,
+    final bool primary,
+    required final String path,
+    required final String title,
+    final String? mimeType,
+    final ItemAttachmentThumbnail? thumbnail,
+  }) = _$ItemAttachmentImpl;
+  const _ItemAttachment._() : super._();
+
+  factory _ItemAttachment.fromJson(Map<String, dynamic> json) =
+      _$ItemAttachmentImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+  @override
+  String get type;
+  @override
+  bool get primary;
+  @override
+  String get path;
+  @override
+  String get title;
+  @override
+  String? get mimeType;
+  @override
+  ItemAttachmentThumbnail? get thumbnail;
+
+  /// Create a copy of ItemAttachment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemAttachmentImplCopyWith<_$ItemAttachmentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemDetail _$ItemDetailFromJson(Map<String, dynamic> json) {
+  return _ItemDetail.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemDetail {
+  String get id => throw _privateConstructorUsedError;
+  String get assetId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  int get quantity => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseTime => throw _privateConstructorUsedError;
+  String? get purchaseFrom => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue => throw _privateConstructorUsedError;
+  bool get insured => throw _privateConstructorUsedError;
+  String? get insuranceProvider => throw _privateConstructorUsedError;
+  String? get insurancePolicyNumber => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get insuranceStartDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get insuranceEndDate => throw _privateConstructorUsedError;
+  String? get insuranceNotes => throw _privateConstructorUsedError;
+  bool get lifetimeWarranty => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get warrantyExpires => throw _privateConstructorUsedError;
+  String? get warrantyDetails => throw _privateConstructorUsedError;
+  String? get serialNumber => throw _privateConstructorUsedError;
+  String? get modelNumber => throw _privateConstructorUsedError;
+  String? get manufacturer => throw _privateConstructorUsedError;
+  String? get itemType => throw _privateConstructorUsedError;
+  String? get condition => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  ItemLocationSummary? get location => throw _privateConstructorUsedError;
+  List<ItemTagSummary> get tags => throw _privateConstructorUsedError;
+  ItemSummary? get parent => throw _privateConstructorUsedError;
+  List<ItemAttachment> get attachments => throw _privateConstructorUsedError;
+  List<ItemCustomField> get fields => throw _privateConstructorUsedError;
+  bool get archived => throw _privateConstructorUsedError;
+  bool get syncChildItemsLocations => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get soldTime => throw _privateConstructorUsedError;
+  String? get soldTo => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get soldPrice => throw _privateConstructorUsedError;
+  String? get soldNotes => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemDetail to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemDetailCopyWith<ItemDetail> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemDetailCopyWith<$Res> {
+  factory $ItemDetailCopyWith(
+    ItemDetail value,
+    $Res Function(ItemDetail) then,
+  ) = _$ItemDetailCopyWithImpl<$Res, ItemDetail>;
+  @useResult
+  $Res call({
+    String id,
+    String assetId,
+    String name,
+    String? description,
+    int quantity,
+    DateTime createdAt,
+    DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseTime,
+    String? purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    bool insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceEndDate,
+    String? insuranceNotes,
+    bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+    String? warrantyDetails,
+    String? serialNumber,
+    String? modelNumber,
+    String? manufacturer,
+    String? itemType,
+    String? condition,
+    int lowStockThreshold,
+    String? notes,
+    ItemLocationSummary? location,
+    List<ItemTagSummary> tags,
+    ItemSummary? parent,
+    List<ItemAttachment> attachments,
+    List<ItemCustomField> fields,
+    bool archived,
+    bool syncChildItemsLocations,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? soldTime,
+    String? soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    String? soldNotes,
+  });
+
+  $ItemLocationSummaryCopyWith<$Res>? get location;
+  $ItemSummaryCopyWith<$Res>? get parent;
+}
+
+/// @nodoc
+class _$ItemDetailCopyWithImpl<$Res, $Val extends ItemDetail>
+    implements $ItemDetailCopyWith<$Res> {
+  _$ItemDetailCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? assetId = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? quantity = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? purchasePrice = freezed,
+    Object? purchaseTime = freezed,
+    Object? purchaseFrom = freezed,
+    Object? insuranceValue = freezed,
+    Object? insured = null,
+    Object? insuranceProvider = freezed,
+    Object? insurancePolicyNumber = freezed,
+    Object? insuranceStartDate = freezed,
+    Object? insuranceEndDate = freezed,
+    Object? insuranceNotes = freezed,
+    Object? lifetimeWarranty = null,
+    Object? warrantyExpires = freezed,
+    Object? warrantyDetails = freezed,
+    Object? serialNumber = freezed,
+    Object? modelNumber = freezed,
+    Object? manufacturer = freezed,
+    Object? itemType = freezed,
+    Object? condition = freezed,
+    Object? lowStockThreshold = null,
+    Object? notes = freezed,
+    Object? location = freezed,
+    Object? tags = null,
+    Object? parent = freezed,
+    Object? attachments = null,
+    Object? fields = null,
+    Object? archived = null,
+    Object? syncChildItemsLocations = null,
+    Object? soldTime = freezed,
+    Object? soldTo = freezed,
+    Object? soldPrice = freezed,
+    Object? soldNotes = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            assetId: null == assetId
+                ? _value.assetId
+                : assetId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            purchasePrice: freezed == purchasePrice
+                ? _value.purchasePrice
+                : purchasePrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            purchaseTime: freezed == purchaseTime
+                ? _value.purchaseTime
+                : purchaseTime // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            purchaseFrom: freezed == purchaseFrom
+                ? _value.purchaseFrom
+                : purchaseFrom // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            insuranceValue: freezed == insuranceValue
+                ? _value.insuranceValue
+                : insuranceValue // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            insured: null == insured
+                ? _value.insured
+                : insured // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            insuranceProvider: freezed == insuranceProvider
+                ? _value.insuranceProvider
+                : insuranceProvider // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            insurancePolicyNumber: freezed == insurancePolicyNumber
+                ? _value.insurancePolicyNumber
+                : insurancePolicyNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            insuranceStartDate: freezed == insuranceStartDate
+                ? _value.insuranceStartDate
+                : insuranceStartDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            insuranceEndDate: freezed == insuranceEndDate
+                ? _value.insuranceEndDate
+                : insuranceEndDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            insuranceNotes: freezed == insuranceNotes
+                ? _value.insuranceNotes
+                : insuranceNotes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            lifetimeWarranty: null == lifetimeWarranty
+                ? _value.lifetimeWarranty
+                : lifetimeWarranty // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            warrantyExpires: freezed == warrantyExpires
+                ? _value.warrantyExpires
+                : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            warrantyDetails: freezed == warrantyDetails
+                ? _value.warrantyDetails
+                : warrantyDetails // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            serialNumber: freezed == serialNumber
+                ? _value.serialNumber
+                : serialNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            modelNumber: freezed == modelNumber
+                ? _value.modelNumber
+                : modelNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            manufacturer: freezed == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            itemType: freezed == itemType
+                ? _value.itemType
+                : itemType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            condition: freezed == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            location: freezed == location
+                ? _value.location
+                : location // ignore: cast_nullable_to_non_nullable
+                      as ItemLocationSummary?,
+            tags: null == tags
+                ? _value.tags
+                : tags // ignore: cast_nullable_to_non_nullable
+                      as List<ItemTagSummary>,
+            parent: freezed == parent
+                ? _value.parent
+                : parent // ignore: cast_nullable_to_non_nullable
+                      as ItemSummary?,
+            attachments: null == attachments
+                ? _value.attachments
+                : attachments // ignore: cast_nullable_to_non_nullable
+                      as List<ItemAttachment>,
+            fields: null == fields
+                ? _value.fields
+                : fields // ignore: cast_nullable_to_non_nullable
+                      as List<ItemCustomField>,
+            archived: null == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            syncChildItemsLocations: null == syncChildItemsLocations
+                ? _value.syncChildItemsLocations
+                : syncChildItemsLocations // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            soldTime: freezed == soldTime
+                ? _value.soldTime
+                : soldTime // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            soldTo: freezed == soldTo
+                ? _value.soldTo
+                : soldTo // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            soldPrice: freezed == soldPrice
+                ? _value.soldPrice
+                : soldPrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            soldNotes: freezed == soldNotes
+                ? _value.soldNotes
+                : soldNotes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemLocationSummaryCopyWith<$Res>? get location {
+    if (_value.location == null) {
+      return null;
+    }
+
+    return $ItemLocationSummaryCopyWith<$Res>(_value.location!, (value) {
+      return _then(_value.copyWith(location: value) as $Val);
+    });
+  }
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemSummaryCopyWith<$Res>? get parent {
+    if (_value.parent == null) {
+      return null;
+    }
+
+    return $ItemSummaryCopyWith<$Res>(_value.parent!, (value) {
+      return _then(_value.copyWith(parent: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemDetailImplCopyWith<$Res>
+    implements $ItemDetailCopyWith<$Res> {
+  factory _$$ItemDetailImplCopyWith(
+    _$ItemDetailImpl value,
+    $Res Function(_$ItemDetailImpl) then,
+  ) = __$$ItemDetailImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String assetId,
+    String name,
+    String? description,
+    int quantity,
+    DateTime createdAt,
+    DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseTime,
+    String? purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    bool insured,
+    String? insuranceProvider,
+    String? insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? insuranceEndDate,
+    String? insuranceNotes,
+    bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? warrantyExpires,
+    String? warrantyDetails,
+    String? serialNumber,
+    String? modelNumber,
+    String? manufacturer,
+    String? itemType,
+    String? condition,
+    int lowStockThreshold,
+    String? notes,
+    ItemLocationSummary? location,
+    List<ItemTagSummary> tags,
+    ItemSummary? parent,
+    List<ItemAttachment> attachments,
+    List<ItemCustomField> fields,
+    bool archived,
+    bool syncChildItemsLocations,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? soldTime,
+    String? soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    String? soldNotes,
+  });
+
+  @override
+  $ItemLocationSummaryCopyWith<$Res>? get location;
+  @override
+  $ItemSummaryCopyWith<$Res>? get parent;
+}
+
+/// @nodoc
+class __$$ItemDetailImplCopyWithImpl<$Res>
+    extends _$ItemDetailCopyWithImpl<$Res, _$ItemDetailImpl>
+    implements _$$ItemDetailImplCopyWith<$Res> {
+  __$$ItemDetailImplCopyWithImpl(
+    _$ItemDetailImpl _value,
+    $Res Function(_$ItemDetailImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? assetId = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? quantity = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? purchasePrice = freezed,
+    Object? purchaseTime = freezed,
+    Object? purchaseFrom = freezed,
+    Object? insuranceValue = freezed,
+    Object? insured = null,
+    Object? insuranceProvider = freezed,
+    Object? insurancePolicyNumber = freezed,
+    Object? insuranceStartDate = freezed,
+    Object? insuranceEndDate = freezed,
+    Object? insuranceNotes = freezed,
+    Object? lifetimeWarranty = null,
+    Object? warrantyExpires = freezed,
+    Object? warrantyDetails = freezed,
+    Object? serialNumber = freezed,
+    Object? modelNumber = freezed,
+    Object? manufacturer = freezed,
+    Object? itemType = freezed,
+    Object? condition = freezed,
+    Object? lowStockThreshold = null,
+    Object? notes = freezed,
+    Object? location = freezed,
+    Object? tags = null,
+    Object? parent = freezed,
+    Object? attachments = null,
+    Object? fields = null,
+    Object? archived = null,
+    Object? syncChildItemsLocations = null,
+    Object? soldTime = freezed,
+    Object? soldTo = freezed,
+    Object? soldPrice = freezed,
+    Object? soldNotes = freezed,
+  }) {
+    return _then(
+      _$ItemDetailImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        assetId: null == assetId
+            ? _value.assetId
+            : assetId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        purchasePrice: freezed == purchasePrice
+            ? _value.purchasePrice
+            : purchasePrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        purchaseTime: freezed == purchaseTime
+            ? _value.purchaseTime
+            : purchaseTime // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        purchaseFrom: freezed == purchaseFrom
+            ? _value.purchaseFrom
+            : purchaseFrom // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        insuranceValue: freezed == insuranceValue
+            ? _value.insuranceValue
+            : insuranceValue // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        insured: null == insured
+            ? _value.insured
+            : insured // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        insuranceProvider: freezed == insuranceProvider
+            ? _value.insuranceProvider
+            : insuranceProvider // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        insurancePolicyNumber: freezed == insurancePolicyNumber
+            ? _value.insurancePolicyNumber
+            : insurancePolicyNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        insuranceStartDate: freezed == insuranceStartDate
+            ? _value.insuranceStartDate
+            : insuranceStartDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        insuranceEndDate: freezed == insuranceEndDate
+            ? _value.insuranceEndDate
+            : insuranceEndDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        insuranceNotes: freezed == insuranceNotes
+            ? _value.insuranceNotes
+            : insuranceNotes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lifetimeWarranty: null == lifetimeWarranty
+            ? _value.lifetimeWarranty
+            : lifetimeWarranty // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        warrantyExpires: freezed == warrantyExpires
+            ? _value.warrantyExpires
+            : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        warrantyDetails: freezed == warrantyDetails
+            ? _value.warrantyDetails
+            : warrantyDetails // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        serialNumber: freezed == serialNumber
+            ? _value.serialNumber
+            : serialNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        modelNumber: freezed == modelNumber
+            ? _value.modelNumber
+            : modelNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        manufacturer: freezed == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        itemType: freezed == itemType
+            ? _value.itemType
+            : itemType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        condition: freezed == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        location: freezed == location
+            ? _value.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as ItemLocationSummary?,
+        tags: null == tags
+            ? _value._tags
+            : tags // ignore: cast_nullable_to_non_nullable
+                  as List<ItemTagSummary>,
+        parent: freezed == parent
+            ? _value.parent
+            : parent // ignore: cast_nullable_to_non_nullable
+                  as ItemSummary?,
+        attachments: null == attachments
+            ? _value._attachments
+            : attachments // ignore: cast_nullable_to_non_nullable
+                  as List<ItemAttachment>,
+        fields: null == fields
+            ? _value._fields
+            : fields // ignore: cast_nullable_to_non_nullable
+                  as List<ItemCustomField>,
+        archived: null == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        syncChildItemsLocations: null == syncChildItemsLocations
+            ? _value.syncChildItemsLocations
+            : syncChildItemsLocations // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        soldTime: freezed == soldTime
+            ? _value.soldTime
+            : soldTime // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        soldTo: freezed == soldTo
+            ? _value.soldTo
+            : soldTo // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        soldPrice: freezed == soldPrice
+            ? _value.soldPrice
+            : soldPrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        soldNotes: freezed == soldNotes
+            ? _value.soldNotes
+            : soldNotes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemDetailImpl extends _ItemDetail {
+  const _$ItemDetailImpl({
+    required this.id,
+    required this.assetId,
+    required this.name,
+    this.description,
+    required this.quantity,
+    required this.createdAt,
+    required this.updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseTime,
+    this.purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.insuranceValue,
+    this.insured = false,
+    this.insuranceProvider,
+    this.insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.insuranceEndDate,
+    this.insuranceNotes,
+    this.lifetimeWarranty = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.warrantyExpires,
+    this.warrantyDetails,
+    this.serialNumber,
+    this.modelNumber,
+    this.manufacturer,
+    this.itemType,
+    this.condition,
+    this.lowStockThreshold = 0,
+    this.notes,
+    this.location,
+    final List<ItemTagSummary> tags = const <ItemTagSummary>[],
+    this.parent,
+    final List<ItemAttachment> attachments = const <ItemAttachment>[],
+    final List<ItemCustomField> fields = const <ItemCustomField>[],
+    this.archived = false,
+    this.syncChildItemsLocations = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.soldTime,
+    this.soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.soldPrice,
+    this.soldNotes,
+  }) : _tags = tags,
+       _attachments = attachments,
+       _fields = fields,
+       super._();
+
+  factory _$ItemDetailImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemDetailImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String assetId;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  final int quantity;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? purchasePrice;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseTime;
+  @override
+  final String? purchaseFrom;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? insuranceValue;
+  @override
+  @JsonKey()
+  final bool insured;
+  @override
+  final String? insuranceProvider;
+  @override
+  final String? insurancePolicyNumber;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? insuranceStartDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? insuranceEndDate;
+  @override
+  final String? insuranceNotes;
+  @override
+  @JsonKey()
+  final bool lifetimeWarranty;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? warrantyExpires;
+  @override
+  final String? warrantyDetails;
+  @override
+  final String? serialNumber;
+  @override
+  final String? modelNumber;
+  @override
+  final String? manufacturer;
+  @override
+  final String? itemType;
+  @override
+  final String? condition;
+  @override
+  @JsonKey()
+  final int lowStockThreshold;
+  @override
+  final String? notes;
+  @override
+  final ItemLocationSummary? location;
+  final List<ItemTagSummary> _tags;
+  @override
+  @JsonKey()
+  List<ItemTagSummary> get tags {
+    if (_tags is EqualUnmodifiableListView) return _tags;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tags);
+  }
+
+  @override
+  final ItemSummary? parent;
+  final List<ItemAttachment> _attachments;
+  @override
+  @JsonKey()
+  List<ItemAttachment> get attachments {
+    if (_attachments is EqualUnmodifiableListView) return _attachments;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_attachments);
+  }
+
+  final List<ItemCustomField> _fields;
+  @override
+  @JsonKey()
+  List<ItemCustomField> get fields {
+    if (_fields is EqualUnmodifiableListView) return _fields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_fields);
+  }
+
+  @override
+  @JsonKey()
+  final bool archived;
+  @override
+  @JsonKey()
+  final bool syncChildItemsLocations;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? soldTime;
+  @override
+  final String? soldTo;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? soldPrice;
+  @override
+  final String? soldNotes;
+
+  @override
+  String toString() {
+    return 'ItemDetail(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, insuranceValue: $insuranceValue, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceNotes: $insuranceNotes, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, notes: $notes, location: $location, tags: $tags, parent: $parent, attachments: $attachments, fields: $fields, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemDetailImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.assetId, assetId) || other.assetId == assetId) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.purchasePrice, purchasePrice) ||
+                other.purchasePrice == purchasePrice) &&
+            (identical(other.purchaseTime, purchaseTime) ||
+                other.purchaseTime == purchaseTime) &&
+            (identical(other.purchaseFrom, purchaseFrom) ||
+                other.purchaseFrom == purchaseFrom) &&
+            (identical(other.insuranceValue, insuranceValue) ||
+                other.insuranceValue == insuranceValue) &&
+            (identical(other.insured, insured) || other.insured == insured) &&
+            (identical(other.insuranceProvider, insuranceProvider) ||
+                other.insuranceProvider == insuranceProvider) &&
+            (identical(other.insurancePolicyNumber, insurancePolicyNumber) ||
+                other.insurancePolicyNumber == insurancePolicyNumber) &&
+            (identical(other.insuranceStartDate, insuranceStartDate) ||
+                other.insuranceStartDate == insuranceStartDate) &&
+            (identical(other.insuranceEndDate, insuranceEndDate) ||
+                other.insuranceEndDate == insuranceEndDate) &&
+            (identical(other.insuranceNotes, insuranceNotes) ||
+                other.insuranceNotes == insuranceNotes) &&
+            (identical(other.lifetimeWarranty, lifetimeWarranty) ||
+                other.lifetimeWarranty == lifetimeWarranty) &&
+            (identical(other.warrantyExpires, warrantyExpires) ||
+                other.warrantyExpires == warrantyExpires) &&
+            (identical(other.warrantyDetails, warrantyDetails) ||
+                other.warrantyDetails == warrantyDetails) &&
+            (identical(other.serialNumber, serialNumber) ||
+                other.serialNumber == serialNumber) &&
+            (identical(other.modelNumber, modelNumber) ||
+                other.modelNumber == modelNumber) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.itemType, itemType) ||
+                other.itemType == itemType) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.location, location) ||
+                other.location == location) &&
+            const DeepCollectionEquality().equals(other._tags, _tags) &&
+            (identical(other.parent, parent) || other.parent == parent) &&
+            const DeepCollectionEquality().equals(
+              other._attachments,
+              _attachments,
+            ) &&
+            const DeepCollectionEquality().equals(other._fields, _fields) &&
+            (identical(other.archived, archived) ||
+                other.archived == archived) &&
+            (identical(
+                  other.syncChildItemsLocations,
+                  syncChildItemsLocations,
+                ) ||
+                other.syncChildItemsLocations == syncChildItemsLocations) &&
+            (identical(other.soldTime, soldTime) ||
+                other.soldTime == soldTime) &&
+            (identical(other.soldTo, soldTo) || other.soldTo == soldTo) &&
+            (identical(other.soldPrice, soldPrice) ||
+                other.soldPrice == soldPrice) &&
+            (identical(other.soldNotes, soldNotes) ||
+                other.soldNotes == soldNotes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    assetId,
+    name,
+    description,
+    quantity,
+    createdAt,
+    updatedAt,
+    purchasePrice,
+    purchaseTime,
+    purchaseFrom,
+    insuranceValue,
+    insured,
+    insuranceProvider,
+    insurancePolicyNumber,
+    insuranceStartDate,
+    insuranceEndDate,
+    insuranceNotes,
+    lifetimeWarranty,
+    warrantyExpires,
+    warrantyDetails,
+    serialNumber,
+    modelNumber,
+    manufacturer,
+    itemType,
+    condition,
+    lowStockThreshold,
+    notes,
+    location,
+    const DeepCollectionEquality().hash(_tags),
+    parent,
+    const DeepCollectionEquality().hash(_attachments),
+    const DeepCollectionEquality().hash(_fields),
+    archived,
+    syncChildItemsLocations,
+    soldTime,
+    soldTo,
+    soldPrice,
+    soldNotes,
+  ]);
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemDetailImplCopyWith<_$ItemDetailImpl> get copyWith =>
+      __$$ItemDetailImplCopyWithImpl<_$ItemDetailImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemDetailImplToJson(this);
+  }
+}
+
+abstract class _ItemDetail extends ItemDetail {
+  const factory _ItemDetail({
+    required final String id,
+    required final String assetId,
+    required final String name,
+    final String? description,
+    required final int quantity,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseTime,
+    final String? purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? insuranceValue,
+    final bool insured,
+    final String? insuranceProvider,
+    final String? insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? insuranceEndDate,
+    final String? insuranceNotes,
+    final bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? warrantyExpires,
+    final String? warrantyDetails,
+    final String? serialNumber,
+    final String? modelNumber,
+    final String? manufacturer,
+    final String? itemType,
+    final String? condition,
+    final int lowStockThreshold,
+    final String? notes,
+    final ItemLocationSummary? location,
+    final List<ItemTagSummary> tags,
+    final ItemSummary? parent,
+    final List<ItemAttachment> attachments,
+    final List<ItemCustomField> fields,
+    final bool archived,
+    final bool syncChildItemsLocations,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? soldTime,
+    final String? soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? soldPrice,
+    final String? soldNotes,
+  }) = _$ItemDetailImpl;
+  const _ItemDetail._() : super._();
+
+  factory _ItemDetail.fromJson(Map<String, dynamic> json) =
+      _$ItemDetailImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get assetId;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  int get quantity;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseTime;
+  @override
+  String? get purchaseFrom;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue;
+  @override
+  bool get insured;
+  @override
+  String? get insuranceProvider;
+  @override
+  String? get insurancePolicyNumber;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get insuranceStartDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get insuranceEndDate;
+  @override
+  String? get insuranceNotes;
+  @override
+  bool get lifetimeWarranty;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get warrantyExpires;
+  @override
+  String? get warrantyDetails;
+  @override
+  String? get serialNumber;
+  @override
+  String? get modelNumber;
+  @override
+  String? get manufacturer;
+  @override
+  String? get itemType;
+  @override
+  String? get condition;
+  @override
+  int get lowStockThreshold;
+  @override
+  String? get notes;
+  @override
+  ItemLocationSummary? get location;
+  @override
+  List<ItemTagSummary> get tags;
+  @override
+  ItemSummary? get parent;
+  @override
+  List<ItemAttachment> get attachments;
+  @override
+  List<ItemCustomField> get fields;
+  @override
+  bool get archived;
+  @override
+  bool get syncChildItemsLocations;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get soldTime;
+  @override
+  String? get soldTo;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get soldPrice;
+  @override
+  String? get soldNotes;
+
+  /// Create a copy of ItemDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemDetailImplCopyWith<_$ItemDetailImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemsPage _$ItemsPageFromJson(Map<String, dynamic> json) {
+  return _ItemsPage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemsPage {
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  List<ItemSummary> get items => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemsPage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemsPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemsPageCopyWith<ItemsPage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemsPageCopyWith<$Res> {
+  factory $ItemsPageCopyWith(ItemsPage value, $Res Function(ItemsPage) then) =
+      _$ItemsPageCopyWithImpl<$Res, ItemsPage>;
+  @useResult
+  $Res call({int page, int pageSize, int total, List<ItemSummary> items});
+}
+
+/// @nodoc
+class _$ItemsPageCopyWithImpl<$Res, $Val extends ItemsPage>
+    implements $ItemsPageCopyWith<$Res> {
+  _$ItemsPageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemsPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? page = null,
+    Object? pageSize = null,
+    Object? total = null,
+    Object? items = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ItemSummary>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemsPageImplCopyWith<$Res>
+    implements $ItemsPageCopyWith<$Res> {
+  factory _$$ItemsPageImplCopyWith(
+    _$ItemsPageImpl value,
+    $Res Function(_$ItemsPageImpl) then,
+  ) = __$$ItemsPageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int page, int pageSize, int total, List<ItemSummary> items});
+}
+
+/// @nodoc
+class __$$ItemsPageImplCopyWithImpl<$Res>
+    extends _$ItemsPageCopyWithImpl<$Res, _$ItemsPageImpl>
+    implements _$$ItemsPageImplCopyWith<$Res> {
+  __$$ItemsPageImplCopyWithImpl(
+    _$ItemsPageImpl _value,
+    $Res Function(_$ItemsPageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemsPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? page = null,
+    Object? pageSize = null,
+    Object? total = null,
+    Object? items = null,
+  }) {
+    return _then(
+      _$ItemsPageImpl(
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ItemSummary>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemsPageImpl implements _ItemsPage {
+  const _$ItemsPageImpl({
+    required this.page,
+    required this.pageSize,
+    required this.total,
+    required final List<ItemSummary> items,
+  }) : _items = items;
+
+  factory _$ItemsPageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemsPageImplFromJson(json);
+
+  @override
+  final int page;
+  @override
+  final int pageSize;
+  @override
+  final int total;
+  final List<ItemSummary> _items;
+  @override
+  List<ItemSummary> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  String toString() {
+    return 'ItemsPage(page: $page, pageSize: $pageSize, total: $total, items: $items)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemsPageImpl &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize) &&
+            (identical(other.total, total) || other.total == total) &&
+            const DeepCollectionEquality().equals(other._items, _items));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    page,
+    pageSize,
+    total,
+    const DeepCollectionEquality().hash(_items),
+  );
+
+  /// Create a copy of ItemsPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemsPageImplCopyWith<_$ItemsPageImpl> get copyWith =>
+      __$$ItemsPageImplCopyWithImpl<_$ItemsPageImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemsPageImplToJson(this);
+  }
+}
+
+abstract class _ItemsPage implements ItemsPage {
+  const factory _ItemsPage({
+    required final int page,
+    required final int pageSize,
+    required final int total,
+    required final List<ItemSummary> items,
+  }) = _$ItemsPageImpl;
+
+  factory _ItemsPage.fromJson(Map<String, dynamic> json) =
+      _$ItemsPageImpl.fromJson;
+
+  @override
+  int get page;
+  @override
+  int get pageSize;
+  @override
+  int get total;
+  @override
+  List<ItemSummary> get items;
+
+  /// Create a copy of ItemsPage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemsPageImplCopyWith<_$ItemsPageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+mixin _$ItemsQuery {
+  String get search => throw _privateConstructorUsedError;
+  List<String> get locationIds => throw _privateConstructorUsedError;
+  List<String> get tagIds => throw _privateConstructorUsedError;
+  bool get includeArchived => throw _privateConstructorUsedError;
+  PhotoFilter get photoFilter => throw _privateConstructorUsedError;
+  ItemsSort get sort => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemsQueryCopyWith<ItemsQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemsQueryCopyWith<$Res> {
+  factory $ItemsQueryCopyWith(
+    ItemsQuery value,
+    $Res Function(ItemsQuery) then,
+  ) = _$ItemsQueryCopyWithImpl<$Res, ItemsQuery>;
+  @useResult
+  $Res call({
+    String search,
+    List<String> locationIds,
+    List<String> tagIds,
+    bool includeArchived,
+    PhotoFilter photoFilter,
+    ItemsSort sort,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
+    implements $ItemsQueryCopyWith<$Res> {
+  _$ItemsQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? search = null,
+    Object? locationIds = null,
+    Object? tagIds = null,
+    Object? includeArchived = null,
+    Object? photoFilter = null,
+    Object? sort = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            search: null == search
+                ? _value.search
+                : search // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationIds: null == locationIds
+                ? _value.locationIds
+                : locationIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            includeArchived: null == includeArchived
+                ? _value.includeArchived
+                : includeArchived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            photoFilter: null == photoFilter
+                ? _value.photoFilter
+                : photoFilter // ignore: cast_nullable_to_non_nullable
+                      as PhotoFilter,
+            sort: null == sort
+                ? _value.sort
+                : sort // ignore: cast_nullable_to_non_nullable
+                      as ItemsSort,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemsQueryImplCopyWith<$Res>
+    implements $ItemsQueryCopyWith<$Res> {
+  factory _$$ItemsQueryImplCopyWith(
+    _$ItemsQueryImpl value,
+    $Res Function(_$ItemsQueryImpl) then,
+  ) = __$$ItemsQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String search,
+    List<String> locationIds,
+    List<String> tagIds,
+    bool includeArchived,
+    PhotoFilter photoFilter,
+    ItemsSort sort,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class __$$ItemsQueryImplCopyWithImpl<$Res>
+    extends _$ItemsQueryCopyWithImpl<$Res, _$ItemsQueryImpl>
+    implements _$$ItemsQueryImplCopyWith<$Res> {
+  __$$ItemsQueryImplCopyWithImpl(
+    _$ItemsQueryImpl _value,
+    $Res Function(_$ItemsQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? search = null,
+    Object? locationIds = null,
+    Object? tagIds = null,
+    Object? includeArchived = null,
+    Object? photoFilter = null,
+    Object? sort = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _$ItemsQueryImpl(
+        search: null == search
+            ? _value.search
+            : search // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationIds: null == locationIds
+            ? _value._locationIds
+            : locationIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        includeArchived: null == includeArchived
+            ? _value.includeArchived
+            : includeArchived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        photoFilter: null == photoFilter
+            ? _value.photoFilter
+            : photoFilter // ignore: cast_nullable_to_non_nullable
+                  as PhotoFilter,
+        sort: null == sort
+            ? _value.sort
+            : sort // ignore: cast_nullable_to_non_nullable
+                  as ItemsSort,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$ItemsQueryImpl extends _ItemsQuery {
+  const _$ItemsQueryImpl({
+    this.search = '',
+    final List<String> locationIds = const <String>[],
+    final List<String> tagIds = const <String>[],
+    this.includeArchived = false,
+    this.photoFilter = PhotoFilter.any,
+    this.sort = ItemsSort.newest,
+    this.page = 1,
+    this.pageSize = 25,
+  }) : _locationIds = locationIds,
+       _tagIds = tagIds,
+       super._();
+
+  @override
+  @JsonKey()
+  final String search;
+  final List<String> _locationIds;
+  @override
+  @JsonKey()
+  List<String> get locationIds {
+    if (_locationIds is EqualUnmodifiableListView) return _locationIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_locationIds);
+  }
+
+  final List<String> _tagIds;
+  @override
+  @JsonKey()
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  @JsonKey()
+  final bool includeArchived;
+  @override
+  @JsonKey()
+  final PhotoFilter photoFilter;
+  @override
+  @JsonKey()
+  final ItemsSort sort;
+  @override
+  @JsonKey()
+  final int page;
+  @override
+  @JsonKey()
+  final int pageSize;
+
+  @override
+  String toString() {
+    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemsQueryImpl &&
+            (identical(other.search, search) || other.search == search) &&
+            const DeepCollectionEquality().equals(
+              other._locationIds,
+              _locationIds,
+            ) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.includeArchived, includeArchived) ||
+                other.includeArchived == includeArchived) &&
+            (identical(other.photoFilter, photoFilter) ||
+                other.photoFilter == photoFilter) &&
+            (identical(other.sort, sort) || other.sort == sort) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    search,
+    const DeepCollectionEquality().hash(_locationIds),
+    const DeepCollectionEquality().hash(_tagIds),
+    includeArchived,
+    photoFilter,
+    sort,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of ItemsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemsQueryImplCopyWith<_$ItemsQueryImpl> get copyWith =>
+      __$$ItemsQueryImplCopyWithImpl<_$ItemsQueryImpl>(this, _$identity);
+}
+
+abstract class _ItemsQuery extends ItemsQuery {
+  const factory _ItemsQuery({
+    final String search,
+    final List<String> locationIds,
+    final List<String> tagIds,
+    final bool includeArchived,
+    final PhotoFilter photoFilter,
+    final ItemsSort sort,
+    final int page,
+    final int pageSize,
+  }) = _$ItemsQueryImpl;
+  const _ItemsQuery._() : super._();
+
+  @override
+  String get search;
+  @override
+  List<String> get locationIds;
+  @override
+  List<String> get tagIds;
+  @override
+  bool get includeArchived;
+  @override
+  PhotoFilter get photoFilter;
+  @override
+  ItemsSort get sort;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+
+  /// Create a copy of ItemsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemsQueryImplCopyWith<_$ItemsQueryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BulkEditRequest _$BulkEditRequestFromJson(Map<String, dynamic> json) {
+  return _BulkEditRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BulkEditRequest {
+  List<String> get itemIds => throw _privateConstructorUsedError;
+  BulkEditAction get action => throw _privateConstructorUsedError;
+  String get value => throw _privateConstructorUsedError;
+
+  /// Serializes this BulkEditRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BulkEditRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BulkEditRequestCopyWith<BulkEditRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BulkEditRequestCopyWith<$Res> {
+  factory $BulkEditRequestCopyWith(
+    BulkEditRequest value,
+    $Res Function(BulkEditRequest) then,
+  ) = _$BulkEditRequestCopyWithImpl<$Res, BulkEditRequest>;
+  @useResult
+  $Res call({List<String> itemIds, BulkEditAction action, String value});
+}
+
+/// @nodoc
+class _$BulkEditRequestCopyWithImpl<$Res, $Val extends BulkEditRequest>
+    implements $BulkEditRequestCopyWith<$Res> {
+  _$BulkEditRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BulkEditRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? itemIds = null,
+    Object? action = null,
+    Object? value = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            itemIds: null == itemIds
+                ? _value.itemIds
+                : itemIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as BulkEditAction,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BulkEditRequestImplCopyWith<$Res>
+    implements $BulkEditRequestCopyWith<$Res> {
+  factory _$$BulkEditRequestImplCopyWith(
+    _$BulkEditRequestImpl value,
+    $Res Function(_$BulkEditRequestImpl) then,
+  ) = __$$BulkEditRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<String> itemIds, BulkEditAction action, String value});
+}
+
+/// @nodoc
+class __$$BulkEditRequestImplCopyWithImpl<$Res>
+    extends _$BulkEditRequestCopyWithImpl<$Res, _$BulkEditRequestImpl>
+    implements _$$BulkEditRequestImplCopyWith<$Res> {
+  __$$BulkEditRequestImplCopyWithImpl(
+    _$BulkEditRequestImpl _value,
+    $Res Function(_$BulkEditRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BulkEditRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? itemIds = null,
+    Object? action = null,
+    Object? value = null,
+  }) {
+    return _then(
+      _$BulkEditRequestImpl(
+        itemIds: null == itemIds
+            ? _value._itemIds
+            : itemIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as BulkEditAction,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BulkEditRequestImpl implements _BulkEditRequest {
+  const _$BulkEditRequestImpl({
+    required final List<String> itemIds,
+    required this.action,
+    required this.value,
+  }) : _itemIds = itemIds;
+
+  factory _$BulkEditRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkEditRequestImplFromJson(json);
+
+  final List<String> _itemIds;
+  @override
+  List<String> get itemIds {
+    if (_itemIds is EqualUnmodifiableListView) return _itemIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_itemIds);
+  }
+
+  @override
+  final BulkEditAction action;
+  @override
+  final String value;
+
+  @override
+  String toString() {
+    return 'BulkEditRequest(itemIds: $itemIds, action: $action, value: $value)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BulkEditRequestImpl &&
+            const DeepCollectionEquality().equals(other._itemIds, _itemIds) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.value, value) || other.value == value));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_itemIds),
+    action,
+    value,
+  );
+
+  /// Create a copy of BulkEditRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BulkEditRequestImplCopyWith<_$BulkEditRequestImpl> get copyWith =>
+      __$$BulkEditRequestImplCopyWithImpl<_$BulkEditRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BulkEditRequestImplToJson(this);
+  }
+}
+
+abstract class _BulkEditRequest implements BulkEditRequest {
+  const factory _BulkEditRequest({
+    required final List<String> itemIds,
+    required final BulkEditAction action,
+    required final String value,
+  }) = _$BulkEditRequestImpl;
+
+  factory _BulkEditRequest.fromJson(Map<String, dynamic> json) =
+      _$BulkEditRequestImpl.fromJson;
+
+  @override
+  List<String> get itemIds;
+  @override
+  BulkEditAction get action;
+  @override
+  String get value;
+
+  /// Create a copy of BulkEditRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BulkEditRequestImplCopyWith<_$BulkEditRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BulkEditResult _$BulkEditResultFromJson(Map<String, dynamic> json) {
+  return _BulkEditResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BulkEditResult {
+  int get updated => throw _privateConstructorUsedError;
+  List<String> get errors => throw _privateConstructorUsedError;
+
+  /// Serializes this BulkEditResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BulkEditResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BulkEditResultCopyWith<BulkEditResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BulkEditResultCopyWith<$Res> {
+  factory $BulkEditResultCopyWith(
+    BulkEditResult value,
+    $Res Function(BulkEditResult) then,
+  ) = _$BulkEditResultCopyWithImpl<$Res, BulkEditResult>;
+  @useResult
+  $Res call({int updated, List<String> errors});
+}
+
+/// @nodoc
+class _$BulkEditResultCopyWithImpl<$Res, $Val extends BulkEditResult>
+    implements $BulkEditResultCopyWith<$Res> {
+  _$BulkEditResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BulkEditResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? updated = null, Object? errors = null}) {
+    return _then(
+      _value.copyWith(
+            updated: null == updated
+                ? _value.updated
+                : updated // ignore: cast_nullable_to_non_nullable
+                      as int,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BulkEditResultImplCopyWith<$Res>
+    implements $BulkEditResultCopyWith<$Res> {
+  factory _$$BulkEditResultImplCopyWith(
+    _$BulkEditResultImpl value,
+    $Res Function(_$BulkEditResultImpl) then,
+  ) = __$$BulkEditResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int updated, List<String> errors});
+}
+
+/// @nodoc
+class __$$BulkEditResultImplCopyWithImpl<$Res>
+    extends _$BulkEditResultCopyWithImpl<$Res, _$BulkEditResultImpl>
+    implements _$$BulkEditResultImplCopyWith<$Res> {
+  __$$BulkEditResultImplCopyWithImpl(
+    _$BulkEditResultImpl _value,
+    $Res Function(_$BulkEditResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BulkEditResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? updated = null, Object? errors = null}) {
+    return _then(
+      _$BulkEditResultImpl(
+        updated: null == updated
+            ? _value.updated
+            : updated // ignore: cast_nullable_to_non_nullable
+                  as int,
+        errors: null == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BulkEditResultImpl implements _BulkEditResult {
+  const _$BulkEditResultImpl({
+    this.updated = 0,
+    final List<String> errors = const <String>[],
+  }) : _errors = errors;
+
+  factory _$BulkEditResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkEditResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int updated;
+  final List<String> _errors;
+  @override
+  @JsonKey()
+  List<String> get errors {
+    if (_errors is EqualUnmodifiableListView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_errors);
+  }
+
+  @override
+  String toString() {
+    return 'BulkEditResult(updated: $updated, errors: $errors)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BulkEditResultImpl &&
+            (identical(other.updated, updated) || other.updated == updated) &&
+            const DeepCollectionEquality().equals(other._errors, _errors));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    updated,
+    const DeepCollectionEquality().hash(_errors),
+  );
+
+  /// Create a copy of BulkEditResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BulkEditResultImplCopyWith<_$BulkEditResultImpl> get copyWith =>
+      __$$BulkEditResultImplCopyWithImpl<_$BulkEditResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BulkEditResultImplToJson(this);
+  }
+}
+
+abstract class _BulkEditResult implements BulkEditResult {
+  const factory _BulkEditResult({
+    final int updated,
+    final List<String> errors,
+  }) = _$BulkEditResultImpl;
+
+  factory _BulkEditResult.fromJson(Map<String, dynamic> json) =
+      _$BulkEditResultImpl.fromJson;
+
+  @override
+  int get updated;
+  @override
+  List<String> get errors;
+
+  /// Create a copy of BulkEditResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BulkEditResultImplCopyWith<_$BulkEditResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemPathEntry _$ItemPathEntryFromJson(Map<String, dynamic> json) {
+  return _ItemPathEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemPathEntry {
+  ItemPathEntryType get type => throw _privateConstructorUsedError;
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemPathEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemPathEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemPathEntryCopyWith<ItemPathEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemPathEntryCopyWith<$Res> {
+  factory $ItemPathEntryCopyWith(
+    ItemPathEntry value,
+    $Res Function(ItemPathEntry) then,
+  ) = _$ItemPathEntryCopyWithImpl<$Res, ItemPathEntry>;
+  @useResult
+  $Res call({ItemPathEntryType type, String id, String name});
+}
+
+/// @nodoc
+class _$ItemPathEntryCopyWithImpl<$Res, $Val extends ItemPathEntry>
+    implements $ItemPathEntryCopyWith<$Res> {
+  _$ItemPathEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemPathEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? type = null, Object? id = null, Object? name = null}) {
+    return _then(
+      _value.copyWith(
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as ItemPathEntryType,
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemPathEntryImplCopyWith<$Res>
+    implements $ItemPathEntryCopyWith<$Res> {
+  factory _$$ItemPathEntryImplCopyWith(
+    _$ItemPathEntryImpl value,
+    $Res Function(_$ItemPathEntryImpl) then,
+  ) = __$$ItemPathEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({ItemPathEntryType type, String id, String name});
+}
+
+/// @nodoc
+class __$$ItemPathEntryImplCopyWithImpl<$Res>
+    extends _$ItemPathEntryCopyWithImpl<$Res, _$ItemPathEntryImpl>
+    implements _$$ItemPathEntryImplCopyWith<$Res> {
+  __$$ItemPathEntryImplCopyWithImpl(
+    _$ItemPathEntryImpl _value,
+    $Res Function(_$ItemPathEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemPathEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? type = null, Object? id = null, Object? name = null}) {
+    return _then(
+      _$ItemPathEntryImpl(
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as ItemPathEntryType,
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemPathEntryImpl implements _ItemPathEntry {
+  const _$ItemPathEntryImpl({
+    required this.type,
+    required this.id,
+    required this.name,
+  });
+
+  factory _$ItemPathEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemPathEntryImplFromJson(json);
+
+  @override
+  final ItemPathEntryType type;
+  @override
+  final String id;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'ItemPathEntry(type: $type, id: $id, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemPathEntryImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, type, id, name);
+
+  /// Create a copy of ItemPathEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemPathEntryImplCopyWith<_$ItemPathEntryImpl> get copyWith =>
+      __$$ItemPathEntryImplCopyWithImpl<_$ItemPathEntryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemPathEntryImplToJson(this);
+  }
+}
+
+abstract class _ItemPathEntry implements ItemPathEntry {
+  const factory _ItemPathEntry({
+    required final ItemPathEntryType type,
+    required final String id,
+    required final String name,
+  }) = _$ItemPathEntryImpl;
+
+  factory _ItemPathEntry.fromJson(Map<String, dynamic> json) =
+      _$ItemPathEntryImpl.fromJson;
+
+  @override
+  ItemPathEntryType get type;
+  @override
+  String get id;
+  @override
+  String get name;
+
+  /// Create a copy of ItemPathEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemPathEntryImplCopyWith<_$ItemPathEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MaintenanceEntrySummary _$MaintenanceEntrySummaryFromJson(
+  Map<String, dynamic> json,
+) {
+  return _MaintenanceEntrySummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MaintenanceEntrySummary {
+  String get id => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get completedDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get scheduledDate => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost => throw _privateConstructorUsedError;
+  int get recurringIntervalDays => throw _privateConstructorUsedError;
+  String? get itemName => throw _privateConstructorUsedError;
+  String? get itemID => throw _privateConstructorUsedError;
+
+  /// Serializes this MaintenanceEntrySummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MaintenanceEntrySummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MaintenanceEntrySummaryCopyWith<MaintenanceEntrySummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MaintenanceEntrySummaryCopyWith<$Res> {
+  factory $MaintenanceEntrySummaryCopyWith(
+    MaintenanceEntrySummary value,
+    $Res Function(MaintenanceEntrySummary) then,
+  ) = _$MaintenanceEntrySummaryCopyWithImpl<$Res, MaintenanceEntrySummary>;
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? completedDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? scheduledDate,
+    String name,
+    String? description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    int recurringIntervalDays,
+    String? itemName,
+    String? itemID,
+  });
+}
+
+/// @nodoc
+class _$MaintenanceEntrySummaryCopyWithImpl<
+  $Res,
+  $Val extends MaintenanceEntrySummary
+>
+    implements $MaintenanceEntrySummaryCopyWith<$Res> {
+  _$MaintenanceEntrySummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MaintenanceEntrySummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? completedDate = freezed,
+    Object? scheduledDate = freezed,
+    Object? name = null,
+    Object? description = freezed,
+    Object? cost = null,
+    Object? recurringIntervalDays = null,
+    Object? itemName = freezed,
+    Object? itemID = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            completedDate: freezed == completedDate
+                ? _value.completedDate
+                : completedDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            scheduledDate: freezed == scheduledDate
+                ? _value.scheduledDate
+                : scheduledDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            cost: null == cost
+                ? _value.cost
+                : cost // ignore: cast_nullable_to_non_nullable
+                      as num,
+            recurringIntervalDays: null == recurringIntervalDays
+                ? _value.recurringIntervalDays
+                : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                      as int,
+            itemName: freezed == itemName
+                ? _value.itemName
+                : itemName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            itemID: freezed == itemID
+                ? _value.itemID
+                : itemID // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MaintenanceEntrySummaryImplCopyWith<$Res>
+    implements $MaintenanceEntrySummaryCopyWith<$Res> {
+  factory _$$MaintenanceEntrySummaryImplCopyWith(
+    _$MaintenanceEntrySummaryImpl value,
+    $Res Function(_$MaintenanceEntrySummaryImpl) then,
+  ) = __$$MaintenanceEntrySummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? completedDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? scheduledDate,
+    String name,
+    String? description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    int recurringIntervalDays,
+    String? itemName,
+    String? itemID,
+  });
+}
+
+/// @nodoc
+class __$$MaintenanceEntrySummaryImplCopyWithImpl<$Res>
+    extends
+        _$MaintenanceEntrySummaryCopyWithImpl<
+          $Res,
+          _$MaintenanceEntrySummaryImpl
+        >
+    implements _$$MaintenanceEntrySummaryImplCopyWith<$Res> {
+  __$$MaintenanceEntrySummaryImplCopyWithImpl(
+    _$MaintenanceEntrySummaryImpl _value,
+    $Res Function(_$MaintenanceEntrySummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MaintenanceEntrySummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? completedDate = freezed,
+    Object? scheduledDate = freezed,
+    Object? name = null,
+    Object? description = freezed,
+    Object? cost = null,
+    Object? recurringIntervalDays = null,
+    Object? itemName = freezed,
+    Object? itemID = freezed,
+  }) {
+    return _then(
+      _$MaintenanceEntrySummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        completedDate: freezed == completedDate
+            ? _value.completedDate
+            : completedDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        scheduledDate: freezed == scheduledDate
+            ? _value.scheduledDate
+            : scheduledDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        cost: null == cost
+            ? _value.cost
+            : cost // ignore: cast_nullable_to_non_nullable
+                  as num,
+        recurringIntervalDays: null == recurringIntervalDays
+            ? _value.recurringIntervalDays
+            : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                  as int,
+        itemName: freezed == itemName
+            ? _value.itemName
+            : itemName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        itemID: freezed == itemID
+            ? _value.itemID
+            : itemID // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
+  const _$MaintenanceEntrySummaryImpl({
+    required this.id,
+    required this.itemId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.completedDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.scheduledDate,
+    required this.name,
+    this.description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
+    this.recurringIntervalDays = 0,
+    this.itemName,
+    this.itemID,
+  });
+
+  factory _$MaintenanceEntrySummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MaintenanceEntrySummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String itemId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? completedDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? scheduledDate;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num cost;
+  @override
+  @JsonKey()
+  final int recurringIntervalDays;
+  @override
+  final String? itemName;
+  @override
+  final String? itemID;
+
+  @override
+  String toString() {
+    return 'MaintenanceEntrySummary(id: $id, itemId: $itemId, completedDate: $completedDate, scheduledDate: $scheduledDate, name: $name, description: $description, cost: $cost, recurringIntervalDays: $recurringIntervalDays, itemName: $itemName, itemID: $itemID)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MaintenanceEntrySummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.completedDate, completedDate) ||
+                other.completedDate == completedDate) &&
+            (identical(other.scheduledDate, scheduledDate) ||
+                other.scheduledDate == scheduledDate) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.cost, cost) || other.cost == cost) &&
+            (identical(other.recurringIntervalDays, recurringIntervalDays) ||
+                other.recurringIntervalDays == recurringIntervalDays) &&
+            (identical(other.itemName, itemName) ||
+                other.itemName == itemName) &&
+            (identical(other.itemID, itemID) || other.itemID == itemID));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    itemId,
+    completedDate,
+    scheduledDate,
+    name,
+    description,
+    cost,
+    recurringIntervalDays,
+    itemName,
+    itemID,
+  );
+
+  /// Create a copy of MaintenanceEntrySummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MaintenanceEntrySummaryImplCopyWith<_$MaintenanceEntrySummaryImpl>
+  get copyWith =>
+      __$$MaintenanceEntrySummaryImplCopyWithImpl<
+        _$MaintenanceEntrySummaryImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MaintenanceEntrySummaryImplToJson(this);
+  }
+}
+
+abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
+  const factory _MaintenanceEntrySummary({
+    required final String id,
+    required final String itemId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? completedDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? scheduledDate,
+    required final String name,
+    final String? description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
+    final int recurringIntervalDays,
+    final String? itemName,
+    final String? itemID,
+  }) = _$MaintenanceEntrySummaryImpl;
+
+  factory _MaintenanceEntrySummary.fromJson(Map<String, dynamic> json) =
+      _$MaintenanceEntrySummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get itemId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get completedDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get scheduledDate;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost;
+  @override
+  int get recurringIntervalDays;
+  @override
+  String? get itemName;
+  @override
+  String? get itemID;
+
+  /// Create a copy of MaintenanceEntrySummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MaintenanceEntrySummaryImplCopyWith<_$MaintenanceEntrySummaryImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ItemCreateRequest _$ItemCreateRequestFromJson(Map<String, dynamic> json) {
+  return _ItemCreateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemCreateRequest {
+  @JsonKey(includeIfNull: false)
+  String? get parentId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  int get quantity => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String get locationId => throw _privateConstructorUsedError;
+  List<String> get tagIds => throw _privateConstructorUsedError;
+  String get serialNumber => throw _privateConstructorUsedError;
+  String get itemType => throw _privateConstructorUsedError;
+  String get condition => throw _privateConstructorUsedError;
+  bool get skipDuplicateCheck => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemCreateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemCreateRequestCopyWith<ItemCreateRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemCreateRequestCopyWith<$Res> {
+  factory $ItemCreateRequestCopyWith(
+    ItemCreateRequest value,
+    $Res Function(ItemCreateRequest) then,
+  ) = _$ItemCreateRequestCopyWithImpl<$Res, ItemCreateRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? parentId,
+    String name,
+    int quantity,
+    String description,
+    String locationId,
+    List<String> tagIds,
+    String serialNumber,
+    String itemType,
+    String condition,
+    bool skipDuplicateCheck,
+  });
+}
+
+/// @nodoc
+class _$ItemCreateRequestCopyWithImpl<$Res, $Val extends ItemCreateRequest>
+    implements $ItemCreateRequestCopyWith<$Res> {
+  _$ItemCreateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? parentId = freezed,
+    Object? name = null,
+    Object? quantity = null,
+    Object? description = null,
+    Object? locationId = null,
+    Object? tagIds = null,
+    Object? serialNumber = null,
+    Object? itemType = null,
+    Object? condition = null,
+    Object? skipDuplicateCheck = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationId: null == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            serialNumber: null == serialNumber
+                ? _value.serialNumber
+                : serialNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemType: null == itemType
+                ? _value.itemType
+                : itemType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            condition: null == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String,
+            skipDuplicateCheck: null == skipDuplicateCheck
+                ? _value.skipDuplicateCheck
+                : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemCreateRequestImplCopyWith<$Res>
+    implements $ItemCreateRequestCopyWith<$Res> {
+  factory _$$ItemCreateRequestImplCopyWith(
+    _$ItemCreateRequestImpl value,
+    $Res Function(_$ItemCreateRequestImpl) then,
+  ) = __$$ItemCreateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? parentId,
+    String name,
+    int quantity,
+    String description,
+    String locationId,
+    List<String> tagIds,
+    String serialNumber,
+    String itemType,
+    String condition,
+    bool skipDuplicateCheck,
+  });
+}
+
+/// @nodoc
+class __$$ItemCreateRequestImplCopyWithImpl<$Res>
+    extends _$ItemCreateRequestCopyWithImpl<$Res, _$ItemCreateRequestImpl>
+    implements _$$ItemCreateRequestImplCopyWith<$Res> {
+  __$$ItemCreateRequestImplCopyWithImpl(
+    _$ItemCreateRequestImpl _value,
+    $Res Function(_$ItemCreateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? parentId = freezed,
+    Object? name = null,
+    Object? quantity = null,
+    Object? description = null,
+    Object? locationId = null,
+    Object? tagIds = null,
+    Object? serialNumber = null,
+    Object? itemType = null,
+    Object? condition = null,
+    Object? skipDuplicateCheck = null,
+  }) {
+    return _then(
+      _$ItemCreateRequestImpl(
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationId: null == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        serialNumber: null == serialNumber
+            ? _value.serialNumber
+            : serialNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemType: null == itemType
+            ? _value.itemType
+            : itemType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        condition: null == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String,
+        skipDuplicateCheck: null == skipDuplicateCheck
+            ? _value.skipDuplicateCheck
+            : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemCreateRequestImpl implements _ItemCreateRequest {
+  const _$ItemCreateRequestImpl({
+    @JsonKey(includeIfNull: false) this.parentId,
+    required this.name,
+    this.quantity = 1,
+    this.description = '',
+    required this.locationId,
+    final List<String> tagIds = const <String>[],
+    this.serialNumber = '',
+    this.itemType = '',
+    this.condition = '',
+    this.skipDuplicateCheck = false,
+  }) : _tagIds = tagIds;
+
+  factory _$ItemCreateRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemCreateRequestImplFromJson(json);
+
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? parentId;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final int quantity;
+  @override
+  @JsonKey()
+  final String description;
+  @override
+  final String locationId;
+  final List<String> _tagIds;
+  @override
+  @JsonKey()
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  @JsonKey()
+  final String serialNumber;
+  @override
+  @JsonKey()
+  final String itemType;
+  @override
+  @JsonKey()
+  final String condition;
+  @override
+  @JsonKey()
+  final bool skipDuplicateCheck;
+
+  @override
+  String toString() {
+    return 'ItemCreateRequest(parentId: $parentId, name: $name, quantity: $quantity, description: $description, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, itemType: $itemType, condition: $condition, skipDuplicateCheck: $skipDuplicateCheck)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemCreateRequestImpl &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.serialNumber, serialNumber) ||
+                other.serialNumber == serialNumber) &&
+            (identical(other.itemType, itemType) ||
+                other.itemType == itemType) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.skipDuplicateCheck, skipDuplicateCheck) ||
+                other.skipDuplicateCheck == skipDuplicateCheck));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    parentId,
+    name,
+    quantity,
+    description,
+    locationId,
+    const DeepCollectionEquality().hash(_tagIds),
+    serialNumber,
+    itemType,
+    condition,
+    skipDuplicateCheck,
+  );
+
+  /// Create a copy of ItemCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemCreateRequestImplCopyWith<_$ItemCreateRequestImpl> get copyWith =>
+      __$$ItemCreateRequestImplCopyWithImpl<_$ItemCreateRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemCreateRequestImplToJson(this);
+  }
+}
+
+abstract class _ItemCreateRequest implements ItemCreateRequest {
+  const factory _ItemCreateRequest({
+    @JsonKey(includeIfNull: false) final String? parentId,
+    required final String name,
+    final int quantity,
+    final String description,
+    required final String locationId,
+    final List<String> tagIds,
+    final String serialNumber,
+    final String itemType,
+    final String condition,
+    final bool skipDuplicateCheck,
+  }) = _$ItemCreateRequestImpl;
+
+  factory _ItemCreateRequest.fromJson(Map<String, dynamic> json) =
+      _$ItemCreateRequestImpl.fromJson;
+
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get parentId;
+  @override
+  String get name;
+  @override
+  int get quantity;
+  @override
+  String get description;
+  @override
+  String get locationId;
+  @override
+  List<String> get tagIds;
+  @override
+  String get serialNumber;
+  @override
+  String get itemType;
+  @override
+  String get condition;
+  @override
+  bool get skipDuplicateCheck;
+
+  /// Create a copy of ItemCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemCreateRequestImplCopyWith<_$ItemCreateRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemUpdateRequest _$ItemUpdateRequestFromJson(Map<String, dynamic> json) {
+  return _ItemUpdateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemUpdateRequest {
+  @JsonKey(includeIfNull: false)
+  String? get parentId => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get assetId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  int get quantity => throw _privateConstructorUsedError;
+  bool get insured => throw _privateConstructorUsedError;
+  String get insuranceProvider => throw _privateConstructorUsedError;
+  String get insurancePolicyNumber => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get insuranceStartDate => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get insuranceEndDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue => throw _privateConstructorUsedError;
+  String get insuranceNotes => throw _privateConstructorUsedError;
+  bool get archived => throw _privateConstructorUsedError;
+  bool get syncChildItemsLocations => throw _privateConstructorUsedError;
+  String get locationId => throw _privateConstructorUsedError;
+  List<String> get tagIds => throw _privateConstructorUsedError;
+  String get serialNumber => throw _privateConstructorUsedError;
+  String get modelNumber => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  bool get lifetimeWarranty => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get warrantyExpires => throw _privateConstructorUsedError;
+  String get warrantyDetails => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseTime => throw _privateConstructorUsedError;
+  String get purchaseFrom => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get soldTime => throw _privateConstructorUsedError;
+  String get soldTo => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get soldPrice => throw _privateConstructorUsedError;
+  String get soldNotes => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  List<ItemCustomField> get fields => throw _privateConstructorUsedError;
+  String get itemType => throw _privateConstructorUsedError;
+  String get condition => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  bool get skipDuplicateCheck => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemUpdateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemUpdateRequestCopyWith<ItemUpdateRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemUpdateRequestCopyWith<$Res> {
+  factory $ItemUpdateRequestCopyWith(
+    ItemUpdateRequest value,
+    $Res Function(ItemUpdateRequest) then,
+  ) = _$ItemUpdateRequestCopyWithImpl<$Res, ItemUpdateRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? parentId,
+    @JsonKey(includeIfNull: false) String? assetId,
+    String name,
+    String description,
+    int quantity,
+    bool insured,
+    String insuranceProvider,
+    String insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceEndDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    String insuranceNotes,
+    bool archived,
+    bool syncChildItemsLocations,
+    String locationId,
+    List<String> tagIds,
+    String serialNumber,
+    String modelNumber,
+    String manufacturer,
+    bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? warrantyExpires,
+    String warrantyDetails,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseTime,
+    String purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? soldTime,
+    String soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    String soldNotes,
+    String notes,
+    List<ItemCustomField> fields,
+    String itemType,
+    String condition,
+    int lowStockThreshold,
+    bool skipDuplicateCheck,
+  });
+}
+
+/// @nodoc
+class _$ItemUpdateRequestCopyWithImpl<$Res, $Val extends ItemUpdateRequest>
+    implements $ItemUpdateRequestCopyWith<$Res> {
+  _$ItemUpdateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? parentId = freezed,
+    Object? assetId = freezed,
+    Object? name = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? insured = null,
+    Object? insuranceProvider = null,
+    Object? insurancePolicyNumber = null,
+    Object? insuranceStartDate = freezed,
+    Object? insuranceEndDate = freezed,
+    Object? insuranceValue = freezed,
+    Object? insuranceNotes = null,
+    Object? archived = null,
+    Object? syncChildItemsLocations = null,
+    Object? locationId = null,
+    Object? tagIds = null,
+    Object? serialNumber = null,
+    Object? modelNumber = null,
+    Object? manufacturer = null,
+    Object? lifetimeWarranty = null,
+    Object? warrantyExpires = freezed,
+    Object? warrantyDetails = null,
+    Object? purchaseTime = freezed,
+    Object? purchaseFrom = null,
+    Object? purchasePrice = freezed,
+    Object? soldTime = freezed,
+    Object? soldTo = null,
+    Object? soldPrice = freezed,
+    Object? soldNotes = null,
+    Object? notes = null,
+    Object? fields = null,
+    Object? itemType = null,
+    Object? condition = null,
+    Object? lowStockThreshold = null,
+    Object? skipDuplicateCheck = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            assetId: freezed == assetId
+                ? _value.assetId
+                : assetId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int,
+            insured: null == insured
+                ? _value.insured
+                : insured // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            insuranceProvider: null == insuranceProvider
+                ? _value.insuranceProvider
+                : insuranceProvider // ignore: cast_nullable_to_non_nullable
+                      as String,
+            insurancePolicyNumber: null == insurancePolicyNumber
+                ? _value.insurancePolicyNumber
+                : insurancePolicyNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            insuranceStartDate: freezed == insuranceStartDate
+                ? _value.insuranceStartDate
+                : insuranceStartDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            insuranceEndDate: freezed == insuranceEndDate
+                ? _value.insuranceEndDate
+                : insuranceEndDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            insuranceValue: freezed == insuranceValue
+                ? _value.insuranceValue
+                : insuranceValue // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            insuranceNotes: null == insuranceNotes
+                ? _value.insuranceNotes
+                : insuranceNotes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            archived: null == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            syncChildItemsLocations: null == syncChildItemsLocations
+                ? _value.syncChildItemsLocations
+                : syncChildItemsLocations // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            locationId: null == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            serialNumber: null == serialNumber
+                ? _value.serialNumber
+                : serialNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            modelNumber: null == modelNumber
+                ? _value.modelNumber
+                : modelNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lifetimeWarranty: null == lifetimeWarranty
+                ? _value.lifetimeWarranty
+                : lifetimeWarranty // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            warrantyExpires: freezed == warrantyExpires
+                ? _value.warrantyExpires
+                : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            warrantyDetails: null == warrantyDetails
+                ? _value.warrantyDetails
+                : warrantyDetails // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchaseTime: freezed == purchaseTime
+                ? _value.purchaseTime
+                : purchaseTime // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            purchaseFrom: null == purchaseFrom
+                ? _value.purchaseFrom
+                : purchaseFrom // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchasePrice: freezed == purchasePrice
+                ? _value.purchasePrice
+                : purchasePrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            soldTime: freezed == soldTime
+                ? _value.soldTime
+                : soldTime // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            soldTo: null == soldTo
+                ? _value.soldTo
+                : soldTo // ignore: cast_nullable_to_non_nullable
+                      as String,
+            soldPrice: freezed == soldPrice
+                ? _value.soldPrice
+                : soldPrice // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            soldNotes: null == soldNotes
+                ? _value.soldNotes
+                : soldNotes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fields: null == fields
+                ? _value.fields
+                : fields // ignore: cast_nullable_to_non_nullable
+                      as List<ItemCustomField>,
+            itemType: null == itemType
+                ? _value.itemType
+                : itemType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            condition: null == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            skipDuplicateCheck: null == skipDuplicateCheck
+                ? _value.skipDuplicateCheck
+                : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemUpdateRequestImplCopyWith<$Res>
+    implements $ItemUpdateRequestCopyWith<$Res> {
+  factory _$$ItemUpdateRequestImplCopyWith(
+    _$ItemUpdateRequestImpl value,
+    $Res Function(_$ItemUpdateRequestImpl) then,
+  ) = __$$ItemUpdateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(includeIfNull: false) String? parentId,
+    @JsonKey(includeIfNull: false) String? assetId,
+    String name,
+    String description,
+    int quantity,
+    bool insured,
+    String insuranceProvider,
+    String insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? insuranceEndDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? insuranceValue,
+    String insuranceNotes,
+    bool archived,
+    bool syncChildItemsLocations,
+    String locationId,
+    List<String> tagIds,
+    String serialNumber,
+    String modelNumber,
+    String manufacturer,
+    bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? warrantyExpires,
+    String warrantyDetails,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseTime,
+    String purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? soldTime,
+    String soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? soldPrice,
+    String soldNotes,
+    String notes,
+    List<ItemCustomField> fields,
+    String itemType,
+    String condition,
+    int lowStockThreshold,
+    bool skipDuplicateCheck,
+  });
+}
+
+/// @nodoc
+class __$$ItemUpdateRequestImplCopyWithImpl<$Res>
+    extends _$ItemUpdateRequestCopyWithImpl<$Res, _$ItemUpdateRequestImpl>
+    implements _$$ItemUpdateRequestImplCopyWith<$Res> {
+  __$$ItemUpdateRequestImplCopyWithImpl(
+    _$ItemUpdateRequestImpl _value,
+    $Res Function(_$ItemUpdateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? parentId = freezed,
+    Object? assetId = freezed,
+    Object? name = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? insured = null,
+    Object? insuranceProvider = null,
+    Object? insurancePolicyNumber = null,
+    Object? insuranceStartDate = freezed,
+    Object? insuranceEndDate = freezed,
+    Object? insuranceValue = freezed,
+    Object? insuranceNotes = null,
+    Object? archived = null,
+    Object? syncChildItemsLocations = null,
+    Object? locationId = null,
+    Object? tagIds = null,
+    Object? serialNumber = null,
+    Object? modelNumber = null,
+    Object? manufacturer = null,
+    Object? lifetimeWarranty = null,
+    Object? warrantyExpires = freezed,
+    Object? warrantyDetails = null,
+    Object? purchaseTime = freezed,
+    Object? purchaseFrom = null,
+    Object? purchasePrice = freezed,
+    Object? soldTime = freezed,
+    Object? soldTo = null,
+    Object? soldPrice = freezed,
+    Object? soldNotes = null,
+    Object? notes = null,
+    Object? fields = null,
+    Object? itemType = null,
+    Object? condition = null,
+    Object? lowStockThreshold = null,
+    Object? skipDuplicateCheck = null,
+  }) {
+    return _then(
+      _$ItemUpdateRequestImpl(
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        assetId: freezed == assetId
+            ? _value.assetId
+            : assetId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int,
+        insured: null == insured
+            ? _value.insured
+            : insured // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        insuranceProvider: null == insuranceProvider
+            ? _value.insuranceProvider
+            : insuranceProvider // ignore: cast_nullable_to_non_nullable
+                  as String,
+        insurancePolicyNumber: null == insurancePolicyNumber
+            ? _value.insurancePolicyNumber
+            : insurancePolicyNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        insuranceStartDate: freezed == insuranceStartDate
+            ? _value.insuranceStartDate
+            : insuranceStartDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        insuranceEndDate: freezed == insuranceEndDate
+            ? _value.insuranceEndDate
+            : insuranceEndDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        insuranceValue: freezed == insuranceValue
+            ? _value.insuranceValue
+            : insuranceValue // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        insuranceNotes: null == insuranceNotes
+            ? _value.insuranceNotes
+            : insuranceNotes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        archived: null == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        syncChildItemsLocations: null == syncChildItemsLocations
+            ? _value.syncChildItemsLocations
+            : syncChildItemsLocations // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        locationId: null == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        serialNumber: null == serialNumber
+            ? _value.serialNumber
+            : serialNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        modelNumber: null == modelNumber
+            ? _value.modelNumber
+            : modelNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lifetimeWarranty: null == lifetimeWarranty
+            ? _value.lifetimeWarranty
+            : lifetimeWarranty // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        warrantyExpires: freezed == warrantyExpires
+            ? _value.warrantyExpires
+            : warrantyExpires // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        warrantyDetails: null == warrantyDetails
+            ? _value.warrantyDetails
+            : warrantyDetails // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchaseTime: freezed == purchaseTime
+            ? _value.purchaseTime
+            : purchaseTime // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        purchaseFrom: null == purchaseFrom
+            ? _value.purchaseFrom
+            : purchaseFrom // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchasePrice: freezed == purchasePrice
+            ? _value.purchasePrice
+            : purchasePrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        soldTime: freezed == soldTime
+            ? _value.soldTime
+            : soldTime // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        soldTo: null == soldTo
+            ? _value.soldTo
+            : soldTo // ignore: cast_nullable_to_non_nullable
+                  as String,
+        soldPrice: freezed == soldPrice
+            ? _value.soldPrice
+            : soldPrice // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        soldNotes: null == soldNotes
+            ? _value.soldNotes
+            : soldNotes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fields: null == fields
+            ? _value._fields
+            : fields // ignore: cast_nullable_to_non_nullable
+                  as List<ItemCustomField>,
+        itemType: null == itemType
+            ? _value.itemType
+            : itemType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        condition: null == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        skipDuplicateCheck: null == skipDuplicateCheck
+            ? _value.skipDuplicateCheck
+            : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
+  const _$ItemUpdateRequestImpl({
+    @JsonKey(includeIfNull: false) this.parentId,
+    @JsonKey(includeIfNull: false) this.assetId,
+    required this.name,
+    this.description = '',
+    this.quantity = 1,
+    this.insured = false,
+    this.insuranceProvider = '',
+    this.insurancePolicyNumber = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.insuranceEndDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.insuranceValue,
+    this.insuranceNotes = '',
+    this.archived = false,
+    this.syncChildItemsLocations = false,
+    required this.locationId,
+    final List<String> tagIds = const <String>[],
+    this.serialNumber = '',
+    this.modelNumber = '',
+    this.manufacturer = '',
+    this.lifetimeWarranty = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.warrantyExpires,
+    this.warrantyDetails = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.purchaseTime,
+    this.purchaseFrom = '',
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.soldTime,
+    this.soldTo = '',
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.soldPrice,
+    this.soldNotes = '',
+    this.notes = '',
+    final List<ItemCustomField> fields = const <ItemCustomField>[],
+    this.itemType = '',
+    this.condition = '',
+    this.lowStockThreshold = 0,
+    this.skipDuplicateCheck = false,
+  }) : _tagIds = tagIds,
+       _fields = fields;
+
+  factory _$ItemUpdateRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemUpdateRequestImplFromJson(json);
+
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? parentId;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? assetId;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String description;
+  @override
+  @JsonKey()
+  final int quantity;
+  @override
+  @JsonKey()
+  final bool insured;
+  @override
+  @JsonKey()
+  final String insuranceProvider;
+  @override
+  @JsonKey()
+  final String insurancePolicyNumber;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? insuranceStartDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? insuranceEndDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? insuranceValue;
+  @override
+  @JsonKey()
+  final String insuranceNotes;
+  @override
+  @JsonKey()
+  final bool archived;
+  @override
+  @JsonKey()
+  final bool syncChildItemsLocations;
+  @override
+  final String locationId;
+  final List<String> _tagIds;
+  @override
+  @JsonKey()
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  @JsonKey()
+  final String serialNumber;
+  @override
+  @JsonKey()
+  final String modelNumber;
+  @override
+  @JsonKey()
+  final String manufacturer;
+  @override
+  @JsonKey()
+  final bool lifetimeWarranty;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? warrantyExpires;
+  @override
+  @JsonKey()
+  final String warrantyDetails;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? purchaseTime;
+  @override
+  @JsonKey()
+  final String purchaseFrom;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? purchasePrice;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? soldTime;
+  @override
+  @JsonKey()
+  final String soldTo;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? soldPrice;
+  @override
+  @JsonKey()
+  final String soldNotes;
+  @override
+  @JsonKey()
+  final String notes;
+  final List<ItemCustomField> _fields;
+  @override
+  @JsonKey()
+  List<ItemCustomField> get fields {
+    if (_fields is EqualUnmodifiableListView) return _fields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_fields);
+  }
+
+  @override
+  @JsonKey()
+  final String itemType;
+  @override
+  @JsonKey()
+  final String condition;
+  @override
+  @JsonKey()
+  final int lowStockThreshold;
+  @override
+  @JsonKey()
+  final bool skipDuplicateCheck;
+
+  @override
+  String toString() {
+    return 'ItemUpdateRequest(parentId: $parentId, assetId: $assetId, name: $name, description: $description, quantity: $quantity, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceValue: $insuranceValue, insuranceNotes: $insuranceNotes, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, purchasePrice: $purchasePrice, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, notes: $notes, fields: $fields, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, skipDuplicateCheck: $skipDuplicateCheck)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemUpdateRequestImpl &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId) &&
+            (identical(other.assetId, assetId) || other.assetId == assetId) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.insured, insured) || other.insured == insured) &&
+            (identical(other.insuranceProvider, insuranceProvider) ||
+                other.insuranceProvider == insuranceProvider) &&
+            (identical(other.insurancePolicyNumber, insurancePolicyNumber) ||
+                other.insurancePolicyNumber == insurancePolicyNumber) &&
+            (identical(other.insuranceStartDate, insuranceStartDate) ||
+                other.insuranceStartDate == insuranceStartDate) &&
+            (identical(other.insuranceEndDate, insuranceEndDate) ||
+                other.insuranceEndDate == insuranceEndDate) &&
+            (identical(other.insuranceValue, insuranceValue) ||
+                other.insuranceValue == insuranceValue) &&
+            (identical(other.insuranceNotes, insuranceNotes) ||
+                other.insuranceNotes == insuranceNotes) &&
+            (identical(other.archived, archived) ||
+                other.archived == archived) &&
+            (identical(
+                  other.syncChildItemsLocations,
+                  syncChildItemsLocations,
+                ) ||
+                other.syncChildItemsLocations == syncChildItemsLocations) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.serialNumber, serialNumber) ||
+                other.serialNumber == serialNumber) &&
+            (identical(other.modelNumber, modelNumber) ||
+                other.modelNumber == modelNumber) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.lifetimeWarranty, lifetimeWarranty) ||
+                other.lifetimeWarranty == lifetimeWarranty) &&
+            (identical(other.warrantyExpires, warrantyExpires) ||
+                other.warrantyExpires == warrantyExpires) &&
+            (identical(other.warrantyDetails, warrantyDetails) ||
+                other.warrantyDetails == warrantyDetails) &&
+            (identical(other.purchaseTime, purchaseTime) ||
+                other.purchaseTime == purchaseTime) &&
+            (identical(other.purchaseFrom, purchaseFrom) ||
+                other.purchaseFrom == purchaseFrom) &&
+            (identical(other.purchasePrice, purchasePrice) ||
+                other.purchasePrice == purchasePrice) &&
+            (identical(other.soldTime, soldTime) ||
+                other.soldTime == soldTime) &&
+            (identical(other.soldTo, soldTo) || other.soldTo == soldTo) &&
+            (identical(other.soldPrice, soldPrice) ||
+                other.soldPrice == soldPrice) &&
+            (identical(other.soldNotes, soldNotes) ||
+                other.soldNotes == soldNotes) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            const DeepCollectionEquality().equals(other._fields, _fields) &&
+            (identical(other.itemType, itemType) ||
+                other.itemType == itemType) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.skipDuplicateCheck, skipDuplicateCheck) ||
+                other.skipDuplicateCheck == skipDuplicateCheck));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    parentId,
+    assetId,
+    name,
+    description,
+    quantity,
+    insured,
+    insuranceProvider,
+    insurancePolicyNumber,
+    insuranceStartDate,
+    insuranceEndDate,
+    insuranceValue,
+    insuranceNotes,
+    archived,
+    syncChildItemsLocations,
+    locationId,
+    const DeepCollectionEquality().hash(_tagIds),
+    serialNumber,
+    modelNumber,
+    manufacturer,
+    lifetimeWarranty,
+    warrantyExpires,
+    warrantyDetails,
+    purchaseTime,
+    purchaseFrom,
+    purchasePrice,
+    soldTime,
+    soldTo,
+    soldPrice,
+    soldNotes,
+    notes,
+    const DeepCollectionEquality().hash(_fields),
+    itemType,
+    condition,
+    lowStockThreshold,
+    skipDuplicateCheck,
+  ]);
+
+  /// Create a copy of ItemUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemUpdateRequestImplCopyWith<_$ItemUpdateRequestImpl> get copyWith =>
+      __$$ItemUpdateRequestImplCopyWithImpl<_$ItemUpdateRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemUpdateRequestImplToJson(this);
+  }
+}
+
+abstract class _ItemUpdateRequest implements ItemUpdateRequest {
+  const factory _ItemUpdateRequest({
+    @JsonKey(includeIfNull: false) final String? parentId,
+    @JsonKey(includeIfNull: false) final String? assetId,
+    required final String name,
+    final String description,
+    final int quantity,
+    final bool insured,
+    final String insuranceProvider,
+    final String insurancePolicyNumber,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? insuranceStartDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? insuranceEndDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? insuranceValue,
+    final String insuranceNotes,
+    final bool archived,
+    final bool syncChildItemsLocations,
+    required final String locationId,
+    final List<String> tagIds,
+    final String serialNumber,
+    final String modelNumber,
+    final String manufacturer,
+    final bool lifetimeWarranty,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? warrantyExpires,
+    final String warrantyDetails,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? purchaseTime,
+    final String purchaseFrom,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? purchasePrice,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? soldTime,
+    final String soldTo,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? soldPrice,
+    final String soldNotes,
+    final String notes,
+    final List<ItemCustomField> fields,
+    final String itemType,
+    final String condition,
+    final int lowStockThreshold,
+    final bool skipDuplicateCheck,
+  }) = _$ItemUpdateRequestImpl;
+
+  factory _ItemUpdateRequest.fromJson(Map<String, dynamic> json) =
+      _$ItemUpdateRequestImpl.fromJson;
+
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get parentId;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get assetId;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  int get quantity;
+  @override
+  bool get insured;
+  @override
+  String get insuranceProvider;
+  @override
+  String get insurancePolicyNumber;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get insuranceStartDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get insuranceEndDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get insuranceValue;
+  @override
+  String get insuranceNotes;
+  @override
+  bool get archived;
+  @override
+  bool get syncChildItemsLocations;
+  @override
+  String get locationId;
+  @override
+  List<String> get tagIds;
+  @override
+  String get serialNumber;
+  @override
+  String get modelNumber;
+  @override
+  String get manufacturer;
+  @override
+  bool get lifetimeWarranty;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get warrantyExpires;
+  @override
+  String get warrantyDetails;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseTime;
+  @override
+  String get purchaseFrom;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get purchasePrice;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get soldTime;
+  @override
+  String get soldTo;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get soldPrice;
+  @override
+  String get soldNotes;
+  @override
+  String get notes;
+  @override
+  List<ItemCustomField> get fields;
+  @override
+  String get itemType;
+  @override
+  String get condition;
+  @override
+  int get lowStockThreshold;
+  @override
+  bool get skipDuplicateCheck;
+
+  /// Create a copy of ItemUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemUpdateRequestImplCopyWith<_$ItemUpdateRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemPatchRequest _$ItemPatchRequestFromJson(Map<String, dynamic> json) {
+  return _ItemPatchRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemPatchRequest {
+  int? get quantity => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  List<String>? get tagIds => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemPatchRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemPatchRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemPatchRequestCopyWith<ItemPatchRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemPatchRequestCopyWith<$Res> {
+  factory $ItemPatchRequestCopyWith(
+    ItemPatchRequest value,
+    $Res Function(ItemPatchRequest) then,
+  ) = _$ItemPatchRequestCopyWithImpl<$Res, ItemPatchRequest>;
+  @useResult
+  $Res call({
+    int? quantity,
+    @JsonKey(includeIfNull: false) String? locationId,
+    @JsonKey(includeIfNull: false) List<String>? tagIds,
+  });
+}
+
+/// @nodoc
+class _$ItemPatchRequestCopyWithImpl<$Res, $Val extends ItemPatchRequest>
+    implements $ItemPatchRequestCopyWith<$Res> {
+  _$ItemPatchRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemPatchRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = freezed,
+    Object? locationId = freezed,
+    Object? tagIds = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            quantity: freezed == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tagIds: freezed == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemPatchRequestImplCopyWith<$Res>
+    implements $ItemPatchRequestCopyWith<$Res> {
+  factory _$$ItemPatchRequestImplCopyWith(
+    _$ItemPatchRequestImpl value,
+    $Res Function(_$ItemPatchRequestImpl) then,
+  ) = __$$ItemPatchRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int? quantity,
+    @JsonKey(includeIfNull: false) String? locationId,
+    @JsonKey(includeIfNull: false) List<String>? tagIds,
+  });
+}
+
+/// @nodoc
+class __$$ItemPatchRequestImplCopyWithImpl<$Res>
+    extends _$ItemPatchRequestCopyWithImpl<$Res, _$ItemPatchRequestImpl>
+    implements _$$ItemPatchRequestImplCopyWith<$Res> {
+  __$$ItemPatchRequestImplCopyWithImpl(
+    _$ItemPatchRequestImpl _value,
+    $Res Function(_$ItemPatchRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemPatchRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = freezed,
+    Object? locationId = freezed,
+    Object? tagIds = freezed,
+  }) {
+    return _then(
+      _$ItemPatchRequestImpl(
+        quantity: freezed == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tagIds: freezed == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemPatchRequestImpl implements _ItemPatchRequest {
+  const _$ItemPatchRequestImpl({
+    this.quantity,
+    @JsonKey(includeIfNull: false) this.locationId,
+    @JsonKey(includeIfNull: false) final List<String>? tagIds,
+  }) : _tagIds = tagIds;
+
+  factory _$ItemPatchRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemPatchRequestImplFromJson(json);
+
+  @override
+  final int? quantity;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? locationId;
+  final List<String>? _tagIds;
+  @override
+  @JsonKey(includeIfNull: false)
+  List<String>? get tagIds {
+    final value = _tagIds;
+    if (value == null) return null;
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  String toString() {
+    return 'ItemPatchRequest(quantity: $quantity, locationId: $locationId, tagIds: $tagIds)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemPatchRequestImpl &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    quantity,
+    locationId,
+    const DeepCollectionEquality().hash(_tagIds),
+  );
+
+  /// Create a copy of ItemPatchRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemPatchRequestImplCopyWith<_$ItemPatchRequestImpl> get copyWith =>
+      __$$ItemPatchRequestImplCopyWithImpl<_$ItemPatchRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemPatchRequestImplToJson(this);
+  }
+}
+
+abstract class _ItemPatchRequest implements ItemPatchRequest {
+  const factory _ItemPatchRequest({
+    final int? quantity,
+    @JsonKey(includeIfNull: false) final String? locationId,
+    @JsonKey(includeIfNull: false) final List<String>? tagIds,
+  }) = _$ItemPatchRequestImpl;
+
+  factory _ItemPatchRequest.fromJson(Map<String, dynamic> json) =
+      _$ItemPatchRequestImpl.fromJson;
+
+  @override
+  int? get quantity;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get locationId;
+  @override
+  @JsonKey(includeIfNull: false)
+  List<String>? get tagIds;
+
+  /// Create a copy of ItemPatchRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemPatchRequestImplCopyWith<_$ItemPatchRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemAttachmentUpdateRequest _$ItemAttachmentUpdateRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ItemAttachmentUpdateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemAttachmentUpdateRequest {
+  String get type => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
+  bool get primary => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemAttachmentUpdateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemAttachmentUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemAttachmentUpdateRequestCopyWith<ItemAttachmentUpdateRequest>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemAttachmentUpdateRequestCopyWith<$Res> {
+  factory $ItemAttachmentUpdateRequestCopyWith(
+    ItemAttachmentUpdateRequest value,
+    $Res Function(ItemAttachmentUpdateRequest) then,
+  ) =
+      _$ItemAttachmentUpdateRequestCopyWithImpl<
+        $Res,
+        ItemAttachmentUpdateRequest
+      >;
+  @useResult
+  $Res call({String type, String title, bool primary});
+}
+
+/// @nodoc
+class _$ItemAttachmentUpdateRequestCopyWithImpl<
+  $Res,
+  $Val extends ItemAttachmentUpdateRequest
+>
+    implements $ItemAttachmentUpdateRequestCopyWith<$Res> {
+  _$ItemAttachmentUpdateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemAttachmentUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? title = null,
+    Object? primary = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            title: null == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String,
+            primary: null == primary
+                ? _value.primary
+                : primary // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemAttachmentUpdateRequestImplCopyWith<$Res>
+    implements $ItemAttachmentUpdateRequestCopyWith<$Res> {
+  factory _$$ItemAttachmentUpdateRequestImplCopyWith(
+    _$ItemAttachmentUpdateRequestImpl value,
+    $Res Function(_$ItemAttachmentUpdateRequestImpl) then,
+  ) = __$$ItemAttachmentUpdateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String type, String title, bool primary});
+}
+
+/// @nodoc
+class __$$ItemAttachmentUpdateRequestImplCopyWithImpl<$Res>
+    extends
+        _$ItemAttachmentUpdateRequestCopyWithImpl<
+          $Res,
+          _$ItemAttachmentUpdateRequestImpl
+        >
+    implements _$$ItemAttachmentUpdateRequestImplCopyWith<$Res> {
+  __$$ItemAttachmentUpdateRequestImplCopyWithImpl(
+    _$ItemAttachmentUpdateRequestImpl _value,
+    $Res Function(_$ItemAttachmentUpdateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemAttachmentUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? title = null,
+    Object? primary = null,
+  }) {
+    return _then(
+      _$ItemAttachmentUpdateRequestImpl(
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        title: null == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String,
+        primary: null == primary
+            ? _value.primary
+            : primary // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemAttachmentUpdateRequestImpl
+    implements _ItemAttachmentUpdateRequest {
+  const _$ItemAttachmentUpdateRequestImpl({
+    required this.type,
+    required this.title,
+    this.primary = false,
+  });
+
+  factory _$ItemAttachmentUpdateRequestImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$ItemAttachmentUpdateRequestImplFromJson(json);
+
+  @override
+  final String type;
+  @override
+  final String title;
+  @override
+  @JsonKey()
+  final bool primary;
+
+  @override
+  String toString() {
+    return 'ItemAttachmentUpdateRequest(type: $type, title: $title, primary: $primary)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemAttachmentUpdateRequestImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.primary, primary) || other.primary == primary));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, type, title, primary);
+
+  /// Create a copy of ItemAttachmentUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemAttachmentUpdateRequestImplCopyWith<_$ItemAttachmentUpdateRequestImpl>
+  get copyWith =>
+      __$$ItemAttachmentUpdateRequestImplCopyWithImpl<
+        _$ItemAttachmentUpdateRequestImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemAttachmentUpdateRequestImplToJson(this);
+  }
+}
+
+abstract class _ItemAttachmentUpdateRequest
+    implements ItemAttachmentUpdateRequest {
+  const factory _ItemAttachmentUpdateRequest({
+    required final String type,
+    required final String title,
+    final bool primary,
+  }) = _$ItemAttachmentUpdateRequestImpl;
+
+  factory _ItemAttachmentUpdateRequest.fromJson(Map<String, dynamic> json) =
+      _$ItemAttachmentUpdateRequestImpl.fromJson;
+
+  @override
+  String get type;
+  @override
+  String get title;
+  @override
+  bool get primary;
+
+  /// Create a copy of ItemAttachmentUpdateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemAttachmentUpdateRequestImplCopyWith<_$ItemAttachmentUpdateRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ItemMediaUploadDraft _$ItemMediaUploadDraftFromJson(Map<String, dynamic> json) {
+  return _ItemMediaUploadDraft.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemMediaUploadDraft {
+  String get name => throw _privateConstructorUsedError;
+  String get filePath => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  bool get primary => throw _privateConstructorUsedError;
+  String? get mimeType => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemMediaUploadDraft to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemMediaUploadDraft
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemMediaUploadDraftCopyWith<ItemMediaUploadDraft> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemMediaUploadDraftCopyWith<$Res> {
+  factory $ItemMediaUploadDraftCopyWith(
+    ItemMediaUploadDraft value,
+    $Res Function(ItemMediaUploadDraft) then,
+  ) = _$ItemMediaUploadDraftCopyWithImpl<$Res, ItemMediaUploadDraft>;
+  @useResult
+  $Res call({
+    String name,
+    String filePath,
+    String type,
+    bool primary,
+    String? mimeType,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+  });
+}
+
+/// @nodoc
+class _$ItemMediaUploadDraftCopyWithImpl<
+  $Res,
+  $Val extends ItemMediaUploadDraft
+>
+    implements $ItemMediaUploadDraftCopyWith<$Res> {
+  _$ItemMediaUploadDraftCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemMediaUploadDraft
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? filePath = null,
+    Object? type = null,
+    Object? primary = null,
+    Object? mimeType = freezed,
+    Object? bytes = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            filePath: null == filePath
+                ? _value.filePath
+                : filePath // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            primary: null == primary
+                ? _value.primary
+                : primary // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            mimeType: freezed == mimeType
+                ? _value.mimeType
+                : mimeType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            bytes: freezed == bytes
+                ? _value.bytes
+                : bytes // ignore: cast_nullable_to_non_nullable
+                      as List<int>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemMediaUploadDraftImplCopyWith<$Res>
+    implements $ItemMediaUploadDraftCopyWith<$Res> {
+  factory _$$ItemMediaUploadDraftImplCopyWith(
+    _$ItemMediaUploadDraftImpl value,
+    $Res Function(_$ItemMediaUploadDraftImpl) then,
+  ) = __$$ItemMediaUploadDraftImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String filePath,
+    String type,
+    bool primary,
+    String? mimeType,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+  });
+}
+
+/// @nodoc
+class __$$ItemMediaUploadDraftImplCopyWithImpl<$Res>
+    extends _$ItemMediaUploadDraftCopyWithImpl<$Res, _$ItemMediaUploadDraftImpl>
+    implements _$$ItemMediaUploadDraftImplCopyWith<$Res> {
+  __$$ItemMediaUploadDraftImplCopyWithImpl(
+    _$ItemMediaUploadDraftImpl _value,
+    $Res Function(_$ItemMediaUploadDraftImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemMediaUploadDraft
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? filePath = null,
+    Object? type = null,
+    Object? primary = null,
+    Object? mimeType = freezed,
+    Object? bytes = freezed,
+  }) {
+    return _then(
+      _$ItemMediaUploadDraftImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filePath: null == filePath
+            ? _value.filePath
+            : filePath // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        primary: null == primary
+            ? _value.primary
+            : primary // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        mimeType: freezed == mimeType
+            ? _value.mimeType
+            : mimeType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        bytes: freezed == bytes
+            ? _value._bytes
+            : bytes // ignore: cast_nullable_to_non_nullable
+                  as List<int>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemMediaUploadDraftImpl implements _ItemMediaUploadDraft {
+  const _$ItemMediaUploadDraftImpl({
+    required this.name,
+    required this.filePath,
+    this.type = 'attachment',
+    this.primary = false,
+    this.mimeType,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+  }) : _bytes = bytes;
+
+  factory _$ItemMediaUploadDraftImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemMediaUploadDraftImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String filePath;
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  @JsonKey()
+  final bool primary;
+  @override
+  final String? mimeType;
+  final List<int>? _bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes {
+    final value = _bytes;
+    if (value == null) return null;
+    if (_bytes is EqualUnmodifiableListView) return _bytes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  String toString() {
+    return 'ItemMediaUploadDraft(name: $name, filePath: $filePath, type: $type, primary: $primary, mimeType: $mimeType, bytes: $bytes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemMediaUploadDraftImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.filePath, filePath) ||
+                other.filePath == filePath) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.primary, primary) || other.primary == primary) &&
+            (identical(other.mimeType, mimeType) ||
+                other.mimeType == mimeType) &&
+            const DeepCollectionEquality().equals(other._bytes, _bytes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    filePath,
+    type,
+    primary,
+    mimeType,
+    const DeepCollectionEquality().hash(_bytes),
+  );
+
+  /// Create a copy of ItemMediaUploadDraft
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemMediaUploadDraftImplCopyWith<_$ItemMediaUploadDraftImpl>
+  get copyWith =>
+      __$$ItemMediaUploadDraftImplCopyWithImpl<_$ItemMediaUploadDraftImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemMediaUploadDraftImplToJson(this);
+  }
+}
+
+abstract class _ItemMediaUploadDraft implements ItemMediaUploadDraft {
+  const factory _ItemMediaUploadDraft({
+    required final String name,
+    required final String filePath,
+    final String type,
+    final bool primary,
+    final String? mimeType,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+  }) = _$ItemMediaUploadDraftImpl;
+
+  factory _ItemMediaUploadDraft.fromJson(Map<String, dynamic> json) =
+      _$ItemMediaUploadDraftImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get filePath;
+  @override
+  String get type;
+  @override
+  bool get primary;
+  @override
+  String? get mimeType;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes;
+
+  /// Create a copy of ItemMediaUploadDraft
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemMediaUploadDraftImplCopyWith<_$ItemMediaUploadDraftImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}

@@ -1,0 +1,129 @@
+<h2>Architecture Approaches</h2>
+<p class="subtitle">How to structure the Flutter app — state, data, and feature organization</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Feature-First Clean Architecture (Recommended)</h3>
+      <p><strong>Structure:</strong> Each feature is a self-contained folder with its own data/domain/presentation layers.</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-header">Directory Structure</div>
+        <div class="mockup-body" style="font-family:monospace;font-size:13px;line-height:1.6">
+<pre style="margin:0;white-space:pre">lib/
+├── core/                    # Shared infrastructure
+│   ├── api/                 # Dio client, interceptors, base repo
+│   ├── auth/                # Token storage, auth state, guards
+│   ├── cache/               # Drift/Hive local cache layer
+│   ├── theme/               # Design tokens, colors, typography
+│   ├── routing/             # GoRouter config, adaptive shell
+│   └── widgets/             # Shared widgets (loading, error, empty)
+├── features/
+│   ├── dashboard/
+│   │   ├── data/            # DashboardRepository (Dio calls)
+│   │   ├── models/          # DashboardStats, RecentItem
+│   │   └── ui/              # DashboardScreen, widgets/
+│   ├── items/
+│   │   ├── data/            # ItemsRepository
+│   │   ├── models/          # Item, ItemFilter, ItemCreate
+│   │   └── ui/              # ItemsListScreen, ItemDetailScreen, ...
+│   ├── locations/
+│   ├── settings/
+│   ├── payments/            # Subscription, self-hosting purchase
+│   └── [module]/            # Each module follows same pattern
+└── main.dart</pre>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:12px">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Each feature is independent — easy to add/remove modules</li>
+          <li>Clear boundaries for E2EE integration later</li>
+          <li>Riverpod providers scoped per feature</li>
+          <li>Scales well to 17+ modules</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Some boilerplate per feature (repo + models + providers)</li>
+          <li>Cross-feature dependencies need careful management</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Layer-First Architecture</h3>
+      <p><strong>Structure:</strong> Code organized by technical layer (all repos together, all models together, all screens together).</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-header">Directory Structure</div>
+        <div class="mockup-body" style="font-family:monospace;font-size:13px;line-height:1.6">
+<pre style="margin:0;white-space:pre">lib/
+├── data/
+│   ├── repositories/        # All repos: items, locations, ...
+│   ├── models/              # All DTOs and domain models
+│   └── cache/               # All cache logic
+├── providers/               # All Riverpod providers
+├── screens/                 # All screens flat or grouped
+│   ├── dashboard/
+│   ├── items/
+│   └── settings/
+├── widgets/                 # All shared + feature widgets
+├── theme/
+├── routing/
+└── main.dart</pre>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:12px">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Familiar to many Flutter developers</li>
+          <li>Easy to find "all repositories" or "all models"</li>
+          <li>Less boilerplate for small apps</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Doesn't scale — 17 modules means huge flat directories</li>
+          <li>Cross-cutting changes touch many folders</li>
+          <li>Hard to isolate modules for gating/E2EE</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Modular Packages Architecture</h3>
+      <p><strong>Structure:</strong> Each major module is a separate Dart package under <code>packages/</code>. Core shared code is also a package.</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-header">Directory Structure</div>
+        <div class="mockup-body" style="font-family:monospace;font-size:13px;line-height:1.6">
+<pre style="margin:0;white-space:pre">packages/
+├── hoomi_core/              # Shared: API client, auth, cache, theme
+├── hoomi_inventory/         # Items, locations, tags
+├── hoomi_dashboard/         # Dashboard feature
+├── hoomi_payments/          # Subscription + self-hosting
+├── hoomi_pantry/            # Food/pantry module
+├── hoomi_shopping/          # Shopping lists
+└── hoomi_recipes/           # Recipes module
+app/                         # Main app — imports packages, routing
+├── lib/
+│   ├── routing/
+│   ├── shell/
+│   └── main.dart
+└── pubspec.yaml</pre>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:12px">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Strongest isolation — each module is a real package boundary</li>
+          <li>Enforced dependency direction (packages can't import app)</li>
+          <li>Best for large teams and E2EE isolation</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Significant overhead for a single-developer project</li>
+          <li>Dependency management complexity (pubspec per package)</li>
+          <li>Slower iteration — changes across packages need coordination</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>

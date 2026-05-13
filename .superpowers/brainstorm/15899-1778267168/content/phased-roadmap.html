@@ -1,0 +1,197 @@
+<h2>Phased Roadmap — Hoomi Flutter App</h2>
+<p class="subtitle">MVP target: Core inventory + auth + payments. Modules added incrementally after.</p>
+
+<div class="mockup">
+  <div class="mockup-header">Phase Dependency Graph</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:11px;line-height:1.4;padding:16px;overflow-x:auto">
+<pre style="margin:0;white-space:pre;color:#e0e0e0">
+                    ┌─────────────────┐
+                    │  Phase 1        │
+                    │  Project Setup  │
+                    │  & Design System│
+                    └────────┬────────┘
+                             │
+                    ┌────────┴────────┐
+                    │  Phase 2        │
+                    │  Networking &   │
+                    │  Auth           │
+                    └────────┬────────┘
+                             │
+                    ┌────────┴────────┐
+                    │  Phase 3        │
+                    │  Adaptive Shell │
+                    │  & Navigation   │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     ┌────────┴───────┐ ┌───┴────────┐ ┌──┴──────────┐
+     │  Phase 4       │ │  Phase 5   │ │  Phase 6    │
+     │  Dashboard     │ │  Items &   │ │  Locations  │
+     │                │ │  Search    │ │  & Tags     │
+     └────────┬───────┘ └───┬────────┘ └──┬──────────┘
+              │             │             │
+              └──────────────┼─────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │  Phase 7        │
+                    │  Item Detail &  │
+                    │  CRUD           │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     ┌────────┴───────┐ ┌───┴────────┐ ┌──┴──────────┐
+     │  Phase 8       │ │  Phase 9   │ │  Phase 10   │
+     │  Settings &    │ │  Payments  │ │  Scanner &  │
+     │  Profile       │ │  & Subs    │ │  Barcode    │
+     └────────────────┘ └────────────┘ └─────────────┘
+                             │
+                    ─ ─ ─ ─ ─┼─ ─ ─ ─ ─  MVP RELEASE
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     ┌────────┴───────┐ ┌───┴────────┐ ┌──┴──────────┐
+     │  Phase 11      │ │  Phase 12  │ │  Phase 13   │
+     │  Maintenance   │ │  Sharing & │ │  Collections│
+     │  & Lending     │ │  Notifs    │ │  & Groups   │
+     └────────────────┘ └────────────┘ └─────────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     ┌────────┴───────┐ ┌───┴────────┐ ┌──┴──────────┐
+     │  Phase 14      │ │  Phase 15  │ │  Phase 16   │
+     │  Pantry &      │ │  Shopping  │ │  Recipes    │
+     │  Food          │ │  Lists     │ │             │
+     └────────────────┘ └────────────┘ └─────────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+     ┌────────┴───────┐ ┌───┴────────┐ ┌──┴──────────┐
+     │  Phase 17      │ │  Phase 18  │ │  Phase 19   │
+     │  3D Printing   │ │  Backups & │ │  Desktop    │
+     │  & Supplies    │ │  Reports   │ │  Polish     │
+     └────────────────┘ └────────────┘ └─────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │  Phase 20       │
+                    │  Advanced       │
+                    │  (audit, dups,  │
+                    │   consumables)  │
+                    └─────────────────┘
+</pre>
+  </div>
+</div>
+
+<div style="margin-top:20px">
+  <h3>Phase Details</h3>
+  <div style="display:grid;gap:12px;margin-top:12px">
+
+    <div class="mockup">
+      <div class="mockup-header" style="background:#2563eb">MVP — Phases 1–10 (First Store Release)</div>
+      <div class="mockup-body" style="font-size:13px;line-height:1.6">
+        <table style="width:100%;border-collapse:collapse;color:#e0e0e0">
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700;width:80px">Phase 1</td>
+            <td style="padding:8px"><strong>Project Setup & Design System</strong><br>
+              Fresh Flutter project, design tokens from mockups (colors, typography, spacing, radii), Material 3 theme (light+dark), l10n setup (en+ar), env config, asset pipeline</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 2</td>
+            <td style="padding:8px"><strong>Networking & Authentication</strong><br>
+              Dio client with interceptors (auth, error, cache, log), hand-crafted base repository pattern, auth repository (login, register, token refresh, 2FA), secure token storage, auth state (Riverpod), login/register/2FA screens matching designs</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 3</td>
+            <td style="padding:8px"><strong>Adaptive Shell & Navigation</strong><br>
+              GoRouter with StatefulShellRoute, AdaptiveShell (bottom nav → rail → sidebar), 5 static tabs (Home/Items/Scan/Analytics/Profile), module drawer, deep linking, state preservation across breakpoints</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 4</td>
+            <td style="padding:8px"><strong>Dashboard</strong><br>
+              Stats cards (total items, value, locations), recent items grid, maintenance alerts, responsive card layout, pull-to-refresh. <em>Can build parallel with Phase 5 & 6.</em></td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 5</td>
+            <td style="padding:8px"><strong>Items List & Search</strong><br>
+              Items grid/list view, search bar, filter panel (location, tags, date range, price), sort options, pagination/infinite scroll, bulk selection. <em>Parallel with 4 & 6.</em></td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 6</td>
+            <td style="padding:8px"><strong>Locations & Tags</strong><br>
+              Location tree view, CRUD for locations, tag management, tag-based filtering integration. <em>Parallel with 4 & 5.</em></td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 7</td>
+            <td style="padding:8px"><strong>Item Detail & CRUD</strong><br>
+              Full item detail screen (all fields, custom fields, photos, attachments), create/edit forms, photo capture + gallery, attachment upload, delete confirmation. Needs items + locations + tags.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 8</td>
+            <td style="padding:8px"><strong>Settings & Profile</strong><br>
+              User profile (edit, change password), appearance (theme toggle), server URL config (gated behind purchase), about screen. <em>Parallel with 9 & 10.</em></td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 9</td>
+            <td style="padding:8px"><strong>Payments & Subscriptions</strong><br>
+              Tier comparison screen, StoreKit (iOS) + Google Billing (Android) + Stripe (desktop), self-hosting one-time purchase, restore purchases, SubscriptionGuard widget, upgrade prompts. <em>Parallel with 8 & 10.</em></td>
+          </tr>
+          <tr style="border-bottom:1px solid #333;background:#1a1a2e">
+            <td style="padding:8px;font-weight:700">Phase 10</td>
+            <td style="padding:8px"><strong>Scanner & Barcode</strong><br>
+              QR/barcode scanning (camera), scan-to-find-item, scan-to-add-item, QR label generation. <em>Parallel with 8 & 9.</em></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header" style="background:#059669">Post-MVP — Phases 11–20 (Incremental Releases)</div>
+      <div class="mockup-body" style="font-size:13px;line-height:1.6">
+        <table style="width:100%;border-collapse:collapse;color:#e0e0e0">
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700;width:80px">Phase 11</td>
+            <td style="padding:8px"><strong>Maintenance & Lending</strong> — Schedule maintenance, reminders, history log, lending/checkout with due dates</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 12</td>
+            <td style="padding:8px"><strong>Sharing & Notifications</strong> — Share items/collections via links, notification center, preferences, push notifications (FCM)</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 13</td>
+            <td style="padding:8px"><strong>Collections & Groups</strong> — Multi-collection, members, roles, RBAC, invitations</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 14</td>
+            <td style="padding:8px"><strong>Pantry & Food</strong> — Food inventory, expiry tracking, categories, warnings, meal planning</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 15</td>
+            <td style="padding:8px"><strong>Shopping Lists</strong> — Shopping lists, auto-generate from inventory/pantry, check-off items</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 16</td>
+            <td style="padding:8px"><strong>Recipes</strong> — Browse, create, search recipes, link ingredients to inventory</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 17</td>
+            <td style="padding:8px"><strong>3D Printing & Supplies</strong> — Filament/supply tracking, print jobs, material costs</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 18</td>
+            <td style="padding:8px"><strong>Backups & Reports</strong> — Export/import, scheduled backups, insurance PDF reports</td>
+          </tr>
+          <tr style="border-bottom:1px solid #333">
+            <td style="padding:8px;font-weight:700">Phase 19</td>
+            <td style="padding:8px"><strong>Desktop Polish</strong> — Native window controls, system tray, keyboard shortcuts, drag-and-drop, multi-window</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;font-weight:700">Phase 20</td>
+            <td style="padding:8px"><strong>Advanced Features</strong> — Move history, consumables, condition tracking, audit log, API keys, duplicate detection, templates</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
