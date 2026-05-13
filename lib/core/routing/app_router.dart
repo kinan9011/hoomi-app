@@ -325,16 +325,16 @@ const _protectedPaths = <String>{
 };
 
 String? _sanitizeRestoreTarget(String? value) {
-  if (value == null || value.isEmpty || !value.startsWith('/')) {
-    return null;
-  }
-
-  final uri = Uri.tryParse(value);
-  final path = uri?.path ?? value;
-  if (_isProtectedPath(path)) {
-    return uri?.toString() ?? value;
-  }
-
+  if (value == null || value.isEmpty) return null;
+  // Decode percent-encoded paths (e.g. %2Fsettings) before validation so
+  // encoded protected paths are not bypassed.
+  final decoded = Uri.decodeComponent(value);
+  if (!decoded.startsWith('/')) return null;
+  final uri = Uri.tryParse(decoded);
+  final path = uri?.path ?? decoded;
+  // Return only the path — never the full URI — to drop external query params
+  // that could leak unexpected state into the redirect target.
+  if (_isProtectedPath(path)) return path;
   return null;
 }
 
