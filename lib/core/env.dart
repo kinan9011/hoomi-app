@@ -15,6 +15,18 @@ class Env {
   /// SharedPreferences key for the user's custom server URL.
   static const String customServerUrlKey = 'custom_server_url';
 
+  /// SharedPreferences key for the user's preferred theme mode.
+  /// Values: 'light', 'dark', 'system' (default when absent).
+  static const String themeModeKey = 'theme_mode';
+
+  /// SharedPreferences key for the user's preferred app locale.
+  /// Values: 'en', 'ar' (null/absent = device default).
+  static const String appLocaleKey = 'app_locale';
+
+  /// SharedPreferences key for the notifications enabled preference.
+  /// Value: 'true' or 'false'.
+  static const String notificationsEnabledKey = 'notifications_enabled';
+
   /// SecureStorage key for the auth token.
   static const String authTokenKey = 'auth_token';
 
