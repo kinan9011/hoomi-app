@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/api/server_config_provider.dart';
+import '../../../../core/env.dart';
+import '../../../../l10n/app_localizations.dart';
+
+/// A settings tile that provides a master toggle for push notifications.
+/// Persists the enabled state to SharedPreferences via [serverPreferencesStoreProvider].
+/// No backend call in Phase 8 — local preference only.
+class NotificationToggleTile extends ConsumerStatefulWidget {
+  const NotificationToggleTile({super.key});
+
+  @override
+  ConsumerState<NotificationToggleTile> createState() =>
+      _NotificationToggleTileState();
+}
+
+class _NotificationToggleTileState
+    extends ConsumerState<NotificationToggleTile> {
+  bool _enabled = true;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreference();
+  }
+
+  Future<void> _loadPreference() async {
+    try {
+      final store = ref.read(serverPreferencesStoreProvider);
+      final value = await store.getString(Env.notificationsEnabledKey);
+      if (mounted) {
+        setState(() {
+          // Default to true when absent; false only when explicitly stored as 'false'
+          _enabled = value != 'false';
+          _loaded = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _enabled = true;
+          _loaded = true;
+        });
+      }
+    }
+  }
+
+  Future<void> _toggle(bool value) async {
+    setState(() => _enabled = value);
+    try {
+      final store = ref.read(serverPreferencesStoreProvider);
+      await store.setString(Env.notificationsEnabledKey, value.toString());
+    } catch (_) {
+      // Best-effort persistence; keep local state updated
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    if (!_loaded) {
+      return const SizedBox.shrink();
+    }
+
+    return SwitchListTile(
+      title: Text(l10n.notificationsToggleLabel),
+      subtitle: Text(l10n.notificationsToggleDescription),
+      value: _enabled,
+      onChanged: _toggle,
+    );
+  }
+}
