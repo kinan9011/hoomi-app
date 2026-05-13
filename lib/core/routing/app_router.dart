@@ -15,6 +15,8 @@ import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
+import '../../features/profile/ui/edit_profile_screen.dart';
+import '../../features/settings/ui/about_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -128,6 +130,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'change-password',
                     builder: (context, state) => const ChangePasswordScreen(),
+                  ),
+                  GoRoute(
+                    path: 'edit-profile',
+                    builder: (context, state) => const EditProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'about',
+                    builder: (context, state) => const AboutScreen(),
                   ),
                 ],
               ),
