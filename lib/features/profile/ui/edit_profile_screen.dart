@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/profile_controller.dart';
+
+class EditProfileScreen extends ConsumerStatefulWidget {
+  const EditProfileScreen({super.key});
+
+  @override
+  ConsumerState<EditProfileScreen> createState() => _EditProfileScreenState();
+}
+
+class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _nameController;
+  bool _isSubmitting = false;
+  bool _didSeedForm = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      await ref
+          .read(profileControllerProvider.notifier)
+          .save(name: _nameController.text.trim());
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileSavedNote)),
+      );
+      Navigator.of(context).pop();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.editProfileError),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    // Seed the form once the profile data loads.
+    ref.watch(profileControllerProvider).whenData((user) {
+      if (!_didSeedForm) {
+        _nameController.text = user.name;
+        _didSeedForm = true;
+      }
+    });
+
+    final userEmail = ref.watch(profileControllerProvider).valueOrNull?.email ?? '';
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.editProfileTitle),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: HoomiSpacing.md),
+            child: FilledButton(
+              onPressed: _isSubmitting ? null : _submit,
+              child: _isSubmitting
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.saveProfileChanges),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextFormField(
+                  controller: _nameController,
+                  decoration: InputDecoration(
+                    labelText: l10n.displayNameLabel,
+                  ),
+                  textInputAction: TextInputAction.done,
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) {
+                      return l10n.displayNameLabel;
+                    }
+                    return null;
+                  },
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextFormField(
+                  initialValue: userEmail,
+                  decoration: InputDecoration(
+                    labelText: l10n.emailAddressLabel,
+                    helperText: l10n.emailReadOnlyCaption,
+                  ),
+                  enabled: false,
+                  readOnly: true,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
