@@ -500,6 +500,78 @@ abstract class AppLocalizations {
   /// **'Sign Out'**
   String get signOut;
 
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfileTitle;
+
+  /// No description provided for @editProfileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editProfileAction;
+
+  /// No description provided for @saveProfileChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveProfileChanges;
+
+  /// No description provided for @profileLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading profile...'**
+  String get profileLoading;
+
+  /// No description provided for @profileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load your profile. Check the connection and try again.'**
+  String get profileError;
+
+  /// No description provided for @profileRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Profile'**
+  String get profileRetry;
+
+  /// No description provided for @profileSavedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully.'**
+  String get profileSavedNote;
+
+  /// No description provided for @displayNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get displayNameLabel;
+
+  /// No description provided for @emailAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddressLabel;
+
+  /// No description provided for @emailReadOnlyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address cannot be changed here.'**
+  String get emailReadOnlyCaption;
+
+  /// No description provided for @editProfileError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not update your profile. Check the connection and try again.'**
+  String get editProfileError;
+
   /// No description provided for @openModuleDrawer.
   ///
   /// In en, this message translates to:

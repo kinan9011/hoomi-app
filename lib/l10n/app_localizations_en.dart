@@ -223,6 +223,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signOut => 'Sign Out';
 
   @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get editProfileTitle => 'Edit Profile';
+
+  @override
+  String get editProfileAction => 'Edit';
+
+  @override
+  String get saveProfileChanges => 'Save Changes';
+
+  @override
+  String get profileLoading => 'Loading profile...';
+
+  @override
+  String get profileError =>
+      'Hoomi could not load your profile. Check the connection and try again.';
+
+  @override
+  String get profileRetry => 'Reload Profile';
+
+  @override
+  String get profileSavedNote => 'Profile updated successfully.';
+
+  @override
+  String get displayNameLabel => 'Display Name';
+
+  @override
+  String get emailAddressLabel => 'Email Address';
+
+  @override
+  String get emailReadOnlyCaption => 'Email address cannot be changed here.';
+
+  @override
+  String get editProfileError =>
+      'Hoomi could not update your profile. Check the connection and try again.';
+
+  @override
   String get openModuleDrawer => 'Open Module Drawer';
 
   @override
