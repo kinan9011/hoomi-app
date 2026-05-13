@@ -6,7 +6,7 @@ import '../../settings/data/settings_repository.dart';
 import '../models/profile_models.dart';
 
 final profileControllerProvider =
-    StateNotifierProvider.autoDispose<ProfileController, AsyncValue<AuthUser>>(
+    StateNotifierProvider<ProfileController, AsyncValue<AuthUser>>(
   (ref) {
     return ProfileController(
       repository: ref.read(settingsRepositoryProvider),
