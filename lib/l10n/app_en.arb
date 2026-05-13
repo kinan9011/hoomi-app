@@ -447,5 +447,42 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "changePasswordTitle": "Change Password",
+  "changePasswordAction": "Change Password",
+  "updatePassword": "Update Password",
+  "currentPasswordLabel": "Current Password",
+  "newPasswordLabel": "New Password",
+  "confirmNewPasswordLabel": "Confirm New Password",
+  "passwordMismatchError": "New password and confirmation do not match.",
+  "passwordUpdatedNote": "Password changed successfully.",
+  "changePasswordError": "Hoomi could not change your password. Check your current password and try again.",
+  "requiredDisplayNameError": "Enter a display name before saving.",
+  "requiredCurrentPasswordError": "Enter your current password.",
+  "requiredNewPasswordError": "Enter a new password.",
+  "requiredConfirmPasswordError": "Confirm your new password.",
+
+  "settingsTitle": "Settings",
+  "settingsSectionAccount": "Account",
+  "settingsSectionAppearance": "Appearance",
+  "settingsSectionNotifications": "Notifications",
+  "settingsSectionServer": "Server",
+  "changePasswordTileLabel": "Change Password",
+  "themeLabel": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageLabel": "Language",
+  "languageEnglish": "English",
+  "languageArabic": "Arabic",
+  "notificationsToggleLabel": "Push Notifications",
+  "notificationsToggleDescription": "Receive alerts for maintenance, updates, and activity.",
+  "serverUrlStubCaption": "Requires self-hosted plan. Upgrade to configure a custom server.",
+
+  "aboutTitle": "About",
+  "appVersionLabel": "Version",
+  "openSourceLicensesLabel": "Open Source Licenses",
+  "privacyPolicyLabel": "Privacy Policy",
+  "termsOfServiceLabel": "Terms of Service"
 }

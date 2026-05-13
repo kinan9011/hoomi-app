@@ -15,6 +15,8 @@ import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
+import '../../features/settings/ui/change_password_screen.dart';
+import '../../features/settings/ui/settings_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import '../widgets/loading_view.dart';
@@ -121,8 +123,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.settings,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.settings),
+                builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'change-password',
+                    builder: (context, state) => const ChangePasswordScreen(),
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.pantry,
@@ -253,6 +260,9 @@ abstract final class AppRoutes {
   static const analytics = '/analytics';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const settingsEditProfile = '/settings/edit-profile';
+  static const settingsChangePassword = '/settings/change-password';
+  static const settingsAbout = '/settings/about';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
@@ -289,6 +299,9 @@ const _protectedPaths = <String>{
   AppRoutes.analytics,
   AppRoutes.profile,
   AppRoutes.settings,
+  AppRoutes.settingsEditProfile,
+  AppRoutes.settingsChangePassword,
+  AppRoutes.settingsAbout,
   AppRoutes.pantry,
   AppRoutes.shopping,
   AppRoutes.recipes,
@@ -316,7 +329,9 @@ String? _sanitizeRestoreTarget(String? value) {
 }
 
 bool _isProtectedPath(String path) {
-  return _protectedPaths.contains(path) || path.startsWith('${AppRoutes.items}/');
+  return _protectedPaths.contains(path) ||
+      path.startsWith('${AppRoutes.items}/') ||
+      path.startsWith('${AppRoutes.settings}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {

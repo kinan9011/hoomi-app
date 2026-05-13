@@ -1909,6 +1909,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total value: {value}'**
   String totalValue(String value);
+
+  /// No description provided for @changePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePasswordTitle;
+
+  /// No description provided for @changePasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePasswordAction;
+
+  /// No description provided for @updatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Password'**
+  String get updatePassword;
+
+  /// No description provided for @currentPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPasswordLabel;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @confirmNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get confirmNewPasswordLabel;
+
+  /// No description provided for @passwordMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'New password and confirmation do not match.'**
+  String get passwordMismatchError;
+
+  /// No description provided for @passwordUpdatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully.'**
+  String get passwordUpdatedNote;
+
+  /// No description provided for @changePasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not change your password. Check your current password and try again.'**
+  String get changePasswordError;
+
+  /// No description provided for @requiredDisplayNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a display name before saving.'**
+  String get requiredDisplayNameError;
+
+  /// No description provided for @requiredCurrentPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get requiredCurrentPasswordError;
+
+  /// No description provided for @requiredNewPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new password.'**
+  String get requiredNewPasswordError;
+
+  /// No description provided for @requiredConfirmPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your new password.'**
+  String get requiredConfirmPasswordError;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsSectionAccount;
+
+  /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsSectionAppearance;
+
+  /// No description provided for @settingsSectionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsSectionNotifications;
+
+  /// No description provided for @settingsSectionServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get settingsSectionServer;
+
+  /// No description provided for @changePasswordTileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePasswordTileLabel;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get languageArabic;
+
+  /// No description provided for @notificationsToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get notificationsToggleLabel;
+
+  /// No description provided for @notificationsToggleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive alerts for maintenance, updates, and activity.'**
+  String get notificationsToggleDescription;
+
+  /// No description provided for @serverUrlStubCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires self-hosted plan. Upgrade to configure a custom server.'**
+  String get serverUrlStubCaption;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @appVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get appVersionLabel;
+
+  /// No description provided for @openSourceLicensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Source Licenses'**
+  String get openSourceLicensesLabel;
+
+  /// No description provided for @privacyPolicyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicyLabel;
+
+  /// No description provided for @termsOfServiceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfServiceLabel;
 }
 
 class _AppLocalizationsDelegate
