@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/env.dart';
+import '../../../../features/settings/data/theme_mode_notifier.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// A settings tile that provides a master toggle for push notifications.
-/// Persists the enabled state to SharedPreferences via [serverPreferencesStoreProvider].
+/// Persists the enabled state to SharedPreferences via [appPreferencesStoreProvider].
 /// No backend call in Phase 8 — local preference only.
 class NotificationToggleTile extends ConsumerStatefulWidget {
   const NotificationToggleTile({super.key});
@@ -29,7 +29,7 @@ class _NotificationToggleTileState
 
   Future<void> _loadPreference() async {
     try {
-      final store = ref.read(serverPreferencesStoreProvider);
+      final store = ref.read(appPreferencesStoreProvider);
       final value = await store.getString(Env.notificationsEnabledKey);
       if (mounted) {
         setState(() {
@@ -51,7 +51,7 @@ class _NotificationToggleTileState
   Future<void> _toggle(bool value) async {
     setState(() => _enabled = value);
     try {
-      final store = ref.read(serverPreferencesStoreProvider);
+      final store = ref.read(appPreferencesStoreProvider);
       await store.setString(Env.notificationsEnabledKey, value.toString());
     } catch (_) {
       // Best-effort persistence; keep local state updated
