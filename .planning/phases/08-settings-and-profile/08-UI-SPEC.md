@@ -1,7 +1,8 @@
 ---
 phase: 8
 slug: settings-and-profile
-status: draft
+status: approved
+reviewed_at: 2026-05-13T23:00:00+02:00
 shadcn_initialized: false
 preset: none
 created: 2026-05-13
