@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 8 planning complete
-last_updated: "2026-05-13T23:35:00.000Z"
+stopped_at: Phase 8 execution complete — all 4 plans verified
+last_updated: "2026-05-14T00:05:00.000Z"
 progress:
   total_phases: 10
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 50
-  completed_plans: 12
-  percent: 10
+  completed_plans: 16
+  percent: 32
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -43,7 +43,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 05 | Items List and Search | Pending | 0% |
 | 06 | Locations and Tags | Planned ahead | 0% |
 | 07 | Item Detail and CRUD | Planned ahead | 0% |
-| 08 | Settings and Profile | Ready to execute | 0% |
+| 08 | Settings and Profile | Completed | 100% |
 | 09 | Payments and Subscriptions | Pending | 0% |
 | 10 | Scanner and Barcode | Pending | 0% |
 
@@ -70,20 +70,16 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 8 planning complete — 4 plans in 4 waves
+- **Stopped at:** Phase 8 execution complete — 4 plans, 4 waves, all verified (2026-05-14)
 - **Resume file:** .planning/phases/08-settings-and-profile/
 
-## Preplanned Phase 08
+## Completed Phase 08
 
-- **Status:** Planned ahead; current executable focus remains Phase 2 until Phase 2 through Phase 7 prerequisites are complete.
+- **Status:** Execution complete (2026-05-14) — all 4 plans executed, verified.
 - **Goal:** User profile, password change, appearance settings, server URL config, and about screen.
-- **Requirement Coverage:** SETT-01 to SETT-04
-- **Context:** `.planning/phases/08-settings-and-profile/08-CONTEXT.md`
-- **UI-SPEC:** `.planning/phases/08-settings-and-profile/08-UI-SPEC.md`
-- **Research:** `.planning/phases/08-settings-and-profile/08-RESEARCH.md`
-- **Validation:** `.planning/phases/08-settings-and-profile/08-VALIDATION.md`
-- **Patterns:** `.planning/phases/08-settings-and-profile/08-PATTERNS.md`
-- **Plans:** 4
+- **Requirement Coverage:** SETT-01 to SETT-04 — all satisfied.
+- **Plans:** 4/4 complete
+- **SUMMARY files:** `08-01-SUMMARY.md` through `08-04-SUMMARY.md`
 
 ## Preplanned Phase 04
 

@@ -255,10 +255,10 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 - 8.4 About screen. (`08-04-PLAN.md`)
 
 Plans:
-- [ ] 08-01-PLAN.md — Settings repository, ThemeModeNotifier, LocaleNotifier, app wiring
-- [ ] 08-02-PLAN.md — ProfileScreen, EditProfileScreen, ProfileAvatar, ProfileController
-- [ ] 08-03-PLAN.md — SettingsScreen, ChangePasswordScreen, GoRouter sub-routes, ARB keys
-- [ ] 08-04-PLAN.md — AboutScreen with Env.appVersion and LicensePage
+- [x] 08-01-PLAN.md — Settings repository, ThemeModeNotifier, LocaleNotifier, app wiring (2026-05-14)
+- [x] 08-02-PLAN.md — ProfileScreen, EditProfileScreen, ProfileAvatar, ProfileController (2026-05-14)
+- [x] 08-03-PLAN.md — SettingsScreen, ChangePasswordScreen, GoRouter sub-routes, ARB keys (2026-05-14)
+- [x] 08-04-PLAN.md — AboutScreen with Env.appVersion and LicensePage (2026-05-14)
 
 **Requirements:** SETT-01 to SETT-04
 **Can run with:** Phases 9 and 10
