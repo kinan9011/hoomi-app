@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/models/auth_models.dart';
 import '../data/profile_controller.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
@@ -61,12 +62,15 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    // Seed the form once the profile data loads.
-    ref.watch(profileControllerProvider).whenData((user) {
-      if (!_didSeedForm) {
-        _nameController.text = user.name;
-        _didSeedForm = true;
-      }
+    // Seed the form once via ref.listen (correct Riverpod pattern for side effects
+    // during build — avoids mutating TextEditingController inside build body).
+    ref.listen<AsyncValue<AuthUser>>(profileControllerProvider, (_, next) {
+      next.whenData((user) {
+        if (!_didSeedForm) {
+          _nameController.text = user.name;
+          _didSeedForm = true;
+        }
+      });
     });
 
     final userEmail = ref.watch(profileControllerProvider).valueOrNull?.email ?? '';
@@ -106,7 +110,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   textInputAction: TextInputAction.done,
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) {
-                      return l10n.displayNameLabel;
+                      return l10n.requiredDisplayNameError;
                     }
                     return null;
                   },
