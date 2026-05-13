@@ -215,6 +215,13 @@ class AuthController extends StateNotifier<AuthState> {
     }
   }
 
+  /// Updates the cached user in auth state after a successful profile save.
+  /// Call this after ProfileController.save() re-fetches the full AuthUser
+  /// so that DashboardScreen greeting stays in sync (Pitfall 5 in RESEARCH.md).
+  void updateUser(AuthUser user) {
+    state = state.copyWith(user: user);
+  }
+
   void clearError() {
     state = state.copyWith(clearError: true);
   }
