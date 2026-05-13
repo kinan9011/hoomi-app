@@ -52,6 +52,7 @@ class ProfileController extends StateNotifier<AsyncValue<AuthUser>> {
       state = AsyncData(updated);
     } catch (error, stack) {
       state = AsyncError(error, stack);
+      rethrow; // allow callers (_submit in EditProfileScreen) to surface the failure
     }
   }
 }
