@@ -55,13 +55,12 @@ class SettingsRepository {
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
-    } on DioException catch (error) {
-      final mapped = error.error;
-      if (mapped is Exception) {
-        throw mapped;
-      }
-
-      throw ApiErrorMapper.map(error);
+    } on DioException catch (de) {
+      // If an interceptor already mapped the error to a typed exception, re-throw it.
+      final inner = de.error;
+      if (inner is Exception) throw inner;
+      // Otherwise map from the raw DioException so the original is never swallowed.
+      throw ApiErrorMapper.map(de);
     }
   }
 }
