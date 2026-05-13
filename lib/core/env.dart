@@ -3,8 +3,13 @@
 class Env {
   Env._();
 
-  /// Default cloud backend URL (used before any self-hosting purchase).
-  static const String defaultBaseUrl = 'http://localhost:7745';
+  /// Default backend URL. Defaults to localhost for local dev.
+  /// Inject a real URL at build time via --dart-define=DEFAULT_BASE_URL=https://api.example.com
+  /// so production builds never fall back to localhost over plain HTTP.
+  static const String defaultBaseUrl = String.fromEnvironment(
+    'DEFAULT_BASE_URL',
+    defaultValue: 'http://localhost:7745',
+  );
 
   /// App display name.
   static const String appName = 'Hoomi';
