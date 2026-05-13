@@ -222,6 +222,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signOut => 'تسجيل الخروج';
 
   @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get editProfileTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get editProfileAction => 'تعديل';
+
+  @override
+  String get saveProfileChanges => 'حفظ التغييرات';
+
+  @override
+  String get profileLoading => 'جارٍ تحميل الملف الشخصي...';
+
+  @override
+  String get profileError =>
+      'تعذّر على هومي تحميل ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get profileRetry => 'إعادة تحميل الملف الشخصي';
+
+  @override
+  String get profileSavedNote => 'تم تحديث الملف الشخصي بنجاح.';
+
+  @override
+  String get displayNameLabel => 'الاسم المعروض';
+
+  @override
+  String get emailAddressLabel => 'البريد الإلكتروني';
+
+  @override
+  String get emailReadOnlyCaption => 'لا يمكن تغيير البريد الإلكتروني من هنا.';
+
+  @override
+  String get editProfileError =>
+      'تعذّر على هومي تحديث ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
   String get openModuleDrawer => 'افتح درج الوحدات';
 
   @override
