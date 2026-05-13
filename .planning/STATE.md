@@ -43,7 +43,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 05 | Items List and Search | Pending | 0% |
 | 06 | Locations and Tags | Planned ahead | 0% |
 | 07 | Item Detail and CRUD | Planned ahead | 0% |
-| 08 | Settings and Profile | Pending | 0% |
+| 08 | Settings and Profile | Context gathered | 0% |
 | 09 | Payments and Subscriptions | Pending | 0% |
 | 10 | Scanner and Barcode | Pending | 0% |
 
@@ -70,8 +70,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 7 UI-SPEC approved
-- **Resume file:** .planning/phases/07-item-detail-and-crud/07-UI-SPEC.md
+- **Stopped at:** Phase 8 context gathered
+- **Resume file:** .planning/phases/08-settings-and-profile/08-CONTEXT.md
 
 ## Preplanned Phase 04
 
