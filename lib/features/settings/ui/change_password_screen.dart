@@ -56,6 +56,9 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     } catch (_) {
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
+        // Clear the current password field — it is wrong/compromised and should
+        // not remain in plaintext after a failed attempt.
+        _currentPasswordController.clear();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.changePasswordError)),
         );
