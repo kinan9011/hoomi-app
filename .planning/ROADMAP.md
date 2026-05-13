@@ -242,11 +242,23 @@ Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in 
 
 **Goal:** User profile, password change, appearance settings, server URL config, and about screen.
 
-**Plans:**
-- 8.1 Add settings repository.
-- 8.2 Build full profile screen.
-- 8.3 Build settings screen.
-- 8.4 Build about screen.
+**Plans:** 4 plans
+
+**Wave 1**
+- 8.1 Settings data layer — repository, notifiers, app wiring. (`08-01-PLAN.md`)
+
+**Wave 2** *(blocked on Wave 1; 8.2 and 8.3 run in parallel)*
+- 8.2 Profile screen and edit profile. (`08-02-PLAN.md`)
+- 8.3 Settings screen, change password, sub-routes, localization. (`08-03-PLAN.md`)
+
+**Wave 3** *(blocked on Wave 2)*
+- 8.4 About screen. (`08-04-PLAN.md`)
+
+Plans:
+- [ ] 08-01-PLAN.md — Settings repository, ThemeModeNotifier, LocaleNotifier, app wiring
+- [ ] 08-02-PLAN.md — ProfileScreen, EditProfileScreen, ProfileAvatar, ProfileController
+- [ ] 08-03-PLAN.md — SettingsScreen, ChangePasswordScreen, GoRouter sub-routes, ARB keys
+- [ ] 08-04-PLAN.md — AboutScreen with Env.appVersion and LicensePage
 
 **Requirements:** SETT-01 to SETT-04
 **Can run with:** Phases 9 and 10
