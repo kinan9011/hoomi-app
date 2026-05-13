@@ -571,17 +571,19 @@ Step 2.6: SKIPPED — Phase 8 is code-only changes consuming existing backend in
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Does AuthController need a `updateUser` method after profile save?**
+1. **Does AuthController need a `updateUser` method after profile save?** [RESOLVED]
    - What we know: `authControllerProvider` holds `AuthState.user` used by `DashboardScreen` greeting.
    - What's unclear: Whether the planner should add an `updateUser(AuthUser)` method to `AuthController` or if profile controller manages its own independent user state.
    - Recommendation: Add `updateUser` to `AuthController` so the greeting stays in sync. Single source of truth for the current user.
+   - **Resolution:** Plan 8.2 Task 1 adds `updateUser(AuthUser)` to `AuthController`. `ProfileController` calls it after a successful PUT+re-fetch so `DashboardScreen` greeting stays in sync.
 
-2. **SharedPreferences instance — shared or separate?**
+2. **SharedPreferences instance — shared or separate?** [RESOLVED]
    - What we know: `ServerConfigController` uses `SharedPreferencesAsync()` directly.
    - What's unclear: Whether `ThemeModeNotifier` and `LocaleNotifier` should share the same `ServerPreferencesStore` provider or get a new `appPreferencesStoreProvider`.
    - Recommendation: Create a new `appPreferencesStoreProvider` (same implementation) to avoid tight coupling between server config and app preferences. They're different concern domains.
+   - **Resolution:** Plan 8.1 Task 1 creates a dedicated `appPreferencesStoreProvider` (separate from `serverPreferencesStoreProvider`). `ThemeModeNotifier` and `LocaleNotifier` use `appPreferencesStoreProvider`; server config remains on its own provider.
 
 ---
 
