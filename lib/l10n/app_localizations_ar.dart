@@ -1068,6 +1068,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormWarrantyDetailsLabel => 'تفاصيل الضمان';
 
   @override
+  String get itemFormWarrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get itemFormWarrantyExpiresHint => 'اختر تاريخ الانتهاء';
+
+  @override
+  String get itemFormInsuredLabel => 'مؤمَّن';
+
+  @override
   String get itemFormInsuranceProviderLabel => 'مزوّد التأمين';
 
   @override
@@ -1777,6 +1786,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormParentItemClearTooltip => 'إزالة العنصر الأب';
+
+  @override
+  String get itemFormParentItemTapHint => 'انقر للاختيار';
 
   @override
   String get itemFormSyncChildLocationsLabel => 'مزامنة مواقع العناصر الفرعية';

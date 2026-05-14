@@ -1061,6 +1061,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemFormWarrantyDetailsLabel => 'Warranty Details';
 
   @override
+  String get itemFormWarrantyExpiresLabel => 'Warranty Expires';
+
+  @override
+  String get itemFormWarrantyExpiresHint => 'Select expiry date';
+
+  @override
+  String get itemFormInsuredLabel => 'Insured';
+
+  @override
   String get itemFormInsuranceProviderLabel => 'Insurance Provider';
 
   @override
@@ -1773,6 +1782,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemFormParentItemClearTooltip => 'Remove parent';
+
+  @override
+  String get itemFormParentItemTapHint => 'tap to choose';
 
   @override
   String get itemFormSyncChildLocationsLabel => 'Sync child item locations';

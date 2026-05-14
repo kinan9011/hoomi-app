@@ -1976,6 +1976,24 @@ abstract class AppLocalizations {
   /// **'Warranty Details'**
   String get itemFormWarrantyDetailsLabel;
 
+  /// No description provided for @itemFormWarrantyExpiresLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty Expires'**
+  String get itemFormWarrantyExpiresLabel;
+
+  /// No description provided for @itemFormWarrantyExpiresHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select expiry date'**
+  String get itemFormWarrantyExpiresHint;
+
+  /// No description provided for @itemFormInsuredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured'**
+  String get itemFormInsuredLabel;
+
   /// No description provided for @itemFormInsuranceProviderLabel.
   ///
   /// In en, this message translates to:
@@ -3295,6 +3313,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove parent'**
   String get itemFormParentItemClearTooltip;
+
+  /// No description provided for @itemFormParentItemTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'tap to choose'**
+  String get itemFormParentItemTapHint;
 
   /// No description provided for @itemFormSyncChildLocationsLabel.
   ///
