@@ -3,14 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: executing
-stopped_at: context exhaustion at 76% (2026-05-14)
-last_updated: "2026-05-14T19:55:56.362Z"
+last_updated: "2026-05-15T01:40:00+02:00"
 progress:
   total_phases: 31
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 75
-  completed_plans: 44
-  percent: 19
+  completed_plans: 48
+  percent: 22
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -22,15 +21,22 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
 **Current focus:** Phase 13 — Item Form — Missing Fields and Parent/Child
 
-## Current Phase: 13 - Item Form — Missing Fields and Parent/Child
+## Completed Phase 13
 
-- **Status:** In Progress
-- **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
-- **Requirement Coverage:** AUTH-01 to AUTH-08
-- **Context:** `.planning/phases/02-networking-and-authentication/02-CONTEXT.md`
-- **UI-SPEC:** `.planning/phases/02-networking-and-authentication/02-UI-SPEC.md`
-- **Research:** `.planning/phases/02-networking-and-authentication/02-RESEARCH.md`
-- **Plans:** 9
+- **Status:** Execution complete (2026-05-15) — all 4 plans executed, verified (human UAT pending).
+- **Goal:** Fill all gaps in the create/edit item form to match the web frontend's field set.
+- **Requirement Coverage:** parent picker, condition SegmentedButton, assetId, date pickers, sold details, custom fields editor, 409 conflict handling
+- **Context:** `.planning/phases/13-item-form-missing-fields-parent-child/13-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/13-item-form-missing-fields-parent-child/13-UI-SPEC.md`
+- **Plans:** 4/4 complete
+- **SUMMARY files:** `13-01-SUMMARY.md` through `13-04-SUMMARY.md`
+- **Human UAT:** `.planning/phases/13-item-form-missing-fields-parent-child/13-HUMAN-UAT.md` (5 items pending)
+
+## Current Phase: 14 - Item Form — Full Attachment Management and Receipt OCR
+
+- **Status:** Pending
+- **Goal:** Replace the basic photo-only attachment flow with full per-category file management and OCR auto-fill.
+- **Plans:** TBD
 
 ## Phase Status
 
@@ -48,7 +54,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 10 | Scanner and Barcode | Planned ahead | 0% |
 | 11 | Item Detail — Tabs, Lending, Activity, Condition History | Completed | 100% |
 | 12 | Item Detail — Actions, Sold Details, Attachments | Completed | 100% |
-| 13 | Item Form — Missing Fields and Parent/Child | In Progress | 100% (human verify pending) |
+| 13 | Item Form — Missing Fields and Parent/Child | Completed | 100% |
 | 14 | Item Form — Full Attachment Management and Receipt OCR | Pending | 0% |
 | 15 | Items List — Table View and Import/Export | Pending | 0% |
 | 16 | Maintenance — CRUD and Global Screen | Pending | 0% |
@@ -74,9 +80,13 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - Fresh planning state was generated from `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`.
 - App source code was not modified during reinitialization.
 
+## Last Session
+
+Phase 13 completed 2026-05-15. 9 code review fixes applied (CR-01–CR-04, WR-01–WR-07). 18/18 must-haves verified. 5 human UAT items pending device testing.
+
 ## Next Command
 
-`$gsd-execute-phase 2`
+`/gsd-autonomous --from 14`
 
 ## Preplanned Phase 03
 
