@@ -203,11 +203,11 @@ class ItemsRepository {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         '/api/v1/items/$itemId/activity',
-        queryParameters: {
+        queryParameters: <String, dynamic>{
           'page': page,
           'pageSize': pageSize,
-          if (eventType != null) 'eventType': eventType,
-        },
+          'eventType': eventType,
+        }..removeWhere((_, v) => v == null),
       ),
     );
     return ActivityLogPage.fromJson(response.data ?? const {});
