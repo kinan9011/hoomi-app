@@ -149,6 +149,115 @@ class ItemsRepository {
     );
   }
 
+  // Phase 11: Lending
+
+  Future<List<LendingRecord>> fetchLendingRecords(String itemId) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/lending'),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(LendingRecord.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<LendingRecord> createLendingRecord(
+    String itemId,
+    LendingRecordCreate request,
+  ) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/items/$itemId/lending',
+        data: request.toJson(),
+      ),
+    );
+    return LendingRecord.fromJson(response.data ?? const {});
+  }
+
+  Future<LendingRecord> markLendingReturned(
+    String recordId,
+    LendingReturnBody body,
+  ) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        '/api/v1/lending/$recordId/return',
+        data: body.toJson(),
+      ),
+    );
+    return LendingRecord.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteLendingRecord(String recordId) async {
+    await _guard(() => _dio.delete<void>('/api/v1/lending/$recordId'));
+  }
+
+  // Phase 11: Activity
+
+  Future<ActivityLogPage> fetchActivity(
+    String itemId, {
+    int page = 1,
+    int pageSize = 25,
+    String? eventType,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/v1/items/$itemId/activity',
+        queryParameters: {
+          'page': page,
+          'pageSize': pageSize,
+          if (eventType != null) 'eventType': eventType,
+        },
+      ),
+    );
+    return ActivityLogPage.fromJson(response.data ?? const {});
+  }
+
+  // Phase 11: Condition History
+
+  Future<List<ConditionEntry>> fetchConditionEntries(String itemId) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/condition-entries'),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(ConditionEntry.fromJson)
+        .toList(growable: false);
+  }
+
+  // Phase 11: Maintenance CRUD
+
+  Future<MaintenanceEntrySummary> createMaintenanceEntry(
+    String itemId,
+    MaintenanceEntryCreate request,
+  ) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/items/$itemId/maintenance',
+        data: request.toJson(),
+      ),
+    );
+    return MaintenanceEntrySummary.fromJson(response.data ?? const {});
+  }
+
+  Future<MaintenanceEntrySummary> updateMaintenanceEntry(
+    String entryId,
+    MaintenanceEntryUpdate request,
+  ) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/maintenance/$entryId',
+        data: request.toJson(),
+      ),
+    );
+    return MaintenanceEntrySummary.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteMaintenanceEntry(String entryId) async {
+    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId'));
+  }
+
   Future<Response<List<int>>> downloadAttachment(
     String itemId,
     String attachmentId,
