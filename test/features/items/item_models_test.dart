@@ -326,4 +326,75 @@ void main() {
       expect(draft.bytes, [1, 2, 3]);
     });
   });
+
+  group('LendingRecord', () {
+    test('isReturned is false when returnedDate is null', () {
+      final record = LendingRecord.fromJson({
+        'id': 'record-1',
+        'itemId': 'item-1',
+        'borrowerName': 'Alice',
+        'createdAt': '2024-01-01T00:00:00Z',
+      });
+      expect(record.isReturned, isFalse);
+    });
+
+    test('isReturned is true when returnedDate is non-null', () {
+      final record = LendingRecord.fromJson({
+        'id': 'record-1',
+        'itemId': 'item-1',
+        'borrowerName': 'Alice',
+        'returnedDate': '2024-01-15T10:00:00Z',
+        'createdAt': '2024-01-01T00:00:00Z',
+      });
+      expect(record.isReturned, isTrue);
+    });
+  });
+
+  group('ConditionEntry', () {
+    test('fromJson with snake_case keys sets itemId and createdAt', () {
+      final entry = ConditionEntry.fromJson({
+        'id': 'x',
+        'item_id': 'y',
+        'condition': 'good',
+        'created_at': '2024-01-01T00:00:00Z',
+      });
+      expect(entry.itemId, 'y');
+      expect(entry.createdAt, isNotNull);
+    });
+
+    test('fromJson with camelCase itemId (wrong key) returns itemId null', () {
+      final entry = ConditionEntry.fromJson({
+        'id': 'x',
+        'itemId': 'y',
+        'condition': 'good',
+      });
+      expect(entry.itemId, isNull);
+    });
+  });
+
+  group('ActivityLogPage', () {
+    test('fromJson with empty items, page, pageSize, total succeeds', () {
+      final page = ActivityLogPage.fromJson({
+        'items': <dynamic>[],
+        'page': 1,
+        'pageSize': 25,
+        'total': 0,
+      });
+      expect(page.page, 1);
+      expect(page.pageSize, 25);
+      expect(page.total, 0);
+      expect(page.items, isEmpty);
+    });
+  });
+
+  group('MaintenanceEntryCreate', () {
+    test('toJson with name only produces no null-value keys', () {
+      final request = const MaintenanceEntryCreate(name: 'Test');
+      final json = request.toJson();
+      expect(json['name'], 'Test');
+      expect(json.containsKey('scheduledDate'), isFalse);
+      expect(json.containsKey('completedDate'), isFalse);
+      expect(json.containsKey('description'), isFalse);
+    });
+  });
 }
