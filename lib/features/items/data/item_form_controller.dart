@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/item_models.dart';
@@ -132,6 +133,7 @@ class ItemFormState {
     required this.soldPriceText,
     this.soldDate,
     required this.soldNotes,
+    this.conflictItemId,
   });
 
   ItemFormState.initial(this.args)
@@ -178,7 +180,8 @@ class ItemFormState {
       soldTo = '',
       soldPriceText = '',
       soldDate = null,
-      soldNotes = '';
+      soldNotes = '',
+      conflictItemId = null;
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -225,6 +228,7 @@ class ItemFormState {
   final String soldPriceText;
   final DateTime? soldDate;
   final String soldNotes;
+  final String? conflictItemId;
 
   bool get isCreateMode => args.mode == ItemFormMode.create;
   bool get isEditMode => args.mode == ItemFormMode.edit;
@@ -283,6 +287,8 @@ class ItemFormState {
     DateTime? soldDate,
     bool setSoldDate = false,
     String? soldNotes,
+    String? conflictItemId,
+    bool clearConflictItemId = false,
   }) {
     return ItemFormState(
       args: args,
@@ -342,6 +348,7 @@ class ItemFormState {
       soldPriceText: soldPriceText ?? this.soldPriceText,
       soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
       soldNotes: soldNotes ?? this.soldNotes,
+      conflictItemId: clearConflictItemId ? null : (conflictItemId ?? this.conflictItemId),
     );
   }
 }
@@ -479,6 +486,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         clearValue: valueText != null,
       ),
       clearError: true,
+      clearConflictItemId: true,
       hasPartialMediaFailure: false,
       failedMedia: const <ItemMediaUploadDraft>[],
     );
@@ -518,6 +526,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       validationErrors: const ItemFormValidationErrors(),
       clearError: true,
       clearSavedItemId: true,
+      clearConflictItemId: true,
       hasPartialMediaFailure: false,
       failedMedia: const <ItemMediaUploadDraft>[],
     );
@@ -532,7 +541,19 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         savedItemId: savedItemId,
       );
     } catch (error) {
-      state = state.copyWith(status: ItemFormStatus.failure, error: error);
+      String? conflictId;
+      if (error is DioException && error.response?.statusCode == 409) {
+        conflictId =
+            (error.response?.data as Map<String, dynamic>?)?['itemId']
+                as String?;
+        conflictId ??=
+            (error.response?.data as Map<String, dynamic>?)?['id'] as String?;
+      }
+      state = state.copyWith(
+        status: ItemFormStatus.failure,
+        error: error,
+        conflictItemId: conflictId,
+      );
     }
   }
 
