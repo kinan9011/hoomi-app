@@ -20,11 +20,11 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 12 — Item Detail — Actions, Sold Details, Attachments
+**Current focus:** Phase 13 — Item Form — Missing Fields and Parent/Child
 
-## Current Phase: 02 - Networking and Authentication
+## Current Phase: 13 - Item Form — Missing Fields and Parent/Child
 
-- **Status:** Phase 12 complete
+- **Status:** In Progress
 - **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
 - **Requirement Coverage:** AUTH-01 to AUTH-08
 - **Context:** `.planning/phases/02-networking-and-authentication/02-CONTEXT.md`
@@ -47,7 +47,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 09 | Payments and Subscriptions | Completed | 100% |
 | 10 | Scanner and Barcode | Planned ahead | 0% |
 | 11 | Item Detail — Tabs, Lending, Activity, Condition History | Completed | 100% |
-| 12 | Item Detail — Actions, Sold Details, Attachments | Pending | 0% |
+| 12 | Item Detail — Actions, Sold Details, Attachments | Completed | 100% |
 | 13 | Item Form — Missing Fields and Parent/Child | Pending | 0% |
 | 14 | Item Form — Full Attachment Management and Receipt OCR | Pending | 0% |
 | 15 | Items List — Table View and Import/Export | Pending | 0% |
@@ -88,6 +88,14 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Research:** `.planning/phases/03-adaptive-shell-and-navigation/03-RESEARCH.md`
 - **Validation:** `.planning/phases/03-adaptive-shell-and-navigation/03-VALIDATION.md`
 - **Plans:** 5
+
+## Completed Phase 12
+
+- **Status:** Execution complete (2026-05-14) — all 6 plans executed.
+- **Goal:** AppBar actions (duplicate, sub-item, template), eye toggle (show/hide empty fields), sold details section, categorized attachments, DuplicateItemDialog, PhotoCardWithStar widget.
+- **Requirement Coverage:** D-01 to D-08 (CONTEXT.md decisions)
+- **Plans:** 6/6 complete
+- **SUMMARY files:** `12-01-SUMMARY.md` through `12-06-SUMMARY.md`
 
 ## Last Session
 
