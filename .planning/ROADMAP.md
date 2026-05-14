@@ -373,6 +373,18 @@ Plans:
 
 **Depends on:** Phase 7
 
+**Plans:** 4 plans
+
+**Wave 1** *(can run in parallel)*
+- [ ] 13-01-PLAN.md — Extend ItemFormState + ItemFormArgs with missing fields; add all Phase 13 ARB strings
+- [ ] 13-02-PLAN.md — ItemFormFields: assetId field, condition SegmentedButton, ItemParentPicker, locked banner, sync toggle
+
+**Wave 2** *(blocked on Wave 1)*
+- [ ] 13-03-PLAN.md — ItemFormAdvancedSections: Status section, date pickers, Sold Details, ItemCustomFieldsEditor
+
+**Wave 3** *(blocked on Waves 1 and 2)*
+- [ ] 13-04-PLAN.md — Wire all new fields in ItemFormScreen; 409 conflict handling and snackbar
+
 ## Phase 14: Item Form — Full Attachment Management and Receipt OCR
 
 **Goal:** Replace the basic photo-only attachment flow with full per-category file management and OCR auto-fill.
