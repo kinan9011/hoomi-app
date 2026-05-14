@@ -1655,70 +1655,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get conditionHistoryReloadAction => 'إعادة تحميل سجل الحالة';
 
   @override
-  String get itemActionsTooltip => 'إجراءات العنصر';
-
-  @override
-  String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
-
-  @override
-  String get showAllFieldsTooltip => 'عرض جميع الحقول';
-
-  @override
-  String get duplicateItemMenuLabel => 'تكرار العنصر';
-
-  @override
-  String get createSubItemMenuLabel => 'إنشاء عنصر فرعي';
-
-  @override
-  String get saveAsTemplateMenuLabel => 'حفظ كقالب';
-
-  @override
-  String get duplicateItemDialogTitle => 'تكرار العنصر';
-
-  @override
-  String get duplicateItemDialogBody => 'اختر ما تريد نسخه إلى العنصر الجديد.';
-
-  @override
-  String get duplicateItemCopyMaintenance => 'نسخ سجلات الصيانة';
-
-  @override
-  String get duplicateItemCopyAttachments => 'نسخ المرفقات';
-
-  @override
-  String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
-
-  @override
-  String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
-
-  @override
-  String get duplicateItemConfirm => 'تكرار العنصر';
-
-  @override
-  String get duplicateItemSuccess => 'تم تكرار العنصر.';
-
-  @override
-  String get duplicateItemError =>
-      'تعذر على هومي تكرار هذا العنصر. حاول مرة أخرى.';
-
-  @override
-  String get duplicateItemRetry => 'إعادة المحاولة';
-
-  @override
-  String subItemParentBanner(String parentItemName) {
-    return 'عنصر فرعي من: $parentItemName';
-  }
-
-  @override
-  String get saveAsTemplateSuccess => 'تم حفظ القالب.';
-
-  @override
-  String get saveAsTemplateError =>
-      'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
-
-  @override
-  String get saveAsTemplateRetry => 'إعادة المحاولة';
-
-  @override
   String get soldDetailsSection => 'تفاصيل البيع';
 
   @override
@@ -1756,22 +1692,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attachmentSectionOther => 'أخرى';
-
-  @override
-  String get setPrimaryPhotoTooltip => 'تعيين كصورة رئيسية';
-
-  @override
-  String get primaryPhotoTooltip => 'الصورة الرئيسية';
-
-  @override
-  String get primaryPhotoAlreadySet => 'تم تعيينها كصورة رئيسية بالفعل.';
-
-  @override
-  String get setPrimaryPhotoError =>
-      'تعذر على هومي تعيين الصورة الرئيسية. حاول مرة أخرى.';
-
-  @override
-  String get setPrimaryPhotoRetry => 'إعادة المحاولة';
 
   @override
   String get nullFieldPlaceholder => '—';

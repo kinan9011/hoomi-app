@@ -3050,238 +3050,46 @@ abstract class AppLocalizations {
   /// **'Reload Condition History'**
   String get conditionHistoryReloadAction;
 
-  /// No description provided for @itemActionsTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Item actions'**
-  String get itemActionsTooltip;
-
-  /// No description provided for @hideEmptyFieldsTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide empty fields'**
-  String get hideEmptyFieldsTooltip;
-
-  /// No description provided for @showAllFieldsTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all fields'**
-  String get showAllFieldsTooltip;
-
-  /// No description provided for @duplicateItemMenuLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate Item'**
-  String get duplicateItemMenuLabel;
-
-  /// No description provided for @createSubItemMenuLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Sub-Item'**
-  String get createSubItemMenuLabel;
-
-  /// No description provided for @saveAsTemplateMenuLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Save as Template'**
-  String get saveAsTemplateMenuLabel;
-
-  /// No description provided for @duplicateItemDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate Item'**
-  String get duplicateItemDialogTitle;
-
-  /// No description provided for @duplicateItemDialogBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what to copy to the new item.'**
-  String get duplicateItemDialogBody;
-
-  /// No description provided for @duplicateItemCopyMaintenance.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy maintenance records'**
-  String get duplicateItemCopyMaintenance;
-
-  /// No description provided for @duplicateItemCopyAttachments.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy attachments'**
-  String get duplicateItemCopyAttachments;
-
-  /// No description provided for @duplicateItemCopyCustomFields.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy custom fields'**
-  String get duplicateItemCopyCustomFields;
-
-  /// No description provided for @duplicateItemKeepOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep Original'**
-  String get duplicateItemKeepOriginal;
-
-  /// No description provided for @duplicateItemConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate Item'**
-  String get duplicateItemConfirm;
-
-  /// No description provided for @duplicateItemSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Item duplicated.'**
-  String get duplicateItemSuccess;
-
-  /// No description provided for @duplicateItemError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not duplicate this item. Try again.'**
-  String get duplicateItemError;
-
-  /// No description provided for @duplicateItemRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get duplicateItemRetry;
-
-  /// No description provided for @subItemParentBanner.
-  ///
-  /// In en, this message translates to:
-  /// **'Sub-item of: {parentItemName}'**
-  String subItemParentBanner(String parentItemName);
-
-  /// No description provided for @saveAsTemplateSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Template saved.'**
-  String get saveAsTemplateSuccess;
-
-  /// No description provided for @saveAsTemplateError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not save this template. Try again.'**
-  String get saveAsTemplateError;
-
-  /// No description provided for @saveAsTemplateRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get saveAsTemplateRetry;
-
   /// No description provided for @soldDetailsSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Sold Details'**
   String get soldDetailsSection;
 
   /// No description provided for @soldDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sold Date'**
   String get soldDateLabel;
 
   /// No description provided for @soldToLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sold To'**
   String get soldToLabel;
 
   /// No description provided for @soldPriceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sold Price'**
   String get soldPriceLabel;
 
   /// No description provided for @soldNotesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Sold Notes'**
   String get soldNotesLabel;
 
   /// No description provided for @purchaseDateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Purchase Date'**
   String get purchaseDateLabel;
 
   /// No description provided for @insuranceCoverageStartLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Coverage Start'**
   String get insuranceCoverageStartLabel;
 
   /// No description provided for @insuranceCoverageEndLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Coverage End'**
   String get insuranceCoverageEndLabel;
 
   /// No description provided for @attachmentSectionPhotos.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos'**
   String get attachmentSectionPhotos;
 
   /// No description provided for @attachmentSectionWarranty.
-  ///
-  /// In en, this message translates to:
-  /// **'Warranty'**
   String get attachmentSectionWarranty;
 
   /// No description provided for @attachmentSectionManuals.
-  ///
-  /// In en, this message translates to:
-  /// **'Manuals'**
   String get attachmentSectionManuals;
 
   /// No description provided for @attachmentSectionReceipts.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipts'**
   String get attachmentSectionReceipts;
 
   /// No description provided for @attachmentSectionOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
   String get attachmentSectionOther;
 
-  /// No description provided for @setPrimaryPhotoTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Set as primary photo'**
-  String get setPrimaryPhotoTooltip;
-
-  /// No description provided for @primaryPhotoTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Primary photo'**
-  String get primaryPhotoTooltip;
-
-  /// No description provided for @primaryPhotoAlreadySet.
-  ///
-  /// In en, this message translates to:
-  /// **'Already set as primary photo.'**
-  String get primaryPhotoAlreadySet;
-
-  /// No description provided for @setPrimaryPhotoError.
-  ///
-  /// In en, this message translates to:
-  /// **'Hoomi could not set primary photo. Try again.'**
-  String get setPrimaryPhotoError;
-
-  /// No description provided for @setPrimaryPhotoRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get setPrimaryPhotoRetry;
-
   /// No description provided for @nullFieldPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
   String get nullFieldPlaceholder;
 }
 

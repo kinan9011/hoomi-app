@@ -692,33 +692,6 @@
   "conditionHistoryLoadError": "Hoomi could not load condition history. Check the connection and try again.",
   "conditionHistoryReloadAction": "Reload Condition History",
 
-  "itemActionsTooltip": "Item actions",
-  "hideEmptyFieldsTooltip": "Hide empty fields",
-  "showAllFieldsTooltip": "Show all fields",
-  "duplicateItemMenuLabel": "Duplicate Item",
-  "createSubItemMenuLabel": "Create Sub-Item",
-  "saveAsTemplateMenuLabel": "Save as Template",
-  "duplicateItemDialogTitle": "Duplicate Item",
-  "duplicateItemDialogBody": "Choose what to copy to the new item.",
-  "duplicateItemCopyMaintenance": "Copy maintenance records",
-  "duplicateItemCopyAttachments": "Copy attachments",
-  "duplicateItemCopyCustomFields": "Copy custom fields",
-  "duplicateItemKeepOriginal": "Keep Original",
-  "duplicateItemConfirm": "Duplicate Item",
-  "duplicateItemSuccess": "Item duplicated.",
-  "duplicateItemError": "Hoomi could not duplicate this item. Try again.",
-  "duplicateItemRetry": "Retry",
-  "subItemParentBanner": "Sub-item of: {parentItemName}",
-  "@subItemParentBanner": {
-    "placeholders": {
-      "parentItemName": {
-        "type": "String"
-      }
-    }
-  },
-  "saveAsTemplateSuccess": "Template saved.",
-  "saveAsTemplateError": "Hoomi could not save this template. Try again.",
-  "saveAsTemplateRetry": "Retry",
   "soldDetailsSection": "Sold Details",
   "soldDateLabel": "Sold Date",
   "soldToLabel": "Sold To",
@@ -732,10 +705,5 @@
   "attachmentSectionManuals": "Manuals",
   "attachmentSectionReceipts": "Receipts",
   "attachmentSectionOther": "Other",
-  "setPrimaryPhotoTooltip": "Set as primary photo",
-  "primaryPhotoTooltip": "Primary photo",
-  "primaryPhotoAlreadySet": "Already set as primary photo.",
-  "setPrimaryPhotoError": "Hoomi could not set primary photo. Try again.",
-  "setPrimaryPhotoRetry": "Retry",
   "nullFieldPlaceholder": "—"
 }
