@@ -81,6 +81,27 @@ class ItemsRepository {
     await _guard(() => _dio.delete<void>('/api/v1/items/$id'));
   }
 
+  // Phase 12: Actions
+
+  Future<ItemDetail> duplicateItem(String id, ItemDuplicateRequest request) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/items/$id/duplicate',
+        data: request.toJson(),
+      ),
+    );
+    return ItemDetail.fromJson(response.data ?? const {});
+  }
+
+  Future<void> saveAsTemplate(String itemId) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/templates',
+        data: {'itemId': itemId},
+      ),
+    );
+  }
+
   Future<List<ItemPathEntry>> fetchItemPath(String id) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>('/api/v1/items/$id/path'),
