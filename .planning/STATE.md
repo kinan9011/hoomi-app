@@ -48,7 +48,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 10 | Scanner and Barcode | Planned ahead | 0% |
 | 11 | Item Detail — Tabs, Lending, Activity, Condition History | Completed | 100% |
 | 12 | Item Detail — Actions, Sold Details, Attachments | Completed | 100% |
-| 13 | Item Form — Missing Fields and Parent/Child | In Progress | 75% |
+| 13 | Item Form — Missing Fields and Parent/Child | In Progress | 100% (human verify pending) |
 | 14 | Item Form — Full Attachment Management and Receipt OCR | Pending | 0% |
 | 15 | Items List — Table View and Import/Export | Pending | 0% |
 | 16 | Maintenance — CRUD and Global Screen | Pending | 0% |
@@ -99,7 +99,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Completed 13-03-PLAN.md (2026-05-14)
+- **Stopped at:** Completed 13-04-PLAN.md (2026-05-14); checkpoint:human-verify pending
 - **Resume file:** None
 
 ## Completed Phase 08
