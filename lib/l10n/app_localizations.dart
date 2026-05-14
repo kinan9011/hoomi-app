@@ -3241,6 +3241,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get saveAsTemplateRetry;
+
+  /// No description provided for @itemFormAssetIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset ID'**
+  String get itemFormAssetIdLabel;
+
+  /// No description provided for @itemFormAssetIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. SN-00123'**
+  String get itemFormAssetIdHint;
+
+  /// No description provided for @itemConditionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get itemConditionNew;
+
+  /// No description provided for @itemConditionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get itemConditionGood;
+
+  /// No description provided for @itemConditionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get itemConditionFair;
+
+  /// No description provided for @itemConditionPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get itemConditionPoor;
+
+  /// No description provided for @itemFormParentItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent Item'**
+  String get itemFormParentItemLabel;
+
+  /// No description provided for @itemFormParentItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent item'**
+  String get itemFormParentItemHint;
+
+  /// No description provided for @itemFormParentItemClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove parent'**
+  String get itemFormParentItemClearTooltip;
+
+  /// No description provided for @itemFormSyncChildLocationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync child item locations'**
+  String get itemFormSyncChildLocationsLabel;
+
+  /// No description provided for @itemFormSyncChildLocationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update child items when this item\'s location changes'**
+  String get itemFormSyncChildLocationsSubtitle;
+
+  /// No description provided for @itemFormSelectParentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Parent Item'**
+  String get itemFormSelectParentTitle;
+
+  /// No description provided for @itemFormParentSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items…'**
+  String get itemFormParentSearchHint;
+
+  /// No description provided for @itemFormParentSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found.'**
+  String get itemFormParentSearchEmpty;
+
+  /// No description provided for @itemFormParentSearchEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get itemFormParentSearchEmptyBody;
+
+  /// No description provided for @itemFormLockedParentBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-item of: {parentItemName}'**
+  String itemFormLockedParentBanner(String parentItemName);
 }
 
 class _AppLocalizationsDelegate

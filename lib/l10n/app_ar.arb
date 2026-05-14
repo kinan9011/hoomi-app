@@ -722,5 +722,29 @@
   "saveAsTemplateMenuLabel": "حفظ كقالب",
   "saveAsTemplateSuccess": "تم حفظ القالب.",
   "saveAsTemplateError": "تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.",
-  "saveAsTemplateRetry": "إعادة المحاولة"
+  "saveAsTemplateRetry": "إعادة المحاولة",
+
+  "itemFormAssetIdLabel": "معرف الأصل",
+  "itemFormAssetIdHint": "مثال: SN-00123",
+  "itemConditionNew": "جديد",
+  "itemConditionGood": "جيد",
+  "itemConditionFair": "مقبول",
+  "itemConditionPoor": "رديء",
+  "itemFormParentItemLabel": "العنصر الأب",
+  "itemFormParentItemHint": "لا يوجد عنصر أب",
+  "itemFormParentItemClearTooltip": "إزالة العنصر الأب",
+  "itemFormSyncChildLocationsLabel": "مزامنة مواقع العناصر الفرعية",
+  "itemFormSyncChildLocationsSubtitle": "تحديث العناصر الفرعية عند تغيير موقع هذا العنصر",
+  "itemFormSelectParentTitle": "اختر العنصر الأب",
+  "itemFormParentSearchHint": "ابحث عن عناصر…",
+  "itemFormParentSearchEmpty": "لم يتم العثور على عناصر.",
+  "itemFormParentSearchEmptyBody": "جرب مصطلح بحث مختلف.",
+  "itemFormLockedParentBanner": "عنصر فرعي من: {parentItemName}",
+  "@itemFormLockedParentBanner": {
+    "placeholders": {
+      "parentItemName": {
+        "type": "String"
+      }
+    }
+  }
 }

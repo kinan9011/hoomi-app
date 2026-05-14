@@ -1750,4 +1750,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveAsTemplateRetry => 'إعادة المحاولة';
+
+  @override
+  String get itemFormAssetIdLabel => 'معرف الأصل';
+
+  @override
+  String get itemFormAssetIdHint => 'مثال: SN-00123';
+
+  @override
+  String get itemConditionNew => 'جديد';
+
+  @override
+  String get itemConditionGood => 'جيد';
+
+  @override
+  String get itemConditionFair => 'مقبول';
+
+  @override
+  String get itemConditionPoor => 'رديء';
+
+  @override
+  String get itemFormParentItemLabel => 'العنصر الأب';
+
+  @override
+  String get itemFormParentItemHint => 'لا يوجد عنصر أب';
+
+  @override
+  String get itemFormParentItemClearTooltip => 'إزالة العنصر الأب';
+
+  @override
+  String get itemFormSyncChildLocationsLabel => 'مزامنة مواقع العناصر الفرعية';
+
+  @override
+  String get itemFormSyncChildLocationsSubtitle =>
+      'تحديث العناصر الفرعية عند تغيير موقع هذا العنصر';
+
+  @override
+  String get itemFormSelectParentTitle => 'اختر العنصر الأب';
+
+  @override
+  String get itemFormParentSearchHint => 'ابحث عن عناصر…';
+
+  @override
+  String get itemFormParentSearchEmpty => 'لم يتم العثور على عناصر.';
+
+  @override
+  String get itemFormParentSearchEmptyBody => 'جرب مصطلح بحث مختلف.';
+
+  @override
+  String itemFormLockedParentBanner(String parentItemName) {
+    return 'عنصر فرعي من: $parentItemName';
+  }
 }

@@ -1746,4 +1746,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveAsTemplateRetry => 'Retry';
+
+  @override
+  String get itemFormAssetIdLabel => 'Asset ID';
+
+  @override
+  String get itemFormAssetIdHint => 'e.g. SN-00123';
+
+  @override
+  String get itemConditionNew => 'New';
+
+  @override
+  String get itemConditionGood => 'Good';
+
+  @override
+  String get itemConditionFair => 'Fair';
+
+  @override
+  String get itemConditionPoor => 'Poor';
+
+  @override
+  String get itemFormParentItemLabel => 'Parent Item';
+
+  @override
+  String get itemFormParentItemHint => 'No parent item';
+
+  @override
+  String get itemFormParentItemClearTooltip => 'Remove parent';
+
+  @override
+  String get itemFormSyncChildLocationsLabel => 'Sync child item locations';
+
+  @override
+  String get itemFormSyncChildLocationsSubtitle =>
+      'Update child items when this item\'s location changes';
+
+  @override
+  String get itemFormSelectParentTitle => 'Select Parent Item';
+
+  @override
+  String get itemFormParentSearchHint => 'Search items…';
+
+  @override
+  String get itemFormParentSearchEmpty => 'No items found.';
+
+  @override
+  String get itemFormParentSearchEmptyBody => 'Try a different search term.';
+
+  @override
+  String itemFormLockedParentBanner(String parentItemName) {
+    return 'Sub-item of: $parentItemName';
+  }
 }
