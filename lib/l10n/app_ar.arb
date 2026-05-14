@@ -481,5 +481,11 @@
   "appVersionLabel": "الإصدار",
   "openSourceLicensesLabel": "تراخيص المصدر المفتوح",
   "privacyPolicyLabel": "سياسة الخصوصية",
-  "termsOfServiceLabel": "شروط الخدمة"
+  "termsOfServiceLabel": "شروط الخدمة",
+
+  "tabDetails": "التفاصيل",
+  "tabMaintenance": "الصيانة",
+  "tabLending": "الإعارة",
+  "tabActivity": "النشاط",
+  "tabConditionHistory": "سجل الحالة"
 }

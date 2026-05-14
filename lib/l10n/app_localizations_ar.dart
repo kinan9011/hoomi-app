@@ -1151,4 +1151,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsOfServiceLabel => 'شروط الخدمة';
+
+  @override
+  String get tabDetails => 'التفاصيل';
+
+  @override
+  String get tabMaintenance => 'الصيانة';
+
+  @override
+  String get tabLending => 'الإعارة';
+
+  @override
+  String get tabActivity => 'النشاط';
+
+  @override
+  String get tabConditionHistory => 'سجل الحالة';
 }

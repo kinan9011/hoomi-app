@@ -1140,4 +1140,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfServiceLabel => 'Terms of Service';
+
+  @override
+  String get tabDetails => 'Details';
+
+  @override
+  String get tabMaintenance => 'Maintenance';
+
+  @override
+  String get tabLending => 'Lending';
+
+  @override
+  String get tabActivity => 'Activity';
+
+  @override
+  String get tabConditionHistory => 'Condition History';
 }

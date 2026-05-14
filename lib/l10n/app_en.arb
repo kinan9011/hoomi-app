@@ -484,5 +484,11 @@
   "appVersionLabel": "Version",
   "openSourceLicensesLabel": "Open Source Licenses",
   "privacyPolicyLabel": "Privacy Policy",
-  "termsOfServiceLabel": "Terms of Service"
+  "termsOfServiceLabel": "Terms of Service",
+
+  "tabDetails": "Details",
+  "tabMaintenance": "Maintenance",
+  "tabLending": "Lending",
+  "tabActivity": "Activity",
+  "tabConditionHistory": "Condition History"
 }

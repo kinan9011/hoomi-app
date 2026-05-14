@@ -2113,6 +2113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Service'**
   String get termsOfServiceLabel;
+
+  /// No description provided for @tabDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tabDetails;
+
+  /// No description provided for @tabMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get tabMaintenance;
+
+  /// No description provided for @tabLending.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending'**
+  String get tabLending;
+
+  /// No description provided for @tabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get tabActivity;
+
+  /// No description provided for @tabConditionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition History'**
+  String get tabConditionHistory;
 }
 
 class _AppLocalizationsDelegate
