@@ -16,7 +16,6 @@ class ItemDetailState {
     required this.status,
     this.detail,
     required this.path,
-    required this.maintenance,
     required this.isRefreshing,
     this.error,
     required this.deleteStatus,
@@ -30,7 +29,6 @@ class ItemDetailState {
       status = ItemDetailStatus.initial,
       detail = null,
       path = const <ItemPathEntry>[],
-      maintenance = const <MaintenanceEntrySummary>[],
       isRefreshing = false,
       error = null,
       deleteStatus = ItemDeleteStatus.idle,
@@ -42,7 +40,6 @@ class ItemDetailState {
   final ItemDetailStatus status;
   final ItemDetail? detail;
   final List<ItemPathEntry> path;
-  final List<MaintenanceEntrySummary> maintenance;
   final bool isRefreshing;
   final Object? error;
   final ItemDeleteStatus deleteStatus;
@@ -57,7 +54,6 @@ class ItemDetailState {
     ItemDetail? detail,
     bool clearDetail = false,
     List<ItemPathEntry>? path,
-    List<MaintenanceEntrySummary>? maintenance,
     bool? isRefreshing,
     Object? error,
     bool clearError = false,
@@ -73,7 +69,6 @@ class ItemDetailState {
       status: status ?? this.status,
       detail: clearDetail ? null : (detail ?? this.detail),
       path: path ?? this.path,
-      maintenance: maintenance ?? this.maintenance,
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       deleteStatus: deleteStatus ?? this.deleteStatus,
@@ -182,13 +177,11 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     try {
       final detail = await _repository.fetchItem(state.itemId);
       final path = await _repository.fetchItemPath(state.itemId);
-      final maintenance = await _repository.fetchItemMaintenance(state.itemId);
 
       state = state.copyWith(
         status: ItemDetailStatus.loaded,
         detail: detail,
         path: path,
-        maintenance: maintenance,
         isRefreshing: false,
         clearError: true,
       );
@@ -198,9 +191,6 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
           status: ItemDetailStatus.notFound,
           clearDetail: !refreshing,
           path: refreshing ? state.path : const <ItemPathEntry>[],
-          maintenance: refreshing
-              ? state.maintenance
-              : const <MaintenanceEntrySummary>[],
           error: error,
           isRefreshing: false,
         );
