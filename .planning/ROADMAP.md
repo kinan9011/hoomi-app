@@ -6,7 +6,7 @@
 
 ## Milestone v1.0
 
-Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
+Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves (A–F). Wave A (12–15): item screen parity. Wave B (16–19): new standalone pages. Wave C (20–21): analytics and reports. Wave D (22–25): profile and settings parity. Wave E (26–28): admin panel. Wave F (29–31): cross-cutting features and polish.
 
 ## Phase 1: Project Setup and Design System
 
@@ -332,6 +332,343 @@ Plans:
 
 **Depends on:** Phase 7
 
+---
+
+## Wave A — Item Screens Parity (Phases 12–15)
+
+*Prerequisite: Phases 2–7 complete*
+
+## Phase 12: Item Detail — Actions, Sold Details, Attachments
+
+**Goal:** Extend the item detail screen with contextual action buttons and missing data fields for full web parity.
+
+**Features:**
+- **Duplicate item** action with options dialog (copy maintenance, attachments, custom fields) — `POST /items/{id}/duplicate`
+- **Create sub-item** action: navigate to form with parentId pre-filled
+- **Save as template** action — `POST /templates`
+- **Sold details section:** soldTo, soldPrice, soldDate, soldNotes display
+- **Insurance dates** display (startDate, endDate)
+- **Purchase date** display (purchaseTime)
+- **Attachment categorization:** Group by type (photo, warranty, manual, receipt, attachment) with section headers
+- **Primary photo** flag: star icon, tap to set — `PUT /items/{id}/attachments/{aid}`
+- **Show/hide empty fields** toggle (local preference)
+
+**Depends on:** Phases 7 and 11
+
+## Phase 13: Item Form — Missing Fields and Parent/Child
+
+**Goal:** Fill all gaps in the create/edit item form to match the web frontend's field set.
+
+**Features:**
+- **Parent item selector:** Search picker for sub-item relationship (parentId)
+- **Sync child items locations** toggle
+- **Condition dropdown:** Replace free text with New/Good/Fair/Poor segmented button
+- **Archived** checkbox toggle
+- **Asset ID** editable field
+- **Purchase date** picker (purchaseTime)
+- **Sold details section:** soldTo, soldPrice, soldDate, soldNotes editable fields
+- **Insurance start/end dates** pickers
+- **Custom fields editing:** Add/remove/edit key-value pairs with type selector — replace "coming soon" stub
+- **Duplicate warning** on 409 conflict response
+
+**Depends on:** Phase 7
+
+## Phase 14: Item Form — Full Attachment Management and Receipt OCR
+
+**Goal:** Replace the basic photo-only attachment flow with full per-category file management and OCR auto-fill.
+
+**Features:**
+- **Attachment category picker** per upload: photo, warranty, manual, attachment, receipt
+- **Camera capture** per category (not just photos)
+- **Attachment list per category** with delete and edit title
+- **Receipt OCR:** Upload receipt → `POST /ocr/receipt` → auto-fill purchase price, vendor, date
+- **Drag-and-drop reorder** on desktop
+- New models: `OcrReceiptResult`
+
+**Depends on:** Phases 7 and 13
+
+## Phase 15: Items List — Table View and Import/Export
+
+**Goal:** Add table view mode and CSV import/export to the items list screen.
+
+**Features:**
+- **Table view toggle:** Card grid ↔ DataTable with sortable columns
+- **CSV import:** File picker → `POST /items/import` (multipart)
+- **CSV export:** `GET /items/export` → share file
+- **Search tips:** Info icon with syntax help
+- **Asset ID search:** Detect `#` prefix, route to asset lookup
+- View preference persistence
+
+**Depends on:** Phase 5
+
+---
+
+## Wave B — New Standalone Pages (Phases 16–19)
+
+*Prerequisite: Wave A core complete*
+
+## Phase 16: Maintenance — CRUD and Global Screen
+
+**Goal:** Add a global maintenance screen to the app navigation and ensure full maintenance CRUD is reachable outside item detail.
+
+**Features:**
+- Global maintenance screen: `GET /maintenance?status=scheduled|completed`
+- Filter by status tabs (Scheduled / Completed)
+- Link to parent item from each entry
+- Route: add `/maintenance` to router and module drawer
+- Models: `MaintenanceEntryCreate`, `MaintenanceEntryUpdate`
+
+**Depends on:** Phase 11
+
+## Phase 17: Locations — Enhancements and Floor Plans
+
+**Goal:** Add missing location tree controls and a floor plan editor with marker placement.
+
+**Features:**
+- **Expand all / Collapse all** buttons
+- **Show items** under locations toggle (withItems=true API param already supported)
+- **Location description** in form and display
+- **Floor plan editor:**
+  - Upload image → `POST /locations/{id}/floor-plan`
+  - Display plan from `GET /locations/{id}/floor-plan`
+  - Place/manage markers (items) → `PUT /locations/{id}/floor-plan/markers`
+  - Delete plan → `DELETE /locations/{id}/floor-plan`
+- Models: `FloorPlan`, `FloorPlanMarker`
+
+**Depends on:** Phase 6
+
+## Phase 18: Templates Screen
+
+**Goal:** Add a standalone templates screen for creating and reusing item templates.
+
+**Features:**
+- Template list grid: `GET /templates`
+- Create template form: `POST /templates`
+- Edit template: `PUT /templates/{id}`
+- Delete template: `DELETE /templates/{id}`
+- Duplicate template
+- Create item from template: `POST /templates/{id}/create-item` with location picker
+- Route: add `/templates` to router and module drawer
+- Models: `ItemTemplateSummary`, `ItemTemplateOut`, `ItemTemplateCreate`
+
+**Depends on:** Phases 7 and 13
+
+## Phase 19: Calendar Screen
+
+**Goal:** Add a calendar view showing maintenance events by date.
+
+**Features:**
+- Calendar widget (add `table_calendar` package)
+- Display maintenance events on dates
+- Tap event → navigate to item detail maintenance tab
+- Month/week navigation toggle
+- Color-code by status (scheduled vs completed)
+- Route: add `/calendar` to router and module drawer
+
+**Depends on:** Phase 16
+
+---
+
+## Wave C — Analytics and Reports (Phases 20–21)
+
+*Prerequisite: Phase 4 complete (analytics); Phase 10 complete (reports QR patterns)*
+
+## Phase 20: Analytics Screen
+
+**Goal:** Replace the analytics placeholder with real charts using the existing fl_chart dependency.
+
+**Features:**
+- **Value by Category** pie/donut chart — `GET /groups/statistics/tags`
+- **Value by Location** pie/donut chart — `GET /groups/statistics/locations`
+- **Most expensive items** list — `GET /groups/statistics/most-expensive`
+- **Warranty expiring** list — `GET /groups/statistics/warranty-expiring`
+- **Lent items** count — `GET /lending/active-count`
+- **Maintenance costs** chart — `GET /groups/statistics/maintenance-costs`
+- **Total value over time** line chart — `GET /groups/statistics/purchase-price`
+- New: `analytics_repository.dart`, `analytics_controller.dart`
+
+**Depends on:** Phase 4
+
+## Phase 21: Reports Screen
+
+**Goal:** Add a reports screen for generating insurance reports, label sheets, and bill of materials.
+
+**Features:**
+- **Insurance report:** Filter form (location, tag, insured only) → table preview → PDF download — `GET /reporting/insurance`
+- **Label generator:** Asset range, skip labels, dimensions, padding, columns, bordered, location row → QR label sheets (client-side with `qr_flutter` + render to image)
+- **Bill of materials:** `GET /reporting/bill-of-materials`
+- Route: add `/reports` to router and module drawer
+- Download/share generated files
+
+**Depends on:** Phase 10
+
+---
+
+## Wave D — Profile and Settings Parity (Phases 22–25)
+
+*Prerequisite: Phase 8 complete*
+
+## Phase 22: Profile — Security and Account Management
+
+**Goal:** Add security sub-screen (2FA, WebAuthn, OIDC links) and delete account to the profile.
+
+**Features:**
+- **Delete account:** Danger zone with typed confirmation → `DELETE /users/self`
+- **Security sub-screen:**
+  - TOTP 2FA setup: `POST /users/self/totp/setup` → QR display → verify → enable
+  - TOTP disable: `DELETE /users/self/totp`
+  - 2FA status: `GET /users/self/2fa/status`
+  - Recovery codes: view + `POST /users/self/2fa/recovery-codes/regenerate`
+  - WebAuthn key management: register/remove hardware keys
+  - Linked accounts (OIDC): `GET/POST/DELETE /users/self/auth-links`
+- Route: add `/profile/security`
+- Models: `TotpSetupResponse`, `TwoFactorStatus`, `AuthLink`, `WebAuthnCredential`
+
+**Depends on:** Phase 8
+
+## Phase 23: Settings — Collection, Members, Invites
+
+**Goal:** Add collection configuration, member management, and invite management sub-screens to settings.
+
+**Features:**
+- **Collection settings:** Name, currency selector, warranty alert days → `PUT /groups`
+- **Members sub-screen:** List with search, role assignment, remove member — `GET/DELETE /groups/members`, `PUT /groups/members/{id}/role`
+- **Invites sub-screen:** Create invitation, list invites, copy link, delete — `POST/GET/DELETE /groups/invitations`
+- Routes: `/settings/collection`, `/settings/members`, `/settings/invites`
+- Models: `GroupMember`, `GroupInvitation`
+
+**Depends on:** Phase 8
+
+## Phase 24: Settings — Roles, Notifiers, Shared Links
+
+**Goal:** Add roles, webhook notifiers, and shared link management to settings.
+
+**Features:**
+- **Roles sub-screen:** CRUD roles with permission toggles — `GET/POST/PUT/DELETE /roles`, `GET /permissions`
+- **Notifiers sub-screen:** Webhook CRUD + test — `GET/POST/PUT/DELETE /notifiers`, `POST /notifiers/test`
+- **Shared links sub-screen:** Create share (location filter, expiry), list, copy, revoke — `POST/GET/DELETE /shares`
+- Routes: `/settings/roles`, `/settings/notifiers`, `/settings/shares`
+
+**Depends on:** Phase 23
+
+## Phase 25: Settings — Import/Export Tools and Subscription Management
+
+**Goal:** Add tools, backup, subscription management, and trash sub-screens to settings.
+
+**Features:**
+- **Tools sub-screen:**
+  - CSV import/export (reuses Phase 15 flows)
+  - Full backup export (module selection) → `POST /backups/export`
+  - Full backup import (strategy selection) → `POST /backups/import`
+  - Utility actions: ensure asset IDs, set primary photos, create thumbnails, zero datetimes
+  - Wipe inventory (destructive confirmation)
+- **Subscription management sub-screen:**
+  - Current plan + usage meters — `GET /users/self/subscription`, `GET /users/self/usage`
+  - Billing history — `GET /users/self/payments`
+  - Cancel subscription — `POST /subscription/cancel`
+  - Upgrade link to paywall
+- **Trash sub-screen:** Restore deleted items
+- Routes: `/settings/tools`, `/settings/subscription`, `/settings/trash`
+
+**Depends on:** Phases 24 and 9
+
+---
+
+## Wave E — Admin Panel (Phases 26–28)
+
+*Prerequisite: Phases 3 and 8 complete*
+
+## Phase 26: Admin Panel — Shell, Users, Unblock Requests
+
+**Goal:** Build the admin panel shell with superuser guard and the users and unblock requests management screens.
+
+**Features:**
+- Admin shell layout with sidebar/drawer navigation
+- Superuser guard (check role, redirect non-admins)
+- **Users screen:** Search, list, block/unblock, delete, role assignment — `GET/DELETE /admin/users`, `PUT /admin/users/{id}/block`
+- **Unblock requests screen:** List, approve, deny — `GET /admin/unblock-requests`, `PUT .../approve|deny`
+- Routes: `/admin`, `/admin/users`, `/admin/unblock-requests`
+- Add admin entry to module drawer (superuser only)
+
+**Depends on:** Phases 3 and 8
+
+## Phase 27: Admin Panel — Subscriptions, Collections, Branding
+
+**Goal:** Add subscription tier management, user subscription assignment, collections list, and branding settings to the admin panel.
+
+**Features:**
+- **Subscription tiers:** Full CRUD (name, limits, pricing, Stripe link) — `GET/POST/PUT/DELETE /admin/subscription/tiers`
+- **User subscriptions:** Assign tiers, bulk assign — `GET/PUT /admin/subscription/users`
+- **Collections:** List, delete — `GET/DELETE /admin/collections`
+- **Branding:** App name, logo upload/delete, support links — `PUT /branding`, `POST/DELETE /branding/logo`
+- Routes: `/admin/subscriptions`, `/admin/collections`, `/admin/branding`
+
+**Depends on:** Phase 26
+
+## Phase 28: Admin Panel — Landing Page, Auth, Backups, Modules
+
+**Goal:** Add landing page editor, OIDC auth providers, AI config, backup management, and module toggles to the admin panel.
+
+**Features:**
+- **Landing page editor:** Visual sections or HTML code mode — `GET/PUT /admin/landing-page`
+- **Auth providers:** OIDC CRUD — `GET/POST/PUT/DELETE /admin/auth/providers`
+- **AI access settings** — `GET/PUT /admin/mcp/config`
+- **Backup & restore:**
+  - Export with module selection, import with strategy, job progress polling
+  - Scheduled backups CRUD: `GET/POST/PUT/DELETE /backups/schedules`
+  - Backup files list, download, delete
+- **Module management:** Enable/disable toggles — `GET /modules/status`, `PUT /admin/modules/{id}`
+- Routes: `/admin/landing-page`, `/admin/auth`, `/admin/ai`, `/admin/backup`, `/admin/modules`
+
+**Depends on:** Phase 27
+
+---
+
+## Wave F — Cross-Cutting Features and Polish (Phases 29–31)
+
+*Prerequisite: Phases 2–3 complete + Wave D complete*
+
+## Phase 29: Cross-Cutting — Auth Enhancements
+
+**Goal:** Add OIDC social login, forgot password flow, and blocked user screen to the auth screens.
+
+**Features:**
+- **OIDC/social login buttons** on login: Fetch providers → display buttons → handle redirect flow
+- **Forgot password flow:** Email form → `POST /users/forgot-password` → success message
+- **Blocked user screen:** Display reason, unblock request form → `POST /users/self/unblock-request`
+- Routes: `/blocked`, `/forgot-password`
+
+**Depends on:** Phase 2
+
+## Phase 30: Cross-Cutting — Notifications, Collections, Permissions
+
+**Goal:** Add notification system, collection switcher, permission-based UI gating, and API key management app-wide.
+
+**Features:**
+- **Notification bell** in app bar with unread count — `GET /notifications/unread-count`
+- **Notification list screen:** Paginated list, mark all read, delete — `GET/POST/DELETE /notifications`
+- **Notification preferences** — `GET/PUT /notifications/preferences`
+- **Collection switcher:** Fetch groups → switch active group → update API headers
+- **Permission-based UI gating:** `can`/`canAny` checks on actions throughout the app
+- **API keys screen:** CRUD — `GET/POST/PUT/DELETE /api-keys`
+- Routes: `/notifications`, `/api-keys`
+
+**Depends on:** Phases 3 and 23
+
+## Phase 31: Cross-Cutting — Real-Time Updates, Global Search, Polish
+
+**Goal:** Add WebSocket live updates, global inventory search, quick-create shortcuts, and desktop keyboard bindings.
+
+**Features:**
+- **WebSocket real-time updates:** Tag/location/item mutation events → auto-refresh affected screens
+- **Global search** in app bar (search items across inventory from anywhere)
+- **Quick create menu** (FAB or app bar with item/location/tag shortcuts)
+- **Desktop keyboard shortcuts** (Cmd+S save, Ctrl+N new) via Shortcuts/Actions widgets
+
+**Depends on:** All prior phases
+
+---
+
 ## Dependency Graph
 
 | Phase | Depends On | Parallelizable With |
@@ -346,7 +683,27 @@ Plans:
 | 8 | 7 | 9, 10 |
 | 9 | 7 | 8, 10 |
 | 10 | 7 | 8, 9 |
-| 11 | 7 | None |
+| 11 | 7 | 12, 13, 15, 16, 17 |
+| 12 | 7, 11 | 13, 15 |
+| 13 | 7 | 12, 15, 16, 17 |
+| 14 | 7, 13 | 15, 16, 17 |
+| 15 | 5 | 11, 12, 13, 16, 17 |
+| 16 | 11 | 13, 14, 15, 17 |
+| 17 | 6 | 11, 12, 13, 14, 15, 16 |
+| 18 | 7, 13 | 16, 17, 19, 20, 21 |
+| 19 | 16 | 17, 18, 20, 21 |
+| 20 | 4 | 19, 21 |
+| 21 | 10 | 19, 20 |
+| 22 | 8 | 23, 26, 27, 28 |
+| 23 | 8 | 22, 26, 27, 28 |
+| 24 | 23 | 22, 26, 27, 28 |
+| 25 | 24, 9 | 22, 26, 27, 28 |
+| 26 | 3, 8 | 22, 23, 24, 25 |
+| 27 | 26 | 22, 23, 24, 25 |
+| 28 | 27 | 22, 23, 24, 25 |
+| 29 | 2 | 12-28 (independent auth layer) |
+| 30 | 3, 23 | 25, 26, 27, 28, 29 |
+| 31 | All prior | None |
 
 ## Verification Standard
 

@@ -1,12 +1,12 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
+milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity in six execution waves (A–F).
 status: executing
-stopped_at: Phase 11 complete — 15/15 verified, human UAT pending
-last_updated: "2026-05-14T15:00:00.000Z"
+stopped_at: Phase 02 executing — Wave 1/6 starting (Networking and Authentication)
+last_updated: "2026-05-14T17:34:00.000Z"
 progress:
-  total_phases: 11
+  total_phases: 31
   completed_phases: 4
   total_plans: 65
   completed_plans: 29
@@ -24,7 +24,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Current Phase: 02 - Networking and Authentication
 
-- **Status:** Ready to execute
+- **Status:** Executing — Wave 1 of 6
 - **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
 - **Requirement Coverage:** AUTH-01 to AUTH-08
 - **Context:** `.planning/phases/02-networking-and-authentication/02-CONTEXT.md`
@@ -37,7 +37,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | Phase | Name | Status | Progress |
 |-------|------|--------|----------|
 | 01 | Project Setup and Design System | Completed | 100% |
-| 02 | Networking and Authentication | Ready to execute | 0% |
+| 02 | Networking and Authentication | In Progress | 0% |
 | 03 | Adaptive Shell and Navigation | Planned ahead | 0% |
 | 04 | Dashboard | Planned ahead | 0% |
 | 05 | Items List and Search | Pending | 0% |
@@ -47,6 +47,26 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 09 | Payments and Subscriptions | Completed | 100% |
 | 10 | Scanner and Barcode | Planned ahead | 0% |
 | 11 | Item Detail — Tabs, Lending, Activity, Condition History | Completed | 100% |
+| 12 | Item Detail — Actions, Sold Details, Attachments | Pending | 0% |
+| 13 | Item Form — Missing Fields and Parent/Child | Pending | 0% |
+| 14 | Item Form — Full Attachment Management and Receipt OCR | Pending | 0% |
+| 15 | Items List — Table View and Import/Export | Pending | 0% |
+| 16 | Maintenance — CRUD and Global Screen | Pending | 0% |
+| 17 | Locations — Enhancements and Floor Plans | Pending | 0% |
+| 18 | Templates Screen | Pending | 0% |
+| 19 | Calendar Screen | Pending | 0% |
+| 20 | Analytics Screen | Pending | 0% |
+| 21 | Reports Screen | Pending | 0% |
+| 22 | Profile — Security and Account Management | Pending | 0% |
+| 23 | Settings — Collection, Members, Invites | Pending | 0% |
+| 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
+| 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
+| 26 | Admin Panel — Shell, Users, Unblock Requests | Pending | 0% |
+| 27 | Admin Panel — Subscriptions, Collections, Branding | Pending | 0% |
+| 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
+| 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
+| 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
+| 31 | Cross-Cutting — Real-Time Updates, Global Search, Polish | Pending | 0% |
 
 ## Reinitialization Notes
 
