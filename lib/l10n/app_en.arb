@@ -739,6 +739,7 @@
   "itemFormParentItemLabel": "Parent Item",
   "itemFormParentItemHint": "No parent item",
   "itemFormParentItemClearTooltip": "Remove parent",
+  "itemFormParentItemTapHint": "tap to choose",
   "itemFormSyncChildLocationsLabel": "Sync child item locations",
   "itemFormSyncChildLocationsSubtitle": "Update child items when this item's location changes",
   "itemFormSelectParentTitle": "Select Parent Item",

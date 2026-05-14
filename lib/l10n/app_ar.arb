@@ -736,6 +736,7 @@
   "itemFormParentItemLabel": "العنصر الأب",
   "itemFormParentItemHint": "لا يوجد عنصر أب",
   "itemFormParentItemClearTooltip": "إزالة العنصر الأب",
+  "itemFormParentItemTapHint": "انقر للاختيار",
   "itemFormSyncChildLocationsLabel": "مزامنة مواقع العناصر الفرعية",
   "itemFormSyncChildLocationsSubtitle": "تحديث العناصر الفرعية عند تغيير موقع هذا العنصر",
   "itemFormSelectParentTitle": "اختر العنصر الأب",

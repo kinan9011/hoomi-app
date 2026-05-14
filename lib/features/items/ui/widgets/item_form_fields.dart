@@ -314,7 +314,7 @@ class ItemFormFields extends ConsumerWidget {
             label:
                 '${l10n.itemFormParentItemLabel}, '
                 '${state.parentName ?? l10n.itemFormParentItemHint}, '
-                'tap to choose',
+                '${l10n.itemFormParentItemTapHint}',
             child: InkWell(
               borderRadius: BorderRadius.circular(4),
               onTap: () => _showParentPicker(context),
