@@ -535,3 +535,167 @@ Map<String, dynamic> _$$ItemMediaUploadDraftImplToJson(
   'primary': instance.primary,
   'mimeType': instance.mimeType,
 };
+
+_$LendingRecordImpl _$$LendingRecordImplFromJson(Map<String, dynamic> json) =>
+    _$LendingRecordImpl(
+      id: json['id'] as String,
+      itemId: json['itemId'] as String,
+      borrowerName: json['borrowerName'] as String,
+      lentDate: _nullableDateTimeFromJson(json['lentDate']),
+      expectedReturnDate: _nullableDateTimeFromJson(json['expectedReturnDate']),
+      returnedDate: _nullableDateTimeFromJson(json['returnedDate']),
+      notes: json['notes'] as String?,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+    );
+
+Map<String, dynamic> _$$LendingRecordImplToJson(
+  _$LendingRecordImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'itemId': instance.itemId,
+  'borrowerName': instance.borrowerName,
+  'lentDate': _nullableDateTimeToJson(instance.lentDate),
+  'expectedReturnDate': _nullableDateTimeToJson(instance.expectedReturnDate),
+  'returnedDate': _nullableDateTimeToJson(instance.returnedDate),
+  'notes': instance.notes,
+  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+};
+
+_$LendingRecordCreateImpl _$$LendingRecordCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$LendingRecordCreateImpl(
+  borrowerName: json['borrowerName'] as String,
+  lentDate: _nullableDateTimeFromJson(json['lentDate']),
+  expectedReturnDate: _nullableDateTimeFromJson(json['expectedReturnDate']),
+  notes: json['notes'] as String?,
+);
+
+Map<String, dynamic> _$$LendingRecordCreateImplToJson(
+  _$LendingRecordCreateImpl instance,
+) => <String, dynamic>{
+  'borrowerName': instance.borrowerName,
+  if (_nullableDateTimeToJson(instance.lentDate) case final value?)
+    'lentDate': value,
+  if (_nullableDateTimeToJson(instance.expectedReturnDate) case final value?)
+    'expectedReturnDate': value,
+  if (instance.notes case final value?) 'notes': value,
+};
+
+_$LendingReturnBodyImpl _$$LendingReturnBodyImplFromJson(
+  Map<String, dynamic> json,
+) => _$LendingReturnBodyImpl(notes: json['notes'] as String?);
+
+Map<String, dynamic> _$$LendingReturnBodyImplToJson(
+  _$LendingReturnBodyImpl instance,
+) => <String, dynamic>{if (instance.notes case final value?) 'notes': value};
+
+_$ActivityLogEntryImpl _$$ActivityLogEntryImplFromJson(
+  Map<String, dynamic> json,
+) => _$ActivityLogEntryImpl(
+  id: json['id'] as String,
+  itemId: json['itemId'] as String,
+  eventType: json['eventType'] as String,
+  fieldName: json['fieldName'] as String?,
+  oldValue: json['oldValue'] as String?,
+  newValue: json['newValue'] as String?,
+  userId: json['userId'] as String?,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+);
+
+Map<String, dynamic> _$$ActivityLogEntryImplToJson(
+  _$ActivityLogEntryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'itemId': instance.itemId,
+  'eventType': instance.eventType,
+  'fieldName': instance.fieldName,
+  'oldValue': instance.oldValue,
+  'newValue': instance.newValue,
+  'userId': instance.userId,
+  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+};
+
+_$ActivityLogPageImpl _$$ActivityLogPageImplFromJson(
+  Map<String, dynamic> json,
+) => _$ActivityLogPageImpl(
+  page: (json['page'] as num).toInt(),
+  pageSize: (json['pageSize'] as num).toInt(),
+  total: (json['total'] as num).toInt(),
+  items: (json['items'] as List<dynamic>)
+      .map((e) => ActivityLogEntry.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$$ActivityLogPageImplToJson(
+  _$ActivityLogPageImpl instance,
+) => <String, dynamic>{
+  'page': instance.page,
+  'pageSize': instance.pageSize,
+  'total': instance.total,
+  'items': instance.items,
+};
+
+_$ConditionEntryImpl _$$ConditionEntryImplFromJson(Map<String, dynamic> json) =>
+    _$ConditionEntryImpl(
+      id: json['id'] as String,
+      itemId: json['item_id'] as String?,
+      condition: json['condition'] as String,
+      notes: json['notes'] as String?,
+      createdAt: _nullableDateTimeFromJson(json['created_at']),
+      updatedAt: _nullableDateTimeFromJson(json['updated_at']),
+    );
+
+Map<String, dynamic> _$$ConditionEntryImplToJson(
+  _$ConditionEntryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'item_id': instance.itemId,
+  'condition': instance.condition,
+  'notes': instance.notes,
+  'created_at': _nullableDateTimeToJson(instance.createdAt),
+  'updated_at': _nullableDateTimeToJson(instance.updatedAt),
+};
+
+_$MaintenanceEntryCreateImpl _$$MaintenanceEntryCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$MaintenanceEntryCreateImpl(
+  name: json['name'] as String,
+  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
+  completedDate: _nullableDateTimeFromJson(json['completedDate']),
+  cost: json['cost'] as String? ?? '0',
+  description: json['description'] as String?,
+);
+
+Map<String, dynamic> _$$MaintenanceEntryCreateImplToJson(
+  _$MaintenanceEntryCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  if (_nullableDateTimeToJson(instance.scheduledDate) case final value?)
+    'scheduledDate': value,
+  if (_nullableDateTimeToJson(instance.completedDate) case final value?)
+    'completedDate': value,
+  'cost': instance.cost,
+  if (instance.description case final value?) 'description': value,
+};
+
+_$MaintenanceEntryUpdateImpl _$$MaintenanceEntryUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$MaintenanceEntryUpdateImpl(
+  name: json['name'] as String,
+  scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
+  completedDate: _nullableDateTimeFromJson(json['completedDate']),
+  cost: json['cost'] as String? ?? '0',
+  description: json['description'] as String?,
+);
+
+Map<String, dynamic> _$$MaintenanceEntryUpdateImplToJson(
+  _$MaintenanceEntryUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  if (_nullableDateTimeToJson(instance.scheduledDate) case final value?)
+    'scheduledDate': value,
+  if (_nullableDateTimeToJson(instance.completedDate) case final value?)
+    'completedDate': value,
+  'cost': instance.cost,
+  if (instance.description case final value?) 'description': value,
+};
