@@ -1797,4 +1797,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String itemFormLockedParentBanner(String parentItemName) {
     return 'Sub-item of: $parentItemName';
   }
+
+  @override
+  String get itemFormStatusSection => 'Status';
+
+  @override
+  String get itemFormArchivedLabel => 'Archived';
+
+  @override
+  String get itemFormArchivedSubtitle => 'Hide this item from active inventory';
+
+  @override
+  String get itemFormPurchaseDateLabel => 'Purchase Date';
+
+  @override
+  String get itemFormPurchaseDateHint => 'Pick a date';
+
+  @override
+  String get itemFormCoverageStartLabel => 'Coverage Start';
+
+  @override
+  String get itemFormCoverageStartHint => 'Pick a date';
+
+  @override
+  String get itemFormCoverageEndLabel => 'Coverage End';
+
+  @override
+  String get itemFormCoverageEndHint => 'Pick a date';
+
+  @override
+  String get itemFormSoldDetailsSection => 'Sold Details';
+
+  @override
+  String get itemFormSoldToLabel => 'Sold To';
+
+  @override
+  String get itemFormSoldToHint => 'Buyer name or entity';
+
+  @override
+  String get itemFormSoldPriceLabel => 'Sold Price';
+
+  @override
+  String get itemFormSoldPriceHint => '0.00';
+
+  @override
+  String get itemFormSoldDateLabel => 'Sold Date';
+
+  @override
+  String get itemFormSoldDateHint => 'Pick a date';
+
+  @override
+  String get itemFormSoldNotesLabel => 'Sold Notes';
+
+  @override
+  String get itemFormSoldNotesHint => 'Any notes about the sale';
+
+  @override
+  String get itemFormCustomFieldsSection => 'Custom Fields';
+
+  @override
+  String get itemFormCustomFieldsEmpty => 'No custom fields yet.';
+
+  @override
+  String get itemFormAddField => 'Add field';
+
+  @override
+  String get itemFormFieldNameLabel => 'Field name';
+
+  @override
+  String get itemFormFieldNameHint => 'e.g. Serial Number';
+
+  @override
+  String get itemFormFieldValueLabel => 'Value';
+
+  @override
+  String get itemFormFieldValueHintText => 'Enter value';
+
+  @override
+  String get itemFormFieldValueHintNumber => '0';
+
+  @override
+  String get itemFormFieldTypeLabel => 'Type';
+
+  @override
+  String get itemFormFieldTypeText => 'Text';
+
+  @override
+  String get itemFormFieldTypeNumber => 'Number';
+
+  @override
+  String get itemFormFieldDone => 'Done';
+
+  @override
+  String get itemFormCustomFieldRemoved => 'Custom field removed.';
+
+  @override
+  String get itemFormCustomFieldUndo => 'Undo';
+
+  @override
+  String get itemForm409Conflict =>
+      'An item with this asset ID already exists.';
+
+  @override
+  String get itemForm409ViewItem => 'View Item';
+
+  @override
+  String get itemFormSaveError => 'Hoomi could not save this item. Try again.';
+
+  @override
+  String get itemFormSaveRetry => 'Retry';
+
+  @override
+  String get itemFormDateClearTooltip => 'Clear date';
 }

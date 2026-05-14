@@ -3337,6 +3337,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sub-item of: {parentItemName}'**
   String itemFormLockedParentBanner(String parentItemName);
+
+  /// No description provided for @itemFormStatusSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get itemFormStatusSection;
+
+  /// No description provided for @itemFormArchivedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get itemFormArchivedLabel;
+
+  /// No description provided for @itemFormArchivedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this item from active inventory'**
+  String get itemFormArchivedSubtitle;
+
+  /// No description provided for @itemFormPurchaseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date'**
+  String get itemFormPurchaseDateLabel;
+
+  /// No description provided for @itemFormPurchaseDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get itemFormPurchaseDateHint;
+
+  /// No description provided for @itemFormCoverageStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coverage Start'**
+  String get itemFormCoverageStartLabel;
+
+  /// No description provided for @itemFormCoverageStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get itemFormCoverageStartHint;
+
+  /// No description provided for @itemFormCoverageEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coverage End'**
+  String get itemFormCoverageEndLabel;
+
+  /// No description provided for @itemFormCoverageEndHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get itemFormCoverageEndHint;
+
+  /// No description provided for @itemFormSoldDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Details'**
+  String get itemFormSoldDetailsSection;
+
+  /// No description provided for @itemFormSoldToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold To'**
+  String get itemFormSoldToLabel;
+
+  /// No description provided for @itemFormSoldToHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer name or entity'**
+  String get itemFormSoldToHint;
+
+  /// No description provided for @itemFormSoldPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Price'**
+  String get itemFormSoldPriceLabel;
+
+  /// No description provided for @itemFormSoldPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0.00'**
+  String get itemFormSoldPriceHint;
+
+  /// No description provided for @itemFormSoldDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Date'**
+  String get itemFormSoldDateLabel;
+
+  /// No description provided for @itemFormSoldDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get itemFormSoldDateHint;
+
+  /// No description provided for @itemFormSoldNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Notes'**
+  String get itemFormSoldNotesLabel;
+
+  /// No description provided for @itemFormSoldNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any notes about the sale'**
+  String get itemFormSoldNotesHint;
+
+  /// No description provided for @itemFormCustomFieldsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Fields'**
+  String get itemFormCustomFieldsSection;
+
+  /// No description provided for @itemFormCustomFieldsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom fields yet.'**
+  String get itemFormCustomFieldsEmpty;
+
+  /// No description provided for @itemFormAddField.
+  ///
+  /// In en, this message translates to:
+  /// **'Add field'**
+  String get itemFormAddField;
+
+  /// No description provided for @itemFormFieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Field name'**
+  String get itemFormFieldNameLabel;
+
+  /// No description provided for @itemFormFieldNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Serial Number'**
+  String get itemFormFieldNameHint;
+
+  /// No description provided for @itemFormFieldValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get itemFormFieldValueLabel;
+
+  /// No description provided for @itemFormFieldValueHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter value'**
+  String get itemFormFieldValueHintText;
+
+  /// No description provided for @itemFormFieldValueHintNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'0'**
+  String get itemFormFieldValueHintNumber;
+
+  /// No description provided for @itemFormFieldTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get itemFormFieldTypeLabel;
+
+  /// No description provided for @itemFormFieldTypeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get itemFormFieldTypeText;
+
+  /// No description provided for @itemFormFieldTypeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get itemFormFieldTypeNumber;
+
+  /// No description provided for @itemFormFieldDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get itemFormFieldDone;
+
+  /// No description provided for @itemFormCustomFieldRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom field removed.'**
+  String get itemFormCustomFieldRemoved;
+
+  /// No description provided for @itemFormCustomFieldUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get itemFormCustomFieldUndo;
+
+  /// No description provided for @itemForm409Conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'An item with this asset ID already exists.'**
+  String get itemForm409Conflict;
+
+  /// No description provided for @itemForm409ViewItem.
+  ///
+  /// In en, this message translates to:
+  /// **'View Item'**
+  String get itemForm409ViewItem;
+
+  /// No description provided for @itemFormSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save this item. Try again.'**
+  String get itemFormSaveError;
+
+  /// No description provided for @itemFormSaveRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get itemFormSaveRetry;
+
+  /// No description provided for @itemFormDateClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get itemFormDateClearTooltip;
 }
 
 class _AppLocalizationsDelegate

@@ -1801,4 +1801,116 @@ class AppLocalizationsAr extends AppLocalizations {
   String itemFormLockedParentBanner(String parentItemName) {
     return 'عنصر فرعي من: $parentItemName';
   }
+
+  @override
+  String get itemFormStatusSection => 'الحالة';
+
+  @override
+  String get itemFormArchivedLabel => 'مؤرشف';
+
+  @override
+  String get itemFormArchivedSubtitle => 'إخفاء هذا العنصر من المخزون النشط';
+
+  @override
+  String get itemFormPurchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get itemFormPurchaseDateHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormCoverageStartLabel => 'بداية التغطية';
+
+  @override
+  String get itemFormCoverageStartHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormCoverageEndLabel => 'نهاية التغطية';
+
+  @override
+  String get itemFormCoverageEndHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormSoldDetailsSection => 'تفاصيل البيع';
+
+  @override
+  String get itemFormSoldToLabel => 'بيع إلى';
+
+  @override
+  String get itemFormSoldToHint => 'اسم المشتري أو الجهة';
+
+  @override
+  String get itemFormSoldPriceLabel => 'سعر البيع';
+
+  @override
+  String get itemFormSoldPriceHint => '0.00';
+
+  @override
+  String get itemFormSoldDateLabel => 'تاريخ البيع';
+
+  @override
+  String get itemFormSoldDateHint => 'اختر تاريخاً';
+
+  @override
+  String get itemFormSoldNotesLabel => 'ملاحظات البيع';
+
+  @override
+  String get itemFormSoldNotesHint => 'أي ملاحظات حول عملية البيع';
+
+  @override
+  String get itemFormCustomFieldsSection => 'الحقول المخصصة';
+
+  @override
+  String get itemFormCustomFieldsEmpty => 'لا توجد حقول مخصصة بعد.';
+
+  @override
+  String get itemFormAddField => 'إضافة حقل';
+
+  @override
+  String get itemFormFieldNameLabel => 'اسم الحقل';
+
+  @override
+  String get itemFormFieldNameHint => 'مثال: الرقم التسلسلي';
+
+  @override
+  String get itemFormFieldValueLabel => 'القيمة';
+
+  @override
+  String get itemFormFieldValueHintText => 'أدخل قيمة';
+
+  @override
+  String get itemFormFieldValueHintNumber => '0';
+
+  @override
+  String get itemFormFieldTypeLabel => 'النوع';
+
+  @override
+  String get itemFormFieldTypeText => 'نص';
+
+  @override
+  String get itemFormFieldTypeNumber => 'رقم';
+
+  @override
+  String get itemFormFieldDone => 'تم';
+
+  @override
+  String get itemFormCustomFieldRemoved => 'تمت إزالة الحقل المخصص.';
+
+  @override
+  String get itemFormCustomFieldUndo => 'تراجع';
+
+  @override
+  String get itemForm409Conflict => 'يوجد عنصر بهذا المعرف بالفعل.';
+
+  @override
+  String get itemForm409ViewItem => 'عرض العنصر';
+
+  @override
+  String get itemFormSaveError =>
+      'تعذر على Hoomi حفظ هذا العنصر. حاول مرة أخرى.';
+
+  @override
+  String get itemFormSaveRetry => 'إعادة المحاولة';
+
+  @override
+  String get itemFormDateClearTooltip => 'مسح التاريخ';
 }
