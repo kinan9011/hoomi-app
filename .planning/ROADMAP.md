@@ -310,7 +310,15 @@ Plans:
 
 **Goal:** Add tabbed navigation to the item detail screen and implement lending management, activity log, condition history, and full-CRUD maintenance tab for feature parity with the web frontend.
 
-**Plans:** TBD
+**Plans:** 4 plans
+
+**Wave 1** *(can run in parallel)*
+- [ ] 11-01-PLAN.md — Models and repository layer: new @freezed models (LendingRecord, ActivityLogEntry, ConditionEntry, request models), 9 new repository methods, all Phase 11 ARB strings
+- [ ] 11-02-PLAN.md — Tab infrastructure: restructure ItemDetailScreen into DefaultTabController + 5-tab shell, extract DetailsTabView, create 4 stub tab views, remove maintenance from ItemDetailController
+
+**Wave 2** *(blocked on Wave 1; 11-03 and 11-04 run in parallel)*
+- [ ] 11-03-PLAN.md — Maintenance tab (full CRUD) and Lending tab (create, mark-returned, delete) with controllers, tile widgets, and bottom sheet forms
+- [ ] 11-04-PLAN.md — Activity tab (paginated + filter chips) and Condition History tab (read-only color-coded timeline) with controllers and widgets
 
 **Cross-cutting constraints:**
 - Full-wrap tabs: `DefaultTabController` wraps the entire Scaffold body; current detail layout moves into the Details tab. 5 tabs: Details, Maintenance, Lending, Activity, Condition History.
