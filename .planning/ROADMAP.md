@@ -270,19 +270,19 @@ Plans:
 **Plans:** 7 plans
 
 **Wave 0** *(test stubs, unblocked)*
-- [ ] 09-00-PLAN.md — Wave 0 test stubs for all payment features
+- [x] 09-00-PLAN.md — Wave 0 test stubs for all payment features
 
 **Wave 1** *(can run in parallel)*
-- [ ] 09-01-PLAN.md — Subscription models (SubscriptionTier, SubscriptionStatus, SubscriptionStatusNotifier) + app_links in pubspec
-- [ ] 09-02-PLAN.md — PaymentRepository (IAP + Stripe + health-check), platform native patches (hoomi:// scheme), deep link listener in app.dart
+- [x] 09-01-PLAN.md — Subscription models (SubscriptionTier, SubscriptionStatus, SubscriptionStatusNotifier) + app_links in pubspec
+- [x] 09-02-PLAN.md — PaymentRepository (IAP + Stripe + health-check), platform native patches (hoomi:// scheme), deep link listener in app.dart
 
 **Wave 2** *(blocked on Wave 1; 9.3 and 9.4 run in parallel)*
-- [ ] 09-03-PLAN.md — SubscriptionGuard ConsumerWidget + _UpgradePrompt + guard ARB keys
-- [ ] 09-04-PLAN.md — PaywallScreen + TierCard + FeatureRow + PurchaseLoadingButton + router wired + paywall ARB keys
+- [x] 09-03-PLAN.md — SubscriptionGuard ConsumerWidget + _UpgradePrompt + guard ARB keys
+- [x] 09-04-PLAN.md — PaywallScreen + TierCard + FeatureRow + PurchaseLoadingButton + router wired + paywall ARB keys
 
 **Wave 3** *(blocked on Wave 2; 9.5 and 9.6 run in parallel)*
-- [ ] 09-05-PLAN.md — SelfHostPurchaseScreen 3-step wizard + SelfHostPurchaseController + WizardStepIndicator + HealthCheckResultView + TierBadge in ProfileScreen
-- [ ] 09-06-PLAN.md — INTG-04 integrations (ServerUrlStubTile guard, drawer guard) + restore purchases verify + deep link toast ARB key + full phase gate
+- [x] 09-05-PLAN.md — SelfHostPurchaseScreen 3-step wizard + SelfHostPurchaseController + WizardStepIndicator + HealthCheckResultView + TierBadge in ProfileScreen
+- [x] 09-06-PLAN.md — INTG-04 integrations (ServerUrlStubTile guard, drawer guard) + restore purchases verify + deep link toast ARB key + full phase gate
 
 **Requirements:** PAY-01 to PAY-06, INTG-04
 **Can run with:** Phases 8 and 10
@@ -291,11 +291,17 @@ Plans:
 
 **Goal:** QR/barcode scanning, scan-to-find-item, scan-to-add-item, and QR label generation.
 
-**Plans:**
-- 10.1 Build scanner screen.
-- 10.2 Add scan-to-find flow.
-- 10.3 Add QR label generation.
-- 10.4 Replace scanner placeholder.
+**Plans:** 4 plans
+
+**Wave 1**
+- [ ] 10-01-PLAN.md — Scanner screen foundation: camera preview, overlay, torch, desktop fallback, item model barcode field, ARB keys, Wave 0 test stubs
+
+**Wave 2** *(blocked on Wave 1; 10-02 and 10-03 run in parallel)*
+- [ ] 10-02-PLAN.md — Scan-to-find and scan-to-add flows: ScannerController, barcode lookup, ScanNotFoundSheet, ItemFormArgs barcode extension, route wiring
+- [ ] 10-03-PLAN.md — QR label generation: QrLabelSheet, QrLabelExporter (gallery save + share), QrLabelButton on ItemDetailScreen
+
+**Wave 3** *(blocked on Wave 2)*
+- [ ] 10-04-PLAN.md — Placeholder removal, ARB cleanup, full integration verification, human smoke test
 
 **Requirements:** SCAN-01 to SCAN-05
 **Can run with:** Phases 8 and 9
@@ -335,4 +341,4 @@ Use platform-appropriate alternatives when Linux smoke testing is unavailable.
 
 ---
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-08 after reinitialization from MVP implementation plan*
+*Last updated: 2026-05-14 after Phase 10 planning*
