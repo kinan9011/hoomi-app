@@ -10,6 +10,10 @@ enum ItemDeleteStatus { idle, submitting, success, failure }
 
 enum ItemMediaMutationStatus { idle, submitting, success, failure }
 
+enum ItemActionStatus { idle, submitting, success, failure }
+
+enum ItemPrimaryPhotoStatus { idle, submitting, failure }
+
 class ItemDetailState {
   const ItemDetailState({
     required this.itemId,
@@ -22,6 +26,10 @@ class ItemDetailState {
     this.deleteError,
     required this.mediaMutationStatus,
     this.mediaMutationError,
+    required this.actionStatus,
+    this.actionError,
+    required this.primaryPhotoStatus,
+    this.primaryPhotoError,
   });
 
   const ItemDetailState.initial(String itemId)
@@ -34,7 +42,11 @@ class ItemDetailState {
       deleteStatus = ItemDeleteStatus.idle,
       deleteError = null,
       mediaMutationStatus = ItemMediaMutationStatus.idle,
-      mediaMutationError = null;
+      mediaMutationError = null,
+      actionStatus = ItemActionStatus.idle,
+      actionError = null,
+      primaryPhotoStatus = ItemPrimaryPhotoStatus.idle,
+      primaryPhotoError = null;
 
   final String itemId;
   final ItemDetailStatus status;
@@ -46,6 +58,10 @@ class ItemDetailState {
   final Object? deleteError;
   final ItemMediaMutationStatus mediaMutationStatus;
   final Object? mediaMutationError;
+  final ItemActionStatus actionStatus;
+  final Object? actionError;
+  final ItemPrimaryPhotoStatus primaryPhotoStatus;
+  final Object? primaryPhotoError;
 
   bool get hasLoadedDetail => detail != null;
 
@@ -63,6 +79,12 @@ class ItemDetailState {
     ItemMediaMutationStatus? mediaMutationStatus,
     Object? mediaMutationError,
     bool clearMediaMutationError = false,
+    ItemActionStatus? actionStatus,
+    Object? actionError,
+    bool clearActionError = false,
+    ItemPrimaryPhotoStatus? primaryPhotoStatus,
+    Object? primaryPhotoError,
+    bool clearPrimaryPhotoError = false,
   }) {
     return ItemDetailState(
       itemId: itemId,
@@ -77,6 +99,12 @@ class ItemDetailState {
       mediaMutationError: clearMediaMutationError
           ? null
           : (mediaMutationError ?? this.mediaMutationError),
+      actionStatus: actionStatus ?? this.actionStatus,
+      actionError: clearActionError ? null : (actionError ?? this.actionError),
+      primaryPhotoStatus: primaryPhotoStatus ?? this.primaryPhotoStatus,
+      primaryPhotoError: clearPrimaryPhotoError
+          ? null
+          : (primaryPhotoError ?? this.primaryPhotoError),
     );
   }
 }
@@ -170,6 +198,95 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     state = state.copyWith(
       mediaMutationStatus: ItemMediaMutationStatus.idle,
       clearMediaMutationError: true,
+    );
+  }
+
+  // Phase 12: Actions
+
+  Future<ItemDetail?> duplicateItem(ItemDuplicateRequest request) async {
+    state = state.copyWith(
+      actionStatus: ItemActionStatus.submitting,
+      clearActionError: true,
+    );
+
+    try {
+      final newItem = await _repository.duplicateItem(state.itemId, request);
+      state = state.copyWith(actionStatus: ItemActionStatus.success);
+      return newItem;
+    } catch (error) {
+      state = state.copyWith(
+        actionStatus: ItemActionStatus.failure,
+        actionError: error,
+      );
+      return null;
+    }
+  }
+
+  Future<bool> saveAsTemplate() async {
+    state = state.copyWith(
+      actionStatus: ItemActionStatus.submitting,
+      clearActionError: true,
+    );
+
+    try {
+      await _repository.saveAsTemplate(state.itemId);
+      state = state.copyWith(actionStatus: ItemActionStatus.success);
+      return true;
+    } catch (error) {
+      state = state.copyWith(
+        actionStatus: ItemActionStatus.failure,
+        actionError: error,
+      );
+      return false;
+    }
+  }
+
+  Future<void> setPrimaryPhoto(String attachmentId) async {
+    if (state.detail == null) return;
+
+    final previousAttachments = state.detail!.attachments;
+    final optimisticList = previousAttachments
+        .map((a) => a.copyWith(primary: a.id == attachmentId))
+        .toList(growable: false);
+
+    state = state.copyWith(
+      detail: state.detail!.copyWith(attachments: optimisticList),
+      primaryPhotoStatus: ItemPrimaryPhotoStatus.submitting,
+    );
+
+    final attachment = previousAttachments.firstWhere((a) => a.id == attachmentId);
+
+    try {
+      await _repository.updateAttachment(
+        state.itemId,
+        attachmentId,
+        ItemAttachmentUpdateRequest(
+          type: attachment.type,
+          title: attachment.title,
+          primary: true,
+        ),
+      );
+      state = state.copyWith(primaryPhotoStatus: ItemPrimaryPhotoStatus.idle);
+    } catch (error) {
+      state = state.copyWith(
+        detail: state.detail!.copyWith(attachments: previousAttachments),
+        primaryPhotoStatus: ItemPrimaryPhotoStatus.failure,
+        primaryPhotoError: error,
+      );
+    }
+  }
+
+  void clearActionFeedback() {
+    state = state.copyWith(
+      actionStatus: ItemActionStatus.idle,
+      clearActionError: true,
+    );
+  }
+
+  void clearPrimaryPhotoFeedback() {
+    state = state.copyWith(
+      primaryPhotoStatus: ItemPrimaryPhotoStatus.idle,
+      clearPrimaryPhotoError: true,
     );
   }
 
