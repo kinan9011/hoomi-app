@@ -484,5 +484,97 @@
   "appVersionLabel": "Version",
   "openSourceLicensesLabel": "Open Source Licenses",
   "privacyPolicyLabel": "Privacy Policy",
-  "termsOfServiceLabel": "Terms of Service"
+  "termsOfServiceLabel": "Terms of Service",
+
+  "tabDetails": "Details",
+  "tabMaintenance": "Maintenance",
+  "tabLending": "Lending",
+  "tabActivity": "Activity",
+  "tabConditionHistory": "Condition History",
+
+  "maintenanceAddAction": "Add Maintenance",
+  "maintenanceEditAction": "Edit Maintenance",
+  "maintenanceDeleteAction": "Delete Maintenance",
+  "maintenanceMarkCompleteAction": "Mark as Completed",
+  "maintenanceSheetTitleCreate": "Add Maintenance Record",
+  "maintenanceSheetTitleEdit": "Edit Maintenance Record",
+  "maintenanceSaveAction": "Save Maintenance",
+  "maintenanceNameLabel": "Maintenance Name",
+  "maintenanceNameRequired": "Enter a maintenance name before saving.",
+  "maintenanceScheduledDateLabel": "Scheduled Date",
+  "maintenanceCostLabel": "Cost",
+  "maintenanceNotesLabel": "Notes",
+  "maintenanceCompletedToggleLabel": "Mark as Completed",
+  "maintenanceEmptyTitle": "No maintenance records yet",
+  "maintenanceEmptyBody": "Schedule and track maintenance for this item. Tap Add Maintenance to get started.",
+  "maintenanceLoadError": "Hoomi could not load maintenance records. Check the connection and try again.",
+  "maintenanceReloadAction": "Reload Maintenance",
+  "maintenanceDeleteDialogTitle": "Delete Maintenance",
+  "maintenanceDeleteDialogBody": "Delete {maintenanceName}? This record will be permanently removed.",
+  "@maintenanceDeleteDialogBody": {
+    "placeholders": {
+      "maintenanceName": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDeleteConfirmAction": "Delete Maintenance",
+  "maintenanceDeleteError": "Hoomi could not delete this maintenance record. Try again.",
+  "maintenanceSaveError": "Hoomi could not save this maintenance record. Review the fields and try again.",
+  "maintenanceMarkCompleteSuccess": "Marked as completed.",
+  "maintenanceMarkCompleteError": "Hoomi could not update this record. Try again.",
+  "maintenanceStatusPending": "Pending",
+  "maintenanceStatusCompleted": "Completed",
+
+  "lendingLendAction": "Lend Item",
+  "lendingSheetTitle": "Lend This Item",
+  "lendingSaveAction": "Save Lending",
+  "lendingBorrowerNameLabel": "Borrower Name",
+  "lendingBorrowerNameRequired": "Enter a borrower name before saving.",
+  "lendingLentDateLabel": "Lend Date",
+  "lendingLentDateRequired": "Enter a lend date before saving.",
+  "lendingExpectedReturnLabel": "Expected Return Date",
+  "lendingNotesLabel": "Notes",
+  "lendingStatusActive": "Active",
+  "lendingStatusReturned": "Returned",
+  "lendingMarkReturnedAction": "Mark as Returned",
+  "lendingDeleteAction": "Delete Lending Record",
+  "lendingEmptyTitle": "No lending records yet",
+  "lendingEmptyBody": "Track who has borrowed this item. Tap Lend Item to record a loan.",
+  "lendingLoadError": "Hoomi could not load lending records. Check the connection and try again.",
+  "lendingReloadAction": "Reload Lending",
+  "lendingDeleteDialogTitle": "Delete Lending Record",
+  "lendingDeleteDialogBody": "Delete the lending record for {borrowerName}? This cannot be undone.",
+  "@lendingDeleteDialogBody": {
+    "placeholders": {
+      "borrowerName": {
+        "type": "String"
+      }
+    }
+  },
+  "lendingDeleteConfirmAction": "Delete Lending Record",
+  "lendingDeleteError": "Hoomi could not delete this lending record. Try again.",
+  "lendingSaveError": "Hoomi could not save this lending record. Review the fields and try again.",
+  "lendingReturnSuccess": "Marked as returned.",
+  "lendingReturnError": "Hoomi could not mark this item as returned. Try again.",
+
+  "activityFilterAll": "All",
+  "activityFilterMoves": "Moves",
+  "activityFilterFieldChanges": "Field Changes",
+  "activityLoadMoreAction": "Load More Activity",
+  "activityLoadingMore": "Loading more activity...",
+  "activityAllLoaded": "All activity loaded.",
+  "activityEmptyTitle": "No activity yet",
+  "activityEmptyBody": "Actions on this item will appear here over time.",
+  "activityLoadError": "Hoomi could not load activity. Check the connection and try again.",
+  "activityReloadAction": "Reload Activity",
+
+  "conditionNew": "New",
+  "conditionGood": "Good",
+  "conditionFair": "Fair",
+  "conditionPoor": "Poor",
+  "conditionHistoryEmptyTitle": "No condition history yet",
+  "conditionHistoryEmptyBody": "Condition changes for this item will appear here when recorded.",
+  "conditionHistoryLoadError": "Hoomi could not load condition history. Check the connection and try again.",
+  "conditionHistoryReloadAction": "Reload Condition History"
 }

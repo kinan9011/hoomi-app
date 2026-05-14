@@ -6813,3 +6813,2457 @@ abstract class _ItemMediaUploadDraft implements ItemMediaUploadDraft {
   _$$ItemMediaUploadDraftImplCopyWith<_$ItemMediaUploadDraftImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
+
+LendingRecord _$LendingRecordFromJson(Map<String, dynamic> json) {
+  return _LendingRecord.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LendingRecord {
+  String get id => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
+  String get borrowerName => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lentDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expectedReturnDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get returnedDate => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this LendingRecord to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LendingRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LendingRecordCopyWith<LendingRecord> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LendingRecordCopyWith<$Res> {
+  factory $LendingRecordCopyWith(
+    LendingRecord value,
+    $Res Function(LendingRecord) then,
+  ) = _$LendingRecordCopyWithImpl<$Res, LendingRecord>;
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expectedReturnDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? returnedDate,
+    String? notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$LendingRecordCopyWithImpl<$Res, $Val extends LendingRecord>
+    implements $LendingRecordCopyWith<$Res> {
+  _$LendingRecordCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LendingRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? borrowerName = null,
+    Object? lentDate = freezed,
+    Object? expectedReturnDate = freezed,
+    Object? returnedDate = freezed,
+    Object? notes = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            borrowerName: null == borrowerName
+                ? _value.borrowerName
+                : borrowerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lentDate: freezed == lentDate
+                ? _value.lentDate
+                : lentDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            expectedReturnDate: freezed == expectedReturnDate
+                ? _value.expectedReturnDate
+                : expectedReturnDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            returnedDate: freezed == returnedDate
+                ? _value.returnedDate
+                : returnedDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LendingRecordImplCopyWith<$Res>
+    implements $LendingRecordCopyWith<$Res> {
+  factory _$$LendingRecordImplCopyWith(
+    _$LendingRecordImpl value,
+    $Res Function(_$LendingRecordImpl) then,
+  ) = __$$LendingRecordImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expectedReturnDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? returnedDate,
+    String? notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$LendingRecordImplCopyWithImpl<$Res>
+    extends _$LendingRecordCopyWithImpl<$Res, _$LendingRecordImpl>
+    implements _$$LendingRecordImplCopyWith<$Res> {
+  __$$LendingRecordImplCopyWithImpl(
+    _$LendingRecordImpl _value,
+    $Res Function(_$LendingRecordImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LendingRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? borrowerName = null,
+    Object? lentDate = freezed,
+    Object? expectedReturnDate = freezed,
+    Object? returnedDate = freezed,
+    Object? notes = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$LendingRecordImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        borrowerName: null == borrowerName
+            ? _value.borrowerName
+            : borrowerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lentDate: freezed == lentDate
+            ? _value.lentDate
+            : lentDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        expectedReturnDate: freezed == expectedReturnDate
+            ? _value.expectedReturnDate
+            : expectedReturnDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        returnedDate: freezed == returnedDate
+            ? _value.returnedDate
+            : returnedDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LendingRecordImpl extends _LendingRecord {
+  const _$LendingRecordImpl({
+    required this.id,
+    required this.itemId,
+    required this.borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.expectedReturnDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.returnedDate,
+    this.notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required this.createdAt,
+  }) : super._();
+
+  factory _$LendingRecordImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LendingRecordImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String itemId;
+  @override
+  final String borrowerName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? lentDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? expectedReturnDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? returnedDate;
+  @override
+  final String? notes;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'LendingRecord(id: $id, itemId: $itemId, borrowerName: $borrowerName, lentDate: $lentDate, expectedReturnDate: $expectedReturnDate, returnedDate: $returnedDate, notes: $notes, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LendingRecordImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.borrowerName, borrowerName) ||
+                other.borrowerName == borrowerName) &&
+            (identical(other.lentDate, lentDate) ||
+                other.lentDate == lentDate) &&
+            (identical(other.expectedReturnDate, expectedReturnDate) ||
+                other.expectedReturnDate == expectedReturnDate) &&
+            (identical(other.returnedDate, returnedDate) ||
+                other.returnedDate == returnedDate) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    itemId,
+    borrowerName,
+    lentDate,
+    expectedReturnDate,
+    returnedDate,
+    notes,
+    createdAt,
+  );
+
+  /// Create a copy of LendingRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LendingRecordImplCopyWith<_$LendingRecordImpl> get copyWith =>
+      __$$LendingRecordImplCopyWithImpl<_$LendingRecordImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LendingRecordImplToJson(this);
+  }
+}
+
+abstract class _LendingRecord extends LendingRecord {
+  const factory _LendingRecord({
+    required final String id,
+    required final String itemId,
+    required final String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? expectedReturnDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? returnedDate,
+    final String? notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required final DateTime? createdAt,
+  }) = _$LendingRecordImpl;
+  const _LendingRecord._() : super._();
+
+  factory _LendingRecord.fromJson(Map<String, dynamic> json) =
+      _$LendingRecordImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get itemId;
+  @override
+  String get borrowerName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lentDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expectedReturnDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get returnedDate;
+  @override
+  String? get notes;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+
+  /// Create a copy of LendingRecord
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LendingRecordImplCopyWith<_$LendingRecordImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LendingRecordCreate _$LendingRecordCreateFromJson(Map<String, dynamic> json) {
+  return _LendingRecordCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LendingRecordCreate {
+  String get borrowerName => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get lentDate => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expectedReturnDate => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this LendingRecordCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LendingRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LendingRecordCreateCopyWith<LendingRecordCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LendingRecordCreateCopyWith<$Res> {
+  factory $LendingRecordCreateCopyWith(
+    LendingRecordCreate value,
+    $Res Function(LendingRecordCreate) then,
+  ) = _$LendingRecordCreateCopyWithImpl<$Res, LendingRecordCreate>;
+  @useResult
+  $Res call({
+    String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expectedReturnDate,
+    @JsonKey(includeIfNull: false) String? notes,
+  });
+}
+
+/// @nodoc
+class _$LendingRecordCreateCopyWithImpl<$Res, $Val extends LendingRecordCreate>
+    implements $LendingRecordCreateCopyWith<$Res> {
+  _$LendingRecordCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LendingRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? borrowerName = null,
+    Object? lentDate = freezed,
+    Object? expectedReturnDate = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            borrowerName: null == borrowerName
+                ? _value.borrowerName
+                : borrowerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lentDate: freezed == lentDate
+                ? _value.lentDate
+                : lentDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            expectedReturnDate: freezed == expectedReturnDate
+                ? _value.expectedReturnDate
+                : expectedReturnDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LendingRecordCreateImplCopyWith<$Res>
+    implements $LendingRecordCreateCopyWith<$Res> {
+  factory _$$LendingRecordCreateImplCopyWith(
+    _$LendingRecordCreateImpl value,
+    $Res Function(_$LendingRecordCreateImpl) then,
+  ) = __$$LendingRecordCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expectedReturnDate,
+    @JsonKey(includeIfNull: false) String? notes,
+  });
+}
+
+/// @nodoc
+class __$$LendingRecordCreateImplCopyWithImpl<$Res>
+    extends _$LendingRecordCreateCopyWithImpl<$Res, _$LendingRecordCreateImpl>
+    implements _$$LendingRecordCreateImplCopyWith<$Res> {
+  __$$LendingRecordCreateImplCopyWithImpl(
+    _$LendingRecordCreateImpl _value,
+    $Res Function(_$LendingRecordCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LendingRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? borrowerName = null,
+    Object? lentDate = freezed,
+    Object? expectedReturnDate = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      _$LendingRecordCreateImpl(
+        borrowerName: null == borrowerName
+            ? _value.borrowerName
+            : borrowerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lentDate: freezed == lentDate
+            ? _value.lentDate
+            : lentDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        expectedReturnDate: freezed == expectedReturnDate
+            ? _value.expectedReturnDate
+            : expectedReturnDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LendingRecordCreateImpl implements _LendingRecordCreate {
+  const _$LendingRecordCreateImpl({
+    required this.borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.expectedReturnDate,
+    @JsonKey(includeIfNull: false) this.notes,
+  });
+
+  factory _$LendingRecordCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LendingRecordCreateImplFromJson(json);
+
+  @override
+  final String borrowerName;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? lentDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? expectedReturnDate;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? notes;
+
+  @override
+  String toString() {
+    return 'LendingRecordCreate(borrowerName: $borrowerName, lentDate: $lentDate, expectedReturnDate: $expectedReturnDate, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LendingRecordCreateImpl &&
+            (identical(other.borrowerName, borrowerName) ||
+                other.borrowerName == borrowerName) &&
+            (identical(other.lentDate, lentDate) ||
+                other.lentDate == lentDate) &&
+            (identical(other.expectedReturnDate, expectedReturnDate) ||
+                other.expectedReturnDate == expectedReturnDate) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    borrowerName,
+    lentDate,
+    expectedReturnDate,
+    notes,
+  );
+
+  /// Create a copy of LendingRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LendingRecordCreateImplCopyWith<_$LendingRecordCreateImpl> get copyWith =>
+      __$$LendingRecordCreateImplCopyWithImpl<_$LendingRecordCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LendingRecordCreateImplToJson(this);
+  }
+}
+
+abstract class _LendingRecordCreate implements LendingRecordCreate {
+  const factory _LendingRecordCreate({
+    required final String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? expectedReturnDate,
+    @JsonKey(includeIfNull: false) final String? notes,
+  }) = _$LendingRecordCreateImpl;
+
+  factory _LendingRecordCreate.fromJson(Map<String, dynamic> json) =
+      _$LendingRecordCreateImpl.fromJson;
+
+  @override
+  String get borrowerName;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get lentDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expectedReturnDate;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get notes;
+
+  /// Create a copy of LendingRecordCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LendingRecordCreateImplCopyWith<_$LendingRecordCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LendingReturnBody _$LendingReturnBodyFromJson(Map<String, dynamic> json) {
+  return _LendingReturnBody.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LendingReturnBody {
+  @JsonKey(includeIfNull: false)
+  String? get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this LendingReturnBody to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LendingReturnBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LendingReturnBodyCopyWith<LendingReturnBody> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LendingReturnBodyCopyWith<$Res> {
+  factory $LendingReturnBodyCopyWith(
+    LendingReturnBody value,
+    $Res Function(LendingReturnBody) then,
+  ) = _$LendingReturnBodyCopyWithImpl<$Res, LendingReturnBody>;
+  @useResult
+  $Res call({@JsonKey(includeIfNull: false) String? notes});
+}
+
+/// @nodoc
+class _$LendingReturnBodyCopyWithImpl<$Res, $Val extends LendingReturnBody>
+    implements $LendingReturnBodyCopyWith<$Res> {
+  _$LendingReturnBodyCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LendingReturnBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? notes = freezed}) {
+    return _then(
+      _value.copyWith(
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LendingReturnBodyImplCopyWith<$Res>
+    implements $LendingReturnBodyCopyWith<$Res> {
+  factory _$$LendingReturnBodyImplCopyWith(
+    _$LendingReturnBodyImpl value,
+    $Res Function(_$LendingReturnBodyImpl) then,
+  ) = __$$LendingReturnBodyImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({@JsonKey(includeIfNull: false) String? notes});
+}
+
+/// @nodoc
+class __$$LendingReturnBodyImplCopyWithImpl<$Res>
+    extends _$LendingReturnBodyCopyWithImpl<$Res, _$LendingReturnBodyImpl>
+    implements _$$LendingReturnBodyImplCopyWith<$Res> {
+  __$$LendingReturnBodyImplCopyWithImpl(
+    _$LendingReturnBodyImpl _value,
+    $Res Function(_$LendingReturnBodyImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LendingReturnBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? notes = freezed}) {
+    return _then(
+      _$LendingReturnBodyImpl(
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LendingReturnBodyImpl implements _LendingReturnBody {
+  const _$LendingReturnBodyImpl({@JsonKey(includeIfNull: false) this.notes});
+
+  factory _$LendingReturnBodyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LendingReturnBodyImplFromJson(json);
+
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? notes;
+
+  @override
+  String toString() {
+    return 'LendingReturnBody(notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LendingReturnBodyImpl &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, notes);
+
+  /// Create a copy of LendingReturnBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LendingReturnBodyImplCopyWith<_$LendingReturnBodyImpl> get copyWith =>
+      __$$LendingReturnBodyImplCopyWithImpl<_$LendingReturnBodyImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LendingReturnBodyImplToJson(this);
+  }
+}
+
+abstract class _LendingReturnBody implements LendingReturnBody {
+  const factory _LendingReturnBody({
+    @JsonKey(includeIfNull: false) final String? notes,
+  }) = _$LendingReturnBodyImpl;
+
+  factory _LendingReturnBody.fromJson(Map<String, dynamic> json) =
+      _$LendingReturnBodyImpl.fromJson;
+
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get notes;
+
+  /// Create a copy of LendingReturnBody
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LendingReturnBodyImplCopyWith<_$LendingReturnBodyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ActivityLogEntry _$ActivityLogEntryFromJson(Map<String, dynamic> json) {
+  return _ActivityLogEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ActivityLogEntry {
+  String get id => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
+  String get eventType => throw _privateConstructorUsedError;
+  String? get fieldName => throw _privateConstructorUsedError;
+  String? get oldValue => throw _privateConstructorUsedError;
+  String? get newValue => throw _privateConstructorUsedError;
+  String? get userId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ActivityLogEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ActivityLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ActivityLogEntryCopyWith<ActivityLogEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ActivityLogEntryCopyWith<$Res> {
+  factory $ActivityLogEntryCopyWith(
+    ActivityLogEntry value,
+    $Res Function(ActivityLogEntry) then,
+  ) = _$ActivityLogEntryCopyWithImpl<$Res, ActivityLogEntry>;
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    String eventType,
+    String? fieldName,
+    String? oldValue,
+    String? newValue,
+    String? userId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$ActivityLogEntryCopyWithImpl<$Res, $Val extends ActivityLogEntry>
+    implements $ActivityLogEntryCopyWith<$Res> {
+  _$ActivityLogEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ActivityLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? eventType = null,
+    Object? fieldName = freezed,
+    Object? oldValue = freezed,
+    Object? newValue = freezed,
+    Object? userId = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            eventType: null == eventType
+                ? _value.eventType
+                : eventType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fieldName: freezed == fieldName
+                ? _value.fieldName
+                : fieldName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            oldValue: freezed == oldValue
+                ? _value.oldValue
+                : oldValue // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            newValue: freezed == newValue
+                ? _value.newValue
+                : newValue // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            userId: freezed == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ActivityLogEntryImplCopyWith<$Res>
+    implements $ActivityLogEntryCopyWith<$Res> {
+  factory _$$ActivityLogEntryImplCopyWith(
+    _$ActivityLogEntryImpl value,
+    $Res Function(_$ActivityLogEntryImpl) then,
+  ) = __$$ActivityLogEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String itemId,
+    String eventType,
+    String? fieldName,
+    String? oldValue,
+    String? newValue,
+    String? userId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$ActivityLogEntryImplCopyWithImpl<$Res>
+    extends _$ActivityLogEntryCopyWithImpl<$Res, _$ActivityLogEntryImpl>
+    implements _$$ActivityLogEntryImplCopyWith<$Res> {
+  __$$ActivityLogEntryImplCopyWithImpl(
+    _$ActivityLogEntryImpl _value,
+    $Res Function(_$ActivityLogEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ActivityLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = null,
+    Object? eventType = null,
+    Object? fieldName = freezed,
+    Object? oldValue = freezed,
+    Object? newValue = freezed,
+    Object? userId = freezed,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$ActivityLogEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        eventType: null == eventType
+            ? _value.eventType
+            : eventType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fieldName: freezed == fieldName
+            ? _value.fieldName
+            : fieldName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        oldValue: freezed == oldValue
+            ? _value.oldValue
+            : oldValue // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        newValue: freezed == newValue
+            ? _value.newValue
+            : newValue // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        userId: freezed == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ActivityLogEntryImpl implements _ActivityLogEntry {
+  const _$ActivityLogEntryImpl({
+    required this.id,
+    required this.itemId,
+    required this.eventType,
+    this.fieldName,
+    this.oldValue,
+    this.newValue,
+    this.userId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required this.createdAt,
+  });
+
+  factory _$ActivityLogEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ActivityLogEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String itemId;
+  @override
+  final String eventType;
+  @override
+  final String? fieldName;
+  @override
+  final String? oldValue;
+  @override
+  final String? newValue;
+  @override
+  final String? userId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'ActivityLogEntry(id: $id, itemId: $itemId, eventType: $eventType, fieldName: $fieldName, oldValue: $oldValue, newValue: $newValue, userId: $userId, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ActivityLogEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.eventType, eventType) ||
+                other.eventType == eventType) &&
+            (identical(other.fieldName, fieldName) ||
+                other.fieldName == fieldName) &&
+            (identical(other.oldValue, oldValue) ||
+                other.oldValue == oldValue) &&
+            (identical(other.newValue, newValue) ||
+                other.newValue == newValue) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    itemId,
+    eventType,
+    fieldName,
+    oldValue,
+    newValue,
+    userId,
+    createdAt,
+  );
+
+  /// Create a copy of ActivityLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ActivityLogEntryImplCopyWith<_$ActivityLogEntryImpl> get copyWith =>
+      __$$ActivityLogEntryImplCopyWithImpl<_$ActivityLogEntryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ActivityLogEntryImplToJson(this);
+  }
+}
+
+abstract class _ActivityLogEntry implements ActivityLogEntry {
+  const factory _ActivityLogEntry({
+    required final String id,
+    required final String itemId,
+    required final String eventType,
+    final String? fieldName,
+    final String? oldValue,
+    final String? newValue,
+    final String? userId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required final DateTime? createdAt,
+  }) = _$ActivityLogEntryImpl;
+
+  factory _ActivityLogEntry.fromJson(Map<String, dynamic> json) =
+      _$ActivityLogEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get itemId;
+  @override
+  String get eventType;
+  @override
+  String? get fieldName;
+  @override
+  String? get oldValue;
+  @override
+  String? get newValue;
+  @override
+  String? get userId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+
+  /// Create a copy of ActivityLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ActivityLogEntryImplCopyWith<_$ActivityLogEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ActivityLogPage _$ActivityLogPageFromJson(Map<String, dynamic> json) {
+  return _ActivityLogPage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ActivityLogPage {
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  List<ActivityLogEntry> get items => throw _privateConstructorUsedError;
+
+  /// Serializes this ActivityLogPage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ActivityLogPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ActivityLogPageCopyWith<ActivityLogPage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ActivityLogPageCopyWith<$Res> {
+  factory $ActivityLogPageCopyWith(
+    ActivityLogPage value,
+    $Res Function(ActivityLogPage) then,
+  ) = _$ActivityLogPageCopyWithImpl<$Res, ActivityLogPage>;
+  @useResult
+  $Res call({int page, int pageSize, int total, List<ActivityLogEntry> items});
+}
+
+/// @nodoc
+class _$ActivityLogPageCopyWithImpl<$Res, $Val extends ActivityLogPage>
+    implements $ActivityLogPageCopyWith<$Res> {
+  _$ActivityLogPageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ActivityLogPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? page = null,
+    Object? pageSize = null,
+    Object? total = null,
+    Object? items = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ActivityLogEntry>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ActivityLogPageImplCopyWith<$Res>
+    implements $ActivityLogPageCopyWith<$Res> {
+  factory _$$ActivityLogPageImplCopyWith(
+    _$ActivityLogPageImpl value,
+    $Res Function(_$ActivityLogPageImpl) then,
+  ) = __$$ActivityLogPageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int page, int pageSize, int total, List<ActivityLogEntry> items});
+}
+
+/// @nodoc
+class __$$ActivityLogPageImplCopyWithImpl<$Res>
+    extends _$ActivityLogPageCopyWithImpl<$Res, _$ActivityLogPageImpl>
+    implements _$$ActivityLogPageImplCopyWith<$Res> {
+  __$$ActivityLogPageImplCopyWithImpl(
+    _$ActivityLogPageImpl _value,
+    $Res Function(_$ActivityLogPageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ActivityLogPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? page = null,
+    Object? pageSize = null,
+    Object? total = null,
+    Object? items = null,
+  }) {
+    return _then(
+      _$ActivityLogPageImpl(
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ActivityLogEntry>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ActivityLogPageImpl implements _ActivityLogPage {
+  const _$ActivityLogPageImpl({
+    required this.page,
+    required this.pageSize,
+    required this.total,
+    required final List<ActivityLogEntry> items,
+  }) : _items = items;
+
+  factory _$ActivityLogPageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ActivityLogPageImplFromJson(json);
+
+  @override
+  final int page;
+  @override
+  final int pageSize;
+  @override
+  final int total;
+  final List<ActivityLogEntry> _items;
+  @override
+  List<ActivityLogEntry> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  String toString() {
+    return 'ActivityLogPage(page: $page, pageSize: $pageSize, total: $total, items: $items)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ActivityLogPageImpl &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize) &&
+            (identical(other.total, total) || other.total == total) &&
+            const DeepCollectionEquality().equals(other._items, _items));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    page,
+    pageSize,
+    total,
+    const DeepCollectionEquality().hash(_items),
+  );
+
+  /// Create a copy of ActivityLogPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ActivityLogPageImplCopyWith<_$ActivityLogPageImpl> get copyWith =>
+      __$$ActivityLogPageImplCopyWithImpl<_$ActivityLogPageImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ActivityLogPageImplToJson(this);
+  }
+}
+
+abstract class _ActivityLogPage implements ActivityLogPage {
+  const factory _ActivityLogPage({
+    required final int page,
+    required final int pageSize,
+    required final int total,
+    required final List<ActivityLogEntry> items,
+  }) = _$ActivityLogPageImpl;
+
+  factory _ActivityLogPage.fromJson(Map<String, dynamic> json) =
+      _$ActivityLogPageImpl.fromJson;
+
+  @override
+  int get page;
+  @override
+  int get pageSize;
+  @override
+  int get total;
+  @override
+  List<ActivityLogEntry> get items;
+
+  /// Create a copy of ActivityLogPage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ActivityLogPageImplCopyWith<_$ActivityLogPageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ConditionEntry _$ConditionEntryFromJson(Map<String, dynamic> json) {
+  return _ConditionEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConditionEntry {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'item_id')
+  String? get itemId => throw _privateConstructorUsedError;
+  String get condition => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  @JsonKey(
+    name: 'created_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(
+    name: 'updated_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ConditionEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConditionEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConditionEntryCopyWith<ConditionEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConditionEntryCopyWith<$Res> {
+  factory $ConditionEntryCopyWith(
+    ConditionEntry value,
+    $Res Function(ConditionEntry) then,
+  ) = _$ConditionEntryCopyWithImpl<$Res, ConditionEntry>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'item_id') String? itemId,
+    String condition,
+    String? notes,
+    @JsonKey(
+      name: 'created_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      name: 'updated_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$ConditionEntryCopyWithImpl<$Res, $Val extends ConditionEntry>
+    implements $ConditionEntryCopyWith<$Res> {
+  _$ConditionEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConditionEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = freezed,
+    Object? condition = null,
+    Object? notes = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemId: freezed == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            condition: null == condition
+                ? _value.condition
+                : condition // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ConditionEntryImplCopyWith<$Res>
+    implements $ConditionEntryCopyWith<$Res> {
+  factory _$$ConditionEntryImplCopyWith(
+    _$ConditionEntryImpl value,
+    $Res Function(_$ConditionEntryImpl) then,
+  ) = __$$ConditionEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'item_id') String? itemId,
+    String condition,
+    String? notes,
+    @JsonKey(
+      name: 'created_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      name: 'updated_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$ConditionEntryImplCopyWithImpl<$Res>
+    extends _$ConditionEntryCopyWithImpl<$Res, _$ConditionEntryImpl>
+    implements _$$ConditionEntryImplCopyWith<$Res> {
+  __$$ConditionEntryImplCopyWithImpl(
+    _$ConditionEntryImpl _value,
+    $Res Function(_$ConditionEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ConditionEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? itemId = freezed,
+    Object? condition = null,
+    Object? notes = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$ConditionEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemId: freezed == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        condition: null == condition
+            ? _value.condition
+            : condition // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ConditionEntryImpl implements _ConditionEntry {
+  const _$ConditionEntryImpl({
+    required this.id,
+    @JsonKey(name: 'item_id') required this.itemId,
+    required this.condition,
+    this.notes,
+    @JsonKey(
+      name: 'created_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      name: 'updated_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$ConditionEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConditionEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'item_id')
+  final String? itemId;
+  @override
+  final String condition;
+  @override
+  final String? notes;
+  @override
+  @JsonKey(
+    name: 'created_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  final DateTime? createdAt;
+  @override
+  @JsonKey(
+    name: 'updated_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'ConditionEntry(id: $id, itemId: $itemId, condition: $condition, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ConditionEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.condition, condition) ||
+                other.condition == condition) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    itemId,
+    condition,
+    notes,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of ConditionEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConditionEntryImplCopyWith<_$ConditionEntryImpl> get copyWith =>
+      __$$ConditionEntryImplCopyWithImpl<_$ConditionEntryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConditionEntryImplToJson(this);
+  }
+}
+
+abstract class _ConditionEntry implements ConditionEntry {
+  const factory _ConditionEntry({
+    required final String id,
+    @JsonKey(name: 'item_id') required final String? itemId,
+    required final String condition,
+    final String? notes,
+    @JsonKey(
+      name: 'created_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      name: 'updated_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$ConditionEntryImpl;
+
+  factory _ConditionEntry.fromJson(Map<String, dynamic> json) =
+      _$ConditionEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'item_id')
+  String? get itemId;
+  @override
+  String get condition;
+  @override
+  String? get notes;
+  @override
+  @JsonKey(
+    name: 'created_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get createdAt;
+  @override
+  @JsonKey(
+    name: 'updated_at',
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+  )
+  DateTime? get updatedAt;
+
+  /// Create a copy of ConditionEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConditionEntryImplCopyWith<_$ConditionEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MaintenanceEntryCreate _$MaintenanceEntryCreateFromJson(
+  Map<String, dynamic> json,
+) {
+  return _MaintenanceEntryCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MaintenanceEntryCreate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get scheduledDate => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get completedDate => throw _privateConstructorUsedError;
+  String get cost => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get description => throw _privateConstructorUsedError;
+
+  /// Serializes this MaintenanceEntryCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MaintenanceEntryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MaintenanceEntryCreateCopyWith<MaintenanceEntryCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MaintenanceEntryCreateCopyWith<$Res> {
+  factory $MaintenanceEntryCreateCopyWith(
+    MaintenanceEntryCreate value,
+    $Res Function(MaintenanceEntryCreate) then,
+  ) = _$MaintenanceEntryCreateCopyWithImpl<$Res, MaintenanceEntryCreate>;
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  });
+}
+
+/// @nodoc
+class _$MaintenanceEntryCreateCopyWithImpl<
+  $Res,
+  $Val extends MaintenanceEntryCreate
+>
+    implements $MaintenanceEntryCreateCopyWith<$Res> {
+  _$MaintenanceEntryCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MaintenanceEntryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? scheduledDate = freezed,
+    Object? completedDate = freezed,
+    Object? cost = null,
+    Object? description = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduledDate: freezed == scheduledDate
+                ? _value.scheduledDate
+                : scheduledDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            completedDate: freezed == completedDate
+                ? _value.completedDate
+                : completedDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            cost: null == cost
+                ? _value.cost
+                : cost // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MaintenanceEntryCreateImplCopyWith<$Res>
+    implements $MaintenanceEntryCreateCopyWith<$Res> {
+  factory _$$MaintenanceEntryCreateImplCopyWith(
+    _$MaintenanceEntryCreateImpl value,
+    $Res Function(_$MaintenanceEntryCreateImpl) then,
+  ) = __$$MaintenanceEntryCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  });
+}
+
+/// @nodoc
+class __$$MaintenanceEntryCreateImplCopyWithImpl<$Res>
+    extends
+        _$MaintenanceEntryCreateCopyWithImpl<$Res, _$MaintenanceEntryCreateImpl>
+    implements _$$MaintenanceEntryCreateImplCopyWith<$Res> {
+  __$$MaintenanceEntryCreateImplCopyWithImpl(
+    _$MaintenanceEntryCreateImpl _value,
+    $Res Function(_$MaintenanceEntryCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MaintenanceEntryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? scheduledDate = freezed,
+    Object? completedDate = freezed,
+    Object? cost = null,
+    Object? description = freezed,
+  }) {
+    return _then(
+      _$MaintenanceEntryCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduledDate: freezed == scheduledDate
+            ? _value.scheduledDate
+            : scheduledDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        completedDate: freezed == completedDate
+            ? _value.completedDate
+            : completedDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        cost: null == cost
+            ? _value.cost
+            : cost // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
+  const _$MaintenanceEntryCreateImpl({
+    required this.name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.completedDate,
+    this.cost = '0',
+    @JsonKey(includeIfNull: false) this.description,
+  });
+
+  factory _$MaintenanceEntryCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MaintenanceEntryCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? scheduledDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? completedDate;
+  @override
+  @JsonKey()
+  final String cost;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? description;
+
+  @override
+  String toString() {
+    return 'MaintenanceEntryCreate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MaintenanceEntryCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.scheduledDate, scheduledDate) ||
+                other.scheduledDate == scheduledDate) &&
+            (identical(other.completedDate, completedDate) ||
+                other.completedDate == completedDate) &&
+            (identical(other.cost, cost) || other.cost == cost) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    scheduledDate,
+    completedDate,
+    cost,
+    description,
+  );
+
+  /// Create a copy of MaintenanceEntryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MaintenanceEntryCreateImplCopyWith<_$MaintenanceEntryCreateImpl>
+  get copyWith =>
+      __$$MaintenanceEntryCreateImplCopyWithImpl<_$MaintenanceEntryCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MaintenanceEntryCreateImplToJson(this);
+  }
+}
+
+abstract class _MaintenanceEntryCreate implements MaintenanceEntryCreate {
+  const factory _MaintenanceEntryCreate({
+    required final String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? completedDate,
+    final String cost,
+    @JsonKey(includeIfNull: false) final String? description,
+  }) = _$MaintenanceEntryCreateImpl;
+
+  factory _MaintenanceEntryCreate.fromJson(Map<String, dynamic> json) =
+      _$MaintenanceEntryCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get scheduledDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get completedDate;
+  @override
+  String get cost;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get description;
+
+  /// Create a copy of MaintenanceEntryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MaintenanceEntryCreateImplCopyWith<_$MaintenanceEntryCreateImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+MaintenanceEntryUpdate _$MaintenanceEntryUpdateFromJson(
+  Map<String, dynamic> json,
+) {
+  return _MaintenanceEntryUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MaintenanceEntryUpdate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get scheduledDate => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get completedDate => throw _privateConstructorUsedError;
+  String get cost => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get description => throw _privateConstructorUsedError;
+
+  /// Serializes this MaintenanceEntryUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MaintenanceEntryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MaintenanceEntryUpdateCopyWith<MaintenanceEntryUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MaintenanceEntryUpdateCopyWith<$Res> {
+  factory $MaintenanceEntryUpdateCopyWith(
+    MaintenanceEntryUpdate value,
+    $Res Function(MaintenanceEntryUpdate) then,
+  ) = _$MaintenanceEntryUpdateCopyWithImpl<$Res, MaintenanceEntryUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  });
+}
+
+/// @nodoc
+class _$MaintenanceEntryUpdateCopyWithImpl<
+  $Res,
+  $Val extends MaintenanceEntryUpdate
+>
+    implements $MaintenanceEntryUpdateCopyWith<$Res> {
+  _$MaintenanceEntryUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MaintenanceEntryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? scheduledDate = freezed,
+    Object? completedDate = freezed,
+    Object? cost = null,
+    Object? description = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduledDate: freezed == scheduledDate
+                ? _value.scheduledDate
+                : scheduledDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            completedDate: freezed == completedDate
+                ? _value.completedDate
+                : completedDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            cost: null == cost
+                ? _value.cost
+                : cost // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MaintenanceEntryUpdateImplCopyWith<$Res>
+    implements $MaintenanceEntryUpdateCopyWith<$Res> {
+  factory _$$MaintenanceEntryUpdateImplCopyWith(
+    _$MaintenanceEntryUpdateImpl value,
+    $Res Function(_$MaintenanceEntryUpdateImpl) then,
+  ) = __$$MaintenanceEntryUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  });
+}
+
+/// @nodoc
+class __$$MaintenanceEntryUpdateImplCopyWithImpl<$Res>
+    extends
+        _$MaintenanceEntryUpdateCopyWithImpl<$Res, _$MaintenanceEntryUpdateImpl>
+    implements _$$MaintenanceEntryUpdateImplCopyWith<$Res> {
+  __$$MaintenanceEntryUpdateImplCopyWithImpl(
+    _$MaintenanceEntryUpdateImpl _value,
+    $Res Function(_$MaintenanceEntryUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MaintenanceEntryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? scheduledDate = freezed,
+    Object? completedDate = freezed,
+    Object? cost = null,
+    Object? description = freezed,
+  }) {
+    return _then(
+      _$MaintenanceEntryUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduledDate: freezed == scheduledDate
+            ? _value.scheduledDate
+            : scheduledDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        completedDate: freezed == completedDate
+            ? _value.completedDate
+            : completedDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        cost: null == cost
+            ? _value.cost
+            : cost // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
+  const _$MaintenanceEntryUpdateImpl({
+    required this.name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.completedDate,
+    this.cost = '0',
+    @JsonKey(includeIfNull: false) this.description,
+  });
+
+  factory _$MaintenanceEntryUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MaintenanceEntryUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? scheduledDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? completedDate;
+  @override
+  @JsonKey()
+  final String cost;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? description;
+
+  @override
+  String toString() {
+    return 'MaintenanceEntryUpdate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MaintenanceEntryUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.scheduledDate, scheduledDate) ||
+                other.scheduledDate == scheduledDate) &&
+            (identical(other.completedDate, completedDate) ||
+                other.completedDate == completedDate) &&
+            (identical(other.cost, cost) || other.cost == cost) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    scheduledDate,
+    completedDate,
+    cost,
+    description,
+  );
+
+  /// Create a copy of MaintenanceEntryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MaintenanceEntryUpdateImplCopyWith<_$MaintenanceEntryUpdateImpl>
+  get copyWith =>
+      __$$MaintenanceEntryUpdateImplCopyWithImpl<_$MaintenanceEntryUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MaintenanceEntryUpdateImplToJson(this);
+  }
+}
+
+abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
+  const factory _MaintenanceEntryUpdate({
+    required final String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? completedDate,
+    final String cost,
+    @JsonKey(includeIfNull: false) final String? description,
+  }) = _$MaintenanceEntryUpdateImpl;
+
+  factory _MaintenanceEntryUpdate.fromJson(Map<String, dynamic> json) =
+      _$MaintenanceEntryUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get scheduledDate;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get completedDate;
+  @override
+  String get cost;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get description;
+
+  /// Create a copy of MaintenanceEntryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MaintenanceEntryUpdateImplCopyWith<_$MaintenanceEntryUpdateImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}

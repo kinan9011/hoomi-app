@@ -485,6 +485,168 @@ class ItemMediaUploadDraft with _$ItemMediaUploadDraft {
       _$ItemMediaUploadDraftFromJson(json);
 }
 
+@freezed
+class LendingRecord with _$LendingRecord {
+  const LendingRecord._();
+
+  const factory LendingRecord({
+    required String id,
+    required String itemId,
+    required String borrowerName,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? lentDate,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? expectedReturnDate,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? returnedDate,
+    String? notes,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    required DateTime? createdAt,
+  }) = _LendingRecord;
+
+  factory LendingRecord.fromJson(Map<String, dynamic> json) =>
+      _$LendingRecordFromJson(json);
+
+  bool get isReturned => returnedDate != null;
+}
+
+@freezed
+class LendingRecordCreate with _$LendingRecordCreate {
+  const factory LendingRecordCreate({
+    required String borrowerName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? lentDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expectedReturnDate,
+    @JsonKey(includeIfNull: false) String? notes,
+  }) = _LendingRecordCreate;
+
+  factory LendingRecordCreate.fromJson(Map<String, dynamic> json) =>
+      _$LendingRecordCreateFromJson(json);
+}
+
+@freezed
+class LendingReturnBody with _$LendingReturnBody {
+  const factory LendingReturnBody({
+    @JsonKey(includeIfNull: false) String? notes,
+  }) = _LendingReturnBody;
+
+  factory LendingReturnBody.fromJson(Map<String, dynamic> json) =>
+      _$LendingReturnBodyFromJson(json);
+}
+
+@freezed
+class ActivityLogEntry with _$ActivityLogEntry {
+  const factory ActivityLogEntry({
+    required String id,
+    required String itemId,
+    required String eventType,
+    String? fieldName,
+    String? oldValue,
+    String? newValue,
+    String? userId,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    required DateTime? createdAt,
+  }) = _ActivityLogEntry;
+
+  factory ActivityLogEntry.fromJson(Map<String, dynamic> json) =>
+      _$ActivityLogEntryFromJson(json);
+}
+
+@freezed
+class ActivityLogPage with _$ActivityLogPage {
+  const factory ActivityLogPage({
+    required int page,
+    required int pageSize,
+    required int total,
+    required List<ActivityLogEntry> items,
+  }) = _ActivityLogPage;
+
+  factory ActivityLogPage.fromJson(Map<String, dynamic> json) =>
+      _$ActivityLogPageFromJson(json);
+}
+
+@freezed
+class ConditionEntry with _$ConditionEntry {
+  const factory ConditionEntry({
+    required String id,
+    @JsonKey(name: 'item_id') required String? itemId,
+    required String condition,
+    String? notes,
+    @JsonKey(
+      name: 'created_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      name: 'updated_at',
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _ConditionEntry;
+
+  factory ConditionEntry.fromJson(Map<String, dynamic> json) =>
+      _$ConditionEntryFromJson(json);
+}
+
+@freezed
+class MaintenanceEntryCreate with _$MaintenanceEntryCreate {
+  const factory MaintenanceEntryCreate({
+    required String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    @Default('0') String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  }) = _MaintenanceEntryCreate;
+
+  factory MaintenanceEntryCreate.fromJson(Map<String, dynamic> json) =>
+      _$MaintenanceEntryCreateFromJson(json);
+}
+
+@freezed
+class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
+  const factory MaintenanceEntryUpdate({
+    required String name,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? scheduledDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? completedDate,
+    @Default('0') String cost,
+    @JsonKey(includeIfNull: false) String? description,
+  }) = _MaintenanceEntryUpdate;
+
+  factory MaintenanceEntryUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MaintenanceEntryUpdateFromJson(json);
+}
+
 DateTime? _nullableDateTimeFromJson(Object? value) {
   if (value == null) {
     return null;
