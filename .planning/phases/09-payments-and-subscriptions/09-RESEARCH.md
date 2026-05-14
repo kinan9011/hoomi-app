@@ -610,27 +610,31 @@ Future<void> openStripeCheckout(String checkoutUrl) async {
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Backend API contract for `GET /subscription/status`**
    - What we know: D-03 says backend is authoritative; client fetches this endpoint
    - What's unclear: exact response shape (fields: `tier`, `isActive`, `expiresAt`?); exact path
    - Recommendation: Plan 9.2 should document the assumed shape and add a TODO for backend confirmation before execution
+   - RESOLVED: Plan 9.2 T1 documents assumed shape with [ASSUMED endpoint] annotation. Backend team must confirm before execution.
 
 2. **Backend API for Stripe checkout session generation**
    - What we know: Desktop flow requires a Stripe checkout URL; app must get it somehow
    - What's unclear: Does the backend expose `POST /subscription/checkout`? What request body?
    - Recommendation: Treat as `[ASSUMED]`; Plan 9.2 should stub this and flag for backend team confirmation
+   - RESOLVED: Plan 9.2 T1 uses POST /subscription/checkout with {tier: tier} body; marked [ASSUMED — confirm with backend team].
 
 3. **IAP product IDs for Premium subscription and Self-Host one-time purchase**
    - What we know: One product ID for Premium (recurring subscription), one for Self-Host (non-consumable one-time)
    - What's unclear: Actual store product IDs
    - Recommendation: Plan 9.2 should define placeholder const strings (e.g., `kPremiumProductId`, `kSelfHostProductId`) that can be replaced before store submission
+   - RESOLVED: Plan 9.2 T1 defines kPremiumProductId = 'com.swovo.hoomi.premium' and kSelfHostProductId = 'com.swovo.hoomi.selfhost.onetime' with [ASSUMED] comments. user_setup in 09-02 directs replacement via App Store Connect / Google Play Console.
 
 4. **Self-Host tier vs Premium access hierarchy**
    - What we know: D-08 — server URL requires Self-Host; module drawer requires Premium
    - What's unclear: Does Self-Host also grant Premium module drawer access? (Is it a superset?)
    - Recommendation: Planner should define `hasAccess()` assuming Self-Host ⊇ Premium until clarified; flag as assumption A4
+   - RESOLVED: Plan 9.3 T1 SubscriptionTier.hasAccess() implements Self-Host ⊇ Premium hierarchy (selfHost grants all premium access plus server URL). Confirmed as A4 assumption.
 
 ---
 
