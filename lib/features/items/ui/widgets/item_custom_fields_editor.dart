@@ -21,8 +21,8 @@ class ItemCustomFieldsEditor extends StatefulWidget {
 class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   late List<ItemCustomField> _fields;
   int? _editingIndex;
-  final Map<int, TextEditingController> _keyControllers = {};
-  final Map<int, TextEditingController> _valueControllers = {};
+  final Map<String, TextEditingController> _keyControllers = {};
+  final Map<String, TextEditingController> _valueControllers = {};
   String? _newFieldType = 'text';
   bool _addingNew = false;
   final TextEditingController _newKeyController = TextEditingController();
@@ -46,13 +46,20 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
     widget.onChanged(_fields);
   }
 
+  String _fieldKey(ItemCustomField f) => f.id ?? f.name;
+
   void _dismissField(int index) {
     final removedField = _fields[index];
+    final key = _fieldKey(removedField);
+    _keyControllers.remove(key)?.dispose();
+    _valueControllers.remove(key)?.dispose();
     setState(() {
       _fields.removeAt(index);
-      _keyControllers.remove(index);
-      _valueControllers.remove(index);
-      if (_editingIndex == index) _editingIndex = null;
+      if (_editingIndex == index) {
+        _editingIndex = null;
+      } else if (_editingIndex != null && _editingIndex! > index) {
+        _editingIndex = _editingIndex! - 1;
+      }
     });
     _notify();
 
@@ -73,12 +80,13 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
     );
   }
 
-  void _ensureController(int index, ItemCustomField field) {
-    if (!_keyControllers.containsKey(index)) {
-      _keyControllers[index] = TextEditingController(text: field.name);
+  void _ensureController(ItemCustomField field) {
+    final key = _fieldKey(field);
+    if (!_keyControllers.containsKey(key)) {
+      _keyControllers[key] = TextEditingController(text: field.name);
     }
-    if (!_valueControllers.containsKey(index)) {
-      _valueControllers[index] = TextEditingController(
+    if (!_valueControllers.containsKey(key)) {
+      _valueControllers[key] = TextEditingController(
         text: field.type == 'number'
             ? field.numberValue.toString()
             : field.textValue,
@@ -109,6 +117,18 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
   Widget _buildIdleRow(int index, ItemCustomField field) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    if (field.type == 'boolean') {
+      return ListTile(
+        leading: Icon(Icons.lock_outline, size: 16, color: theme.colorScheme.outline),
+        title: Text(field.name, style: theme.textTheme.labelLarge),
+        subtitle: Text(
+          field.booleanValue == true ? 'true' : 'false',
+          style: theme.textTheme.bodyMedium,
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+        dense: true,
+      );
+    }
     return ListTile(
       leading: Icon(Icons.drag_handle, color: theme.colorScheme.outline),
       title: Text(field.name, style: theme.textTheme.labelLarge),
@@ -123,7 +143,7 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
         child: IconButton(
           icon: const Icon(Icons.edit_outlined),
           onPressed: () {
-            _ensureController(index, field);
+            _ensureController(field);
             setState(() => _editingIndex = index);
           },
         ),
@@ -135,12 +155,13 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
 
   Widget _buildEditRow(int index, ItemCustomField field) {
     final l10n = AppLocalizations.of(context)!;
+    final key = _fieldKey(field);
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
         children: [
           TextFormField(
-            controller: _keyControllers[index],
+            controller: _keyControllers[key],
             decoration: InputDecoration(
               labelText: l10n.itemFormFieldNameLabel,
               hintText: l10n.itemFormFieldNameHint,
@@ -148,7 +169,7 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextFormField(
-            controller: _valueControllers[index],
+            controller: _valueControllers[key],
             keyboardType: field.type == 'number'
                 ? TextInputType.number
                 : TextInputType.text,
@@ -165,13 +186,13 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
             child: TextButton(
               onPressed: () {
                 final updatedField = field.copyWith(
-                  name: _keyControllers[index]!.text.trim(),
+                  name: _keyControllers[key]!.text.trim(),
                   textValue: field.type == 'text'
-                      ? _valueControllers[index]!.text.trim()
+                      ? _valueControllers[key]!.text.trim()
                       : field.textValue,
                   numberValue: field.type == 'number'
                       ? int.tryParse(
-                              _valueControllers[index]!.text.trim()) ??
+                              _valueControllers[key]!.text.trim()) ??
                           field.numberValue
                       : field.numberValue,
                 );
@@ -307,7 +328,9 @@ class _ItemCustomFieldsEditorState extends State<ItemCustomFieldsEditor> {
                 ? DismissDirection.startToEnd
                 : DismissDirection.endToStart,
             background: Container(
-              alignment: Alignment.centerRight,
+              alignment: Directionality.of(context) == TextDirection.rtl
+                  ? Alignment.centerLeft
+                  : Alignment.centerRight,
               padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
               color: theme.colorScheme.error,
               child: Icon(
