@@ -2113,6 +2113,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Service'**
   String get termsOfServiceLabel;
+
+  /// No description provided for @tabDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tabDetails;
+
+  /// No description provided for @tabMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get tabMaintenance;
+
+  /// No description provided for @tabLending.
+  ///
+  /// In en, this message translates to:
+  /// **'Lending'**
+  String get tabLending;
+
+  /// No description provided for @tabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get tabActivity;
+
+  /// No description provided for @tabConditionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition History'**
+  String get tabConditionHistory;
+
+  /// No description provided for @maintenanceAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Maintenance'**
+  String get maintenanceAddAction;
+
+  /// No description provided for @maintenanceEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Maintenance'**
+  String get maintenanceEditAction;
+
+  /// No description provided for @maintenanceDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Maintenance'**
+  String get maintenanceDeleteAction;
+
+  /// No description provided for @maintenanceMarkCompleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Completed'**
+  String get maintenanceMarkCompleteAction;
+
+  /// No description provided for @maintenanceSheetTitleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Maintenance Record'**
+  String get maintenanceSheetTitleCreate;
+
+  /// No description provided for @maintenanceSheetTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Maintenance Record'**
+  String get maintenanceSheetTitleEdit;
+
+  /// No description provided for @maintenanceSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Maintenance'**
+  String get maintenanceSaveAction;
+
+  /// No description provided for @maintenanceNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Name'**
+  String get maintenanceNameLabel;
+
+  /// No description provided for @maintenanceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a maintenance name before saving.'**
+  String get maintenanceNameRequired;
+
+  /// No description provided for @maintenanceScheduledDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Date'**
+  String get maintenanceScheduledDateLabel;
+
+  /// No description provided for @maintenanceCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get maintenanceCostLabel;
+
+  /// No description provided for @maintenanceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get maintenanceNotesLabel;
+
+  /// No description provided for @maintenanceCompletedToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Completed'**
+  String get maintenanceCompletedToggleLabel;
+
+  /// No description provided for @maintenanceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance records yet'**
+  String get maintenanceEmptyTitle;
+
+  /// No description provided for @maintenanceEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule and track maintenance for this item. Tap Add Maintenance to get started.'**
+  String get maintenanceEmptyBody;
+
+  /// No description provided for @maintenanceLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load maintenance records. Check the connection and try again.'**
+  String get maintenanceLoadError;
+
+  /// No description provided for @maintenanceReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Maintenance'**
+  String get maintenanceReloadAction;
+
+  /// No description provided for @maintenanceDeleteDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Maintenance'**
+  String get maintenanceDeleteDialogTitle;
+
+  /// No description provided for @maintenanceDeleteDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {maintenanceName}? This record will be permanently removed.'**
+  String maintenanceDeleteDialogBody(String maintenanceName);
+
+  /// No description provided for @maintenanceDeleteConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Maintenance'**
+  String get maintenanceDeleteConfirmAction;
+
+  /// No description provided for @maintenanceDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not delete this maintenance record. Try again.'**
+  String get maintenanceDeleteError;
+
+  /// No description provided for @maintenanceSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save this maintenance record. Review the fields and try again.'**
+  String get maintenanceSaveError;
+
+  /// No description provided for @maintenanceMarkCompleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as completed.'**
+  String get maintenanceMarkCompleteSuccess;
+
+  /// No description provided for @maintenanceMarkCompleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not update this record. Try again.'**
+  String get maintenanceMarkCompleteError;
+
+  /// No description provided for @maintenanceStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get maintenanceStatusPending;
+
+  /// No description provided for @maintenanceStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get maintenanceStatusCompleted;
+
+  /// No description provided for @lendingLendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend Item'**
+  String get lendingLendAction;
+
+  /// No description provided for @lendingSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend This Item'**
+  String get lendingSheetTitle;
+
+  /// No description provided for @lendingSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Lending'**
+  String get lendingSaveAction;
+
+  /// No description provided for @lendingBorrowerNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrower Name'**
+  String get lendingBorrowerNameLabel;
+
+  /// No description provided for @lendingBorrowerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a borrower name before saving.'**
+  String get lendingBorrowerNameRequired;
+
+  /// No description provided for @lendingLentDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend Date'**
+  String get lendingLentDateLabel;
+
+  /// No description provided for @lendingLentDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a lend date before saving.'**
+  String get lendingLentDateRequired;
+
+  /// No description provided for @lendingExpectedReturnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected Return Date'**
+  String get lendingExpectedReturnLabel;
+
+  /// No description provided for @lendingNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get lendingNotesLabel;
+
+  /// No description provided for @lendingStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get lendingStatusActive;
+
+  /// No description provided for @lendingStatusReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get lendingStatusReturned;
+
+  /// No description provided for @lendingMarkReturnedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Returned'**
+  String get lendingMarkReturnedAction;
+
+  /// No description provided for @lendingDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Lending Record'**
+  String get lendingDeleteAction;
+
+  /// No description provided for @lendingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No lending records yet'**
+  String get lendingEmptyTitle;
+
+  /// No description provided for @lendingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track who has borrowed this item. Tap Lend Item to record a loan.'**
+  String get lendingEmptyBody;
+
+  /// No description provided for @lendingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load lending records. Check the connection and try again.'**
+  String get lendingLoadError;
+
+  /// No description provided for @lendingReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Lending'**
+  String get lendingReloadAction;
+
+  /// No description provided for @lendingDeleteDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Lending Record'**
+  String get lendingDeleteDialogTitle;
+
+  /// No description provided for @lendingDeleteDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the lending record for {borrowerName}? This cannot be undone.'**
+  String lendingDeleteDialogBody(String borrowerName);
+
+  /// No description provided for @lendingDeleteConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Lending Record'**
+  String get lendingDeleteConfirmAction;
+
+  /// No description provided for @lendingDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not delete this lending record. Try again.'**
+  String get lendingDeleteError;
+
+  /// No description provided for @lendingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save this lending record. Review the fields and try again.'**
+  String get lendingSaveError;
+
+  /// No description provided for @lendingReturnSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as returned.'**
+  String get lendingReturnSuccess;
+
+  /// No description provided for @lendingReturnError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not mark this item as returned. Try again.'**
+  String get lendingReturnError;
+
+  /// No description provided for @activityFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get activityFilterAll;
+
+  /// No description provided for @activityFilterMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get activityFilterMoves;
+
+  /// No description provided for @activityFilterFieldChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Changes'**
+  String get activityFilterFieldChanges;
+
+  /// No description provided for @activityLoadMoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More Activity'**
+  String get activityLoadMoreAction;
+
+  /// No description provided for @activityLoadingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading more activity...'**
+  String get activityLoadingMore;
+
+  /// No description provided for @activityAllLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'All activity loaded.'**
+  String get activityAllLoaded;
+
+  /// No description provided for @activityEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get activityEmptyTitle;
+
+  /// No description provided for @activityEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions on this item will appear here over time.'**
+  String get activityEmptyBody;
+
+  /// No description provided for @activityLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load activity. Check the connection and try again.'**
+  String get activityLoadError;
+
+  /// No description provided for @activityReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Activity'**
+  String get activityReloadAction;
+
+  /// No description provided for @conditionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get conditionNew;
+
+  /// No description provided for @conditionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get conditionGood;
+
+  /// No description provided for @conditionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get conditionFair;
+
+  /// No description provided for @conditionPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get conditionPoor;
+
+  /// No description provided for @conditionHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No condition history yet'**
+  String get conditionHistoryEmptyTitle;
+
+  /// No description provided for @conditionHistoryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition changes for this item will appear here when recorded.'**
+  String get conditionHistoryEmptyBody;
+
+  /// No description provided for @conditionHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load condition history. Check the connection and try again.'**
+  String get conditionHistoryLoadError;
+
+  /// No description provided for @conditionHistoryReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Condition History'**
+  String get conditionHistoryReloadAction;
 }
 
 class _AppLocalizationsDelegate

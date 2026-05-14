@@ -1151,4 +1151,241 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsOfServiceLabel => 'شروط الخدمة';
+
+  @override
+  String get tabDetails => 'التفاصيل';
+
+  @override
+  String get tabMaintenance => 'الصيانة';
+
+  @override
+  String get tabLending => 'الإعارة';
+
+  @override
+  String get tabActivity => 'النشاط';
+
+  @override
+  String get tabConditionHistory => 'سجل الحالة';
+
+  @override
+  String get maintenanceAddAction => 'إضافة صيانة';
+
+  @override
+  String get maintenanceEditAction => 'تعديل الصيانة';
+
+  @override
+  String get maintenanceDeleteAction => 'حذف الصيانة';
+
+  @override
+  String get maintenanceMarkCompleteAction => 'تمييز كمكتملة';
+
+  @override
+  String get maintenanceSheetTitleCreate => 'إضافة سجل صيانة';
+
+  @override
+  String get maintenanceSheetTitleEdit => 'تعديل سجل الصيانة';
+
+  @override
+  String get maintenanceSaveAction => 'حفظ الصيانة';
+
+  @override
+  String get maintenanceNameLabel => 'اسم الصيانة';
+
+  @override
+  String get maintenanceNameRequired => 'أدخل اسم الصيانة قبل الحفظ.';
+
+  @override
+  String get maintenanceScheduledDateLabel => 'التاريخ المجدول';
+
+  @override
+  String get maintenanceCostLabel => 'التكلفة';
+
+  @override
+  String get maintenanceNotesLabel => 'ملاحظات';
+
+  @override
+  String get maintenanceCompletedToggleLabel => 'تمييز كمكتملة';
+
+  @override
+  String get maintenanceEmptyTitle => 'لا توجد سجلات صيانة بعد';
+
+  @override
+  String get maintenanceEmptyBody =>
+      'جدول وتتبع صيانة هذا العنصر. اضغط على إضافة صيانة للبدء.';
+
+  @override
+  String get maintenanceLoadError =>
+      'تعذر على هومي تحميل سجلات الصيانة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get maintenanceReloadAction => 'إعادة تحميل الصيانة';
+
+  @override
+  String get maintenanceDeleteDialogTitle => 'حذف الصيانة';
+
+  @override
+  String maintenanceDeleteDialogBody(String maintenanceName) {
+    return 'حذف $maintenanceName؟ سيتم إزالة هذا السجل نهائياً.';
+  }
+
+  @override
+  String get maintenanceDeleteConfirmAction => 'حذف الصيانة';
+
+  @override
+  String get maintenanceDeleteError =>
+      'تعذر على هومي حذف سجل الصيانة. حاول مرة أخرى.';
+
+  @override
+  String get maintenanceSaveError =>
+      'تعذر على هومي حفظ سجل الصيانة. راجع الحقول وحاول مرة أخرى.';
+
+  @override
+  String get maintenanceMarkCompleteSuccess => 'تم التمييز كمكتملة.';
+
+  @override
+  String get maintenanceMarkCompleteError =>
+      'تعذر على هومي تحديث هذا السجل. حاول مرة أخرى.';
+
+  @override
+  String get maintenanceStatusPending => 'معلق';
+
+  @override
+  String get maintenanceStatusCompleted => 'مكتمل';
+
+  @override
+  String get lendingLendAction => 'إعارة العنصر';
+
+  @override
+  String get lendingSheetTitle => 'إعارة هذا العنصر';
+
+  @override
+  String get lendingSaveAction => 'حفظ الإعارة';
+
+  @override
+  String get lendingBorrowerNameLabel => 'اسم المستعير';
+
+  @override
+  String get lendingBorrowerNameRequired => 'أدخل اسم المستعير قبل الحفظ.';
+
+  @override
+  String get lendingLentDateLabel => 'تاريخ الإعارة';
+
+  @override
+  String get lendingLentDateRequired => 'أدخل تاريخ الإعارة قبل الحفظ.';
+
+  @override
+  String get lendingExpectedReturnLabel => 'تاريخ الإعادة المتوقع';
+
+  @override
+  String get lendingNotesLabel => 'ملاحظات';
+
+  @override
+  String get lendingStatusActive => 'نشط';
+
+  @override
+  String get lendingStatusReturned => 'مُعاد';
+
+  @override
+  String get lendingMarkReturnedAction => 'تمييز كمُعاد';
+
+  @override
+  String get lendingDeleteAction => 'حذف سجل الإعارة';
+
+  @override
+  String get lendingEmptyTitle => 'لا توجد سجلات إعارة بعد';
+
+  @override
+  String get lendingEmptyBody =>
+      'تتبع من استعار هذا العنصر. اضغط على إعارة العنصر لتسجيل إعارة.';
+
+  @override
+  String get lendingLoadError =>
+      'تعذر على هومي تحميل سجلات الإعارة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get lendingReloadAction => 'إعادة تحميل الإعارة';
+
+  @override
+  String get lendingDeleteDialogTitle => 'حذف سجل الإعارة';
+
+  @override
+  String lendingDeleteDialogBody(String borrowerName) {
+    return 'حذف سجل الإعارة الخاص بـ $borrowerName؟ لا يمكن التراجع عن هذا.';
+  }
+
+  @override
+  String get lendingDeleteConfirmAction => 'حذف سجل الإعارة';
+
+  @override
+  String get lendingDeleteError =>
+      'تعذر على هومي حذف سجل الإعارة. حاول مرة أخرى.';
+
+  @override
+  String get lendingSaveError =>
+      'تعذر على هومي حفظ سجل الإعارة. راجع الحقول وحاول مرة أخرى.';
+
+  @override
+  String get lendingReturnSuccess => 'تم التمييز كمُعاد.';
+
+  @override
+  String get lendingReturnError =>
+      'تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.';
+
+  @override
+  String get activityFilterAll => 'الكل';
+
+  @override
+  String get activityFilterMoves => 'التنقلات';
+
+  @override
+  String get activityFilterFieldChanges => 'تغييرات الحقول';
+
+  @override
+  String get activityLoadMoreAction => 'تحميل المزيد من النشاط';
+
+  @override
+  String get activityLoadingMore => 'جارٍ تحميل المزيد من النشاط...';
+
+  @override
+  String get activityAllLoaded => 'تم تحميل جميع النشاط.';
+
+  @override
+  String get activityEmptyTitle => 'لا يوجد نشاط بعد';
+
+  @override
+  String get activityEmptyBody =>
+      'ستظهر هنا الإجراءات المتخذة على هذا العنصر بمرور الوقت.';
+
+  @override
+  String get activityLoadError =>
+      'تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get activityReloadAction => 'إعادة تحميل النشاط';
+
+  @override
+  String get conditionNew => 'جديد';
+
+  @override
+  String get conditionGood => 'جيد';
+
+  @override
+  String get conditionFair => 'مقبول';
+
+  @override
+  String get conditionPoor => 'سيئ';
+
+  @override
+  String get conditionHistoryEmptyTitle => 'لا يوجد سجل للحالة بعد';
+
+  @override
+  String get conditionHistoryEmptyBody =>
+      'ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.';
+
+  @override
+  String get conditionHistoryLoadError =>
+      'تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get conditionHistoryReloadAction => 'إعادة تحميل سجل الحالة';
 }

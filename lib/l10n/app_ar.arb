@@ -481,5 +481,97 @@
   "appVersionLabel": "الإصدار",
   "openSourceLicensesLabel": "تراخيص المصدر المفتوح",
   "privacyPolicyLabel": "سياسة الخصوصية",
-  "termsOfServiceLabel": "شروط الخدمة"
+  "termsOfServiceLabel": "شروط الخدمة",
+
+  "tabDetails": "التفاصيل",
+  "tabMaintenance": "الصيانة",
+  "tabLending": "الإعارة",
+  "tabActivity": "النشاط",
+  "tabConditionHistory": "سجل الحالة",
+
+  "maintenanceAddAction": "إضافة صيانة",
+  "maintenanceEditAction": "تعديل الصيانة",
+  "maintenanceDeleteAction": "حذف الصيانة",
+  "maintenanceMarkCompleteAction": "تمييز كمكتملة",
+  "maintenanceSheetTitleCreate": "إضافة سجل صيانة",
+  "maintenanceSheetTitleEdit": "تعديل سجل الصيانة",
+  "maintenanceSaveAction": "حفظ الصيانة",
+  "maintenanceNameLabel": "اسم الصيانة",
+  "maintenanceNameRequired": "أدخل اسم الصيانة قبل الحفظ.",
+  "maintenanceScheduledDateLabel": "التاريخ المجدول",
+  "maintenanceCostLabel": "التكلفة",
+  "maintenanceNotesLabel": "ملاحظات",
+  "maintenanceCompletedToggleLabel": "تمييز كمكتملة",
+  "maintenanceEmptyTitle": "لا توجد سجلات صيانة بعد",
+  "maintenanceEmptyBody": "جدول وتتبع صيانة هذا العنصر. اضغط على إضافة صيانة للبدء.",
+  "maintenanceLoadError": "تعذر على هومي تحميل سجلات الصيانة. تحقق من الاتصال وحاول مرة أخرى.",
+  "maintenanceReloadAction": "إعادة تحميل الصيانة",
+  "maintenanceDeleteDialogTitle": "حذف الصيانة",
+  "maintenanceDeleteDialogBody": "حذف {maintenanceName}؟ سيتم إزالة هذا السجل نهائياً.",
+  "@maintenanceDeleteDialogBody": {
+    "placeholders": {
+      "maintenanceName": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDeleteConfirmAction": "حذف الصيانة",
+  "maintenanceDeleteError": "تعذر على هومي حذف سجل الصيانة. حاول مرة أخرى.",
+  "maintenanceSaveError": "تعذر على هومي حفظ سجل الصيانة. راجع الحقول وحاول مرة أخرى.",
+  "maintenanceMarkCompleteSuccess": "تم التمييز كمكتملة.",
+  "maintenanceMarkCompleteError": "تعذر على هومي تحديث هذا السجل. حاول مرة أخرى.",
+  "maintenanceStatusPending": "معلق",
+  "maintenanceStatusCompleted": "مكتمل",
+
+  "lendingLendAction": "إعارة العنصر",
+  "lendingSheetTitle": "إعارة هذا العنصر",
+  "lendingSaveAction": "حفظ الإعارة",
+  "lendingBorrowerNameLabel": "اسم المستعير",
+  "lendingBorrowerNameRequired": "أدخل اسم المستعير قبل الحفظ.",
+  "lendingLentDateLabel": "تاريخ الإعارة",
+  "lendingLentDateRequired": "أدخل تاريخ الإعارة قبل الحفظ.",
+  "lendingExpectedReturnLabel": "تاريخ الإعادة المتوقع",
+  "lendingNotesLabel": "ملاحظات",
+  "lendingStatusActive": "نشط",
+  "lendingStatusReturned": "مُعاد",
+  "lendingMarkReturnedAction": "تمييز كمُعاد",
+  "lendingDeleteAction": "حذف سجل الإعارة",
+  "lendingEmptyTitle": "لا توجد سجلات إعارة بعد",
+  "lendingEmptyBody": "تتبع من استعار هذا العنصر. اضغط على إعارة العنصر لتسجيل إعارة.",
+  "lendingLoadError": "تعذر على هومي تحميل سجلات الإعارة. تحقق من الاتصال وحاول مرة أخرى.",
+  "lendingReloadAction": "إعادة تحميل الإعارة",
+  "lendingDeleteDialogTitle": "حذف سجل الإعارة",
+  "lendingDeleteDialogBody": "حذف سجل الإعارة الخاص بـ {borrowerName}؟ لا يمكن التراجع عن هذا.",
+  "@lendingDeleteDialogBody": {
+    "placeholders": {
+      "borrowerName": {
+        "type": "String"
+      }
+    }
+  },
+  "lendingDeleteConfirmAction": "حذف سجل الإعارة",
+  "lendingDeleteError": "تعذر على هومي حذف سجل الإعارة. حاول مرة أخرى.",
+  "lendingSaveError": "تعذر على هومي حفظ سجل الإعارة. راجع الحقول وحاول مرة أخرى.",
+  "lendingReturnSuccess": "تم التمييز كمُعاد.",
+  "lendingReturnError": "تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.",
+
+  "activityFilterAll": "الكل",
+  "activityFilterMoves": "التنقلات",
+  "activityFilterFieldChanges": "تغييرات الحقول",
+  "activityLoadMoreAction": "تحميل المزيد من النشاط",
+  "activityLoadingMore": "جارٍ تحميل المزيد من النشاط...",
+  "activityAllLoaded": "تم تحميل جميع النشاط.",
+  "activityEmptyTitle": "لا يوجد نشاط بعد",
+  "activityEmptyBody": "ستظهر هنا الإجراءات المتخذة على هذا العنصر بمرور الوقت.",
+  "activityLoadError": "تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.",
+  "activityReloadAction": "إعادة تحميل النشاط",
+
+  "conditionNew": "جديد",
+  "conditionGood": "جيد",
+  "conditionFair": "مقبول",
+  "conditionPoor": "سيئ",
+  "conditionHistoryEmptyTitle": "لا يوجد سجل للحالة بعد",
+  "conditionHistoryEmptyBody": "ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.",
+  "conditionHistoryLoadError": "تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.",
+  "conditionHistoryReloadAction": "إعادة تحميل سجل الحالة"
 }

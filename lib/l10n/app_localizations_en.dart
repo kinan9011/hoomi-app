@@ -1140,4 +1140,243 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfServiceLabel => 'Terms of Service';
+
+  @override
+  String get tabDetails => 'Details';
+
+  @override
+  String get tabMaintenance => 'Maintenance';
+
+  @override
+  String get tabLending => 'Lending';
+
+  @override
+  String get tabActivity => 'Activity';
+
+  @override
+  String get tabConditionHistory => 'Condition History';
+
+  @override
+  String get maintenanceAddAction => 'Add Maintenance';
+
+  @override
+  String get maintenanceEditAction => 'Edit Maintenance';
+
+  @override
+  String get maintenanceDeleteAction => 'Delete Maintenance';
+
+  @override
+  String get maintenanceMarkCompleteAction => 'Mark as Completed';
+
+  @override
+  String get maintenanceSheetTitleCreate => 'Add Maintenance Record';
+
+  @override
+  String get maintenanceSheetTitleEdit => 'Edit Maintenance Record';
+
+  @override
+  String get maintenanceSaveAction => 'Save Maintenance';
+
+  @override
+  String get maintenanceNameLabel => 'Maintenance Name';
+
+  @override
+  String get maintenanceNameRequired =>
+      'Enter a maintenance name before saving.';
+
+  @override
+  String get maintenanceScheduledDateLabel => 'Scheduled Date';
+
+  @override
+  String get maintenanceCostLabel => 'Cost';
+
+  @override
+  String get maintenanceNotesLabel => 'Notes';
+
+  @override
+  String get maintenanceCompletedToggleLabel => 'Mark as Completed';
+
+  @override
+  String get maintenanceEmptyTitle => 'No maintenance records yet';
+
+  @override
+  String get maintenanceEmptyBody =>
+      'Schedule and track maintenance for this item. Tap Add Maintenance to get started.';
+
+  @override
+  String get maintenanceLoadError =>
+      'Hoomi could not load maintenance records. Check the connection and try again.';
+
+  @override
+  String get maintenanceReloadAction => 'Reload Maintenance';
+
+  @override
+  String get maintenanceDeleteDialogTitle => 'Delete Maintenance';
+
+  @override
+  String maintenanceDeleteDialogBody(String maintenanceName) {
+    return 'Delete $maintenanceName? This record will be permanently removed.';
+  }
+
+  @override
+  String get maintenanceDeleteConfirmAction => 'Delete Maintenance';
+
+  @override
+  String get maintenanceDeleteError =>
+      'Hoomi could not delete this maintenance record. Try again.';
+
+  @override
+  String get maintenanceSaveError =>
+      'Hoomi could not save this maintenance record. Review the fields and try again.';
+
+  @override
+  String get maintenanceMarkCompleteSuccess => 'Marked as completed.';
+
+  @override
+  String get maintenanceMarkCompleteError =>
+      'Hoomi could not update this record. Try again.';
+
+  @override
+  String get maintenanceStatusPending => 'Pending';
+
+  @override
+  String get maintenanceStatusCompleted => 'Completed';
+
+  @override
+  String get lendingLendAction => 'Lend Item';
+
+  @override
+  String get lendingSheetTitle => 'Lend This Item';
+
+  @override
+  String get lendingSaveAction => 'Save Lending';
+
+  @override
+  String get lendingBorrowerNameLabel => 'Borrower Name';
+
+  @override
+  String get lendingBorrowerNameRequired =>
+      'Enter a borrower name before saving.';
+
+  @override
+  String get lendingLentDateLabel => 'Lend Date';
+
+  @override
+  String get lendingLentDateRequired => 'Enter a lend date before saving.';
+
+  @override
+  String get lendingExpectedReturnLabel => 'Expected Return Date';
+
+  @override
+  String get lendingNotesLabel => 'Notes';
+
+  @override
+  String get lendingStatusActive => 'Active';
+
+  @override
+  String get lendingStatusReturned => 'Returned';
+
+  @override
+  String get lendingMarkReturnedAction => 'Mark as Returned';
+
+  @override
+  String get lendingDeleteAction => 'Delete Lending Record';
+
+  @override
+  String get lendingEmptyTitle => 'No lending records yet';
+
+  @override
+  String get lendingEmptyBody =>
+      'Track who has borrowed this item. Tap Lend Item to record a loan.';
+
+  @override
+  String get lendingLoadError =>
+      'Hoomi could not load lending records. Check the connection and try again.';
+
+  @override
+  String get lendingReloadAction => 'Reload Lending';
+
+  @override
+  String get lendingDeleteDialogTitle => 'Delete Lending Record';
+
+  @override
+  String lendingDeleteDialogBody(String borrowerName) {
+    return 'Delete the lending record for $borrowerName? This cannot be undone.';
+  }
+
+  @override
+  String get lendingDeleteConfirmAction => 'Delete Lending Record';
+
+  @override
+  String get lendingDeleteError =>
+      'Hoomi could not delete this lending record. Try again.';
+
+  @override
+  String get lendingSaveError =>
+      'Hoomi could not save this lending record. Review the fields and try again.';
+
+  @override
+  String get lendingReturnSuccess => 'Marked as returned.';
+
+  @override
+  String get lendingReturnError =>
+      'Hoomi could not mark this item as returned. Try again.';
+
+  @override
+  String get activityFilterAll => 'All';
+
+  @override
+  String get activityFilterMoves => 'Moves';
+
+  @override
+  String get activityFilterFieldChanges => 'Field Changes';
+
+  @override
+  String get activityLoadMoreAction => 'Load More Activity';
+
+  @override
+  String get activityLoadingMore => 'Loading more activity...';
+
+  @override
+  String get activityAllLoaded => 'All activity loaded.';
+
+  @override
+  String get activityEmptyTitle => 'No activity yet';
+
+  @override
+  String get activityEmptyBody =>
+      'Actions on this item will appear here over time.';
+
+  @override
+  String get activityLoadError =>
+      'Hoomi could not load activity. Check the connection and try again.';
+
+  @override
+  String get activityReloadAction => 'Reload Activity';
+
+  @override
+  String get conditionNew => 'New';
+
+  @override
+  String get conditionGood => 'Good';
+
+  @override
+  String get conditionFair => 'Fair';
+
+  @override
+  String get conditionPoor => 'Poor';
+
+  @override
+  String get conditionHistoryEmptyTitle => 'No condition history yet';
+
+  @override
+  String get conditionHistoryEmptyBody =>
+      'Condition changes for this item will appear here when recorded.';
+
+  @override
+  String get conditionHistoryLoadError =>
+      'Hoomi could not load condition history. Check the connection and try again.';
+
+  @override
+  String get conditionHistoryReloadAction => 'Reload Condition History';
 }
