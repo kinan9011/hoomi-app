@@ -942,6 +942,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get primaryPhoto => 'Primary Photo';
 
   @override
+  String get primaryPhotoTooltip => 'Primary photo';
+
+  @override
+  String get setPrimaryPhotoTooltip => 'Set as primary photo';
+
+  @override
+  String get primaryPhotoAlreadySet => 'Already primary photo';
+
+  @override
   String itemPhotosQueued(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

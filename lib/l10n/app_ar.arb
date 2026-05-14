@@ -406,6 +406,9 @@
   "addItemPhoto": "إضافة صورة للعنصر",
   "changeItemPhoto": "تغيير صورة العنصر",
   "primaryPhoto": "الصورة الأساسية",
+  "primaryPhotoTooltip": "الصورة الأساسية",
+  "setPrimaryPhotoTooltip": "تعيين كصورة أساسية",
+  "primaryPhotoAlreadySet": "هي الصورة الأساسية بالفعل",
   "itemPhotosQueued": "{count, plural, =0 {لا توجد صور في الانتظار} =1 {صورة واحدة في الانتظار} =2 {صورتان في الانتظار} few {{count} صور في الانتظار} many {{count} صورة في الانتظار} other {{count} صورة في الانتظار}}",
   "@itemPhotosQueued": {
     "placeholders": {

@@ -409,6 +409,9 @@
   "addItemPhoto": "Add Item Photo",
   "changeItemPhoto": "Change Item Photo",
   "primaryPhoto": "Primary Photo",
+  "primaryPhotoTooltip": "Primary photo",
+  "setPrimaryPhotoTooltip": "Set as primary photo",
+  "primaryPhotoAlreadySet": "Already primary photo",
   "itemPhotosQueued": "{count, plural, =1 {1 photo queued} other {{count} photos queued}}",
   "@itemPhotosQueued": {
     "placeholders": {

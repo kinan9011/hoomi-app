@@ -945,6 +945,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get primaryPhoto => 'الصورة الأساسية';
 
   @override
+  String get primaryPhotoTooltip => 'الصورة الأساسية';
+
+  @override
+  String get setPrimaryPhotoTooltip => 'تعيين كصورة أساسية';
+
+  @override
+  String get primaryPhotoAlreadySet => 'هي الصورة الأساسية بالفعل';
+
+  @override
   String itemPhotosQueued(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

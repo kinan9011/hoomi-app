@@ -1760,6 +1760,24 @@ abstract class AppLocalizations {
   /// **'Primary Photo'**
   String get primaryPhoto;
 
+  /// No description provided for @primaryPhotoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary photo'**
+  String get primaryPhotoTooltip;
+
+  /// No description provided for @setPrimaryPhotoTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as primary photo'**
+  String get setPrimaryPhotoTooltip;
+
+  /// No description provided for @primaryPhotoAlreadySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Already primary photo'**
+  String get primaryPhotoAlreadySet;
+
   /// No description provided for @itemPhotosQueued.
   ///
   /// In en, this message translates to:
@@ -3051,45 +3069,87 @@ abstract class AppLocalizations {
   String get conditionHistoryReloadAction;
 
   /// No description provided for @soldDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Details'**
   String get soldDetailsSection;
 
   /// No description provided for @soldDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Date'**
   String get soldDateLabel;
 
   /// No description provided for @soldToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold To'**
   String get soldToLabel;
 
   /// No description provided for @soldPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Price'**
   String get soldPriceLabel;
 
   /// No description provided for @soldNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Notes'**
   String get soldNotesLabel;
 
   /// No description provided for @purchaseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date'**
   String get purchaseDateLabel;
 
   /// No description provided for @insuranceCoverageStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coverage Start'**
   String get insuranceCoverageStartLabel;
 
   /// No description provided for @insuranceCoverageEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Coverage End'**
   String get insuranceCoverageEndLabel;
 
   /// No description provided for @attachmentSectionPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
   String get attachmentSectionPhotos;
 
   /// No description provided for @attachmentSectionWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
   String get attachmentSectionWarranty;
 
   /// No description provided for @attachmentSectionManuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Manuals'**
   String get attachmentSectionManuals;
 
   /// No description provided for @attachmentSectionReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts'**
   String get attachmentSectionReceipts;
 
   /// No description provided for @attachmentSectionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
   String get attachmentSectionOther;
 
   /// No description provided for @nullFieldPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
   String get nullFieldPlaceholder;
 }
 
