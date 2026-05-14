@@ -1741,7 +1741,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveAsTemplateSuccess => 'Template saved.';
 
   @override
-  String get saveAsTemplateError => 'Hoomi could not save this template. Try again.';
+  String get saveAsTemplateError =>
+      'Hoomi could not save this template. Try again.';
 
   @override
   String get saveAsTemplateRetry => 'Retry';

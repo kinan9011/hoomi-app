@@ -3152,20 +3152,94 @@ abstract class AppLocalizations {
   /// **'—'**
   String get nullFieldPlaceholder;
 
+  /// No description provided for @duplicateItemDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Item'**
   String get duplicateItemDialogTitle;
+
+  /// No description provided for @duplicateItemDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to copy to the new item.'**
   String get duplicateItemDialogBody;
+
+  /// No description provided for @duplicateItemCopyMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy maintenance records'**
   String get duplicateItemCopyMaintenance;
+
+  /// No description provided for @duplicateItemCopyAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy attachments'**
   String get duplicateItemCopyAttachments;
+
+  /// No description provided for @duplicateItemCopyCustomFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy custom fields'**
   String get duplicateItemCopyCustomFields;
+
+  /// No description provided for @duplicateItemKeepOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep original'**
   String get duplicateItemKeepOriginal;
+
+  /// No description provided for @duplicateItemConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
   String get duplicateItemConfirm;
+
+  /// No description provided for @hideEmptyFieldsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide empty fields'**
   String get hideEmptyFieldsTooltip;
+
+  /// No description provided for @showAllFieldsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all fields'**
   String get showAllFieldsTooltip;
+
+  /// No description provided for @duplicateItemMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Item'**
   String get duplicateItemMenuLabel;
+
+  /// No description provided for @createSubItemMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Sub-Item'**
   String get createSubItemMenuLabel;
+
+  /// No description provided for @saveAsTemplateMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as Template'**
   String get saveAsTemplateMenuLabel;
+
+  /// No description provided for @saveAsTemplateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Template saved.'**
   String get saveAsTemplateSuccess;
+
+  /// No description provided for @saveAsTemplateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save this template. Try again.'**
   String get saveAsTemplateError;
+
+  /// No description provided for @saveAsTemplateRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
   String get saveAsTemplateRetry;
 }
 

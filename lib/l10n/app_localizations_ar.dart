@@ -1745,7 +1745,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get saveAsTemplateSuccess => 'تم حفظ القالب.';
 
   @override
-  String get saveAsTemplateError => 'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
+  String get saveAsTemplateError =>
+      'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
 
   @override
   String get saveAsTemplateRetry => 'إعادة المحاولة';
