@@ -27,7 +27,10 @@ class ItemFormAdvancedSections extends StatelessWidget {
     String? insurancePolicyNumber,
     String? insuranceValueText,
     String? insuranceNotes,
+    bool? insured,
     bool? lifetimeWarranty,
+    DateTime? warrantyExpires,
+    bool setWarrantyExpires,
     String? warrantyDetails,
     bool? archived,
     String? soldTo,
@@ -150,6 +153,29 @@ class ItemFormAdvancedSections extends StatelessWidget {
               onChanged: (value) =>
                   onChanged(lifetimeWarranty: value, setPurchaseTime: false),
             ),
+            if (!state.lifetimeWarranty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.sm,
+                ),
+                child: _buildDatePickerField(
+                  context: context,
+                  label: l10n.itemFormWarrantyExpiresLabel,
+                  hint: l10n.itemFormWarrantyExpiresHint,
+                  value: state.warrantyExpires,
+                  onPicked: (d) => onChanged(
+                    warrantyExpires: d,
+                    setWarrantyExpires: true,
+                    setPurchaseTime: false,
+                  ),
+                  onCleared: () => onChanged(
+                    warrantyExpires: null,
+                    setWarrantyExpires: true,
+                    setPurchaseTime: false,
+                  ),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: TextFormField(
@@ -169,6 +195,11 @@ class ItemFormAdvancedSections extends StatelessWidget {
           initiallyExpanded: false,
           title: Text(l10n.insuranceSection),
           children: [
+            SwitchListTile(
+              title: Text(l10n.itemFormInsuredLabel),
+              value: state.insured,
+              onChanged: (v) => onChanged(insured: v, setPurchaseTime: false),
+            ),
             Padding(
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: Column(
