@@ -1,7 +1,7 @@
 ---
 phase: 12
 slug: item-detail-actions-sold-details-attachments
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-05-14
@@ -86,7 +86,7 @@ All additions go into `ItemDetailScreen`'s existing `AppBar.actions:` list.
 - Body: short explanatory line followed by 3 `CheckboxListTile` rows.
 - Checkbox order: Copy maintenance records / Copy attachments / Copy custom fields.
 - All checkboxes default to checked (opt-out model per specifics).
-- Actions row (trailing): `TextButton` "Cancel" + `ElevatedButton` "Duplicate". Duplicate button disabled while API call is in flight.
+- Actions row (trailing): `TextButton` "Keep Original" + `ElevatedButton` "Duplicate Item". Duplicate Item button disabled while API call is in flight.
 - On API success: dialog closes, push to new item detail screen.
 - On API failure: dialog stays open, snackbar appears with "Hoomi could not duplicate this item. Try again." and a "Retry" snackbar action.
 
@@ -124,6 +124,10 @@ All additions go into `ItemDetailScreen`'s existing `AppBar.actions:` list.
 - Insurance end date (`insuranceEndDate`): rendered as "Coverage End" inside the existing Insurance section.
 - If any of these fields was already rendered by Phase 7, do not duplicate — confirm and add if absent.
 
+### Visual Hierarchy — Details Tab
+
+The attachment categorized sections are the primary new visual element in the restructured Details tab; the sold section is secondary and conditional (only appears when `soldDate` is non-null). Financial field rows (purchase date, insurance dates) are tertiary additions within existing sections. AppBar actions (eye icon, more-vert) are utility-layer additions with no visual weight on the content canvas.
+
 ### Attachment Categorization (Details Tab)
 
 - Replace the current flat attachment list with a categorized layout.
@@ -158,7 +162,7 @@ All additions go into `ItemDetailScreen`'s existing `AppBar.actions:` list.
 - AppBar actions render identically on phone/tablet/desktop — no overflow menu restructuring.
 - `AlertDialog` on all breakpoints: standard centered dialog (no bottom-sheet alternative).
 - Duplicate dialog on narrow screens: use `AlertDialog` with `scrollable: true` to handle long checkbox lists in portrait.
-- In Arabic (RTL): dialog action order mirrors (Duplicate on left, Cancel on right per RTL convention); star icon moves to top-left of photo card.
+- In Arabic (RTL): dialog action order mirrors (Duplicate Item on left, Keep Original on right per RTL convention); star icon moves to top-left of photo card.
 
 ---
 
@@ -179,7 +183,7 @@ Identical to Phase 11 contract — no new tokens:
 Exceptions:
 - Star icon touch target: minimum 44px enforced via `GestureDetector` padding or `SizedBox` wrapping.
 - Duplicate dialog checkbox list tiles: `CheckboxListTile` default density; no custom padding.
-- Parent item banner in create form: 12px vertical padding (`sm` + `xs`), `md` horizontal padding.
+- Parent item banner in create form: `sm` (8px) vertical padding, `md` horizontal padding.
 
 ---
 
@@ -232,9 +236,9 @@ Star icon color: always `Colors.amber` (filled for primary, outline for non-prim
 ### Duplicate Item Dialog Interactions
 
 - Checkbox tap toggles that option's state. State is local to the dialog (`StatefulWidget` or `useState` equivalent).
-- "Cancel" tap: closes dialog with no API call; no state changes persisted.
-- "Duplicate" tap: validates (no field validation needed — checkboxes only), disables Duplicate button, fires `POST /items/{id}/duplicate` with `{ copyMaintenance, copyAttachments, copyCustomFields }` booleans.
-- In-flight: Duplicate button shows `CircularProgressIndicator` of 16px in place of label text; Cancel remains active.
+- "Keep Original" tap: closes dialog with no API call; no state changes persisted.
+- "Duplicate Item" tap: validates (no field validation needed — checkboxes only), disables Duplicate Item button, fires `POST /items/{id}/duplicate` with `{ copyMaintenance, copyAttachments, copyCustomFields }` booleans.
+- In-flight: Duplicate Item button shows `CircularProgressIndicator` of 16px in place of label text; Keep Original remains active.
 - On success: dialog closes, `Navigator.pushReplacement` or `context.go` to new item detail screen.
 - On failure: dialog stays open; button re-enables; snackbar "Hoomi could not duplicate this item. Try again." with "Retry" action.
 
@@ -297,8 +301,8 @@ All copy localized through ARB files (`app_en.arb` + `app_ar.arb`). Every new st
 | Checkbox 1 label | Copy maintenance records |
 | Checkbox 2 label | Copy attachments |
 | Checkbox 3 label | Copy custom fields |
-| Cancel action | Cancel |
-| Confirm action | Duplicate |
+| Cancel action | Keep Original |
+| Confirm action | Duplicate Item |
 | Success snackbar | Item duplicated. |
 | Error snackbar | Hoomi could not duplicate this item. Try again. |
 | Error retry action | Retry |
@@ -369,7 +373,7 @@ All copy localized through ARB files (`app_en.arb` + `app_ar.arb`). Every new st
 |-----------|-----------------|-----------------|
 | `ItemDetailScreen` AppBar | idle, save-template in flight, RTL | Eye icon + more-vert in `actions:`; more-vert disabled while save-as-template in flight |
 | `PopupMenuButton` (actions) | idle, open, item selected, save in flight | `Icons.more_vert`; 3 items; standard Material popup |
-| `DuplicateItemDialog` | idle (all checked), partial checked, confirm in flight, error, RTL | `AlertDialog`; 3 `CheckboxListTile`; Duplicate button disables in flight with 16px spinner |
+| `DuplicateItemDialog` | idle (all checked), partial checked, confirm in flight, error, RTL | `AlertDialog`; 3 `CheckboxListTile`; "Keep Original" / "Duplicate Item" actions; Duplicate Item button disables in flight with 16px spinner |
 | `SoldDetailsSection` | collapsed, expanded, hide-empty (all hidden), RTL | `ExpansionTile` card; only rendered when `soldDate != null`; fields conditionally hidden |
 | `AttachmentCategorizedList` | all 5 sections present, partial sections, single section, empty (no attachments at all) | Section headers in `labelLarge` / `onSurfaceVariant`; ordered Photos → Warranty → Manuals → Receipts → Other |
 | `PhotoCardWithStar` | primary (filled star), non-primary (outline star), set-primary in flight, error (reverted), RTL | `Stack` with `Positioned` star in top-right (top-left in RTL); amber star; 32px semi-transparent background disc |
@@ -390,7 +394,7 @@ All copy localized through ARB files (`app_en.arb` + `app_ar.arb`). Every new st
 
 ### Loading and Optimistic States
 
-- Duplicate in-flight: Duplicate button shows 16px `CircularProgressIndicator`; Cancel remains tappable.
+- Duplicate in-flight: Duplicate Item button shows 16px `CircularProgressIndicator`; Keep Original remains tappable.
 - Save-as-template in-flight: more-vert `PopupMenuButton` disabled; optional `LinearProgressIndicator` under AppBar.
 - Set-primary in-flight: star icon for the tapped photo shows 14px `CircularProgressIndicator` in place of the star; other stars remain visible and non-interactive.
 - Show/hide toggle: no loading state — immediate local state change.
@@ -422,11 +426,11 @@ No shadcn or third-party component registry. Flutter widgets implemented locally
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-05-14
