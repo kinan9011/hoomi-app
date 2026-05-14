@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: executing
 stopped_at: context exhaustion at 78% (2026-05-14)
-last_updated: "2026-05-14T18:44:26.205Z"
+last_updated: "2026-05-14T18:45:32.547Z"
 progress:
   total_phases: 31
   completed_phases: 5
@@ -20,11 +20,11 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 2 planned - ready to execute
+**Current focus:** Phase 12 — Item Detail — Actions, Sold Details, Attachments
 
 ## Current Phase: 02 - Networking and Authentication
 
-- **Status:** Ready to execute
+- **Status:** Executing Phase 12
 - **Goal:** Dio HTTP client, interceptor chain, typed exceptions, base repository pattern, full auth flow, and auth screens.
 - **Requirement Coverage:** AUTH-01 to AUTH-08
 - **Context:** `.planning/phases/02-networking-and-authentication/02-CONTEXT.md`
