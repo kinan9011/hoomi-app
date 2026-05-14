@@ -4,11 +4,11 @@ milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
 stopped_at: Phase 8 execution complete — all 4 plans verified
-last_updated: "2026-05-14T00:05:00.000Z"
+last_updated: "2026-05-14T08:39:00.000Z"
 progress:
   total_phases: 10
   completed_phases: 2
-  total_plans: 50
+  total_plans: 57
   completed_plans: 16
   percent: 32
 ---
@@ -44,7 +44,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 06 | Locations and Tags | Planned ahead | 0% |
 | 07 | Item Detail and CRUD | Planned ahead | 0% |
 | 08 | Settings and Profile | Completed | 100% |
-| 09 | Payments and Subscriptions | Pending | 0% |
+| 09 | Payments and Subscriptions | Planned ahead | 0% |
 | 10 | Scanner and Barcode | Pending | 0% |
 
 ## Reinitialization Notes
@@ -80,6 +80,18 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Requirement Coverage:** SETT-01 to SETT-04 — all satisfied.
 - **Plans:** 4/4 complete
 - **SUMMARY files:** `08-01-SUMMARY.md` through `08-04-SUMMARY.md`
+
+## Preplanned Phase 09
+
+- **Status:** Planned ahead; can run in parallel with Phase 8 and 10.
+- **Goal:** Tier comparison, native store purchases, Stripe desktop checkout, self-host purchase, restore, and SubscriptionGuard.
+- **Requirement Coverage:** PAY-01 to PAY-06, INTG-04
+- **Context:** `.planning/phases/09-payments-and-subscriptions/09-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/09-payments-and-subscriptions/09-UI-SPEC.md`
+- **Research:** `.planning/phases/09-payments-and-subscriptions/09-RESEARCH.md`
+- **Validation:** `.planning/phases/09-payments-and-subscriptions/09-VALIDATION.md`
+- **Patterns:** `.planning/phases/09-payments-and-subscriptions/09-PATTERNS.md`
+- **Plans:** 7 (4 waves: Wave 0 test stubs, Wave 1 models+repo, Wave 2 guard+paywall, Wave 3 self-host+restore+INTG-04)
 
 ## Preplanned Phase 04
 
