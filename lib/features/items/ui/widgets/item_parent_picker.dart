@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,6 +29,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
   List<ItemSummary> _items = [];
   bool _loading = true;
   String _error = '';
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -36,8 +39,14 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onSearchChanged(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), () => _load(v));
   }
 
   Future<void> _load(String query) async {
@@ -113,7 +122,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
                   hintText: l10n.itemFormParentSearchHint,
                   border: const OutlineInputBorder(),
                 ),
-                onChanged: (v) => _load(v),
+                onChanged: _onSearchChanged,
               ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
