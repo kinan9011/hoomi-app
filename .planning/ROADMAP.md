@@ -306,6 +306,24 @@ Plans:
 **Requirements:** SCAN-01 to SCAN-05
 **Can run with:** Phases 8 and 9
 
+## Phase 11: Item Detail — Tabs, Lending, Activity, Condition History
+
+**Goal:** Add tabbed navigation to the item detail screen and implement lending management, activity log, condition history, and full-CRUD maintenance tab for feature parity with the web frontend.
+
+**Plans:** TBD
+
+**Cross-cutting constraints:**
+- Full-wrap tabs: `DefaultTabController` wraps the entire Scaffold body; current detail layout moves into the Details tab. 5 tabs: Details, Maintenance, Lending, Activity, Condition History.
+- Horizontal `TabBar` on all screen sizes (compact and expanded alike — no side navigation on desktop).
+- Non-Details tabs load lazily — data fetched on first tab switch, not on screen open. Tab resets to Details on every navigation (no persistence).
+- Maintenance tab: full CRUD (create, edit, delete, complete) via bottom sheet form. Replaces the existing read-only `ItemMaintenanceTimeline` widget. Phase 16 handles the global maintenance screen only.
+- Lending tab: bottom sheet for lend-item form; reload from API after mutations; swipe or action button for mark-returned; confirmed delete.
+- Activity tab: load-more pagination (not infinite scroll); filter chips include Moves event type (no separate Moves tab).
+- New models: `LendingRecord`, `LendingRecordCreate`, `ActivityLogEntry`, `ConditionEntry`.
+- Localize all new copy in English and Arabic.
+
+**Depends on:** Phase 7
+
 ## Dependency Graph
 
 | Phase | Depends On | Parallelizable With |
@@ -320,6 +338,7 @@ Plans:
 | 8 | 7 | 9, 10 |
 | 9 | 7 | 8, 10 |
 | 10 | 7 | 8, 9 |
+| 11 | 7 | None |
 
 ## Verification Standard
 
@@ -341,4 +360,4 @@ Use platform-appropriate alternatives when Linux smoke testing is unavailable.
 
 ---
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-14 after Phase 10 planning*
+*Last updated: 2026-05-14 after Phase 11 context*
