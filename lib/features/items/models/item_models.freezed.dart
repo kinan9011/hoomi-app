@@ -404,6 +404,7 @@ mixin _$ItemSummary {
   String? get thumbnailId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get warrantyExpires => throw _privateConstructorUsedError;
+  String? get barcode => throw _privateConstructorUsedError;
 
   /// Serializes this ItemSummary to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -447,6 +448,7 @@ abstract class $ItemSummaryCopyWith<$Res> {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? warrantyExpires,
+    String? barcode,
   });
 
   $ItemLocationSummaryCopyWith<$Res>? get location;
@@ -485,6 +487,7 @@ class _$ItemSummaryCopyWithImpl<$Res, $Val extends ItemSummary>
     Object? imageId = freezed,
     Object? thumbnailId = freezed,
     Object? warrantyExpires = freezed,
+    Object? barcode = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -560,6 +563,10 @@ class _$ItemSummaryCopyWithImpl<$Res, $Val extends ItemSummary>
                 ? _value.warrantyExpires
                 : warrantyExpires // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
+            barcode: freezed == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -614,6 +621,7 @@ abstract class _$$ItemSummaryImplCopyWith<$Res>
       toJson: _nullableDateTimeToJson,
     )
     DateTime? warrantyExpires,
+    String? barcode,
   });
 
   @override
@@ -652,6 +660,7 @@ class __$$ItemSummaryImplCopyWithImpl<$Res>
     Object? imageId = freezed,
     Object? thumbnailId = freezed,
     Object? warrantyExpires = freezed,
+    Object? barcode = freezed,
   }) {
     return _then(
       _$ItemSummaryImpl(
@@ -727,6 +736,10 @@ class __$$ItemSummaryImplCopyWithImpl<$Res>
             ? _value.warrantyExpires
             : warrantyExpires // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
+        barcode: freezed == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -760,6 +773,7 @@ class _$ItemSummaryImpl implements _ItemSummary {
       toJson: _nullableDateTimeToJson,
     )
     this.warrantyExpires,
+    this.barcode,
   }) : _tags = tags;
 
   factory _$ItemSummaryImpl.fromJson(Map<String, dynamic> json) =>
@@ -814,10 +828,12 @@ class _$ItemSummaryImpl implements _ItemSummary {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? warrantyExpires;
+  @override
+  final String? barcode;
 
   @override
   String toString() {
-    return 'ItemSummary(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, insuranceValue: $insuranceValue, archived: $archived, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, location: $location, tags: $tags, imageId: $imageId, thumbnailId: $thumbnailId, warrantyExpires: $warrantyExpires)';
+    return 'ItemSummary(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, insuranceValue: $insuranceValue, archived: $archived, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, location: $location, tags: $tags, imageId: $imageId, thumbnailId: $thumbnailId, warrantyExpires: $warrantyExpires, barcode: $barcode)';
   }
 
   @override
@@ -855,12 +871,13 @@ class _$ItemSummaryImpl implements _ItemSummary {
             (identical(other.thumbnailId, thumbnailId) ||
                 other.thumbnailId == thumbnailId) &&
             (identical(other.warrantyExpires, warrantyExpires) ||
-                other.warrantyExpires == warrantyExpires));
+                other.warrantyExpires == warrantyExpires) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
     assetId,
@@ -880,7 +897,8 @@ class _$ItemSummaryImpl implements _ItemSummary {
     imageId,
     thumbnailId,
     warrantyExpires,
-  );
+    barcode,
+  ]);
 
   /// Create a copy of ItemSummary
   /// with the given fields replaced by the non-null parameter values.
@@ -922,6 +940,7 @@ abstract class _ItemSummary implements ItemSummary {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? warrantyExpires,
+    final String? barcode,
   }) = _$ItemSummaryImpl;
 
   factory _ItemSummary.fromJson(Map<String, dynamic> json) =
@@ -967,6 +986,8 @@ abstract class _ItemSummary implements ItemSummary {
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get warrantyExpires;
+  @override
+  String? get barcode;
 
   /// Create a copy of ItemSummary
   /// with the given fields replaced by the non-null parameter values.
@@ -1896,6 +1917,7 @@ mixin _$ItemDetail {
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get soldPrice => throw _privateConstructorUsedError;
   String? get soldNotes => throw _privateConstructorUsedError;
+  String? get barcode => throw _privateConstructorUsedError;
 
   /// Serializes this ItemDetail to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1976,6 +1998,7 @@ abstract class $ItemDetailCopyWith<$Res> {
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? soldPrice,
     String? soldNotes,
+    String? barcode,
   });
 
   $ItemLocationSummaryCopyWith<$Res>? get location;
@@ -2035,6 +2058,7 @@ class _$ItemDetailCopyWithImpl<$Res, $Val extends ItemDetail>
     Object? soldTo = freezed,
     Object? soldPrice = freezed,
     Object? soldNotes = freezed,
+    Object? barcode = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2190,6 +2214,10 @@ class _$ItemDetailCopyWithImpl<$Res, $Val extends ItemDetail>
                 ? _value.soldNotes
                 : soldNotes // ignore: cast_nullable_to_non_nullable
                       as String?,
+            barcode: freezed == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2295,6 +2323,7 @@ abstract class _$$ItemDetailImplCopyWith<$Res>
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? soldPrice,
     String? soldNotes,
+    String? barcode,
   });
 
   @override
@@ -2355,6 +2384,7 @@ class __$$ItemDetailImplCopyWithImpl<$Res>
     Object? soldTo = freezed,
     Object? soldPrice = freezed,
     Object? soldNotes = freezed,
+    Object? barcode = freezed,
   }) {
     return _then(
       _$ItemDetailImpl(
@@ -2510,6 +2540,10 @@ class __$$ItemDetailImplCopyWithImpl<$Res>
             ? _value.soldNotes
             : soldNotes // ignore: cast_nullable_to_non_nullable
                   as String?,
+        barcode: freezed == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2580,6 +2614,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     this.soldPrice,
     this.soldNotes,
+    this.barcode,
   }) : _tags = tags,
        _attachments = attachments,
        _fields = fields,
@@ -2698,10 +2733,12 @@ class _$ItemDetailImpl extends _ItemDetail {
   final num? soldPrice;
   @override
   final String? soldNotes;
+  @override
+  final String? barcode;
 
   @override
   String toString() {
-    return 'ItemDetail(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, insuranceValue: $insuranceValue, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceNotes: $insuranceNotes, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, notes: $notes, location: $location, tags: $tags, parent: $parent, attachments: $attachments, fields: $fields, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes)';
+    return 'ItemDetail(id: $id, assetId: $assetId, name: $name, description: $description, quantity: $quantity, createdAt: $createdAt, updatedAt: $updatedAt, purchasePrice: $purchasePrice, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, insuranceValue: $insuranceValue, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceNotes: $insuranceNotes, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, notes: $notes, location: $location, tags: $tags, parent: $parent, attachments: $attachments, fields: $fields, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, barcode: $barcode)';
   }
 
   @override
@@ -2780,7 +2817,8 @@ class _$ItemDetailImpl extends _ItemDetail {
             (identical(other.soldPrice, soldPrice) ||
                 other.soldPrice == soldPrice) &&
             (identical(other.soldNotes, soldNotes) ||
-                other.soldNotes == soldNotes));
+                other.soldNotes == soldNotes) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2825,6 +2863,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     soldTo,
     soldPrice,
     soldNotes,
+    barcode,
   ]);
 
   /// Create a copy of ItemDetail
@@ -2904,6 +2943,7 @@ abstract class _ItemDetail extends ItemDetail {
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     final num? soldPrice,
     final String? soldNotes,
+    final String? barcode,
   }) = _$ItemDetailImpl;
   const _ItemDetail._() : super._();
 
@@ -2994,6 +3034,8 @@ abstract class _ItemDetail extends ItemDetail {
   num? get soldPrice;
   @override
   String? get soldNotes;
+  @override
+  String? get barcode;
 
   /// Create a copy of ItemDetail
   /// with the given fields replaced by the non-null parameter values.
@@ -4561,6 +4603,8 @@ mixin _$ItemCreateRequest {
   String get itemType => throw _privateConstructorUsedError;
   String get condition => throw _privateConstructorUsedError;
   bool get skipDuplicateCheck => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get barcode => throw _privateConstructorUsedError;
 
   /// Serializes this ItemCreateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4590,6 +4634,7 @@ abstract class $ItemCreateRequestCopyWith<$Res> {
     String itemType,
     String condition,
     bool skipDuplicateCheck,
+    @JsonKey(includeIfNull: false) String? barcode,
   });
 }
 
@@ -4618,6 +4663,7 @@ class _$ItemCreateRequestCopyWithImpl<$Res, $Val extends ItemCreateRequest>
     Object? itemType = null,
     Object? condition = null,
     Object? skipDuplicateCheck = null,
+    Object? barcode = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4661,6 +4707,10 @@ class _$ItemCreateRequestCopyWithImpl<$Res, $Val extends ItemCreateRequest>
                 ? _value.skipDuplicateCheck
                 : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                       as bool,
+            barcode: freezed == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -4687,6 +4737,7 @@ abstract class _$$ItemCreateRequestImplCopyWith<$Res>
     String itemType,
     String condition,
     bool skipDuplicateCheck,
+    @JsonKey(includeIfNull: false) String? barcode,
   });
 }
 
@@ -4714,6 +4765,7 @@ class __$$ItemCreateRequestImplCopyWithImpl<$Res>
     Object? itemType = null,
     Object? condition = null,
     Object? skipDuplicateCheck = null,
+    Object? barcode = freezed,
   }) {
     return _then(
       _$ItemCreateRequestImpl(
@@ -4757,6 +4809,10 @@ class __$$ItemCreateRequestImplCopyWithImpl<$Res>
             ? _value.skipDuplicateCheck
             : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                   as bool,
+        barcode: freezed == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -4776,6 +4832,7 @@ class _$ItemCreateRequestImpl implements _ItemCreateRequest {
     this.itemType = '',
     this.condition = '',
     this.skipDuplicateCheck = false,
+    @JsonKey(includeIfNull: false) this.barcode,
   }) : _tagIds = tagIds;
 
   factory _$ItemCreateRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -4815,10 +4872,13 @@ class _$ItemCreateRequestImpl implements _ItemCreateRequest {
   @override
   @JsonKey()
   final bool skipDuplicateCheck;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? barcode;
 
   @override
   String toString() {
-    return 'ItemCreateRequest(parentId: $parentId, name: $name, quantity: $quantity, description: $description, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, itemType: $itemType, condition: $condition, skipDuplicateCheck: $skipDuplicateCheck)';
+    return 'ItemCreateRequest(parentId: $parentId, name: $name, quantity: $quantity, description: $description, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, itemType: $itemType, condition: $condition, skipDuplicateCheck: $skipDuplicateCheck, barcode: $barcode)';
   }
 
   @override
@@ -4843,7 +4903,8 @@ class _$ItemCreateRequestImpl implements _ItemCreateRequest {
             (identical(other.condition, condition) ||
                 other.condition == condition) &&
             (identical(other.skipDuplicateCheck, skipDuplicateCheck) ||
-                other.skipDuplicateCheck == skipDuplicateCheck));
+                other.skipDuplicateCheck == skipDuplicateCheck) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4860,6 +4921,7 @@ class _$ItemCreateRequestImpl implements _ItemCreateRequest {
     itemType,
     condition,
     skipDuplicateCheck,
+    barcode,
   );
 
   /// Create a copy of ItemCreateRequest
@@ -4891,6 +4953,7 @@ abstract class _ItemCreateRequest implements ItemCreateRequest {
     final String itemType,
     final String condition,
     final bool skipDuplicateCheck,
+    @JsonKey(includeIfNull: false) final String? barcode,
   }) = _$ItemCreateRequestImpl;
 
   factory _ItemCreateRequest.fromJson(Map<String, dynamic> json) =
@@ -4917,6 +4980,9 @@ abstract class _ItemCreateRequest implements ItemCreateRequest {
   String get condition;
   @override
   bool get skipDuplicateCheck;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get barcode;
 
   /// Create a copy of ItemCreateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -4997,6 +5063,7 @@ mixin _$ItemUpdateRequest {
   String get condition => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
   bool get skipDuplicateCheck => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
 
   /// Serializes this ItemUpdateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -5079,6 +5146,7 @@ abstract class $ItemUpdateRequestCopyWith<$Res> {
     String condition,
     int lowStockThreshold,
     bool skipDuplicateCheck,
+    String barcode,
   });
 }
 
@@ -5132,6 +5200,7 @@ class _$ItemUpdateRequestCopyWithImpl<$Res, $Val extends ItemUpdateRequest>
     Object? condition = null,
     Object? lowStockThreshold = null,
     Object? skipDuplicateCheck = null,
+    Object? barcode = null,
   }) {
     return _then(
       _value.copyWith(
@@ -5275,6 +5344,10 @@ class _$ItemUpdateRequestCopyWithImpl<$Res, $Val extends ItemUpdateRequest>
                 ? _value.skipDuplicateCheck
                 : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                       as bool,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -5354,6 +5427,7 @@ abstract class _$$ItemUpdateRequestImplCopyWith<$Res>
     String condition,
     int lowStockThreshold,
     bool skipDuplicateCheck,
+    String barcode,
   });
 }
 
@@ -5406,6 +5480,7 @@ class __$$ItemUpdateRequestImplCopyWithImpl<$Res>
     Object? condition = null,
     Object? lowStockThreshold = null,
     Object? skipDuplicateCheck = null,
+    Object? barcode = null,
   }) {
     return _then(
       _$ItemUpdateRequestImpl(
@@ -5549,6 +5624,10 @@ class __$$ItemUpdateRequestImplCopyWithImpl<$Res>
             ? _value.skipDuplicateCheck
             : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                   as bool,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -5622,6 +5701,7 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
     this.condition = '',
     this.lowStockThreshold = 0,
     this.skipDuplicateCheck = false,
+    this.barcode = '',
   }) : _tagIds = tagIds,
        _fields = fields;
 
@@ -5763,10 +5843,13 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @override
   @JsonKey()
   final bool skipDuplicateCheck;
+  @override
+  @JsonKey()
+  final String barcode;
 
   @override
   String toString() {
-    return 'ItemUpdateRequest(parentId: $parentId, assetId: $assetId, name: $name, description: $description, quantity: $quantity, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceValue: $insuranceValue, insuranceNotes: $insuranceNotes, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, purchasePrice: $purchasePrice, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, notes: $notes, fields: $fields, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, skipDuplicateCheck: $skipDuplicateCheck)';
+    return 'ItemUpdateRequest(parentId: $parentId, assetId: $assetId, name: $name, description: $description, quantity: $quantity, insured: $insured, insuranceProvider: $insuranceProvider, insurancePolicyNumber: $insurancePolicyNumber, insuranceStartDate: $insuranceStartDate, insuranceEndDate: $insuranceEndDate, insuranceValue: $insuranceValue, insuranceNotes: $insuranceNotes, archived: $archived, syncChildItemsLocations: $syncChildItemsLocations, locationId: $locationId, tagIds: $tagIds, serialNumber: $serialNumber, modelNumber: $modelNumber, manufacturer: $manufacturer, lifetimeWarranty: $lifetimeWarranty, warrantyExpires: $warrantyExpires, warrantyDetails: $warrantyDetails, purchaseTime: $purchaseTime, purchaseFrom: $purchaseFrom, purchasePrice: $purchasePrice, soldTime: $soldTime, soldTo: $soldTo, soldPrice: $soldPrice, soldNotes: $soldNotes, notes: $notes, fields: $fields, itemType: $itemType, condition: $condition, lowStockThreshold: $lowStockThreshold, skipDuplicateCheck: $skipDuplicateCheck, barcode: $barcode)';
   }
 
   @override
@@ -5839,7 +5922,8 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
             (identical(other.lowStockThreshold, lowStockThreshold) ||
                 other.lowStockThreshold == lowStockThreshold) &&
             (identical(other.skipDuplicateCheck, skipDuplicateCheck) ||
-                other.skipDuplicateCheck == skipDuplicateCheck));
+                other.skipDuplicateCheck == skipDuplicateCheck) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -5881,6 +5965,7 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
     condition,
     lowStockThreshold,
     skipDuplicateCheck,
+    barcode,
   ]);
 
   /// Create a copy of ItemUpdateRequest
@@ -5965,6 +6050,7 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
     final String condition,
     final int lowStockThreshold,
     final bool skipDuplicateCheck,
+    final String barcode,
   }) = _$ItemUpdateRequestImpl;
 
   factory _ItemUpdateRequest.fromJson(Map<String, dynamic> json) =
@@ -6070,6 +6156,8 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
   int get lowStockThreshold;
   @override
   bool get skipDuplicateCheck;
+  @override
+  String get barcode;
 
   /// Create a copy of ItemUpdateRequest
   /// with the given fields replaced by the non-null parameter values.

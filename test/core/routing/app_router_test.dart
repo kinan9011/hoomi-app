@@ -74,7 +74,11 @@ class _FakeItemsRepository extends ItemsRepository {
         id: 'location-1',
         name: 'Kitchen',
       ),
-      ItemPathEntry(type: ItemPathEntryType.item, id: id, name: 'Espresso Machine'),
+      ItemPathEntry(
+        type: ItemPathEntryType.item,
+        id: id,
+        name: 'Espresso Machine',
+      ),
     ];
   }
 
@@ -447,10 +451,7 @@ void main() {
     final routes = <String, String>{
       AppRoutes.dashboard: 'Home Pulse',
       AppRoutes.items: 'No inventory yet',
-      AppRoutes.scan: 'Scanner Coming Next',
       AppRoutes.analytics: 'Analytics Coming Next',
-      AppRoutes.profile: 'Profile Coming Next',
-      AppRoutes.settings: 'Settings Coming Next',
       AppRoutes.pantry: 'Module Coming Next',
       AppRoutes.shopping: 'Module Coming Next',
       AppRoutes.recipes: 'Module Coming Next',
@@ -471,6 +472,25 @@ void main() {
     }
   });
 
+  testWidgets('authenticated direct /scan renders scanner screen', (
+    tester,
+  ) async {
+    await pumpRouterApp(
+      tester,
+      initialState: const AuthState(
+        status: AuthStatus.authenticated,
+        user: _authenticatedUser,
+      ),
+      initialLocation: AppRoutes.scan,
+    );
+
+    expect(
+      find.text('Camera scanning is available on mobile devices'),
+      findsOneWidget,
+    );
+    expect(currentLocation(tester, find.text('Look Up')), AppRoutes.scan);
+  });
+
   testWidgets('authenticated direct /locations renders locations screen', (
     tester,
   ) async {
@@ -484,7 +504,10 @@ void main() {
     );
 
     expect(find.byType(LocationsScreen), findsOneWidget);
-    expect(currentLocation(tester, find.byType(LocationsScreen)), AppRoutes.locations);
+    expect(
+      currentLocation(tester, find.byType(LocationsScreen)),
+      AppRoutes.locations,
+    );
   });
 
   testWidgets('authenticated direct /items/new renders create form', (

@@ -13,6 +13,7 @@ class HoomiNavigationDestination {
     required this.labelBuilder,
     this.placeholderTitleBuilder,
     this.placeholderBodyBuilder,
+    this.requiresPremium = false,
   });
 
   final String id;
@@ -22,6 +23,7 @@ class HoomiNavigationDestination {
   final String Function(AppLocalizations l10n) labelBuilder;
   final String Function(AppLocalizations l10n)? placeholderTitleBuilder;
   final String Function(AppLocalizations l10n)? placeholderBodyBuilder;
+  final bool requiresPremium;
 }
 
 const signOutRoute = 'sign-out';
@@ -51,8 +53,6 @@ const primaryDestinations = <HoomiNavigationDestination>[
     icon: Icons.qr_code_scanner_outlined,
     section: HoomiDestinationSection.primary,
     labelBuilder: _scanLabel,
-    placeholderTitleBuilder: _scannerPlaceholderTitle,
-    placeholderBodyBuilder: _scannerPlaceholderBody,
   ),
   HoomiNavigationDestination(
     id: 'analytics',
@@ -97,6 +97,7 @@ const pinnedModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _pantryModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'shopping',
@@ -106,6 +107,7 @@ const pinnedModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _shoppingModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'recipes',
@@ -115,6 +117,7 @@ const pinnedModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _recipesModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
 ];
 
@@ -127,6 +130,7 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _threeDPrintingModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'subscriptions',
@@ -145,6 +149,7 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _choresModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'equipment',
@@ -154,6 +159,7 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _equipmentModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'backups',
@@ -163,6 +169,7 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _backupsModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'notifications',
@@ -181,6 +188,7 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _collectionsModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
 ];
 
@@ -239,10 +247,6 @@ String _itemsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.itemsPlaceholderTitle;
 String _itemsPlaceholderBody(AppLocalizations l10n) =>
     l10n.itemsPlaceholderBody;
-String _scannerPlaceholderTitle(AppLocalizations l10n) =>
-    l10n.scannerPlaceholderTitle;
-String _scannerPlaceholderBody(AppLocalizations l10n) =>
-    l10n.scannerPlaceholderBody;
 String _analyticsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.analyticsPlaceholderTitle;
 String _analyticsPlaceholderBody(AppLocalizations l10n) =>

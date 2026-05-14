@@ -55,6 +55,7 @@ class ItemSummary with _$ItemSummary {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? warrantyExpires,
+    String? barcode,
   }) = _ItemSummary;
 
   factory ItemSummary.fromJson(Map<String, dynamic> json) =>
@@ -177,13 +178,15 @@ class ItemDetail with _$ItemDetail {
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? soldPrice,
     String? soldNotes,
+    String? barcode,
   }) = _ItemDetail;
 
   factory ItemDetail.fromJson(Map<String, dynamic> json) =>
       _$ItemDetailFromJson(json);
 
-  List<ItemAttachment> get photos =>
-      attachments.where((attachment) => attachment.isPhoto).toList(growable: false);
+  List<ItemAttachment> get photos => attachments
+      .where((attachment) => attachment.isPhoto)
+      .toList(growable: false);
 
   List<ItemAttachment> get nonPhotoAttachments => attachments
       .where((attachment) => !attachment.isPhoto)
@@ -367,6 +370,7 @@ class ItemCreateRequest with _$ItemCreateRequest {
     @Default('') String itemType,
     @Default('') String condition,
     @Default(false) bool skipDuplicateCheck,
+    @JsonKey(includeIfNull: false) String? barcode,
   }) = _ItemCreateRequest;
 
   factory ItemCreateRequest.fromJson(Map<String, dynamic> json) =>
@@ -440,6 +444,7 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String condition,
     @Default(0) int lowStockThreshold,
     @Default(false) bool skipDuplicateCheck,
+    @Default('') String barcode,
   }) = _ItemUpdateRequest;
 
   factory ItemUpdateRequest.fromJson(Map<String, dynamic> json) =>

@@ -60,6 +60,7 @@ _$ItemSummaryImpl _$$ItemSummaryImplFromJson(Map<String, dynamic> json) =>
       imageId: json['imageId'] as String?,
       thumbnailId: json['thumbnailId'] as String?,
       warrantyExpires: _nullableDateTimeFromJson(json['warrantyExpires']),
+      barcode: json['barcode'] as String?,
     );
 
 Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
@@ -82,6 +83,7 @@ Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
       'imageId': instance.imageId,
       'thumbnailId': instance.thumbnailId,
       'warrantyExpires': _nullableDateTimeToJson(instance.warrantyExpires),
+      'barcode': instance.barcode,
     };
 
 _$ItemCustomFieldImpl _$$ItemCustomFieldImplFromJson(
@@ -212,6 +214,7 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
   soldTo: json['soldTo'] as String?,
   soldPrice: _nullableNumFromJson(json['soldPrice']),
   soldNotes: json['soldNotes'] as String?,
+  barcode: json['barcode'] as String?,
 );
 
 Map<String, dynamic> _$$ItemDetailImplToJson(
@@ -255,6 +258,7 @@ Map<String, dynamic> _$$ItemDetailImplToJson(
   'soldTo': instance.soldTo,
   'soldPrice': _nullableNumToJson(instance.soldPrice),
   'soldNotes': instance.soldNotes,
+  'barcode': instance.barcode,
 };
 
 _$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
@@ -376,6 +380,7 @@ _$ItemCreateRequestImpl _$$ItemCreateRequestImplFromJson(
   itemType: json['itemType'] as String? ?? '',
   condition: json['condition'] as String? ?? '',
   skipDuplicateCheck: json['skipDuplicateCheck'] as bool? ?? false,
+  barcode: json['barcode'] as String?,
 );
 
 Map<String, dynamic> _$$ItemCreateRequestImplToJson(
@@ -391,6 +396,7 @@ Map<String, dynamic> _$$ItemCreateRequestImplToJson(
   'itemType': instance.itemType,
   'condition': instance.condition,
   'skipDuplicateCheck': instance.skipDuplicateCheck,
+  if (instance.barcode case final value?) 'barcode': value,
 };
 
 _$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
@@ -437,6 +443,7 @@ _$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
   condition: json['condition'] as String? ?? '',
   lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
   skipDuplicateCheck: json['skipDuplicateCheck'] as bool? ?? false,
+  barcode: json['barcode'] as String? ?? '',
 );
 
 Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
@@ -482,6 +489,7 @@ Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
   'condition': instance.condition,
   'lowStockThreshold': instance.lowStockThreshold,
   'skipDuplicateCheck': instance.skipDuplicateCheck,
+  'barcode': instance.barcode,
 };
 
 _$ItemPatchRequestImpl _$$ItemPatchRequestImplFromJson(

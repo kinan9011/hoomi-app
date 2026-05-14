@@ -235,6 +235,39 @@
   },
   "scannerPlaceholderTitle": "الماسح قريبًا",
   "scannerPlaceholderBody": "سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.",
+  "scanTitle": "المسح",
+  "scanInstruction": "وجّه الكاميرا إلى رمز QR أو باركود",
+  "scanUnknownCode": "رمز غير معروف - ليس عنصرًا من هومي",
+  "scanNotFoundTitle": "العنصر غير موجود",
+  "scanNotFoundScannedCodeLabel": "الرمز الممسوح",
+  "scanNotFoundBody": "تعذر على هومي مطابقة هذا الرمز مع عنصر موجود.",
+  "scanAddItemButton": "إضافة عنصر",
+  "generateQrLabel": "إنشاء ملصق QR",
+  "qrLabelTitle": "ملصق QR",
+  "qrLabelSaveToGallery": "حفظ في المعرض",
+  "qrLabelShare": "مشاركة",
+  "qrLabelSaveSuccess": "تم حفظ ملصق QR في المعرض",
+  "qrLabelSaveError": "تعذر حفظ الملصق. تحقّق من أذونات التخزين.",
+  "qrLabelShareError": "تعذر مشاركة الملصق.",
+  "cameraPermissionTitle": "يلزم الوصول إلى الكاميرا",
+  "cameraPermissionBody": "يحتاج هومي إلى الوصول إلى الكاميرا لمسح الرموز. امنح الإذن من الإعدادات.",
+  "cameraPermissionCta": "فتح الإعدادات",
+  "desktopScannerTitle": "المسح بالكاميرا متاح على الأجهزة المحمولة",
+  "desktopScannerBody": "استخدم البحث اليدوي على سطح المكتب بإدخال قيمة باركود أو QR.",
+  "desktopLookupButton": "بحث",
+  "desktopLookupEmptyValidation": "أدخل قيمة باركود أو QR للمتابعة.",
+  "desktopLookupNoMatch": "لم يتم العثور على عنصر مطابق لهذا الرمز.",
+  "torchToggleSemanticOn": "تشغيل المصباح",
+  "torchToggleSemanticOff": "إيقاف المصباح",
+  "closeScannerSemantic": "إغلاق الماسح",
+  "qrCodeSemantic": "رمز QR لـ {itemName}",
+  "@qrCodeSemantic": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsPlaceholderTitle": "التحليلات قريبًا",
   "analyticsPlaceholderBody": "ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.",
   "profilePlaceholderTitle": "الملف الشخصي قريبًا",
@@ -404,6 +437,7 @@
   "itemFormNoTagsSelected": "لم يتم تحديد وسوم",
   "itemFormConditionLabel": "الحالة",
   "itemFormDescriptionLabel": "الوصف",
+  "itemFormBarcodeLabel": "الباركود",
   "itemFormSerialNumberLabel": "الرقم التسلسلي",
   "itemFormModelNumberLabel": "رقم الطراز",
   "itemFormManufacturerLabel": "الشركة المصنّعة",
@@ -476,6 +510,85 @@
   "notificationsToggleLabel": "الإشعارات الفورية",
   "notificationsToggleDescription": "تلقي تنبيهات للصيانة والتحديثات والنشاط.",
   "serverUrlStubCaption": "يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.",
+  "serverUrlSaved": "تم حفظ عنوان الخادم.",
+  "serverUrlInvalidFormat": "يجب أن يبدأ الرابط بـ http:// أو https://",
+  "payGuardUpgrade": "ترقية",
+  "@payGuardUpgrade": {
+    "description": "CTA button label in SubscriptionGuard upgrade prompt"
+  },
+  "payGuardLockIconSemantic": "الميزة مقفلة",
+  "@payGuardLockIconSemantic": {
+    "description": "Screen reader label for lock icon in guard prompt"
+  },
+  "payGuardUpgradeSemantics": "ترقِّ إلى {tier} للوصول إلى {featureName}",
+  "@payGuardUpgradeSemantics": {
+    "description": "Semantic label for Upgrade button in guard prompt",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "featureName": {
+        "type": "String"
+      }
+    }
+  },
+  "payChoosePlan": "اختر خطتك",
+  "payPaywallSubheading": "اختر الاشتراك الذي يناسب طريقة إدارتك لمخزون المنزل.",
+  "payTierFree": "مجاني",
+  "payTierPremium": "بريميوم",
+  "payTierSelfHost": "استضافة ذاتية",
+  "payTierPriceFree": "مجاني دائماً",
+  "payTierPricePremium": "4.99$ / شهرياً",
+  "payTierPriceSelfHostOnetime": "149$ دفعة واحدة",
+  "payTierRecommended": "موصى به",
+  "payTierCtaCurrentPlan": "الخطة الحالية",
+  "payTierCtaFreeGetStarted": "ابدأ الآن",
+  "payTierCtaPremiumGet": "احصل على بريميوم",
+  "payTierCtaSelfHostGet": "احصل على الاستضافة الذاتية",
+  "payRestoreAction": "استعادة المشتريات",
+  "payRestoreLoading": "جارٍ الاستعادة...",
+  "payRestoreSuccess": "تمت استعادة المشتريات.",
+  "payRestoreError": "تعذر على هومي استعادة المشتريات الآن.",
+  "payPurchaseError": "تعذر بدء عملية الشراء. حاول مرة أخرى بعد قليل.",
+  "payPaywallError": "تعذر على هومي تحميل خطط الاشتراك.",
+  "payPaywallRetry": "إعادة المحاولة",
+  "payPaywallLoading": "جارٍ تحميل الخطط...",
+  "payFeatureIncludedSemantic": "ميزة متاحة",
+  "payFeatureNotIncludedSemantic": "ميزة غير متاحة",
+  "payFeatureInventory": "إدارة المخزون",
+  "payFeatureDashboard": "رؤى لوحة التحكم",
+  "payFeaturePremiumModules": "الوحدات المميزة",
+  "payFeatureRestorePurchases": "استعادة المشتريات",
+  "payFeatureCustomServer": "اتصال بخادم مخصص",
+  "payFeatureServerUrl": "خادم مخصص",
+  "payFeatureModules": "الوحدات",
+  "payDeepLinkSuccessToast": "تم الشراء بنجاح. مرحباً بك في {tier}!",
+  "@payDeepLinkSuccessToast": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "payWizardTitle": "إعداد الاستضافة الذاتية",
+  "payWizardStep1Label": "اشترِ ترخيص الاستضافة الذاتية",
+  "payWizardStep2Label": "أدخل رابط الخادم",
+  "payWizardStep3Label": "تحقق من الخادم",
+  "payWizardStep1CtaMobile": "شراء ترخيص الاستضافة الذاتية",
+  "payWizardStep1CtaDesktop": "افتح صفحة الدفع",
+  "payWizardStep1Error": "تعذر بدء شراء الاستضافة الذاتية.",
+  "payWizardStep2FieldLabel": "رابط الخادم",
+  "payWizardStep2FieldHelper": "استخدم العنوان الكامل متضمناً http:// أو https://",
+  "payWizardStep2ErrorEmpty": "أدخل رابط الخادم قبل المتابعة.",
+  "payWizardStep2ErrorFormat": "يجب أن يبدأ الرابط بـ http:// أو https://",
+  "payWizardStep2Cta": "متابعة",
+  "payWizardStep3Checking": "جارٍ التحقق من الخادم...",
+  "payWizardStep3SuccessMsg": "الخادم متاح الآن. يمكنك إكمال الإعداد.",
+  "payWizardStep3Finish": "إنهاء",
+  "payWizardStep3FailureMsg": "تعذر على هومي الوصول إلى هذا الخادم.",
+  "payWizardStep3Retry": "إعادة المحاولة",
+  "payWizardStep3Back": "رجوع",
+  "payWizardFinishSuccessNote": "تم حفظ خادم الاستضافة الذاتية بنجاح.",
 
   "aboutTitle": "حول",
   "appVersionLabel": "الإصدار",

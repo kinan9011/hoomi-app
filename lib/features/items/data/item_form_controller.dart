@@ -15,12 +15,17 @@ enum ItemFormValidationError {
 }
 
 class ItemFormArgs {
-  const ItemFormArgs.create() : mode = ItemFormMode.create, itemId = null;
+  const ItemFormArgs.create({this.initialBarcode})
+    : mode = ItemFormMode.create,
+      itemId = null;
 
-  const ItemFormArgs.edit(this.itemId) : mode = ItemFormMode.edit;
+  const ItemFormArgs.edit(this.itemId)
+    : mode = ItemFormMode.edit,
+      initialBarcode = null;
 
   final ItemFormMode mode;
   final String? itemId;
+  final String? initialBarcode;
 
   bool get isEdit => mode == ItemFormMode.edit;
 
@@ -28,11 +33,12 @@ class ItemFormArgs {
   bool operator ==(Object other) {
     return other is ItemFormArgs &&
         other.mode == mode &&
-        other.itemId == itemId;
+        other.itemId == itemId &&
+        other.initialBarcode == initialBarcode;
   }
 
   @override
-  int get hashCode => Object.hash(mode, itemId);
+  int get hashCode => Object.hash(mode, itemId, initialBarcode);
 }
 
 class ItemFormValidationErrors {
@@ -82,6 +88,7 @@ class ItemFormState {
     required this.tagIds,
     required this.condition,
     required this.description,
+    required this.barcode,
     required this.notes,
     required this.purchaseFrom,
     this.purchaseTime,
@@ -111,7 +118,7 @@ class ItemFormState {
     required this.failedMedia,
   });
 
-  const ItemFormState.initial(this.args)
+  ItemFormState.initial(this.args)
     : status = ItemFormStatus.initial,
       itemId = null,
       name = '',
@@ -121,6 +128,7 @@ class ItemFormState {
       tagIds = const <String>[],
       condition = '',
       description = '',
+      barcode = args.initialBarcode ?? '',
       notes = '',
       purchaseFrom = '',
       purchaseTime = null,
@@ -159,6 +167,7 @@ class ItemFormState {
   final List<String> tagIds;
   final String condition;
   final String description;
+  final String barcode;
   final String notes;
   final String purchaseFrom;
   final DateTime? purchaseTime;
@@ -200,6 +209,7 @@ class ItemFormState {
     List<String>? tagIds,
     String? condition,
     String? description,
+    String? barcode,
     String? notes,
     String? purchaseFrom,
     DateTime? purchaseTime,
@@ -245,6 +255,7 @@ class ItemFormState {
       tagIds: tagIds ?? this.tagIds,
       condition: condition ?? this.condition,
       description: description ?? this.description,
+      barcode: barcode ?? this.barcode,
       notes: notes ?? this.notes,
       purchaseFrom: purchaseFrom ?? this.purchaseFrom,
       purchaseTime: setPurchaseTime
@@ -333,6 +344,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     List<String>? tagIds,
     String? condition,
     String? description,
+    String? barcode,
     String? notes,
     String? purchaseFrom,
     DateTime? purchaseTime,
@@ -367,6 +379,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       tagIds: tagIds,
       condition: condition,
       description: description,
+      barcode: barcode,
       notes: notes,
       purchaseFrom: purchaseFrom,
       purchaseTime: purchaseTime,
@@ -467,6 +480,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         serialNumber: state.serialNumber.trim(),
         itemType: state.itemType.trim(),
         condition: state.condition.trim(),
+        barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
       ),
     );
 
@@ -528,6 +542,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       itemType: state.itemType.trim(),
       condition: state.condition.trim(),
       lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
+      barcode: state.barcode.trim(),
     );
   }
 
@@ -612,6 +627,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       tagIds: detail.tags.map((tag) => tag.id).toList(growable: false),
       condition: detail.condition ?? '',
       description: detail.description ?? '',
+      barcode: detail.barcode ?? '',
       notes: detail.notes ?? '',
       purchaseFrom: detail.purchaseFrom ?? '',
       purchaseTime: detail.purchaseTime,

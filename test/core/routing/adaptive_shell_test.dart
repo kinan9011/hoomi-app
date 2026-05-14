@@ -17,6 +17,10 @@ import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/models/subscription_models.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 
 class _MemoryStorage {
   String? token;
@@ -46,6 +50,36 @@ class _FakeDashboardRepository extends DashboardRepository {
 
 class _FakeItemsRepository extends ItemsRepository {
   _FakeItemsRepository() : super(Dio());
+}
+
+class _FakePaymentRepository extends PaymentRepository {
+  _FakePaymentRepository() : super(Dio());
+
+  @override
+  void initIAP(dynamic notifier) {}
+
+  @override
+  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+    return const SubscriptionStatus(
+      tier: SubscriptionTier.premium,
+      isActive: true,
+    );
+  }
+
+  @override
+  void dispose() {}
+}
+
+class _FakeSettingsRepository extends SettingsRepository {
+  _FakeSettingsRepository() : super(Dio());
+
+  @override
+  Future<AuthUser> fetchProfile() async => _authenticatedUser;
+
+  @override
+  Future<AuthUser> updateProfile(UserUpdateRequest request) async {
+    return _authenticatedUser;
+  }
 }
 
 class _FakeServerPreferencesStore implements ServerPreferencesStore {
@@ -204,6 +238,12 @@ void main() {
             (ref) => dashboardController,
           ),
           itemsControllerProvider.overrideWith((ref) => itemsController),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
+          ),
+          settingsRepositoryProvider.overrideWith(
+            (ref) => _FakeSettingsRepository(),
+          ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
@@ -267,10 +307,8 @@ void main() {
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Profile Coming Next'), findsOneWidget);
-    expect(
-      currentLocation(tester, find.text('Profile Coming Next')),
-      '/profile',
-    );
+    final profileTitle = find.widgetWithText(AppBar, 'Profile');
+    expect(profileTitle, findsOneWidget);
+    expect(currentLocation(tester, profileTitle), '/profile');
   });
 }

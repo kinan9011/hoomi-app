@@ -1,9 +1,9 @@
 ---
 phase: 9
 slug: payments-and-subscriptions
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-05-14
 ---
 
@@ -38,13 +38,13 @@ created: 2026-05-14
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 9-01-01 | 9.1 | 1 | PAY-01 | — | Tier enum cannot hold invalid values | unit | `flutter test test/features/payments/subscription_models_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-02-01 | 9.2 | 1 | PAY-02 | — | Backend is authoritative; no local receipt eval | unit | `flutter test test/features/payments/payment_repository_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-03-01 | 9.3 | 2 | PAY-03 | — | Guard denies content for insufficient tier | widget | `flutter test test/features/payments/subscription_guard_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-04-01 | 9.4 | 2 | PAY-04 | — | Paywall renders 3 tier cards | widget | `flutter test test/features/payments/paywall_screen_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-05-01 | 9.5 | 2 | PAY-05 | — | URL validation rejects non-http strings | unit | `flutter test test/features/payments/self_host_purchase_screen_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-06-01 | 9.6 | 3 | PAY-06 | — | Restore calls platform restore on mobile | unit | `flutter test test/features/payments/payment_repository_test.dart --no-pub` | ❌ W0 | ⬜ pending |
-| 9-04-02 | 9.4 | 2 | INTG-04 | — | SubscriptionGuard wraps drawer entries | widget | `flutter test test/features/payments/subscription_guard_test.dart --no-pub` | ❌ W0 | ⬜ pending |
+| 9-01-01 | 9.1 | 1 | PAY-01 | — | Tier enum cannot hold invalid values | unit | `flutter test test/features/payments/subscription_models_test.dart --no-pub` | ✅ | ✅ green |
+| 9-02-01 | 9.2 | 1 | PAY-02 | — | Backend is authoritative; no local receipt eval | unit | `flutter test test/features/payments/payment_repository_test.dart --no-pub` | ✅ | ✅ green |
+| 9-03-01 | 9.3 | 2 | PAY-03 | — | Guard denies content for insufficient tier | widget | `flutter test test/features/payments/subscription_guard_test.dart --no-pub` | ✅ | ✅ green |
+| 9-04-01 | 9.4 | 2 | PAY-04 | — | Paywall renders 3 tier cards | widget | `flutter test test/features/payments/paywall_screen_test.dart --no-pub` | ✅ | ✅ green |
+| 9-05-01 | 9.5 | 2 | PAY-05 | — | URL validation rejects non-http strings | unit | `flutter test test/features/payments/self_host_purchase_screen_test.dart --no-pub` | ✅ | ✅ green |
+| 9-06-01 | 9.6 | 3 | PAY-06 | — | Restore calls platform restore on mobile | unit | `flutter test test/features/payments/payment_repository_test.dart --no-pub` | ✅ | ✅ green |
+| 9-04-02 | 9.4 | 2 | INTG-04 | — | SubscriptionGuard wraps drawer entries | widget | `flutter test test/features/payments/subscription_guard_test.dart --no-pub` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -52,11 +52,11 @@ created: 2026-05-14
 
 ## Wave 0 Requirements
 
-- [ ] `test/features/payments/subscription_models_test.dart` — stubs for PAY-01
-- [ ] `test/features/payments/payment_repository_test.dart` — stubs for PAY-02, PAY-06
-- [ ] `test/features/payments/subscription_guard_test.dart` — stubs for PAY-03, INTG-04
-- [ ] `test/features/payments/paywall_screen_test.dart` — stubs for PAY-04
-- [ ] `test/features/payments/self_host_purchase_screen_test.dart` — stubs for PAY-05
+- [x] `test/features/payments/subscription_models_test.dart` — stubs for PAY-01
+- [x] `test/features/payments/payment_repository_test.dart` — stubs for PAY-02, PAY-06
+- [x] `test/features/payments/subscription_guard_test.dart` — stubs for PAY-03, INTG-04
+- [x] `test/features/payments/paywall_screen_test.dart` — stubs for PAY-04
+- [x] `test/features/payments/self_host_purchase_screen_test.dart` — stubs for PAY-05
 
 ---
 
@@ -74,11 +74,11 @@ created: 2026-05-14
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete

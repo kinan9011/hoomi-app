@@ -13,6 +13,8 @@ import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
+import '../../features/payments/ui/screens/paywall_screen.dart';
+import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -163,8 +165,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.subscriptions,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.subscriptions),
+                builder: (context, state) => const PaywallScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'self-host-purchase',
+                    builder: (context, state) => const SelfHostPurchaseScreen(),
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.chores,
@@ -201,8 +208,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'new',
-                    builder: (context, state) =>
-                        const ItemFormScreen(args: ItemFormArgs.create()),
+                    builder: (context, state) => ItemFormScreen(
+                      args: ItemFormArgs.create(
+                        initialBarcode: state.uri.queryParameters['barcode'],
+                      ),
+                    ),
                   ),
                   GoRoute(
                     path: ':id',
@@ -278,6 +288,7 @@ abstract final class AppRoutes {
   static const recipes = '/recipes';
   static const threeDPrinting = '/3d-printing';
   static const subscriptions = '/subscriptions';
+  static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
   static const equipment = '/equipment';
   static const backups = '/backups';

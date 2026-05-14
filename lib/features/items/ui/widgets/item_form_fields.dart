@@ -26,6 +26,7 @@ class ItemFormFields extends ConsumerWidget {
     List<String>? tagIds,
     String? condition,
     String? description,
+    String? barcode,
     String? serialNumber,
     String? modelNumber,
     String? manufacturer,
@@ -124,6 +125,12 @@ class ItemFormFields extends ConsumerWidget {
           decoration: InputDecoration(labelText: l10n.itemFormDescriptionLabel),
           maxLines: 3,
           onChanged: (value) => onChanged(description: value),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+        TextFormField(
+          initialValue: state.barcode,
+          decoration: InputDecoration(labelText: l10n.itemFormBarcodeLabel),
+          onChanged: (value) => onChanged(barcode: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
         TextFormField(

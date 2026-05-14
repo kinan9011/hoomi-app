@@ -238,6 +238,39 @@
   },
   "scannerPlaceholderTitle": "Scanner Coming Next",
   "scannerPlaceholderBody": "Barcode and QR scanning will appear here after the scanner phase.",
+  "scanTitle": "Scan",
+  "scanInstruction": "Point camera at a QR code or barcode",
+  "scanUnknownCode": "Unknown code - not a Hoomi item",
+  "scanNotFoundTitle": "Item Not Found",
+  "scanNotFoundScannedCodeLabel": "Scanned code",
+  "scanNotFoundBody": "Hoomi could not match this code to an existing item.",
+  "scanAddItemButton": "Add Item",
+  "generateQrLabel": "Generate QR Label",
+  "qrLabelTitle": "QR Label",
+  "qrLabelSaveToGallery": "Save to Gallery",
+  "qrLabelShare": "Share",
+  "qrLabelSaveSuccess": "QR label saved to gallery",
+  "qrLabelSaveError": "Could not save label. Check storage permissions.",
+  "qrLabelShareError": "Could not share label.",
+  "cameraPermissionTitle": "Camera Access Required",
+  "cameraPermissionBody": "Hoomi needs camera access to scan codes. Grant permission in Settings.",
+  "cameraPermissionCta": "Open Settings",
+  "desktopScannerTitle": "Camera scanning is available on mobile devices",
+  "desktopScannerBody": "Use manual lookup on desktop by entering a barcode or QR value.",
+  "desktopLookupButton": "Look Up",
+  "desktopLookupEmptyValidation": "Enter a barcode or QR value to continue.",
+  "desktopLookupNoMatch": "No item matched that code.",
+  "torchToggleSemanticOn": "Turn flashlight on",
+  "torchToggleSemanticOff": "Turn flashlight off",
+  "closeScannerSemantic": "Close scanner",
+  "qrCodeSemantic": "QR code for {itemName}",
+  "@qrCodeSemantic": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsPlaceholderTitle": "Analytics Coming Next",
   "analyticsPlaceholderBody": "Charts and inventory insights will appear here after the analytics work is ready.",
   "profilePlaceholderTitle": "Profile Coming Next",
@@ -407,6 +440,7 @@
   "itemFormNoTagsSelected": "No tags selected",
   "itemFormConditionLabel": "Condition",
   "itemFormDescriptionLabel": "Description",
+  "itemFormBarcodeLabel": "Barcode",
   "itemFormSerialNumberLabel": "Serial Number",
   "itemFormModelNumberLabel": "Model Number",
   "itemFormManufacturerLabel": "Manufacturer",
@@ -479,6 +513,85 @@
   "notificationsToggleLabel": "Push Notifications",
   "notificationsToggleDescription": "Receive alerts for maintenance, updates, and activity.",
   "serverUrlStubCaption": "Requires self-hosted plan. Upgrade to configure a custom server.",
+  "serverUrlSaved": "Server URL saved.",
+  "serverUrlInvalidFormat": "URL must start with http:// or https://",
+  "payGuardUpgrade": "Upgrade",
+  "@payGuardUpgrade": {
+    "description": "CTA button label in SubscriptionGuard upgrade prompt"
+  },
+  "payGuardLockIconSemantic": "Feature locked",
+  "@payGuardLockIconSemantic": {
+    "description": "Screen reader label for lock icon in guard prompt"
+  },
+  "payGuardUpgradeSemantics": "Upgrade to {tier} to access {featureName}",
+  "@payGuardUpgradeSemantics": {
+    "description": "Semantic label for Upgrade button in guard prompt",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "featureName": {
+        "type": "String"
+      }
+    }
+  },
+  "payChoosePlan": "Choose Your Plan",
+  "payPaywallSubheading": "Pick the subscription that matches how you manage your home inventory.",
+  "payTierFree": "Free",
+  "payTierPremium": "Premium",
+  "payTierSelfHost": "Self-Host",
+  "payTierPriceFree": "Free forever",
+  "payTierPricePremium": "$4.99 / month",
+  "payTierPriceSelfHostOnetime": "$149 one-time",
+  "payTierRecommended": "Recommended",
+  "payTierCtaCurrentPlan": "Current Plan",
+  "payTierCtaFreeGetStarted": "Get Started",
+  "payTierCtaPremiumGet": "Get Premium",
+  "payTierCtaSelfHostGet": "Get Self-Host",
+  "payRestoreAction": "Restore Purchases",
+  "payRestoreLoading": "Restoring...",
+  "payRestoreSuccess": "Purchases restored.",
+  "payRestoreError": "Hoomi could not restore purchases right now.",
+  "payPurchaseError": "The purchase could not be started. Try again in a moment.",
+  "payPaywallError": "Hoomi could not load subscription plans.",
+  "payPaywallRetry": "Retry",
+  "payPaywallLoading": "Loading plans...",
+  "payFeatureIncludedSemantic": "Included feature",
+  "payFeatureNotIncludedSemantic": "Not included",
+  "payFeatureInventory": "Inventory management",
+  "payFeatureDashboard": "Dashboard insights",
+  "payFeaturePremiumModules": "Premium modules",
+  "payFeatureRestorePurchases": "Purchase restoration",
+  "payFeatureCustomServer": "Custom server connection",
+  "payFeatureServerUrl": "Custom Server",
+  "payFeatureModules": "Modules",
+  "payDeepLinkSuccessToast": "Purchase successful. Welcome to {tier}!",
+  "@payDeepLinkSuccessToast": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "payWizardTitle": "Self-Host Setup",
+  "payWizardStep1Label": "Purchase your Self-Host license",
+  "payWizardStep2Label": "Enter your server URL",
+  "payWizardStep3Label": "Verify your server",
+  "payWizardStep1CtaMobile": "Purchase Self-Host License",
+  "payWizardStep1CtaDesktop": "Open Checkout",
+  "payWizardStep1Error": "The self-host purchase could not be started.",
+  "payWizardStep2FieldLabel": "Server URL",
+  "payWizardStep2FieldHelper": "Use the full address, including http:// or https://",
+  "payWizardStep2ErrorEmpty": "Enter a server URL before continuing.",
+  "payWizardStep2ErrorFormat": "URL must start with http:// or https://",
+  "payWizardStep2Cta": "Continue",
+  "payWizardStep3Checking": "Checking server health...",
+  "payWizardStep3SuccessMsg": "Your server is reachable. You can finish setup now.",
+  "payWizardStep3Finish": "Finish",
+  "payWizardStep3FailureMsg": "Hoomi could not reach that server.",
+  "payWizardStep3Retry": "Retry",
+  "payWizardStep3Back": "Go Back",
+  "payWizardFinishSuccessNote": "Self-host server saved successfully.",
 
   "aboutTitle": "About",
   "appVersionLabel": "Version",

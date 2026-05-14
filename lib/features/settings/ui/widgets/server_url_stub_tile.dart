@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/env.dart';
+import '../../../payments/models/subscription_models.dart';
+import '../../../payments/ui/widgets/subscription_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// A read-only settings tile that displays the current server URL.
@@ -16,7 +18,7 @@ class ServerUrlStubTile extends ConsumerStatefulWidget {
 }
 
 class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
-  String? _serverUrl;
+  final _controller = TextEditingController();
 
   @override
   void initState() {
@@ -29,12 +31,46 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
       final store = ref.read(serverPreferencesStoreProvider);
       final url = await store.getString(Env.customServerUrlKey);
       if (mounted) {
-        setState(() => _serverUrl = url ?? Env.defaultBaseUrl);
+        final resolved = url ?? Env.defaultBaseUrl;
+        setState(() {
+          _controller.text = resolved;
+        });
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _serverUrl = Env.defaultBaseUrl);
+        setState(() {
+          _controller.text = Env.defaultBaseUrl;
+        });
       }
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveServerUrl(String value) async {
+    final l10n = AppLocalizations.of(context)!;
+    final trimmed = value.trim();
+
+    if (trimmed.isEmpty ||
+        (!trimmed.startsWith('http://') && !trimmed.startsWith('https://'))) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.serverUrlInvalidFormat)));
+      }
+      return;
+    }
+
+    final store = ref.read(serverPreferencesStoreProvider);
+    await store.setString(Env.customServerUrlKey, trimmed);
+    if (mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.serverUrlSaved)));
     }
   }
 
@@ -42,16 +78,21 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: TextFormField(
-        initialValue: _serverUrl ?? Env.defaultBaseUrl,
-        enabled: false,
-        readOnly: true,
-        decoration: InputDecoration(
-          labelText: l10n.serverUrl,
-          helperText: l10n.serverUrlStubCaption,
-          prefixIcon: const Icon(Icons.lock_outline),
+    return SubscriptionGuard(
+      requiredTier: SubscriptionTier.selfHost,
+      featureName: l10n.payFeatureServerUrl,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: TextFormField(
+          controller: _controller,
+          enabled: true,
+          keyboardType: TextInputType.url,
+          onFieldSubmitted: _saveServerUrl,
+          decoration: InputDecoration(
+            labelText: l10n.serverUrl,
+            helperText: l10n.serverUrlStubCaption,
+            prefixIcon: const Icon(Icons.link),
+          ),
         ),
       ),
     );

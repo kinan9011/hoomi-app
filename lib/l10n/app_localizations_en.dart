@@ -624,6 +624,92 @@ class AppLocalizationsEn extends AppLocalizations {
       'Barcode and QR scanning will appear here after the scanner phase.';
 
   @override
+  String get scanTitle => 'Scan';
+
+  @override
+  String get scanInstruction => 'Point camera at a QR code or barcode';
+
+  @override
+  String get scanUnknownCode => 'Unknown code - not a Hoomi item';
+
+  @override
+  String get scanNotFoundTitle => 'Item Not Found';
+
+  @override
+  String get scanNotFoundScannedCodeLabel => 'Scanned code';
+
+  @override
+  String get scanNotFoundBody =>
+      'Hoomi could not match this code to an existing item.';
+
+  @override
+  String get scanAddItemButton => 'Add Item';
+
+  @override
+  String get generateQrLabel => 'Generate QR Label';
+
+  @override
+  String get qrLabelTitle => 'QR Label';
+
+  @override
+  String get qrLabelSaveToGallery => 'Save to Gallery';
+
+  @override
+  String get qrLabelShare => 'Share';
+
+  @override
+  String get qrLabelSaveSuccess => 'QR label saved to gallery';
+
+  @override
+  String get qrLabelSaveError =>
+      'Could not save label. Check storage permissions.';
+
+  @override
+  String get qrLabelShareError => 'Could not share label.';
+
+  @override
+  String get cameraPermissionTitle => 'Camera Access Required';
+
+  @override
+  String get cameraPermissionBody =>
+      'Hoomi needs camera access to scan codes. Grant permission in Settings.';
+
+  @override
+  String get cameraPermissionCta => 'Open Settings';
+
+  @override
+  String get desktopScannerTitle =>
+      'Camera scanning is available on mobile devices';
+
+  @override
+  String get desktopScannerBody =>
+      'Use manual lookup on desktop by entering a barcode or QR value.';
+
+  @override
+  String get desktopLookupButton => 'Look Up';
+
+  @override
+  String get desktopLookupEmptyValidation =>
+      'Enter a barcode or QR value to continue.';
+
+  @override
+  String get desktopLookupNoMatch => 'No item matched that code.';
+
+  @override
+  String get torchToggleSemanticOn => 'Turn flashlight on';
+
+  @override
+  String get torchToggleSemanticOff => 'Turn flashlight off';
+
+  @override
+  String get closeScannerSemantic => 'Close scanner';
+
+  @override
+  String qrCodeSemantic(String itemName) {
+    return 'QR code for $itemName';
+  }
+
+  @override
   String get analyticsPlaceholderTitle => 'Analytics Coming Next';
 
   @override
@@ -939,6 +1025,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemFormDescriptionLabel => 'Description';
 
   @override
+  String get itemFormBarcodeLabel => 'Barcode';
+
+  @override
   String get itemFormSerialNumberLabel => 'Serial Number';
 
   @override
@@ -1125,6 +1214,184 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get serverUrlStubCaption =>
       'Requires self-hosted plan. Upgrade to configure a custom server.';
+
+  @override
+  String get serverUrlSaved => 'Server URL saved.';
+
+  @override
+  String get serverUrlInvalidFormat =>
+      'URL must start with http:// or https://';
+
+  @override
+  String get payGuardUpgrade => 'Upgrade';
+
+  @override
+  String get payGuardLockIconSemantic => 'Feature locked';
+
+  @override
+  String payGuardUpgradeSemantics(String tier, String featureName) {
+    return 'Upgrade to $tier to access $featureName';
+  }
+
+  @override
+  String get payChoosePlan => 'Choose Your Plan';
+
+  @override
+  String get payPaywallSubheading =>
+      'Pick the subscription that matches how you manage your home inventory.';
+
+  @override
+  String get payTierFree => 'Free';
+
+  @override
+  String get payTierPremium => 'Premium';
+
+  @override
+  String get payTierSelfHost => 'Self-Host';
+
+  @override
+  String get payTierPriceFree => 'Free forever';
+
+  @override
+  String get payTierPricePremium => '\$4.99 / month';
+
+  @override
+  String get payTierPriceSelfHostOnetime => '\$149 one-time';
+
+  @override
+  String get payTierRecommended => 'Recommended';
+
+  @override
+  String get payTierCtaCurrentPlan => 'Current Plan';
+
+  @override
+  String get payTierCtaFreeGetStarted => 'Get Started';
+
+  @override
+  String get payTierCtaPremiumGet => 'Get Premium';
+
+  @override
+  String get payTierCtaSelfHostGet => 'Get Self-Host';
+
+  @override
+  String get payRestoreAction => 'Restore Purchases';
+
+  @override
+  String get payRestoreLoading => 'Restoring...';
+
+  @override
+  String get payRestoreSuccess => 'Purchases restored.';
+
+  @override
+  String get payRestoreError => 'Hoomi could not restore purchases right now.';
+
+  @override
+  String get payPurchaseError =>
+      'The purchase could not be started. Try again in a moment.';
+
+  @override
+  String get payPaywallError => 'Hoomi could not load subscription plans.';
+
+  @override
+  String get payPaywallRetry => 'Retry';
+
+  @override
+  String get payPaywallLoading => 'Loading plans...';
+
+  @override
+  String get payFeatureIncludedSemantic => 'Included feature';
+
+  @override
+  String get payFeatureNotIncludedSemantic => 'Not included';
+
+  @override
+  String get payFeatureInventory => 'Inventory management';
+
+  @override
+  String get payFeatureDashboard => 'Dashboard insights';
+
+  @override
+  String get payFeaturePremiumModules => 'Premium modules';
+
+  @override
+  String get payFeatureRestorePurchases => 'Purchase restoration';
+
+  @override
+  String get payFeatureCustomServer => 'Custom server connection';
+
+  @override
+  String get payFeatureServerUrl => 'Custom Server';
+
+  @override
+  String get payFeatureModules => 'Modules';
+
+  @override
+  String payDeepLinkSuccessToast(String tier) {
+    return 'Purchase successful. Welcome to $tier!';
+  }
+
+  @override
+  String get payWizardTitle => 'Self-Host Setup';
+
+  @override
+  String get payWizardStep1Label => 'Purchase your Self-Host license';
+
+  @override
+  String get payWizardStep2Label => 'Enter your server URL';
+
+  @override
+  String get payWizardStep3Label => 'Verify your server';
+
+  @override
+  String get payWizardStep1CtaMobile => 'Purchase Self-Host License';
+
+  @override
+  String get payWizardStep1CtaDesktop => 'Open Checkout';
+
+  @override
+  String get payWizardStep1Error =>
+      'The self-host purchase could not be started.';
+
+  @override
+  String get payWizardStep2FieldLabel => 'Server URL';
+
+  @override
+  String get payWizardStep2FieldHelper =>
+      'Use the full address, including http:// or https://';
+
+  @override
+  String get payWizardStep2ErrorEmpty =>
+      'Enter a server URL before continuing.';
+
+  @override
+  String get payWizardStep2ErrorFormat =>
+      'URL must start with http:// or https://';
+
+  @override
+  String get payWizardStep2Cta => 'Continue';
+
+  @override
+  String get payWizardStep3Checking => 'Checking server health...';
+
+  @override
+  String get payWizardStep3SuccessMsg =>
+      'Your server is reachable. You can finish setup now.';
+
+  @override
+  String get payWizardStep3Finish => 'Finish';
+
+  @override
+  String get payWizardStep3FailureMsg => 'Hoomi could not reach that server.';
+
+  @override
+  String get payWizardStep3Retry => 'Retry';
+
+  @override
+  String get payWizardStep3Back => 'Go Back';
+
+  @override
+  String get payWizardFinishSuccessNote =>
+      'Self-host server saved successfully.';
 
   @override
   String get aboutTitle => 'About';

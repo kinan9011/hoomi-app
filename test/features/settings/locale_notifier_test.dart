@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../../lib/features/settings/data/locale_notifier.dart';
 
 void main() {
   group('LocaleNotifier', () {

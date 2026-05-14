@@ -26,6 +26,31 @@ class SharedPreferencesServerStore implements ServerPreferencesStore {
   Future<void> remove(String key) => _preferences.remove(key);
 }
 
+class InMemoryServerStore implements ServerPreferencesStore {
+  final Map<String, String> _values = <String, String>{};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+}
+
+ServerPreferencesStore createServerPreferencesStore() {
+  try {
+    return SharedPreferencesServerStore(SharedPreferencesAsync());
+  } catch (_) {
+    return InMemoryServerStore();
+  }
+}
+
 class ServerConfigState {
   const ServerConfigState({
     required this.currentBaseUrl,
@@ -39,7 +64,7 @@ class ServerConfigState {
 }
 
 final serverPreferencesStoreProvider = Provider<ServerPreferencesStore>((ref) {
-  return SharedPreferencesServerStore(SharedPreferencesAsync());
+  return createServerPreferencesStore();
 });
 
 final serverConfigControllerProvider =

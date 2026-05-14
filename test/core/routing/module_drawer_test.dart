@@ -6,6 +6,8 @@ import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/routing/module_drawer.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _MemoryStorage {
@@ -28,6 +30,24 @@ class _FakeTokenStore extends AuthTokenStore {
 
 class _FakeRepository extends AuthRepository {
   _FakeRepository() : super(Dio());
+}
+
+class _FakePaymentRepository extends PaymentRepository {
+  _FakePaymentRepository() : super(Dio());
+
+  @override
+  void initIAP(dynamic notifier) {}
+
+  @override
+  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+    return const SubscriptionStatus(
+      tier: SubscriptionTier.premium,
+      isActive: true,
+    );
+  }
+
+  @override
+  void dispose() {}
 }
 
 class _DrawerTestController extends AuthController {
@@ -54,7 +74,12 @@ class _DrawerTestController extends AuthController {
 void main() {
   Widget buildHarness(_DrawerTestController controller) {
     return ProviderScope(
-      overrides: [authControllerProvider.overrideWith((ref) => controller)],
+      overrides: [
+        authControllerProvider.overrideWith((ref) => controller),
+        paymentRepositoryProvider.overrideWith(
+          (ref) => _FakePaymentRepository(),
+        ),
+      ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

@@ -1196,6 +1196,162 @@ abstract class AppLocalizations {
   /// **'Barcode and QR scanning will appear here after the scanner phase.'**
   String get scannerPlaceholderBody;
 
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanTitle;
+
+  /// No description provided for @scanInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Point camera at a QR code or barcode'**
+  String get scanInstruction;
+
+  /// No description provided for @scanUnknownCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown code - not a Hoomi item'**
+  String get scanUnknownCode;
+
+  /// No description provided for @scanNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Not Found'**
+  String get scanNotFoundTitle;
+
+  /// No description provided for @scanNotFoundScannedCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned code'**
+  String get scanNotFoundScannedCodeLabel;
+
+  /// No description provided for @scanNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not match this code to an existing item.'**
+  String get scanNotFoundBody;
+
+  /// No description provided for @scanAddItemButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get scanAddItemButton;
+
+  /// No description provided for @generateQrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate QR Label'**
+  String get generateQrLabel;
+
+  /// No description provided for @qrLabelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'QR Label'**
+  String get qrLabelTitle;
+
+  /// No description provided for @qrLabelSaveToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Gallery'**
+  String get qrLabelSaveToGallery;
+
+  /// No description provided for @qrLabelShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get qrLabelShare;
+
+  /// No description provided for @qrLabelSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'QR label saved to gallery'**
+  String get qrLabelSaveSuccess;
+
+  /// No description provided for @qrLabelSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save label. Check storage permissions.'**
+  String get qrLabelSaveError;
+
+  /// No description provided for @qrLabelShareError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share label.'**
+  String get qrLabelShareError;
+
+  /// No description provided for @cameraPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera Access Required'**
+  String get cameraPermissionTitle;
+
+  /// No description provided for @cameraPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi needs camera access to scan codes. Grant permission in Settings.'**
+  String get cameraPermissionBody;
+
+  /// No description provided for @cameraPermissionCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get cameraPermissionCta;
+
+  /// No description provided for @desktopScannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera scanning is available on mobile devices'**
+  String get desktopScannerTitle;
+
+  /// No description provided for @desktopScannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use manual lookup on desktop by entering a barcode or QR value.'**
+  String get desktopScannerBody;
+
+  /// No description provided for @desktopLookupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Look Up'**
+  String get desktopLookupButton;
+
+  /// No description provided for @desktopLookupEmptyValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a barcode or QR value to continue.'**
+  String get desktopLookupEmptyValidation;
+
+  /// No description provided for @desktopLookupNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No item matched that code.'**
+  String get desktopLookupNoMatch;
+
+  /// No description provided for @torchToggleSemanticOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn flashlight on'**
+  String get torchToggleSemanticOn;
+
+  /// No description provided for @torchToggleSemanticOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn flashlight off'**
+  String get torchToggleSemanticOff;
+
+  /// No description provided for @closeScannerSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Close scanner'**
+  String get closeScannerSemantic;
+
+  /// No description provided for @qrCodeSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code for {itemName}'**
+  String qrCodeSemantic(String itemName);
+
   /// No description provided for @analyticsPlaceholderTitle.
   ///
   /// In en, this message translates to:
@@ -1748,6 +1904,12 @@ abstract class AppLocalizations {
   /// **'Description'**
   String get itemFormDescriptionLabel;
 
+  /// No description provided for @itemFormBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get itemFormBarcodeLabel;
+
   /// No description provided for @itemFormSerialNumberLabel.
   ///
   /// In en, this message translates to:
@@ -2083,6 +2245,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Requires self-hosted plan. Upgrade to configure a custom server.'**
   String get serverUrlStubCaption;
+
+  /// No description provided for @serverUrlSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL saved.'**
+  String get serverUrlSaved;
+
+  /// No description provided for @serverUrlInvalidFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'URL must start with http:// or https://'**
+  String get serverUrlInvalidFormat;
+
+  /// CTA button label in SubscriptionGuard upgrade prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get payGuardUpgrade;
+
+  /// Screen reader label for lock icon in guard prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Feature locked'**
+  String get payGuardLockIconSemantic;
+
+  /// Semantic label for Upgrade button in guard prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to {tier} to access {featureName}'**
+  String payGuardUpgradeSemantics(String tier, String featureName);
+
+  /// No description provided for @payChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Plan'**
+  String get payChoosePlan;
+
+  /// No description provided for @payPaywallSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the subscription that matches how you manage your home inventory.'**
+  String get payPaywallSubheading;
+
+  /// No description provided for @payTierFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get payTierFree;
+
+  /// No description provided for @payTierPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get payTierPremium;
+
+  /// No description provided for @payTierSelfHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Host'**
+  String get payTierSelfHost;
+
+  /// No description provided for @payTierPriceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get payTierPriceFree;
+
+  /// No description provided for @payTierPricePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'\$4.99 / month'**
+  String get payTierPricePremium;
+
+  /// No description provided for @payTierPriceSelfHostOnetime.
+  ///
+  /// In en, this message translates to:
+  /// **'\$149 one-time'**
+  String get payTierPriceSelfHostOnetime;
+
+  /// No description provided for @payTierRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get payTierRecommended;
+
+  /// No description provided for @payTierCtaCurrentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Plan'**
+  String get payTierCtaCurrentPlan;
+
+  /// No description provided for @payTierCtaFreeGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get payTierCtaFreeGetStarted;
+
+  /// No description provided for @payTierCtaPremiumGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium'**
+  String get payTierCtaPremiumGet;
+
+  /// No description provided for @payTierCtaSelfHostGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Self-Host'**
+  String get payTierCtaSelfHostGet;
+
+  /// No description provided for @payRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get payRestoreAction;
+
+  /// No description provided for @payRestoreLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring...'**
+  String get payRestoreLoading;
+
+  /// No description provided for @payRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored.'**
+  String get payRestoreSuccess;
+
+  /// No description provided for @payRestoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not restore purchases right now.'**
+  String get payRestoreError;
+
+  /// No description provided for @payPurchaseError.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be started. Try again in a moment.'**
+  String get payPurchaseError;
+
+  /// No description provided for @payPaywallError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load subscription plans.'**
+  String get payPaywallError;
+
+  /// No description provided for @payPaywallRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get payPaywallRetry;
+
+  /// No description provided for @payPaywallLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans...'**
+  String get payPaywallLoading;
+
+  /// No description provided for @payFeatureIncludedSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Included feature'**
+  String get payFeatureIncludedSemantic;
+
+  /// No description provided for @payFeatureNotIncludedSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included'**
+  String get payFeatureNotIncludedSemantic;
+
+  /// No description provided for @payFeatureInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory management'**
+  String get payFeatureInventory;
+
+  /// No description provided for @payFeatureDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard insights'**
+  String get payFeatureDashboard;
+
+  /// No description provided for @payFeaturePremiumModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium modules'**
+  String get payFeaturePremiumModules;
+
+  /// No description provided for @payFeatureRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase restoration'**
+  String get payFeatureRestorePurchases;
+
+  /// No description provided for @payFeatureCustomServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom server connection'**
+  String get payFeatureCustomServer;
+
+  /// No description provided for @payFeatureServerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Server'**
+  String get payFeatureServerUrl;
+
+  /// No description provided for @payFeatureModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get payFeatureModules;
+
+  /// No description provided for @payDeepLinkSuccessToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase successful. Welcome to {tier}!'**
+  String payDeepLinkSuccessToast(String tier);
+
+  /// No description provided for @payWizardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Host Setup'**
+  String get payWizardTitle;
+
+  /// No description provided for @payWizardStep1Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase your Self-Host license'**
+  String get payWizardStep1Label;
+
+  /// No description provided for @payWizardStep2Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your server URL'**
+  String get payWizardStep2Label;
+
+  /// No description provided for @payWizardStep3Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your server'**
+  String get payWizardStep3Label;
+
+  /// No description provided for @payWizardStep1CtaMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Self-Host License'**
+  String get payWizardStep1CtaMobile;
+
+  /// No description provided for @payWizardStep1CtaDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Checkout'**
+  String get payWizardStep1CtaDesktop;
+
+  /// No description provided for @payWizardStep1Error.
+  ///
+  /// In en, this message translates to:
+  /// **'The self-host purchase could not be started.'**
+  String get payWizardStep1Error;
+
+  /// No description provided for @payWizardStep2FieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get payWizardStep2FieldLabel;
+
+  /// No description provided for @payWizardStep2FieldHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the full address, including http:// or https://'**
+  String get payWizardStep2FieldHelper;
+
+  /// No description provided for @payWizardStep2ErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a server URL before continuing.'**
+  String get payWizardStep2ErrorEmpty;
+
+  /// No description provided for @payWizardStep2ErrorFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'URL must start with http:// or https://'**
+  String get payWizardStep2ErrorFormat;
+
+  /// No description provided for @payWizardStep2Cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get payWizardStep2Cta;
+
+  /// No description provided for @payWizardStep3Checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking server health...'**
+  String get payWizardStep3Checking;
+
+  /// No description provided for @payWizardStep3SuccessMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is reachable. You can finish setup now.'**
+  String get payWizardStep3SuccessMsg;
+
+  /// No description provided for @payWizardStep3Finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get payWizardStep3Finish;
+
+  /// No description provided for @payWizardStep3FailureMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not reach that server.'**
+  String get payWizardStep3FailureMsg;
+
+  /// No description provided for @payWizardStep3Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get payWizardStep3Retry;
+
+  /// No description provided for @payWizardStep3Back.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get payWizardStep3Back;
+
+  /// No description provided for @payWizardFinishSuccessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-host server saved successfully.'**
+  String get payWizardFinishSuccessNote;
 
   /// No description provided for @aboutTitle.
   ///

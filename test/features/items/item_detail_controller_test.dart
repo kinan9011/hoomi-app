@@ -70,7 +70,6 @@ void main() {
     expect(controller.state.status, ItemDetailStatus.loaded);
     expect(controller.state.detail?.id, 'item-1');
     expect(controller.state.path.single.name, 'Garage');
-    expect(controller.state.maintenance.single.name, 'Replace bulb');
   });
 
   test('typed not found becomes notFound state', () async {

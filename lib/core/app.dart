@@ -1,17 +1,107 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 
+import '../features/payments/data/payment_repository.dart';
+import '../features/payments/data/subscription_status_notifier.dart';
+import '../features/payments/models/subscription_models.dart';
 import 'routing/app_router.dart';
 import '../features/settings/data/locale_notifier.dart';
 import '../features/settings/data/theme_mode_notifier.dart';
 import '../l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 
-class HoomiApp extends ConsumerWidget {
+class HoomiApp extends ConsumerStatefulWidget {
   const HoomiApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HoomiApp> createState() => _HoomiAppState();
+}
+
+class _HoomiAppState extends ConsumerState<HoomiApp> {
+  final _appLinks = AppLinks();
+  StreamSubscription<Uri>? _deepLinkSub;
+  late final PaymentRepository _paymentRepository;
+
+  @override
+  void initState() {
+    super.initState();
+    _paymentRepository = ref.read(paymentRepositoryProvider);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializePayments();
+      _initializeDeepLinks();
+    });
+  }
+
+  Future<void> _initializePayments() async {
+    final notifier = ref.read(subscriptionStatusNotifierProvider.notifier);
+    _paymentRepository.initIAP(notifier);
+  }
+
+  Future<void> _initializeDeepLinks() async {
+    try {
+      final initial = await _appLinks.getInitialLink();
+      if (initial != null) {
+        await _handleDeepLink(initial);
+      }
+      _deepLinkSub = _appLinks.uriLinkStream.listen((uri) {
+        _handleDeepLink(uri);
+      });
+    } on MissingPluginException {
+      // Widget tests and unsupported shells do not register app_links.
+    } catch (_) {
+      // Keep app startup resilient when deep linking is unavailable.
+    }
+  }
+
+  Future<void> _handleDeepLink(Uri uri) async {
+    if (!mounted ||
+        uri.scheme != 'hoomi' ||
+        uri.host != 'subscription' ||
+        uri.path != '/confirm') {
+      return;
+    }
+
+    final notifier = ref.read(subscriptionStatusNotifierProvider.notifier);
+    await notifier.refresh();
+
+    if (!mounted) {
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context)!;
+    final status = ref.read(subscriptionStatusNotifierProvider).valueOrNull;
+    final tier = _tierLabel(l10n, status?.tier ?? SubscriptionTier.premium);
+
+    ref.read(goRouterProvider).go(AppRoutes.dashboard);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))));
+  }
+
+  String _tierLabel(AppLocalizations l10n, SubscriptionTier tier) {
+    switch (tier) {
+      case SubscriptionTier.free:
+        return l10n.payTierFree;
+      case SubscriptionTier.premium:
+        return l10n.payTierPremium;
+      case SubscriptionTier.selfHost:
+        return l10n.payTierSelfHost;
+    }
+  }
+
+  @override
+  void dispose() {
+    _deepLinkSub?.cancel();
+    _paymentRepository.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(goRouterProvider);
     final themeMode = ref.watch(themeModeNotifierProvider);
     final locale = ref.watch(localeNotifierProvider);

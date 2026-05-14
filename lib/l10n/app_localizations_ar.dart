@@ -631,6 +631,89 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيظهر مسح الباركود ورموز QR هنا بعد مرحلة الماسح.';
 
   @override
+  String get scanTitle => 'المسح';
+
+  @override
+  String get scanInstruction => 'وجّه الكاميرا إلى رمز QR أو باركود';
+
+  @override
+  String get scanUnknownCode => 'رمز غير معروف - ليس عنصرًا من هومي';
+
+  @override
+  String get scanNotFoundTitle => 'العنصر غير موجود';
+
+  @override
+  String get scanNotFoundScannedCodeLabel => 'الرمز الممسوح';
+
+  @override
+  String get scanNotFoundBody =>
+      'تعذر على هومي مطابقة هذا الرمز مع عنصر موجود.';
+
+  @override
+  String get scanAddItemButton => 'إضافة عنصر';
+
+  @override
+  String get generateQrLabel => 'إنشاء ملصق QR';
+
+  @override
+  String get qrLabelTitle => 'ملصق QR';
+
+  @override
+  String get qrLabelSaveToGallery => 'حفظ في المعرض';
+
+  @override
+  String get qrLabelShare => 'مشاركة';
+
+  @override
+  String get qrLabelSaveSuccess => 'تم حفظ ملصق QR في المعرض';
+
+  @override
+  String get qrLabelSaveError => 'تعذر حفظ الملصق. تحقّق من أذونات التخزين.';
+
+  @override
+  String get qrLabelShareError => 'تعذر مشاركة الملصق.';
+
+  @override
+  String get cameraPermissionTitle => 'يلزم الوصول إلى الكاميرا';
+
+  @override
+  String get cameraPermissionBody =>
+      'يحتاج هومي إلى الوصول إلى الكاميرا لمسح الرموز. امنح الإذن من الإعدادات.';
+
+  @override
+  String get cameraPermissionCta => 'فتح الإعدادات';
+
+  @override
+  String get desktopScannerTitle => 'المسح بالكاميرا متاح على الأجهزة المحمولة';
+
+  @override
+  String get desktopScannerBody =>
+      'استخدم البحث اليدوي على سطح المكتب بإدخال قيمة باركود أو QR.';
+
+  @override
+  String get desktopLookupButton => 'بحث';
+
+  @override
+  String get desktopLookupEmptyValidation => 'أدخل قيمة باركود أو QR للمتابعة.';
+
+  @override
+  String get desktopLookupNoMatch => 'لم يتم العثور على عنصر مطابق لهذا الرمز.';
+
+  @override
+  String get torchToggleSemanticOn => 'تشغيل المصباح';
+
+  @override
+  String get torchToggleSemanticOff => 'إيقاف المصباح';
+
+  @override
+  String get closeScannerSemantic => 'إغلاق الماسح';
+
+  @override
+  String qrCodeSemantic(String itemName) {
+    return 'رمز QR لـ $itemName';
+  }
+
+  @override
   String get analyticsPlaceholderTitle => 'التحليلات قريبًا';
 
   @override
@@ -949,6 +1032,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormDescriptionLabel => 'الوصف';
 
   @override
+  String get itemFormBarcodeLabel => 'الباركود';
+
+  @override
   String get itemFormSerialNumberLabel => 'الرقم التسلسلي';
 
   @override
@@ -1136,6 +1222,182 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get serverUrlStubCaption =>
       'يتطلب خطة استضافة ذاتية. قم بالترقية لتهيئة خادم مخصص.';
+
+  @override
+  String get serverUrlSaved => 'تم حفظ عنوان الخادم.';
+
+  @override
+  String get serverUrlInvalidFormat =>
+      'يجب أن يبدأ الرابط بـ http:// أو https://';
+
+  @override
+  String get payGuardUpgrade => 'ترقية';
+
+  @override
+  String get payGuardLockIconSemantic => 'الميزة مقفلة';
+
+  @override
+  String payGuardUpgradeSemantics(String tier, String featureName) {
+    return 'ترقِّ إلى $tier للوصول إلى $featureName';
+  }
+
+  @override
+  String get payChoosePlan => 'اختر خطتك';
+
+  @override
+  String get payPaywallSubheading =>
+      'اختر الاشتراك الذي يناسب طريقة إدارتك لمخزون المنزل.';
+
+  @override
+  String get payTierFree => 'مجاني';
+
+  @override
+  String get payTierPremium => 'بريميوم';
+
+  @override
+  String get payTierSelfHost => 'استضافة ذاتية';
+
+  @override
+  String get payTierPriceFree => 'مجاني دائماً';
+
+  @override
+  String get payTierPricePremium => '4.99\$ / شهرياً';
+
+  @override
+  String get payTierPriceSelfHostOnetime => '149\$ دفعة واحدة';
+
+  @override
+  String get payTierRecommended => 'موصى به';
+
+  @override
+  String get payTierCtaCurrentPlan => 'الخطة الحالية';
+
+  @override
+  String get payTierCtaFreeGetStarted => 'ابدأ الآن';
+
+  @override
+  String get payTierCtaPremiumGet => 'احصل على بريميوم';
+
+  @override
+  String get payTierCtaSelfHostGet => 'احصل على الاستضافة الذاتية';
+
+  @override
+  String get payRestoreAction => 'استعادة المشتريات';
+
+  @override
+  String get payRestoreLoading => 'جارٍ الاستعادة...';
+
+  @override
+  String get payRestoreSuccess => 'تمت استعادة المشتريات.';
+
+  @override
+  String get payRestoreError => 'تعذر على هومي استعادة المشتريات الآن.';
+
+  @override
+  String get payPurchaseError =>
+      'تعذر بدء عملية الشراء. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get payPaywallError => 'تعذر على هومي تحميل خطط الاشتراك.';
+
+  @override
+  String get payPaywallRetry => 'إعادة المحاولة';
+
+  @override
+  String get payPaywallLoading => 'جارٍ تحميل الخطط...';
+
+  @override
+  String get payFeatureIncludedSemantic => 'ميزة متاحة';
+
+  @override
+  String get payFeatureNotIncludedSemantic => 'ميزة غير متاحة';
+
+  @override
+  String get payFeatureInventory => 'إدارة المخزون';
+
+  @override
+  String get payFeatureDashboard => 'رؤى لوحة التحكم';
+
+  @override
+  String get payFeaturePremiumModules => 'الوحدات المميزة';
+
+  @override
+  String get payFeatureRestorePurchases => 'استعادة المشتريات';
+
+  @override
+  String get payFeatureCustomServer => 'اتصال بخادم مخصص';
+
+  @override
+  String get payFeatureServerUrl => 'خادم مخصص';
+
+  @override
+  String get payFeatureModules => 'الوحدات';
+
+  @override
+  String payDeepLinkSuccessToast(String tier) {
+    return 'تم الشراء بنجاح. مرحباً بك في $tier!';
+  }
+
+  @override
+  String get payWizardTitle => 'إعداد الاستضافة الذاتية';
+
+  @override
+  String get payWizardStep1Label => 'اشترِ ترخيص الاستضافة الذاتية';
+
+  @override
+  String get payWizardStep2Label => 'أدخل رابط الخادم';
+
+  @override
+  String get payWizardStep3Label => 'تحقق من الخادم';
+
+  @override
+  String get payWizardStep1CtaMobile => 'شراء ترخيص الاستضافة الذاتية';
+
+  @override
+  String get payWizardStep1CtaDesktop => 'افتح صفحة الدفع';
+
+  @override
+  String get payWizardStep1Error => 'تعذر بدء شراء الاستضافة الذاتية.';
+
+  @override
+  String get payWizardStep2FieldLabel => 'رابط الخادم';
+
+  @override
+  String get payWizardStep2FieldHelper =>
+      'استخدم العنوان الكامل متضمناً http:// أو https://';
+
+  @override
+  String get payWizardStep2ErrorEmpty => 'أدخل رابط الخادم قبل المتابعة.';
+
+  @override
+  String get payWizardStep2ErrorFormat =>
+      'يجب أن يبدأ الرابط بـ http:// أو https://';
+
+  @override
+  String get payWizardStep2Cta => 'متابعة';
+
+  @override
+  String get payWizardStep3Checking => 'جارٍ التحقق من الخادم...';
+
+  @override
+  String get payWizardStep3SuccessMsg =>
+      'الخادم متاح الآن. يمكنك إكمال الإعداد.';
+
+  @override
+  String get payWizardStep3Finish => 'إنهاء';
+
+  @override
+  String get payWizardStep3FailureMsg => 'تعذر على هومي الوصول إلى هذا الخادم.';
+
+  @override
+  String get payWizardStep3Retry => 'إعادة المحاولة';
+
+  @override
+  String get payWizardStep3Back => 'رجوع';
+
+  @override
+  String get payWizardFinishSuccessNote =>
+      'تم حفظ خادم الاستضافة الذاتية بنجاح.';
 
   @override
   String get aboutTitle => 'حول';

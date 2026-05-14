@@ -12,6 +12,8 @@ import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 
 class _MemoryStorage {
   String? token;
@@ -35,6 +37,24 @@ class _FakeRepository extends AuthRepository {
 
 class _FakeDashboardRepository extends DashboardRepository {
   _FakeDashboardRepository() : super(Dio());
+}
+
+class _FakePaymentRepository extends PaymentRepository {
+  _FakePaymentRepository() : super(Dio());
+
+  @override
+  void initIAP(dynamic notifier) {}
+
+  @override
+  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+    return const SubscriptionStatus(
+      tier: SubscriptionTier.free,
+      isActive: true,
+    );
+  }
+
+  @override
+  void dispose() {}
 }
 
 class _AppTestController extends AuthController {
@@ -154,6 +174,9 @@ void main() {
       ProviderScope(
         overrides: [
           authControllerProvider.overrideWith((ref) => controller),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
+          ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
@@ -186,6 +209,9 @@ void main() {
         ProviderScope(
           overrides: [
             authControllerProvider.overrideWith((ref) => controller),
+            paymentRepositoryProvider.overrideWith(
+              (ref) => _FakePaymentRepository(),
+            ),
             serverConfigControllerProvider.overrideWith(
               (ref) => _TestServerConfigController('http://localhost:7745'),
             ),
@@ -220,6 +246,9 @@ void main() {
       ProviderScope(
         overrides: [
           authControllerProvider.overrideWith((ref) => controller),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
+          ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),
           ),
@@ -272,6 +301,9 @@ void main() {
           authControllerProvider.overrideWith((ref) => controller),
           dashboardControllerProvider.overrideWith(
             (ref) => dashboardController,
+          ),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
           ),
           serverConfigControllerProvider.overrideWith(
             (ref) => _TestServerConfigController('http://localhost:7745'),

@@ -7,6 +7,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/auth_models.dart';
+import '../../payments/ui/widgets/tier_badge.dart';
 import '../data/profile_controller.dart';
 import 'widgets/profile_avatar.dart';
 
@@ -84,6 +85,8 @@ class _ProfileBody extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ),
+              const SizedBox(height: HoomiSpacing.sm),
+              const Center(child: TierBadge()),
               const SizedBox(height: HoomiSpacing.xl),
               ListTile(
                 leading: const Icon(Icons.person_outline),

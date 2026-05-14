@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../lib/features/settings/data/settings_repository.dart';
-
 void main() {
   group('SettingsRepository', () {
     test(

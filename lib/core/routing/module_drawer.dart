@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/auth_controller.dart';
+import '../../features/payments/models/subscription_models.dart';
+import '../../features/payments/ui/widgets/subscription_guard.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/hoomi_spacing.dart';
 import 'navigation_destinations.dart';
@@ -153,7 +155,8 @@ class _DestinationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
+    final l10n = AppLocalizations.of(context)!;
+    final tile = ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -162,6 +165,16 @@ class _DestinationTile extends StatelessWidget {
       title: Text(label),
       selected: selected,
       onTap: onTap,
+    );
+
+    if (!destination.requiresPremium) {
+      return tile;
+    }
+
+    return SubscriptionGuard(
+      requiredTier: SubscriptionTier.premium,
+      featureName: l10n.payFeatureModules,
+      child: tile,
     );
   }
 }
