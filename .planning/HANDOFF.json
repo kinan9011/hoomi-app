@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-05-14T19:15:26Z",
+  "phase": "12",
+  "phase_name": "Item Detail — Actions, Sold Details, Attachments",
+  "phase_dir": ".planning/phases/12-item-detail-actions-sold-details-attachments",
+  "plan": 6,
+  "task": 0,
+  "total_tasks": 1,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 1, "name": "Plan 12-01: Test scaffolding for ItemDetailSections with attachment grouping", "status": "done", "commit": "merged"},
+    {"id": 2, "name": "Plan 12-02: Data layer foundations — controller actions, l10n keys, repository methods", "status": "done", "commit": "merged"},
+    {"id": 3, "name": "Plan 12-03: Controller action methods (duplicate, template, primary photo)", "status": "done", "commit": "merged"},
+    {"id": 4, "name": "Plan 12-04: Details tab UI restructuring with ItemDetailSections", "status": "done", "commit": "merged"},
+    {"id": 5, "name": "Plan 12-05: Interactive widgets — DuplicateItemDialog and PhotoCardWithStar (recovered)", "status": "done", "commit": "e419ef2"}
+  ],
+  "remaining_tasks": [
+    {"id": 6, "name": "Plan 12-06: Wire AppBar overflow menu — eye toggle + PopupMenuButton + showAllFieldsProvider", "status": "not_started"}
+  ],
+  "blockers": [],
+  "human_actions_pending": [],
+  "decisions": [
+    {"decision": "Use git show <sha>:<path> to extract files from orphaned worktree commits", "rationale": "Worktree merge conflict on SUMMARY.md caused merge to succeed but leave widget commits unmerged", "phase": "12"},
+    {"decision": "Use flutter gen-l10n explicitly, not build_runner, for localizations", "rationale": "l10n.yaml config takes precedence; build_runner does not regenerate localizations when l10n.yaml exists", "phase": "12"},
+    {"decision": "Use git checkout --ours for superset files (l10n ARB, repository) during worktree merges", "rationale": "Earlier plans had already merged the superset content; ours was always complete", "phase": "12"}
+  ],
+  "uncommitted_files": [],
+  "next_action": "Run /gsd-execute-phase 12 — it will skip plans 01-05 (SUMMARYs exist) and execute plan 12-06 in a fresh worktree. Plan 12-06 wires showAllFieldsProvider, eye IconButton, and PopupMenuButton (3 items) into ItemDetailScreen AppBar, and passes showAll + onSetPrimary through DetailsTabView to ItemDetailSections.",
+  "context_notes": "Wave 2 (plans 03-05) is fully complete. Plan 12-06 is the final plan — a wiring plan that connects all previous work to the UI. No code is complex; it is mostly plumbing into existing ConsumerWidget build() methods. STATE.md shows phase 12 as 'Pending' (stale — it was 0% at session start and never updated). ROADMAP.md and STATE.md tracking was updated to mark plans 01-05 complete in last session."
+}
