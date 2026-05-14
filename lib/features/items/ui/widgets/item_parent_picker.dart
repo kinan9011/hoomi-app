@@ -11,10 +11,12 @@ class ItemParentPicker extends ConsumerStatefulWidget {
     super.key,
     required this.onSelect,
     this.currentParentId,
+    this.excludeItemId,
   });
 
   final void Function(String id, String name) onSelect;
   final String? currentParentId;
+  final String? excludeItemId;
 
   @override
   ConsumerState<ItemParentPicker> createState() => _ItemParentPickerState();
@@ -163,6 +165,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
       itemCount: _items.length,
       itemBuilder: (context, index) {
         final item = _items[index];
+        if (item.id == widget.excludeItemId) return const SizedBox.shrink();
         return ListTile(
           title: Text(item.name),
           subtitle: item.location != null ? Text(item.location!.name) : null,

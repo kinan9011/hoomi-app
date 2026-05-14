@@ -473,6 +473,7 @@ class ItemFormFields extends ConsumerWidget {
       isScrollControlled: true,
       builder: (context) => ItemParentPicker(
         currentParentId: state.parentId,
+        excludeItemId: state.itemId,
         onSelect: (id, name) => onChanged(parentId: id, parentName: name),
       ),
     );
