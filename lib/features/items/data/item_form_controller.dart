@@ -15,17 +15,24 @@ enum ItemFormValidationError {
 }
 
 class ItemFormArgs {
-  const ItemFormArgs.create({this.initialBarcode})
-    : mode = ItemFormMode.create,
-      itemId = null;
+  const ItemFormArgs.create({
+    this.initialBarcode,
+    this.parentId,
+    this.parentName,
+  }) : mode = ItemFormMode.create,
+       itemId = null;
 
   const ItemFormArgs.edit(this.itemId)
     : mode = ItemFormMode.edit,
-      initialBarcode = null;
+      initialBarcode = null,
+      parentId = null,
+      parentName = null;
 
   final ItemFormMode mode;
   final String? itemId;
   final String? initialBarcode;
+  final String? parentId;
+  final String? parentName;
 
   bool get isEdit => mode == ItemFormMode.edit;
 
@@ -34,11 +41,13 @@ class ItemFormArgs {
     return other is ItemFormArgs &&
         other.mode == mode &&
         other.itemId == itemId &&
-        other.initialBarcode == initialBarcode;
+        other.initialBarcode == initialBarcode &&
+        other.parentId == parentId &&
+        other.parentName == parentName;
   }
 
   @override
-  int get hashCode => Object.hash(mode, itemId, initialBarcode);
+  int get hashCode => Object.hash(mode, itemId, initialBarcode, parentId, parentName);
 }
 
 class ItemFormValidationErrors {
@@ -116,6 +125,13 @@ class ItemFormState {
     this.error,
     required this.hasPartialMediaFailure,
     required this.failedMedia,
+    this.parentId,
+    this.parentName,
+    required this.assetId,
+    required this.soldTo,
+    required this.soldPriceText,
+    this.soldDate,
+    required this.soldNotes,
   });
 
   ItemFormState.initial(this.args)
@@ -155,7 +171,14 @@ class ItemFormState {
       savedItemId = null,
       error = null,
       hasPartialMediaFailure = false,
-      failedMedia = const <ItemMediaUploadDraft>[];
+      failedMedia = const <ItemMediaUploadDraft>[],
+      parentId = args.parentId,
+      parentName = args.parentName,
+      assetId = '',
+      soldTo = '',
+      soldPriceText = '',
+      soldDate = null,
+      soldNotes = '';
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -195,6 +218,13 @@ class ItemFormState {
   final Object? error;
   final bool hasPartialMediaFailure;
   final List<ItemMediaUploadDraft> failedMedia;
+  final String? parentId;
+  final String? parentName;
+  final String assetId;
+  final String soldTo;
+  final String soldPriceText;
+  final DateTime? soldDate;
+  final String soldNotes;
 
   bool get isCreateMode => args.mode == ItemFormMode.create;
   bool get isEditMode => args.mode == ItemFormMode.edit;
@@ -243,6 +273,16 @@ class ItemFormState {
     bool clearError = false,
     bool? hasPartialMediaFailure,
     List<ItemMediaUploadDraft>? failedMedia,
+    String? parentId,
+    bool clearParentId = false,
+    String? parentName,
+    bool clearParentName = false,
+    String? assetId,
+    String? soldTo,
+    String? soldPriceText,
+    DateTime? soldDate,
+    bool setSoldDate = false,
+    String? soldNotes,
   }) {
     return ItemFormState(
       args: args,
@@ -295,6 +335,13 @@ class ItemFormState {
       hasPartialMediaFailure:
           hasPartialMediaFailure ?? this.hasPartialMediaFailure,
       failedMedia: failedMedia ?? this.failedMedia,
+      parentId: clearParentId ? null : (parentId ?? this.parentId),
+      parentName: clearParentName ? null : (parentName ?? this.parentName),
+      assetId: assetId ?? this.assetId,
+      soldTo: soldTo ?? this.soldTo,
+      soldPriceText: soldPriceText ?? this.soldPriceText,
+      soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
+      soldNotes: soldNotes ?? this.soldNotes,
     );
   }
 }
@@ -370,6 +417,16 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     bool? archived,
     bool? syncChildItemsLocations,
     List<ItemCustomField>? customFields,
+    String? parentId,
+    bool clearParentId = false,
+    String? parentName,
+    bool clearParentName = false,
+    String? assetId,
+    String? soldTo,
+    String? soldPriceText,
+    DateTime? soldDate,
+    bool setSoldDate = false,
+    String? soldNotes,
   }) {
     state = state.copyWith(
       name: name,
@@ -405,6 +462,16 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       archived: archived,
       syncChildItemsLocations: syncChildItemsLocations,
       customFields: customFields,
+      parentId: parentId,
+      clearParentId: clearParentId,
+      parentName: parentName,
+      clearParentName: clearParentName,
+      assetId: assetId,
+      soldTo: soldTo,
+      soldPriceText: soldPriceText,
+      soldDate: soldDate,
+      setSoldDate: setSoldDate,
+      soldNotes: soldNotes,
       validationErrors: state.validationErrors.copyWith(
         clearName: name != null,
         clearLocationId: locationId != null,
@@ -481,6 +548,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         itemType: state.itemType.trim(),
         condition: state.condition.trim(),
         barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
+        parentId: state.parentId,
       ),
     );
 
@@ -513,7 +581,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     String? assetId,
   }) {
     return ItemUpdateRequest(
-      assetId: assetId,
+      assetId: assetId ?? (state.assetId.trim().isEmpty ? null : state.assetId.trim()),
+      parentId: state.parentId,
       name: state.name.trim(),
       description: state.description.trim(),
       quantity: int.parse(state.quantityText.trim()),
@@ -543,6 +612,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       condition: state.condition.trim(),
       lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
       barcode: state.barcode.trim(),
+      soldTo: state.soldTo.trim(),
+      soldPrice: _parseNum(state.soldPriceText),
+      soldTime: state.soldDate,
+      soldNotes: state.soldNotes.trim(),
     );
   }
 
@@ -659,6 +732,14 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       clearError: true,
       hasPartialMediaFailure: false,
       failedMedia: const <ItemMediaUploadDraft>[],
+      parentId: detail.parent?.id,
+      parentName: detail.parent?.name,
+      assetId: detail.assetId,
+      soldTo: detail.soldTo ?? '',
+      soldPriceText: detail.soldPrice?.toString() ?? '',
+      soldDate: detail.soldTime,
+      setSoldDate: true,
+      soldNotes: detail.soldNotes ?? '',
     );
   }
 }
