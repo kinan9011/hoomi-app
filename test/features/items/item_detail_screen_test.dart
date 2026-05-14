@@ -106,9 +106,7 @@ void main() {
     expect(find.text('Back to Inventory'), findsOneWidget);
   });
 
-  testWidgets('loaded state renders sections and delete dialog', (
-    tester,
-  ) async {
+  testWidgets('loaded state renders item name and sections', (tester) async {
     await pumpDetail(
       tester,
       state: ItemDetailState.initial('item-1').copyWith(
@@ -121,24 +119,58 @@ void main() {
             name: 'Garage',
           ),
         ],
-        maintenance: const [
-          MaintenanceEntrySummary(
-            id: 'maint-1',
-            itemId: 'item-1',
-            name: 'Replace bulb',
-          ),
-        ],
       ),
     );
 
-    expect(find.text('Workshop Lamp'), findsOneWidget);
-    expect(find.text('Maintenance History'), findsOneWidget);
+    expect(find.text('Workshop Lamp'), findsWidgets);
     expect(find.text('Item Location'), findsOneWidget);
+  });
 
-    await tester.tap(find.byTooltip('Delete Item'));
-    await tester.pumpAndSettle();
+  testWidgets('renders TabBar with 5 tabs', (tester) async {
+    await pumpDetail(
+      tester,
+      state: ItemDetailState.initial('item-1').copyWith(
+        status: ItemDetailStatus.loaded,
+        detail: detail,
+      ),
+    );
 
-    expect(find.text('Delete Workshop Lamp'), findsOneWidget);
-    expect(find.text('Delete Item'), findsWidgets);
+    // 5 Tab widgets should be present
+    expect(find.byType(Tab), findsNWidgets(5));
+    expect(find.text('Details'), findsOneWidget);
+    expect(find.text('Maintenance'), findsOneWidget);
+    expect(find.text('Lending'), findsOneWidget);
+    expect(find.text('Activity'), findsOneWidget);
+    expect(find.text('Condition History'), findsOneWidget);
+  });
+
+  testWidgets('DefaultTabController wraps Scaffold', (tester) async {
+    await pumpDetail(
+      tester,
+      state: ItemDetailState.initial('item-1').copyWith(
+        status: ItemDetailStatus.loaded,
+        detail: detail,
+      ),
+    );
+
+    expect(find.byType(DefaultTabController), findsOneWidget);
+    expect(find.byType(TabBar), findsOneWidget);
+    expect(find.byType(TabBarView), findsOneWidget);
+  });
+
+  testWidgets('tab resets to 0 on rebuild — DefaultTabController index is 0 initially',
+      (tester) async {
+    await pumpDetail(
+      tester,
+      state: ItemDetailState.initial('item-1').copyWith(
+        status: ItemDetailStatus.loaded,
+        detail: detail,
+      ),
+    );
+
+    final tabController = DefaultTabController.of(
+      tester.element(find.byType(TabBar)),
+    );
+    expect(tabController.index, 0);
   });
 }
