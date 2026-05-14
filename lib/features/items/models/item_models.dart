@@ -701,3 +701,27 @@ Object? _nullableNumToJson(num? value) => value;
 num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
 
 Object _numToJson(num value) => value;
+
+// Phase 12: Actions
+
+@freezed
+class ItemDuplicateRequest with _$ItemDuplicateRequest {
+  const factory ItemDuplicateRequest({
+    @Default(true) bool copyMaintenance,
+    @Default(true) bool copyAttachments,
+    @Default(true) bool copyCustomFields,
+  }) = _ItemDuplicateRequest;
+
+  factory ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =>
+      _$ItemDuplicateRequestFromJson(json);
+}
+
+@freezed
+class TemplateCreateRequest with _$TemplateCreateRequest {
+  const factory TemplateCreateRequest({
+    required String itemId,
+  }) = _TemplateCreateRequest;
+
+  factory TemplateCreateRequest.fromJson(Map<String, dynamic> json) =>
+      _$TemplateCreateRequestFromJson(json);
+}

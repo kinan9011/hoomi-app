@@ -9355,3 +9355,386 @@ abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
   _$$MaintenanceEntryUpdateImplCopyWith<_$MaintenanceEntryUpdateImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
+
+ItemDuplicateRequest _$ItemDuplicateRequestFromJson(Map<String, dynamic> json) {
+  return _ItemDuplicateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemDuplicateRequest {
+  bool get copyMaintenance => throw _privateConstructorUsedError;
+  bool get copyAttachments => throw _privateConstructorUsedError;
+  bool get copyCustomFields => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemDuplicateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemDuplicateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemDuplicateRequestCopyWith<ItemDuplicateRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemDuplicateRequestCopyWith<$Res> {
+  factory $ItemDuplicateRequestCopyWith(
+    ItemDuplicateRequest value,
+    $Res Function(ItemDuplicateRequest) then,
+  ) = _$ItemDuplicateRequestCopyWithImpl<$Res, ItemDuplicateRequest>;
+  @useResult
+  $Res call({
+    bool copyMaintenance,
+    bool copyAttachments,
+    bool copyCustomFields,
+  });
+}
+
+/// @nodoc
+class _$ItemDuplicateRequestCopyWithImpl<
+  $Res,
+  $Val extends ItemDuplicateRequest
+>
+    implements $ItemDuplicateRequestCopyWith<$Res> {
+  _$ItemDuplicateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemDuplicateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? copyMaintenance = null,
+    Object? copyAttachments = null,
+    Object? copyCustomFields = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            copyMaintenance: null == copyMaintenance
+                ? _value.copyMaintenance
+                : copyMaintenance // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            copyAttachments: null == copyAttachments
+                ? _value.copyAttachments
+                : copyAttachments // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            copyCustomFields: null == copyCustomFields
+                ? _value.copyCustomFields
+                : copyCustomFields // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemDuplicateRequestImplCopyWith<$Res>
+    implements $ItemDuplicateRequestCopyWith<$Res> {
+  factory _$$ItemDuplicateRequestImplCopyWith(
+    _$ItemDuplicateRequestImpl value,
+    $Res Function(_$ItemDuplicateRequestImpl) then,
+  ) = __$$ItemDuplicateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    bool copyMaintenance,
+    bool copyAttachments,
+    bool copyCustomFields,
+  });
+}
+
+/// @nodoc
+class __$$ItemDuplicateRequestImplCopyWithImpl<$Res>
+    extends _$ItemDuplicateRequestCopyWithImpl<$Res, _$ItemDuplicateRequestImpl>
+    implements _$$ItemDuplicateRequestImplCopyWith<$Res> {
+  __$$ItemDuplicateRequestImplCopyWithImpl(
+    _$ItemDuplicateRequestImpl _value,
+    $Res Function(_$ItemDuplicateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemDuplicateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? copyMaintenance = null,
+    Object? copyAttachments = null,
+    Object? copyCustomFields = null,
+  }) {
+    return _then(
+      _$ItemDuplicateRequestImpl(
+        copyMaintenance: null == copyMaintenance
+            ? _value.copyMaintenance
+            : copyMaintenance // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        copyAttachments: null == copyAttachments
+            ? _value.copyAttachments
+            : copyAttachments // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        copyCustomFields: null == copyCustomFields
+            ? _value.copyCustomFields
+            : copyCustomFields // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
+  const _$ItemDuplicateRequestImpl({
+    this.copyMaintenance = true,
+    this.copyAttachments = true,
+    this.copyCustomFields = true,
+  });
+
+  factory _$ItemDuplicateRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemDuplicateRequestImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final bool copyMaintenance;
+  @override
+  @JsonKey()
+  final bool copyAttachments;
+  @override
+  @JsonKey()
+  final bool copyCustomFields;
+
+  @override
+  String toString() {
+    return 'ItemDuplicateRequest(copyMaintenance: $copyMaintenance, copyAttachments: $copyAttachments, copyCustomFields: $copyCustomFields)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemDuplicateRequestImpl &&
+            (identical(other.copyMaintenance, copyMaintenance) ||
+                other.copyMaintenance == copyMaintenance) &&
+            (identical(other.copyAttachments, copyAttachments) ||
+                other.copyAttachments == copyAttachments) &&
+            (identical(other.copyCustomFields, copyCustomFields) ||
+                other.copyCustomFields == copyCustomFields));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    copyMaintenance,
+    copyAttachments,
+    copyCustomFields,
+  );
+
+  /// Create a copy of ItemDuplicateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemDuplicateRequestImplCopyWith<_$ItemDuplicateRequestImpl>
+  get copyWith =>
+      __$$ItemDuplicateRequestImplCopyWithImpl<_$ItemDuplicateRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemDuplicateRequestImplToJson(this);
+  }
+}
+
+abstract class _ItemDuplicateRequest implements ItemDuplicateRequest {
+  const factory _ItemDuplicateRequest({
+    final bool copyMaintenance,
+    final bool copyAttachments,
+    final bool copyCustomFields,
+  }) = _$ItemDuplicateRequestImpl;
+
+  factory _ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =
+      _$ItemDuplicateRequestImpl.fromJson;
+
+  @override
+  bool get copyMaintenance;
+  @override
+  bool get copyAttachments;
+  @override
+  bool get copyCustomFields;
+
+  /// Create a copy of ItemDuplicateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemDuplicateRequestImplCopyWith<_$ItemDuplicateRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+TemplateCreateRequest _$TemplateCreateRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _TemplateCreateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateCreateRequest {
+  String get itemId => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateCreateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateCreateRequestCopyWith<TemplateCreateRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateCreateRequestCopyWith<$Res> {
+  factory $TemplateCreateRequestCopyWith(
+    TemplateCreateRequest value,
+    $Res Function(TemplateCreateRequest) then,
+  ) = _$TemplateCreateRequestCopyWithImpl<$Res, TemplateCreateRequest>;
+  @useResult
+  $Res call({String itemId});
+}
+
+/// @nodoc
+class _$TemplateCreateRequestCopyWithImpl<
+  $Res,
+  $Val extends TemplateCreateRequest
+>
+    implements $TemplateCreateRequestCopyWith<$Res> {
+  _$TemplateCreateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null}) {
+    return _then(
+      _value.copyWith(
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateCreateRequestImplCopyWith<$Res>
+    implements $TemplateCreateRequestCopyWith<$Res> {
+  factory _$$TemplateCreateRequestImplCopyWith(
+    _$TemplateCreateRequestImpl value,
+    $Res Function(_$TemplateCreateRequestImpl) then,
+  ) = __$$TemplateCreateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String itemId});
+}
+
+/// @nodoc
+class __$$TemplateCreateRequestImplCopyWithImpl<$Res>
+    extends
+        _$TemplateCreateRequestCopyWithImpl<$Res, _$TemplateCreateRequestImpl>
+    implements _$$TemplateCreateRequestImplCopyWith<$Res> {
+  __$$TemplateCreateRequestImplCopyWithImpl(
+    _$TemplateCreateRequestImpl _value,
+    $Res Function(_$TemplateCreateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? itemId = null}) {
+    return _then(
+      _$TemplateCreateRequestImpl(
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateCreateRequestImpl implements _TemplateCreateRequest {
+  const _$TemplateCreateRequestImpl({required this.itemId});
+
+  factory _$TemplateCreateRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateCreateRequestImplFromJson(json);
+
+  @override
+  final String itemId;
+
+  @override
+  String toString() {
+    return 'TemplateCreateRequest(itemId: $itemId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateCreateRequestImpl &&
+            (identical(other.itemId, itemId) || other.itemId == itemId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, itemId);
+
+  /// Create a copy of TemplateCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateCreateRequestImplCopyWith<_$TemplateCreateRequestImpl>
+  get copyWith =>
+      __$$TemplateCreateRequestImplCopyWithImpl<_$TemplateCreateRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateCreateRequestImplToJson(this);
+  }
+}
+
+abstract class _TemplateCreateRequest implements TemplateCreateRequest {
+  const factory _TemplateCreateRequest({required final String itemId}) =
+      _$TemplateCreateRequestImpl;
+
+  factory _TemplateCreateRequest.fromJson(Map<String, dynamic> json) =
+      _$TemplateCreateRequestImpl.fromJson;
+
+  @override
+  String get itemId;
+
+  /// Create a copy of TemplateCreateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateCreateRequestImplCopyWith<_$TemplateCreateRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
