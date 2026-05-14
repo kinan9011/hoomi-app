@@ -1,22 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/interceptors/auth_interceptor.dart';
+import 'package:mocktail/mocktail.dart';
 
-class _FakeStorage {
-  _FakeStorage(this.token);
-
-  String? token;
-
-  Future<String?> read({required String key}) async => token;
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
+class _MockSecureStorage extends Mock implements FlutterSecureStorage {}
 
 class _RequestHandler extends RequestInterceptorHandler {
   RequestOptions? nextOptions;
@@ -31,8 +20,12 @@ void main() {
   test(
     'auth interceptor injects token exactly without double prefixing',
     () async {
-      final storage = _FakeStorage('Bearer abc');
-      final store = AuthTokenStore(storage);
+      final mockStorage = _MockSecureStorage();
+      when(
+        () => mockStorage.read(key: any(named: 'key')),
+      ).thenAnswer((_) async => 'Bearer abc');
+
+      final store = AuthTokenStore(mockStorage);
       final interceptor = AuthInterceptor(
         tokenStore: store,
         readActiveToken: () async => null,
