@@ -11,6 +11,7 @@ import '../../dashboard/data/dashboard_controller.dart';
 import '../../locations/data/taxonomy_controller.dart';
 import '../data/item_form_controller.dart';
 import '../data/items_controller.dart';
+import '../models/item_models.dart';
 import 'widgets/item_form_advanced_sections.dart';
 import 'widgets/item_form_fields.dart';
 import 'widgets/item_form_media_preview.dart';
@@ -185,24 +186,46 @@ class ItemFormScreen extends ConsumerWidget {
                           String? purchaseFrom,
                           DateTime? purchaseTime,
                           bool setPurchaseTime = false,
+                          DateTime? insuranceStartDate,
+                          bool setInsuranceStartDate = false,
+                          DateTime? insuranceEndDate,
+                          bool setInsuranceEndDate = false,
                           String? insuranceProvider,
                           String? insurancePolicyNumber,
                           String? insuranceValueText,
                           String? insuranceNotes,
                           bool? lifetimeWarranty,
                           String? warrantyDetails,
+                          bool? archived,
+                          String? soldTo,
+                          String? soldPriceText,
+                          DateTime? soldDate,
+                          bool setSoldDate = false,
+                          String? soldNotes,
+                          List<ItemCustomField>? customFields,
                           String? notes,
                         }) {
                           controller.updateForm(
                             purchaseFrom: purchaseFrom,
                             purchaseTime: purchaseTime,
                             setPurchaseTime: setPurchaseTime,
+                            insuranceStartDate: insuranceStartDate,
+                            setInsuranceStartDate: setInsuranceStartDate,
+                            insuranceEndDate: insuranceEndDate,
+                            setInsuranceEndDate: setInsuranceEndDate,
                             insuranceProvider: insuranceProvider,
                             insurancePolicyNumber: insurancePolicyNumber,
                             insuranceValueText: insuranceValueText,
                             insuranceNotes: insuranceNotes,
                             lifetimeWarranty: lifetimeWarranty,
                             warrantyDetails: warrantyDetails,
+                            archived: archived,
+                            soldTo: soldTo,
+                            soldPriceText: soldPriceText,
+                            soldDate: soldDate,
+                            setSoldDate: setSoldDate,
+                            soldNotes: soldNotes,
+                            customFields: customFields,
                             notes: notes,
                           );
                         },
