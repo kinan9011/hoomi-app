@@ -707,3 +707,27 @@ Map<String, dynamic> _$$MaintenanceEntryUpdateImplToJson(
   'cost': instance.cost,
   if (instance.description case final value?) 'description': value,
 };
+
+_$ItemDuplicateRequestImpl _$$ItemDuplicateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemDuplicateRequestImpl(
+  copyMaintenance: json['copyMaintenance'] as bool? ?? true,
+  copyAttachments: json['copyAttachments'] as bool? ?? true,
+  copyCustomFields: json['copyCustomFields'] as bool? ?? true,
+);
+
+Map<String, dynamic> _$$ItemDuplicateRequestImplToJson(
+  _$ItemDuplicateRequestImpl instance,
+) => <String, dynamic>{
+  'copyMaintenance': instance.copyMaintenance,
+  'copyAttachments': instance.copyAttachments,
+  'copyCustomFields': instance.copyCustomFields,
+};
+
+_$TemplateCreateRequestImpl _$$TemplateCreateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$TemplateCreateRequestImpl(itemId: json['itemId'] as String);
+
+Map<String, dynamic> _$$TemplateCreateRequestImplToJson(
+  _$TemplateCreateRequestImpl instance,
+) => <String, dynamic>{'itemId': instance.itemId};

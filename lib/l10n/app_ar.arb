@@ -687,5 +687,52 @@
   "conditionHistoryEmptyTitle": "لا يوجد سجل للحالة بعد",
   "conditionHistoryEmptyBody": "ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.",
   "conditionHistoryLoadError": "تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.",
-  "conditionHistoryReloadAction": "إعادة تحميل سجل الحالة"
+  "conditionHistoryReloadAction": "إعادة تحميل سجل الحالة",
+
+  "itemActionsTooltip": "إجراءات العنصر",
+  "hideEmptyFieldsTooltip": "إخفاء الحقول الفارغة",
+  "showAllFieldsTooltip": "عرض جميع الحقول",
+  "duplicateItemMenuLabel": "تكرار العنصر",
+  "createSubItemMenuLabel": "إنشاء عنصر فرعي",
+  "saveAsTemplateMenuLabel": "حفظ كقالب",
+  "duplicateItemDialogTitle": "تكرار العنصر",
+  "duplicateItemDialogBody": "اختر ما تريد نسخه إلى العنصر الجديد.",
+  "duplicateItemCopyMaintenance": "نسخ سجلات الصيانة",
+  "duplicateItemCopyAttachments": "نسخ المرفقات",
+  "duplicateItemCopyCustomFields": "نسخ الحقول المخصصة",
+  "duplicateItemKeepOriginal": "الاحتفاظ بالأصل",
+  "duplicateItemConfirm": "تكرار العنصر",
+  "duplicateItemSuccess": "تم تكرار العنصر.",
+  "duplicateItemError": "تعذر على هومي تكرار هذا العنصر. حاول مرة أخرى.",
+  "duplicateItemRetry": "إعادة المحاولة",
+  "subItemParentBanner": "عنصر فرعي من: {parentItemName}",
+  "@subItemParentBanner": {
+    "placeholders": {
+      "parentItemName": {
+        "type": "String"
+      }
+    }
+  },
+  "saveAsTemplateSuccess": "تم حفظ القالب.",
+  "saveAsTemplateError": "تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.",
+  "saveAsTemplateRetry": "إعادة المحاولة",
+  "soldDetailsSection": "تفاصيل البيع",
+  "soldDateLabel": "تاريخ البيع",
+  "soldToLabel": "بيع إلى",
+  "soldPriceLabel": "سعر البيع",
+  "soldNotesLabel": "ملاحظات البيع",
+  "purchaseDateLabel": "تاريخ الشراء",
+  "insuranceCoverageStartLabel": "بداية التغطية",
+  "insuranceCoverageEndLabel": "نهاية التغطية",
+  "attachmentSectionPhotos": "الصور",
+  "attachmentSectionWarranty": "الضمان",
+  "attachmentSectionManuals": "الأدلة",
+  "attachmentSectionReceipts": "الإيصالات",
+  "attachmentSectionOther": "أخرى",
+  "setPrimaryPhotoTooltip": "تعيين كصورة رئيسية",
+  "primaryPhotoTooltip": "الصورة الرئيسية",
+  "primaryPhotoAlreadySet": "تم تعيينها كصورة رئيسية بالفعل.",
+  "setPrimaryPhotoError": "تعذر على هومي تعيين الصورة الرئيسية. حاول مرة أخرى.",
+  "setPrimaryPhotoRetry": "إعادة المحاولة",
+  "nullFieldPlaceholder": "—"
 }
