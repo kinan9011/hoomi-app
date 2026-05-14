@@ -1649,4 +1649,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conditionHistoryReloadAction => 'Reload Condition History';
+
+  @override
+  String get soldDetailsSection => 'Sold Details';
+
+  @override
+  String get soldDateLabel => 'Sold Date';
+
+  @override
+  String get soldToLabel => 'Sold To';
+
+  @override
+  String get soldPriceLabel => 'Sold Price';
+
+  @override
+  String get soldNotesLabel => 'Sold Notes';
+
+  @override
+  String get purchaseDateLabel => 'Purchase Date';
+
+  @override
+  String get insuranceCoverageStartLabel => 'Coverage Start';
+
+  @override
+  String get insuranceCoverageEndLabel => 'Coverage End';
+
+  @override
+  String get attachmentSectionPhotos => 'Photos';
+
+  @override
+  String get attachmentSectionWarranty => 'Warranty';
+
+  @override
+  String get attachmentSectionManuals => 'Manuals';
+
+  @override
+  String get attachmentSectionReceipts => 'Receipts';
+
+  @override
+  String get attachmentSectionOther => 'Other';
+
+  @override
+  String get nullFieldPlaceholder => '—';
 }

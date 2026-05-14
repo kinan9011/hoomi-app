@@ -3049,6 +3049,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reload Condition History'**
   String get conditionHistoryReloadAction;
+
+  /// No description provided for @soldDetailsSection.
+  String get soldDetailsSection;
+
+  /// No description provided for @soldDateLabel.
+  String get soldDateLabel;
+
+  /// No description provided for @soldToLabel.
+  String get soldToLabel;
+
+  /// No description provided for @soldPriceLabel.
+  String get soldPriceLabel;
+
+  /// No description provided for @soldNotesLabel.
+  String get soldNotesLabel;
+
+  /// No description provided for @purchaseDateLabel.
+  String get purchaseDateLabel;
+
+  /// No description provided for @insuranceCoverageStartLabel.
+  String get insuranceCoverageStartLabel;
+
+  /// No description provided for @insuranceCoverageEndLabel.
+  String get insuranceCoverageEndLabel;
+
+  /// No description provided for @attachmentSectionPhotos.
+  String get attachmentSectionPhotos;
+
+  /// No description provided for @attachmentSectionWarranty.
+  String get attachmentSectionWarranty;
+
+  /// No description provided for @attachmentSectionManuals.
+  String get attachmentSectionManuals;
+
+  /// No description provided for @attachmentSectionReceipts.
+  String get attachmentSectionReceipts;
+
+  /// No description provided for @attachmentSectionOther.
+  String get attachmentSectionOther;
+
+  /// No description provided for @nullFieldPlaceholder.
+  String get nullFieldPlaceholder;
 }
 
 class _AppLocalizationsDelegate

@@ -1653,4 +1653,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get conditionHistoryReloadAction => 'إعادة تحميل سجل الحالة';
+
+  @override
+  String get soldDetailsSection => 'تفاصيل البيع';
+
+  @override
+  String get soldDateLabel => 'تاريخ البيع';
+
+  @override
+  String get soldToLabel => 'بيع إلى';
+
+  @override
+  String get soldPriceLabel => 'سعر البيع';
+
+  @override
+  String get soldNotesLabel => 'ملاحظات البيع';
+
+  @override
+  String get purchaseDateLabel => 'تاريخ الشراء';
+
+  @override
+  String get insuranceCoverageStartLabel => 'بداية التغطية';
+
+  @override
+  String get insuranceCoverageEndLabel => 'نهاية التغطية';
+
+  @override
+  String get attachmentSectionPhotos => 'الصور';
+
+  @override
+  String get attachmentSectionWarranty => 'الضمان';
+
+  @override
+  String get attachmentSectionManuals => 'الأدلة';
+
+  @override
+  String get attachmentSectionReceipts => 'الإيصالات';
+
+  @override
+  String get attachmentSectionOther => 'أخرى';
+
+  @override
+  String get nullFieldPlaceholder => '—';
 }

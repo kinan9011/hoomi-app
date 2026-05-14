@@ -690,5 +690,20 @@
   "conditionHistoryEmptyTitle": "No condition history yet",
   "conditionHistoryEmptyBody": "Condition changes for this item will appear here when recorded.",
   "conditionHistoryLoadError": "Hoomi could not load condition history. Check the connection and try again.",
-  "conditionHistoryReloadAction": "Reload Condition History"
+  "conditionHistoryReloadAction": "Reload Condition History",
+
+  "soldDetailsSection": "Sold Details",
+  "soldDateLabel": "Sold Date",
+  "soldToLabel": "Sold To",
+  "soldPriceLabel": "Sold Price",
+  "soldNotesLabel": "Sold Notes",
+  "purchaseDateLabel": "Purchase Date",
+  "insuranceCoverageStartLabel": "Coverage Start",
+  "insuranceCoverageEndLabel": "Coverage End",
+  "attachmentSectionPhotos": "Photos",
+  "attachmentSectionWarranty": "Warranty",
+  "attachmentSectionManuals": "Manuals",
+  "attachmentSectionReceipts": "Receipts",
+  "attachmentSectionOther": "Other",
+  "nullFieldPlaceholder": "—"
 }
