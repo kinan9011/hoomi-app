@@ -1,7 +1,7 @@
 ---
 phase: 13
 slug: item-form-missing-fields-parent-child
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-05-14
@@ -66,6 +66,8 @@ Phase 13 must NOT build:
 ---
 
 ## Layout Contract
+
+**Focal point:** The accent `ElevatedButton` save CTA is the de-facto focal point of the form screen — the only element using `HoomiColors.primary` accent fill. The locked parent banner (when present) is the secondary visual anchor at the top of the form.
 
 ### Basic Fields Section (`item_form_fields.dart`)
 
@@ -132,7 +134,7 @@ Section order (top to bottom):
 - Trailing icon: `Icons.calendar_today_outlined` (16px, `onSurfaceVariant`).
 - When value is null: displays empty with hint text (see Copywriting Contract).
 - When value is set: displays locale-formatted date string via `DateFormat.yMMMd()`.
-- Clear affordance: a separate `Icons.clear` trailing icon appears when value is non-null; tapping sets field to null.
+- Clear affordance: a separate `Icons.clear` trailing icon appears when value is non-null; tapping sets field to null. Wrap in `Tooltip(message: 'Clear date')`.
 
 ### Sold Details ExpansionTile
 
@@ -149,7 +151,7 @@ Section order (top to bottom):
 
 - Replaces the stub `ListTile` entirely.
 - Layout: `Column` of custom field rows + one "Add field" row pinned at the bottom.
-- Each custom field row (idle state): `ListTile` with key as title, value as subtitle, `Icons.drag_handle` leading (for future reorder; non-interactive in this phase), `Icons.edit_outlined` trailing.
+- Each custom field row (idle state): `ListTile` with key as title, value as subtitle, `Icons.drag_handle` leading (for future reorder; non-interactive in this phase), `Icons.edit_outlined` trailing wrapped in `Tooltip(message: 'Edit field')`.
 - Each custom field row (expanded/editing state): inline `Column` with two `TextFormField`s (Key label, Value) replacing the `ListTile` display; "Done" `TextButton` at row end to collapse back.
 - Swipe-to-dismiss: `Dismissible` wrapping each row; background shows `Icons.delete_outline` on `danger` background; direction `DismissDirection.endToStart`.
 - After dismiss: undo snackbar "Custom field removed." with "Undo" action (4s duration).
@@ -487,11 +489,11 @@ No shadcn or third-party component registry. Flutter widgets implemented locally
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-05-14
