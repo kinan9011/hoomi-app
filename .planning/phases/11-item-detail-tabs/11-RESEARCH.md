@@ -743,7 +743,7 @@ Color _conditionColor(BuildContext context, String condition) {
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Mark-complete endpoint**
    - What we know: No `PATCH /maintenance/{id}/complete` in routes.go or openapi-3.yaml.

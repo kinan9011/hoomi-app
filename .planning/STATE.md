@@ -46,6 +46,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 08 | Settings and Profile | Completed | 100% |
 | 09 | Payments and Subscriptions | Completed | 100% |
 | 10 | Scanner and Barcode | Planned ahead | 0% |
+| 11 | Item Detail — Tabs, Lending, Activity, Condition History | Planned ahead | 0% |
 
 ## Reinitialization Notes
 
@@ -153,3 +154,15 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Validation:** `.planning/phases/10-scanner-and-barcode/10-VALIDATION.md`
 - **Patterns:** `.planning/phases/10-scanner-and-barcode/10-PATTERNS.md`
 - **Plans:** 4 (3 waves: Wave 1: 10-01; Wave 2: 10-02 + 10-03 parallel; Wave 3: 10-04)
+
+## Preplanned Phase 11
+
+- **Status:** Planned ahead; executable after Phase 7 completes (can run with Phases 8, 9, 10).
+- **Goal:** Add tabbed navigation to item detail screen and implement lending management, activity log, condition history, and full-CRUD maintenance tab for web feature parity.
+- **Requirement Coverage:** D-01 to D-13 (CONTEXT.md decisions — no formal REQ-IDs)
+- **Context:** `.planning/phases/11-item-detail-tabs/11-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/11-item-detail-tabs/11-UI-SPEC.md`
+- **Research:** `.planning/phases/11-item-detail-tabs/11-RESEARCH.md`
+- **Validation:** `.planning/phases/11-item-detail-tabs/11-VALIDATION.md`
+- **Patterns:** `.planning/phases/11-item-detail-tabs/11-PATTERNS.md`
+- **Plans:** 4 (2 waves: Wave 1: 11-01 + 11-02 parallel; Wave 2: 11-03 + 11-04 parallel)
