@@ -309,6 +309,160 @@ void main() {
     expect(maintenance.single.cost, 12.5);
   });
 
+  group('lending endpoints', () {
+    final lendingRecordPayload = {
+      'id': 'record-1',
+      'itemId': 'item-1',
+      'borrowerName': 'Alice',
+      'createdAt': '2024-01-01T00:00:00Z',
+    };
+
+    test('fetchLendingRecords sends GET to items/{id}/lending', () async {
+      adapter.responseData = [lendingRecordPayload];
+
+      final result = await repository.fetchLendingRecords('item-1');
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/lending');
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(result, isA<List<LendingRecord>>());
+      expect(result.single.id, 'record-1');
+    });
+
+    test('createLendingRecord sends POST with request body', () async {
+      adapter.responseData = lendingRecordPayload;
+
+      final result = await repository.createLendingRecord(
+        'item-1',
+        const LendingRecordCreate(borrowerName: 'Alice'),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/lending');
+      expect(adapter.lastRequest?.method, 'POST');
+      expect((adapter.lastRequest?.body as Map)['borrowerName'], 'Alice');
+      expect(result.id, 'record-1');
+    });
+
+    test('markLendingReturned sends PATCH to lending/{id}/return', () async {
+      adapter.responseData = {
+        ...lendingRecordPayload,
+        'returnedDate': '2024-01-15T10:00:00Z',
+      };
+
+      final result = await repository.markLendingReturned(
+        'record-1',
+        const LendingReturnBody(notes: 'All good'),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/lending/record-1/return');
+      expect(adapter.lastRequest?.method, 'PATCH');
+      expect(result.isReturned, isTrue);
+    });
+
+    test('deleteLendingRecord sends DELETE to lending/{id}', () async {
+      adapter.responseData = null;
+      adapter.statusCode = 204;
+
+      await repository.deleteLendingRecord('record-1');
+
+      expect(adapter.lastRequest?.path, '/api/v1/lending/record-1');
+      expect(adapter.lastRequest?.method, 'DELETE');
+      adapter.statusCode = 200;
+    });
+  });
+
+  group('activity endpoint', () {
+    final activityPagePayload = {
+      'items': <dynamic>[],
+      'page': 1,
+      'pageSize': 25,
+      'total': 0,
+    };
+
+    test('fetchActivity sends GET with page/pageSize params', () async {
+      adapter.responseData = activityPagePayload;
+
+      final result = await repository.fetchActivity('item-1');
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/activity');
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(adapter.lastRequest?.queryParameters['page'], 1);
+      expect(adapter.lastRequest?.queryParameters['pageSize'], 25);
+      expect(adapter.lastRequest?.queryParameters.containsKey('eventType'), isFalse);
+      expect(result, isA<ActivityLogPage>());
+    });
+
+    test('fetchActivity includes eventType when provided', () async {
+      adapter.responseData = activityPagePayload;
+
+      await repository.fetchActivity('item-1', eventType: 'EventTypeMove');
+
+      expect(adapter.lastRequest?.queryParameters['eventType'], 'EventTypeMove');
+    });
+  });
+
+  group('condition-entries endpoint', () {
+    test('fetchConditionEntries sends GET to items/{id}/condition-entries', () async {
+      adapter.responseData = [
+        {'id': 'ce-1', 'item_id': 'item-1', 'condition': 'good'},
+      ];
+
+      final result = await repository.fetchConditionEntries('item-1');
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/condition-entries');
+      expect(adapter.lastRequest?.method, 'GET');
+      expect(result, isA<List<ConditionEntry>>());
+      expect(result.single.condition, 'good');
+    });
+  });
+
+  group('maintenance CRUD endpoints', () {
+    final maintenancePayload = {
+      'id': 'maint-1',
+      'itemId': 'item-1',
+      'name': 'Replace bulb',
+      'cost': '0',
+      'recurringIntervalDays': 0,
+    };
+
+    test('createMaintenanceEntry sends POST to items/{id}/maintenance', () async {
+      adapter.responseData = maintenancePayload;
+
+      final result = await repository.createMaintenanceEntry(
+        'item-1',
+        const MaintenanceEntryCreate(name: 'Replace bulb'),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/items/item-1/maintenance');
+      expect(adapter.lastRequest?.method, 'POST');
+      expect((adapter.lastRequest?.body as Map)['name'], 'Replace bulb');
+      expect(result, isA<MaintenanceEntrySummary>());
+    });
+
+    test('updateMaintenanceEntry sends PUT to maintenance/{id}', () async {
+      adapter.responseData = maintenancePayload;
+
+      final result = await repository.updateMaintenanceEntry(
+        'maint-1',
+        const MaintenanceEntryUpdate(name: 'Replace bulb updated'),
+      );
+
+      expect(adapter.lastRequest?.path, '/api/v1/maintenance/maint-1');
+      expect(adapter.lastRequest?.method, 'PUT');
+      expect(result, isA<MaintenanceEntrySummary>());
+    });
+
+    test('deleteMaintenanceEntry sends DELETE to maintenance/{id}', () async {
+      adapter.responseData = null;
+      adapter.statusCode = 204;
+
+      await repository.deleteMaintenanceEntry('maint-1');
+
+      expect(adapter.lastRequest?.path, '/api/v1/maintenance/maint-1');
+      expect(adapter.lastRequest?.method, 'DELETE');
+      adapter.statusCode = 200;
+    });
+  });
+
   test('attachment endpoints use multipart, update, delete, and bytes download', () async {
     adapter.responseData = _itemDetailPayload();
 
