@@ -148,6 +148,11 @@ class ItemFormScreen extends ConsumerWidget {
                           String? manufacturer,
                           String? itemType,
                           String? lowStockThresholdText,
+                          String? assetId,
+                          String? parentId,
+                          String? parentName,
+                          bool? clearParent,
+                          bool? syncChildItemsLocations,
                         }) {
                           controller.updateForm(
                             name: name,
@@ -163,6 +168,12 @@ class ItemFormScreen extends ConsumerWidget {
                             manufacturer: manufacturer,
                             itemType: itemType,
                             lowStockThresholdText: lowStockThresholdText,
+                            assetId: assetId,
+                            parentId: clearParent == true ? null : parentId,
+                            clearParentId: clearParent == true,
+                            parentName: clearParent == true ? null : parentName,
+                            clearParentName: clearParent == true,
+                            syncChildItemsLocations: syncChildItemsLocations,
                           );
                         },
                   ),
