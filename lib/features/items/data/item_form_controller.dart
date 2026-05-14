@@ -561,7 +561,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     final created = await _repository.createItem(
       ItemCreateRequest(
         name: state.name.trim(),
-        quantity: int.parse(state.quantityText.trim()),
+        quantity: int.tryParse(state.quantityText.trim()) ?? 0,
         description: state.description.trim(),
         locationId: state.locationId.trim(),
         tagIds: state.tagIds,
@@ -606,7 +606,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       parentId: state.parentId,
       name: state.name.trim(),
       description: state.description.trim(),
-      quantity: int.parse(state.quantityText.trim()),
+      quantity: int.tryParse(state.quantityText.trim()) ?? 0,
       insured: state.insured,
       insuranceProvider: state.insuranceProvider.trim(),
       insurancePolicyNumber: state.insurancePolicyNumber.trim(),
