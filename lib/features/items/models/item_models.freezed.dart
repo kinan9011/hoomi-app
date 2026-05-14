@@ -7156,7 +7156,7 @@ class _$LendingRecordImpl extends _LendingRecord {
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required this.createdAt,
+    this.createdAt,
   }) : super._();
 
   factory _$LendingRecordImpl.fromJson(Map<String, dynamic> json) =>
@@ -7261,7 +7261,7 @@ abstract class _LendingRecord extends LendingRecord {
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required final DateTime? createdAt,
+    final DateTime? createdAt,
   }) = _$LendingRecordImpl;
   const _LendingRecord._() : super._();
 
@@ -7979,7 +7979,7 @@ class _$ActivityLogEntryImpl implements _ActivityLogEntry {
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required this.createdAt,
+    this.createdAt,
   });
 
   factory _$ActivityLogEntryImpl.fromJson(Map<String, dynamic> json) =>
@@ -8072,7 +8072,7 @@ abstract class _ActivityLogEntry implements ActivityLogEntry {
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required final DateTime? createdAt,
+    final DateTime? createdAt,
   }) = _$ActivityLogEntryImpl;
 
   factory _ActivityLogEntry.fromJson(Map<String, dynamic> json) =

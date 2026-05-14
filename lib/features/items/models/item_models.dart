@@ -506,7 +506,7 @@ class LendingRecord with _$LendingRecord {
     DateTime? returnedDate,
     String? notes,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    required DateTime? createdAt,
+    DateTime? createdAt,
   }) = _LendingRecord;
 
   factory LendingRecord.fromJson(Map<String, dynamic> json) =>
@@ -559,7 +559,7 @@ class ActivityLogEntry with _$ActivityLogEntry {
     String? newValue,
     String? userId,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    required DateTime? createdAt,
+    DateTime? createdAt,
   }) = _ActivityLogEntry;
 
   factory ActivityLogEntry.fromJson(Map<String, dynamic> json) =>
