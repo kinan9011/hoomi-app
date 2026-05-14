@@ -1,0 +1,37 @@
+// ignore_for_file: invalid_annotation_target
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'subscription_models.freezed.dart';
+part 'subscription_models.g.dart';
+
+enum SubscriptionTier { free, premium, selfHost }
+
+extension SubscriptionTierAccess on SubscriptionTier {
+  bool hasAccess(SubscriptionTier required) {
+    switch (this) {
+      case SubscriptionTier.free:
+        return required == SubscriptionTier.free;
+      case SubscriptionTier.premium:
+        return required == SubscriptionTier.free ||
+            required == SubscriptionTier.premium;
+      case SubscriptionTier.selfHost:
+        return true;
+    }
+  }
+}
+
+@freezed
+class SubscriptionStatus with _$SubscriptionStatus {
+  const factory SubscriptionStatus({
+    required SubscriptionTier tier,
+    required bool isActive,
+    String? expiresAt,
+  }) = _SubscriptionStatus;
+
+  factory SubscriptionStatus.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionStatusFromJson(json);
+
+  factory SubscriptionStatus.free() =>
+      const SubscriptionStatus(tier: SubscriptionTier.free, isActive: true);
+}
