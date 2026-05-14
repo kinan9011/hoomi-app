@@ -120,7 +120,18 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
         child: const Icon(Icons.delete, color: Colors.white),
       ),
       confirmDismiss: (_) => _confirmDelete(context, entry.name, l10n),
-      onDismissed: (_) => controller.deleteEntry(entry.id),
+      onDismissed: (_) async {
+        try {
+          await controller.deleteEntry(entry.id);
+        } catch (_) {
+          await controller.load();
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.maintenanceDeleteError)),
+            );
+          }
+        }
+      },
       child: MaintenanceEntryTile(
         entry: entry,
         onEdit: () => _showMaintenanceForm(context, existing: entry),

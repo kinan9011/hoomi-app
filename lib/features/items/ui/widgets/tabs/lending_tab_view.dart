@@ -133,7 +133,18 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
         ),
         // T-11-03-02: confirmDismiss shows dialog before delete
         confirmDismiss: (_) => _confirmDelete(context, record.borrowerName, l10n),
-        onDismissed: (_) => controller.deleteRecord(record.id),
+        onDismissed: (_) async {
+          try {
+            await controller.deleteRecord(record.id);
+          } catch (_) {
+            await controller.load();
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.lendingDeleteError)),
+              );
+            }
+          }
+        },
         child: LendingRecordTile(
           record: record,
           onMarkReturned: () {}, // disabled for returned records
@@ -173,11 +184,20 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           return _confirmDelete(context, record.borrowerName, l10n);
         }
       },
-      onDismissed: (direction) {
-        if (direction == DismissDirection.startToEnd) {
-          controller.markReturned(record.id);
-        } else {
-          controller.deleteRecord(record.id);
+      onDismissed: (direction) async {
+        try {
+          if (direction == DismissDirection.startToEnd) {
+            await controller.markReturned(record.id);
+          } else {
+            await controller.deleteRecord(record.id);
+          }
+        } catch (_) {
+          await controller.load();
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.lendingDeleteError)),
+            );
+          }
         }
       },
       child: LendingRecordTile(
