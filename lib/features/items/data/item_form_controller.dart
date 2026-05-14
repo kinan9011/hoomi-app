@@ -543,11 +543,11 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     } catch (error) {
       String? conflictId;
       if (error is DioException && error.response?.statusCode == 409) {
-        conflictId =
-            (error.response?.data as Map<String, dynamic>?)?['itemId']
-                as String?;
-        conflictId ??=
-            (error.response?.data as Map<String, dynamic>?)?['id'] as String?;
+        final data = error.response?.data;
+        if (data is Map<String, dynamic>) {
+          final rawId = data['itemId'] ?? data['id'];
+          conflictId = rawId is String ? rawId : null;
+        }
       }
       state = state.copyWith(
         status: ItemFormStatus.failure,
