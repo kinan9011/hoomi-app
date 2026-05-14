@@ -583,7 +583,7 @@ class ActivityLogPage with _$ActivityLogPage {
 class ConditionEntry with _$ConditionEntry {
   const factory ConditionEntry({
     required String id,
-    @JsonKey(name: 'item_id') required String? itemId,
+    @JsonKey(name: 'item_id') required String itemId,
     required String condition,
     String? notes,
     @JsonKey(

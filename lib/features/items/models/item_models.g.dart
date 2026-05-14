@@ -646,7 +646,7 @@ Map<String, dynamic> _$$ActivityLogPageImplToJson(
 _$ConditionEntryImpl _$$ConditionEntryImplFromJson(Map<String, dynamic> json) =>
     _$ConditionEntryImpl(
       id: json['id'] as String,
-      itemId: json['item_id'] as String?,
+      itemId: json['item_id'] as String,
       condition: json['condition'] as String,
       notes: json['notes'] as String?,
       createdAt: _nullableDateTimeFromJson(json['created_at']),

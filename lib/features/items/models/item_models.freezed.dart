@@ -8340,7 +8340,7 @@ ConditionEntry _$ConditionEntryFromJson(Map<String, dynamic> json) {
 mixin _$ConditionEntry {
   String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'item_id')
-  String? get itemId => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
   String get condition => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
   @JsonKey(
@@ -8375,7 +8375,7 @@ abstract class $ConditionEntryCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'item_id') String? itemId,
+    @JsonKey(name: 'item_id') String itemId,
     String condition,
     String? notes,
     @JsonKey(
@@ -8409,7 +8409,7 @@ class _$ConditionEntryCopyWithImpl<$Res, $Val extends ConditionEntry>
   @override
   $Res call({
     Object? id = null,
-    Object? itemId = freezed,
+    Object? itemId = null,
     Object? condition = null,
     Object? notes = freezed,
     Object? createdAt = freezed,
@@ -8421,10 +8421,10 @@ class _$ConditionEntryCopyWithImpl<$Res, $Val extends ConditionEntry>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            itemId: freezed == itemId
+            itemId: null == itemId
                 ? _value.itemId
                 : itemId // ignore: cast_nullable_to_non_nullable
-                      as String?,
+                      as String,
             condition: null == condition
                 ? _value.condition
                 : condition // ignore: cast_nullable_to_non_nullable
@@ -8458,7 +8458,7 @@ abstract class _$$ConditionEntryImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'item_id') String? itemId,
+    @JsonKey(name: 'item_id') String itemId,
     String condition,
     String? notes,
     @JsonKey(
@@ -8491,7 +8491,7 @@ class __$$ConditionEntryImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? itemId = freezed,
+    Object? itemId = null,
     Object? condition = null,
     Object? notes = freezed,
     Object? createdAt = freezed,
@@ -8503,10 +8503,10 @@ class __$$ConditionEntryImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        itemId: freezed == itemId
+        itemId: null == itemId
             ? _value.itemId
             : itemId // ignore: cast_nullable_to_non_nullable
-                  as String?,
+                  as String,
         condition: null == condition
             ? _value.condition
             : condition // ignore: cast_nullable_to_non_nullable
@@ -8557,7 +8557,7 @@ class _$ConditionEntryImpl implements _ConditionEntry {
   final String id;
   @override
   @JsonKey(name: 'item_id')
-  final String? itemId;
+  final String itemId;
   @override
   final String condition;
   @override
@@ -8630,7 +8630,7 @@ class _$ConditionEntryImpl implements _ConditionEntry {
 abstract class _ConditionEntry implements ConditionEntry {
   const factory _ConditionEntry({
     required final String id,
-    @JsonKey(name: 'item_id') required final String? itemId,
+    @JsonKey(name: 'item_id') required final String itemId,
     required final String condition,
     final String? notes,
     @JsonKey(
@@ -8654,7 +8654,7 @@ abstract class _ConditionEntry implements ConditionEntry {
   String get id;
   @override
   @JsonKey(name: 'item_id')
-  String? get itemId;
+  String get itemId;
   @override
   String get condition;
   @override
