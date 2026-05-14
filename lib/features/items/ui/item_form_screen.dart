@@ -67,12 +67,47 @@ class ItemFormScreen extends ConsumerWidget {
                   ? null
                   : () async {
                       await controller.save();
-                      final savedItemId = ref
-                          .read(itemFormControllerProvider(args))
-                          .savedItemId;
-                      if (!context.mounted || savedItemId == null) {
+                      if (!context.mounted) return;
+
+                      final postState = ref.read(itemFormControllerProvider(args));
+
+                      // 409 conflict snackbar
+                      if (postState.conflictItemId != null) {
+                        ScaffoldMessenger.of(context).clearSnackBars();
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(l10n.itemForm409Conflict),
+                          duration: const Duration(seconds: 6),
+                          action: SnackBarAction(
+                            label: l10n.itemForm409ViewItem,
+                            onPressed: () {
+                              if (context.mounted) {
+                                context.go(AppRoutes.itemDetail(postState.conflictItemId!));
+                              }
+                            },
+                          ),
+                        ));
                         return;
                       }
+
+                      // Generic failure snackbar
+                      if (postState.status == ItemFormStatus.failure &&
+                          postState.savedItemId == null) {
+                        ScaffoldMessenger.of(context).clearSnackBars();
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(l10n.itemFormSaveError),
+                          duration: const Duration(seconds: 6),
+                          action: SnackBarAction(
+                            label: l10n.itemFormSaveRetry,
+                            onPressed: () async {
+                              await controller.save();
+                            },
+                          ),
+                        ));
+                        return;
+                      }
+
+                      final savedItemId = postState.savedItemId;
+                      if (savedItemId == null) return;
 
                       await ref
                           .read(itemsControllerProvider.notifier)
@@ -101,20 +136,6 @@ class ItemFormScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (state.error != null &&
-                      state.status == ItemFormStatus.failure) ...[
-                    Card(
-                      child: ListTile(
-                        leading: const Icon(Icons.error_outline),
-                        title: Text(l10n.itemSaveFailure),
-                        trailing: TextButton(
-                          onPressed: controller.save,
-                          child: Text(l10n.retry),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: HoomiSpacing.md),
-                  ],
                   if (state.hasPartialMediaFailure) ...[
                     Card(
                       child: ListTile(
