@@ -1603,6 +1603,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityFilterFieldChanges => 'تغييرات الحقول';
 
   @override
+  String get activityFilterConditionChanges => 'تغييرات الحالة';
+
+  @override
   String get activityLoadMoreAction => 'تحميل المزيد من النشاط';
 
   @override

@@ -668,6 +668,7 @@
   "lendingReturnSuccess": "تم التمييز كمُعاد.",
   "lendingReturnError": "تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.",
 
+  "activityFilterConditionChanges": "تغييرات الحالة",
   "activityFilterAll": "الكل",
   "activityFilterMoves": "التنقلات",
   "activityFilterFieldChanges": "تغييرات الحقول",

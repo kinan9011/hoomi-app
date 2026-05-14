@@ -1599,6 +1599,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityFilterFieldChanges => 'Field Changes';
 
   @override
+  String get activityFilterConditionChanges => 'Condition Changes';
+
+  @override
   String get activityLoadMoreAction => 'Load More Activity';
 
   @override

@@ -2954,6 +2954,12 @@ abstract class AppLocalizations {
   /// **'Field Changes'**
   String get activityFilterFieldChanges;
 
+  /// No description provided for @activityFilterConditionChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition Changes'**
+  String get activityFilterConditionChanges;
+
   /// No description provided for @activityLoadMoreAction.
   ///
   /// In en, this message translates to:

@@ -674,6 +674,7 @@
   "activityFilterAll": "All",
   "activityFilterMoves": "Moves",
   "activityFilterFieldChanges": "Field Changes",
+  "activityFilterConditionChanges": "Condition Changes",
   "activityLoadMoreAction": "Load More Activity",
   "activityLoadingMore": "Loading more activity...",
   "activityAllLoaded": "All activity loaded.",
