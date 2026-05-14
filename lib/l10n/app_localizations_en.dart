@@ -1700,4 +1700,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nullFieldPlaceholder => '—';
+
+  @override
+  String get duplicateItemDialogTitle => 'Duplicate Item';
+
+  @override
+  String get duplicateItemDialogBody => 'Choose what to copy to the new item.';
+
+  @override
+  String get duplicateItemCopyMaintenance => 'Copy maintenance records';
+
+  @override
+  String get duplicateItemCopyAttachments => 'Copy attachments';
+
+  @override
+  String get duplicateItemCopyCustomFields => 'Copy custom fields';
+
+  @override
+  String get duplicateItemKeepOriginal => 'Keep original';
+
+  @override
+  String get duplicateItemConfirm => 'Duplicate';
+
+  @override
+  String get hideEmptyFieldsTooltip => 'Hide empty fields';
+
+  @override
+  String get showAllFieldsTooltip => 'Show all fields';
+
+  @override
+  String get duplicateItemMenuLabel => 'Duplicate Item';
+
+  @override
+  String get createSubItemMenuLabel => 'Create Sub-Item';
+
+  @override
+  String get saveAsTemplateMenuLabel => 'Save as Template';
+
+  @override
+  String get saveAsTemplateSuccess => 'Template saved.';
+
+  @override
+  String get saveAsTemplateError => 'Hoomi could not save this template. Try again.';
+
+  @override
+  String get saveAsTemplateRetry => 'Retry';
 }

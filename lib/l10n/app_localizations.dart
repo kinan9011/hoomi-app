@@ -3151,6 +3151,22 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'—'**
   String get nullFieldPlaceholder;
+
+  String get duplicateItemDialogTitle;
+  String get duplicateItemDialogBody;
+  String get duplicateItemCopyMaintenance;
+  String get duplicateItemCopyAttachments;
+  String get duplicateItemCopyCustomFields;
+  String get duplicateItemKeepOriginal;
+  String get duplicateItemConfirm;
+  String get hideEmptyFieldsTooltip;
+  String get showAllFieldsTooltip;
+  String get duplicateItemMenuLabel;
+  String get createSubItemMenuLabel;
+  String get saveAsTemplateMenuLabel;
+  String get saveAsTemplateSuccess;
+  String get saveAsTemplateError;
+  String get saveAsTemplateRetry;
 }
 
 class _AppLocalizationsDelegate

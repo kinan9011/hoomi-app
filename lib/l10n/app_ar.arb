@@ -705,5 +705,22 @@
   "attachmentSectionManuals": "الأدلة",
   "attachmentSectionReceipts": "الإيصالات",
   "attachmentSectionOther": "أخرى",
-  "nullFieldPlaceholder": "—"
+  "nullFieldPlaceholder": "—",
+
+  "duplicateItemDialogTitle": "تكرار العنصر",
+  "duplicateItemDialogBody": "اختر ما تريد نسخه إلى العنصر الجديد.",
+  "duplicateItemCopyMaintenance": "نسخ سجلات الصيانة",
+  "duplicateItemCopyAttachments": "نسخ المرفقات",
+  "duplicateItemCopyCustomFields": "نسخ الحقول المخصصة",
+  "duplicateItemKeepOriginal": "الاحتفاظ بالأصل",
+  "duplicateItemConfirm": "تكرار",
+
+  "hideEmptyFieldsTooltip": "إخفاء الحقول الفارغة",
+  "showAllFieldsTooltip": "عرض جميع الحقول",
+  "duplicateItemMenuLabel": "تكرار العنصر",
+  "createSubItemMenuLabel": "إنشاء عنصر فرعي",
+  "saveAsTemplateMenuLabel": "حفظ كقالب",
+  "saveAsTemplateSuccess": "تم حفظ القالب.",
+  "saveAsTemplateError": "تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.",
+  "saveAsTemplateRetry": "إعادة المحاولة"
 }

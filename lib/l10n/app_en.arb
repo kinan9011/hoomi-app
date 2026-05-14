@@ -708,5 +708,22 @@
   "attachmentSectionManuals": "Manuals",
   "attachmentSectionReceipts": "Receipts",
   "attachmentSectionOther": "Other",
-  "nullFieldPlaceholder": "—"
+  "nullFieldPlaceholder": "—",
+
+  "duplicateItemDialogTitle": "Duplicate Item",
+  "duplicateItemDialogBody": "Choose what to copy to the new item.",
+  "duplicateItemCopyMaintenance": "Copy maintenance records",
+  "duplicateItemCopyAttachments": "Copy attachments",
+  "duplicateItemCopyCustomFields": "Copy custom fields",
+  "duplicateItemKeepOriginal": "Keep original",
+  "duplicateItemConfirm": "Duplicate",
+
+  "hideEmptyFieldsTooltip": "Hide empty fields",
+  "showAllFieldsTooltip": "Show all fields",
+  "duplicateItemMenuLabel": "Duplicate Item",
+  "createSubItemMenuLabel": "Create Sub-Item",
+  "saveAsTemplateMenuLabel": "Save as Template",
+  "saveAsTemplateSuccess": "Template saved.",
+  "saveAsTemplateError": "Hoomi could not save this template. Try again.",
+  "saveAsTemplateRetry": "Retry"
 }

@@ -22,11 +22,15 @@ class DetailsTabView extends StatelessWidget {
     required this.itemId,
     required this.detail,
     required this.path,
+    required this.showAll,
+    this.onSetPrimary,
   });
 
   final String itemId;
   final ItemDetail detail;
   final List<ItemPathEntry> path;
+  final bool showAll;
+  final void Function(String attachmentId)? onSetPrimary;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +65,12 @@ class DetailsTabView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: HoomiSpacing.md),
-                        ItemDetailSections(item: detail, path: path),
+                        ItemDetailSections(
+                          item: detail,
+                          path: path,
+                          showAll: showAll,
+                          onSetPrimary: onSetPrimary,
+                        ),
                       ],
                     )
                   : Row(
@@ -98,6 +107,8 @@ class DetailsTabView extends StatelessWidget {
                               ItemDetailSections(
                                 item: detail,
                                 path: path,
+                                showAll: showAll,
+                                onSetPrimary: onSetPrimary,
                               ),
                             ],
                           ),

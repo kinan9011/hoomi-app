@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/item_detail_controller.dart';
+import 'widgets/duplicate_item_dialog.dart';
 import 'widgets/tabs/activity_tab_view.dart';
 import 'widgets/tabs/condition_history_tab_view.dart';
 import 'widgets/tabs/details_tab_view.dart';
 import 'widgets/tabs/lending_tab_view.dart';
 import 'widgets/tabs/maintenance_tab_view.dart';
+
+final showAllFieldsProvider = StateProvider.autoDispose<bool>((ref) => true);
 
 class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.itemId});
@@ -22,6 +27,7 @@ class ItemDetailScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(itemDetailControllerProvider(itemId));
     final controller = ref.read(itemDetailControllerProvider(itemId).notifier);
+    final showAll = ref.watch(showAllFieldsProvider);
 
     if (state.status == ItemDetailStatus.loading && state.detail == null) {
       return Scaffold(
@@ -63,12 +69,87 @@ class ItemDetailScreen extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
+    final isActionInFlight =
+        state.actionStatus == ItemActionStatus.submitting;
+
     return DefaultTabController(
       length: 5,
       // D-04: no initialIndex — always starts at 0 (Details)
       child: Scaffold(
         appBar: AppBar(
           title: Text(detail.name),
+          actions: [
+            IconButton(
+              icon: Icon(
+                showAll ? Icons.visibility : Icons.visibility_off,
+                color: showAll
+                    ? null
+                    : Theme.of(context).colorScheme.primary,
+              ),
+              tooltip: showAll
+                  ? l10n.hideEmptyFieldsTooltip
+                  : l10n.showAllFieldsTooltip,
+              onPressed: () {
+                ref.read(showAllFieldsProvider.notifier).state = !showAll;
+              },
+            ),
+            PopupMenuButton<String>(
+              enabled: !isActionInFlight,
+              onSelected: (value) async {
+                switch (value) {
+                  case 'duplicate':
+                    await showDialog<void>(
+                      context: context,
+                      builder: (_) =>
+                          DuplicateItemDialog(itemId: itemId),
+                    );
+                  case 'subitem':
+                    if (context.mounted) {
+                      context.push(
+                        Uri(
+                          path: AppRoutes.itemsNew,
+                          queryParameters: {'parentId': itemId},
+                        ).toString(),
+                      );
+                    }
+                  case 'template':
+                    final success = await controller.saveAsTemplate();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          success
+                              ? l10n.saveAsTemplateSuccess
+                              : l10n.saveAsTemplateError,
+                        ),
+                        action: success
+                            ? null
+                            : SnackBarAction(
+                                label: l10n.saveAsTemplateRetry,
+                                onPressed: () async {
+                                  await controller.saveAsTemplate();
+                                },
+                              ),
+                      ),
+                    );
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'duplicate',
+                  child: Text(l10n.duplicateItemMenuLabel),
+                ),
+                PopupMenuItem(
+                  value: 'subitem',
+                  child: Text(l10n.createSubItemMenuLabel),
+                ),
+                PopupMenuItem(
+                  value: 'template',
+                  child: Text(l10n.saveAsTemplateMenuLabel),
+                ),
+              ],
+            ),
+          ],
           bottom: TabBar(
             // D-03: horizontal TabBar on all screen sizes — no conditionals
             labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -96,6 +177,8 @@ class ItemDetailScreen extends ConsumerWidget {
               itemId: itemId,
               detail: detail,
               path: state.path,
+              showAll: showAll,
+              onSetPrimary: controller.setPrimaryPhoto,
             ),
             MaintenanceTabView(itemId: itemId),
             LendingTabView(itemId: itemId),

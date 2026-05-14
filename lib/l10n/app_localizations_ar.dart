@@ -1704,4 +1704,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nullFieldPlaceholder => '—';
+
+  @override
+  String get duplicateItemDialogTitle => 'تكرار العنصر';
+
+  @override
+  String get duplicateItemDialogBody => 'اختر ما تريد نسخه إلى العنصر الجديد.';
+
+  @override
+  String get duplicateItemCopyMaintenance => 'نسخ سجلات الصيانة';
+
+  @override
+  String get duplicateItemCopyAttachments => 'نسخ المرفقات';
+
+  @override
+  String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
+
+  @override
+  String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
+
+  @override
+  String get duplicateItemConfirm => 'تكرار';
+
+  @override
+  String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
+
+  @override
+  String get showAllFieldsTooltip => 'عرض جميع الحقول';
+
+  @override
+  String get duplicateItemMenuLabel => 'تكرار العنصر';
+
+  @override
+  String get createSubItemMenuLabel => 'إنشاء عنصر فرعي';
+
+  @override
+  String get saveAsTemplateMenuLabel => 'حفظ كقالب';
+
+  @override
+  String get saveAsTemplateSuccess => 'تم حفظ القالب.';
+
+  @override
+  String get saveAsTemplateError => 'تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.';
+
+  @override
+  String get saveAsTemplateRetry => 'إعادة المحاولة';
 }
