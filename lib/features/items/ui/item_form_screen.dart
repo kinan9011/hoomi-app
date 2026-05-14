@@ -99,7 +99,9 @@ class ItemFormScreen extends ConsumerWidget {
                           action: SnackBarAction(
                             label: l10n.itemFormSaveRetry,
                             onPressed: () async {
-                              await controller.save();
+                              if (context.mounted) {
+                                await ref.read(itemFormControllerProvider(args).notifier).save();
+                              }
                             },
                           ),
                         ));
