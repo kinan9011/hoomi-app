@@ -1649,4 +1649,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conditionHistoryReloadAction => 'Reload Condition History';
+
+  @override
+  String get itemActionsTooltip => 'Item actions';
+
+  @override
+  String get hideEmptyFieldsTooltip => 'Hide empty fields';
+
+  @override
+  String get showAllFieldsTooltip => 'Show all fields';
+
+  @override
+  String get duplicateItemMenuLabel => 'Duplicate Item';
+
+  @override
+  String get createSubItemMenuLabel => 'Create Sub-Item';
+
+  @override
+  String get saveAsTemplateMenuLabel => 'Save as Template';
+
+  @override
+  String get duplicateItemDialogTitle => 'Duplicate Item';
+
+  @override
+  String get duplicateItemDialogBody => 'Choose what to copy to the new item.';
+
+  @override
+  String get duplicateItemCopyMaintenance => 'Copy maintenance records';
+
+  @override
+  String get duplicateItemCopyAttachments => 'Copy attachments';
+
+  @override
+  String get duplicateItemCopyCustomFields => 'Copy custom fields';
+
+  @override
+  String get duplicateItemKeepOriginal => 'Keep Original';
+
+  @override
+  String get duplicateItemConfirm => 'Duplicate Item';
+
+  @override
+  String get duplicateItemSuccess => 'Item duplicated.';
+
+  @override
+  String get duplicateItemError =>
+      'Hoomi could not duplicate this item. Try again.';
+
+  @override
+  String get duplicateItemRetry => 'Retry';
+
+  @override
+  String subItemParentBanner(String parentItemName) {
+    return 'Sub-item of: $parentItemName';
+  }
+
+  @override
+  String get saveAsTemplateSuccess => 'Template saved.';
+
+  @override
+  String get saveAsTemplateError =>
+      'Hoomi could not save this template. Try again.';
+
+  @override
+  String get saveAsTemplateRetry => 'Retry';
+
+  @override
+  String get soldDetailsSection => 'Sold Details';
+
+  @override
+  String get soldDateLabel => 'Sold Date';
+
+  @override
+  String get soldToLabel => 'Sold To';
+
+  @override
+  String get soldPriceLabel => 'Sold Price';
+
+  @override
+  String get soldNotesLabel => 'Sold Notes';
+
+  @override
+  String get purchaseDateLabel => 'Purchase Date';
+
+  @override
+  String get insuranceCoverageStartLabel => 'Coverage Start';
+
+  @override
+  String get insuranceCoverageEndLabel => 'Coverage End';
+
+  @override
+  String get attachmentSectionPhotos => 'Photos';
+
+  @override
+  String get attachmentSectionWarranty => 'Warranty';
+
+  @override
+  String get attachmentSectionManuals => 'Manuals';
+
+  @override
+  String get attachmentSectionReceipts => 'Receipts';
+
+  @override
+  String get attachmentSectionOther => 'Other';
+
+  @override
+  String get setPrimaryPhotoTooltip => 'Set as primary photo';
+
+  @override
+  String get primaryPhotoTooltip => 'Primary photo';
+
+  @override
+  String get primaryPhotoAlreadySet => 'Already set as primary photo.';
+
+  @override
+  String get setPrimaryPhotoError =>
+      'Hoomi could not set primary photo. Try again.';
+
+  @override
+  String get setPrimaryPhotoRetry => 'Retry';
+
+  @override
+  String get nullFieldPlaceholder => '—';
 }
