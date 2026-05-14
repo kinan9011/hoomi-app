@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../auth/secure_storage_provider.dart';
 import '../env.dart';
@@ -10,17 +11,17 @@ final authTokenStoreProvider = Provider<AuthTokenStore>((ref) {
 class AuthTokenStore {
   const AuthTokenStore(this._storage);
 
-  final dynamic _storage;
+  final FlutterSecureStorage _storage;
 
   Future<String?> readToken() {
-    return _storage.read(key: Env.authTokenKey) as Future<String?>;
+    return _storage.read(key: Env.authTokenKey);
   }
 
   Future<void> writeToken(String token) {
-    return _storage.write(key: Env.authTokenKey, value: token) as Future<void>;
+    return _storage.write(key: Env.authTokenKey, value: token);
   }
 
   Future<void> clearToken() {
-    return _storage.delete(key: Env.authTokenKey) as Future<void>;
+    return _storage.delete(key: Env.authTokenKey);
   }
 }
