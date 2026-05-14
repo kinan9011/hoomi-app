@@ -242,6 +242,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
         return;
       }
 
+      if (!mounted) return;
       Navigator.of(context).pop();
     } catch (_) {
       if (!mounted) return;

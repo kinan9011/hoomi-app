@@ -232,6 +232,7 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
         return;
       }
 
+      if (!mounted) return;
       Navigator.of(context).pop();
     } catch (_) {
       if (!mounted) return;
