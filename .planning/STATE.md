@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app MVP across 10 phases. Phases 4, 5, and 6 can run in parallel after navigation is in place. Phases 8, 9, and 10 can run in parallel after item CRUD foundations are complete.
 status: executing
-stopped_at: Phase 8 execution complete — all 4 plans verified
-last_updated: "2026-05-14T08:39:00.000Z"
+stopped_at: Phase 10 planning complete — 4 plans in 3 waves
+last_updated: "2026-05-14T12:36:00.000Z"
 progress:
   total_phases: 10
-  completed_phases: 2
-  total_plans: 57
-  completed_plans: 16
-  percent: 32
+  completed_phases: 3
+  total_plans: 61
+  completed_plans: 23
+  percent: 38
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -44,8 +44,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 06 | Locations and Tags | Planned ahead | 0% |
 | 07 | Item Detail and CRUD | Planned ahead | 0% |
 | 08 | Settings and Profile | Completed | 100% |
-| 09 | Payments and Subscriptions | Planned ahead | 0% |
-| 10 | Scanner and Barcode | Pending | 0% |
+| 09 | Payments and Subscriptions | Completed | 100% |
+| 10 | Scanner and Barcode | Planned ahead | 0% |
 
 ## Reinitialization Notes
 
@@ -70,8 +70,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-- **Stopped at:** Phase 8 execution complete — 4 plans, 4 waves, all verified (2026-05-14)
-- **Resume file:** .planning/phases/08-settings-and-profile/
+- **Stopped at:** Phase 9 execution complete — 7 plans, 4 waves, all verified (2026-05-14)
+- **Resume file:** .planning/phases/09-payments-and-subscriptions/
 
 ## Completed Phase 08
 
@@ -81,9 +81,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Plans:** 4/4 complete
 - **SUMMARY files:** `08-01-SUMMARY.md` through `08-04-SUMMARY.md`
 
-## Preplanned Phase 09
+## Completed Phase 09
 
-- **Status:** Planned ahead; can run in parallel with Phase 8 and 10.
+- **Status:** Execution complete (2026-05-14) — all 7 plans executed, verified.
 - **Goal:** Tier comparison, native store purchases, Stripe desktop checkout, self-host purchase, restore, and SubscriptionGuard.
 - **Requirement Coverage:** PAY-01 to PAY-06, INTG-04
 - **Context:** `.planning/phases/09-payments-and-subscriptions/09-CONTEXT.md`
@@ -91,7 +91,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Research:** `.planning/phases/09-payments-and-subscriptions/09-RESEARCH.md`
 - **Validation:** `.planning/phases/09-payments-and-subscriptions/09-VALIDATION.md`
 - **Patterns:** `.planning/phases/09-payments-and-subscriptions/09-PATTERNS.md`
-- **Plans:** 7 (4 waves: Wave 0 test stubs, Wave 1 models+repo, Wave 2 guard+paywall, Wave 3 self-host+restore+INTG-04)
+- **Plans:** 7/7 complete
+- **SUMMARY files:** `09-00-SUMMARY.md` through `09-06-SUMMARY.md`
 
 ## Preplanned Phase 04
 
@@ -140,3 +141,15 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Validation:** `.planning/phases/07-item-detail-and-crud/07-VALIDATION.md`
 - **Patterns:** `.planning/phases/07-item-detail-and-crud/07-PATTERNS.md`
 - **Plans:** 7
+
+## Preplanned Phase 10
+
+- **Status:** Planned ahead; executable after Phase 7 completes (can run with Phases 8 and 9).
+- **Goal:** QR/barcode scanning, scan-to-find-item, scan-to-add-item, and QR label generation.
+- **Requirement Coverage:** SCAN-01 to SCAN-05
+- **Context:** `.planning/phases/10-scanner-and-barcode/10-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/10-scanner-and-barcode/10-UI-SPEC.md`
+- **Research:** `.planning/phases/10-scanner-and-barcode/10-RESEARCH.md`
+- **Validation:** `.planning/phases/10-scanner-and-barcode/10-VALIDATION.md`
+- **Patterns:** `.planning/phases/10-scanner-and-barcode/10-PATTERNS.md`
+- **Plans:** 4 (3 waves: Wave 1: 10-01; Wave 2: 10-02 + 10-03 parallel; Wave 3: 10-04)
