@@ -200,15 +200,16 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
       );
 
       final existing = widget.existing;
+      final costRaw = _costController.text.trim();
+      final costValue = costRaw.isEmpty ? 0 : (num.tryParse(costRaw) ?? 0);
+
       if (existing == null) {
         await notifier.createEntry(
           MaintenanceEntryCreate(
             name: name,
             scheduledDate: _scheduledDate,
             completedDate: _isCompleted ? DateTime.now() : null,
-            cost: _costController.text.trim().isEmpty
-                ? '0'
-                : _costController.text.trim(),
+            cost: costValue,
             description: _notesController.text.trim().isEmpty
                 ? null
                 : _notesController.text.trim(),
@@ -221,9 +222,7 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
             name: name,
             scheduledDate: _scheduledDate,
             completedDate: _isCompleted ? DateTime.now() : null,
-            cost: _costController.text.trim().isEmpty
-                ? '0'
-                : _costController.text.trim(),
+            cost: costValue,
             description: _notesController.text.trim().isEmpty
                 ? null
                 : _notesController.text.trim(),

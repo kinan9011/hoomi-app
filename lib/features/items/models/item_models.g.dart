@@ -694,7 +694,7 @@ _$MaintenanceEntryCreateImpl _$$MaintenanceEntryCreateImplFromJson(
   name: json['name'] as String,
   scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
   completedDate: _nullableDateTimeFromJson(json['completedDate']),
-  cost: json['cost'] as String? ?? '0',
+  cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
 );
 
@@ -706,7 +706,7 @@ Map<String, dynamic> _$$MaintenanceEntryCreateImplToJson(
     'scheduledDate': value,
   if (_nullableDateTimeToJson(instance.completedDate) case final value?)
     'completedDate': value,
-  'cost': instance.cost,
+  'cost': _numToJson(instance.cost),
   if (instance.description case final value?) 'description': value,
 };
 
@@ -716,7 +716,7 @@ _$MaintenanceEntryUpdateImpl _$$MaintenanceEntryUpdateImplFromJson(
   name: json['name'] as String,
   scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
   completedDate: _nullableDateTimeFromJson(json['completedDate']),
-  cost: json['cost'] as String? ?? '0',
+  cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
 );
 
@@ -728,7 +728,7 @@ Map<String, dynamic> _$$MaintenanceEntryUpdateImplToJson(
     'scheduledDate': value,
   if (_nullableDateTimeToJson(instance.completedDate) case final value?)
     'completedDate': value,
-  'cost': instance.cost,
+  'cost': _numToJson(instance.cost),
   if (instance.description case final value?) 'description': value,
 };
 

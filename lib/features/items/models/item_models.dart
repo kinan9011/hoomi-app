@@ -634,7 +634,7 @@ class MaintenanceEntryCreate with _$MaintenanceEntryCreate {
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @Default('0') String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
     @JsonKey(includeIfNull: false) String? description,
   }) = _MaintenanceEntryCreate;
 
@@ -658,7 +658,7 @@ class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @Default('0') String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
     @JsonKey(includeIfNull: false) String? description,
   }) = _MaintenanceEntryUpdate;
 

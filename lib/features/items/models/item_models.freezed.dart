@@ -8972,7 +8972,8 @@ mixin _$MaintenanceEntryCreate {
     includeIfNull: false,
   )
   DateTime? get completedDate => throw _privateConstructorUsedError;
-  String get cost => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   String? get description => throw _privateConstructorUsedError;
 
@@ -9007,7 +9008,7 @@ abstract class $MaintenanceEntryCreateCopyWith<$Res> {
       includeIfNull: false,
     )
     DateTime? completedDate,
-    String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     @JsonKey(includeIfNull: false) String? description,
   });
 }
@@ -9053,7 +9054,7 @@ class _$MaintenanceEntryCreateCopyWithImpl<
             cost: null == cost
                 ? _value.cost
                 : cost // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as num,
             description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
@@ -9087,7 +9088,7 @@ abstract class _$$MaintenanceEntryCreateImplCopyWith<$Res>
       includeIfNull: false,
     )
     DateTime? completedDate,
-    String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     @JsonKey(includeIfNull: false) String? description,
   });
 }
@@ -9130,7 +9131,7 @@ class __$$MaintenanceEntryCreateImplCopyWithImpl<$Res>
         cost: null == cost
             ? _value.cost
             : cost // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as num,
         description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
@@ -9157,7 +9158,7 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
       includeIfNull: false,
     )
     this.completedDate,
-    this.cost = '0',
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
     @JsonKey(includeIfNull: false) this.description,
   });
 
@@ -9181,8 +9182,8 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
   )
   final DateTime? completedDate;
   @override
-  @JsonKey()
-  final String cost;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num cost;
   @override
   @JsonKey(includeIfNull: false)
   final String? description;
@@ -9251,7 +9252,7 @@ abstract class _MaintenanceEntryCreate implements MaintenanceEntryCreate {
       includeIfNull: false,
     )
     final DateTime? completedDate,
-    final String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
     @JsonKey(includeIfNull: false) final String? description,
   }) = _$MaintenanceEntryCreateImpl;
 
@@ -9275,7 +9276,8 @@ abstract class _MaintenanceEntryCreate implements MaintenanceEntryCreate {
   )
   DateTime? get completedDate;
   @override
-  String get cost;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost;
   @override
   @JsonKey(includeIfNull: false)
   String? get description;
@@ -9309,7 +9311,8 @@ mixin _$MaintenanceEntryUpdate {
     includeIfNull: false,
   )
   DateTime? get completedDate => throw _privateConstructorUsedError;
-  String get cost => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   String? get description => throw _privateConstructorUsedError;
 
@@ -9344,7 +9347,7 @@ abstract class $MaintenanceEntryUpdateCopyWith<$Res> {
       includeIfNull: false,
     )
     DateTime? completedDate,
-    String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     @JsonKey(includeIfNull: false) String? description,
   });
 }
@@ -9390,7 +9393,7 @@ class _$MaintenanceEntryUpdateCopyWithImpl<
             cost: null == cost
                 ? _value.cost
                 : cost // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as num,
             description: freezed == description
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
@@ -9424,7 +9427,7 @@ abstract class _$$MaintenanceEntryUpdateImplCopyWith<$Res>
       includeIfNull: false,
     )
     DateTime? completedDate,
-    String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
     @JsonKey(includeIfNull: false) String? description,
   });
 }
@@ -9467,7 +9470,7 @@ class __$$MaintenanceEntryUpdateImplCopyWithImpl<$Res>
         cost: null == cost
             ? _value.cost
             : cost // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as num,
         description: freezed == description
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
@@ -9494,7 +9497,7 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
       includeIfNull: false,
     )
     this.completedDate,
-    this.cost = '0',
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
     @JsonKey(includeIfNull: false) this.description,
   });
 
@@ -9518,8 +9521,8 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
   )
   final DateTime? completedDate;
   @override
-  @JsonKey()
-  final String cost;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num cost;
   @override
   @JsonKey(includeIfNull: false)
   final String? description;
@@ -9588,7 +9591,7 @@ abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
       includeIfNull: false,
     )
     final DateTime? completedDate,
-    final String cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
     @JsonKey(includeIfNull: false) final String? description,
   }) = _$MaintenanceEntryUpdateImpl;
 
@@ -9612,7 +9615,8 @@ abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
   )
   DateTime? get completedDate;
   @override
-  String get cost;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get cost;
   @override
   @JsonKey(includeIfNull: false)
   String? get description;
