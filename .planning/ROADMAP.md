@@ -404,14 +404,14 @@ Plans:
 **Plans:** 4 plans
 
 **Wave 1**
-- [ ] 14-01-PLAN.md — Models (draftId, OcrReceiptResult), ocrReceipt repository method, file_picker dep, ARB strings, controller test stubs
+- [x] 14-01-PLAN.md — Models (draftId, OcrReceiptResult), ocrReceipt repository method, file_picker dep, ARB strings, controller test stubs
 
 **Wave 2** *(blocked on Wave 1; 14-02 and 14-03 run in parallel)*
-- [ ] 14-02-PLAN.md — ItemFormState restructure (queuedMediaByCategory, savedAttachments, uploadingDraftIds, OCR snapshots) and all new controller methods
-- [ ] 14-03-PLAN.md — New attachment widgets (AttachmentCategorySheet, AttachmentSourceSheet, AttachmentQueuedRow, AttachmentSavedRow, ItemFormAttachmentSection)
+- [x] 14-02-PLAN.md — ItemFormState restructure (queuedMediaByCategory, savedAttachments, uploadingDraftIds, OCR snapshots) and all new controller methods
+- [x] 14-03-PLAN.md — New attachment widgets (AttachmentCategorySheet, AttachmentSourceSheet, AttachmentQueuedRow, AttachmentSavedRow, ItemFormAttachmentSection)
 
 **Wave 3** *(blocked on Waves 1 and 2)*
-- [ ] 14-04-PLAN.md — Wire ItemFormAttachmentSection into item_form_screen.dart, OCR banner, delete item_form_media_preview.dart, human verification
+- [x] 14-04-PLAN.md — Wire ItemFormAttachmentSection into item_form_screen.dart, OCR banner, delete item_form_media_preview.dart, human verification
 
 ## Phase 15: Items List — Table View and Import/Export
 

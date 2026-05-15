@@ -2,15 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
-status: verifying
-stopped_at: context exhaustion at 75% (2026-05-15)
-last_updated: "2026-05-15T04:25:20.222Z"
+status: in_progress
+last_updated: "2026-05-15T09:51:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 7
+  completed_phases: 8
   total_plans: 79
-  completed_plans: 48
-  percent: 23
+  completed_plans: 52
+  percent: 26
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -20,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 13 — Item Form — Missing Fields and Parent/Child
+**Current focus:** Phase 15 — Items List — Table View and Import/Export
 
 ## Completed Phase 13
 
@@ -33,10 +32,20 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **SUMMARY files:** `13-01-SUMMARY.md` through `13-04-SUMMARY.md`
 - **Human UAT:** `.planning/phases/13-item-form-missing-fields-parent-child/13-HUMAN-UAT.md` (5 items pending)
 
-## Current Phase: 14 - Item Form — Full Attachment Management and Receipt OCR
+## Completed Phase 14
+
+- **Status:** Execution complete (2026-05-15) — all 4 plans executed, verified (9 UAT items pending device testing).
+- **Goal:** Replace the basic photo-only attachment flow with full per-category file management and OCR auto-fill.
+- **Requirement Coverage:** ATT-01 through ATT-09
+- **Context:** `.planning/phases/14-item-form-full-attachment-management-and-receipt-ocr/14-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/14-item-form-full-attachment-management-and-receipt-ocr/14-UI-SPEC.md`
+- **Plans:** 4/4 complete
+- **SUMMARY files:** `14-01-SUMMARY.md` through `14-04-SUMMARY.md`
+
+## Current Phase: 15 - Items List — Table View and Import/Export
 
 - **Status:** Pending
-- **Goal:** Replace the basic photo-only attachment flow with full per-category file management and OCR auto-fill.
+- **Goal:** TBD
 - **Plans:** TBD
 
 ## Phase Status
@@ -56,7 +65,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 11 | Item Detail — Tabs, Lending, Activity, Condition History | Completed | 100% |
 | 12 | Item Detail — Actions, Sold Details, Attachments | Completed | 100% |
 | 13 | Item Form — Missing Fields and Parent/Child | Completed | 100% |
-| 14 | Item Form — Full Attachment Management and Receipt OCR | Pending | 0% |
+| 14 | Item Form — Full Attachment Management and Receipt OCR | Completed | 100% |
 | 15 | Items List — Table View and Import/Export | Pending | 0% |
 | 16 | Maintenance — CRUD and Global Screen | Pending | 0% |
 | 17 | Locations — Enhancements and Floor Plans | Pending | 0% |
@@ -83,11 +92,11 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Phase 13 completed 2026-05-15. 9 code review fixes applied (CR-01–CR-04, WR-01–WR-07). 18/18 must-haves verified. 5 human UAT items pending device testing.
+Phase 14 completed 2026-05-15. 4 plans executed across 3 waves. OcrReceiptResult model, ocrReceipt() repository, 5 attachment widgets, ItemFormAttachmentSection wired into item_form_screen. 8 code review fixes applied. 10/10 automated must-haves verified. 9 human UAT items pending device testing.
 
 ## Next Command
 
-`/gsd-autonomous --from 14`
+`/gsd-autonomous --from 15`
 
 ## Preplanned Phase 03
 
