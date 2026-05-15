@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/location_models.dart';
 import 'location_delete_dialog.dart';
 import 'location_form_sheet.dart';
@@ -55,6 +57,15 @@ class LocationTreeRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(node.name),
+                      if (node.description != null && node.description!.isNotEmpty) ...[
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Text(
+                          node.description!,
+                          style: Theme.of(context).textTheme.bodySmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                       const SizedBox(height: HoomiSpacing.xs),
                       Text(
                         '${node.recursiveItemCount} items',
@@ -92,11 +103,16 @@ class LocationTreeRow extends StatelessWidget {
                   ),
                   icon: const Icon(Icons.delete_outline),
                 ),
+                IconButton(
+                  tooltip: AppLocalizations.of(context)!.locationsFloorPlan,
+                  onPressed: () => context.push('/locations/${node.id}/floor-plan'),
+                  icon: const Icon(Icons.map_outlined),
+                ),
               ],
             ),
           ),
         ),
-        if (expanded)
+        if (expanded) ...[
           for (final child in node.children) ...[
             const SizedBox(height: HoomiSpacing.sm),
             LocationTreeRow(
@@ -106,7 +122,47 @@ class LocationTreeRow extends StatelessWidget {
               level: level + 1,
             ),
           ],
+          for (final item in node.items) ...[
+            const SizedBox(height: HoomiSpacing.sm),
+            _ItemTreeRow(item: item, level: level + 1),
+          ],
+        ],
       ],
+    );
+  }
+}
+
+class _ItemTreeRow extends StatelessWidget {
+  const _ItemTreeRow({required this.item, required this.level});
+
+  final ItemTreeNode item;
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    final indent = ((level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg)).toDouble();
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: indent),
+      child: HoomiCard(
+        style: HoomiCardStyle.outlined,
+        padding: const EdgeInsets.all(HoomiSpacing.sm),
+        child: Row(
+          children: [
+            const SizedBox(width: 40),
+            Expanded(
+              child: Text(
+                item.name,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              onPressed: () => context.push('/items/${item.id}'),
+              tooltip: 'View Item',
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

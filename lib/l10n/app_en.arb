@@ -937,5 +937,19 @@
   "maintenanceMarkedCompleteSnackbar": "Marked as complete",
   "maintenanceDeletedSnackbar": "Entry deleted",
   "maintenanceDeleteErrorSnackbar": "Could not delete entry. Try again.",
-  "maintenanceMarkCompleteErrorSnackbar": "Could not mark complete. Try again."
+  "maintenanceMarkCompleteErrorSnackbar": "Could not mark complete. Try again.",
+
+  "locationsMoreOptions": "More options",
+  "locationsExpandAll": "Expand All",
+  "locationsCollapseAll": "Collapse All",
+  "locationsShowItems": "Show Items",
+  "locationsFloorPlan": "Floor Plan",
+  "locationsFloorPlanTitle": "{locationName} — Floor Plan",
+  "@locationsFloorPlanTitle": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  }
 }
