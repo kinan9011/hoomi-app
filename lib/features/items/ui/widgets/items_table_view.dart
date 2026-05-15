@@ -47,9 +47,9 @@ class ItemsTableView extends StatelessWidget {
         columns: [
           DataColumn(
             label: Text(l10n.itemsTableColName),
-            onSort: (col, asc) => onSort(
-              sort == ItemsSort.name ? ItemsSort.newest : ItemsSort.name,
-            ),
+            // Name sort is ascending-only; no nameDesc in ItemsSort.
+            // Disable sort arrow when already active to avoid misleading toggle.
+            onSort: sort == ItemsSort.name ? null : (col, asc) => onSort(ItemsSort.name),
           ),
           DataColumn(
             label: Text(l10n.itemsTableColCategory),
