@@ -15,6 +15,8 @@ class ItemsSearchField extends StatelessWidget {
     required this.onFilterTap,
     required this.onSortSelected,
     required this.selectedSort,
+    this.onInfoTap,
+    this.onSubmitted,
   });
 
   final TextEditingController controller;
@@ -25,6 +27,8 @@ class ItemsSearchField extends StatelessWidget {
   final VoidCallback onFilterTap;
   final ValueChanged<ItemsSort> onSortSelected;
   final ItemsSort selectedSort;
+  final VoidCallback? onInfoTap;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -37,19 +41,25 @@ class ItemsSearchField extends StatelessWidget {
           child: TextField(
             controller: controller,
             onChanged: onChanged,
+            onSubmitted: onSubmitted,
             decoration: InputDecoration(
               hintText: hintText,
               prefixIcon: const Icon(Icons.search),
-              suffixIcon: controller.text.isEmpty
-                  ? null
-                  : IconButton(
+              suffixIcon: controller.text.isNotEmpty
+                  ? IconButton(
                       tooltip: l10n.itemsClearSearch,
                       onPressed: () {
                         controller.clear();
                         onChanged('');
                       },
                       icon: const Icon(Icons.close),
-                    ),
+                    )
+                  : onInfoTap != null
+                      ? IconButton(
+                          icon: const Icon(Icons.info_outline),
+                          onPressed: onInfoTap,
+                        )
+                      : null,
             ),
           ),
         ),

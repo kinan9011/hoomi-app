@@ -3745,6 +3745,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Attachments'**
   String get attachmentsSection;
+
+  /// Button label for importing a CSV file of items.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get itemsImportCsv;
+
+  /// Button label for exporting items as a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get itemsExportCsv;
+
+  /// In-progress label shown while importing items.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get itemsImporting;
+
+  /// Success message after importing items.
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete — {count} items added'**
+  String itemsImportSuccess(int count);
+
+  /// Error message shown when import fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed. Check CSV format and try again.'**
+  String get itemsImportError;
+
+  /// Error message shown when export fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Check your connection and try again.'**
+  String get itemsExportError;
+
+  /// Message when no item matches the given asset ID.
+  ///
+  /// In en, this message translates to:
+  /// **'No item found with asset ID #{id}'**
+  String itemsAssetIdNotFound(String id);
+
+  /// Tooltip/label for switching to grid view.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get itemsViewToggleGrid;
+
+  /// Tooltip/label for switching to table view.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get itemsViewToggleTable;
+
+  /// Title of the search tips dialog or sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Tips'**
+  String get itemsSearchTipsTitle;
+
+  /// Search tip: keyword search.
+  ///
+  /// In en, this message translates to:
+  /// **'Type any word to search by name, notes, or description'**
+  String get itemsSearchTipsKeyword;
+
+  /// Search tip: filter usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the filter icon to narrow by location, category, or tag'**
+  String get itemsSearchTipsFilter;
+
+  /// Search tip: asset ID lookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with # to jump directly to an item by asset ID — e.g. #ABC-001'**
+  String get itemsSearchTipsAssetId;
+
+  /// Table column header: item name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get itemsTableColName;
+
+  /// Table column header: item category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get itemsTableColCategory;
+
+  /// Table column header: item location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get itemsTableColLocation;
+
+  /// Table column header: item monetary value.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get itemsTableColValue;
+
+  /// Table column header: item condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get itemsTableColCondition;
 }
 
 class _AppLocalizationsDelegate

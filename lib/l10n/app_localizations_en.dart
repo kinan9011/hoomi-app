@@ -2008,4 +2008,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attachmentsSection => 'Attachments';
+
+  @override
+  String get itemsImportCsv => 'Import CSV';
+
+  @override
+  String get itemsExportCsv => 'Export CSV';
+
+  @override
+  String get itemsImporting => 'Importing…';
+
+  @override
+  String itemsImportSuccess(int count) {
+    return 'Import complete — $count items added';
+  }
+
+  @override
+  String get itemsImportError =>
+      'Import failed. Check CSV format and try again.';
+
+  @override
+  String get itemsExportError =>
+      'Export failed. Check your connection and try again.';
+
+  @override
+  String itemsAssetIdNotFound(String id) {
+    return 'No item found with asset ID #$id';
+  }
+
+  @override
+  String get itemsViewToggleGrid => 'Grid view';
+
+  @override
+  String get itemsViewToggleTable => 'Table view';
+
+  @override
+  String get itemsSearchTipsTitle => 'Search Tips';
+
+  @override
+  String get itemsSearchTipsKeyword =>
+      'Type any word to search by name, notes, or description';
+
+  @override
+  String get itemsSearchTipsFilter =>
+      'Tap the filter icon to narrow by location, category, or tag';
+
+  @override
+  String get itemsSearchTipsAssetId =>
+      'Start with # to jump directly to an item by asset ID — e.g. #ABC-001';
+
+  @override
+  String get itemsTableColName => 'Name';
+
+  @override
+  String get itemsTableColCategory => 'Category';
+
+  @override
+  String get itemsTableColLocation => 'Location';
+
+  @override
+  String get itemsTableColValue => 'Value';
+
+  @override
+  String get itemsTableColCondition => 'Condition';
 }
