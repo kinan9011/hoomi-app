@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_attachment_sheet.dart';
-import 'package:hoomi_app/features/items/ui/widgets/item_form_media_preview.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_photo_gallery.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
@@ -70,27 +69,6 @@ void main() {
     expect(find.byTooltip('Delete Attachment'), findsOneWidget);
   });
 
-  testWidgets('form media preview shows queued upload warning', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: ItemFormMediaPreview(
-            queuedMedia: const [
-              ItemMediaUploadDraft(
-                name: 'photo.jpg',
-                filePath: '/tmp/photo.jpg',
-                type: 'photo',
-                primary: true,
-              ),
-            ],
-            onMediaChanged: (_) {},
-          ),
-        ),
-      ),
-    );
-
-    expect(find.text('Save the item to upload queued media.'), findsOneWidget);
-  });
+  // Note: ItemFormMediaPreview was deleted in Plan 14-04.
+  // Attachment section is now tested via item_form_screen_test.dart.
 }

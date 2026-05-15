@@ -13,8 +13,8 @@ import '../data/item_form_controller.dart';
 import '../data/items_controller.dart';
 import '../models/item_models.dart';
 import 'widgets/item_form_advanced_sections.dart';
+import 'widgets/item_form_attachment_section.dart';
 import 'widgets/item_form_fields.dart';
-import 'widgets/item_form_media_preview.dart';
 
 class ItemFormScreen extends ConsumerWidget {
   const ItemFormScreen({super.key, required this.args});
@@ -55,6 +55,62 @@ class ItemFormScreen extends ConsumerWidget {
         ? l10n.itemFormTitleCreate
         : l10n.saveItemChanges;
     final isSubmitting = state.status == ItemFormStatus.submitting;
+
+    // OCR success MaterialBanner listener
+    ref.listen(
+      itemFormControllerProvider(args).select((s) => s.ocrSuccessResult),
+      (previous, next) {
+        if (next == null) return;
+        final scaffoldMessenger = ScaffoldMessenger.of(context);
+        scaffoldMessenger.hideCurrentMaterialBanner();
+        scaffoldMessenger.showMaterialBanner(MaterialBanner(
+          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+          leading: const Icon(Icons.document_scanner_outlined, size: 20),
+          content: Text(l10n.ocrSuccessBannerText),
+          actions: [
+            TextButton(
+              onPressed: () {
+                ref
+                    .read(itemFormControllerProvider(args).notifier)
+                    .undoOcrFill();
+                scaffoldMessenger.hideCurrentMaterialBanner();
+              },
+              child: Text(l10n.ocrSuccessBannerUndo),
+            ),
+            TextButton(
+              onPressed: () {
+                ref
+                    .read(itemFormControllerProvider(args).notifier)
+                    .clearOcrResult();
+                scaffoldMessenger.hideCurrentMaterialBanner();
+              },
+              child: Text(l10n.ocrSuccessBannerDismiss),
+            ),
+          ],
+        ));
+        // Auto-dismiss after 8 seconds
+        Future.delayed(const Duration(seconds: 8), () {
+          scaffoldMessenger.hideCurrentMaterialBanner();
+        });
+      },
+    );
+
+    // OCR failure snackbar listener
+    ref.listen(
+      itemFormControllerProvider(args).select((s) => s.ocrFailed),
+      (previous, next) {
+        if (next != true) return;
+        ref
+            .read(itemFormControllerProvider(args).notifier)
+            .clearOcrFailed();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            content: Text(l10n.ocrFailureSnackbar),
+            duration: const Duration(seconds: 4),
+          ));
+      },
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -150,9 +206,32 @@ class ItemFormScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: HoomiSpacing.md),
                   ],
-                  ItemFormMediaPreview(
-                    queuedMedia: state.queuedMedia,
-                    onMediaChanged: controller.setQueuedMedia,
+                  ItemFormAttachmentSection(
+                    queuedMediaByCategory: state.queuedMediaByCategory,
+                    savedAttachments: state.savedAttachments,
+                    uploadingDraftIds: state.uploadingDraftIds,
+                    onAddQueued: (cat, draft) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .addQueuedMedia(cat, draft),
+                    onRemoveQueued: (cat, draftId) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .removeQueuedMedia(cat, draftId),
+                    onRenameQueued: (cat, draftId, title) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .renameQueuedMedia(cat, draftId, title),
+                    onReorderQueuedPhotos: (oldIdx, newIdx) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .reorderQueuedPhotos(oldIdx, newIdx),
+                    onRenameSaved: (attachmentId, title) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .renameSavedAttachment(
+                              args.itemId ?? state.savedItemId ?? '',
+                              attachmentId,
+                              title,
+                            ),
+                    onDeleteSaved: (attachmentId) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .deleteSavedAttachment(attachmentId),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   ItemFormFields(

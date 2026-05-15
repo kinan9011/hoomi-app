@@ -142,6 +142,7 @@ class ItemFormState {
     this.preOcrVendor,
     this.preOcrPurchaseDate,
     this.ocrSuccessResult,
+    this.ocrFailed = false,
   });
 
   ItemFormState.initial(this.args)
@@ -197,7 +198,8 @@ class ItemFormState {
       preOcrPurchasePrice = null,
       preOcrVendor = null,
       preOcrPurchaseDate = null,
-      ocrSuccessResult = null;
+      ocrSuccessResult = null,
+      ocrFailed = false;
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -255,6 +257,10 @@ class ItemFormState {
   final String? preOcrVendor;
   final DateTime? preOcrPurchaseDate;
   final OcrReceiptResult? ocrSuccessResult;
+
+  /// Transient failure signal: set true when OCR call fails; consumer should
+  /// reset to false immediately after observing via clearOcrFailed().
+  final bool ocrFailed;
 
   /// Derived flat list of all queued media across categories. Used for backward
   /// compat with setQueuedMedia and _uploadQueuedMedia iteration.
@@ -338,6 +344,7 @@ class ItemFormState {
     bool clearPreOcrPurchaseDate = false,
     OcrReceiptResult? ocrSuccessResult,
     bool clearOcrSuccessResult = false,
+    bool? ocrFailed,
   }) {
     return ItemFormState(
       args: args,
@@ -406,6 +413,7 @@ class ItemFormState {
       preOcrVendor: clearPreOcrVendor ? null : (preOcrVendor ?? this.preOcrVendor),
       preOcrPurchaseDate: clearPreOcrPurchaseDate ? null : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
       ocrSuccessResult: clearOcrSuccessResult ? null : (ocrSuccessResult ?? this.ocrSuccessResult),
+      ocrFailed: ocrFailed ?? this.ocrFailed,
     );
   }
 }
@@ -706,8 +714,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         ocrSuccessResult: result,
       );
     } catch (_) {
-      // Silently swallow — caller can show toast by observing ocrSuccessResult
-      state = state.copyWith(clearOcrSuccessResult: true);
+      // Signal failure — UI listens for ocrFailed to show a toast.
+      state = state.copyWith(clearOcrSuccessResult: true, ocrFailed: true);
     }
   }
 
@@ -728,6 +736,16 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       clearPreOcrPurchaseDate: true,
       clearOcrSuccessResult: true,
     );
+  }
+
+  /// Clear the OCR success result (dismiss banner without undoing fill).
+  void clearOcrResult() {
+    state = state.copyWith(clearOcrSuccessResult: true);
+  }
+
+  /// Reset the transient OCR failure signal after the UI has consumed it.
+  void clearOcrFailed() {
+    state = state.copyWith(ocrFailed: false);
   }
 
   // --- End Phase 14 methods ---

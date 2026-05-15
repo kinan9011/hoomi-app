@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/item_form_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/item_form_screen.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
@@ -136,7 +135,7 @@ void main() {
     expect(find.text('Enter a value before saving this item.'), findsOneWidget);
   });
 
-  testWidgets('edit mode renders save title and queued media warning', (
+  testWidgets('edit mode renders save title and attachment section', (
     tester,
   ) async {
     const args = ItemFormArgs.edit('item-1');
@@ -150,20 +149,13 @@ void main() {
         locationId: 'loc-1',
         quantityText: '2',
         valueText: '45.5',
-        queuedMedia: const [
-          ItemMediaUploadDraft(
-            name: 'photo.jpg',
-            filePath: '/tmp/photo.jpg',
-            type: 'photo',
-            primary: true,
-          ),
-        ],
       ),
     );
 
     expect(find.text('Edit Item'), findsOneWidget);
     expect(find.text('Save Item Changes'), findsOneWidget);
-    expect(find.text('Save the item to upload queued media.'), findsOneWidget);
+    // ItemFormAttachmentSection renders an "Attachments" header
+    expect(find.text('Attachments'), findsWidgets);
     expect(find.text('Purchase'), findsOneWidget);
     expect(find.text('Warranty'), findsOneWidget);
   });
