@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -230,16 +233,15 @@ class _ImageThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    try {
-      return Image.asset(
-        filePath,
-        fit: BoxFit.cover,
-        errorBuilder: (context2, e, s) => const Icon(
-          Icons.insert_drive_file_outlined,
-        ),
-      );
-    } catch (e) {
+    if (kIsWeb) {
+      // On web, filePath is a blob URL or empty — fall back to a generic icon.
       return const Icon(Icons.insert_drive_file_outlined);
     }
+    return Image.file(
+      File(filePath),
+      fit: BoxFit.cover,
+      errorBuilder: (context2, e, s) =>
+          const Icon(Icons.insert_drive_file_outlined),
+    );
   }
 }
