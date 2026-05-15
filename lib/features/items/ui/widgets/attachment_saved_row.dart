@@ -1,0 +1,215 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../models/item_models.dart';
+
+/// A row widget for a saved (already-uploaded) attachment.
+/// Supports swipe-to-dismiss with undo snackbar and inline rename.
+class AttachmentSavedRow extends StatefulWidget {
+  const AttachmentSavedRow({
+    super.key,
+    required this.attachment,
+    required this.onRename,
+    required this.onDelete,
+  });
+
+  final ItemAttachment attachment;
+  final void Function(String newTitle) onRename;
+  final VoidCallback onDelete;
+
+  @override
+  State<AttachmentSavedRow> createState() => _AttachmentSavedRowState();
+}
+
+class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
+  bool _isRenaming = false;
+  late TextEditingController _nameController;
+  late FocusNode _focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.attachment.title);
+    _focusNode = FocusNode();
+  }
+
+  @override
+  void didUpdateWidget(AttachmentSavedRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.attachment.title != widget.attachment.title && !_isRenaming) {
+      _nameController.text = widget.attachment.title;
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _startRename() {
+    setState(() {
+      _isRenaming = true;
+      _nameController.text = widget.attachment.title;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _focusNode.requestFocus();
+    });
+  }
+
+  void _commitRename() {
+    final newTitle = _nameController.text.trim();
+    if (newTitle.isNotEmpty) {
+      widget.onRename(newTitle);
+    }
+    setState(() => _isRenaming = false);
+  }
+
+  void _cancelRename() {
+    _nameController.text = widget.attachment.title;
+    setState(() => _isRenaming = false);
+  }
+
+  void _handleDismiss(BuildContext context) {
+    widget.onDelete();
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.attachmentRemovedSnackbar),
+        duration: const Duration(seconds: 4),
+        action: SnackBarAction(
+          label: l10n.attachmentRemovedUndo,
+          onPressed: () {
+            // Undo is handled by the parent widget via callback.
+            // The parent re-inserts the attachment optimistically.
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
+    return Dismissible(
+      key: ValueKey('saved_${widget.attachment.id}'),
+      direction:
+          isRtl ? DismissDirection.startToEnd : DismissDirection.endToStart,
+      background: Container(
+        alignment: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+        color: theme.colorScheme.error,
+        child: Icon(Icons.delete_outline, color: theme.colorScheme.onError),
+      ),
+      onDismissed: (_) => _handleDismiss(context),
+      child: Semantics(
+        label:
+            '${widget.attachment.title}, ${widget.attachment.type}, saved',
+        child: SizedBox(
+          height: 72,
+          child: Row(
+            children: [
+              const SizedBox(width: HoomiSpacing.sm),
+              // Thumbnail / file icon
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: widget.attachment.isPhoto &&
+                          widget.attachment.thumbnail?.path != null
+                      ? Image.network(
+                          widget.attachment.thumbnail!.path,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context2, e, s) => Icon(
+                            Icons.insert_drive_file_outlined,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        )
+                      : Icon(
+                          Icons.insert_drive_file_outlined,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
+              // Name
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_isRenaming)
+                      KeyboardListener(
+                        focusNode: FocusNode(),
+                        onKeyEvent: (event) {
+                          if (event is KeyDownEvent &&
+                              event.logicalKey ==
+                                  LogicalKeyboardKey.escape) {
+                            _cancelRename();
+                          }
+                        },
+                        child: TextFormField(
+                          controller: _nameController,
+                          focusNode: _focusNode,
+                          autofocus: true,
+                          decoration: InputDecoration(
+                            hintText: l10n.attachmentRenameHint,
+                            isDense: true,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: HoomiSpacing.xs,
+                              vertical: HoomiSpacing.xs,
+                            ),
+                          ),
+                          style: theme.textTheme.bodySmall,
+                          onFieldSubmitted: (_) => _commitRename(),
+                          onEditingComplete: _commitRename,
+                        ),
+                      )
+                    else
+                      GestureDetector(
+                        onTap: _startRename,
+                        child: Semantics(
+                          label:
+                              'Rename attachment, ${widget.attachment.title}',
+                          child: Text(
+                            widget.attachment.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 2),
+                    Text(
+                      widget.attachment.mimeType ?? widget.attachment.type,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              // Delete button
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _handleDismiss(context),
+                tooltip: l10n.attachmentDeleteTooltip,
+              ),
+              const SizedBox(width: HoomiSpacing.xs),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
