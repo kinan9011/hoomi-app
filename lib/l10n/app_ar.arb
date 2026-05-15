@@ -829,5 +829,87 @@
     }
   },
   "attachmentDeleteError": "تعذر حذف المرفق. حاول مجدداً.",
-  "attachmentsSection": "المرفقات"
+  "attachmentsSection": "المرفقات",
+  "itemsImportCsv": "استيراد CSV",
+  "@itemsImportCsv": {
+    "description": "Button label for importing a CSV file of items."
+  },
+  "itemsExportCsv": "تصدير CSV",
+  "@itemsExportCsv": {
+    "description": "Button label for exporting items as a CSV file."
+  },
+  "itemsImporting": "جارٍ الاستيراد…",
+  "@itemsImporting": {
+    "description": "In-progress label shown while importing items."
+  },
+  "itemsImportSuccess": "اكتمل الاستيراد — تمت إضافة {count} عنصر",
+  "@itemsImportSuccess": {
+    "description": "Success message after importing items.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsImportError": "فشل الاستيراد. تحقق من تنسيق ملف CSV وأعد المحاولة.",
+  "@itemsImportError": {
+    "description": "Error message shown when import fails."
+  },
+  "itemsExportError": "فشل التصدير. تحقق من اتصالك وأعد المحاولة.",
+  "@itemsExportError": {
+    "description": "Error message shown when export fails."
+  },
+  "itemsAssetIdNotFound": "لم يتم العثور على عنصر بمعرف الأصل #{id}",
+  "@itemsAssetIdNotFound": {
+    "description": "Message when no item matches the given asset ID.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsViewToggleGrid": "عرض الشبكة",
+  "@itemsViewToggleGrid": {
+    "description": "Tooltip/label for switching to grid view."
+  },
+  "itemsViewToggleTable": "عرض الجدول",
+  "@itemsViewToggleTable": {
+    "description": "Tooltip/label for switching to table view."
+  },
+  "itemsSearchTipsTitle": "نصائح البحث",
+  "@itemsSearchTipsTitle": {
+    "description": "Title of the search tips dialog or sheet."
+  },
+  "itemsSearchTipsKeyword": "اكتب أي كلمة للبحث بالاسم أو الملاحظات أو الوصف",
+  "@itemsSearchTipsKeyword": {
+    "description": "Search tip: keyword search."
+  },
+  "itemsSearchTipsFilter": "اضغط على أيقونة التصفية للتصفية حسب الموقع أو الفئة أو العلامة",
+  "@itemsSearchTipsFilter": {
+    "description": "Search tip: filter usage."
+  },
+  "itemsSearchTipsAssetId": "ابدأ بـ # للانتقال مباشرة إلى عنصر عبر معرف الأصل — مثال: #ABC-001",
+  "@itemsSearchTipsAssetId": {
+    "description": "Search tip: asset ID lookup."
+  },
+  "itemsTableColName": "الاسم",
+  "@itemsTableColName": {
+    "description": "Table column header: item name."
+  },
+  "itemsTableColCategory": "الفئة",
+  "@itemsTableColCategory": {
+    "description": "Table column header: item category."
+  },
+  "itemsTableColLocation": "الموقع",
+  "@itemsTableColLocation": {
+    "description": "Table column header: item location."
+  },
+  "itemsTableColValue": "القيمة",
+  "@itemsTableColValue": {
+    "description": "Table column header: item monetary value."
+  },
+  "itemsTableColCondition": "الحالة",
+  "@itemsTableColCondition": {
+    "description": "Table column header: item condition."
+  }
 }

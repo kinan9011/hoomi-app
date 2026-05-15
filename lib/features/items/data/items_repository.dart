@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -183,6 +186,43 @@ class ItemsRepository {
       ),
     );
     return OcrReceiptResult.fromJson(response.data ?? const {});
+  }
+
+  // Phase 15: Import / Export / Asset-ID lookup
+
+  Future<int> importItems(File csvFile) async {
+    final multipartFile = await MultipartFile.fromFile(
+      csvFile.path,
+      filename: csvFile.path.split('/').last,
+    );
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/items/import',
+        data: FormData.fromMap({'file': multipartFile}),
+      ),
+    );
+    return (response.data?['count'] as int?) ?? 0;
+  }
+
+  Future<Uint8List> exportItems() async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        '/api/v1/items/export',
+        options: Options(responseType: ResponseType.bytes),
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const []);
+  }
+
+  Future<ItemSummary?> getItemByAssetId(String assetId) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/v1/items',
+        queryParameters: {'assetId': assetId, 'pageSize': 1},
+      ),
+    );
+    final page = ItemsPage.fromJson(response.data ?? const {});
+    return page.items.isNotEmpty ? page.items.first : null;
   }
 
   // Phase 11: Lending

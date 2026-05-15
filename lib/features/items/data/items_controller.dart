@@ -1,13 +1,19 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/env.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
 enum ItemsStatus { initial, loading, loaded, empty, failure }
 
 enum BulkEditStatus { idle, submitting, success, partialSuccess, failure }
+
+enum ItemsViewMode { grid, table }
 
 class ItemsState {
   const ItemsState({
@@ -23,6 +29,7 @@ class ItemsState {
     required this.bulkEditStatus,
     this.lastBulkEditResult,
     this.bulkEditError,
+    required this.viewMode,
   });
 
   const ItemsState.initial()
@@ -37,7 +44,8 @@ class ItemsState {
       selectedItemIds = const <String>{},
       bulkEditStatus = BulkEditStatus.idle,
       lastBulkEditResult = null,
-      bulkEditError = null;
+      bulkEditError = null,
+      viewMode = ItemsViewMode.grid;
 
   final ItemsQuery query;
   final List<ItemSummary> items;
@@ -51,6 +59,7 @@ class ItemsState {
   final BulkEditStatus bulkEditStatus;
   final BulkEditResult? lastBulkEditResult;
   final Object? bulkEditError;
+  final ItemsViewMode viewMode;
 
   bool get hasActiveQuery =>
       query.search.trim().isNotEmpty ||
@@ -82,6 +91,7 @@ class ItemsState {
     bool clearLastBulkEditResult = false,
     Object? bulkEditError,
     bool clearBulkEditError = false,
+    ItemsViewMode? viewMode,
   }) {
     return ItemsState(
       query: query ?? this.query,
@@ -100,6 +110,7 @@ class ItemsState {
       bulkEditError: clearBulkEditError
           ? null
           : (bulkEditError ?? this.bulkEditError),
+      viewMode: viewMode ?? this.viewMode,
     );
   }
 }
@@ -107,7 +118,8 @@ class ItemsState {
 final itemsControllerProvider =
     StateNotifierProvider<ItemsController, ItemsState>((ref) {
       return ItemsController(repository: ref.read(itemsRepositoryProvider))
-        ..load();
+        ..load()
+        .._loadViewMode();
     });
 
 class ItemsController extends StateNotifier<ItemsState> {
@@ -354,6 +366,34 @@ class ItemsController extends StateNotifier<ItemsState> {
       clearBulkEditError: true,
     );
   }
+
+  // Phase 15: View mode persistence
+
+  Future<void> _loadViewMode() async {
+    try {
+      final prefs = SharedPreferencesAsync();
+      final stored = await prefs.getString(Env.itemsViewModeKey);
+      if (stored == 'table') {
+        state = state.copyWith(viewMode: ItemsViewMode.table);
+      }
+    } catch (_) {
+      // Keep default ItemsViewMode.grid on error.
+    }
+  }
+
+  Future<void> setViewMode(ItemsViewMode mode) async {
+    state = state.copyWith(viewMode: mode);
+    await SharedPreferencesAsync().setString(Env.itemsViewModeKey, mode.name);
+  }
+
+  // Phase 15: Import / Export / Asset-ID lookup
+
+  Future<int> importItems(File csvFile) => _repository.importItems(csvFile);
+
+  Future<Uint8List> exportItems() => _repository.exportItems();
+
+  Future<ItemSummary?> lookupByAssetId(String assetId) =>
+      _repository.getItemByAssetId(assetId);
 
   Future<void> _applyQuery(ItemsQuery query) async {
     _searchDebounce?.cancel();

@@ -832,5 +832,87 @@
     }
   },
   "attachmentDeleteError": "Couldn't delete attachment. Try again.",
-  "attachmentsSection": "Attachments"
+  "attachmentsSection": "Attachments",
+  "itemsImportCsv": "Import CSV",
+  "@itemsImportCsv": {
+    "description": "Button label for importing a CSV file of items."
+  },
+  "itemsExportCsv": "Export CSV",
+  "@itemsExportCsv": {
+    "description": "Button label for exporting items as a CSV file."
+  },
+  "itemsImporting": "Importing…",
+  "@itemsImporting": {
+    "description": "In-progress label shown while importing items."
+  },
+  "itemsImportSuccess": "Import complete — {count} items added",
+  "@itemsImportSuccess": {
+    "description": "Success message after importing items.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsImportError": "Import failed. Check CSV format and try again.",
+  "@itemsImportError": {
+    "description": "Error message shown when import fails."
+  },
+  "itemsExportError": "Export failed. Check your connection and try again.",
+  "@itemsExportError": {
+    "description": "Error message shown when export fails."
+  },
+  "itemsAssetIdNotFound": "No item found with asset ID #{id}",
+  "@itemsAssetIdNotFound": {
+    "description": "Message when no item matches the given asset ID.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsViewToggleGrid": "Grid view",
+  "@itemsViewToggleGrid": {
+    "description": "Tooltip/label for switching to grid view."
+  },
+  "itemsViewToggleTable": "Table view",
+  "@itemsViewToggleTable": {
+    "description": "Tooltip/label for switching to table view."
+  },
+  "itemsSearchTipsTitle": "Search Tips",
+  "@itemsSearchTipsTitle": {
+    "description": "Title of the search tips dialog or sheet."
+  },
+  "itemsSearchTipsKeyword": "Type any word to search by name, notes, or description",
+  "@itemsSearchTipsKeyword": {
+    "description": "Search tip: keyword search."
+  },
+  "itemsSearchTipsFilter": "Tap the filter icon to narrow by location, category, or tag",
+  "@itemsSearchTipsFilter": {
+    "description": "Search tip: filter usage."
+  },
+  "itemsSearchTipsAssetId": "Start with # to jump directly to an item by asset ID — e.g. #ABC-001",
+  "@itemsSearchTipsAssetId": {
+    "description": "Search tip: asset ID lookup."
+  },
+  "itemsTableColName": "Name",
+  "@itemsTableColName": {
+    "description": "Table column header: item name."
+  },
+  "itemsTableColCategory": "Category",
+  "@itemsTableColCategory": {
+    "description": "Table column header: item category."
+  },
+  "itemsTableColLocation": "Location",
+  "@itemsTableColLocation": {
+    "description": "Table column header: item location."
+  },
+  "itemsTableColValue": "Value",
+  "@itemsTableColValue": {
+    "description": "Table column header: item monetary value."
+  },
+  "itemsTableColCondition": "Condition",
+  "@itemsTableColCondition": {
+    "description": "Table column header: item condition."
+  }
 }
