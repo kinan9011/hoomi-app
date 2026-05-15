@@ -4,11 +4,11 @@ milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: verifying
 stopped_at: context exhaustion at 75% (2026-05-15)
-last_updated: "2026-05-15T17:10:11.204Z"
+last_updated: "2026-05-15T19:50:43.207Z"
 progress:
   total_phases: 31
   completed_phases: 10
-  total_plans: 85
+  total_plans: 91
   completed_plans: 58
   percent: 32
 ---
