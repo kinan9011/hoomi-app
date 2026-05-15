@@ -32,6 +32,9 @@ class Env {
   /// Value: 'true' or 'false'.
   static const String notificationsEnabledKey = 'notifications_enabled';
 
+  /// SharedPreferences key for items list view mode. Values: 'grid' (default), 'table'.
+  static const String itemsViewModeKey = 'items_view_mode';
+
   /// SecureStorage key for the auth token.
   static const String authTokenKey = 'auth_token';
 
