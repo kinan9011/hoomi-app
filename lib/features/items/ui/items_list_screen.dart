@@ -1,6 +1,11 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
@@ -20,6 +25,10 @@ import 'widgets/items_inline_error.dart';
 import 'widgets/items_pagination_footer.dart';
 import 'widgets/items_results_grid.dart';
 import 'widgets/items_search_field.dart';
+import 'widgets/items_search_tips_sheet.dart';
+import 'widgets/items_table_view.dart';
+
+enum _AppBarAction { importCsv, exportCsv }
 
 class ItemsListScreen extends ConsumerStatefulWidget {
   const ItemsListScreen({super.key});
@@ -80,6 +89,32 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     }
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.itemsInventoryTitle),
+        actions: [
+          PopupMenuButton<_AppBarAction>(
+            icon: const Icon(Icons.more_vert),
+            onSelected: (action) {
+              switch (action) {
+                case _AppBarAction.importCsv:
+                  _onImportCsv(context);
+                case _AppBarAction.exportCsv:
+                  _onExportCsv(context);
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _AppBarAction.importCsv,
+                child: Text(l10n.itemsImportCsv),
+              ),
+              PopupMenuItem(
+                value: _AppBarAction.exportCsv,
+                child: Text(l10n.itemsExportCsv),
+              ),
+            ],
+          ),
+        ],
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
@@ -119,11 +154,12 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                           )
                         else
                           _ItemsHeader(
-                            title: l10n.itemsInventoryTitle,
                             resultCountLabel: l10n.itemsShownCount(
                               state.shownCount,
                               state.total,
                             ),
+                            viewMode: state.viewMode,
+                            onViewModeChanged: controller.setViewMode,
                           ),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemsSearchField(
@@ -135,6 +171,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                           onFilterTap: () => _showFilterSheet(context),
                           onSortSelected: controller.applySort,
                           selectedSort: state.query.sort,
+                          onInfoTap: () => _showSearchTipsSheet(context),
+                          onSubmitted: _onSearchSubmitted,
                         ),
                         const SizedBox(height: HoomiSpacing.sm),
                         ActiveFilterChips(
@@ -173,6 +211,14 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                             subtitle: state.hasActiveQuery
                                 ? l10n.itemsNoResultsBody
                                 : l10n.itemsEmptyBody,
+                          )
+                        else if (state.viewMode == ItemsViewMode.table)
+                          ItemsTableView(
+                            items: state.items,
+                            sort: state.query.sort,
+                            onSort: controller.applySort,
+                            onRowTap: (itemId) =>
+                                context.go(AppRoutes.itemDetail(itemId)),
                           )
                         else
                           ItemsResultsGrid(
@@ -308,28 +354,145 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       builder: (context) => const BulkActionSheet(),
     );
   }
+
+  Future<void> _showSearchTipsSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (context) => const ItemsSearchTipsSheet(),
+    );
+  }
+
+  Future<void> _onSearchSubmitted(String value) async {
+    if (!value.startsWith('#')) return;
+    final assetId = value.substring(1).trim();
+    final l10n = AppLocalizations.of(context)!;
+    final item =
+        await ref.read(itemsControllerProvider.notifier).lookupByAssetId(
+          assetId,
+        );
+    if (!mounted) return;
+    if (item != null) {
+      context.go(AppRoutes.itemDetail(item.id));
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.itemsAssetIdNotFound(assetId))),
+      );
+    }
+  }
+
+  Future<void> _onImportCsv(BuildContext context) async {
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['csv'],
+    );
+    if (result == null ||
+        result.files.isEmpty ||
+        result.files.single.path == null) {
+      return;
+    }
+    final file = File(result.files.single.path!);
+    if (!mounted) return;
+
+    final l10n = AppLocalizations.of(context)!;
+
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        content: Row(
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(width: HoomiSpacing.md),
+            Text(l10n.itemsImporting),
+          ],
+        ),
+      ),
+    );
+
+    try {
+      final count =
+          await ref.read(itemsControllerProvider.notifier).importItems(file);
+      if (!mounted) return;
+      Navigator.of(context).pop(); // dismiss dialog
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.itemsImportSuccess(count))),
+      );
+      ref.read(itemsControllerProvider.notifier).refresh();
+    } catch (_) {
+      if (!mounted) return;
+      Navigator.of(context).pop(); // dismiss dialog
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.itemsImportError)),
+      );
+    }
+  }
+
+  Future<void> _onExportCsv(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      final bytes =
+          await ref.read(itemsControllerProvider.notifier).exportItems();
+      if (!mounted) return;
+      final dir = await getTemporaryDirectory();
+      final exportFile = File('${dir.path}/hoomi-export.csv');
+      await exportFile.writeAsBytes(bytes, flush: true);
+      await Share.shareXFiles([XFile(exportFile.path)]);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.itemsExportError)),
+      );
+    }
+  }
 }
 
 class _ItemsHeader extends StatelessWidget {
-  const _ItemsHeader({required this.title, required this.resultCountLabel});
+  const _ItemsHeader({
+    required this.resultCountLabel,
+    required this.viewMode,
+    required this.onViewModeChanged,
+  });
 
-  final String title;
   final String resultCountLabel;
+  final ItemsViewMode viewMode;
+  final ValueChanged<ItemsViewMode> onViewModeChanged;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(title, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: HoomiSpacing.xs),
-        Text(
-          resultCountLabel,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+        Expanded(
+          child: Text(
+            resultCountLabel,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.grid_view),
+          color: viewMode == ItemsViewMode.grid
+              ? theme.colorScheme.primary
+              : theme.colorScheme.onSurfaceVariant,
+          tooltip: AppLocalizations.of(context)!.itemsViewToggleGrid,
+          onPressed: () => onViewModeChanged(ItemsViewMode.grid),
+        ),
+        IconButton(
+          icon: const Icon(Icons.table_rows),
+          color: viewMode == ItemsViewMode.table
+              ? theme.colorScheme.primary
+              : theme.colorScheme.onSurfaceVariant,
+          tooltip: AppLocalizations.of(context)!.itemsViewToggleTable,
+          onPressed: () => onViewModeChanged(ItemsViewMode.table),
         ),
       ],
     );
