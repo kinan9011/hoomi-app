@@ -180,6 +180,24 @@ void main() {
     expect(stale.tagIds, ['ghost-tag']);
   });
 
+  // Phase 17 placeholder tests (TREE-01 to TREE-04) — skip until Wave 1 implementation
+
+  test('TREE-01: expandAll sets all location IDs in expandedLocationIds', () {
+    // TODO: implement after 17-02
+  }, skip: 'TREE-01: Wave 1 implementation pending');
+
+  test('TREE-02: collapseAll clears expandedLocationIds', () {
+    // TODO: implement after 17-02
+  }, skip: 'TREE-02: Wave 1 implementation pending');
+
+  test('TREE-03: showItems bool persisted to SharedPreferences on toggle', () {
+    // TODO: implement after 17-02
+  }, skip: 'TREE-03: Wave 1 implementation pending');
+
+  test('TREE-04: toggleShowItems triggers fetchLocationTree with withItems param', () {
+    // TODO: implement after 17-02
+  }, skip: 'TREE-04: Wave 1 implementation pending');
+
   test('mutation failure preserves loaded data and exposes mutationError', () async {
     when(
       () => locationsRepository.fetchLocationTree(),
