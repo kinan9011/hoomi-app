@@ -574,6 +574,7 @@ LocationTreeApiNode _$LocationTreeApiNodeFromJson(Map<String, dynamic> json) {
 mixin _$LocationTreeApiNode {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
   String get type => throw _privateConstructorUsedError;
   List<LocationTreeApiNode> get children => throw _privateConstructorUsedError;
 
@@ -597,6 +598,7 @@ abstract class $LocationTreeApiNodeCopyWith<$Res> {
   $Res call({
     String id,
     String name,
+    String? description,
     String type,
     List<LocationTreeApiNode> children,
   });
@@ -619,6 +621,7 @@ class _$LocationTreeApiNodeCopyWithImpl<$Res, $Val extends LocationTreeApiNode>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? description = freezed,
     Object? type = null,
     Object? children = null,
   }) {
@@ -632,6 +635,10 @@ class _$LocationTreeApiNodeCopyWithImpl<$Res, $Val extends LocationTreeApiNode>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
             type: null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -658,6 +665,7 @@ abstract class _$$LocationTreeApiNodeImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
+    String? description,
     String type,
     List<LocationTreeApiNode> children,
   });
@@ -679,6 +687,7 @@ class __$$LocationTreeApiNodeImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? description = freezed,
     Object? type = null,
     Object? children = null,
   }) {
@@ -692,6 +701,10 @@ class __$$LocationTreeApiNodeImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
         type: null == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -711,6 +724,7 @@ class _$LocationTreeApiNodeImpl implements _LocationTreeApiNode {
   const _$LocationTreeApiNodeImpl({
     required this.id,
     required this.name,
+    this.description,
     required this.type,
     final List<LocationTreeApiNode> children = const <LocationTreeApiNode>[],
   }) : _children = children;
@@ -722,6 +736,8 @@ class _$LocationTreeApiNodeImpl implements _LocationTreeApiNode {
   final String id;
   @override
   final String name;
+  @override
+  final String? description;
   @override
   final String type;
   final List<LocationTreeApiNode> _children;
@@ -735,7 +751,7 @@ class _$LocationTreeApiNodeImpl implements _LocationTreeApiNode {
 
   @override
   String toString() {
-    return 'LocationTreeApiNode(id: $id, name: $name, type: $type, children: $children)';
+    return 'LocationTreeApiNode(id: $id, name: $name, description: $description, type: $type, children: $children)';
   }
 
   @override
@@ -745,6 +761,8 @@ class _$LocationTreeApiNodeImpl implements _LocationTreeApiNode {
             other is _$LocationTreeApiNodeImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
             (identical(other.type, type) || other.type == type) &&
             const DeepCollectionEquality().equals(other._children, _children));
   }
@@ -755,6 +773,7 @@ class _$LocationTreeApiNodeImpl implements _LocationTreeApiNode {
     runtimeType,
     id,
     name,
+    description,
     type,
     const DeepCollectionEquality().hash(_children),
   );
@@ -780,6 +799,7 @@ abstract class _LocationTreeApiNode implements LocationTreeApiNode {
   const factory _LocationTreeApiNode({
     required final String id,
     required final String name,
+    final String? description,
     required final String type,
     final List<LocationTreeApiNode> children,
   }) = _$LocationTreeApiNodeImpl;
@@ -791,6 +811,8 @@ abstract class _LocationTreeApiNode implements LocationTreeApiNode {
   String get id;
   @override
   String get name;
+  @override
+  String? get description;
   @override
   String get type;
   @override
@@ -812,7 +834,9 @@ LocationTreeNode _$LocationTreeNodeFromJson(Map<String, dynamic> json) {
 mixin _$LocationTreeNode {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
   List<LocationTreeNode> get children => throw _privateConstructorUsedError;
+  List<ItemTreeNode> get items => throw _privateConstructorUsedError;
   int get directItemCount => throw _privateConstructorUsedError;
   int get recursiveItemCount => throw _privateConstructorUsedError;
 
@@ -836,7 +860,9 @@ abstract class $LocationTreeNodeCopyWith<$Res> {
   $Res call({
     String id,
     String name,
+    String? description,
     List<LocationTreeNode> children,
+    List<ItemTreeNode> items,
     int directItemCount,
     int recursiveItemCount,
   });
@@ -859,7 +885,9 @@ class _$LocationTreeNodeCopyWithImpl<$Res, $Val extends LocationTreeNode>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? description = freezed,
     Object? children = null,
+    Object? items = null,
     Object? directItemCount = null,
     Object? recursiveItemCount = null,
   }) {
@@ -873,10 +901,18 @@ class _$LocationTreeNodeCopyWithImpl<$Res, $Val extends LocationTreeNode>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
             children: null == children
                 ? _value.children
                 : children // ignore: cast_nullable_to_non_nullable
                       as List<LocationTreeNode>,
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ItemTreeNode>,
             directItemCount: null == directItemCount
                 ? _value.directItemCount
                 : directItemCount // ignore: cast_nullable_to_non_nullable
@@ -903,7 +939,9 @@ abstract class _$$LocationTreeNodeImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
+    String? description,
     List<LocationTreeNode> children,
+    List<ItemTreeNode> items,
     int directItemCount,
     int recursiveItemCount,
   });
@@ -925,7 +963,9 @@ class __$$LocationTreeNodeImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? description = freezed,
     Object? children = null,
+    Object? items = null,
     Object? directItemCount = null,
     Object? recursiveItemCount = null,
   }) {
@@ -939,10 +979,18 @@ class __$$LocationTreeNodeImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
         children: null == children
             ? _value._children
             : children // ignore: cast_nullable_to_non_nullable
                   as List<LocationTreeNode>,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ItemTreeNode>,
         directItemCount: null == directItemCount
             ? _value.directItemCount
             : directItemCount // ignore: cast_nullable_to_non_nullable
@@ -962,10 +1010,13 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
   const _$LocationTreeNodeImpl({
     required this.id,
     required this.name,
+    this.description,
     final List<LocationTreeNode> children = const <LocationTreeNode>[],
+    final List<ItemTreeNode> items = const <ItemTreeNode>[],
     this.directItemCount = 0,
     this.recursiveItemCount = 0,
-  }) : _children = children;
+  }) : _children = children,
+       _items = items;
 
   factory _$LocationTreeNodeImpl.fromJson(Map<String, dynamic> json) =>
       _$$LocationTreeNodeImplFromJson(json);
@@ -974,6 +1025,8 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
   final String id;
   @override
   final String name;
+  @override
+  final String? description;
   final List<LocationTreeNode> _children;
   @override
   @JsonKey()
@@ -981,6 +1034,15 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
     if (_children is EqualUnmodifiableListView) return _children;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_children);
+  }
+
+  final List<ItemTreeNode> _items;
+  @override
+  @JsonKey()
+  List<ItemTreeNode> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
   }
 
   @override
@@ -992,7 +1054,7 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
 
   @override
   String toString() {
-    return 'LocationTreeNode(id: $id, name: $name, children: $children, directItemCount: $directItemCount, recursiveItemCount: $recursiveItemCount)';
+    return 'LocationTreeNode(id: $id, name: $name, description: $description, children: $children, items: $items, directItemCount: $directItemCount, recursiveItemCount: $recursiveItemCount)';
   }
 
   @override
@@ -1002,7 +1064,10 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
             other is _$LocationTreeNodeImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
             const DeepCollectionEquality().equals(other._children, _children) &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
             (identical(other.directItemCount, directItemCount) ||
                 other.directItemCount == directItemCount) &&
             (identical(other.recursiveItemCount, recursiveItemCount) ||
@@ -1015,7 +1080,9 @@ class _$LocationTreeNodeImpl implements _LocationTreeNode {
     runtimeType,
     id,
     name,
+    description,
     const DeepCollectionEquality().hash(_children),
+    const DeepCollectionEquality().hash(_items),
     directItemCount,
     recursiveItemCount,
   );
@@ -1041,7 +1108,9 @@ abstract class _LocationTreeNode implements LocationTreeNode {
   const factory _LocationTreeNode({
     required final String id,
     required final String name,
+    final String? description,
     final List<LocationTreeNode> children,
+    final List<ItemTreeNode> items,
     final int directItemCount,
     final int recursiveItemCount,
   }) = _$LocationTreeNodeImpl;
@@ -1054,7 +1123,11 @@ abstract class _LocationTreeNode implements LocationTreeNode {
   @override
   String get name;
   @override
+  String? get description;
+  @override
   List<LocationTreeNode> get children;
+  @override
+  List<ItemTreeNode> get items;
   @override
   int get directItemCount;
   @override
@@ -1467,5 +1540,613 @@ abstract class _LocationUpdateInput implements LocationUpdateInput {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LocationUpdateInputImplCopyWith<_$LocationUpdateInputImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemTreeNode _$ItemTreeNodeFromJson(Map<String, dynamic> json) {
+  return _ItemTreeNode.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemTreeNode {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemTreeNode to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemTreeNode
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemTreeNodeCopyWith<ItemTreeNode> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemTreeNodeCopyWith<$Res> {
+  factory $ItemTreeNodeCopyWith(
+    ItemTreeNode value,
+    $Res Function(ItemTreeNode) then,
+  ) = _$ItemTreeNodeCopyWithImpl<$Res, ItemTreeNode>;
+  @useResult
+  $Res call({String id, String name});
+}
+
+/// @nodoc
+class _$ItemTreeNodeCopyWithImpl<$Res, $Val extends ItemTreeNode>
+    implements $ItemTreeNodeCopyWith<$Res> {
+  _$ItemTreeNodeCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemTreeNode
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemTreeNodeImplCopyWith<$Res>
+    implements $ItemTreeNodeCopyWith<$Res> {
+  factory _$$ItemTreeNodeImplCopyWith(
+    _$ItemTreeNodeImpl value,
+    $Res Function(_$ItemTreeNodeImpl) then,
+  ) = __$$ItemTreeNodeImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String name});
+}
+
+/// @nodoc
+class __$$ItemTreeNodeImplCopyWithImpl<$Res>
+    extends _$ItemTreeNodeCopyWithImpl<$Res, _$ItemTreeNodeImpl>
+    implements _$$ItemTreeNodeImplCopyWith<$Res> {
+  __$$ItemTreeNodeImplCopyWithImpl(
+    _$ItemTreeNodeImpl _value,
+    $Res Function(_$ItemTreeNodeImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemTreeNode
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? name = null}) {
+    return _then(
+      _$ItemTreeNodeImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemTreeNodeImpl implements _ItemTreeNode {
+  const _$ItemTreeNodeImpl({required this.id, required this.name});
+
+  factory _$ItemTreeNodeImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemTreeNodeImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'ItemTreeNode(id: $id, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemTreeNodeImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name);
+
+  /// Create a copy of ItemTreeNode
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemTreeNodeImplCopyWith<_$ItemTreeNodeImpl> get copyWith =>
+      __$$ItemTreeNodeImplCopyWithImpl<_$ItemTreeNodeImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemTreeNodeImplToJson(this);
+  }
+}
+
+abstract class _ItemTreeNode implements ItemTreeNode {
+  const factory _ItemTreeNode({
+    required final String id,
+    required final String name,
+  }) = _$ItemTreeNodeImpl;
+
+  factory _ItemTreeNode.fromJson(Map<String, dynamic> json) =
+      _$ItemTreeNodeImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+
+  /// Create a copy of ItemTreeNode
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemTreeNodeImplCopyWith<_$ItemTreeNodeImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FloorPlanMarker _$FloorPlanMarkerFromJson(Map<String, dynamic> json) {
+  return _FloorPlanMarker.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FloorPlanMarker {
+  String get id => throw _privateConstructorUsedError;
+  double get x => throw _privateConstructorUsedError;
+  double get y => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
+  String? get itemName => throw _privateConstructorUsedError;
+
+  /// Serializes this FloorPlanMarker to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FloorPlanMarkerCopyWith<FloorPlanMarker> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FloorPlanMarkerCopyWith<$Res> {
+  factory $FloorPlanMarkerCopyWith(
+    FloorPlanMarker value,
+    $Res Function(FloorPlanMarker) then,
+  ) = _$FloorPlanMarkerCopyWithImpl<$Res, FloorPlanMarker>;
+  @useResult
+  $Res call({String id, double x, double y, String itemId, String? itemName});
+}
+
+/// @nodoc
+class _$FloorPlanMarkerCopyWithImpl<$Res, $Val extends FloorPlanMarker>
+    implements $FloorPlanMarkerCopyWith<$Res> {
+  _$FloorPlanMarkerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? x = null,
+    Object? y = null,
+    Object? itemId = null,
+    Object? itemName = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            x: null == x
+                ? _value.x
+                : x // ignore: cast_nullable_to_non_nullable
+                      as double,
+            y: null == y
+                ? _value.y
+                : y // ignore: cast_nullable_to_non_nullable
+                      as double,
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemName: freezed == itemName
+                ? _value.itemName
+                : itemName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FloorPlanMarkerImplCopyWith<$Res>
+    implements $FloorPlanMarkerCopyWith<$Res> {
+  factory _$$FloorPlanMarkerImplCopyWith(
+    _$FloorPlanMarkerImpl value,
+    $Res Function(_$FloorPlanMarkerImpl) then,
+  ) = __$$FloorPlanMarkerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, double x, double y, String itemId, String? itemName});
+}
+
+/// @nodoc
+class __$$FloorPlanMarkerImplCopyWithImpl<$Res>
+    extends _$FloorPlanMarkerCopyWithImpl<$Res, _$FloorPlanMarkerImpl>
+    implements _$$FloorPlanMarkerImplCopyWith<$Res> {
+  __$$FloorPlanMarkerImplCopyWithImpl(
+    _$FloorPlanMarkerImpl _value,
+    $Res Function(_$FloorPlanMarkerImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? x = null,
+    Object? y = null,
+    Object? itemId = null,
+    Object? itemName = freezed,
+  }) {
+    return _then(
+      _$FloorPlanMarkerImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        x: null == x
+            ? _value.x
+            : x // ignore: cast_nullable_to_non_nullable
+                  as double,
+        y: null == y
+            ? _value.y
+            : y // ignore: cast_nullable_to_non_nullable
+                  as double,
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemName: freezed == itemName
+            ? _value.itemName
+            : itemName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FloorPlanMarkerImpl implements _FloorPlanMarker {
+  const _$FloorPlanMarkerImpl({
+    required this.id,
+    required this.x,
+    required this.y,
+    required this.itemId,
+    this.itemName,
+  });
+
+  factory _$FloorPlanMarkerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FloorPlanMarkerImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final double x;
+  @override
+  final double y;
+  @override
+  final String itemId;
+  @override
+  final String? itemName;
+
+  @override
+  String toString() {
+    return 'FloorPlanMarker(id: $id, x: $x, y: $y, itemId: $itemId, itemName: $itemName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FloorPlanMarkerImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.x, x) || other.x == x) &&
+            (identical(other.y, y) || other.y == y) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.itemName, itemName) ||
+                other.itemName == itemName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, x, y, itemId, itemName);
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FloorPlanMarkerImplCopyWith<_$FloorPlanMarkerImpl> get copyWith =>
+      __$$FloorPlanMarkerImplCopyWithImpl<_$FloorPlanMarkerImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FloorPlanMarkerImplToJson(this);
+  }
+}
+
+abstract class _FloorPlanMarker implements FloorPlanMarker {
+  const factory _FloorPlanMarker({
+    required final String id,
+    required final double x,
+    required final double y,
+    required final String itemId,
+    final String? itemName,
+  }) = _$FloorPlanMarkerImpl;
+
+  factory _FloorPlanMarker.fromJson(Map<String, dynamic> json) =
+      _$FloorPlanMarkerImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  double get x;
+  @override
+  double get y;
+  @override
+  String get itemId;
+  @override
+  String? get itemName;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FloorPlanMarkerImplCopyWith<_$FloorPlanMarkerImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FloorPlan _$FloorPlanFromJson(Map<String, dynamic> json) {
+  return _FloorPlan.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FloorPlan {
+  String get id => throw _privateConstructorUsedError;
+  String get imageUrl => throw _privateConstructorUsedError;
+  List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
+
+  /// Serializes this FloorPlan to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FloorPlanCopyWith<FloorPlan> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FloorPlanCopyWith<$Res> {
+  factory $FloorPlanCopyWith(FloorPlan value, $Res Function(FloorPlan) then) =
+      _$FloorPlanCopyWithImpl<$Res, FloorPlan>;
+  @useResult
+  $Res call({String id, String imageUrl, List<FloorPlanMarker> markers});
+}
+
+/// @nodoc
+class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
+    implements $FloorPlanCopyWith<$Res> {
+  _$FloorPlanCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? imageUrl = null,
+    Object? markers = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageUrl: null == imageUrl
+                ? _value.imageUrl
+                : imageUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            markers: null == markers
+                ? _value.markers
+                : markers // ignore: cast_nullable_to_non_nullable
+                      as List<FloorPlanMarker>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FloorPlanImplCopyWith<$Res>
+    implements $FloorPlanCopyWith<$Res> {
+  factory _$$FloorPlanImplCopyWith(
+    _$FloorPlanImpl value,
+    $Res Function(_$FloorPlanImpl) then,
+  ) = __$$FloorPlanImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String imageUrl, List<FloorPlanMarker> markers});
+}
+
+/// @nodoc
+class __$$FloorPlanImplCopyWithImpl<$Res>
+    extends _$FloorPlanCopyWithImpl<$Res, _$FloorPlanImpl>
+    implements _$$FloorPlanImplCopyWith<$Res> {
+  __$$FloorPlanImplCopyWithImpl(
+    _$FloorPlanImpl _value,
+    $Res Function(_$FloorPlanImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? imageUrl = null,
+    Object? markers = null,
+  }) {
+    return _then(
+      _$FloorPlanImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageUrl: null == imageUrl
+            ? _value.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markers: null == markers
+            ? _value._markers
+            : markers // ignore: cast_nullable_to_non_nullable
+                  as List<FloorPlanMarker>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FloorPlanImpl implements _FloorPlan {
+  const _$FloorPlanImpl({
+    required this.id,
+    required this.imageUrl,
+    final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
+  }) : _markers = markers;
+
+  factory _$FloorPlanImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FloorPlanImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String imageUrl;
+  final List<FloorPlanMarker> _markers;
+  @override
+  @JsonKey()
+  List<FloorPlanMarker> get markers {
+    if (_markers is EqualUnmodifiableListView) return _markers;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_markers);
+  }
+
+  @override
+  String toString() {
+    return 'FloorPlan(id: $id, imageUrl: $imageUrl, markers: $markers)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FloorPlanImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl) &&
+            const DeepCollectionEquality().equals(other._markers, _markers));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    imageUrl,
+    const DeepCollectionEquality().hash(_markers),
+  );
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FloorPlanImplCopyWith<_$FloorPlanImpl> get copyWith =>
+      __$$FloorPlanImplCopyWithImpl<_$FloorPlanImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FloorPlanImplToJson(this);
+  }
+}
+
+abstract class _FloorPlan implements FloorPlan {
+  const factory _FloorPlan({
+    required final String id,
+    required final String imageUrl,
+    final List<FloorPlanMarker> markers,
+  }) = _$FloorPlanImpl;
+
+  factory _FloorPlan.fromJson(Map<String, dynamic> json) =
+      _$FloorPlanImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get imageUrl;
+  @override
+  List<FloorPlanMarker> get markers;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FloorPlanImplCopyWith<_$FloorPlanImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
