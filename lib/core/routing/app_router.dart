@@ -14,6 +14,7 @@ import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
+import '../../features/templates/ui/templates_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
@@ -203,6 +204,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.maintenance,
                 builder: (context, state) => const MaintenanceScreen(),
               ),
+              GoRoute(
+                path: AppRoutes.templates,
+                builder: (context, state) => const TemplatesScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -300,6 +305,7 @@ abstract final class AppRoutes {
   static const notifications = '/notifications';
   static const collections = '/collections';
   static const maintenance = '/maintenance';
+  static const templates = '/templates';
 
   static String itemDetail(String id) => '/items/$id';
 
@@ -340,6 +346,7 @@ const _protectedPaths = <String>{
   AppRoutes.notifications,
   AppRoutes.collections,
   AppRoutes.maintenance,
+  AppRoutes.templates,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
@@ -359,7 +366,8 @@ String? _sanitizeRestoreTarget(String? value) {
 bool _isProtectedPath(String path) {
   return _protectedPaths.contains(path) ||
       path.startsWith('${AppRoutes.items}/') ||
-      path.startsWith('${AppRoutes.settings}/');
+      path.startsWith('${AppRoutes.settings}/') ||
+      path.startsWith('${AppRoutes.templates}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {

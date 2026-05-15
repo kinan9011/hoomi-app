@@ -2280,7 +2280,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String templatesItemCount(int count) {
-    return '$count عناصر';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+    );
+    return '$_temp0';
   }
 
   @override

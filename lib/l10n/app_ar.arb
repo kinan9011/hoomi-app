@@ -1004,7 +1004,7 @@
   },
   "templatesDeleteConfirmAction": "حذف القالب",
   "templatesDeleteConfirmCancel": "الاحتفاظ بالقالب",
-  "templatesItemCount": "{count} عناصر",
+  "templatesItemCount": "{count, plural, =1{عنصر واحد} other{{count} عناصر}}",
   "@templatesItemCount": {
     "placeholders": {
       "count": {

@@ -1007,7 +1007,7 @@
   },
   "templatesDeleteConfirmAction": "Delete template",
   "templatesDeleteConfirmCancel": "Keep template",
-  "templatesItemCount": "{count} items",
+  "templatesItemCount": "{count, plural, =1{1 item} other{{count} items}}",
   "@templatesItemCount": {
     "placeholders": {
       "count": {
