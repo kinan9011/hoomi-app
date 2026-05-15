@@ -8,6 +8,9 @@ import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 class _MockLocationsRepository extends Mock implements LocationsRepository {}
 
@@ -62,7 +65,10 @@ void main() {
     );
   });
 
-  setUp(() {
+  setUp(() async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    SharedPreferences.setMockInitialValues({});
     locationsRepository = _MockLocationsRepository();
     tagsRepository = _MockTagsRepository();
     controller = TaxonomyController(
@@ -180,23 +186,65 @@ void main() {
     expect(stale.tagIds, ['ghost-tag']);
   });
 
-  // Phase 17 placeholder tests (TREE-01 to TREE-04) — skip until Wave 1 implementation
+  // Phase 17 TREE-01 to TREE-04 tests
 
-  test('TREE-01: expandAll sets all location IDs in expandedLocationIds', () {
-    // TODO: implement after 17-02
-  }, skip: 'TREE-01: Wave 1 implementation pending');
+  test('TREE-01: expandAll sets all location IDs in expandedLocationIds', () async {
+    when(
+      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
+    ).thenAnswer((_) async => locationTree);
+    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+    await controller.load();
 
-  test('TREE-02: collapseAll clears expandedLocationIds', () {
-    // TODO: implement after 17-02
-  }, skip: 'TREE-02: Wave 1 implementation pending');
+    controller.expandAll();
 
-  test('TREE-03: showItems bool persisted to SharedPreferences on toggle', () {
-    // TODO: implement after 17-02
-  }, skip: 'TREE-03: Wave 1 implementation pending');
+    expect(controller.state.expandedLocationIds, containsAll(['root', 'child']));
+    expect(controller.state.expandedLocationIds.length, 2);
+  });
 
-  test('TREE-04: toggleShowItems triggers fetchLocationTree with withItems param', () {
-    // TODO: implement after 17-02
-  }, skip: 'TREE-04: Wave 1 implementation pending');
+  test('TREE-02: collapseAll clears expandedLocationIds', () async {
+    when(
+      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
+    ).thenAnswer((_) async => locationTree);
+    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+    await controller.load();
+
+    controller.toggleExpanded('root');
+    controller.toggleExpanded('child');
+    expect(controller.state.expandedLocationIds, isNotEmpty);
+
+    controller.collapseAll();
+
+    expect(controller.state.expandedLocationIds, isEmpty);
+  });
+
+  test('TREE-03: showItems bool persisted to SharedPreferences on toggle', () async {
+    when(
+      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
+    ).thenAnswer((_) async => locationTree);
+    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+
+    expect(controller.state.showItems, isFalse);
+
+    await controller.toggleShowItems();
+
+    expect(controller.state.showItems, isTrue);
+    // Verify the value was persisted in SharedPreferencesAsync backend
+    final asyncPrefs = SharedPreferencesAsync();
+    expect(await asyncPrefs.getBool('locations_show_items'), isTrue);
+  });
+
+  test('TREE-04: toggleShowItems triggers fetchLocationTree with withItems param', () async {
+    when(
+      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
+    ).thenAnswer((_) async => locationTree);
+    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+
+    await controller.toggleShowItems();
+
+    verify(
+      () => locationsRepository.fetchLocationTree(withItems: true),
+    ).called(1);
+  });
 
   test('mutation failure preserves loaded data and exposes mutationError', () async {
     when(

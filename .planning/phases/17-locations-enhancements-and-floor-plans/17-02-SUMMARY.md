@@ -1,0 +1,171 @@
+---
+phase: 17-locations-enhancements-and-floor-plans
+plan: "02"
+subsystem: locations/data
+tags: [flutter, riverpod, shared-preferences, dio, freezed, taxonomy, floor-plans]
+
+dependency_graph:
+  requires:
+    - phase: 17-00
+      provides: TREE-01 to TREE-04 test stubs in taxonomy_controller_test.dart
+  provides:
+    - TaxonomyController.expandAll() and collapseAll() methods
+    - TaxonomyController.toggleShowItems() with SharedPreferencesAsync persistence
+    - TaxonomyState.showItems bool field
+    - LocationsRepository.fetchLocationTree(withItems: bool) parametrized
+    - LocationsRepository floor plan CRUD: fetchFloorPlan, uploadFloorPlan, updateFloorPlanMarkers, deleteFloorPlan
+    - FloorPlan and FloorPlanMarker Freezed models
+    - Env.showItemsKey constant
+  affects:
+    - 17-03 (UI: tree controls need expandAll/collapseAll/toggleShowItems on controller)
+    - 17-04 (FloorPlanController uses LocationsRepository floor plan methods)
+    - 17-05 (FloorPlanScreen uses LocationsRepository)
+
+tech-stack:
+  added: []
+  patterns:
+    - SharedPreferencesAsync injected via constructor parameter for testability
+    - InMemorySharedPreferencesAsync.empty() for unit test isolation of SharedPreferencesAsync
+    - NotFoundException catch for nullable 404 responses in repository
+
+key-files:
+  created: []
+  modified:
+    - lib/core/env.dart
+    - lib/features/locations/data/taxonomy_controller.dart
+    - lib/features/locations/data/locations_repository.dart
+    - lib/features/locations/models/location_models.dart
+    - lib/features/locations/models/location_models.freezed.dart
+    - lib/features/locations/models/location_models.g.dart
+    - test/features/locations/taxonomy_controller_test.dart
+    - test/features/locations/locations_repository_test.dart
+    - test/features/locations/locations_screen_test.dart
+    - test/features/locations/taxonomy_picker_test.dart
+
+key-decisions:
+  - "Made SharedPreferencesAsync injectable via optional constructor param to allow unit tests without platform setup"
+  - "Added FloorPlan/FloorPlanMarker models to location_models.dart in this worktree (17-01 also adds them — merge will need deduplication)"
+  - "Used NotFoundException catch (not DioException status check) to return null on 404 for fetchFloorPlan, consistent with existing error mapping"
+  - "Added SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty() in test setUp for all location tests that construct TaxonomyController"
+
+patterns-established:
+  - "Pattern: SharedPreferencesAsync injectable via constructor for testability — follow this for all future controllers using async prefs"
+  - "Pattern: InMemorySharedPreferencesAsync.empty() in test setUp when controller has SharedPreferencesAsync field"
+
+requirements-completed:
+  - LOC-17-TREE
+  - LOC-17-FP-REPO
+
+duration: ~35min
+completed: "2026-05-15"
+---
+
+# Phase 17 Plan 02: TaxonomyController + LocationsRepository Enhancements Summary
+
+**TaxonomyController gains expandAll/collapseAll/toggleShowItems with SharedPreferences persistence; LocationsRepository gains 4 floor plan CRUD methods and parametrized fetchLocationTree(withItems); TREE-01 through TREE-04 tests pass.**
+
+## Performance
+
+- **Duration:** ~35 min
+- **Started:** 2026-05-15T19:38:00Z
+- **Completed:** 2026-05-15T20:13:36Z
+- **Tasks:** 2
+- **Files modified:** 10
+
+## Accomplishments
+
+- TaxonomyState gains `showItems: bool` field with false default; TaxonomyController gains `expandAll()`, `collapseAll()`, `toggleShowItems()`, `_loadShowItems()` methods
+- `fetchLocationTree` now parametrized — `withItems: bool = false`; controller passes `withItems: state.showItems` on every `_reloadData()` call
+- LocationsRepository gains 4 floor plan methods: `fetchFloorPlan` (nullable 404 safe), `uploadFloorPlan` (FormData multipart), `updateFloorPlanMarkers` (PUT), `deleteFloorPlan` (DELETE)
+- FloorPlan and FloorPlanMarker Freezed models added and codegen regenerated
+- TREE-01 through TREE-04 unskipped and implemented; all 11 tests in taxonomy_controller_test.dart pass
+
+## Task Commits
+
+1. **Task 1: Extend TaxonomyState + TaxonomyController with showItems, expandAll, collapseAll** - `b46c059` (feat)
+2. **Task 2: Add floor plan CRUD methods to LocationsRepository + parametrize fetchLocationTree** - `a95ce22` (feat)
+
+## Files Created/Modified
+
+- `lib/core/env.dart` — Added `showItemsKey = 'locations_show_items'` constant
+- `lib/features/locations/data/taxonomy_controller.dart` — Added showItems field, SharedPreferencesAsync, expandAll, collapseAll, toggleShowItems, _loadShowItems; updated _reloadData and provider factory
+- `lib/features/locations/data/locations_repository.dart` — Parametrized fetchLocationTree; added 4 floor plan CRUD methods with _guard pattern
+- `lib/features/locations/models/location_models.dart` — Added FloorPlan and FloorPlanMarker Freezed models
+- `lib/features/locations/models/location_models.freezed.dart` — Regenerated by build_runner
+- `lib/features/locations/models/location_models.g.dart` — Regenerated by build_runner
+- `test/features/locations/taxonomy_controller_test.dart` — Unskipped TREE-01 to TREE-04, added InMemorySharedPreferencesAsync setup in setUp
+- `test/features/locations/locations_repository_test.dart` — Updated fetchLocationTree call to withItems: true
+- `test/features/locations/locations_screen_test.dart` — Added SharedPreferencesAsyncPlatform setup
+- `test/features/locations/taxonomy_picker_test.dart` — Added SharedPreferencesAsyncPlatform setup
+
+## Decisions Made
+
+- Made `SharedPreferencesAsync` injectable via optional constructor parameter (`prefs`) so tests can construct `TaxonomyController` without platform setup. Default value is `SharedPreferencesAsync()` for production use.
+- Used `InMemorySharedPreferencesAsync.empty()` from `shared_preferences_platform_interface` package for test isolation — this is the correct way to test `SharedPreferencesAsync` without Flutter platform binding.
+- `fetchFloorPlan` catches `NotFoundException` (the 404-mapped type from `ApiErrorMapper`) and returns null — consistent with the existing error mapping layer rather than checking DioException status codes directly.
+- FloorPlan and FloorPlanMarker models added to this worktree's `location_models.dart` since the repository methods need them to compile. The parallel 17-01 plan also adds these — the wave merge will deduplicate.
+
+## Deviations from Plan
+
+### Auto-fixed Issues
+
+**1. [Rule 2 - Missing Critical] Added SharedPreferencesAsync as injectable constructor param**
+- **Found during:** Task 1 (TaxonomyController implementation)
+- **Issue:** Instantiating `SharedPreferencesAsync()` as an eager field causes `Bad state: The SharedPreferencesAsyncPlatform instance must be set.` in all tests constructing TaxonomyController
+- **Fix:** Changed to optional constructor parameter `SharedPreferencesAsync? prefs` with `_prefs = prefs ?? SharedPreferencesAsync()` — preserves production behavior while enabling test injection
+- **Files modified:** lib/features/locations/data/taxonomy_controller.dart
+- **Verification:** All 11 taxonomy_controller_test.dart tests pass; flutter analyze clean
+- **Committed in:** b46c059 (Task 1 commit)
+
+**2. [Rule 1 - Bug] Fixed taxonomy_picker_test and locations_screen_test broken by SharedPreferencesAsync**
+- **Found during:** Task 1 verification (full test suite run)
+- **Issue:** taxonomy_picker_test.dart and locations_screen_test.dart construct TaxonomyController via fake subclasses; both fail with SharedPreferencesAsyncPlatform not set
+- **Fix:** Added `SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty()` in setUp of both test files
+- **Files modified:** test/features/locations/locations_screen_test.dart, test/features/locations/taxonomy_picker_test.dart
+- **Verification:** All locations tests pass (28 pass, 7 skipped, 0 fail)
+- **Committed in:** b46c059 (Task 1 commit)
+
+**3. [Rule 1 - Bug] Fixed locations_repository_test fetchLocationTree assertion**
+- **Found during:** Task 2 verification
+- **Issue:** locations_repository_test.dart called `fetchLocationTree()` without args and expected `{'withItems': true}` query params — broken after changing default from hardcoded true to false
+- **Fix:** Updated test call to `fetchLocationTree(withItems: true)`
+- **Files modified:** test/features/locations/locations_repository_test.dart
+- **Verification:** All 6 locations_repository_test tests pass
+- **Committed in:** a95ce22 (Task 2 commit)
+
+---
+
+**Total deviations:** 3 auto-fixed (1 missing critical testability, 2 bugs introduced by interface change)
+**Impact on plan:** All fixes necessary for test correctness. No scope creep.
+
+## Issues Encountered
+
+None beyond the deviations documented above.
+
+## Known Stubs
+
+None — all floor plan methods are fully implemented. FloorPlan/FloorPlanMarker models are minimal but complete with all fields needed by the repository API contract.
+
+## Threat Flags
+
+No new security-relevant surface beyond what the threat model covers. `fetchFloorPlan` returns null on 404 per T-17-03 disposition (marker coordinate clamping is enforced in FloorPlanController in 17-04 as planned).
+
+## Next Phase Readiness
+
+- Wave 2 UI plans (17-03) can now call `controller.expandAll()`, `controller.collapseAll()`, `controller.toggleShowItems()` and read `state.showItems`
+- Wave 2 (17-04) FloorPlanController can use all 4 `LocationsRepository` floor plan methods
+- Note: 17-01 parallel plan also modifies `location_models.dart` — wave merge will need to verify no duplicate `FloorPlan`/`FloorPlanMarker` definitions
+
+## Self-Check: PASSED
+
+- lib/core/env.dart: FOUND
+- lib/features/locations/data/taxonomy_controller.dart: FOUND
+- lib/features/locations/data/locations_repository.dart: FOUND
+- lib/features/locations/models/location_models.dart: FOUND
+- test/features/locations/taxonomy_controller_test.dart: FOUND
+- Commit b46c059: FOUND
+- Commit a95ce22: FOUND
+
+---
+*Phase: 17-locations-enhancements-and-floor-plans*
+*Completed: 2026-05-15*

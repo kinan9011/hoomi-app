@@ -1953,6 +1953,7 @@ FloorPlan _$FloorPlanFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$FloorPlan {
   String get id => throw _privateConstructorUsedError;
+  String get locationId => throw _privateConstructorUsedError;
   String get imageUrl => throw _privateConstructorUsedError;
   List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
 
@@ -1971,7 +1972,12 @@ abstract class $FloorPlanCopyWith<$Res> {
   factory $FloorPlanCopyWith(FloorPlan value, $Res Function(FloorPlan) then) =
       _$FloorPlanCopyWithImpl<$Res, FloorPlan>;
   @useResult
-  $Res call({String id, String imageUrl, List<FloorPlanMarker> markers});
+  $Res call({
+    String id,
+    String locationId,
+    String imageUrl,
+    List<FloorPlanMarker> markers,
+  });
 }
 
 /// @nodoc
@@ -1990,6 +1996,7 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
   @override
   $Res call({
     Object? id = null,
+    Object? locationId = null,
     Object? imageUrl = null,
     Object? markers = null,
   }) {
@@ -1998,6 +2005,10 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationId: null == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
                       as String,
             imageUrl: null == imageUrl
                 ? _value.imageUrl
@@ -2022,7 +2033,12 @@ abstract class _$$FloorPlanImplCopyWith<$Res>
   ) = __$$FloorPlanImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String imageUrl, List<FloorPlanMarker> markers});
+  $Res call({
+    String id,
+    String locationId,
+    String imageUrl,
+    List<FloorPlanMarker> markers,
+  });
 }
 
 /// @nodoc
@@ -2040,6 +2056,7 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? locationId = null,
     Object? imageUrl = null,
     Object? markers = null,
   }) {
@@ -2048,6 +2065,10 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationId: null == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
                   as String,
         imageUrl: null == imageUrl
             ? _value.imageUrl
@@ -2067,6 +2088,7 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
 class _$FloorPlanImpl implements _FloorPlan {
   const _$FloorPlanImpl({
     required this.id,
+    required this.locationId,
     required this.imageUrl,
     final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
   }) : _markers = markers;
@@ -2076,6 +2098,8 @@ class _$FloorPlanImpl implements _FloorPlan {
 
   @override
   final String id;
+  @override
+  final String locationId;
   @override
   final String imageUrl;
   final List<FloorPlanMarker> _markers;
@@ -2089,7 +2113,7 @@ class _$FloorPlanImpl implements _FloorPlan {
 
   @override
   String toString() {
-    return 'FloorPlan(id: $id, imageUrl: $imageUrl, markers: $markers)';
+    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markers: $markers)';
   }
 
   @override
@@ -2098,6 +2122,8 @@ class _$FloorPlanImpl implements _FloorPlan {
         (other.runtimeType == runtimeType &&
             other is _$FloorPlanImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
             const DeepCollectionEquality().equals(other._markers, _markers));
@@ -2108,6 +2134,7 @@ class _$FloorPlanImpl implements _FloorPlan {
   int get hashCode => Object.hash(
     runtimeType,
     id,
+    locationId,
     imageUrl,
     const DeepCollectionEquality().hash(_markers),
   );
@@ -2129,6 +2156,7 @@ class _$FloorPlanImpl implements _FloorPlan {
 abstract class _FloorPlan implements FloorPlan {
   const factory _FloorPlan({
     required final String id,
+    required final String locationId,
     required final String imageUrl,
     final List<FloorPlanMarker> markers,
   }) = _$FloorPlanImpl;
@@ -2138,6 +2166,8 @@ abstract class _FloorPlan implements FloorPlan {
 
   @override
   String get id;
+  @override
+  String get locationId;
   @override
   String get imageUrl;
   @override

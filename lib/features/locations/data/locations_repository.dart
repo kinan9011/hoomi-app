@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../models/location_models.dart';
 
@@ -14,11 +15,11 @@ class LocationsRepository {
 
   final Dio _dio;
 
-  Future<List<LocationTreeNode>> fetchLocationTree() async {
+  Future<List<LocationTreeNode>> fetchLocationTree({bool withItems = false}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/locations/tree',
-        queryParameters: const {'withItems': true},
+        queryParameters: withItems ? const {'withItems': true} : null,
       ),
     );
 
@@ -81,6 +82,52 @@ class LocationsRepository {
 
   Future<void> deleteLocation(String id) async {
     await _guard(() => _dio.delete<void>('/api/v1/locations/$id'));
+  }
+
+  Future<FloorPlan?> fetchFloorPlan(String locationId) async {
+    try {
+      final response = await _guard(
+        () => _dio.get<Map<String, dynamic>>(
+          '/api/v1/locations/$locationId/floor-plan',
+        ),
+      );
+      return FloorPlan.fromJson(response.data ?? const {});
+    } on NotFoundException {
+      return null;
+    }
+  }
+
+  Future<FloorPlan> uploadFloorPlan(String locationId, String filePath) async {
+    final multipartFile = await MultipartFile.fromFile(
+      filePath,
+      filename: filePath.split('/').last,
+    );
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/locations/$locationId/floor-plan',
+        data: FormData.fromMap({'file': multipartFile}),
+      ),
+    );
+    return FloorPlan.fromJson(response.data ?? const {});
+  }
+
+  Future<FloorPlan> updateFloorPlanMarkers(
+    String locationId,
+    List<FloorPlanMarker> markers,
+  ) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/locations/$locationId/floor-plan/markers',
+        data: {'markers': markers.map((m) => m.toJson()).toList()},
+      ),
+    );
+    return FloorPlan.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteFloorPlan(String locationId) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/locations/$locationId/floor-plan'),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -117,6 +117,7 @@ class FloorPlanMarker with _$FloorPlanMarker {
 class FloorPlan with _$FloorPlan {
   const factory FloorPlan({
     required String id,
+    required String locationId,
     required String imageUrl,
     @Default(<FloorPlanMarker>[]) List<FloorPlanMarker> markers,
   }) = _FloorPlan;
