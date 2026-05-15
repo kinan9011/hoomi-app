@@ -35,6 +35,10 @@ class Env {
   /// SharedPreferences key for items list view mode. Values: 'grid' (default), 'table'.
   static const String itemsViewModeKey = 'items_view_mode';
 
+  /// SharedPreferences key for the locations show-items toggle.
+  /// Value: true = show items as tree nodes; false (default) = hide items from tree.
+  static const String showItemsKey = 'locations_show_items';
+
   /// SecureStorage key for the auth token.
   static const String authTokenKey = 'auth_token';
 
