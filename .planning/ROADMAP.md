@@ -468,7 +468,7 @@ Plans:
 - [x] 16-02-PLAN.md — UI: MaintenanceEntryCard widget, MaintenanceScreen (TabBar + TabBarView), widget test stubs
 
 **Wave 3** *(blocked on Waves 1 and 2)*
-- [ ] 16-03-PLAN.md — Wiring: GoRoute in branch 0, AppRoutes.maintenance, _protectedPaths, pinnedModuleDestinations, human verification
+- [x] 16-03-PLAN.md — Wiring: GoRoute in branch 0, AppRoutes.maintenance, _protectedPaths, pinnedModuleDestinations, human verification
 
 ## Phase 17: Locations — Enhancements and Floor Plans
 
