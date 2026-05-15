@@ -6,6 +6,8 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/models/item_models.dart';
 import '../../data/templates_controller.dart';
+import 'template_form_sheet.dart';
+import 'template_location_picker_sheet.dart';
 
 enum _TemplateAction { edit, duplicate, createItem, delete }
 
@@ -14,12 +16,18 @@ class TemplateCard extends ConsumerWidget {
 
   final ItemTemplateSummary template;
 
-  void _showEditSheet(BuildContext context, WidgetRef ref) {
-    // TODO(18-04): wire TemplateFormSheet.show(context, ref, mode: edit, template: template)
+  Future<void> _showEditSheet(BuildContext context, WidgetRef ref) async {
+    final result = await TemplateFormSheet.show(context, template: template);
+    if (!context.mounted) return;
+    if (result == true) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.templatesUpdatedSnackbar)),
+      );
+    }
   }
 
-  void _showLocationPicker(BuildContext context, WidgetRef ref) {
-    // TODO(18-04): wire TemplateLocationPickerSheet.show(context, ref, templateId: template.id)
+  Future<void> _showLocationPicker(BuildContext context, WidgetRef ref) async {
+    await TemplateLocationPickerSheet.show(context, template.id);
   }
 
   Future<void> _confirmDelete(

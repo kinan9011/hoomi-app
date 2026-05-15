@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../items/ui/widgets/items_pagination_footer.dart';
 import '../data/templates_controller.dart';
 import 'widgets/template_card.dart';
+import 'widgets/template_form_sheet.dart';
 
 class TemplatesScreen extends ConsumerStatefulWidget {
   const TemplatesScreen({super.key});
@@ -49,8 +50,14 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     );
   }
 
-  void _showCreateSheet(BuildContext context) {
-    // TODO(18-04): wire TemplateFormSheet.show(context, ref, mode: create)
+  Future<void> _showCreateSheet(BuildContext context) async {
+    final result = await TemplateFormSheet.show(context);
+    if (!context.mounted) return;
+    if (result == true) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.templatesCreatedSnackbar)),
+      );
+    }
   }
 
   @override
