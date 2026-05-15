@@ -143,6 +143,7 @@ class ItemFormState {
     this.preOcrPurchaseDate,
     this.ocrSuccessResult,
     this.ocrFailed = false,
+    this.ocrChangedPurchaseDate = false,
   });
 
   ItemFormState.initial(this.args)
@@ -199,7 +200,8 @@ class ItemFormState {
       preOcrVendor = null,
       preOcrPurchaseDate = null,
       ocrSuccessResult = null,
-      ocrFailed = false;
+      ocrFailed = false,
+      ocrChangedPurchaseDate = false;
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -261,6 +263,11 @@ class ItemFormState {
   /// Transient failure signal: set true when OCR call fails; consumer should
   /// reset to false immediately after observing via clearOcrFailed().
   final bool ocrFailed;
+
+  /// True when OCR actually filled the purchaseDate field (was previously null
+  /// before the OCR call). Used by undoOcrFill to distinguish "OCR changed it"
+  /// from "OCR did not touch it" without relying on preOcrPurchaseDate nullability.
+  final bool ocrChangedPurchaseDate;
 
   /// Derived flat list of all queued media across categories. Used for backward
   /// compat with setQueuedMedia and _uploadQueuedMedia iteration.
@@ -345,6 +352,7 @@ class ItemFormState {
     OcrReceiptResult? ocrSuccessResult,
     bool clearOcrSuccessResult = false,
     bool? ocrFailed,
+    bool? ocrChangedPurchaseDate,
   }) {
     return ItemFormState(
       args: args,
@@ -414,6 +422,7 @@ class ItemFormState {
       preOcrPurchaseDate: clearPreOcrPurchaseDate ? null : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
       ocrSuccessResult: clearOcrSuccessResult ? null : (ocrSuccessResult ?? this.ocrSuccessResult),
       ocrFailed: ocrFailed ?? this.ocrFailed,
+      ocrChangedPurchaseDate: ocrChangedPurchaseDate ?? this.ocrChangedPurchaseDate,
     );
   }
 }
@@ -699,9 +708,11 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         snapshotVendor = state.purchaseFrom; // empty string as snapshot
         newPurchaseFrom = result.vendor;
       }
+      bool changedDate = false;
       if (state.purchaseTime == null && result.purchaseDate != null) {
         snapshotDate = state.purchaseTime; // null as snapshot
         newPurchaseTime = result.purchaseDate;
+        changedDate = true;
       }
 
       state = state.copyWith(
@@ -714,6 +725,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         preOcrVendor: snapshotVendor,
         preOcrPurchaseDate: snapshotDate,
         ocrSuccessResult: result,
+        ocrChangedPurchaseDate: changedDate,
       );
     } catch (_) {
       // Signal failure — UI listens for ocrFailed to show a toast.
@@ -727,12 +739,18 @@ class ItemFormController extends StateNotifier<ItemFormState> {
 
   /// ATT-06: Restore pre-OCR snapshots and set ocrFillApplied = false.
   void undoOcrFill() {
+    // Only restore purchaseTime when OCR actually changed it (i.e. the field
+    // was null before OCR ran). Using the boolean flag avoids the ambiguity of
+    // null meaning "no snapshot taken" vs "snapshot was null".
     state = state.copyWith(
       valueText: state.preOcrPurchasePrice ?? state.valueText,
       purchaseFrom: state.preOcrVendor ?? state.purchaseFrom,
-      purchaseTime: state.preOcrPurchaseDate,
-      setPurchaseTime: state.preOcrPurchaseDate != state.purchaseTime,
+      purchaseTime: state.ocrChangedPurchaseDate
+          ? state.preOcrPurchaseDate
+          : state.purchaseTime,
+      setPurchaseTime: state.ocrChangedPurchaseDate,
       ocrFillApplied: false,
+      ocrChangedPurchaseDate: false,
       clearPreOcrPurchasePrice: true,
       clearPreOcrVendor: true,
       clearPreOcrPurchaseDate: true,
