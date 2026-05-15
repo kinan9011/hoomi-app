@@ -659,8 +659,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     final list = state.savedAttachments;
     final index = list.indexWhere((a) => a.id == attachmentId);
     if (index < 0) return;
-    _deletedAttachmentIndex = index;
+    // Capture index only after the network call succeeds so that a failed
+    // delete does not poison _deletedAttachmentIndex for a subsequent undo.
     await _repository.deleteAttachment(itemId, attachmentId);
+    _deletedAttachmentIndex = index;
     final updated = List<ItemAttachment>.from(list)..removeAt(index);
     state = state.copyWith(savedAttachments: updated);
   }

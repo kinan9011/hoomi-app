@@ -229,9 +229,22 @@ class ItemFormScreen extends ConsumerWidget {
                               attachmentId,
                               title,
                             ),
-                    onDeleteSaved: (attachmentId) =>
-                        ref.read(itemFormControllerProvider(args).notifier)
-                            .deleteSavedAttachment(attachmentId),
+                    onDeleteSaved: (attachmentId) async {
+                      try {
+                        await ref
+                            .read(itemFormControllerProvider(args).notifier)
+                            .deleteSavedAttachment(attachmentId);
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context)
+                            ..clearSnackBars()
+                            ..showSnackBar(SnackBar(
+                              content: Text(l10n.itemFormSaveError),
+                              duration: const Duration(seconds: 4),
+                            ));
+                        }
+                      }
+                    },
                     onUndoDeleteSaved: (attachment) =>
                         ref.read(itemFormControllerProvider(args).notifier)
                             .undoDeleteAttachment(
