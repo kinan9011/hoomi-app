@@ -2214,4 +2214,112 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationsFloorPlanSaveError =>
       'Hoomi could not save marker changes. Try again.';
+
+  @override
+  String get templatesModule => 'Templates';
+
+  @override
+  String get templatesCreateAction => 'Create template';
+
+  @override
+  String get templatesEmptyTitle => 'No templates';
+
+  @override
+  String get templatesEmptyBody =>
+      'Templates appear here. Create one to reuse item configurations.';
+
+  @override
+  String get templatesLoadError =>
+      'Could not load templates. Pull down to retry.';
+
+  @override
+  String get templatesCreateTitle => 'Create template';
+
+  @override
+  String get templatesEditTitle => 'Edit template';
+
+  @override
+  String get templatesFieldName => 'Template name';
+
+  @override
+  String get templatesFieldNameRequired => 'Template name is required.';
+
+  @override
+  String get templatesFieldDescription => 'Description';
+
+  @override
+  String get templatesSaveAction => 'Save template';
+
+  @override
+  String get templatesEditAction => 'Edit template';
+
+  @override
+  String get templatesDuplicateAction => 'Duplicate template';
+
+  @override
+  String get templatesCreateItemAction => 'Create item';
+
+  @override
+  String get templatesDeleteAction => 'Delete template';
+
+  @override
+  String get templatesDeleteConfirmTitle => 'Delete template?';
+
+  @override
+  String templatesDeleteConfirmBody(String name) {
+    return '\"$name\" will be permanently removed.';
+  }
+
+  @override
+  String get templatesDeleteConfirmAction => 'Delete template';
+
+  @override
+  String get templatesDeleteConfirmCancel => 'Keep template';
+
+  @override
+  String templatesItemCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get templatesLocationPickerTitle => 'Choose a location';
+
+  @override
+  String get templatesLocationPickerBody =>
+      'Location is optional. Skip to create the item without a location.';
+
+  @override
+  String get templatesLocationPickerSkip => 'Skip, no location';
+
+  @override
+  String get templatesCreatedSnackbar => 'Template created';
+
+  @override
+  String get templatesUpdatedSnackbar => 'Template updated';
+
+  @override
+  String get templatesDeletedSnackbar => 'Template deleted';
+
+  @override
+  String get templatesDuplicatedSnackbar => 'Template duplicated';
+
+  @override
+  String get templatesItemCreatedSnackbar => 'Item created from template';
+
+  @override
+  String get templatesCreateError => 'Could not create template. Try again.';
+
+  @override
+  String get templatesUpdateError => 'Could not update template. Try again.';
+
+  @override
+  String get templatesDeleteError => 'Could not delete template. Try again.';
+
+  @override
+  String get templatesDuplicateError =>
+      'Could not duplicate template. Try again.';
+
+  @override
+  String get templatesCreateItemError =>
+      'Could not create item from template. Try again.';
 }

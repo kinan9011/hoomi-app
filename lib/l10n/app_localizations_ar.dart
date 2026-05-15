@@ -2216,4 +2216,111 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationsFloorPlanSaveError =>
       'تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.';
+
+  @override
+  String get templatesModule => 'القوالب';
+
+  @override
+  String get templatesCreateAction => 'إنشاء قالب';
+
+  @override
+  String get templatesEmptyTitle => 'لا توجد قوالب';
+
+  @override
+  String get templatesEmptyBody =>
+      'تظهر القوالب هنا. أنشئ قالباً لإعادة استخدام إعدادات العناصر.';
+
+  @override
+  String get templatesLoadError =>
+      'تعذّر تحميل القوالب. اسحب للأسفل للمحاولة مجدداً.';
+
+  @override
+  String get templatesCreateTitle => 'إنشاء قالب';
+
+  @override
+  String get templatesEditTitle => 'تعديل القالب';
+
+  @override
+  String get templatesFieldName => 'اسم القالب';
+
+  @override
+  String get templatesFieldNameRequired => 'اسم القالب مطلوب.';
+
+  @override
+  String get templatesFieldDescription => 'الوصف';
+
+  @override
+  String get templatesSaveAction => 'حفظ القالب';
+
+  @override
+  String get templatesEditAction => 'تعديل القالب';
+
+  @override
+  String get templatesDuplicateAction => 'تكرار القالب';
+
+  @override
+  String get templatesCreateItemAction => 'إنشاء عنصر';
+
+  @override
+  String get templatesDeleteAction => 'حذف القالب';
+
+  @override
+  String get templatesDeleteConfirmTitle => 'حذف القالب؟';
+
+  @override
+  String templatesDeleteConfirmBody(String name) {
+    return 'سيتم حذف \"$name\" نهائياً.';
+  }
+
+  @override
+  String get templatesDeleteConfirmAction => 'حذف القالب';
+
+  @override
+  String get templatesDeleteConfirmCancel => 'الاحتفاظ بالقالب';
+
+  @override
+  String templatesItemCount(int count) {
+    return '$count عناصر';
+  }
+
+  @override
+  String get templatesLocationPickerTitle => 'اختر موقعاً';
+
+  @override
+  String get templatesLocationPickerBody =>
+      'الموقع اختياري. تخطَّ هذه الخطوة لإنشاء العنصر بدون موقع.';
+
+  @override
+  String get templatesLocationPickerSkip => 'تخطّي، بدون موقع';
+
+  @override
+  String get templatesCreatedSnackbar => 'تم إنشاء القالب';
+
+  @override
+  String get templatesUpdatedSnackbar => 'تم تحديث القالب';
+
+  @override
+  String get templatesDeletedSnackbar => 'تم حذف القالب';
+
+  @override
+  String get templatesDuplicatedSnackbar => 'تم تكرار القالب';
+
+  @override
+  String get templatesItemCreatedSnackbar => 'تم إنشاء عنصر من القالب';
+
+  @override
+  String get templatesCreateError => 'تعذّر إنشاء القالب. أعد المحاولة.';
+
+  @override
+  String get templatesUpdateError => 'تعذّر تحديث القالب. أعد المحاولة.';
+
+  @override
+  String get templatesDeleteError => 'تعذّر حذف القالب. أعد المحاولة.';
+
+  @override
+  String get templatesDuplicateError => 'تعذّر تكرار القالب. أعد المحاولة.';
+
+  @override
+  String get templatesCreateItemError =>
+      'تعذّر إنشاء عنصر من القالب. أعد المحاولة.';
 }

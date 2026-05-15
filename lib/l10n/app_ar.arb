@@ -976,5 +976,53 @@
   "locationsDeleteFloorPlanConfirm": "حذف",
   "locationsDeleteFloorPlanDismiss": "الاحتفاظ بمخطط الطابق",
   "locationsFloorPlanUploadError": "تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.",
-  "locationsFloorPlanSaveError": "تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة."
+  "locationsFloorPlanSaveError": "تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.",
+
+  "templatesModule": "القوالب",
+  "templatesCreateAction": "إنشاء قالب",
+  "templatesEmptyTitle": "لا توجد قوالب",
+  "templatesEmptyBody": "تظهر القوالب هنا. أنشئ قالباً لإعادة استخدام إعدادات العناصر.",
+  "templatesLoadError": "تعذّر تحميل القوالب. اسحب للأسفل للمحاولة مجدداً.",
+  "templatesCreateTitle": "إنشاء قالب",
+  "templatesEditTitle": "تعديل القالب",
+  "templatesFieldName": "اسم القالب",
+  "templatesFieldNameRequired": "اسم القالب مطلوب.",
+  "templatesFieldDescription": "الوصف",
+  "templatesSaveAction": "حفظ القالب",
+  "templatesEditAction": "تعديل القالب",
+  "templatesDuplicateAction": "تكرار القالب",
+  "templatesCreateItemAction": "إنشاء عنصر",
+  "templatesDeleteAction": "حذف القالب",
+  "templatesDeleteConfirmTitle": "حذف القالب؟",
+  "templatesDeleteConfirmBody": "سيتم حذف \"{name}\" نهائياً.",
+  "@templatesDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templatesDeleteConfirmAction": "حذف القالب",
+  "templatesDeleteConfirmCancel": "الاحتفاظ بالقالب",
+  "templatesItemCount": "{count} عناصر",
+  "@templatesItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesLocationPickerTitle": "اختر موقعاً",
+  "templatesLocationPickerBody": "الموقع اختياري. تخطَّ هذه الخطوة لإنشاء العنصر بدون موقع.",
+  "templatesLocationPickerSkip": "تخطّي، بدون موقع",
+  "templatesCreatedSnackbar": "تم إنشاء القالب",
+  "templatesUpdatedSnackbar": "تم تحديث القالب",
+  "templatesDeletedSnackbar": "تم حذف القالب",
+  "templatesDuplicatedSnackbar": "تم تكرار القالب",
+  "templatesItemCreatedSnackbar": "تم إنشاء عنصر من القالب",
+  "templatesCreateError": "تعذّر إنشاء القالب. أعد المحاولة.",
+  "templatesUpdateError": "تعذّر تحديث القالب. أعد المحاولة.",
+  "templatesDeleteError": "تعذّر حذف القالب. أعد المحاولة.",
+  "templatesDuplicateError": "تعذّر تكرار القالب. أعد المحاولة.",
+  "templatesCreateItemError": "تعذّر إنشاء عنصر من القالب. أعد المحاولة."
 }

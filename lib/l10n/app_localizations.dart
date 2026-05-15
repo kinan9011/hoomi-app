@@ -4105,6 +4105,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hoomi could not save marker changes. Try again.'**
   String get locationsFloorPlanSaveError;
+
+  /// No description provided for @templatesModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templatesModule;
+
+  /// No description provided for @templatesCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create template'**
+  String get templatesCreateAction;
+
+  /// No description provided for @templatesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates'**
+  String get templatesEmptyTitle;
+
+  /// No description provided for @templatesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates appear here. Create one to reuse item configurations.'**
+  String get templatesEmptyBody;
+
+  /// No description provided for @templatesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load templates. Pull down to retry.'**
+  String get templatesLoadError;
+
+  /// No description provided for @templatesCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create template'**
+  String get templatesCreateTitle;
+
+  /// No description provided for @templatesEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templatesEditTitle;
+
+  /// No description provided for @templatesFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get templatesFieldName;
+
+  /// No description provided for @templatesFieldNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name is required.'**
+  String get templatesFieldNameRequired;
+
+  /// No description provided for @templatesFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get templatesFieldDescription;
+
+  /// No description provided for @templatesSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save template'**
+  String get templatesSaveAction;
+
+  /// No description provided for @templatesEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get templatesEditAction;
+
+  /// No description provided for @templatesDuplicateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate template'**
+  String get templatesDuplicateAction;
+
+  /// No description provided for @templatesCreateItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create item'**
+  String get templatesCreateItemAction;
+
+  /// No description provided for @templatesDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get templatesDeleteAction;
+
+  /// No description provided for @templatesDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template?'**
+  String get templatesDeleteConfirmTitle;
+
+  /// No description provided for @templatesDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be permanently removed.'**
+  String templatesDeleteConfirmBody(String name);
+
+  /// No description provided for @templatesDeleteConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template'**
+  String get templatesDeleteConfirmAction;
+
+  /// No description provided for @templatesDeleteConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep template'**
+  String get templatesDeleteConfirmCancel;
+
+  /// No description provided for @templatesItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String templatesItemCount(int count);
+
+  /// No description provided for @templatesLocationPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location'**
+  String get templatesLocationPickerTitle;
+
+  /// No description provided for @templatesLocationPickerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is optional. Skip to create the item without a location.'**
+  String get templatesLocationPickerBody;
+
+  /// No description provided for @templatesLocationPickerSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip, no location'**
+  String get templatesLocationPickerSkip;
+
+  /// No description provided for @templatesCreatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template created'**
+  String get templatesCreatedSnackbar;
+
+  /// No description provided for @templatesUpdatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template updated'**
+  String get templatesUpdatedSnackbar;
+
+  /// No description provided for @templatesDeletedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted'**
+  String get templatesDeletedSnackbar;
+
+  /// No description provided for @templatesDuplicatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Template duplicated'**
+  String get templatesDuplicatedSnackbar;
+
+  /// No description provided for @templatesItemCreatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Item created from template'**
+  String get templatesItemCreatedSnackbar;
+
+  /// No description provided for @templatesCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create template. Try again.'**
+  String get templatesCreateError;
+
+  /// No description provided for @templatesUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update template. Try again.'**
+  String get templatesUpdateError;
+
+  /// No description provided for @templatesDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete template. Try again.'**
+  String get templatesDeleteError;
+
+  /// No description provided for @templatesDuplicateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not duplicate template. Try again.'**
+  String get templatesDuplicateError;
+
+  /// No description provided for @templatesCreateItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create item from template. Try again.'**
+  String get templatesCreateItemError;
 }
 
 class _AppLocalizationsDelegate
