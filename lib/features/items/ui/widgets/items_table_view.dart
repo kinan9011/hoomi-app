@@ -41,6 +41,7 @@ class ItemsTableView extends StatelessWidget {
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      physics: const ClampingScrollPhysics(),
       child: DataTable(
         sortColumnIndex: sortColumnIndex,
         sortAscending: sortAscending,
