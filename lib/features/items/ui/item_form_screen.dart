@@ -56,6 +56,62 @@ class ItemFormScreen extends ConsumerWidget {
         : l10n.saveItemChanges;
     final isSubmitting = state.status == ItemFormStatus.submitting;
 
+    // OCR success MaterialBanner listener
+    ref.listen(
+      itemFormControllerProvider(args).select((s) => s.ocrSuccessResult),
+      (previous, next) {
+        if (next == null) return;
+        final scaffoldMessenger = ScaffoldMessenger.of(context);
+        scaffoldMessenger.hideCurrentMaterialBanner();
+        scaffoldMessenger.showMaterialBanner(MaterialBanner(
+          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+          leading: const Icon(Icons.document_scanner_outlined, size: 20),
+          content: Text(l10n.ocrSuccessBannerText),
+          actions: [
+            TextButton(
+              onPressed: () {
+                ref
+                    .read(itemFormControllerProvider(args).notifier)
+                    .undoOcrFill();
+                scaffoldMessenger.hideCurrentMaterialBanner();
+              },
+              child: Text(l10n.ocrSuccessBannerUndo),
+            ),
+            TextButton(
+              onPressed: () {
+                ref
+                    .read(itemFormControllerProvider(args).notifier)
+                    .clearOcrResult();
+                scaffoldMessenger.hideCurrentMaterialBanner();
+              },
+              child: Text(l10n.ocrSuccessBannerDismiss),
+            ),
+          ],
+        ));
+        // Auto-dismiss after 8 seconds
+        Future.delayed(const Duration(seconds: 8), () {
+          scaffoldMessenger.hideCurrentMaterialBanner();
+        });
+      },
+    );
+
+    // OCR failure snackbar listener
+    ref.listen(
+      itemFormControllerProvider(args).select((s) => s.ocrFailed),
+      (previous, next) {
+        if (next != true) return;
+        ref
+            .read(itemFormControllerProvider(args).notifier)
+            .clearOcrFailed();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            content: Text(l10n.ocrFailureSnackbar),
+            duration: const Duration(seconds: 4),
+          ));
+      },
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text(title),

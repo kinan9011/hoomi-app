@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/item_form_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/item_form_screen.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
