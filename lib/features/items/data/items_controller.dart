@@ -128,6 +128,7 @@ class ItemsController extends StateNotifier<ItemsState> {
       super(const ItemsState.initial());
 
   final ItemsRepository _repository;
+  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
 
   Timer? _searchDebounce;
   int _requestId = 0;
@@ -371,8 +372,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> _loadViewMode() async {
     try {
-      final prefs = SharedPreferencesAsync();
-      final stored = await prefs.getString(Env.itemsViewModeKey);
+      final stored = await _prefs.getString(Env.itemsViewModeKey);
       if (stored == 'table') {
         state = state.copyWith(viewMode: ItemsViewMode.table);
       }
@@ -383,7 +383,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> setViewMode(ItemsViewMode mode) async {
     state = state.copyWith(viewMode: mode);
-    await SharedPreferencesAsync().setString(Env.itemsViewModeKey, mode.name);
+    await _prefs.setString(Env.itemsViewModeKey, mode.name);
   }
 
   // Phase 15: Import / Export / Asset-ID lookup
