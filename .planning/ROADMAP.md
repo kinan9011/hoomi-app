@@ -462,7 +462,7 @@ Plans:
 **Plans:** 3 plans
 
 **Wave 1**
-- [ ] 16-01-PLAN.md — Data layer: MaintenancePage model, MaintenanceRepository, MaintenanceController, ARB strings, test stubs
+- [x] 16-01-PLAN.md — Data layer: MaintenancePage model, MaintenanceRepository, MaintenanceController, ARB strings, test stubs
 
 **Wave 2** *(blocked on Wave 1)*
 - [ ] 16-02-PLAN.md — UI: MaintenanceEntryCard widget, MaintenanceScreen (TabBar + TabBarView), widget test stubs
