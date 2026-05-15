@@ -1,0 +1,178 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../items/models/item_models.dart';
+import 'maintenance_repository.dart';
+
+enum MaintenanceFilterStatus { scheduled, completed }
+
+enum MaintenanceLoadStatus { initial, loading, loaded, failure }
+
+class MaintenanceState {
+  const MaintenanceState({
+    required this.activeTab,
+    required this.status,
+    required this.entries,
+    required this.isSubmitting,
+    required this.currentPage,
+    required this.hasMore,
+    this.error,
+    this.mutationError,
+  });
+
+  const MaintenanceState.initial()
+      : activeTab = MaintenanceFilterStatus.scheduled,
+        status = MaintenanceLoadStatus.initial,
+        entries = const <MaintenanceEntrySummary>[],
+        isSubmitting = false,
+        currentPage = 1,
+        hasMore = true,
+        error = null,
+        mutationError = null;
+
+  final MaintenanceFilterStatus activeTab;
+  final MaintenanceLoadStatus status;
+  final List<MaintenanceEntrySummary> entries;
+  final bool isSubmitting;
+  final int currentPage;
+  final bool hasMore;
+  final Object? error;
+  final Object? mutationError;
+
+  MaintenanceState copyWith({
+    MaintenanceFilterStatus? activeTab,
+    MaintenanceLoadStatus? status,
+    List<MaintenanceEntrySummary>? entries,
+    bool? isSubmitting,
+    int? currentPage,
+    bool? hasMore,
+    Object? error,
+    bool clearError = false,
+    Object? mutationError,
+    bool clearMutationError = false,
+  }) {
+    return MaintenanceState(
+      activeTab: activeTab ?? this.activeTab,
+      status: status ?? this.status,
+      entries: entries ?? this.entries,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      currentPage: currentPage ?? this.currentPage,
+      hasMore: hasMore ?? this.hasMore,
+      error: clearError ? null : (error ?? this.error),
+      mutationError:
+          clearMutationError ? null : (mutationError ?? this.mutationError),
+    );
+  }
+}
+
+// CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
+final maintenanceControllerProvider =
+    StateNotifierProvider<MaintenanceController, MaintenanceState>(
+  (ref) => MaintenanceController(
+    repository: ref.read(maintenanceRepositoryProvider),
+  ),
+);
+
+class MaintenanceController extends StateNotifier<MaintenanceState> {
+  MaintenanceController({required MaintenanceRepository repository})
+      : _repository = repository,
+        super(const MaintenanceState.initial());
+
+  final MaintenanceRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: state.entries.isEmpty
+          ? MaintenanceLoadStatus.loading
+          : state.status,
+      clearError: true,
+    );
+
+    try {
+      final page = await _repository.fetchMaintenance(
+        status: state.activeTab.name,
+        page: 1,
+        pageSize: 25,
+      );
+      state = state.copyWith(
+        status: MaintenanceLoadStatus.loaded,
+        entries: page.items,
+        currentPage: 1,
+        hasMore: page.total > page.items.length,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        status: MaintenanceLoadStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  Future<void> loadMore() async {
+    if (!state.hasMore || state.status == MaintenanceLoadStatus.loading) {
+      return;
+    }
+    state = state.copyWith(isSubmitting: true);
+
+    try {
+      final nextPage = state.currentPage + 1;
+      final page = await _repository.fetchMaintenance(
+        status: state.activeTab.name,
+        page: nextPage,
+        pageSize: 25,
+      );
+      final allEntries = [...state.entries, ...page.items];
+      state = state.copyWith(
+        entries: allEntries,
+        currentPage: nextPage,
+        hasMore: page.total > allEntries.length,
+        isSubmitting: false,
+      );
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  void switchTab(MaintenanceFilterStatus tab) {
+    state = state.copyWith(
+      activeTab: tab,
+      entries: const [],
+      currentPage: 1,
+      hasMore: true,
+      clearError: true,
+    );
+    load();
+  }
+
+  Future<void> markComplete(MaintenanceEntrySummary entry) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.markComplete(entry.id);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  Future<void> deleteEntry(String entryId) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.deleteEntry(entryId);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  void refresh() {
+    state = state.copyWith(
+      currentPage: 1,
+      hasMore: true,
+      clearError: true,
+    );
+    load();
+  }
+}

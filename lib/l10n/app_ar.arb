@@ -911,5 +911,28 @@
   "itemsTableColCondition": "الحالة",
   "@itemsTableColCondition": {
     "description": "Table column header: item condition."
-  }
+  },
+
+  "maintenanceModule": "الصيانة",
+  "maintenanceTabScheduled": "مجدولة",
+  "maintenanceTabCompleted": "مكتملة",
+  "maintenanceStatusScheduled": "مجدولة",
+  "maintenanceEmptyScheduledTitle": "لا يوجد صيانة مجدولة",
+  "maintenanceEmptyScheduledBody": "أضف مهام الصيانة من شاشة تفاصيل العنصر.",
+  "maintenanceEmptyCompletedTitle": "لا توجد صيانة مكتملة",
+  "maintenanceEmptyCompletedBody": "ستظهر الإدخالات المكتملة هنا.",
+  "maintenanceDeleteConfirmTitle": "حذف إدخال الصيانة؟",
+  "maintenanceDeleteConfirmBody": "سيتم حذف \"{name}\" نهائياً.",
+  "@maintenanceDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDeleteConfirmCancel": "الاحتفاظ بالإدخال",
+  "maintenanceMarkedCompleteSnackbar": "تم وضع علامة مكتمل",
+  "maintenanceDeletedSnackbar": "تم حذف الإدخال",
+  "maintenanceDeleteErrorSnackbar": "تعذّر حذف الإدخال. حاول مرة أخرى.",
+  "maintenanceMarkCompleteErrorSnackbar": "تعذّر وضع علامة مكتمل. حاول مرة أخرى."
 }

@@ -3853,6 +3853,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Condition'**
   String get itemsTableColCondition;
+
+  /// No description provided for @maintenanceModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get maintenanceModule;
+
+  /// No description provided for @maintenanceTabScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get maintenanceTabScheduled;
+
+  /// No description provided for @maintenanceTabCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get maintenanceTabCompleted;
+
+  /// No description provided for @maintenanceStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get maintenanceStatusScheduled;
+
+  /// No description provided for @maintenanceEmptyScheduledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled maintenance'**
+  String get maintenanceEmptyScheduledTitle;
+
+  /// No description provided for @maintenanceEmptyScheduledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add maintenance tasks from an item\'s detail screen.'**
+  String get maintenanceEmptyScheduledBody;
+
+  /// No description provided for @maintenanceEmptyCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed maintenance'**
+  String get maintenanceEmptyCompletedTitle;
+
+  /// No description provided for @maintenanceEmptyCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries marked complete will appear here.'**
+  String get maintenanceEmptyCompletedBody;
+
+  /// No description provided for @maintenanceDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete maintenance entry?'**
+  String get maintenanceDeleteConfirmTitle;
+
+  /// No description provided for @maintenanceDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be permanently removed.'**
+  String maintenanceDeleteConfirmBody(String name);
+
+  /// No description provided for @maintenanceDeleteConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Entry'**
+  String get maintenanceDeleteConfirmCancel;
+
+  /// No description provided for @maintenanceMarkedCompleteSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as complete'**
+  String get maintenanceMarkedCompleteSnackbar;
+
+  /// No description provided for @maintenanceDeletedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get maintenanceDeletedSnackbar;
+
+  /// No description provided for @maintenanceDeleteErrorSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete entry. Try again.'**
+  String get maintenanceDeleteErrorSnackbar;
+
+  /// No description provided for @maintenanceMarkCompleteErrorSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark complete. Try again.'**
+  String get maintenanceMarkCompleteErrorSnackbar;
 }
 
 class _AppLocalizationsDelegate

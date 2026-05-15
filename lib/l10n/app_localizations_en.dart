@@ -2071,4 +2071,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemsTableColCondition => 'Condition';
+
+  @override
+  String get maintenanceModule => 'Maintenance';
+
+  @override
+  String get maintenanceTabScheduled => 'Scheduled';
+
+  @override
+  String get maintenanceTabCompleted => 'Completed';
+
+  @override
+  String get maintenanceStatusScheduled => 'Scheduled';
+
+  @override
+  String get maintenanceEmptyScheduledTitle => 'No scheduled maintenance';
+
+  @override
+  String get maintenanceEmptyScheduledBody =>
+      'Add maintenance tasks from an item\'s detail screen.';
+
+  @override
+  String get maintenanceEmptyCompletedTitle => 'No completed maintenance';
+
+  @override
+  String get maintenanceEmptyCompletedBody =>
+      'Entries marked complete will appear here.';
+
+  @override
+  String get maintenanceDeleteConfirmTitle => 'Delete maintenance entry?';
+
+  @override
+  String maintenanceDeleteConfirmBody(String name) {
+    return '$name will be permanently removed.';
+  }
+
+  @override
+  String get maintenanceDeleteConfirmCancel => 'Keep Entry';
+
+  @override
+  String get maintenanceMarkedCompleteSnackbar => 'Marked as complete';
+
+  @override
+  String get maintenanceDeletedSnackbar => 'Entry deleted';
+
+  @override
+  String get maintenanceDeleteErrorSnackbar =>
+      'Could not delete entry. Try again.';
+
+  @override
+  String get maintenanceMarkCompleteErrorSnackbar =>
+      'Could not mark complete. Try again.';
 }
