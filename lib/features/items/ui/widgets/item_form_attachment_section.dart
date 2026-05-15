@@ -46,6 +46,7 @@ class ItemFormAttachmentSection extends StatefulWidget {
     required this.onReorderQueuedPhotos,
     required this.onRenameSaved,
     required this.onDeleteSaved,
+    required this.onUndoDeleteSaved,
   });
 
   /// Queued (not yet uploaded) drafts grouped by category string.
@@ -63,6 +64,7 @@ class ItemFormAttachmentSection extends StatefulWidget {
   final void Function(int oldIndex, int newIndex) onReorderQueuedPhotos;
   final void Function(String attachmentId, String title) onRenameSaved;
   final void Function(String attachmentId) onDeleteSaved;
+  final void Function(ItemAttachment attachment) onUndoDeleteSaved;
 
   @override
   State<ItemFormAttachmentSection> createState() =>
@@ -194,6 +196,7 @@ class _ItemFormAttachmentSectionState
             onRename: (title) =>
                 widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
+            onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
         ),
       ),
@@ -251,6 +254,7 @@ class _ItemFormAttachmentSectionState
             onRename: (title) =>
                 widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
+            onUndo: () => widget.onUndoDeleteSaved(attachment),
           ),
         ),
       ],

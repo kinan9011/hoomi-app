@@ -232,6 +232,12 @@ class ItemFormScreen extends ConsumerWidget {
                     onDeleteSaved: (attachmentId) =>
                         ref.read(itemFormControllerProvider(args).notifier)
                             .deleteSavedAttachment(attachmentId),
+                    onUndoDeleteSaved: (attachment) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .undoDeleteAttachment(
+                              args.itemId ?? state.savedItemId ?? '',
+                              attachment,
+                            ),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   ItemFormFields(

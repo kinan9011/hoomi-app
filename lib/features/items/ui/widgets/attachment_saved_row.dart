@@ -13,11 +13,13 @@ class AttachmentSavedRow extends StatefulWidget {
     required this.attachment,
     required this.onRename,
     required this.onDelete,
+    this.onUndo,
   });
 
   final ItemAttachment attachment;
   final void Function(String newTitle) onRename;
   final VoidCallback onDelete;
+  final VoidCallback? onUndo;
 
   @override
   State<AttachmentSavedRow> createState() => _AttachmentSavedRowState();
@@ -84,8 +86,7 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
         action: SnackBarAction(
           label: l10n.attachmentRemovedUndo,
           onPressed: () {
-            // Undo is handled by the parent widget via callback.
-            // The parent re-inserts the attachment optimistically.
+            widget.onUndo?.call();
           },
         ),
       ),
