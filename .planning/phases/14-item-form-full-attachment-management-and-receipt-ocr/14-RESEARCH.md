@@ -520,22 +520,16 @@ state = state.copyWith(
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **OCR endpoint path prefix**
-   - What we know: All existing endpoints use `/api/v1/` prefix in `items_repository.dart`
-   - What's unclear: UI-SPEC shows `POST /ocr/receipt` — may or may not have `/api/v1/` prefix
-   - Recommendation: Inspect backend API routes before writing `ocrReceipt()` in the repository; default to `/api/v1/ocr/receipt`
+1. **OCR endpoint path prefix** — **RESOLVED: use `/api/v1/ocr/receipt`**
+   - All existing endpoints use `/api/v1/` prefix in `items_repository.dart`. Consistent with this pattern; `ocrReceipt()` uses `/api/v1/ocr/receipt`.
 
-2. **Sort order field for attachment reorder**
-   - What we know: `ItemAttachmentUpdateRequest` currently has `type`, `title`, `primary` — no `sortOrder` field
-   - What's unclear: Whether the backend supports sort order via PUT; may need a separate bulk-reorder endpoint
-   - Recommendation: Add `sortOrder` to `ItemAttachmentUpdateRequest` speculatively; test against backend; if unsupported, descope saved-photo reorder to queued-only for Phase 14
+2. **Sort order field for attachment reorder** — **RESOLVED: descope saved-photo reorder from Phase 14**
+   - Backend support for `sortOrder` on `PUT /attachments/{id}` is unconfirmed. To avoid mid-stream rework, Phase 14 does NOT add `sortOrder` to `ItemAttachmentUpdateRequest` and does NOT implement `reorderSavedPhotos`. Only queued photo reorder (client-side only, via `reorderQueuedPhotos`) is in scope.
 
-3. **OCR in create mode timing**
-   - What we know: OCR requires `attachmentId` which only exists after upload; upload requires `itemId` which only exists after `createItem`
-   - What's unclear: Whether a single receipt uploaded during create mode should trigger OCR immediately (it can — `_uploadQueuedMedia` runs after `createItem` completes) or only in edit mode
-   - Recommendation: Fire OCR in both create and edit mode from within `_uploadQueuedMedia`, which always has the item ID available
+3. **OCR in create mode timing** — **RESOLVED: fire in both create and edit mode**
+   - `_uploadQueuedMedia` always has the item ID available (runs after `createItem` or `updateItem` completes). OCR fires for receipt-type uploads in both modes.
 
 ---
 
