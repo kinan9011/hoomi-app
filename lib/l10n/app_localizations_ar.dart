@@ -2124,4 +2124,96 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get maintenanceMarkCompleteErrorSnackbar =>
       'تعذّر وضع علامة مكتمل. حاول مرة أخرى.';
+
+  @override
+  String get locationsMoreOptions => 'المزيد من الخيارات';
+
+  @override
+  String get locationsExpandAll => 'توسيع الكل';
+
+  @override
+  String get locationsCollapseAll => 'طي الكل';
+
+  @override
+  String get locationsShowItems => 'إظهار العناصر';
+
+  @override
+  String get locationsFloorPlan => 'مخطط الطابق';
+
+  @override
+  String locationsFloorPlanTitle(String locationName) {
+    return '$locationName — مخطط الطابق';
+  }
+
+  @override
+  String get locationsFloorPlanFallbackTitle => 'مخطط الطابق';
+
+  @override
+  String get locationsDeleteFloorPlan => 'حذف مخطط الطابق';
+
+  @override
+  String get locationsFloorPlanLoadError =>
+      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get locationsFloorPlanEmpty => 'لا يوجد مخطط طابق بعد';
+
+  @override
+  String get locationsFloorPlanEmptyBody =>
+      'قم بتحميل صورة لتحديد أماكن وجود العناصر في هذا الموقع.';
+
+  @override
+  String get locationsUploadFloorPlan => 'تحميل مخطط الطابق';
+
+  @override
+  String get locationsAddMarker => 'إضافة علامة';
+
+  @override
+  String get locationsMarkerPlacementHint =>
+      'انقر في أي مكان على مخطط الطابق لوضع علامة.';
+
+  @override
+  String get locationsItemSearchTitle => 'اختر عنصراً';
+
+  @override
+  String get locationsItemSearchHint => 'البحث في العناصر...';
+
+  @override
+  String get locationsItemSearchEmpty =>
+      'لا توجد عناصر تطابق بحثك — جرّب مصطلحاً مختلفاً.';
+
+  @override
+  String get locationsRemoveMarkerTitle => 'إزالة العلامة؟';
+
+  @override
+  String locationsRemoveMarkerBody(String itemName) {
+    return 'سيؤدي هذا إلى إزالة علامة \"$itemName\" من مخطط الطابق.';
+  }
+
+  @override
+  String get locationsRemoveMarkerConfirm => 'إزالة';
+
+  @override
+  String get locationsRemoveMarkerDismiss => 'الاحتفاظ بالعلامة';
+
+  @override
+  String get locationsDeleteFloorPlanTitle => 'حذف مخطط الطابق؟';
+
+  @override
+  String get locationsDeleteFloorPlanBody =>
+      'سيؤدي هذا إلى حذف صورة مخطط الطابق وجميع العلامات نهائياً.';
+
+  @override
+  String get locationsDeleteFloorPlanConfirm => 'حذف';
+
+  @override
+  String get locationsDeleteFloorPlanDismiss => 'الاحتفاظ بمخطط الطابق';
+
+  @override
+  String get locationsFloorPlanUploadError =>
+      'تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get locationsFloorPlanSaveError =>
+      'تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.';
 }

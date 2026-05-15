@@ -3943,6 +3943,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not mark complete. Try again.'**
   String get maintenanceMarkCompleteErrorSnackbar;
+
+  /// No description provided for @locationsMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get locationsMoreOptions;
+
+  /// No description provided for @locationsExpandAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand All'**
+  String get locationsExpandAll;
+
+  /// No description provided for @locationsCollapseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse All'**
+  String get locationsCollapseAll;
+
+  /// No description provided for @locationsShowItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Items'**
+  String get locationsShowItems;
+
+  /// No description provided for @locationsFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor Plan'**
+  String get locationsFloorPlan;
+
+  /// No description provided for @locationsFloorPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{locationName} — Floor Plan'**
+  String locationsFloorPlanTitle(String locationName);
+
+  /// No description provided for @locationsFloorPlanFallbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor Plan'**
+  String get locationsFloorPlanFallbackTitle;
+
+  /// No description provided for @locationsDeleteFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Floor Plan'**
+  String get locationsDeleteFloorPlan;
+
+  /// No description provided for @locationsFloorPlanLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load the floor plan. Check the connection and try again.'**
+  String get locationsFloorPlanLoadError;
+
+  /// No description provided for @locationsFloorPlanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No floor plan yet'**
+  String get locationsFloorPlanEmpty;
+
+  /// No description provided for @locationsFloorPlanEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an image to map where items live in this location.'**
+  String get locationsFloorPlanEmptyBody;
+
+  /// No description provided for @locationsUploadFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Floor Plan'**
+  String get locationsUploadFloorPlan;
+
+  /// No description provided for @locationsAddMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Marker'**
+  String get locationsAddMarker;
+
+  /// No description provided for @locationsMarkerPlacementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere on the floor plan to place a marker.'**
+  String get locationsMarkerPlacementHint;
+
+  /// No description provided for @locationsItemSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Item'**
+  String get locationsItemSearchTitle;
+
+  /// No description provided for @locationsItemSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items...'**
+  String get locationsItemSearchHint;
+
+  /// No description provided for @locationsItemSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your search — try a different term.'**
+  String get locationsItemSearchEmpty;
+
+  /// No description provided for @locationsRemoveMarkerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove marker?'**
+  String get locationsRemoveMarkerTitle;
+
+  /// No description provided for @locationsRemoveMarkerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove the \"{itemName}\" marker from the floor plan.'**
+  String locationsRemoveMarkerBody(String itemName);
+
+  /// No description provided for @locationsRemoveMarkerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get locationsRemoveMarkerConfirm;
+
+  /// No description provided for @locationsRemoveMarkerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Marker'**
+  String get locationsRemoveMarkerDismiss;
+
+  /// No description provided for @locationsDeleteFloorPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete floor plan?'**
+  String get locationsDeleteFloorPlanTitle;
+
+  /// No description provided for @locationsDeleteFloorPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete the floor plan image and all markers.'**
+  String get locationsDeleteFloorPlanBody;
+
+  /// No description provided for @locationsDeleteFloorPlanConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get locationsDeleteFloorPlanConfirm;
+
+  /// No description provided for @locationsDeleteFloorPlanDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Floor Plan'**
+  String get locationsDeleteFloorPlanDismiss;
+
+  /// No description provided for @locationsFloorPlanUploadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not upload the floor plan. Check the connection and try again.'**
+  String get locationsFloorPlanUploadError;
+
+  /// No description provided for @locationsFloorPlanSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not save marker changes. Try again.'**
+  String get locationsFloorPlanSaveError;
 }
 
 class _AppLocalizationsDelegate

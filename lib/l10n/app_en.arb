@@ -951,5 +951,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "locationsFloorPlanFallbackTitle": "Floor Plan",
+  "locationsDeleteFloorPlan": "Delete Floor Plan",
+  "locationsFloorPlanLoadError": "Hoomi could not load the floor plan. Check the connection and try again.",
+  "locationsFloorPlanEmpty": "No floor plan yet",
+  "locationsFloorPlanEmptyBody": "Upload an image to map where items live in this location.",
+  "locationsUploadFloorPlan": "Upload Floor Plan",
+  "locationsAddMarker": "Add Marker",
+  "locationsMarkerPlacementHint": "Tap anywhere on the floor plan to place a marker.",
+  "locationsItemSearchTitle": "Select Item",
+  "locationsItemSearchHint": "Search items...",
+  "locationsItemSearchEmpty": "No items match your search — try a different term.",
+  "locationsRemoveMarkerTitle": "Remove marker?",
+  "locationsRemoveMarkerBody": "This will remove the \"{itemName}\" marker from the floor plan.",
+  "@locationsRemoveMarkerBody": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "locationsRemoveMarkerConfirm": "Remove",
+  "locationsRemoveMarkerDismiss": "Keep Marker",
+  "locationsDeleteFloorPlanTitle": "Delete floor plan?",
+  "locationsDeleteFloorPlanBody": "This will permanently delete the floor plan image and all markers.",
+  "locationsDeleteFloorPlanConfirm": "Delete",
+  "locationsDeleteFloorPlanDismiss": "Keep Floor Plan",
+  "locationsFloorPlanUploadError": "Hoomi could not upload the floor plan. Check the connection and try again.",
+  "locationsFloorPlanSaveError": "Hoomi could not save marker changes. Try again."
 }
