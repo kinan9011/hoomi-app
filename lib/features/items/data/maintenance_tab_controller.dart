@@ -135,7 +135,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
       MaintenanceEntryUpdate(
         name: entry.name,
         completedDate: DateTime.now(),
-        cost: entry.cost.toString(),
+        cost: entry.cost,
         scheduledDate: entry.scheduledDate,
         description: entry.description,
       ),
