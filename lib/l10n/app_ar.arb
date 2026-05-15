@@ -787,5 +787,47 @@
   "itemForm409ViewItem": "عرض العنصر",
   "itemFormSaveError": "تعذر على Hoomi حفظ هذا العنصر. حاول مرة أخرى.",
   "itemFormSaveRetry": "إعادة المحاولة",
-  "itemFormDateClearTooltip": "مسح التاريخ"
+  "itemFormDateClearTooltip": "مسح التاريخ",
+
+  "itemFormAddAttachment": "إضافة مرفق",
+  "attachmentCategorySheetTitle": "اختر الفئة",
+  "attachmentCategoryPhoto": "صورة",
+  "attachmentCategoryWarranty": "ضمان",
+  "attachmentCategoryManual": "دليل الاستخدام",
+  "attachmentCategoryAttachment": "مرفق",
+  "attachmentCategoryReceipt": "إيصال",
+  "attachmentSourceSheetTitle": "إضافة {categoryName}",
+  "@attachmentSourceSheetTitle": {
+    "placeholders": {
+      "categoryName": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentSourceCamera": "التقاط صورة",
+  "attachmentSourceGallery": "الاختيار من المعرض",
+  "attachmentSourceFile": "اختيار ملف",
+  "attachmentPendingBadge": "في الانتظار",
+  "attachmentRenameHint": "اسم الملف",
+  "attachmentDeleteTooltip": "حذف المرفق",
+  "attachmentReorderTooltip": "إعادة الترتيب",
+  "attachmentUploadFailedHint": "فشل الرفع — انقر للمحاولة مجدداً",
+  "ocrSuccessBannerText": "تم مسح الإيصال — تم ملء الحقول تلقائياً.",
+  "ocrSuccessBannerUndo": "تراجع",
+  "ocrSuccessBannerDismiss": "إغلاق",
+  "ocrFailureSnackbar": "تعذر قراءة الإيصال — يرجى ملء الحقول يدوياً.",
+  "attachmentRemovedSnackbar": "تمت إزالة المرفق.",
+  "attachmentRemovedUndo": "تراجع",
+  "attachmentRenameError": "تعذر إعادة تسمية المرفق. حاول مجدداً.",
+  "attachmentsEmptySection": "لا توجد مرفقات بعد. انقر على \"إضافة مرفق\" لرفع الصور والإيصالات أو المستندات.",
+  "attachmentUploadError": "تعذر رفع {filename}. انقر للمحاولة مجدداً.",
+  "@attachmentUploadError": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentDeleteError": "تعذر حذف المرفق. حاول مجدداً.",
+  "attachmentsSection": "المرفقات"
 }

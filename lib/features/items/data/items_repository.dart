@@ -170,6 +170,21 @@ class ItemsRepository {
     );
   }
 
+  // Phase 14: OCR
+
+  Future<OcrReceiptResult> ocrReceipt(
+    String itemId,
+    String attachmentId,
+  ) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/ocr/receipt',
+        data: {'itemId': itemId, 'attachmentId': attachmentId},
+      ),
+    );
+    return OcrReceiptResult.fromJson(response.data ?? const {});
+  }
+
   // Phase 11: Lending
 
   Future<List<LendingRecord>> fetchLendingRecords(String itemId) async {

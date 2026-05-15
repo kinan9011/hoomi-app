@@ -731,3 +731,19 @@ _$TemplateCreateRequestImpl _$$TemplateCreateRequestImplFromJson(
 Map<String, dynamic> _$$TemplateCreateRequestImplToJson(
   _$TemplateCreateRequestImpl instance,
 ) => <String, dynamic>{'itemId': instance.itemId};
+
+_$OcrReceiptResultImpl _$$OcrReceiptResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$OcrReceiptResultImpl(
+  purchasePrice: json['purchasePrice'] as String?,
+  vendor: json['vendor'] as String?,
+  purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+);
+
+Map<String, dynamic> _$$OcrReceiptResultImplToJson(
+  _$OcrReceiptResultImpl instance,
+) => <String, dynamic>{
+  'purchasePrice': instance.purchasePrice,
+  'vendor': instance.vendor,
+  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+};

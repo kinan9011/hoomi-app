@@ -484,6 +484,7 @@ class ItemMediaUploadDraft with _$ItemMediaUploadDraft {
     @Default(false) bool primary,
     String? mimeType,
     @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? draftId,
   }) = _ItemMediaUploadDraft;
 
   factory ItemMediaUploadDraft.fromJson(Map<String, dynamic> json) =>
@@ -724,4 +725,22 @@ class TemplateCreateRequest with _$TemplateCreateRequest {
 
   factory TemplateCreateRequest.fromJson(Map<String, dynamic> json) =>
       _$TemplateCreateRequestFromJson(json);
+}
+
+// Phase 14: OCR
+
+@freezed
+class OcrReceiptResult with _$OcrReceiptResult {
+  const factory OcrReceiptResult({
+    String? purchasePrice,
+    String? vendor,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+  }) = _OcrReceiptResult;
+
+  factory OcrReceiptResult.fromJson(Map<String, dynamic> json) =>
+      _$OcrReceiptResultFromJson(json);
 }
