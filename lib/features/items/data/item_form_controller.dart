@@ -640,10 +640,12 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     String attachmentId,
     String newTitle,
   ) async {
-    final att = state.savedAttachments.firstWhere(
-      (a) => a.id == attachmentId,
-      orElse: () => throw StateError('Attachment $attachmentId not found'),
+    // Use nullable lookup to avoid throwing StateError into an uncaught Future.
+    final att = state.savedAttachments.cast<ItemAttachment?>().firstWhere(
+      (a) => a?.id == attachmentId,
+      orElse: () => null,
     );
+    if (att == null) return;
     final detail = await _repository.updateAttachment(
       itemId,
       attachmentId,
