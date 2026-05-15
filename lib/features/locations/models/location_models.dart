@@ -121,6 +121,33 @@ int _countItemDescendants(LocationTreeApiNode node) {
   return total;
 }
 
+@freezed
+class FloorPlanMarker with _$FloorPlanMarker {
+  const factory FloorPlanMarker({
+    required String id,
+    required double x,
+    required double y,
+    required String itemId,
+    required String itemName,
+  }) = _FloorPlanMarker;
+
+  factory FloorPlanMarker.fromJson(Map<String, dynamic> json) =>
+      _$FloorPlanMarkerFromJson(json);
+}
+
+@freezed
+class FloorPlan with _$FloorPlan {
+  const factory FloorPlan({
+    required String id,
+    required String locationId,
+    required String imageUrl,
+    @Default(<FloorPlanMarker>[]) List<FloorPlanMarker> markers,
+  }) = _FloorPlan;
+
+  factory FloorPlan.fromJson(Map<String, dynamic> json) =>
+      _$FloorPlanFromJson(json);
+}
+
 const _locationNodeType = 'location';
 const _itemNodeType = 'item';
 

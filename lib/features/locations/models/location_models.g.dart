@@ -132,3 +132,43 @@ Map<String, dynamic> _$$LocationUpdateInputImplToJson(
   'description': instance.description,
   'parentId': instance.parentId,
 };
+
+_$FloorPlanMarkerImpl _$$FloorPlanMarkerImplFromJson(
+  Map<String, dynamic> json,
+) => _$FloorPlanMarkerImpl(
+  id: json['id'] as String,
+  x: (json['x'] as num).toDouble(),
+  y: (json['y'] as num).toDouble(),
+  itemId: json['itemId'] as String,
+  itemName: json['itemName'] as String,
+);
+
+Map<String, dynamic> _$$FloorPlanMarkerImplToJson(
+  _$FloorPlanMarkerImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'x': instance.x,
+  'y': instance.y,
+  'itemId': instance.itemId,
+  'itemName': instance.itemName,
+};
+
+_$FloorPlanImpl _$$FloorPlanImplFromJson(Map<String, dynamic> json) =>
+    _$FloorPlanImpl(
+      id: json['id'] as String,
+      locationId: json['locationId'] as String,
+      imageUrl: json['imageUrl'] as String,
+      markers:
+          (json['markers'] as List<dynamic>?)
+              ?.map((e) => FloorPlanMarker.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <FloorPlanMarker>[],
+    );
+
+Map<String, dynamic> _$$FloorPlanImplToJson(_$FloorPlanImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'locationId': instance.locationId,
+      'imageUrl': instance.imageUrl,
+      'markers': instance.markers,
+    };

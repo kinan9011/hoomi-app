@@ -1469,3 +1469,473 @@ abstract class _LocationUpdateInput implements LocationUpdateInput {
   _$$LocationUpdateInputImplCopyWith<_$LocationUpdateInputImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+FloorPlanMarker _$FloorPlanMarkerFromJson(Map<String, dynamic> json) {
+  return _FloorPlanMarker.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FloorPlanMarker {
+  String get id => throw _privateConstructorUsedError;
+  double get x => throw _privateConstructorUsedError;
+  double get y => throw _privateConstructorUsedError;
+  String get itemId => throw _privateConstructorUsedError;
+  String get itemName => throw _privateConstructorUsedError;
+
+  /// Serializes this FloorPlanMarker to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FloorPlanMarkerCopyWith<FloorPlanMarker> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FloorPlanMarkerCopyWith<$Res> {
+  factory $FloorPlanMarkerCopyWith(
+    FloorPlanMarker value,
+    $Res Function(FloorPlanMarker) then,
+  ) = _$FloorPlanMarkerCopyWithImpl<$Res, FloorPlanMarker>;
+  @useResult
+  $Res call({String id, double x, double y, String itemId, String itemName});
+}
+
+/// @nodoc
+class _$FloorPlanMarkerCopyWithImpl<$Res, $Val extends FloorPlanMarker>
+    implements $FloorPlanMarkerCopyWith<$Res> {
+  _$FloorPlanMarkerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? x = null,
+    Object? y = null,
+    Object? itemId = null,
+    Object? itemName = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            x: null == x
+                ? _value.x
+                : x // ignore: cast_nullable_to_non_nullable
+                      as double,
+            y: null == y
+                ? _value.y
+                : y // ignore: cast_nullable_to_non_nullable
+                      as double,
+            itemId: null == itemId
+                ? _value.itemId
+                : itemId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemName: null == itemName
+                ? _value.itemName
+                : itemName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FloorPlanMarkerImplCopyWith<$Res>
+    implements $FloorPlanMarkerCopyWith<$Res> {
+  factory _$$FloorPlanMarkerImplCopyWith(
+    _$FloorPlanMarkerImpl value,
+    $Res Function(_$FloorPlanMarkerImpl) then,
+  ) = __$$FloorPlanMarkerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, double x, double y, String itemId, String itemName});
+}
+
+/// @nodoc
+class __$$FloorPlanMarkerImplCopyWithImpl<$Res>
+    extends _$FloorPlanMarkerCopyWithImpl<$Res, _$FloorPlanMarkerImpl>
+    implements _$$FloorPlanMarkerImplCopyWith<$Res> {
+  __$$FloorPlanMarkerImplCopyWithImpl(
+    _$FloorPlanMarkerImpl _value,
+    $Res Function(_$FloorPlanMarkerImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? x = null,
+    Object? y = null,
+    Object? itemId = null,
+    Object? itemName = null,
+  }) {
+    return _then(
+      _$FloorPlanMarkerImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        x: null == x
+            ? _value.x
+            : x // ignore: cast_nullable_to_non_nullable
+                  as double,
+        y: null == y
+            ? _value.y
+            : y // ignore: cast_nullable_to_non_nullable
+                  as double,
+        itemId: null == itemId
+            ? _value.itemId
+            : itemId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemName: null == itemName
+            ? _value.itemName
+            : itemName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FloorPlanMarkerImpl implements _FloorPlanMarker {
+  const _$FloorPlanMarkerImpl({
+    required this.id,
+    required this.x,
+    required this.y,
+    required this.itemId,
+    required this.itemName,
+  });
+
+  factory _$FloorPlanMarkerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FloorPlanMarkerImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final double x;
+  @override
+  final double y;
+  @override
+  final String itemId;
+  @override
+  final String itemName;
+
+  @override
+  String toString() {
+    return 'FloorPlanMarker(id: $id, x: $x, y: $y, itemId: $itemId, itemName: $itemName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FloorPlanMarkerImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.x, x) || other.x == x) &&
+            (identical(other.y, y) || other.y == y) &&
+            (identical(other.itemId, itemId) || other.itemId == itemId) &&
+            (identical(other.itemName, itemName) ||
+                other.itemName == itemName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, x, y, itemId, itemName);
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FloorPlanMarkerImplCopyWith<_$FloorPlanMarkerImpl> get copyWith =>
+      __$$FloorPlanMarkerImplCopyWithImpl<_$FloorPlanMarkerImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FloorPlanMarkerImplToJson(this);
+  }
+}
+
+abstract class _FloorPlanMarker implements FloorPlanMarker {
+  const factory _FloorPlanMarker({
+    required final String id,
+    required final double x,
+    required final double y,
+    required final String itemId,
+    required final String itemName,
+  }) = _$FloorPlanMarkerImpl;
+
+  factory _FloorPlanMarker.fromJson(Map<String, dynamic> json) =
+      _$FloorPlanMarkerImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  double get x;
+  @override
+  double get y;
+  @override
+  String get itemId;
+  @override
+  String get itemName;
+
+  /// Create a copy of FloorPlanMarker
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FloorPlanMarkerImplCopyWith<_$FloorPlanMarkerImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FloorPlan _$FloorPlanFromJson(Map<String, dynamic> json) {
+  return _FloorPlan.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FloorPlan {
+  String get id => throw _privateConstructorUsedError;
+  String get locationId => throw _privateConstructorUsedError;
+  String get imageUrl => throw _privateConstructorUsedError;
+  List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
+
+  /// Serializes this FloorPlan to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FloorPlanCopyWith<FloorPlan> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FloorPlanCopyWith<$Res> {
+  factory $FloorPlanCopyWith(FloorPlan value, $Res Function(FloorPlan) then) =
+      _$FloorPlanCopyWithImpl<$Res, FloorPlan>;
+  @useResult
+  $Res call({
+    String id,
+    String locationId,
+    String imageUrl,
+    List<FloorPlanMarker> markers,
+  });
+}
+
+/// @nodoc
+class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
+    implements $FloorPlanCopyWith<$Res> {
+  _$FloorPlanCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? locationId = null,
+    Object? imageUrl = null,
+    Object? markers = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationId: null == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageUrl: null == imageUrl
+                ? _value.imageUrl
+                : imageUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            markers: null == markers
+                ? _value.markers
+                : markers // ignore: cast_nullable_to_non_nullable
+                      as List<FloorPlanMarker>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FloorPlanImplCopyWith<$Res>
+    implements $FloorPlanCopyWith<$Res> {
+  factory _$$FloorPlanImplCopyWith(
+    _$FloorPlanImpl value,
+    $Res Function(_$FloorPlanImpl) then,
+  ) = __$$FloorPlanImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String locationId,
+    String imageUrl,
+    List<FloorPlanMarker> markers,
+  });
+}
+
+/// @nodoc
+class __$$FloorPlanImplCopyWithImpl<$Res>
+    extends _$FloorPlanCopyWithImpl<$Res, _$FloorPlanImpl>
+    implements _$$FloorPlanImplCopyWith<$Res> {
+  __$$FloorPlanImplCopyWithImpl(
+    _$FloorPlanImpl _value,
+    $Res Function(_$FloorPlanImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? locationId = null,
+    Object? imageUrl = null,
+    Object? markers = null,
+  }) {
+    return _then(
+      _$FloorPlanImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationId: null == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageUrl: null == imageUrl
+            ? _value.imageUrl
+            : imageUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        markers: null == markers
+            ? _value._markers
+            : markers // ignore: cast_nullable_to_non_nullable
+                  as List<FloorPlanMarker>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FloorPlanImpl implements _FloorPlan {
+  const _$FloorPlanImpl({
+    required this.id,
+    required this.locationId,
+    required this.imageUrl,
+    final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
+  }) : _markers = markers;
+
+  factory _$FloorPlanImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FloorPlanImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String locationId;
+  @override
+  final String imageUrl;
+  final List<FloorPlanMarker> _markers;
+  @override
+  @JsonKey()
+  List<FloorPlanMarker> get markers {
+    if (_markers is EqualUnmodifiableListView) return _markers;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_markers);
+  }
+
+  @override
+  String toString() {
+    return 'FloorPlan(id: $id, locationId: $locationId, imageUrl: $imageUrl, markers: $markers)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FloorPlanImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl) &&
+            const DeepCollectionEquality().equals(other._markers, _markers));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    locationId,
+    imageUrl,
+    const DeepCollectionEquality().hash(_markers),
+  );
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FloorPlanImplCopyWith<_$FloorPlanImpl> get copyWith =>
+      __$$FloorPlanImplCopyWithImpl<_$FloorPlanImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FloorPlanImplToJson(this);
+  }
+}
+
+abstract class _FloorPlan implements FloorPlan {
+  const factory _FloorPlan({
+    required final String id,
+    required final String locationId,
+    required final String imageUrl,
+    final List<FloorPlanMarker> markers,
+  }) = _$FloorPlanImpl;
+
+  factory _FloorPlan.fromJson(Map<String, dynamic> json) =
+      _$FloorPlanImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get locationId;
+  @override
+  String get imageUrl;
+  @override
+  List<FloorPlanMarker> get markers;
+
+  /// Create a copy of FloorPlan
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FloorPlanImplCopyWith<_$FloorPlanImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
