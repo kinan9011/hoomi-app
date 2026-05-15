@@ -13,6 +13,7 @@ class MaintenanceState {
     required this.status,
     required this.entries,
     required this.isSubmitting,
+    required this.isLoadingMore,
     required this.currentPage,
     required this.hasMore,
     this.error,
@@ -24,6 +25,7 @@ class MaintenanceState {
         status = MaintenanceLoadStatus.initial,
         entries = const <MaintenanceEntrySummary>[],
         isSubmitting = false,
+        isLoadingMore = false,
         currentPage = 1,
         hasMore = true,
         error = null,
@@ -33,6 +35,7 @@ class MaintenanceState {
   final MaintenanceLoadStatus status;
   final List<MaintenanceEntrySummary> entries;
   final bool isSubmitting;
+  final bool isLoadingMore;
   final int currentPage;
   final bool hasMore;
   final Object? error;
@@ -43,6 +46,7 @@ class MaintenanceState {
     MaintenanceLoadStatus? status,
     List<MaintenanceEntrySummary>? entries,
     bool? isSubmitting,
+    bool? isLoadingMore,
     int? currentPage,
     bool? hasMore,
     Object? error,
@@ -55,6 +59,7 @@ class MaintenanceState {
       status: status ?? this.status,
       entries: entries ?? this.entries,
       isSubmitting: isSubmitting ?? this.isSubmitting,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       error: clearError ? null : (error ?? this.error),
@@ -108,10 +113,12 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
   }
 
   Future<void> loadMore() async {
-    if (!state.hasMore || state.status == MaintenanceLoadStatus.loading) {
+    if (!state.hasMore ||
+        state.status == MaintenanceLoadStatus.loading ||
+        state.isLoadingMore) {
       return;
     }
-    state = state.copyWith(isSubmitting: true);
+    state = state.copyWith(isLoadingMore: true);
 
     try {
       final nextPage = state.currentPage + 1;
@@ -125,10 +132,10 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         entries: allEntries,
         currentPage: nextPage,
         hasMore: page.total > allEntries.length,
-        isSubmitting: false,
+        isLoadingMore: false,
       );
     } catch (error) {
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      state = state.copyWith(isLoadingMore: false, mutationError: error);
     }
   }
 
@@ -147,7 +154,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.markComplete(entry.id);
+      await _repository.markComplete(entry.id, name: entry.name);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -169,6 +176,8 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
 
   void refresh() {
     state = state.copyWith(
+      entries: const [],
+      status: MaintenanceLoadStatus.loading,
       currentPage: 1,
       hasMore: true,
       clearError: true,

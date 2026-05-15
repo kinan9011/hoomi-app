@@ -28,11 +28,17 @@ class MaintenanceRepository {
     return MaintenancePage.fromJson(response.data ?? const {});
   }
 
-  Future<MaintenanceEntrySummary> markComplete(String entryId) async {
+  Future<MaintenanceEntrySummary> markComplete(
+    String entryId, {
+    required String name,
+  }) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         '/api/v1/maintenance/$entryId',
-        data: {'completedDate': DateTime.now().toIso8601String()},
+        data: {
+          'name': name,
+          'completedDate': DateTime.now().toUtc().toIso8601String(),
+        },
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
