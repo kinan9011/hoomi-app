@@ -427,6 +427,19 @@ Plans:
 
 **Depends on:** Phase 5
 
+**Plans:** 3 plans
+
+**Wave 1**
+- [ ] 15-01-PLAN.md — Data layer: importItems, exportItems, getItemByAssetId repo methods; ItemsViewMode enum + viewMode state field; SharedPreferences persistence; 17 ARB keys
+
+**Wave 2** *(blocked on Wave 1)*
+- [ ] 15-02-PLAN.md — New widgets: ItemsTableView (DataTable), ItemsSearchTipsSheet, extended ItemsSearchField (onInfoTap + onSubmitted)
+
+**Wave 3** *(blocked on Waves 1 and 2)*
+- [ ] 15-03-PLAN.md — Screen wiring: AppBar overflow menu, _ItemsHeader view toggle, grid/table conditional, import/export flows, asset ID handler, tips sheet
+
+**Requirements:** ITEM-02, ITEM-04
+
 ---
 
 ## Wave B — New Standalone Pages (Phases 16–19)
