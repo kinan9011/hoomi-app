@@ -37,12 +37,14 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
   bool _isRenaming = false;
   late TextEditingController _nameController;
   late FocusNode _focusNode;
+  late FocusNode _keyboardListenerFocusNode;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.draft.name);
     _focusNode = FocusNode();
+    _keyboardListenerFocusNode = FocusNode();
   }
 
   @override
@@ -57,6 +59,7 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
   void dispose() {
     _nameController.dispose();
     _focusNode.dispose();
+    _keyboardListenerFocusNode.dispose();
     super.dispose();
   }
 
@@ -125,7 +128,7 @@ class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
                 children: [
                   if (_isRenaming)
                     KeyboardListener(
-                      focusNode: FocusNode(),
+                      focusNode: _keyboardListenerFocusNode,
                       onKeyEvent: (event) {
                         if (event is KeyDownEvent &&
                             event.logicalKey == LogicalKeyboardKey.escape) {

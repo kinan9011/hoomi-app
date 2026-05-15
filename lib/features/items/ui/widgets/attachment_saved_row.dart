@@ -29,12 +29,14 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
   bool _isRenaming = false;
   late TextEditingController _nameController;
   late FocusNode _focusNode;
+  late FocusNode _keyboardListenerFocusNode;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.attachment.title);
     _focusNode = FocusNode();
+    _keyboardListenerFocusNode = FocusNode();
   }
 
   @override
@@ -49,6 +51,7 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
   void dispose() {
     _nameController.dispose();
     _focusNode.dispose();
+    _keyboardListenerFocusNode.dispose();
     super.dispose();
   }
 
@@ -149,7 +152,7 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
                   children: [
                     if (_isRenaming)
                       KeyboardListener(
-                        focusNode: FocusNode(),
+                        focusNode: _keyboardListenerFocusNode,
                         onKeyEvent: (event) {
                           if (event is KeyDownEvent &&
                               event.logicalKey ==
