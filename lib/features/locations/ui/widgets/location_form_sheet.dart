@@ -84,7 +84,7 @@ class _LocationFormSheetState extends ConsumerState<LocationFormSheet> {
               controller: _descriptionController,
               decoration: const InputDecoration(labelText: 'Description'),
               minLines: 2,
-              maxLines: 3,
+              maxLines: 4,
             ),
             const SizedBox(height: HoomiSpacing.md),
             LocationParentPicker(

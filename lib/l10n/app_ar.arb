@@ -934,5 +934,19 @@
   "maintenanceMarkedCompleteSnackbar": "تم وضع علامة مكتمل",
   "maintenanceDeletedSnackbar": "تم حذف الإدخال",
   "maintenanceDeleteErrorSnackbar": "تعذّر حذف الإدخال. حاول مرة أخرى.",
-  "maintenanceMarkCompleteErrorSnackbar": "تعذّر وضع علامة مكتمل. حاول مرة أخرى."
+  "maintenanceMarkCompleteErrorSnackbar": "تعذّر وضع علامة مكتمل. حاول مرة أخرى.",
+
+  "locationsMoreOptions": "المزيد من الخيارات",
+  "locationsExpandAll": "توسيع الكل",
+  "locationsCollapseAll": "طي الكل",
+  "locationsShowItems": "إظهار العناصر",
+  "locationsFloorPlan": "مخطط الطابق",
+  "locationsFloorPlanTitle": "{locationName} — مخطط الطابق",
+  "@locationsFloorPlanTitle": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  }
 }
