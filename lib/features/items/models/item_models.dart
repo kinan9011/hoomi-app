@@ -740,6 +740,73 @@ class TemplateCreateRequest with _$TemplateCreateRequest {
       _$TemplateCreateRequestFromJson(json);
 }
 
+// Phase 18: Templates
+
+@freezed
+class ItemTemplateSummary with _$ItemTemplateSummary {
+  const factory ItemTemplateSummary({
+    required String id,
+    required String name,
+    String? description,
+    int? itemCount,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _ItemTemplateSummary;
+
+  factory ItemTemplateSummary.fromJson(Map<String, dynamic> json) =>
+      _$ItemTemplateSummaryFromJson(json);
+}
+
+@freezed
+class ItemTemplateOut with _$ItemTemplateOut {
+  const factory ItemTemplateOut({
+    required String id,
+    required String name,
+    String? description,
+    int? itemCount,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _ItemTemplateOut;
+
+  factory ItemTemplateOut.fromJson(Map<String, dynamic> json) =>
+      _$ItemTemplateOutFromJson(json);
+}
+
+@freezed
+class TemplatesPage with _$TemplatesPage {
+  const factory TemplatesPage({
+    @Default(<ItemTemplateSummary>[]) List<ItemTemplateSummary> items,
+    @Default(0) int total,
+    @Default(1) int page,
+    @Default(25) int pageSize,
+  }) = _TemplatesPage;
+
+  factory TemplatesPage.fromJson(Map<String, dynamic> json) =>
+      _$TemplatesPageFromJson(json);
+}
+
+@freezed
+class TemplateCreateBody with _$TemplateCreateBody {
+  const factory TemplateCreateBody({
+    required String name,
+    @JsonKey(includeIfNull: false) String? description,
+  }) = _TemplateCreateBody;
+
+  factory TemplateCreateBody.fromJson(Map<String, dynamic> json) =>
+      _$TemplateCreateBodyFromJson(json);
+}
+
+@freezed
+class TemplateUpdateBody with _$TemplateUpdateBody {
+  const factory TemplateUpdateBody({
+    required String name,
+    @JsonKey(includeIfNull: false) String? description,
+  }) = _TemplateUpdateBody;
+
+  factory TemplateUpdateBody.fromJson(Map<String, dynamic> json) =>
+      _$TemplateUpdateBodyFromJson(json);
+}
+
 // Phase 14: OCR
 
 @freezed

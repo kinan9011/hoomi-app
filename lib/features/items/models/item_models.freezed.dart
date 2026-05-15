@@ -10012,6 +10012,1158 @@ abstract class _TemplateCreateRequest implements TemplateCreateRequest {
   get copyWith => throw _privateConstructorUsedError;
 }
 
+ItemTemplateSummary _$ItemTemplateSummaryFromJson(Map<String, dynamic> json) {
+  return _ItemTemplateSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemTemplateSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  int? get itemCount => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemTemplateSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemTemplateSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemTemplateSummaryCopyWith<ItemTemplateSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemTemplateSummaryCopyWith<$Res> {
+  factory $ItemTemplateSummaryCopyWith(
+    ItemTemplateSummary value,
+    $Res Function(ItemTemplateSummary) then,
+  ) = _$ItemTemplateSummaryCopyWithImpl<$Res, ItemTemplateSummary>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    int? itemCount,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$ItemTemplateSummaryCopyWithImpl<$Res, $Val extends ItemTemplateSummary>
+    implements $ItemTemplateSummaryCopyWith<$Res> {
+  _$ItemTemplateSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemTemplateSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? itemCount = freezed,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            itemCount: freezed == itemCount
+                ? _value.itemCount
+                : itemCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemTemplateSummaryImplCopyWith<$Res>
+    implements $ItemTemplateSummaryCopyWith<$Res> {
+  factory _$$ItemTemplateSummaryImplCopyWith(
+    _$ItemTemplateSummaryImpl value,
+    $Res Function(_$ItemTemplateSummaryImpl) then,
+  ) = __$$ItemTemplateSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    int? itemCount,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$ItemTemplateSummaryImplCopyWithImpl<$Res>
+    extends _$ItemTemplateSummaryCopyWithImpl<$Res, _$ItemTemplateSummaryImpl>
+    implements _$$ItemTemplateSummaryImplCopyWith<$Res> {
+  __$$ItemTemplateSummaryImplCopyWithImpl(
+    _$ItemTemplateSummaryImpl _value,
+    $Res Function(_$ItemTemplateSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemTemplateSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? itemCount = freezed,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _$ItemTemplateSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        itemCount: freezed == itemCount
+            ? _value.itemCount
+            : itemCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemTemplateSummaryImpl implements _ItemTemplateSummary {
+  const _$ItemTemplateSummaryImpl({
+    required this.id,
+    required this.name,
+    this.description,
+    this.itemCount,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory _$ItemTemplateSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemTemplateSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  final int? itemCount;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+
+  @override
+  String toString() {
+    return 'ItemTemplateSummary(id: $id, name: $name, description: $description, itemCount: $itemCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemTemplateSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.itemCount, itemCount) ||
+                other.itemCount == itemCount) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    description,
+    itemCount,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of ItemTemplateSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemTemplateSummaryImplCopyWith<_$ItemTemplateSummaryImpl> get copyWith =>
+      __$$ItemTemplateSummaryImplCopyWithImpl<_$ItemTemplateSummaryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemTemplateSummaryImplToJson(this);
+  }
+}
+
+abstract class _ItemTemplateSummary implements ItemTemplateSummary {
+  const factory _ItemTemplateSummary({
+    required final String id,
+    required final String name,
+    final String? description,
+    final int? itemCount,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+  }) = _$ItemTemplateSummaryImpl;
+
+  factory _ItemTemplateSummary.fromJson(Map<String, dynamic> json) =
+      _$ItemTemplateSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  int? get itemCount;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+
+  /// Create a copy of ItemTemplateSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemTemplateSummaryImplCopyWith<_$ItemTemplateSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemTemplateOut _$ItemTemplateOutFromJson(Map<String, dynamic> json) {
+  return _ItemTemplateOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemTemplateOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  int? get itemCount => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemTemplateOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemTemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemTemplateOutCopyWith<ItemTemplateOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemTemplateOutCopyWith<$Res> {
+  factory $ItemTemplateOutCopyWith(
+    ItemTemplateOut value,
+    $Res Function(ItemTemplateOut) then,
+  ) = _$ItemTemplateOutCopyWithImpl<$Res, ItemTemplateOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    int? itemCount,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$ItemTemplateOutCopyWithImpl<$Res, $Val extends ItemTemplateOut>
+    implements $ItemTemplateOutCopyWith<$Res> {
+  _$ItemTemplateOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemTemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? itemCount = freezed,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            itemCount: freezed == itemCount
+                ? _value.itemCount
+                : itemCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemTemplateOutImplCopyWith<$Res>
+    implements $ItemTemplateOutCopyWith<$Res> {
+  factory _$$ItemTemplateOutImplCopyWith(
+    _$ItemTemplateOutImpl value,
+    $Res Function(_$ItemTemplateOutImpl) then,
+  ) = __$$ItemTemplateOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    int? itemCount,
+    DateTime createdAt,
+    DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$ItemTemplateOutImplCopyWithImpl<$Res>
+    extends _$ItemTemplateOutCopyWithImpl<$Res, _$ItemTemplateOutImpl>
+    implements _$$ItemTemplateOutImplCopyWith<$Res> {
+  __$$ItemTemplateOutImplCopyWithImpl(
+    _$ItemTemplateOutImpl _value,
+    $Res Function(_$ItemTemplateOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemTemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? itemCount = freezed,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _$ItemTemplateOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        itemCount: freezed == itemCount
+            ? _value.itemCount
+            : itemCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemTemplateOutImpl implements _ItemTemplateOut {
+  const _$ItemTemplateOutImpl({
+    required this.id,
+    required this.name,
+    this.description,
+    this.itemCount,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory _$ItemTemplateOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemTemplateOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  final int? itemCount;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime updatedAt;
+
+  @override
+  String toString() {
+    return 'ItemTemplateOut(id: $id, name: $name, description: $description, itemCount: $itemCount, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemTemplateOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.itemCount, itemCount) ||
+                other.itemCount == itemCount) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    description,
+    itemCount,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of ItemTemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemTemplateOutImplCopyWith<_$ItemTemplateOutImpl> get copyWith =>
+      __$$ItemTemplateOutImplCopyWithImpl<_$ItemTemplateOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemTemplateOutImplToJson(this);
+  }
+}
+
+abstract class _ItemTemplateOut implements ItemTemplateOut {
+  const factory _ItemTemplateOut({
+    required final String id,
+    required final String name,
+    final String? description,
+    final int? itemCount,
+    required final DateTime createdAt,
+    required final DateTime updatedAt,
+  }) = _$ItemTemplateOutImpl;
+
+  factory _ItemTemplateOut.fromJson(Map<String, dynamic> json) =
+      _$ItemTemplateOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  int? get itemCount;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime get updatedAt;
+
+  /// Create a copy of ItemTemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemTemplateOutImplCopyWith<_$ItemTemplateOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TemplatesPage _$TemplatesPageFromJson(Map<String, dynamic> json) {
+  return _TemplatesPage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplatesPage {
+  List<ItemTemplateSummary> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplatesPage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplatesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplatesPageCopyWith<TemplatesPage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplatesPageCopyWith<$Res> {
+  factory $TemplatesPageCopyWith(
+    TemplatesPage value,
+    $Res Function(TemplatesPage) then,
+  ) = _$TemplatesPageCopyWithImpl<$Res, TemplatesPage>;
+  @useResult
+  $Res call({
+    List<ItemTemplateSummary> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class _$TemplatesPageCopyWithImpl<$Res, $Val extends TemplatesPage>
+    implements $TemplatesPageCopyWith<$Res> {
+  _$TemplatesPageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplatesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ItemTemplateSummary>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplatesPageImplCopyWith<$Res>
+    implements $TemplatesPageCopyWith<$Res> {
+  factory _$$TemplatesPageImplCopyWith(
+    _$TemplatesPageImpl value,
+    $Res Function(_$TemplatesPageImpl) then,
+  ) = __$$TemplatesPageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<ItemTemplateSummary> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class __$$TemplatesPageImplCopyWithImpl<$Res>
+    extends _$TemplatesPageCopyWithImpl<$Res, _$TemplatesPageImpl>
+    implements _$$TemplatesPageImplCopyWith<$Res> {
+  __$$TemplatesPageImplCopyWithImpl(
+    _$TemplatesPageImpl _value,
+    $Res Function(_$TemplatesPageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplatesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _$TemplatesPageImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ItemTemplateSummary>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplatesPageImpl implements _TemplatesPage {
+  const _$TemplatesPageImpl({
+    final List<ItemTemplateSummary> items = const <ItemTemplateSummary>[],
+    this.total = 0,
+    this.page = 1,
+    this.pageSize = 25,
+  }) : _items = items;
+
+  factory _$TemplatesPageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplatesPageImplFromJson(json);
+
+  final List<ItemTemplateSummary> _items;
+  @override
+  @JsonKey()
+  List<ItemTemplateSummary> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  @JsonKey()
+  final int total;
+  @override
+  @JsonKey()
+  final int page;
+  @override
+  @JsonKey()
+  final int pageSize;
+
+  @override
+  String toString() {
+    return 'TemplatesPage(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplatesPageImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of TemplatesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplatesPageImplCopyWith<_$TemplatesPageImpl> get copyWith =>
+      __$$TemplatesPageImplCopyWithImpl<_$TemplatesPageImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplatesPageImplToJson(this);
+  }
+}
+
+abstract class _TemplatesPage implements TemplatesPage {
+  const factory _TemplatesPage({
+    final List<ItemTemplateSummary> items,
+    final int total,
+    final int page,
+    final int pageSize,
+  }) = _$TemplatesPageImpl;
+
+  factory _TemplatesPage.fromJson(Map<String, dynamic> json) =
+      _$TemplatesPageImpl.fromJson;
+
+  @override
+  List<ItemTemplateSummary> get items;
+  @override
+  int get total;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+
+  /// Create a copy of TemplatesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplatesPageImplCopyWith<_$TemplatesPageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TemplateCreateBody _$TemplateCreateBodyFromJson(Map<String, dynamic> json) {
+  return _TemplateCreateBody.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateCreateBody {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get description => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateCreateBody to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateCreateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateCreateBodyCopyWith<TemplateCreateBody> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateCreateBodyCopyWith<$Res> {
+  factory $TemplateCreateBodyCopyWith(
+    TemplateCreateBody value,
+    $Res Function(TemplateCreateBody) then,
+  ) = _$TemplateCreateBodyCopyWithImpl<$Res, TemplateCreateBody>;
+  @useResult
+  $Res call({String name, @JsonKey(includeIfNull: false) String? description});
+}
+
+/// @nodoc
+class _$TemplateCreateBodyCopyWithImpl<$Res, $Val extends TemplateCreateBody>
+    implements $TemplateCreateBodyCopyWith<$Res> {
+  _$TemplateCreateBodyCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateCreateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = freezed}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateCreateBodyImplCopyWith<$Res>
+    implements $TemplateCreateBodyCopyWith<$Res> {
+  factory _$$TemplateCreateBodyImplCopyWith(
+    _$TemplateCreateBodyImpl value,
+    $Res Function(_$TemplateCreateBodyImpl) then,
+  ) = __$$TemplateCreateBodyImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name, @JsonKey(includeIfNull: false) String? description});
+}
+
+/// @nodoc
+class __$$TemplateCreateBodyImplCopyWithImpl<$Res>
+    extends _$TemplateCreateBodyCopyWithImpl<$Res, _$TemplateCreateBodyImpl>
+    implements _$$TemplateCreateBodyImplCopyWith<$Res> {
+  __$$TemplateCreateBodyImplCopyWithImpl(
+    _$TemplateCreateBodyImpl _value,
+    $Res Function(_$TemplateCreateBodyImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateCreateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = freezed}) {
+    return _then(
+      _$TemplateCreateBodyImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateCreateBodyImpl implements _TemplateCreateBody {
+  const _$TemplateCreateBodyImpl({
+    required this.name,
+    @JsonKey(includeIfNull: false) this.description,
+  });
+
+  factory _$TemplateCreateBodyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateCreateBodyImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? description;
+
+  @override
+  String toString() {
+    return 'TemplateCreateBody(name: $name, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateCreateBodyImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, description);
+
+  /// Create a copy of TemplateCreateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateCreateBodyImplCopyWith<_$TemplateCreateBodyImpl> get copyWith =>
+      __$$TemplateCreateBodyImplCopyWithImpl<_$TemplateCreateBodyImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateCreateBodyImplToJson(this);
+  }
+}
+
+abstract class _TemplateCreateBody implements TemplateCreateBody {
+  const factory _TemplateCreateBody({
+    required final String name,
+    @JsonKey(includeIfNull: false) final String? description,
+  }) = _$TemplateCreateBodyImpl;
+
+  factory _TemplateCreateBody.fromJson(Map<String, dynamic> json) =
+      _$TemplateCreateBodyImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get description;
+
+  /// Create a copy of TemplateCreateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateCreateBodyImplCopyWith<_$TemplateCreateBodyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TemplateUpdateBody _$TemplateUpdateBodyFromJson(Map<String, dynamic> json) {
+  return _TemplateUpdateBody.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateUpdateBody {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get description => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateUpdateBody to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateUpdateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateUpdateBodyCopyWith<TemplateUpdateBody> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateUpdateBodyCopyWith<$Res> {
+  factory $TemplateUpdateBodyCopyWith(
+    TemplateUpdateBody value,
+    $Res Function(TemplateUpdateBody) then,
+  ) = _$TemplateUpdateBodyCopyWithImpl<$Res, TemplateUpdateBody>;
+  @useResult
+  $Res call({String name, @JsonKey(includeIfNull: false) String? description});
+}
+
+/// @nodoc
+class _$TemplateUpdateBodyCopyWithImpl<$Res, $Val extends TemplateUpdateBody>
+    implements $TemplateUpdateBodyCopyWith<$Res> {
+  _$TemplateUpdateBodyCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateUpdateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = freezed}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateUpdateBodyImplCopyWith<$Res>
+    implements $TemplateUpdateBodyCopyWith<$Res> {
+  factory _$$TemplateUpdateBodyImplCopyWith(
+    _$TemplateUpdateBodyImpl value,
+    $Res Function(_$TemplateUpdateBodyImpl) then,
+  ) = __$$TemplateUpdateBodyImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name, @JsonKey(includeIfNull: false) String? description});
+}
+
+/// @nodoc
+class __$$TemplateUpdateBodyImplCopyWithImpl<$Res>
+    extends _$TemplateUpdateBodyCopyWithImpl<$Res, _$TemplateUpdateBodyImpl>
+    implements _$$TemplateUpdateBodyImplCopyWith<$Res> {
+  __$$TemplateUpdateBodyImplCopyWithImpl(
+    _$TemplateUpdateBodyImpl _value,
+    $Res Function(_$TemplateUpdateBodyImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateUpdateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = freezed}) {
+    return _then(
+      _$TemplateUpdateBodyImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateUpdateBodyImpl implements _TemplateUpdateBody {
+  const _$TemplateUpdateBodyImpl({
+    required this.name,
+    @JsonKey(includeIfNull: false) this.description,
+  });
+
+  factory _$TemplateUpdateBodyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateUpdateBodyImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? description;
+
+  @override
+  String toString() {
+    return 'TemplateUpdateBody(name: $name, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateUpdateBodyImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, description);
+
+  /// Create a copy of TemplateUpdateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateUpdateBodyImplCopyWith<_$TemplateUpdateBodyImpl> get copyWith =>
+      __$$TemplateUpdateBodyImplCopyWithImpl<_$TemplateUpdateBodyImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateUpdateBodyImplToJson(this);
+  }
+}
+
+abstract class _TemplateUpdateBody implements TemplateUpdateBody {
+  const factory _TemplateUpdateBody({
+    required final String name,
+    @JsonKey(includeIfNull: false) final String? description,
+  }) = _$TemplateUpdateBodyImpl;
+
+  factory _TemplateUpdateBody.fromJson(Map<String, dynamic> json) =
+      _$TemplateUpdateBodyImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get description;
+
+  /// Create a copy of TemplateUpdateBody
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateUpdateBodyImplCopyWith<_$TemplateUpdateBodyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 OcrReceiptResult _$OcrReceiptResultFromJson(Map<String, dynamic> json) {
   return _OcrReceiptResult.fromJson(json);
 }

@@ -756,6 +756,100 @@ Map<String, dynamic> _$$TemplateCreateRequestImplToJson(
   _$TemplateCreateRequestImpl instance,
 ) => <String, dynamic>{'itemId': instance.itemId};
 
+_$ItemTemplateSummaryImpl _$$ItemTemplateSummaryImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemTemplateSummaryImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  itemCount: (json['itemCount'] as num?)?.toInt(),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$$ItemTemplateSummaryImplToJson(
+  _$ItemTemplateSummaryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'itemCount': instance.itemCount,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+_$ItemTemplateOutImpl _$$ItemTemplateOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ItemTemplateOutImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  itemCount: (json['itemCount'] as num?)?.toInt(),
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$$ItemTemplateOutImplToJson(
+  _$ItemTemplateOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'itemCount': instance.itemCount,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
+
+_$TemplatesPageImpl _$$TemplatesPageImplFromJson(Map<String, dynamic> json) =>
+    _$TemplatesPageImpl(
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (e) => ItemTemplateSummary.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          const <ItemTemplateSummary>[],
+      total: (json['total'] as num?)?.toInt() ?? 0,
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      pageSize: (json['pageSize'] as num?)?.toInt() ?? 25,
+    );
+
+Map<String, dynamic> _$$TemplatesPageImplToJson(_$TemplatesPageImpl instance) =>
+    <String, dynamic>{
+      'items': instance.items,
+      'total': instance.total,
+      'page': instance.page,
+      'pageSize': instance.pageSize,
+    };
+
+_$TemplateCreateBodyImpl _$$TemplateCreateBodyImplFromJson(
+  Map<String, dynamic> json,
+) => _$TemplateCreateBodyImpl(
+  name: json['name'] as String,
+  description: json['description'] as String?,
+);
+
+Map<String, dynamic> _$$TemplateCreateBodyImplToJson(
+  _$TemplateCreateBodyImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  if (instance.description case final value?) 'description': value,
+};
+
+_$TemplateUpdateBodyImpl _$$TemplateUpdateBodyImplFromJson(
+  Map<String, dynamic> json,
+) => _$TemplateUpdateBodyImpl(
+  name: json['name'] as String,
+  description: json['description'] as String?,
+);
+
+Map<String, dynamic> _$$TemplateUpdateBodyImplToJson(
+  _$TemplateUpdateBodyImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  if (instance.description case final value?) 'description': value,
+};
+
 _$OcrReceiptResultImpl _$$OcrReceiptResultImplFromJson(
   Map<String, dynamic> json,
 ) => _$OcrReceiptResultImpl(
