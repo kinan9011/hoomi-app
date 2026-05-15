@@ -1,0 +1,237 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../items/models/item_models.dart';
+import 'templates_repository.dart';
+
+enum TemplatesLoadStatus { initial, loading, loaded, failure }
+
+class TemplatesState {
+  const TemplatesState({
+    required this.status,
+    required this.templates,
+    required this.isSubmitting,
+    required this.isLoadingMore,
+    required this.currentPage,
+    required this.hasMore,
+    this.error,
+    this.mutationError,
+    this.appendError,
+  });
+
+  const TemplatesState.initial()
+      : status = TemplatesLoadStatus.initial,
+        templates = const <ItemTemplateSummary>[],
+        isSubmitting = false,
+        isLoadingMore = false,
+        currentPage = 1,
+        hasMore = true,
+        error = null,
+        mutationError = null,
+        appendError = null;
+
+  final TemplatesLoadStatus status;
+  final List<ItemTemplateSummary> templates;
+  final bool isSubmitting;
+  final bool isLoadingMore;
+  final int currentPage;
+  final bool hasMore;
+
+  /// Initial load failure — shown by ErrorView on the screen.
+  final Object? error;
+
+  /// Create / update / delete / duplicate / createItem failure — shown via
+  /// ref.listenManual snackbar in widget initState (not in build, to avoid
+  /// duplicate snackbars on rebuild).
+  final Object? mutationError;
+
+  /// loadMore (pagination) failure — separate from [mutationError]; passed to
+  /// ItemsPaginationFooter as [appendError]. Prevents footer from showing while
+  /// a mutation is in progress.
+  final Object? appendError;
+
+  TemplatesState copyWith({
+    TemplatesLoadStatus? status,
+    List<ItemTemplateSummary>? templates,
+    bool? isSubmitting,
+    bool? isLoadingMore,
+    int? currentPage,
+    bool? hasMore,
+    Object? error,
+    bool clearError = false,
+    Object? mutationError,
+    bool clearMutationError = false,
+    Object? appendError,
+    bool clearAppendError = false,
+  }) {
+    return TemplatesState(
+      status: status ?? this.status,
+      templates: templates ?? this.templates,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      currentPage: currentPage ?? this.currentPage,
+      hasMore: hasMore ?? this.hasMore,
+      error: clearError ? null : (error ?? this.error),
+      mutationError:
+          clearMutationError ? null : (mutationError ?? this.mutationError),
+      appendError:
+          clearAppendError ? null : (appendError ?? this.appendError),
+    );
+  }
+}
+
+// CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
+final templatesControllerProvider =
+    StateNotifierProvider<TemplatesController, TemplatesState>(
+  (ref) => TemplatesController(
+    repository: ref.read(templatesRepositoryProvider),
+  ),
+);
+
+class TemplatesController extends StateNotifier<TemplatesState> {
+  TemplatesController({required TemplatesRepository repository})
+      : _repository = repository,
+        super(const TemplatesState.initial());
+
+  final TemplatesRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: state.templates.isEmpty
+          ? TemplatesLoadStatus.loading
+          : state.status,
+      clearError: true,
+    );
+
+    try {
+      final page = await _repository.fetchTemplates(
+        page: 1,
+        pageSize: 25,
+      );
+      state = state.copyWith(
+        status: TemplatesLoadStatus.loaded,
+        templates: page.items,
+        currentPage: 1,
+        hasMore: page.total > page.items.length,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        status: TemplatesLoadStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  Future<void> loadMore() async {
+    // T-18-03 mitigation: guard prevents request storm on rapid scroll.
+    if (!state.hasMore ||
+        state.status == TemplatesLoadStatus.loading ||
+        state.isLoadingMore) {
+      return;
+    }
+    state = state.copyWith(isLoadingMore: true, clearAppendError: true);
+
+    try {
+      final nextPage = state.currentPage + 1;
+      final page = await _repository.fetchTemplates(
+        page: nextPage,
+        pageSize: 25,
+      );
+      final allTemplates = [...state.templates, ...page.items];
+      state = state.copyWith(
+        templates: allTemplates,
+        currentPage: nextPage,
+        hasMore: page.total > allTemplates.length,
+        isLoadingMore: false,
+      );
+    } catch (error) {
+      // Pagination failures go to appendError, not mutationError.
+      state = state.copyWith(isLoadingMore: false, appendError: error);
+    }
+  }
+
+  void refresh() {
+    state = state.copyWith(
+      templates: const [],
+      status: TemplatesLoadStatus.loading,
+      currentPage: 1,
+      hasMore: true,
+      clearError: true,
+    );
+    load();
+  }
+
+  /// Returns [true] on success so TemplateFormSheet can dismiss the modal.
+  Future<bool> createTemplate(TemplateCreateBody body) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.createTemplate(body);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+      return true;
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+      return false;
+    }
+  }
+
+  /// Returns [true] on success so TemplateFormSheet can dismiss the modal.
+  Future<bool> updateTemplate(String id, TemplateUpdateBody body) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.updateTemplate(id, body);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+      return true;
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+      return false;
+    }
+  }
+
+  Future<void> deleteTemplate(String id) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.deleteTemplate(id);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  Future<void> duplicateTemplate(String id) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.duplicateTemplate(id);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  /// Returns the newly created [ItemSummary] on success (so the card can
+  /// navigate to item detail), or [null] on error (mutationError is set).
+  Future<ItemSummary?> createItemFromTemplate(
+    String id,
+    String? locationId,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      final item = await _repository.createItemFromTemplate(
+        id,
+        locationId: locationId,
+      );
+      state = state.copyWith(isSubmitting: false);
+      return item;
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+      return null;
+    }
+  }
+}
