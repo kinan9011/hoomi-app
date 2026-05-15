@@ -448,8 +448,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
 
   final ItemsRepository _repository;
 
-  // Undo support for deleted saved attachments
-  int? _deletedAttachmentIndex;
+  // Undo support for deleted saved attachments.
+  // Keyed by attachmentId so that sequential deletes each preserve the
+  // correct original index for their own undo (WR-05).
+  final Map<String, int> _deletedAttachmentIndices = {};
 
   Future<void> load() async {
     if (!state.isEditMode || state.args.itemId == null) {
@@ -671,20 +673,21 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     final index = list.indexWhere((a) => a.id == attachmentId);
     if (index < 0) return;
     // Capture index only after the network call succeeds so that a failed
-    // delete does not poison _deletedAttachmentIndex for a subsequent undo.
+    // delete does not poison the undo index for a subsequent undo.
     await _repository.deleteAttachment(itemId, attachmentId);
-    _deletedAttachmentIndex = index;
+    _deletedAttachmentIndices[attachmentId] = index;
     final updated = List<ItemAttachment>.from(list)..removeAt(index);
     state = state.copyWith(savedAttachments: updated);
   }
 
   /// Re-insert a previously deleted attachment at its original position (undo).
   void undoDeleteAttachment(String itemId, ItemAttachment deleted) {
-    final index = _deletedAttachmentIndex ?? state.savedAttachments.length;
+    final index =
+        _deletedAttachmentIndices[deleted.id] ?? state.savedAttachments.length;
+    _deletedAttachmentIndices.remove(deleted.id);
     final updated = List<ItemAttachment>.from(state.savedAttachments)
       ..insert(index.clamp(0, state.savedAttachments.length), deleted);
     state = state.copyWith(savedAttachments: updated);
-    _deletedAttachmentIndex = null;
   }
 
   /// ATT-05 / ATT-06: Call OCR on a receipt attachment. Auto-fills empty
