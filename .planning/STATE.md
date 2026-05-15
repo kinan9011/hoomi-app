@@ -74,7 +74,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 15 | Items List — Table View and Import/Export | Completed | 100% |
 | 16 | Maintenance — CRUD and Global Screen | Completed | 100% |
 | 17 | Locations — Enhancements and Floor Plans | Pending | 0% |
-| 18 | Templates Screen | Pending | 0% |
+| 18 | Templates Screen | In Progress | 50% (2/4 plans) |
 | 19 | Calendar Screen | Pending | 0% |
 | 20 | Analytics Screen | Pending | 0% |
 | 21 | Reports Screen | Pending | 0% |
@@ -124,8 +124,9 @@ Phase 15 completed 2026-05-15. 3 plans executed across 3 waves. ItemsTableView (
 
 ## Last Session
 
-- **Stopped at:** context exhaustion at 75% (2026-05-15)
+- **Stopped at:** Phase 18, Plan 18-02 complete (2026-05-15)
 - **Resume file:** None
+- **Completed:** 18-01 (data layer), 18-02 (TemplatesScreen + TemplateCard)
 
 ## Completed Phase 08
 
