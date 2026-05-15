@@ -365,6 +365,30 @@ Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
   'itemID': instance.itemID,
 };
 
+_$MaintenancePageImpl _$$MaintenancePageImplFromJson(
+  Map<String, dynamic> json,
+) => _$MaintenancePageImpl(
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) => MaintenanceEntrySummary.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const [],
+  total: (json['total'] as num?)?.toInt() ?? 0,
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  pageSize: (json['pageSize'] as num?)?.toInt() ?? 25,
+);
+
+Map<String, dynamic> _$$MaintenancePageImplToJson(
+  _$MaintenancePageImpl instance,
+) => <String, dynamic>{
+  'items': instance.items,
+  'total': instance.total,
+  'page': instance.page,
+  'pageSize': instance.pageSize,
+};
+
 _$ItemCreateRequestImpl _$$ItemCreateRequestImplFromJson(
   Map<String, dynamic> json,
 ) => _$ItemCreateRequestImpl(

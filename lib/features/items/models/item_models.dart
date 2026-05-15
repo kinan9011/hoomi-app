@@ -358,6 +358,19 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
 }
 
 @freezed
+class MaintenancePage with _$MaintenancePage {
+  const factory MaintenancePage({
+    @Default([]) List<MaintenanceEntrySummary> items,
+    @Default(0) int total,
+    @Default(1) int page,
+    @Default(25) int pageSize,
+  }) = _MaintenancePage;
+
+  factory MaintenancePage.fromJson(Map<String, dynamic> json) =>
+      _$MaintenancePageFromJson(json);
+}
+
+@freezed
 class ItemCreateRequest with _$ItemCreateRequest {
   const factory ItemCreateRequest({
     @JsonKey(includeIfNull: false) String? parentId,

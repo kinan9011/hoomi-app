@@ -2074,4 +2074,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemsTableColCondition => 'الحالة';
+
+  @override
+  String get maintenanceModule => 'الصيانة';
+
+  @override
+  String get maintenanceTabScheduled => 'مجدولة';
+
+  @override
+  String get maintenanceTabCompleted => 'مكتملة';
+
+  @override
+  String get maintenanceStatusScheduled => 'مجدولة';
+
+  @override
+  String get maintenanceEmptyScheduledTitle => 'لا يوجد صيانة مجدولة';
+
+  @override
+  String get maintenanceEmptyScheduledBody =>
+      'أضف مهام الصيانة من شاشة تفاصيل العنصر.';
+
+  @override
+  String get maintenanceEmptyCompletedTitle => 'لا توجد صيانة مكتملة';
+
+  @override
+  String get maintenanceEmptyCompletedBody => 'ستظهر الإدخالات المكتملة هنا.';
+
+  @override
+  String get maintenanceDeleteConfirmTitle => 'حذف إدخال الصيانة؟';
+
+  @override
+  String maintenanceDeleteConfirmBody(String name) {
+    return 'سيتم حذف \"$name\" نهائياً.';
+  }
+
+  @override
+  String get maintenanceDeleteConfirmCancel => 'الاحتفاظ بالإدخال';
+
+  @override
+  String get maintenanceMarkedCompleteSnackbar => 'تم وضع علامة مكتمل';
+
+  @override
+  String get maintenanceDeletedSnackbar => 'تم حذف الإدخال';
+
+  @override
+  String get maintenanceDeleteErrorSnackbar =>
+      'تعذّر حذف الإدخال. حاول مرة أخرى.';
+
+  @override
+  String get maintenanceMarkCompleteErrorSnackbar =>
+      'تعذّر وضع علامة مكتمل. حاول مرة أخرى.';
 }

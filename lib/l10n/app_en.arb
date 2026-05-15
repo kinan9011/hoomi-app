@@ -914,5 +914,28 @@
   "itemsTableColCondition": "Condition",
   "@itemsTableColCondition": {
     "description": "Table column header: item condition."
-  }
+  },
+
+  "maintenanceModule": "Maintenance",
+  "maintenanceTabScheduled": "Scheduled",
+  "maintenanceTabCompleted": "Completed",
+  "maintenanceStatusScheduled": "Scheduled",
+  "maintenanceEmptyScheduledTitle": "No scheduled maintenance",
+  "maintenanceEmptyScheduledBody": "Add maintenance tasks from an item's detail screen.",
+  "maintenanceEmptyCompletedTitle": "No completed maintenance",
+  "maintenanceEmptyCompletedBody": "Entries marked complete will appear here.",
+  "maintenanceDeleteConfirmTitle": "Delete maintenance entry?",
+  "maintenanceDeleteConfirmBody": "{name} will be permanently removed.",
+  "@maintenanceDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDeleteConfirmCancel": "Keep Entry",
+  "maintenanceMarkedCompleteSnackbar": "Marked as complete",
+  "maintenanceDeletedSnackbar": "Entry deleted",
+  "maintenanceDeleteErrorSnackbar": "Could not delete entry. Try again.",
+  "maintenanceMarkCompleteErrorSnackbar": "Could not mark complete. Try again."
 }

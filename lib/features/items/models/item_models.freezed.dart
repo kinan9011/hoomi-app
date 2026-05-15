@@ -4586,6 +4586,249 @@ abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
   get copyWith => throw _privateConstructorUsedError;
 }
 
+MaintenancePage _$MaintenancePageFromJson(Map<String, dynamic> json) {
+  return _MaintenancePage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MaintenancePage {
+  List<MaintenanceEntrySummary> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+
+  /// Serializes this MaintenancePage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MaintenancePage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MaintenancePageCopyWith<MaintenancePage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MaintenancePageCopyWith<$Res> {
+  factory $MaintenancePageCopyWith(
+    MaintenancePage value,
+    $Res Function(MaintenancePage) then,
+  ) = _$MaintenancePageCopyWithImpl<$Res, MaintenancePage>;
+  @useResult
+  $Res call({
+    List<MaintenanceEntrySummary> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class _$MaintenancePageCopyWithImpl<$Res, $Val extends MaintenancePage>
+    implements $MaintenancePageCopyWith<$Res> {
+  _$MaintenancePageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MaintenancePage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<MaintenanceEntrySummary>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MaintenancePageImplCopyWith<$Res>
+    implements $MaintenancePageCopyWith<$Res> {
+  factory _$$MaintenancePageImplCopyWith(
+    _$MaintenancePageImpl value,
+    $Res Function(_$MaintenancePageImpl) then,
+  ) = __$$MaintenancePageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<MaintenanceEntrySummary> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class __$$MaintenancePageImplCopyWithImpl<$Res>
+    extends _$MaintenancePageCopyWithImpl<$Res, _$MaintenancePageImpl>
+    implements _$$MaintenancePageImplCopyWith<$Res> {
+  __$$MaintenancePageImplCopyWithImpl(
+    _$MaintenancePageImpl _value,
+    $Res Function(_$MaintenancePageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MaintenancePage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _$MaintenancePageImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<MaintenanceEntrySummary>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MaintenancePageImpl implements _MaintenancePage {
+  const _$MaintenancePageImpl({
+    final List<MaintenanceEntrySummary> items = const [],
+    this.total = 0,
+    this.page = 1,
+    this.pageSize = 25,
+  }) : _items = items;
+
+  factory _$MaintenancePageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MaintenancePageImplFromJson(json);
+
+  final List<MaintenanceEntrySummary> _items;
+  @override
+  @JsonKey()
+  List<MaintenanceEntrySummary> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  @JsonKey()
+  final int total;
+  @override
+  @JsonKey()
+  final int page;
+  @override
+  @JsonKey()
+  final int pageSize;
+
+  @override
+  String toString() {
+    return 'MaintenancePage(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MaintenancePageImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of MaintenancePage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MaintenancePageImplCopyWith<_$MaintenancePageImpl> get copyWith =>
+      __$$MaintenancePageImplCopyWithImpl<_$MaintenancePageImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MaintenancePageImplToJson(this);
+  }
+}
+
+abstract class _MaintenancePage implements MaintenancePage {
+  const factory _MaintenancePage({
+    final List<MaintenanceEntrySummary> items,
+    final int total,
+    final int page,
+    final int pageSize,
+  }) = _$MaintenancePageImpl;
+
+  factory _MaintenancePage.fromJson(Map<String, dynamic> json) =
+      _$MaintenancePageImpl.fromJson;
+
+  @override
+  List<MaintenanceEntrySummary> get items;
+  @override
+  int get total;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+
+  /// Create a copy of MaintenancePage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MaintenancePageImplCopyWith<_$MaintenancePageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 ItemCreateRequest _$ItemCreateRequestFromJson(Map<String, dynamic> json) {
   return _ItemCreateRequest.fromJson(json);
 }
