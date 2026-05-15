@@ -948,5 +948,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "locationsFloorPlanFallbackTitle": "مخطط الطابق",
+  "locationsDeleteFloorPlan": "حذف مخطط الطابق",
+  "locationsFloorPlanLoadError": "تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.",
+  "locationsFloorPlanEmpty": "لا يوجد مخطط طابق بعد",
+  "locationsFloorPlanEmptyBody": "قم بتحميل صورة لتحديد أماكن وجود العناصر في هذا الموقع.",
+  "locationsUploadFloorPlan": "تحميل مخطط الطابق",
+  "locationsAddMarker": "إضافة علامة",
+  "locationsMarkerPlacementHint": "انقر في أي مكان على مخطط الطابق لوضع علامة.",
+  "locationsItemSearchTitle": "اختر عنصراً",
+  "locationsItemSearchHint": "البحث في العناصر...",
+  "locationsItemSearchEmpty": "لا توجد عناصر تطابق بحثك — جرّب مصطلحاً مختلفاً.",
+  "locationsRemoveMarkerTitle": "إزالة العلامة؟",
+  "locationsRemoveMarkerBody": "سيؤدي هذا إلى إزالة علامة \"{itemName}\" من مخطط الطابق.",
+  "@locationsRemoveMarkerBody": {
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "locationsRemoveMarkerConfirm": "إزالة",
+  "locationsRemoveMarkerDismiss": "الاحتفاظ بالعلامة",
+  "locationsDeleteFloorPlanTitle": "حذف مخطط الطابق؟",
+  "locationsDeleteFloorPlanBody": "سيؤدي هذا إلى حذف صورة مخطط الطابق وجميع العلامات نهائياً.",
+  "locationsDeleteFloorPlanConfirm": "حذف",
+  "locationsDeleteFloorPlanDismiss": "الاحتفاظ بمخطط الطابق",
+  "locationsFloorPlanUploadError": "تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.",
+  "locationsFloorPlanSaveError": "تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة."
 }

@@ -2122,4 +2122,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get maintenanceMarkCompleteErrorSnackbar =>
       'Could not mark complete. Try again.';
+
+  @override
+  String get locationsMoreOptions => 'More options';
+
+  @override
+  String get locationsExpandAll => 'Expand All';
+
+  @override
+  String get locationsCollapseAll => 'Collapse All';
+
+  @override
+  String get locationsShowItems => 'Show Items';
+
+  @override
+  String get locationsFloorPlan => 'Floor Plan';
+
+  @override
+  String locationsFloorPlanTitle(String locationName) {
+    return '$locationName — Floor Plan';
+  }
+
+  @override
+  String get locationsFloorPlanFallbackTitle => 'Floor Plan';
+
+  @override
+  String get locationsDeleteFloorPlan => 'Delete Floor Plan';
+
+  @override
+  String get locationsFloorPlanLoadError =>
+      'Hoomi could not load the floor plan. Check the connection and try again.';
+
+  @override
+  String get locationsFloorPlanEmpty => 'No floor plan yet';
+
+  @override
+  String get locationsFloorPlanEmptyBody =>
+      'Upload an image to map where items live in this location.';
+
+  @override
+  String get locationsUploadFloorPlan => 'Upload Floor Plan';
+
+  @override
+  String get locationsAddMarker => 'Add Marker';
+
+  @override
+  String get locationsMarkerPlacementHint =>
+      'Tap anywhere on the floor plan to place a marker.';
+
+  @override
+  String get locationsItemSearchTitle => 'Select Item';
+
+  @override
+  String get locationsItemSearchHint => 'Search items...';
+
+  @override
+  String get locationsItemSearchEmpty =>
+      'No items match your search — try a different term.';
+
+  @override
+  String get locationsRemoveMarkerTitle => 'Remove marker?';
+
+  @override
+  String locationsRemoveMarkerBody(String itemName) {
+    return 'This will remove the \"$itemName\" marker from the floor plan.';
+  }
+
+  @override
+  String get locationsRemoveMarkerConfirm => 'Remove';
+
+  @override
+  String get locationsRemoveMarkerDismiss => 'Keep Marker';
+
+  @override
+  String get locationsDeleteFloorPlanTitle => 'Delete floor plan?';
+
+  @override
+  String get locationsDeleteFloorPlanBody =>
+      'This will permanently delete the floor plan image and all markers.';
+
+  @override
+  String get locationsDeleteFloorPlanConfirm => 'Delete';
+
+  @override
+  String get locationsDeleteFloorPlanDismiss => 'Keep Floor Plan';
+
+  @override
+  String get locationsFloorPlanUploadError =>
+      'Hoomi could not upload the floor plan. Check the connection and try again.';
+
+  @override
+  String get locationsFloorPlanSaveError =>
+      'Hoomi could not save marker changes. Try again.';
 }

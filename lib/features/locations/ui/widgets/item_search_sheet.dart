@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../items/data/items_repository.dart';
+import '../../../items/models/item_models.dart';
+import '../../models/location_models.dart';
+
+Future<ItemTreeNode?> showItemSearchSheet(BuildContext context) {
+  return showModalBottomSheet<ItemTreeNode?>(
+    context: context,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(HoomiSpacing.radiusLg),
+      ),
+    ),
+    builder: (context) => const _ItemSearchSheetContent(),
+  );
+}
+
+class _ItemSearchSheetContent extends ConsumerStatefulWidget {
+  const _ItemSearchSheetContent();
+
+  @override
+  ConsumerState<_ItemSearchSheetContent> createState() =>
+      _ItemSearchSheetContentState();
+}
+
+class _ItemSearchSheetContentState
+    extends ConsumerState<_ItemSearchSheetContent> {
+  String _query = '';
+  List<ItemSummary> _results = [];
+  bool _loading = false;
+
+  Future<void> _search(String query) async {
+    setState(() {
+      _query = query;
+      _loading = true;
+    });
+    try {
+      final repo = ref.read(itemsRepositoryProvider);
+      final page = await repo.fetchItems(
+        ItemsQuery(search: query, pageSize: 25),
+      );
+      if (mounted) {
+        setState(() {
+          _results = page.items;
+          _loading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _search('');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        HoomiSpacing.md,
+        HoomiSpacing.lg,
+        HoomiSpacing.md,
+        MediaQuery.viewInsetsOf(context).bottom + HoomiSpacing.lg,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.locationsItemSearchTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextField(
+            decoration: InputDecoration(
+              hintText: l10n.locationsItemSearchHint,
+              prefixIcon: const Icon(Icons.search),
+              isDense: true,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: _search,
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          if (_loading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (_results.isEmpty && _query.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+              child: Center(
+                child: Text(
+                  l10n.locationsItemSearchEmpty,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            )
+          else
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: _results.length,
+                itemBuilder: (context, index) {
+                  final item = _results[index];
+                  return ListTile(
+                    title: Text(item.name),
+                    onTap: () {
+                      Navigator.of(context).pop(
+                        ItemTreeNode(id: item.id, name: item.name),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
