@@ -101,6 +101,13 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(maintenanceControllerProvider);
 
+    // Gate: if the shared controller is serving the other tab, show nothing.
+    // This prevents the kept-alive tab body from rendering stale empty-state
+    // or stale entries that belong to the currently active tab.
+    if (state.activeTab != widget.status) {
+      return const SizedBox.shrink();
+    }
+
     // Loading state (initial or loading with no entries)
     if ((state.status == MaintenanceLoadStatus.initial ||
             state.status == MaintenanceLoadStatus.loading) &&
