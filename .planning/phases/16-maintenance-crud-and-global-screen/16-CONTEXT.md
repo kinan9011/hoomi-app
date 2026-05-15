@@ -22,7 +22,7 @@ Add a global maintenance screen to the app navigation reachable from the module 
 ### Navigation Placement
 - Add to `pinnedModuleDestinations` (alongside Inventory, Locations)
 - Icon: `Icons.build_outlined`
-- Route: `/maintenance` as new `StatefulShellBranch` in `app_router.dart`
+- Route: `/maintenance` as a `GoRoute` inside branch 0 of `StatefulShellRoute` in `app_router.dart` (alongside `/pantry`, `/chores`, etc. — NOT a new StatefulShellBranch, which would break AdaptiveShell index alignment since all 5 branches map 1:1 to primaryDestinations)
 - l10n key: `maintenanceModule`
 
 ### Global CRUD Scope
