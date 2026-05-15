@@ -13,6 +13,7 @@ import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
+import '../../features/maintenance/ui/maintenance_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
@@ -198,6 +199,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) =>
                     _buildPlaceholderScreen(context, AppRoutes.collections),
               ),
+              GoRoute(
+                path: AppRoutes.maintenance,
+                builder: (context, state) => const MaintenanceScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -294,6 +299,7 @@ abstract final class AppRoutes {
   static const backups = '/backups';
   static const notifications = '/notifications';
   static const collections = '/collections';
+  static const maintenance = '/maintenance';
 
   static String itemDetail(String id) => '/items/$id';
 
@@ -333,6 +339,7 @@ const _protectedPaths = <String>{
   AppRoutes.backups,
   AppRoutes.notifications,
   AppRoutes.collections,
+  AppRoutes.maintenance,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
