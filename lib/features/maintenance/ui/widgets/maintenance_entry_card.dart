@@ -204,11 +204,18 @@ class MaintenanceEntryCard extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
-      ref.read(maintenanceControllerProvider.notifier).deleteEntry(entry.id);
+      await ref
+          .read(maintenanceControllerProvider.notifier)
+          .deleteEntry(entry.id);
+      // Snackbar is shown only after the delete completes successfully.
+      // On failure the ref.listen block shows the error snackbar instead.
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.maintenanceDeletedSnackbar)),
-        );
+        final state = ref.read(maintenanceControllerProvider);
+        if (state.mutationError == null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.maintenanceDeletedSnackbar)),
+          );
+        }
       }
     }
   }
