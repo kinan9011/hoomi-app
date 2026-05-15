@@ -11,24 +11,30 @@ import '../../../items/models/item_models.dart';
 import '../../../items/ui/widgets/maintenance_form_sheet.dart';
 import '../../data/maintenance_controller.dart';
 
-class MaintenanceEntryCard extends ConsumerWidget {
+class MaintenanceEntryCard extends ConsumerStatefulWidget {
   const MaintenanceEntryCard({super.key, required this.entry});
 
   final MaintenanceEntrySummary entry;
 
-  bool get _isScheduled => entry.completedDate == null;
+  @override
+  ConsumerState<MaintenanceEntryCard> createState() =>
+      _MaintenanceEntryCardState();
+}
+
+class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
+  bool get _isScheduled => widget.entry.completedDate == null;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
-    final state = ref.watch(maintenanceControllerProvider);
-
-    // Mutation error listener
-    ref.listen<MaintenanceState>(maintenanceControllerProvider, (prev, next) {
+  void initState() {
+    super.initState();
+    // Register mutation-error listener once, not on every build.
+    // A single listener per card instance ensures exactly one snackbar per
+    // error event, even when multiple cards are visible simultaneously.
+    ref.listenManual<MaintenanceState>(maintenanceControllerProvider,
+        (prev, next) {
       if (next.mutationError != null &&
           prev?.mutationError != next.mutationError) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -40,6 +46,15 @@ class MaintenanceEntryCard extends ConsumerWidget {
         );
       }
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final textTheme = Theme.of(context).textTheme;
+    final state = ref.watch(maintenanceControllerProvider);
+    final entry = widget.entry;
 
     final scheduledDateText = entry.scheduledDate != null
         ? DateFormat('MMM d, y').format(entry.scheduledDate!)
@@ -168,7 +183,7 @@ class MaintenanceEntryCard extends ConsumerWidget {
                   IconButton(
                     icon: Icon(Icons.delete_outlined, color: colors.danger),
                     tooltip: l10n.maintenanceDeleteAction,
-                    onPressed: () => _confirmDelete(context, ref, l10n, colors),
+                    onPressed: () => _confirmDelete(context, l10n, colors),
                   ),
                 ],
               ),
@@ -181,7 +196,6 @@ class MaintenanceEntryCard extends ConsumerWidget {
 
   Future<void> _confirmDelete(
     BuildContext context,
-    WidgetRef ref,
     AppLocalizations l10n,
     HoomiColors colors,
   ) async {
@@ -189,7 +203,7 @@ class MaintenanceEntryCard extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.maintenanceDeleteConfirmTitle),
-        content: Text(l10n.maintenanceDeleteConfirmBody(entry.name)),
+        content: Text(l10n.maintenanceDeleteConfirmBody(widget.entry.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -206,7 +220,7 @@ class MaintenanceEntryCard extends ConsumerWidget {
     if (confirmed == true) {
       await ref
           .read(maintenanceControllerProvider.notifier)
-          .deleteEntry(entry.id);
+          .deleteEntry(widget.entry.id);
       // Snackbar is shown only after the delete completes successfully.
       // On failure the ref.listen block shows the error snackbar instead.
       if (context.mounted) {
