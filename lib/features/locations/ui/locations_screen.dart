@@ -5,16 +5,20 @@ import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/taxonomy_controller.dart';
 import '../../tags/ui/widgets/tag_board_section.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
+
+enum _LocationMenuAction { expandAll, collapseAll, toggleShowItems }
 
 class LocationsScreen extends ConsumerWidget {
   const LocationsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(taxonomyControllerProvider.notifier);
 
@@ -44,6 +48,47 @@ class LocationsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Locations'),
+        actions: [
+          PopupMenuButton<_LocationMenuAction>(
+            icon: const Icon(Icons.more_vert),
+            tooltip: l10n.locationsMoreOptions,
+            onSelected: (action) {
+              switch (action) {
+                case _LocationMenuAction.expandAll:
+                  controller.expandAll();
+                case _LocationMenuAction.collapseAll:
+                  controller.collapseAll();
+                case _LocationMenuAction.toggleShowItems:
+                  controller.toggleShowItems();
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _LocationMenuAction.expandAll,
+                child: ListTile(
+                  leading: const Icon(Icons.unfold_more),
+                  title: Text(l10n.locationsExpandAll),
+                ),
+              ),
+              PopupMenuItem(
+                value: _LocationMenuAction.collapseAll,
+                child: ListTile(
+                  leading: const Icon(Icons.unfold_less),
+                  title: Text(l10n.locationsCollapseAll),
+                ),
+              ),
+              const PopupMenuDivider(),
+              CheckedPopupMenuItem(
+                value: _LocationMenuAction.toggleShowItems,
+                checked: state.showItems,
+                child: Text(l10n.locationsShowItems),
+              ),
+            ],
+          ),
+        ],
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
@@ -74,11 +119,6 @@ class LocationsScreen extends ConsumerWidget {
                           const LinearProgressIndicator(),
                           const SizedBox(height: HoomiSpacing.md),
                         ],
-                        Text(
-                          'Locations',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        const SizedBox(height: HoomiSpacing.xs),
                         Text(
                           'Where things live',
                           style: Theme.of(context).textTheme.bodyLarge,
