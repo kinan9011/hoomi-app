@@ -134,6 +134,14 @@ class ItemFormState {
     this.soldDate,
     required this.soldNotes,
     this.conflictItemId,
+    required this.queuedMediaByCategory,
+    required this.savedAttachments,
+    required this.uploadingDraftIds,
+    this.ocrFillApplied = false,
+    this.preOcrPurchasePrice,
+    this.preOcrVendor,
+    this.preOcrPurchaseDate,
+    this.ocrSuccessResult,
   });
 
   ItemFormState.initial(this.args)
@@ -181,7 +189,15 @@ class ItemFormState {
       soldPriceText = '',
       soldDate = null,
       soldNotes = '',
-      conflictItemId = null;
+      conflictItemId = null,
+      queuedMediaByCategory = const <String, List<ItemMediaUploadDraft>>{},
+      savedAttachments = const <ItemAttachment>[],
+      uploadingDraftIds = const <String>{},
+      ocrFillApplied = false,
+      preOcrPurchasePrice = null,
+      preOcrVendor = null,
+      preOcrPurchaseDate = null,
+      ocrSuccessResult = null;
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -229,6 +245,27 @@ class ItemFormState {
   final DateTime? soldDate;
   final String soldNotes;
   final String? conflictItemId;
+
+  // Phase 14 fields
+  final Map<String, List<ItemMediaUploadDraft>> queuedMediaByCategory;
+  final List<ItemAttachment> savedAttachments;
+  final Set<String> uploadingDraftIds;
+  final bool ocrFillApplied;
+  final String? preOcrPurchasePrice;
+  final String? preOcrVendor;
+  final DateTime? preOcrPurchaseDate;
+  final OcrReceiptResult? ocrSuccessResult;
+
+  /// Derived flat list of all queued media across categories. Used for backward
+  /// compat with setQueuedMedia and _uploadQueuedMedia iteration.
+  List<ItemMediaUploadDraft> get queuedMediaDerived =>
+      queuedMediaByCategory.values.expand((l) => l).toList();
+
+  /// Alias for purchaseFrom — used by OCR fill/undo and test assertions.
+  String get vendor => purchaseFrom;
+
+  /// Alias for purchaseTime — used by OCR fill/undo and test assertions.
+  DateTime? get purchaseDate => purchaseTime;
 
   bool get isCreateMode => args.mode == ItemFormMode.create;
   bool get isEditMode => args.mode == ItemFormMode.edit;
@@ -289,6 +326,18 @@ class ItemFormState {
     String? soldNotes,
     String? conflictItemId,
     bool clearConflictItemId = false,
+    Map<String, List<ItemMediaUploadDraft>>? queuedMediaByCategory,
+    List<ItemAttachment>? savedAttachments,
+    Set<String>? uploadingDraftIds,
+    bool? ocrFillApplied,
+    String? preOcrPurchasePrice,
+    bool clearPreOcrPurchasePrice = false,
+    String? preOcrVendor,
+    bool clearPreOcrVendor = false,
+    DateTime? preOcrPurchaseDate,
+    bool clearPreOcrPurchaseDate = false,
+    OcrReceiptResult? ocrSuccessResult,
+    bool clearOcrSuccessResult = false,
   }) {
     return ItemFormState(
       args: args,
@@ -349,6 +398,14 @@ class ItemFormState {
       soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
       soldNotes: soldNotes ?? this.soldNotes,
       conflictItemId: clearConflictItemId ? null : (conflictItemId ?? this.conflictItemId),
+      queuedMediaByCategory: queuedMediaByCategory ?? this.queuedMediaByCategory,
+      savedAttachments: savedAttachments ?? this.savedAttachments,
+      uploadingDraftIds: uploadingDraftIds ?? this.uploadingDraftIds,
+      ocrFillApplied: ocrFillApplied ?? this.ocrFillApplied,
+      preOcrPurchasePrice: clearPreOcrPurchasePrice ? null : (preOcrPurchasePrice ?? this.preOcrPurchasePrice),
+      preOcrVendor: clearPreOcrVendor ? null : (preOcrVendor ?? this.preOcrVendor),
+      preOcrPurchaseDate: clearPreOcrPurchaseDate ? null : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
+      ocrSuccessResult: clearOcrSuccessResult ? null : (ocrSuccessResult ?? this.ocrSuccessResult),
     );
   }
 }
@@ -373,6 +430,9 @@ class ItemFormController extends StateNotifier<ItemFormState> {
        super(ItemFormState.initial(args));
 
   final ItemsRepository _repository;
+
+  // Undo support for deleted saved attachments
+  int? _deletedAttachmentIndex;
 
   Future<void> load() async {
     if (!state.isEditMode || state.args.itemId == null) {
@@ -499,6 +559,178 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       failedMedia: const <ItemMediaUploadDraft>[],
     );
   }
+
+  // --- Phase 14 methods ---
+
+  /// ATT-01: Append a draft to the given category, assigning draftId if absent.
+  void addQueuedMedia(String category, ItemMediaUploadDraft draft) {
+    final withId = draft.draftId == null
+        ? draft.copyWith(draftId: DateTime.now().microsecondsSinceEpoch.toString())
+        : draft;
+    final current = Map<String, List<ItemMediaUploadDraft>>.from(
+      state.queuedMediaByCategory,
+    );
+    current[category] = List<ItemMediaUploadDraft>.from(
+      current[category] ?? const <ItemMediaUploadDraft>[],
+    )..add(withId);
+    state = state.copyWith(queuedMediaByCategory: current);
+  }
+
+  /// ATT-02: Remove a draft by draftId from the given category list.
+  void removeQueuedMedia(String category, String draftId) {
+    final current = Map<String, List<ItemMediaUploadDraft>>.from(
+      state.queuedMediaByCategory,
+    );
+    final list = current[category];
+    if (list == null) return;
+    current[category] = list.where((d) => d.draftId != draftId).toList();
+    state = state.copyWith(queuedMediaByCategory: current);
+  }
+
+  /// ATT-03: Reorder photo category list only; other categories unchanged.
+  /// Uses direct insert-at-newIndex semantics (item is removed first, then
+  /// inserted at the target index, which may now be at the end of the list).
+  void reorderQueuedPhotos(int oldIndex, int newIndex) {
+    final photos = List<ItemMediaUploadDraft>.from(
+      state.queuedMediaByCategory['photo'] ?? const <ItemMediaUploadDraft>[],
+    );
+    if (oldIndex < 0 || oldIndex >= photos.length) return;
+    final item = photos.removeAt(oldIndex);
+    photos.insert(newIndex.clamp(0, photos.length), item);
+    final current = Map<String, List<ItemMediaUploadDraft>>.from(
+      state.queuedMediaByCategory,
+    );
+    current['photo'] = photos;
+    state = state.copyWith(queuedMediaByCategory: current);
+  }
+
+  /// Rename a queued draft by draftId within its category.
+  void renameQueuedMedia(String category, String draftId, String newTitle) {
+    final current = Map<String, List<ItemMediaUploadDraft>>.from(
+      state.queuedMediaByCategory,
+    );
+    final list = current[category];
+    if (list == null) return;
+    current[category] = list
+        .map((d) => d.draftId == draftId ? d.copyWith(name: newTitle) : d)
+        .toList();
+    state = state.copyWith(queuedMediaByCategory: current);
+  }
+
+  /// Rename a saved attachment via the repository.
+  Future<void> renameSavedAttachment(
+    String itemId,
+    String attachmentId,
+    String newTitle,
+  ) async {
+    final att = state.savedAttachments.firstWhere(
+      (a) => a.id == attachmentId,
+      orElse: () => throw StateError('Attachment $attachmentId not found'),
+    );
+    final detail = await _repository.updateAttachment(
+      itemId,
+      attachmentId,
+      ItemAttachmentUpdateRequest(type: att.type, title: newTitle),
+    );
+    // updateAttachment returns the updated ItemDetail; extract updated attachment
+    final updatedAtt = detail.attachments.firstWhere(
+      (a) => a.id == attachmentId,
+      orElse: () => att.copyWith(title: newTitle),
+    );
+    final list = state.savedAttachments
+        .map<ItemAttachment>((a) => a.id == attachmentId ? updatedAtt : a)
+        .toList();
+    state = state.copyWith(savedAttachments: list);
+  }
+
+  /// ATT-07: Delete a saved attachment. Uses itemId from state when only
+  /// attachmentId is provided (edit-mode shorthand).
+  Future<void> deleteSavedAttachment(String attachmentId) async {
+    final itemId = state.itemId ?? state.args.itemId;
+    if (itemId == null) return;
+    final list = state.savedAttachments;
+    final index = list.indexWhere((a) => a.id == attachmentId);
+    if (index < 0) return;
+    _deletedAttachmentIndex = index;
+    await _repository.deleteAttachment(itemId, attachmentId);
+    final updated = List<ItemAttachment>.from(list)..removeAt(index);
+    state = state.copyWith(savedAttachments: updated);
+  }
+
+  /// Re-insert a previously deleted attachment at its original position (undo).
+  void undoDeleteAttachment(String itemId, ItemAttachment deleted) {
+    final index = _deletedAttachmentIndex ?? state.savedAttachments.length;
+    final updated = List<ItemAttachment>.from(state.savedAttachments)
+      ..insert(index.clamp(0, state.savedAttachments.length), deleted);
+    state = state.copyWith(savedAttachments: updated);
+    _deletedAttachmentIndex = null;
+  }
+
+  /// ATT-05 / ATT-06: Call OCR on a receipt attachment. Auto-fills empty
+  /// purchasePrice/vendor/purchaseDate fields and stores pre-fill snapshots.
+  Future<void> _ocrReceiptSilent(String itemId, String attachmentId) async {
+    try {
+      final result = await _repository.ocrReceipt(itemId, attachmentId);
+
+      // purchasePrice: always overwrite if OCR has a value (receipt is authoritative)
+      // vendor/purchaseDate: only fill if currently empty (T-14-04 guard)
+      String? newValueText = state.valueText;
+      String? newPurchaseFrom = state.purchaseFrom;
+      DateTime? newPurchaseTime = state.purchaseTime;
+      String? snapshotPrice;
+      String? snapshotVendor;
+      DateTime? snapshotDate;
+
+      if (result.purchasePrice != null) {
+        snapshotPrice = state.valueText;
+        newValueText = result.purchasePrice;
+      }
+      if (state.purchaseFrom.isEmpty && result.vendor != null) {
+        snapshotVendor = state.purchaseFrom; // empty string as snapshot
+        newPurchaseFrom = result.vendor;
+      }
+      if (state.purchaseTime == null && result.purchaseDate != null) {
+        snapshotDate = state.purchaseTime; // null as snapshot
+        newPurchaseTime = result.purchaseDate;
+      }
+
+      state = state.copyWith(
+        valueText: newValueText,
+        purchaseFrom: newPurchaseFrom,
+        purchaseTime: newPurchaseTime,
+        setPurchaseTime: newPurchaseTime != state.purchaseTime,
+        ocrFillApplied: true,
+        preOcrPurchasePrice: snapshotPrice,
+        preOcrVendor: snapshotVendor,
+        preOcrPurchaseDate: snapshotDate,
+        ocrSuccessResult: result,
+      );
+    } catch (_) {
+      // Silently swallow — caller can show toast by observing ocrSuccessResult
+      state = state.copyWith(clearOcrSuccessResult: true);
+    }
+  }
+
+  /// Public wrapper for OCR on a receipt attachment.
+  Future<void> ocrReceipt(String itemId, String attachmentId) =>
+      _ocrReceiptSilent(itemId, attachmentId);
+
+  /// ATT-06: Restore pre-OCR snapshots and set ocrFillApplied = false.
+  void undoOcrFill() {
+    state = state.copyWith(
+      valueText: state.preOcrPurchasePrice ?? state.valueText,
+      purchaseFrom: state.preOcrVendor ?? state.purchaseFrom,
+      purchaseTime: state.preOcrPurchaseDate,
+      setPurchaseTime: state.preOcrPurchaseDate != state.purchaseTime,
+      ocrFillApplied: false,
+      clearPreOcrPurchasePrice: true,
+      clearPreOcrVendor: true,
+      clearPreOcrPurchaseDate: true,
+      clearOcrSuccessResult: true,
+    );
+  }
+
+  // --- End Phase 14 methods ---
 
   void setDraftPrimary(String draftName) {
     final nextDrafts = <ItemMediaUploadDraft>[];
@@ -641,18 +873,45 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   }
 
   Future<void> _uploadQueuedMedia(String itemId) async {
-    if (state.queuedMedia.isEmpty) {
+    // Use queuedMediaDerived (flat list from per-category map) when present;
+    // fall back to the legacy queuedMedia list for backward compat.
+    final allDrafts = state.queuedMediaDerived.isNotEmpty
+        ? state.queuedMediaDerived
+        : state.queuedMedia;
+    if (allDrafts.isEmpty) {
       return;
     }
 
     final failed = <ItemMediaUploadDraft>[];
-    final drafts = _resolvePrimaryDrafts(state.queuedMedia);
+    final drafts = _resolvePrimaryDrafts(allDrafts);
 
     for (final draft in drafts) {
+      // Emit uploadingDraftIds for per-draft progress
+      if (draft.draftId != null) {
+        state = state.copyWith(
+          uploadingDraftIds: {...state.uploadingDraftIds, draft.draftId!},
+        );
+      }
       try {
-        await _repository.uploadAttachment(itemId, draft);
+        final detail = await _repository.uploadAttachment(itemId, draft);
+        // After successful receipt upload, trigger OCR silently
+        if (draft.type == 'receipt') {
+          final uploadedAtt = detail.attachments
+              .where((a) => a.type == 'receipt')
+              .lastOrNull;
+          if (uploadedAtt != null) {
+            await _ocrReceiptSilent(itemId, uploadedAtt.id);
+          }
+        }
       } catch (_) {
         failed.add(draft);
+      } finally {
+        if (draft.draftId != null) {
+          state = state.copyWith(
+            uploadingDraftIds: Set<String>.from(state.uploadingDraftIds)
+              ..remove(draft.draftId),
+          );
+        }
       }
     }
 
@@ -761,6 +1020,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       soldDate: detail.soldTime,
       setSoldDate: true,
       soldNotes: detail.soldNotes ?? '',
+      savedAttachments: detail.attachments,
     );
   }
 }

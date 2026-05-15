@@ -246,7 +246,6 @@ void main() {
           isTrue,
         );
       },
-      skip: 'ATT-01: not yet implemented',
     );
 
     test(
@@ -275,7 +274,6 @@ void main() {
         expect(remaining, hasLength(1));
         expect((remaining.first as ItemMediaUploadDraft).name, 'photo_b.jpg');
       },
-      skip: 'ATT-02: not yet implemented',
     );
 
     test(
@@ -304,7 +302,6 @@ void main() {
             (st.queuedMediaByCategory as Map)['warranty'] as List<dynamic>;
         expect((warranty.single as ItemMediaUploadDraft).name, 'w1.pdf');
       },
-      skip: 'ATT-03: not yet implemented',
     );
 
     test(
@@ -383,7 +380,6 @@ void main() {
         verify(() => repository.uploadAttachment('item-1', any())).called(1);
         verify(() => repository.ocrReceipt('item-1', 'att-1')).called(1);
       },
-      skip: 'ATT-04: not yet implemented',
     );
 
     test(
@@ -467,7 +463,6 @@ void main() {
           'Existing Vendor',
         );
       },
-      skip: 'ATT-05: not yet implemented',
     );
 
     test(
@@ -485,7 +480,6 @@ void main() {
         expect(st.vendor as String?, isEmpty);
         expect(st.purchaseDate as DateTime?, isNull);
       },
-      skip: 'ATT-06: not yet implemented',
     );
 
     test(
@@ -525,7 +519,6 @@ void main() {
         final saved = st.savedAttachments as List<dynamic>;
         expect(saved.any((a) => (a as ItemAttachment).id == 'att-1'), isFalse);
       },
-      skip: 'ATT-07: not yet implemented',
     );
 
     test(
@@ -572,7 +565,6 @@ void main() {
         expect((saved.first as ItemAttachment).id, 'att-1');
         expect((saved.last as ItemAttachment).id, 'att-2');
       },
-      skip: 'ATT-08: not yet implemented',
     );
   });
 }
