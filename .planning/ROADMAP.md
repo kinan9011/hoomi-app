@@ -487,6 +487,19 @@ Plans:
 
 **Depends on:** Phase 6
 
+**Plans:** 5 plans
+
+**Wave 1** *(can run in parallel)*
+- [ ] 17-01-PLAN.md — Models + codegen: description + ItemTreeNode + FloorPlan/FloorPlanMarker + Env.showItemsKey + build_runner
+- [ ] 17-02-PLAN.md — Repository + controller: floor plan CRUD methods + expandAll/collapseAll/toggleShowItems + SharedPreferences
+
+**Wave 2** *(blocked on Wave 1; parallel)*
+- [ ] 17-03-PLAN.md — Tree enhancements: AppBar overflow menu, description subtitle, floor plan button, _ItemTreeRow, form maxLines fix, tree ARB strings
+- [ ] 17-04-PLAN.md — Floor plan screen: FloorPlanController + FloorPlanScreen + FloorPlanCanvas + ItemSearchSheet + floor plan ARB strings
+
+**Wave 3** *(blocked on Waves 1 and 2)*
+- [ ] 17-05-PLAN.md — Routing + verification: AppRoutes.floorPlan, nested GoRoute, _isProtectedPath fix, full analyze, human verification
+
 ## Phase 18: Templates Screen
 
 **Goal:** Add a standalone templates screen for creating and reusing item templates.
