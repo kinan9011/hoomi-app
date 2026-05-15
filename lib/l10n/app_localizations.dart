@@ -3583,6 +3583,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear date'**
   String get itemFormDateClearTooltip;
+
+  /// No description provided for @itemFormAddAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add attachment'**
+  String get itemFormAddAttachment;
+
+  /// No description provided for @attachmentCategorySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose category'**
+  String get attachmentCategorySheetTitle;
+
+  /// No description provided for @attachmentCategoryPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get attachmentCategoryPhoto;
+
+  /// No description provided for @attachmentCategoryWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get attachmentCategoryWarranty;
+
+  /// No description provided for @attachmentCategoryManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get attachmentCategoryManual;
+
+  /// No description provided for @attachmentCategoryAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get attachmentCategoryAttachment;
+
+  /// No description provided for @attachmentCategoryReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get attachmentCategoryReceipt;
+
+  /// No description provided for @attachmentSourceSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {categoryName}'**
+  String attachmentSourceSheetTitle(String categoryName);
+
+  /// No description provided for @attachmentSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get attachmentSourceCamera;
+
+  /// No description provided for @attachmentSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get attachmentSourceGallery;
+
+  /// No description provided for @attachmentSourceFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a file'**
+  String get attachmentSourceFile;
+
+  /// No description provided for @attachmentPendingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get attachmentPendingBadge;
+
+  /// No description provided for @attachmentRenameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get attachmentRenameHint;
+
+  /// No description provided for @attachmentDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete attachment'**
+  String get attachmentDeleteTooltip;
+
+  /// No description provided for @attachmentReorderTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get attachmentReorderTooltip;
+
+  /// No description provided for @attachmentUploadFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed — tap to retry'**
+  String get attachmentUploadFailedHint;
+
+  /// No description provided for @ocrSuccessBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanned — fields pre-filled.'**
+  String get ocrSuccessBannerText;
+
+  /// No description provided for @ocrSuccessBannerUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get ocrSuccessBannerUndo;
+
+  /// No description provided for @ocrSuccessBannerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get ocrSuccessBannerDismiss;
+
+  /// No description provided for @ocrFailureSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read receipt — fill fields manually.'**
+  String get ocrFailureSnackbar;
+
+  /// No description provided for @attachmentRemovedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment removed.'**
+  String get attachmentRemovedSnackbar;
+
+  /// No description provided for @attachmentRemovedUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get attachmentRemovedUndo;
+
+  /// No description provided for @attachmentRenameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t rename attachment. Try again.'**
+  String get attachmentRenameError;
+
+  /// No description provided for @attachmentsEmptySection.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments yet. Tap \"Add attachment\" to upload photos, receipts, or documents.'**
+  String get attachmentsEmptySection;
+
+  /// No description provided for @attachmentUploadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload {filename}. Tap to retry.'**
+  String attachmentUploadError(String filename);
+
+  /// No description provided for @attachmentDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete attachment. Try again.'**
+  String get attachmentDeleteError;
+
+  /// No description provided for @attachmentsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachmentsSection;
 }
 
 class _AppLocalizationsDelegate
