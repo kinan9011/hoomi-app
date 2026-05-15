@@ -6621,6 +6621,8 @@ mixin _$ItemMediaUploadDraft {
   String? get mimeType => throw _privateConstructorUsedError;
   @JsonKey(includeFromJson: false, includeToJson: false)
   List<int>? get bytes => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get draftId => throw _privateConstructorUsedError;
 
   /// Serializes this ItemMediaUploadDraft to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6646,6 +6648,7 @@ abstract class $ItemMediaUploadDraftCopyWith<$Res> {
     bool primary,
     String? mimeType,
     @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? draftId,
   });
 }
 
@@ -6673,6 +6676,7 @@ class _$ItemMediaUploadDraftCopyWithImpl<
     Object? primary = null,
     Object? mimeType = freezed,
     Object? bytes = freezed,
+    Object? draftId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -6700,6 +6704,10 @@ class _$ItemMediaUploadDraftCopyWithImpl<
                 ? _value.bytes
                 : bytes // ignore: cast_nullable_to_non_nullable
                       as List<int>?,
+            draftId: freezed == draftId
+                ? _value.draftId
+                : draftId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -6722,6 +6730,7 @@ abstract class _$$ItemMediaUploadDraftImplCopyWith<$Res>
     bool primary,
     String? mimeType,
     @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? draftId,
   });
 }
 
@@ -6745,6 +6754,7 @@ class __$$ItemMediaUploadDraftImplCopyWithImpl<$Res>
     Object? primary = null,
     Object? mimeType = freezed,
     Object? bytes = freezed,
+    Object? draftId = freezed,
   }) {
     return _then(
       _$ItemMediaUploadDraftImpl(
@@ -6772,6 +6782,10 @@ class __$$ItemMediaUploadDraftImplCopyWithImpl<$Res>
             ? _value._bytes
             : bytes // ignore: cast_nullable_to_non_nullable
                   as List<int>?,
+        draftId: freezed == draftId
+            ? _value.draftId
+            : draftId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -6788,6 +6802,7 @@ class _$ItemMediaUploadDraftImpl implements _ItemMediaUploadDraft {
     this.mimeType,
     @JsonKey(includeFromJson: false, includeToJson: false)
     final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) this.draftId,
   }) : _bytes = bytes;
 
   factory _$ItemMediaUploadDraftImpl.fromJson(Map<String, dynamic> json) =>
@@ -6817,8 +6832,12 @@ class _$ItemMediaUploadDraftImpl implements _ItemMediaUploadDraft {
   }
 
   @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? draftId;
+
+  @override
   String toString() {
-    return 'ItemMediaUploadDraft(name: $name, filePath: $filePath, type: $type, primary: $primary, mimeType: $mimeType, bytes: $bytes)';
+    return 'ItemMediaUploadDraft(name: $name, filePath: $filePath, type: $type, primary: $primary, mimeType: $mimeType, bytes: $bytes, draftId: $draftId)';
   }
 
   @override
@@ -6833,7 +6852,8 @@ class _$ItemMediaUploadDraftImpl implements _ItemMediaUploadDraft {
             (identical(other.primary, primary) || other.primary == primary) &&
             (identical(other.mimeType, mimeType) ||
                 other.mimeType == mimeType) &&
-            const DeepCollectionEquality().equals(other._bytes, _bytes));
+            const DeepCollectionEquality().equals(other._bytes, _bytes) &&
+            (identical(other.draftId, draftId) || other.draftId == draftId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -6846,6 +6866,7 @@ class _$ItemMediaUploadDraftImpl implements _ItemMediaUploadDraft {
     primary,
     mimeType,
     const DeepCollectionEquality().hash(_bytes),
+    draftId,
   );
 
   /// Create a copy of ItemMediaUploadDraft
@@ -6875,6 +6896,8 @@ abstract class _ItemMediaUploadDraft implements ItemMediaUploadDraft {
     final String? mimeType,
     @JsonKey(includeFromJson: false, includeToJson: false)
     final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final String? draftId,
   }) = _$ItemMediaUploadDraftImpl;
 
   factory _ItemMediaUploadDraft.fromJson(Map<String, dynamic> json) =
@@ -6893,6 +6916,9 @@ abstract class _ItemMediaUploadDraft implements ItemMediaUploadDraft {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   List<int>? get bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get draftId;
 
   /// Create a copy of ItemMediaUploadDraft
   /// with the given fields replaced by the non-null parameter values.
@@ -9737,4 +9763,232 @@ abstract class _TemplateCreateRequest implements TemplateCreateRequest {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$TemplateCreateRequestImplCopyWith<_$TemplateCreateRequestImpl>
   get copyWith => throw _privateConstructorUsedError;
+}
+
+OcrReceiptResult _$OcrReceiptResultFromJson(Map<String, dynamic> json) {
+  return _OcrReceiptResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$OcrReceiptResult {
+  String? get purchasePrice => throw _privateConstructorUsedError;
+  String? get vendor => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+
+  /// Serializes this OcrReceiptResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of OcrReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $OcrReceiptResultCopyWith<OcrReceiptResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $OcrReceiptResultCopyWith<$Res> {
+  factory $OcrReceiptResultCopyWith(
+    OcrReceiptResult value,
+    $Res Function(OcrReceiptResult) then,
+  ) = _$OcrReceiptResultCopyWithImpl<$Res, OcrReceiptResult>;
+  @useResult
+  $Res call({
+    String? purchasePrice,
+    String? vendor,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+  });
+}
+
+/// @nodoc
+class _$OcrReceiptResultCopyWithImpl<$Res, $Val extends OcrReceiptResult>
+    implements $OcrReceiptResultCopyWith<$Res> {
+  _$OcrReceiptResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of OcrReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? purchasePrice = freezed,
+    Object? vendor = freezed,
+    Object? purchaseDate = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            purchasePrice: freezed == purchasePrice
+                ? _value.purchasePrice
+                : purchasePrice // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            vendor: freezed == vendor
+                ? _value.vendor
+                : vendor // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$OcrReceiptResultImplCopyWith<$Res>
+    implements $OcrReceiptResultCopyWith<$Res> {
+  factory _$$OcrReceiptResultImplCopyWith(
+    _$OcrReceiptResultImpl value,
+    $Res Function(_$OcrReceiptResultImpl) then,
+  ) = __$$OcrReceiptResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? purchasePrice,
+    String? vendor,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+  });
+}
+
+/// @nodoc
+class __$$OcrReceiptResultImplCopyWithImpl<$Res>
+    extends _$OcrReceiptResultCopyWithImpl<$Res, _$OcrReceiptResultImpl>
+    implements _$$OcrReceiptResultImplCopyWith<$Res> {
+  __$$OcrReceiptResultImplCopyWithImpl(
+    _$OcrReceiptResultImpl _value,
+    $Res Function(_$OcrReceiptResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of OcrReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? purchasePrice = freezed,
+    Object? vendor = freezed,
+    Object? purchaseDate = freezed,
+  }) {
+    return _then(
+      _$OcrReceiptResultImpl(
+        purchasePrice: freezed == purchasePrice
+            ? _value.purchasePrice
+            : purchasePrice // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        vendor: freezed == vendor
+            ? _value.vendor
+            : vendor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$OcrReceiptResultImpl implements _OcrReceiptResult {
+  const _$OcrReceiptResultImpl({
+    this.purchasePrice,
+    this.vendor,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+  });
+
+  factory _$OcrReceiptResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$OcrReceiptResultImplFromJson(json);
+
+  @override
+  final String? purchasePrice;
+  @override
+  final String? vendor;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+
+  @override
+  String toString() {
+    return 'OcrReceiptResult(purchasePrice: $purchasePrice, vendor: $vendor, purchaseDate: $purchaseDate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$OcrReceiptResultImpl &&
+            (identical(other.purchasePrice, purchasePrice) ||
+                other.purchasePrice == purchasePrice) &&
+            (identical(other.vendor, vendor) || other.vendor == vendor) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, purchasePrice, vendor, purchaseDate);
+
+  /// Create a copy of OcrReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$OcrReceiptResultImplCopyWith<_$OcrReceiptResultImpl> get copyWith =>
+      __$$OcrReceiptResultImplCopyWithImpl<_$OcrReceiptResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$OcrReceiptResultImplToJson(this);
+  }
+}
+
+abstract class _OcrReceiptResult implements OcrReceiptResult {
+  const factory _OcrReceiptResult({
+    final String? purchasePrice,
+    final String? vendor,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+  }) = _$OcrReceiptResultImpl;
+
+  factory _OcrReceiptResult.fromJson(Map<String, dynamic> json) =
+      _$OcrReceiptResultImpl.fromJson;
+
+  @override
+  String? get purchasePrice;
+  @override
+  String? get vendor;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+
+  /// Create a copy of OcrReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$OcrReceiptResultImplCopyWith<_$OcrReceiptResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
