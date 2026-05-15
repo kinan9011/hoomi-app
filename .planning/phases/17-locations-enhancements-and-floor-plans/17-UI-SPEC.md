@@ -34,7 +34,7 @@ All values from `HoomiSpacing` — never use literal doubles.
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `HoomiSpacing.xs` | 4dp | Icon-to-label gaps, between name and description subtitle |
+| `HoomiSpacing.xs` | 4dp | Icon-to-label gaps, between name and description subtitle, marker label vertical padding |
 | `HoomiSpacing.sm` | 8dp | Between tree rows, internal card padding, icon button margins |
 | `HoomiSpacing.md` | 16dp | Form field vertical gaps, sheet horizontal padding |
 | `HoomiSpacing.lg` | 24dp | Section padding, sheet top/bottom padding |
@@ -236,7 +236,7 @@ Route: `AppRoutes.floorPlan(locationId)` — full `GoRouter` route, pushed via `
 - Diameter: 12dp
 - Fill: `primary` (#B86B45)
 - Border: 1.5dp white (`onPrimary`) stroke
-- Label: positioned above the dot, `Container` with `primaryContainer` (#F2DED2) background, `radiusXs` (4dp) border radius, `HoomiSpacing.xs` (4dp) horizontal + 2dp vertical padding
+- Label: positioned above the dot, `Container` with `primaryContainer` (#F2DED2) background, `radiusXs` (4dp) border radius, `HoomiSpacing.xs` (4dp) horizontal + `HoomiSpacing.xs` (4dp) vertical padding
 - Label text: item name, `labelSmall` (14sp w600), max 1 line, truncated at 100dp width
 - Tap: opens marker action — confirm delete bottom sheet
 - Long-press: same as tap (redundant affordance for discoverability)
@@ -247,7 +247,7 @@ Route: `AppRoutes.floorPlan(locationId)` — full `GoRouter` route, pushed via `
 3. Item search bottom sheet opens (modal, `isScrollControlled: true`, `radiusLg` top corners)
    - Search field at top, `Icons.search` leading icon
    - `ListView` of item results — each row: item name (`bodyMedium`) + location tag (`bodySmall`)
-   - No results: `'No items found'` centered `bodySmall` text
+   - No results: `'No items match your search — try a different term.'` centered `bodySmall` text
 4. User selects item → marker placed at `(dx, dy)` normalized to image dimensions
 5. Auto-save: `PUT /locations/{id}/floor-plan/markers` called immediately after placement
 
@@ -255,14 +255,14 @@ Route: `AppRoutes.floorPlan(locationId)` — full `GoRouter` route, pushed via `
 1. Tap marker → `showDialog`: `AlertDialog`
    - Title: `'Remove marker?'`
    - Content: `'This will remove the "[item name]" marker from the floor plan.'`
-   - Actions: `TextButton('Cancel')` + `FilledButton('Remove', style: error-colored)`
+   - Actions: `TextButton('Keep Marker')` + `FilledButton('Remove', style: error-colored)`
 2. Confirm → delete marker → auto-save
 
 #### Delete Floor Plan Flow
 1. Tap AppBar trash icon → `showDialog`: `AlertDialog`
    - Title: `'Delete floor plan?'`
    - Content: `'This will permanently delete the floor plan image and all markers for [location name].'`
-   - Actions: `TextButton('Cancel')` + `FilledButton('Delete', style: error-colored)`
+   - Actions: `TextButton('Keep Floor Plan')` + `FilledButton('Delete', style: error-colored)`
 2. Confirm → `DELETE /locations/{id}/floor-plan` → navigate back
 
 ---
@@ -285,14 +285,15 @@ Route: `AppRoutes.floorPlan(locationId)` — full `GoRouter` route, pushed via `
 | Marker placement instruction | `'Tap anywhere on the floor plan to place a marker.'` |
 | Item search sheet title | `'Select Item'` |
 | Item search hint | `'Search items...'` |
-| Item search empty | `'No items found'` |
+| Item search empty | `'No items match your search — try a different term.'` |
 | Delete marker dialog title | `'Remove marker?'` |
 | Delete marker dialog body | `'This will remove the "[item name]" marker from the floor plan.'` |
 | Delete marker confirm button | `'Remove'` |
+| Delete marker dismiss button | `'Keep Marker'` |
 | Delete floor plan dialog title | `'Delete floor plan?'` |
 | Delete floor plan dialog body | `'This will permanently delete the floor plan image and all markers for [location name].'` |
 | Delete floor plan confirm button | `'Delete'` |
-| Cancel button (all dialogs) | `'Cancel'` |
+| Delete floor plan dismiss button | `'Keep Floor Plan'` |
 | Upload error | `'Hoomi could not upload the floor plan. Check the connection and try again.'` |
 | Save markers error | `'Hoomi could not save marker changes. Try again.'` |
 | Load error (FloorPlanScreen) | `'Hoomi could not load the floor plan. Check the connection and try again.'` |
@@ -323,7 +324,7 @@ Route: `AppRoutes.floorPlan(locationId)` — full `GoRouter` route, pushed via `
 - All `IconButton` widgets must have `tooltip` set (screen reader label).
 - `InteractiveViewer` canvas tap: provide `Semantics(label: 'Tap to place marker', child: ...)` wrapper in placement mode.
 - Marker `CircleAvatar`: wrap with `Semantics(label: '{itemName} marker — tap to remove', button: true)`.
-- `AlertDialog` confirm buttons: use `autofocus: true` on Cancel (safe default) per Material 3 guidelines.
+- `AlertDialog` confirm buttons: use `autofocus: true` on the dismiss button (safe default) per Material 3 guidelines.
 - Min touch target: 48×48dp enforced by `IconButton` default — do not override `visualDensity` to compact for this phase.
 
 ---
