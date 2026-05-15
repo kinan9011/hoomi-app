@@ -67,11 +67,28 @@ void main() {
       expect(garage.children, isEmpty);
     });
 
-    // Phase 17 placeholder test (DESC-01) — skip until Wave 1 implementation
-
     test('DESC-01: description propagated from LocationTreeApiNode to LocationTreeNode via normalization', () {
-      // TODO: implement after 17-01
-    }, skip: 'DESC-01: Wave 1 implementation pending');
+      final apiNodes = [
+        LocationTreeApiNode.fromJson({
+          'id': 'loc-1',
+          'name': 'Workshop',
+          'description': 'Main workshop area',
+          'type': 'location',
+          'children': [],
+        }),
+        LocationTreeApiNode.fromJson({
+          'id': 'loc-2',
+          'name': 'Storage',
+          'type': 'location',
+          'children': [],
+        }),
+      ];
+
+      final normalized = normalizeLocationTree(apiNodes);
+
+      expect(normalized[0].description, 'Main workshop area');
+      expect(normalized[1].description, isNull);
+    });
 
     test('location create and update inputs serialize backend keys', () {
       const create = LocationCreateInput(

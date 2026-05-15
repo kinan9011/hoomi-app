@@ -60,6 +60,7 @@ _$LocationTreeApiNodeImpl _$$LocationTreeApiNodeImplFromJson(
 ) => _$LocationTreeApiNodeImpl(
   id: json['id'] as String,
   name: json['name'] as String,
+  description: json['description'] as String?,
   type: json['type'] as String,
   children:
       (json['children'] as List<dynamic>?)
@@ -73,6 +74,7 @@ Map<String, dynamic> _$$LocationTreeApiNodeImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
+  'description': instance.description,
   'type': instance.type,
   'children': instance.children,
 };
@@ -82,11 +84,17 @@ _$LocationTreeNodeImpl _$$LocationTreeNodeImplFromJson(
 ) => _$LocationTreeNodeImpl(
   id: json['id'] as String,
   name: json['name'] as String,
+  description: json['description'] as String?,
   children:
       (json['children'] as List<dynamic>?)
           ?.map((e) => LocationTreeNode.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <LocationTreeNode>[],
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map((e) => ItemTreeNode.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ItemTreeNode>[],
   directItemCount: (json['directItemCount'] as num?)?.toInt() ?? 0,
   recursiveItemCount: (json['recursiveItemCount'] as num?)?.toInt() ?? 0,
 );
@@ -96,7 +104,9 @@ Map<String, dynamic> _$$LocationTreeNodeImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
+  'description': instance.description,
   'children': instance.children,
+  'items': instance.items,
   'directItemCount': instance.directItemCount,
   'recursiveItemCount': instance.recursiveItemCount,
 };
@@ -132,3 +142,47 @@ Map<String, dynamic> _$$LocationUpdateInputImplToJson(
   'description': instance.description,
   'parentId': instance.parentId,
 };
+
+_$ItemTreeNodeImpl _$$ItemTreeNodeImplFromJson(Map<String, dynamic> json) =>
+    _$ItemTreeNodeImpl(id: json['id'] as String, name: json['name'] as String);
+
+Map<String, dynamic> _$$ItemTreeNodeImplToJson(_$ItemTreeNodeImpl instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
+
+_$FloorPlanMarkerImpl _$$FloorPlanMarkerImplFromJson(
+  Map<String, dynamic> json,
+) => _$FloorPlanMarkerImpl(
+  id: json['id'] as String,
+  x: (json['x'] as num).toDouble(),
+  y: (json['y'] as num).toDouble(),
+  itemId: json['itemId'] as String,
+  itemName: json['itemName'] as String?,
+);
+
+Map<String, dynamic> _$$FloorPlanMarkerImplToJson(
+  _$FloorPlanMarkerImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'x': instance.x,
+  'y': instance.y,
+  'itemId': instance.itemId,
+  'itemName': instance.itemName,
+};
+
+_$FloorPlanImpl _$$FloorPlanImplFromJson(Map<String, dynamic> json) =>
+    _$FloorPlanImpl(
+      id: json['id'] as String,
+      imageUrl: json['imageUrl'] as String,
+      markers:
+          (json['markers'] as List<dynamic>?)
+              ?.map((e) => FloorPlanMarker.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <FloorPlanMarker>[],
+    );
+
+Map<String, dynamic> _$$FloorPlanImplToJson(_$FloorPlanImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'imageUrl': instance.imageUrl,
+      'markers': instance.markers,
+    };

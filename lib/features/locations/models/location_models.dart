@@ -39,6 +39,7 @@ class LocationTreeApiNode with _$LocationTreeApiNode {
   const factory LocationTreeApiNode({
     required String id,
     required String name,
+    String? description,
     required String type,
     @Default(<LocationTreeApiNode>[]) List<LocationTreeApiNode> children,
   }) = _LocationTreeApiNode;
@@ -52,7 +53,9 @@ class LocationTreeNode with _$LocationTreeNode {
   const factory LocationTreeNode({
     required String id,
     required String name,
+    String? description,
     @Default(<LocationTreeNode>[]) List<LocationTreeNode> children,
+    @Default(<ItemTreeNode>[]) List<ItemTreeNode> items,
     @Default(0) int directItemCount,
     @Default(0) int recursiveItemCount,
   }) = _LocationTreeNode;
@@ -85,6 +88,43 @@ class LocationUpdateInput with _$LocationUpdateInput {
       _$LocationUpdateInputFromJson(json);
 }
 
+@freezed
+class ItemTreeNode with _$ItemTreeNode {
+  const factory ItemTreeNode({
+    required String id,
+    required String name,
+  }) = _ItemTreeNode;
+
+  factory ItemTreeNode.fromJson(Map<String, dynamic> json) =>
+      _$ItemTreeNodeFromJson(json);
+}
+
+@freezed
+class FloorPlanMarker with _$FloorPlanMarker {
+  const factory FloorPlanMarker({
+    required String id,
+    required double x,
+    required double y,
+    required String itemId,
+    String? itemName,
+  }) = _FloorPlanMarker;
+
+  factory FloorPlanMarker.fromJson(Map<String, dynamic> json) =>
+      _$FloorPlanMarkerFromJson(json);
+}
+
+@freezed
+class FloorPlan with _$FloorPlan {
+  const factory FloorPlan({
+    required String id,
+    required String imageUrl,
+    @Default(<FloorPlanMarker>[]) List<FloorPlanMarker> markers,
+  }) = _FloorPlan;
+
+  factory FloorPlan.fromJson(Map<String, dynamic> json) =>
+      _$FloorPlanFromJson(json);
+}
+
 List<LocationTreeNode> normalizeLocationTree(List<LocationTreeApiNode> nodes) {
   return nodes
       .where((node) => node.type == _locationNodeType)
@@ -98,13 +138,20 @@ LocationTreeNode _normalizeLocationNode(LocationTreeApiNode node) {
       .map(_normalizeLocationNode)
       .toList(growable: false);
 
+  final itemChildren = node.children
+      .where((child) => child.isItem)
+      .map((child) => ItemTreeNode(id: child.id, name: child.name))
+      .toList(growable: false);
+
   final directItemCount = node.children.where((child) => child.isItem).length;
   final recursiveItemCount = _countItemDescendants(node);
 
   return LocationTreeNode(
     id: node.id,
     name: node.name,
+    description: node.description,
     children: locationChildren,
+    items: itemChildren,
     directItemCount: directItemCount,
     recursiveItemCount: recursiveItemCount,
   );
