@@ -2012,4 +2012,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get attachmentsSection => 'المرفقات';
+
+  @override
+  String get itemsImportCsv => 'استيراد CSV';
+
+  @override
+  String get itemsExportCsv => 'تصدير CSV';
+
+  @override
+  String get itemsImporting => 'جارٍ الاستيراد…';
+
+  @override
+  String itemsImportSuccess(int count) {
+    return 'اكتمل الاستيراد — تمت إضافة $count عنصر';
+  }
+
+  @override
+  String get itemsImportError =>
+      'فشل الاستيراد. تحقق من تنسيق ملف CSV وأعد المحاولة.';
+
+  @override
+  String get itemsExportError => 'فشل التصدير. تحقق من اتصالك وأعد المحاولة.';
+
+  @override
+  String itemsAssetIdNotFound(String id) {
+    return 'لم يتم العثور على عنصر بمعرف الأصل #$id';
+  }
+
+  @override
+  String get itemsViewToggleGrid => 'عرض الشبكة';
+
+  @override
+  String get itemsViewToggleTable => 'عرض الجدول';
+
+  @override
+  String get itemsSearchTipsTitle => 'نصائح البحث';
+
+  @override
+  String get itemsSearchTipsKeyword =>
+      'اكتب أي كلمة للبحث بالاسم أو الملاحظات أو الوصف';
+
+  @override
+  String get itemsSearchTipsFilter =>
+      'اضغط على أيقونة التصفية للتصفية حسب الموقع أو الفئة أو العلامة';
+
+  @override
+  String get itemsSearchTipsAssetId =>
+      'ابدأ بـ # للانتقال مباشرة إلى عنصر عبر معرف الأصل — مثال: #ABC-001';
+
+  @override
+  String get itemsTableColName => 'الاسم';
+
+  @override
+  String get itemsTableColCategory => 'الفئة';
+
+  @override
+  String get itemsTableColLocation => 'الموقع';
+
+  @override
+  String get itemsTableColValue => 'القيمة';
+
+  @override
+  String get itemsTableColCondition => 'الحالة';
 }
