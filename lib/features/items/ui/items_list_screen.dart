@@ -370,7 +370,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
 
   Future<void> _onSearchSubmitted(String value) async {
     if (!value.startsWith('#')) return;
+    if (!mounted) return;
     final assetId = value.substring(1).trim();
+    if (assetId.isEmpty) return;
     final l10n = AppLocalizations.of(context)!;
     final item =
         await ref.read(itemsControllerProvider.notifier).lookupByAssetId(
