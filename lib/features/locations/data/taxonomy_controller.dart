@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/env.dart';
 import '../../tags/data/tags_repository.dart';
 import '../../tags/models/tag_models.dart';
 import '../models/location_models.dart';
@@ -47,6 +49,7 @@ class TaxonomyState {
     required this.expandedLocationIds,
     this.mutationNote,
     this.lastStaleIds = const TaxonomyStaleIds(),
+    this.showItems = false,
   });
 
   const TaxonomyState.initial()
@@ -61,7 +64,8 @@ class TaxonomyState {
       mutationError = null,
       expandedLocationIds = const <String>{},
       mutationNote = null,
-      lastStaleIds = const TaxonomyStaleIds();
+      lastStaleIds = const TaxonomyStaleIds(),
+      showItems = false;
 
   final List<LocationTreeNode> locationTree;
   final List<InventoryTag> tags;
@@ -75,6 +79,7 @@ class TaxonomyState {
   final Set<String> expandedLocationIds;
   final TaxonomyMutationNote? mutationNote;
   final TaxonomyStaleIds lastStaleIds;
+  final bool showItems;
 
   bool get hasAnyData => locationTree.isNotEmpty || tags.isNotEmpty;
 
@@ -95,6 +100,7 @@ class TaxonomyState {
     TaxonomyMutationNote? mutationNote,
     bool clearMutationNote = false,
     TaxonomyStaleIds? lastStaleIds,
+    bool? showItems,
   }) {
     return TaxonomyState(
       locationTree: locationTree ?? this.locationTree,
@@ -113,6 +119,7 @@ class TaxonomyState {
       expandedLocationIds: expandedLocationIds ?? this.expandedLocationIds,
       mutationNote: clearMutationNote ? null : (mutationNote ?? this.mutationNote),
       lastStaleIds: lastStaleIds ?? this.lastStaleIds,
+      showItems: showItems ?? this.showItems,
     );
   }
 }
@@ -122,19 +129,22 @@ final taxonomyControllerProvider =
       return TaxonomyController(
         locationsRepository: ref.read(locationsRepositoryProvider),
         tagsRepository: ref.read(tagsRepositoryProvider),
-      )..load();
+      )..load().._loadShowItems();
     });
 
 class TaxonomyController extends StateNotifier<TaxonomyState> {
   TaxonomyController({
     required LocationsRepository locationsRepository,
     required TagsRepository tagsRepository,
+    SharedPreferencesAsync? prefs,
   }) : _locationsRepository = locationsRepository,
        _tagsRepository = tagsRepository,
+       _prefs = prefs ?? SharedPreferencesAsync(),
        super(const TaxonomyState.initial());
 
   final LocationsRepository _locationsRepository;
   final TagsRepository _tagsRepository;
+  final SharedPreferencesAsync _prefs;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -248,6 +258,22 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     state = state.copyWith(clearMutationNote: true);
   }
 
+  void expandAll() {
+    final allIds = _flattenLocationIds(state.locationTree).toSet();
+    state = state.copyWith(expandedLocationIds: allIds);
+  }
+
+  void collapseAll() {
+    state = state.copyWith(expandedLocationIds: const <String>{});
+  }
+
+  Future<void> toggleShowItems() async {
+    final next = !state.showItems;
+    state = state.copyWith(showItems: next);
+    await _prefs.setBool(Env.showItemsKey, next);
+    await _reloadData();
+  }
+
   TaxonomyStaleIds findStaleFilterIds({
     required Iterable<String> activeLocationIds,
     required Iterable<String> activeTagIds,
@@ -269,6 +295,13 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
+  Future<void> _loadShowItems() async {
+    try {
+      final stored = await _prefs.getBool(Env.showItemsKey) ?? false;
+      state = state.copyWith(showItems: stored);
+    } catch (_) {}
+  }
+
   Future<void> _reloadData() async {
     final previousExpanded = state.expandedLocationIds;
     List<LocationTreeNode>? nextLocationTree;
@@ -277,7 +310,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     Object? tagsError;
 
     try {
-      nextLocationTree = await _locationsRepository.fetchLocationTree();
+      nextLocationTree = await _locationsRepository.fetchLocationTree(withItems: state.showItems);
     } catch (error) {
       locationsError = error;
     }

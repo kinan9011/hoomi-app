@@ -9,6 +9,8 @@ import 'package:hoomi_app/features/locations/ui/widgets/taxonomy_picker.dart';
 import 'package:hoomi_app/features/locations/ui/widgets/taxonomy_picker_field.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 class _FakeLocationsRepository extends LocationsRepository {
   _FakeLocationsRepository() : super(Dio());
@@ -65,6 +67,11 @@ class _PickerHarnessController extends TaxonomyController {
 }
 
 void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
   Future<void> pumpPicker(
     WidgetTester tester,
     Widget child,
