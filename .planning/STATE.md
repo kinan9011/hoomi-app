@@ -2,14 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
-status: in_progress
-last_updated: "2026-05-15T09:51:00.000Z"
+status: executing
+stopped_at: Phase 15 complete (2026-05-15)
+last_updated: "2026-05-15T13:40:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 8
-  total_plans: 79
-  completed_plans: 52
-  percent: 26
+  completed_phases: 9
+  total_plans: 82
+  completed_plans: 55
+  percent: 29
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +20,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 15 — Items List — Table View and Import/Export
+**Current focus:** Phase 16 — Maintenance — CRUD and Global Screen
 
 ## Completed Phase 13
 
@@ -42,11 +43,15 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Plans:** 4/4 complete
 - **SUMMARY files:** `14-01-SUMMARY.md` through `14-04-SUMMARY.md`
 
-## Current Phase: 15 - Items List — Table View and Import/Export
+## Completed Phase 15
 
-- **Status:** Pending
-- **Goal:** TBD
-- **Plans:** TBD
+- **Status:** Execution complete (2026-05-15) — all 3 plans executed, verified (7 UAT items pending device testing).
+- **Goal:** Add table view mode and CSV import/export to the items list screen.
+- **Requirement Coverage:** ITEM-02, ITEM-04 — DataTable 5-col view, SharedPrefs persistence, CSV import/export, search tips sheet, asset ID shortcut
+- **Context:** `.planning/phases/15-items-list-table-view-and-import-export/15-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/15-items-list-table-view-and-import-export/15-UI-SPEC.md`
+- **Plans:** 3/3 complete
+- **SUMMARY files:** `15-01-SUMMARY.md` through `15-03-SUMMARY.md`
 
 ## Phase Status
 
@@ -66,7 +71,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 12 | Item Detail — Actions, Sold Details, Attachments | Completed | 100% |
 | 13 | Item Form — Missing Fields and Parent/Child | Completed | 100% |
 | 14 | Item Form — Full Attachment Management and Receipt OCR | Completed | 100% |
-| 15 | Items List — Table View and Import/Export | Pending | 0% |
+| 15 | Items List — Table View and Import/Export | Completed | 100% |
 | 16 | Maintenance — CRUD and Global Screen | Pending | 0% |
 | 17 | Locations — Enhancements and Floor Plans | Pending | 0% |
 | 18 | Templates Screen | Pending | 0% |
@@ -92,11 +97,11 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Phase 14 completed 2026-05-15. 4 plans executed across 3 waves. OcrReceiptResult model, ocrReceipt() repository, 5 attachment widgets, ItemFormAttachmentSection wired into item_form_screen. 8 code review fixes applied. 10/10 automated must-haves verified. 9 human UAT items pending device testing.
+Phase 15 completed 2026-05-15. 3 plans executed across 3 waves. ItemsTableView (5-col DataTable), ItemsSearchTipsSheet, extended ItemsSearchField, import/export flows, asset ID shortcut, SharedPrefs persistence. 5 code review fixes applied. 6/6 automated must-haves verified. 7 human UAT items pending device testing.
 
 ## Next Command
 
-`/gsd-autonomous --from 15`
+`/gsd-autonomous --from 16`
 
 ## Preplanned Phase 03
 
@@ -119,7 +124,7 @@ Phase 14 completed 2026-05-15. 4 plans executed across 3 waves. OcrReceiptResult
 
 ## Last Session
 
-- **Stopped at:** context exhaustion at 75% (2026-05-15)
+- **Stopped at:** context exhaustion at 76% (2026-05-15)
 - **Resume file:** None
 
 ## Completed Phase 08
