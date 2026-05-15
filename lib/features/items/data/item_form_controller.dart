@@ -134,6 +134,14 @@ class ItemFormState {
     this.soldDate,
     required this.soldNotes,
     this.conflictItemId,
+    required this.queuedMediaByCategory,
+    required this.savedAttachments,
+    required this.uploadingDraftIds,
+    this.ocrFillApplied = false,
+    this.preOcrPurchasePrice,
+    this.preOcrVendor,
+    this.preOcrPurchaseDate,
+    this.ocrSuccessResult,
   });
 
   ItemFormState.initial(this.args)
@@ -181,7 +189,15 @@ class ItemFormState {
       soldPriceText = '',
       soldDate = null,
       soldNotes = '',
-      conflictItemId = null;
+      conflictItemId = null,
+      queuedMediaByCategory = const <String, List<ItemMediaUploadDraft>>{},
+      savedAttachments = const <ItemAttachment>[],
+      uploadingDraftIds = const <String>{},
+      ocrFillApplied = false,
+      preOcrPurchasePrice = null,
+      preOcrVendor = null,
+      preOcrPurchaseDate = null,
+      ocrSuccessResult = null;
 
   final ItemFormArgs args;
   final ItemFormStatus status;
@@ -229,6 +245,27 @@ class ItemFormState {
   final DateTime? soldDate;
   final String soldNotes;
   final String? conflictItemId;
+
+  // Phase 14 fields
+  final Map<String, List<ItemMediaUploadDraft>> queuedMediaByCategory;
+  final List<ItemAttachment> savedAttachments;
+  final Set<String> uploadingDraftIds;
+  final bool ocrFillApplied;
+  final String? preOcrPurchasePrice;
+  final String? preOcrVendor;
+  final DateTime? preOcrPurchaseDate;
+  final OcrReceiptResult? ocrSuccessResult;
+
+  /// Derived flat list of all queued media across categories. Used for backward
+  /// compat with setQueuedMedia and _uploadQueuedMedia iteration.
+  List<ItemMediaUploadDraft> get queuedMediaDerived =>
+      queuedMediaByCategory.values.expand((l) => l).toList();
+
+  /// Alias for purchaseFrom — used by OCR fill/undo and test assertions.
+  String get vendor => purchaseFrom;
+
+  /// Alias for purchaseTime — used by OCR fill/undo and test assertions.
+  DateTime? get purchaseDate => purchaseTime;
 
   bool get isCreateMode => args.mode == ItemFormMode.create;
   bool get isEditMode => args.mode == ItemFormMode.edit;
@@ -289,6 +326,18 @@ class ItemFormState {
     String? soldNotes,
     String? conflictItemId,
     bool clearConflictItemId = false,
+    Map<String, List<ItemMediaUploadDraft>>? queuedMediaByCategory,
+    List<ItemAttachment>? savedAttachments,
+    Set<String>? uploadingDraftIds,
+    bool? ocrFillApplied,
+    String? preOcrPurchasePrice,
+    bool clearPreOcrPurchasePrice = false,
+    String? preOcrVendor,
+    bool clearPreOcrVendor = false,
+    DateTime? preOcrPurchaseDate,
+    bool clearPreOcrPurchaseDate = false,
+    OcrReceiptResult? ocrSuccessResult,
+    bool clearOcrSuccessResult = false,
   }) {
     return ItemFormState(
       args: args,
@@ -349,6 +398,14 @@ class ItemFormState {
       soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
       soldNotes: soldNotes ?? this.soldNotes,
       conflictItemId: clearConflictItemId ? null : (conflictItemId ?? this.conflictItemId),
+      queuedMediaByCategory: queuedMediaByCategory ?? this.queuedMediaByCategory,
+      savedAttachments: savedAttachments ?? this.savedAttachments,
+      uploadingDraftIds: uploadingDraftIds ?? this.uploadingDraftIds,
+      ocrFillApplied: ocrFillApplied ?? this.ocrFillApplied,
+      preOcrPurchasePrice: clearPreOcrPurchasePrice ? null : (preOcrPurchasePrice ?? this.preOcrPurchasePrice),
+      preOcrVendor: clearPreOcrVendor ? null : (preOcrVendor ?? this.preOcrVendor),
+      preOcrPurchaseDate: clearPreOcrPurchaseDate ? null : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
+      ocrSuccessResult: clearOcrSuccessResult ? null : (ocrSuccessResult ?? this.ocrSuccessResult),
     );
   }
 }
@@ -761,6 +818,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       soldDate: detail.soldTime,
       setSoldDate: true,
       soldNotes: detail.soldNotes ?? '',
+      savedAttachments: detail.attachments,
     );
   }
 }
