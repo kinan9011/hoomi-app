@@ -13,8 +13,8 @@ import '../data/item_form_controller.dart';
 import '../data/items_controller.dart';
 import '../models/item_models.dart';
 import 'widgets/item_form_advanced_sections.dart';
+import 'widgets/item_form_attachment_section.dart';
 import 'widgets/item_form_fields.dart';
-import 'widgets/item_form_media_preview.dart';
 
 class ItemFormScreen extends ConsumerWidget {
   const ItemFormScreen({super.key, required this.args});
@@ -150,9 +150,32 @@ class ItemFormScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: HoomiSpacing.md),
                   ],
-                  ItemFormMediaPreview(
-                    queuedMedia: state.queuedMedia,
-                    onMediaChanged: controller.setQueuedMedia,
+                  ItemFormAttachmentSection(
+                    queuedMediaByCategory: state.queuedMediaByCategory,
+                    savedAttachments: state.savedAttachments,
+                    uploadingDraftIds: state.uploadingDraftIds,
+                    onAddQueued: (cat, draft) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .addQueuedMedia(cat, draft),
+                    onRemoveQueued: (cat, draftId) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .removeQueuedMedia(cat, draftId),
+                    onRenameQueued: (cat, draftId, title) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .renameQueuedMedia(cat, draftId, title),
+                    onReorderQueuedPhotos: (oldIdx, newIdx) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .reorderQueuedPhotos(oldIdx, newIdx),
+                    onRenameSaved: (attachmentId, title) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .renameSavedAttachment(
+                              args.itemId ?? state.savedItemId ?? '',
+                              attachmentId,
+                              title,
+                            ),
+                    onDeleteSaved: (attachmentId) =>
+                        ref.read(itemFormControllerProvider(args).notifier)
+                            .deleteSavedAttachment(attachmentId),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   ItemFormFields(

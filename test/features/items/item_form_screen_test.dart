@@ -136,7 +136,7 @@ void main() {
     expect(find.text('Enter a value before saving this item.'), findsOneWidget);
   });
 
-  testWidgets('edit mode renders save title and queued media warning', (
+  testWidgets('edit mode renders save title and attachment section', (
     tester,
   ) async {
     const args = ItemFormArgs.edit('item-1');
@@ -150,20 +150,13 @@ void main() {
         locationId: 'loc-1',
         quantityText: '2',
         valueText: '45.5',
-        queuedMedia: const [
-          ItemMediaUploadDraft(
-            name: 'photo.jpg',
-            filePath: '/tmp/photo.jpg',
-            type: 'photo',
-            primary: true,
-          ),
-        ],
       ),
     );
 
     expect(find.text('Edit Item'), findsOneWidget);
     expect(find.text('Save Item Changes'), findsOneWidget);
-    expect(find.text('Save the item to upload queued media.'), findsOneWidget);
+    // ItemFormAttachmentSection renders an "Attachments" header
+    expect(find.text('Attachments'), findsWidgets);
     expect(find.text('Purchase'), findsOneWidget);
     expect(find.text('Warranty'), findsOneWidget);
   });
