@@ -36,6 +36,7 @@ dependencies:
   mobile_scanner: ^6.0.2
   fl_chart: ^0.70.2
   image_picker: ^1.1.2
+  file_picker: ^8.0.3
   qr_flutter: ^4.1.0
   gal: ^2.3.2
   share_plus: ^10.1.4
