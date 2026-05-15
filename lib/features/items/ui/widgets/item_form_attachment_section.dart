@@ -132,7 +132,11 @@ class _ItemFormAttachmentSectionState
       return const SizedBox.shrink();
     }
 
-    final children = <Widget>[
+    // Only queued drafts go into the ReorderableListView so that the reorder
+    // index arithmetic is consistent with photoDrafts.length. Saved photos are
+    // rendered in a plain Column below the reorderable list to avoid incorrect
+    // index positions being passed to onReorder (CR-05).
+    final reorderableChildren = <Widget>[
       ...photoDrafts.asMap().entries.map((entry) {
         final draft = entry.value;
         final key = ValueKey(draft.draftId ?? 'draft_${entry.key}');
@@ -188,18 +192,6 @@ class _ItemFormAttachmentSectionState
                 ),
               );
       }),
-      ...savedPhotos.map(
-        (attachment) => SizedBox(
-          key: ValueKey('saved_photo_${attachment.id}'),
-          child: AttachmentSavedRow(
-            attachment: attachment,
-            onRename: (title) =>
-                widget.onRenameSaved(attachment.id, title),
-            onDelete: () => widget.onDeleteSaved(attachment.id),
-            onUndo: () => widget.onUndoDeleteSaved(attachment),
-          ),
-        ),
-      ),
     ];
 
     return ExpansionTile(
@@ -207,12 +199,25 @@ class _ItemFormAttachmentSectionState
       title: Text(_categoryDisplayName(l10n, 'photo')),
       initiallyExpanded: true,
       children: [
-        ReorderableListView(
-          buildDefaultDragHandles: false,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          onReorder: widget.onReorderQueuedPhotos,
-          children: children,
+        if (reorderableChildren.isNotEmpty)
+          ReorderableListView(
+            buildDefaultDragHandles: false,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            onReorder: widget.onReorderQueuedPhotos,
+            children: reorderableChildren,
+          ),
+        // Saved photos rendered outside the ReorderableListView so they do not
+        // participate in drag-reorder index calculations.
+        ...savedPhotos.map(
+          (attachment) => AttachmentSavedRow(
+            key: ValueKey('saved_photo_${attachment.id}'),
+            attachment: attachment,
+            onRename: (title) =>
+                widget.onRenameSaved(attachment.id, title),
+            onDelete: () => widget.onDeleteSaved(attachment.id),
+            onUndo: () => widget.onUndoDeleteSaved(attachment),
+          ),
         ),
       ],
     );
