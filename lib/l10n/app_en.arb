@@ -790,5 +790,47 @@
   "itemForm409ViewItem": "View Item",
   "itemFormSaveError": "Hoomi could not save this item. Try again.",
   "itemFormSaveRetry": "Retry",
-  "itemFormDateClearTooltip": "Clear date"
+  "itemFormDateClearTooltip": "Clear date",
+
+  "itemFormAddAttachment": "Add attachment",
+  "attachmentCategorySheetTitle": "Choose category",
+  "attachmentCategoryPhoto": "Photo",
+  "attachmentCategoryWarranty": "Warranty",
+  "attachmentCategoryManual": "Manual",
+  "attachmentCategoryAttachment": "Attachment",
+  "attachmentCategoryReceipt": "Receipt",
+  "attachmentSourceSheetTitle": "Add {categoryName}",
+  "@attachmentSourceSheetTitle": {
+    "placeholders": {
+      "categoryName": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentSourceCamera": "Take a photo",
+  "attachmentSourceGallery": "Choose from gallery",
+  "attachmentSourceFile": "Pick a file",
+  "attachmentPendingBadge": "Pending",
+  "attachmentRenameHint": "File name",
+  "attachmentDeleteTooltip": "Delete attachment",
+  "attachmentReorderTooltip": "Reorder",
+  "attachmentUploadFailedHint": "Upload failed — tap to retry",
+  "ocrSuccessBannerText": "Receipt scanned — fields pre-filled.",
+  "ocrSuccessBannerUndo": "Undo",
+  "ocrSuccessBannerDismiss": "Dismiss",
+  "ocrFailureSnackbar": "Couldn't read receipt — fill fields manually.",
+  "attachmentRemovedSnackbar": "Attachment removed.",
+  "attachmentRemovedUndo": "Undo",
+  "attachmentRenameError": "Couldn't rename attachment. Try again.",
+  "attachmentsEmptySection": "No attachments yet. Tap \"Add attachment\" to upload photos, receipts, or documents.",
+  "attachmentUploadError": "Couldn't upload {filename}. Tap to retry.",
+  "@attachmentUploadError": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "attachmentDeleteError": "Couldn't delete attachment. Try again.",
+  "attachmentsSection": "Attachments"
 }
