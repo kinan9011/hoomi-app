@@ -1921,4 +1921,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemFormDateClearTooltip => 'Clear date';
+
+  @override
+  String get itemFormAddAttachment => 'Add attachment';
+
+  @override
+  String get attachmentCategorySheetTitle => 'Choose category';
+
+  @override
+  String get attachmentCategoryPhoto => 'Photo';
+
+  @override
+  String get attachmentCategoryWarranty => 'Warranty';
+
+  @override
+  String get attachmentCategoryManual => 'Manual';
+
+  @override
+  String get attachmentCategoryAttachment => 'Attachment';
+
+  @override
+  String get attachmentCategoryReceipt => 'Receipt';
+
+  @override
+  String attachmentSourceSheetTitle(String categoryName) {
+    return 'Add $categoryName';
+  }
+
+  @override
+  String get attachmentSourceCamera => 'Take a photo';
+
+  @override
+  String get attachmentSourceGallery => 'Choose from gallery';
+
+  @override
+  String get attachmentSourceFile => 'Pick a file';
+
+  @override
+  String get attachmentPendingBadge => 'Pending';
+
+  @override
+  String get attachmentRenameHint => 'File name';
+
+  @override
+  String get attachmentDeleteTooltip => 'Delete attachment';
+
+  @override
+  String get attachmentReorderTooltip => 'Reorder';
+
+  @override
+  String get attachmentUploadFailedHint => 'Upload failed — tap to retry';
+
+  @override
+  String get ocrSuccessBannerText => 'Receipt scanned — fields pre-filled.';
+
+  @override
+  String get ocrSuccessBannerUndo => 'Undo';
+
+  @override
+  String get ocrSuccessBannerDismiss => 'Dismiss';
+
+  @override
+  String get ocrFailureSnackbar =>
+      'Couldn\'t read receipt — fill fields manually.';
+
+  @override
+  String get attachmentRemovedSnackbar => 'Attachment removed.';
+
+  @override
+  String get attachmentRemovedUndo => 'Undo';
+
+  @override
+  String get attachmentRenameError => 'Couldn\'t rename attachment. Try again.';
+
+  @override
+  String get attachmentsEmptySection =>
+      'No attachments yet. Tap \"Add attachment\" to upload photos, receipts, or documents.';
+
+  @override
+  String attachmentUploadError(String filename) {
+    return 'Couldn\'t upload $filename. Tap to retry.';
+  }
+
+  @override
+  String get attachmentDeleteError => 'Couldn\'t delete attachment. Try again.';
+
+  @override
+  String get attachmentsSection => 'Attachments';
 }

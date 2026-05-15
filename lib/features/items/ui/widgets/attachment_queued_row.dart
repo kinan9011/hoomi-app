@@ -1,0 +1,245 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../models/item_models.dart';
+
+/// A row widget for a pending (not-yet-uploaded) attachment.
+/// Shows filename/thumbnail, "Pending" chip or upload progress,
+/// inline rename on filename tap, and a delete button.
+class AttachmentQueuedRow extends StatefulWidget {
+  const AttachmentQueuedRow({
+    super.key,
+    required this.draft,
+    required this.isUploading,
+    required this.onDelete,
+    required this.onRename,
+    this.isUploadFailed = false,
+    this.onRetry,
+  });
+
+  final ItemMediaUploadDraft draft;
+  final bool isUploading;
+  final bool isUploadFailed;
+  final VoidCallback onDelete;
+  final void Function(String newTitle) onRename;
+  final VoidCallback? onRetry;
+
+  @override
+  State<AttachmentQueuedRow> createState() => _AttachmentQueuedRowState();
+}
+
+class _AttachmentQueuedRowState extends State<AttachmentQueuedRow> {
+  bool _isRenaming = false;
+  late TextEditingController _nameController;
+  late FocusNode _focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: widget.draft.name);
+    _focusNode = FocusNode();
+  }
+
+  @override
+  void didUpdateWidget(AttachmentQueuedRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.draft.name != widget.draft.name && !_isRenaming) {
+      _nameController.text = widget.draft.name;
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _startRename() {
+    setState(() {
+      _isRenaming = true;
+      _nameController.text = widget.draft.name;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _focusNode.requestFocus();
+    });
+  }
+
+  void _commitRename() {
+    final newTitle = _nameController.text.trim();
+    if (newTitle.isNotEmpty) {
+      widget.onRename(newTitle);
+    }
+    setState(() => _isRenaming = false);
+  }
+
+  void _cancelRename() {
+    _nameController.text = widget.draft.name;
+    setState(() => _isRenaming = false);
+  }
+
+  bool _isImageMime(String? mimeType) {
+    if (mimeType == null) return false;
+    return mimeType.startsWith('image/');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isImage = _isImageMime(widget.draft.mimeType);
+
+    return Semantics(
+      label:
+          '${widget.draft.name}, ${widget.draft.type}, ${widget.isUploading ? l10n.attachmentPendingBadge : ''}',
+      child: SizedBox(
+        height: 72,
+        child: Row(
+          children: [
+            const SizedBox(width: HoomiSpacing.sm),
+            // Thumbnail
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: SizedBox(
+                width: 48,
+                height: 48,
+                child: isImage && widget.draft.filePath.isNotEmpty
+                    ? _ImageThumbnail(filePath: widget.draft.filePath)
+                    : Icon(
+                        Icons.insert_drive_file_outlined,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.sm),
+            // Name + status
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (_isRenaming)
+                    KeyboardListener(
+                      focusNode: FocusNode(),
+                      onKeyEvent: (event) {
+                        if (event is KeyDownEvent &&
+                            event.logicalKey == LogicalKeyboardKey.escape) {
+                          _cancelRename();
+                        }
+                      },
+                      child: TextFormField(
+                        controller: _nameController,
+                        focusNode: _focusNode,
+                        autofocus: true,
+                        decoration: InputDecoration(
+                          hintText: l10n.attachmentRenameHint,
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: HoomiSpacing.xs,
+                            vertical: HoomiSpacing.xs,
+                          ),
+                        ),
+                        style: theme.textTheme.bodySmall,
+                        onFieldSubmitted: (_) => _commitRename(),
+                        onEditingComplete: _commitRename,
+                      ),
+                    )
+                  else
+                    GestureDetector(
+                      onTap: _startRename,
+                      child: Semantics(
+                        label: 'Rename attachment, ${widget.draft.name}',
+                        child: Text(
+                          widget.draft.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 2),
+                  if (widget.isUploading)
+                    Semantics(
+                      label: 'Uploading ${widget.draft.name}',
+                      child: const LinearProgressIndicator(minHeight: 4),
+                    )
+                  else if (widget.isUploadFailed)
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          size: 16,
+                          color: theme.colorScheme.error,
+                        ),
+                        const SizedBox(width: HoomiSpacing.xs),
+                        Flexible(
+                          child: Text(
+                            l10n.attachmentUploadFailedHint,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.error,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    ExcludeSemantics(
+                      child: Chip(
+                        label: Text(
+                          l10n.attachmentPendingBadge,
+                          style: theme.textTheme.labelSmall,
+                        ),
+                        padding: EdgeInsets.zero,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            // Trailing action
+            if (widget.isUploadFailed && widget.onRetry != null)
+              IconButton(
+                icon: const Icon(Icons.refresh),
+                onPressed: widget.onRetry,
+                tooltip: l10n.attachmentUploadFailedHint,
+              )
+            else
+              IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: widget.onDelete,
+                tooltip: l10n.attachmentDeleteTooltip,
+              ),
+            const SizedBox(width: HoomiSpacing.xs),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Displays an image thumbnail from a file path.
+class _ImageThumbnail extends StatelessWidget {
+  const _ImageThumbnail({required this.filePath});
+
+  final String filePath;
+
+  @override
+  Widget build(BuildContext context) {
+    try {
+      return Image.asset(
+        filePath,
+        fit: BoxFit.cover,
+        errorBuilder: (context2, e, s) => const Icon(
+          Icons.insert_drive_file_outlined,
+        ),
+      );
+    } catch (e) {
+      return const Icon(Icons.insert_drive_file_outlined);
+    }
+  }
+}

@@ -1925,4 +1925,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormDateClearTooltip => 'مسح التاريخ';
+
+  @override
+  String get itemFormAddAttachment => 'إضافة مرفق';
+
+  @override
+  String get attachmentCategorySheetTitle => 'اختر الفئة';
+
+  @override
+  String get attachmentCategoryPhoto => 'صورة';
+
+  @override
+  String get attachmentCategoryWarranty => 'ضمان';
+
+  @override
+  String get attachmentCategoryManual => 'دليل الاستخدام';
+
+  @override
+  String get attachmentCategoryAttachment => 'مرفق';
+
+  @override
+  String get attachmentCategoryReceipt => 'إيصال';
+
+  @override
+  String attachmentSourceSheetTitle(String categoryName) {
+    return 'إضافة $categoryName';
+  }
+
+  @override
+  String get attachmentSourceCamera => 'التقاط صورة';
+
+  @override
+  String get attachmentSourceGallery => 'الاختيار من المعرض';
+
+  @override
+  String get attachmentSourceFile => 'اختيار ملف';
+
+  @override
+  String get attachmentPendingBadge => 'في الانتظار';
+
+  @override
+  String get attachmentRenameHint => 'اسم الملف';
+
+  @override
+  String get attachmentDeleteTooltip => 'حذف المرفق';
+
+  @override
+  String get attachmentReorderTooltip => 'إعادة الترتيب';
+
+  @override
+  String get attachmentUploadFailedHint => 'فشل الرفع — انقر للمحاولة مجدداً';
+
+  @override
+  String get ocrSuccessBannerText => 'تم مسح الإيصال — تم ملء الحقول تلقائياً.';
+
+  @override
+  String get ocrSuccessBannerUndo => 'تراجع';
+
+  @override
+  String get ocrSuccessBannerDismiss => 'إغلاق';
+
+  @override
+  String get ocrFailureSnackbar =>
+      'تعذر قراءة الإيصال — يرجى ملء الحقول يدوياً.';
+
+  @override
+  String get attachmentRemovedSnackbar => 'تمت إزالة المرفق.';
+
+  @override
+  String get attachmentRemovedUndo => 'تراجع';
+
+  @override
+  String get attachmentRenameError => 'تعذر إعادة تسمية المرفق. حاول مجدداً.';
+
+  @override
+  String get attachmentsEmptySection =>
+      'لا توجد مرفقات بعد. انقر على \"إضافة مرفق\" لرفع الصور والإيصالات أو المستندات.';
+
+  @override
+  String attachmentUploadError(String filename) {
+    return 'تعذر رفع $filename. انقر للمحاولة مجدداً.';
+  }
+
+  @override
+  String get attachmentDeleteError => 'تعذر حذف المرفق. حاول مجدداً.';
+
+  @override
+  String get attachmentsSection => 'المرفقات';
 }
