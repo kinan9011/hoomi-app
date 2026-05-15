@@ -8,6 +8,7 @@ import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/locations/ui/locations_screen.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -55,7 +56,11 @@ void main() {
         overrides: [
           taxonomyControllerProvider.overrideWith((ref) => controller),
         ],
-        child: const MaterialApp(home: LocationsScreen()),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const LocationsScreen(),
+        ),
       ),
     );
     await tester.pump();
