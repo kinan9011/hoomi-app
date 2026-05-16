@@ -8,8 +8,8 @@ progress:
   total_phases: 31
   completed_phases: 21
   total_plans: 101
-  completed_plans: 86
-  percent: 69
+  completed_plans: 87
+  percent: 70
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -77,7 +77,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Completed | 100% |
-| 22 | Profile — Security and Account Management | In Progress | 75% (3/4 plans) |
+| 22 | Profile — Security and Account Management | In Progress | 100% (4/4 plans, checkpoint pending) |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
@@ -155,9 +155,11 @@ Phase 22 Plan 02 executed 2026-05-16. SecurityController StateNotifier with Totp
 
 Phase 22 Plan 03 executed 2026-05-16. SecurityScreen + 4 section widgets (TotpSection, WebAuthnSection, AuthLinksSection, DangerZone). QrImageView + Pinput TOTP flow, unlink confirm dialog, email-typed delete confirmation. 35 EN+AR l10n keys. 0 analyze errors.
 
+Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, AppRoutes.profileSecurity constant, _protectedPaths + _isProtectedPath guards extended, Security ListTile in ProfileScreen. 0 lib/ analyze errors, 8/8 SEC-* tests pass. Awaiting human checkpoint verification.
+
 ## Next Command
 
-`/gsd-execute-phase 22 --plan 04`
+`/gsd-execute-phase 23` (after human verify checkpoint approved)
 
 ## Preplanned Phase 03
 
