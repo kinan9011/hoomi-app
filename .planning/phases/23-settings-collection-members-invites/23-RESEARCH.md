@@ -712,22 +712,19 @@ Arabic translations follow the same key names in `app_ar.arb`.
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Backend response shape for /groups, /groups/members, /groups/invitations**
+1. **RESOLVED: Backend response shape for /groups, /groups/members, /groups/invitations**
    - What we know: `/api/v1/groups/statistics` returns direct JSON object (no wrapper). `/api/v1/users/self/auth-links` returns `{"items": [...]}` Results wrapper.
-   - What's unclear: Which pattern does `/api/v1/groups/members` use? Bare list or Results wrapper?
-   - Recommendation: Defensive parsing in repository (check `data is List` first). If a test run against the backend is possible before Plan 01, verify once and hard-code.
+   - Resolution: Use defensive parsing in repository — `data is List ? data : data['items'] as List`. Plans 01 and 02 incorporate this mitigation explicitly.
 
-2. **Valid role enum values**
+2. **RESOLVED: Valid role enum values**
    - What we know: `AuthUser.groupRole` field exists as a String.
-   - What's unclear: Exact enum values the backend accepts for PUT role.
-   - Recommendation: Use `['owner', 'editor', 'viewer']` as the PopupMenu options (common Hoomi convention); plan should include a note to adjust if backend returns 422.
+   - Resolution: Use `['owner', 'editor', 'viewer']` as the PopupMenu options; Plans 02 and 04 include a note to adjust if backend returns 422 on first real test run.
 
-3. **PUT /api/v1/groups — does it require all fields or supports partial update?**
+3. **RESOLVED: PUT /api/v1/groups — does it require all fields or supports partial update?**
    - What we know: PUT /api/v1/users/self requires both name and email even for name-only update (Pitfall 1 in existing RESEARCH.md).
-   - What's unclear: Does PUT /api/v1/groups similarly require the full group object?
-   - Recommendation: Always send all three fields (name, currency, warrantyAlertDays) on save. Load current values first, pre-populate form.
+   - Resolution: Always send all three fields (name, currency, warrantyAlertDays) on save. Load current values first, pre-populate form. Plan 23-02 CollectionController.save() uses this approach.
 
 ---
 
