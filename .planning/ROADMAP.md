@@ -652,7 +652,23 @@ Plans:
 - **Members sub-screen:** List with search, role assignment, remove member — `GET/DELETE /groups/members`, `PUT /groups/members/{id}/role`
 - **Invites sub-screen:** Create invitation, list invites, copy link, delete — `POST/GET/DELETE /groups/invitations`
 - Routes: `/settings/collection`, `/settings/members`, `/settings/invites`
-- Models: `GroupMember`, `GroupInvitation`
+- Models: `GroupMember`, `GroupInvitation`, `GroupInfo`
+
+**Plans:** 6 plans
+
+**Wave 1**
+- [ ] 23-01-PLAN.md — Models (GroupInfo, GroupMember, GroupInvitation) + 8 repository methods + 4 RED test stubs
+
+**Wave 2** *(blocked on Wave 1; 23-02 and 23-03 run in parallel)*
+- [ ] 23-02-PLAN.md — CollectionController + MembersController + COL/MEM tests GREEN
+- [ ] 23-03-PLAN.md — InvitesController + INV tests GREEN
+
+**Wave 3** *(blocked on Wave 2; 23-04 and 23-05 run in parallel)*
+- [ ] 23-04-PLAN.md — CollectionScreen + MembersScreen + MemberListTile widget
+- [ ] 23-05-PLAN.md — InvitesScreen + InvitationListTile widget
+
+**Wave 4** *(blocked on Wave 3)*
+- [ ] 23-06-PLAN.md — GoRouter children + SettingsScreen tiles + ARB l10n + 10/10 tests GREEN + human verify
 
 **Depends on:** Phase 8
 
