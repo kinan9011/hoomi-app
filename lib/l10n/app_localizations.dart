@@ -5731,6 +5731,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get trashRetry;
+
+  /// No description provided for @adminDrawerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminDrawerLabel;
+
+  /// No description provided for @adminPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Panel'**
+  String get adminPanelTitle;
+
+  /// No description provided for @adminUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminUsersTitle;
+
+  /// No description provided for @adminUnblockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock Requests'**
+  String get adminUnblockTitle;
+
+  /// No description provided for @adminUsersSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users...'**
+  String get adminUsersSearch;
+
+  /// No description provided for @adminUsersEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get adminUsersEmptyHeading;
+
+  /// No description provided for @adminUsersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get adminUsersEmptyBody;
+
+  /// No description provided for @adminUsersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load users. Pull to retry.'**
+  String get adminUsersLoadError;
+
+  /// No description provided for @adminUnblockEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests'**
+  String get adminUnblockEmptyHeading;
+
+  /// No description provided for @adminUnblockEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All unblock requests have been handled.'**
+  String get adminUnblockEmptyBody;
+
+  /// No description provided for @adminUnblockLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load requests. Pull to retry.'**
+  String get adminUnblockLoadError;
+
+  /// No description provided for @adminBlockUserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this user?'**
+  String get adminBlockUserTitle;
+
+  /// No description provided for @adminBlockUserBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will lose access until unblocked.'**
+  String get adminBlockUserBody;
+
+  /// No description provided for @adminDeleteUserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this user?'**
+  String get adminDeleteUserTitle;
+
+  /// No description provided for @adminDeleteUserBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get adminDeleteUserBody;
+
+  /// No description provided for @adminDenyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny unblock request'**
+  String get adminDenyTitle;
+
+  /// No description provided for @adminAssignRoleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign role'**
+  String get adminAssignRoleTitle;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get adminDeny;
+
+  /// No description provided for @adminBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get adminBlock;
+
+  /// No description provided for @adminUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get adminUnblock;
+
+  /// No description provided for @adminDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get adminDelete;
+
+  /// No description provided for @adminAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get adminAssign;
 }
 
 class _AppLocalizationsDelegate
