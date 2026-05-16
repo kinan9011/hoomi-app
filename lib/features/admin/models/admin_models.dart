@@ -1,50 +1,51 @@
-/// Plain Dart model classes for admin panel — no freezed, no JSON yet.
-/// Stub classes for TDD phase 26 RED baseline.
+// ignore_for_file: invalid_annotation_target
 
-class AdminUser {
-  const AdminUser({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.isBlocked,
-    required this.isSuperuser,
-    required this.role,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String id;
-  final String name;
-  final String email;
-  final bool isBlocked;
-  final bool isSuperuser;
-  final String role;
+part 'admin_models.freezed.dart';
+part 'admin_models.g.dart';
+
+/// A user returned by GET /api/v1/admin/users.
+@freezed
+class AdminUser with _$AdminUser {
+  const factory AdminUser({
+    required String id,
+    required String name,
+    required String email,
+    required bool isBlocked,
+    required bool isSuperuser,
+    required String role,
+  }) = _AdminUser;
+
+  factory AdminUser.fromJson(Map<String, dynamic> json) =>
+      _$AdminUserFromJson(json);
 }
 
-class PaginatedUsers {
-  const PaginatedUsers({
-    required this.items,
-    required this.total,
-    required this.page,
-    required this.pageSize,
-  });
+/// Paginated list of users returned by GET /api/v1/admin/users.
+@freezed
+class PaginatedUsers with _$PaginatedUsers {
+  const factory PaginatedUsers({
+    required List<AdminUser> items,
+    required int total,
+    required int page,
+    required int pageSize,
+  }) = _PaginatedUsers;
 
-  final List<AdminUser> items;
-  final int total;
-  final int page;
-  final int pageSize;
+  factory PaginatedUsers.fromJson(Map<String, dynamic> json) =>
+      _$PaginatedUsersFromJson(json);
 }
 
-class UnblockRequest {
-  const UnblockRequest({
-    required this.id,
-    required this.userName,
-    required this.userEmail,
-    required this.reason,
-    required this.createdAt,
-  });
+/// An unblock request returned by GET /api/v1/admin/unblock-requests.
+@freezed
+class UnblockRequest with _$UnblockRequest {
+  const factory UnblockRequest({
+    required String id,
+    required String userName,
+    required String userEmail,
+    required String reason,
+    required DateTime createdAt,
+  }) = _UnblockRequest;
 
-  final String id;
-  final String userName;
-  final String userEmail;
-  final String reason;
-  final DateTime createdAt;
+  factory UnblockRequest.fromJson(Map<String, dynamic> json) =>
+      _$UnblockRequestFromJson(json);
 }
