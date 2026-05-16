@@ -545,6 +545,23 @@ Plans:
 
 **Goal:** Replace the analytics placeholder with real charts using the existing fl_chart dependency.
 
+**Plans:** 5 plans
+
+Plans:
+- [ ] 20-01-PLAN.md — Test stubs: 8 failing tests (ANLT-01..08) for controller and screen
+- [ ] 20-02-PLAN.md — Models (7 freezed), repository (7 fetch methods, _guard()), 25 ARB keys
+- [ ] 20-03-PLAN.md — AnalyticsController: parallel load, per-section isolation, setPeriod, refresh
+- [ ] 20-04-PLAN.md — UI widgets: section shell, donut/line/bar charts, list card, lent card, item row
+- [ ] 20-05-PLAN.md — Screen wiring: ConsumerWidget, 7 sections assembled, all 8 tests pass
+
+**Wave 1:** 20-01-PLAN.md
+**Wave 2:** 20-02-PLAN.md
+**Wave 3:** 20-03-PLAN.md
+**Wave 4:** 20-04-PLAN.md
+**Wave 5:** 20-05-PLAN.md
+
+**Requirements:** ANLT-01 to ANLT-08
+
 **Features:**
 - **Value by Category** pie/donut chart — `GET /groups/statistics/tags`
 - **Value by Location** pie/donut chart — `GET /groups/statistics/locations`
