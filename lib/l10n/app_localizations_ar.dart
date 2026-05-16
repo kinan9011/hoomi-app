@@ -721,6 +721,81 @@ class AppLocalizationsAr extends AppLocalizations {
       'ستظهر المخططات ورؤى المخزون هنا بعد اكتمال عمل التحليلات.';
 
   @override
+  String get analyticsTitle => 'التحليلات';
+
+  @override
+  String get analyticsCategoryValueTitle => 'القيمة حسب الفئة';
+
+  @override
+  String get analyticsLocationValueTitle => 'القيمة حسب الموقع';
+
+  @override
+  String get analyticsTotalValueOverTimeTitle => 'إجمالي القيمة عبر الزمن';
+
+  @override
+  String get analyticsMaintenanceCostsTitle => 'تكاليف الصيانة';
+
+  @override
+  String get analyticsTopItemsTitle => 'أغلى العناصر';
+
+  @override
+  String get analyticsWarrantyExpiringTitle => 'الضمانات القادمة';
+
+  @override
+  String get analyticsWarrantyExpiringSubtitle => 'تنتهي خلال 30 يومًا';
+
+  @override
+  String get analyticsLentItemsTitle => 'العناصر المُعارة';
+
+  @override
+  String get analyticsTotalLabel => 'الإجمالي';
+
+  @override
+  String get analyticsPeriod1M => 'شهر';
+
+  @override
+  String get analyticsPeriod3M => '3 أشهر';
+
+  @override
+  String get analyticsPeriod6M => '6 أشهر';
+
+  @override
+  String get analyticsPeriod1Y => 'سنة';
+
+  @override
+  String get analyticsPeriodAll => 'الكل';
+
+  @override
+  String get analyticsViewAllLent => 'عرض الكل';
+
+  @override
+  String get analyticsSectionError => 'تعذّر تحميل هذا القسم';
+
+  @override
+  String get analyticsSectionRetry => 'إعادة المحاولة';
+
+  @override
+  String get analyticsCategoryEmpty => 'لا توجد بيانات';
+
+  @override
+  String get analyticsLocationEmpty => 'لا توجد بيانات';
+
+  @override
+  String get analyticsValueOverTimeEmpty => 'لا توجد بيانات لهذه الفترة';
+
+  @override
+  String get analyticsMaintenanceCostsEmpty => 'لا توجد تكاليف صيانة مسجّلة';
+
+  @override
+  String get analyticsTopItemsEmpty => 'لا توجد عناصر';
+
+  @override
+  String get analyticsWarrantyExpiringEmpty => 'لا توجد ضمانات تنتهي قريبًا';
+
+  @override
+  String get analyticsRefreshing => 'جارٍ تحديث التحليلات';
+
+  @override
   String get profilePlaceholderTitle => 'الملف الشخصي قريبًا';
 
   @override

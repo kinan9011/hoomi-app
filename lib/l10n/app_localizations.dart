@@ -1364,6 +1364,156 @@ abstract class AppLocalizations {
   /// **'Charts and inventory insights will appear here after the analytics work is ready.'**
   String get analyticsPlaceholderBody;
 
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analyticsTitle;
+
+  /// No description provided for @analyticsCategoryValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Value by Category'**
+  String get analyticsCategoryValueTitle;
+
+  /// No description provided for @analyticsLocationValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Value by Location'**
+  String get analyticsLocationValueTitle;
+
+  /// No description provided for @analyticsTotalValueOverTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Value Over Time'**
+  String get analyticsTotalValueOverTimeTitle;
+
+  /// No description provided for @analyticsMaintenanceCostsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Costs'**
+  String get analyticsMaintenanceCostsTitle;
+
+  /// No description provided for @analyticsTopItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Expensive Items'**
+  String get analyticsTopItemsTitle;
+
+  /// No description provided for @analyticsWarrantyExpiringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Warranties'**
+  String get analyticsWarrantyExpiringTitle;
+
+  /// No description provided for @analyticsWarrantyExpiringSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring within 30 days'**
+  String get analyticsWarrantyExpiringSubtitle;
+
+  /// No description provided for @analyticsLentItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent Items'**
+  String get analyticsLentItemsTitle;
+
+  /// No description provided for @analyticsTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get analyticsTotalLabel;
+
+  /// No description provided for @analyticsPeriod1M.
+  ///
+  /// In en, this message translates to:
+  /// **'1M'**
+  String get analyticsPeriod1M;
+
+  /// No description provided for @analyticsPeriod3M.
+  ///
+  /// In en, this message translates to:
+  /// **'3M'**
+  String get analyticsPeriod3M;
+
+  /// No description provided for @analyticsPeriod6M.
+  ///
+  /// In en, this message translates to:
+  /// **'6M'**
+  String get analyticsPeriod6M;
+
+  /// No description provided for @analyticsPeriod1Y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get analyticsPeriod1Y;
+
+  /// No description provided for @analyticsPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get analyticsPeriodAll;
+
+  /// No description provided for @analyticsViewAllLent.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get analyticsViewAllLent;
+
+  /// No description provided for @analyticsSectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this section'**
+  String get analyticsSectionError;
+
+  /// No description provided for @analyticsSectionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get analyticsSectionRetry;
+
+  /// No description provided for @analyticsCategoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get analyticsCategoryEmpty;
+
+  /// No description provided for @analyticsLocationEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get analyticsLocationEmpty;
+
+  /// No description provided for @analyticsValueOverTimeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this period'**
+  String get analyticsValueOverTimeEmpty;
+
+  /// No description provided for @analyticsMaintenanceCostsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance costs recorded'**
+  String get analyticsMaintenanceCostsEmpty;
+
+  /// No description provided for @analyticsTopItemsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get analyticsTopItemsEmpty;
+
+  /// No description provided for @analyticsWarrantyExpiringEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranties expiring soon'**
+  String get analyticsWarrantyExpiringEmpty;
+
+  /// No description provided for @analyticsRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing analytics'**
+  String get analyticsRefreshing;
+
   /// No description provided for @profilePlaceholderTitle.
   ///
   /// In en, this message translates to:

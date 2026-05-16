@@ -717,6 +717,81 @@ class AppLocalizationsEn extends AppLocalizations {
       'Charts and inventory insights will appear here after the analytics work is ready.';
 
   @override
+  String get analyticsTitle => 'Analytics';
+
+  @override
+  String get analyticsCategoryValueTitle => 'Value by Category';
+
+  @override
+  String get analyticsLocationValueTitle => 'Value by Location';
+
+  @override
+  String get analyticsTotalValueOverTimeTitle => 'Total Value Over Time';
+
+  @override
+  String get analyticsMaintenanceCostsTitle => 'Maintenance Costs';
+
+  @override
+  String get analyticsTopItemsTitle => 'Most Expensive Items';
+
+  @override
+  String get analyticsWarrantyExpiringTitle => 'Upcoming Warranties';
+
+  @override
+  String get analyticsWarrantyExpiringSubtitle => 'Expiring within 30 days';
+
+  @override
+  String get analyticsLentItemsTitle => 'Lent Items';
+
+  @override
+  String get analyticsTotalLabel => 'Total';
+
+  @override
+  String get analyticsPeriod1M => '1M';
+
+  @override
+  String get analyticsPeriod3M => '3M';
+
+  @override
+  String get analyticsPeriod6M => '6M';
+
+  @override
+  String get analyticsPeriod1Y => '1Y';
+
+  @override
+  String get analyticsPeriodAll => 'All';
+
+  @override
+  String get analyticsViewAllLent => 'View all';
+
+  @override
+  String get analyticsSectionError => 'Couldn\'t load this section';
+
+  @override
+  String get analyticsSectionRetry => 'Try again';
+
+  @override
+  String get analyticsCategoryEmpty => 'No data available';
+
+  @override
+  String get analyticsLocationEmpty => 'No data available';
+
+  @override
+  String get analyticsValueOverTimeEmpty => 'No data for this period';
+
+  @override
+  String get analyticsMaintenanceCostsEmpty => 'No maintenance costs recorded';
+
+  @override
+  String get analyticsTopItemsEmpty => 'No items found';
+
+  @override
+  String get analyticsWarrantyExpiringEmpty => 'No warranties expiring soon';
+
+  @override
+  String get analyticsRefreshing => 'Refreshing analytics';
+
+  @override
   String get profilePlaceholderTitle => 'Profile Coming Next';
 
   @override
