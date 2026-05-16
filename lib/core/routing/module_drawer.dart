@@ -16,11 +16,14 @@ class ModuleDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final isSuperuser =
+        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
     return Drawer(
       child: SafeArea(
         child: ModuleNavigationSections(
           selectedRoute: selectedRoute,
           onNavigate: onNavigate,
+          isSuperuser: isSuperuser,
           onSignOut: () {
             ref.read(authControllerProvider.notifier).logout();
           },
@@ -37,12 +40,14 @@ class ModuleNavigationSections extends StatelessWidget {
     this.onNavigate,
     this.onSignOut,
     this.showHeader = true,
+    this.isSuperuser = false,
   });
 
   final String? selectedRoute;
   final void Function(String route)? onNavigate;
   final VoidCallback? onSignOut;
   final bool showHeader;
+  final bool isSuperuser;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +82,29 @@ class ModuleNavigationSections extends StatelessWidget {
           selectedRoute: selectedRoute,
           onTap: _handleTap,
         ),
+        if (isSuperuser) ...[
+          const SizedBox(height: HoomiSpacing.md),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: Text(
+              l10n.adminDrawerLabel,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          ListTile(
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
+            leading: const Icon(Icons.admin_panel_settings_outlined),
+            title: Text(l10n.adminPanelTitle),
+            selected: selectedRoute?.startsWith('/admin') ?? false,
+            onTap: () => _handleTap('/admin/users'),
+          ),
+        ],
         const SizedBox(height: HoomiSpacing.lg),
         const Divider(),
         ...footerDestinations.map(

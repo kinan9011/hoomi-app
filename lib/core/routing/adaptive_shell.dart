@@ -123,7 +123,7 @@ class AdaptiveShell extends ConsumerWidget {
   }
 }
 
-class _DesktopSidebar extends StatelessWidget {
+class _DesktopSidebar extends ConsumerWidget {
   const _DesktopSidebar({
     required this.currentRoute,
     required this.selectedIndex,
@@ -139,8 +139,10 @@ class _DesktopSidebar extends StatelessWidget {
   final VoidCallback onSignOut;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final isSuperuser =
+        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
 
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
@@ -180,6 +182,7 @@ class _DesktopSidebar extends StatelessWidget {
               onNavigate: onNavigate,
               onSignOut: onSignOut,
               showHeader: false,
+              isSuperuser: isSuperuser,
             ),
           ),
         ],
