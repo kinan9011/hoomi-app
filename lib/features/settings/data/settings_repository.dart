@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -280,6 +283,117 @@ class SettingsRepository {
   /// Deletes a share link via DELETE /api/v1/shares/{id} (204 No Content).
   Future<void> deleteShare(String id) async {
     await _guard(() => _dio.delete<void>('/api/v1/shares/$id'));
+  }
+
+  // --- Subscription ---
+
+  /// Returns subscription tier/status from GET /api/v1/users/self/subscription.
+  Future<UserSubscriptionDetail> fetchSubscriptionDetail() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/subscription'),
+    );
+    return UserSubscriptionDetail.fromJson(r.data ?? {});
+  }
+
+  /// Returns usage quotas from GET /api/v1/users/self/usage.
+  Future<UserUsage> fetchUsage() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/usage'),
+    );
+    return UserUsage.fromJson(r.data ?? {});
+  }
+
+  /// Returns last 5 payment entries from GET /api/v1/users/self/payments.
+  Future<List<PaymentEntry>> fetchPayments() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/users/self/payments'),
+    );
+    final data = r.data;
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(PaymentEntry.fromJson)
+        .take(5)
+        .toList();
+  }
+
+  /// Cancels the active subscription via POST /api/v1/subscription/cancel (204).
+  Future<void> cancelSubscription() async {
+    await _guard(
+      () => _dio.post<void>('/api/v1/subscription/cancel', data: {}),
+    );
+  }
+
+  // --- Backup ---
+
+  /// Exports a backup archive via POST /api/v1/backups/export.
+  /// [modules] filters which data is included (empty = all).
+  Future<Uint8List> exportBackup(List<String> modules) async {
+    final r = await _guard(
+      () => _dio.post<List<int>>(
+        '/api/v1/backups/export',
+        data: {'modules': modules},
+        options: Options(responseType: ResponseType.bytes),
+      ),
+    );
+    return Uint8List.fromList(r.data ?? []);
+  }
+
+  /// Imports a backup archive via POST /api/v1/backups/import (204).
+  /// [strategy] is one of 'merge' or 'replace'.
+  Future<void> importBackup(File file, String strategy) async {
+    final formData = FormData.fromMap({
+      'file': await MultipartFile.fromFile(file.path, filename: 'backup.zip'),
+      'strategy': strategy,
+    });
+    await _guard(
+      () => _dio.post<void>('/api/v1/backups/import', data: formData),
+    );
+  }
+
+  // --- Trash ---
+
+  /// Returns all soft-deleted items from GET /api/v1/trash.
+  Future<List<TrashItem>> fetchTrash() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/trash'),
+    );
+    final data = r.data;
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(TrashItem.fromJson)
+        .toList();
+  }
+
+  /// Restores a trashed item via POST /api/v1/trash/{id}/restore (204).
+  Future<void> restoreTrashItem(String id) async {
+    await _guard(
+      () => _dio.post<void>('/api/v1/trash/$id/restore'),
+    );
+  }
+
+  // --- Utilities ---
+
+  /// Runs a server-side maintenance utility via POST /api/v1/utils/{action} (204).
+  /// Valid actions: 'ensure-asset-ids', 'set-primary-photos',
+  ///                'create-thumbnails', 'zero-datetimes'.
+  Future<void> runUtility(String action) async {
+    await _guard(
+      () => _dio.post<void>('/api/v1/utils/$action', data: {}),
+    );
+  }
+
+  /// Permanently deletes all inventory items via DELETE /api/v1/items (204).
+  /// Requires confirmation payload to prevent accidental invocation.
+  Future<void> wipeInventory() async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/items', data: {'confirm': 'DELETE'}),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
