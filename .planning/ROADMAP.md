@@ -585,6 +585,22 @@ Plans:
 - Route: add `/reports` to router and module drawer
 - Download/share generated files
 
+**Plans:** 5 plans
+
+**Wave 1:** 21-01-PLAN.md
+**Wave 2:** 21-02-PLAN.md
+**Wave 3:** 21-03-PLAN.md
+**Wave 4:** 21-04-PLAN.md
+**Wave 5:** 21-05-PLAN.md
+
+Plans:
+- [ ] 21-01-PLAN.md — RED test stubs for RPT-01..05 + stub source files
+- [ ] 21-02-PLAN.md — ReportsRepository (HTTP bytes), 25 ARB keys
+- [ ] 21-03-PLAN.md — InsuranceReportController, BomReportController, LabelSheetController
+- [ ] 21-04-PLAN.md — ReportsScreen UI + 3 card widgets + MultiSelectChipField
+- [ ] 21-05-PLAN.md — Route /reports, drawer entry, RPT-05 GREEN, human verify
+
+**Requirements:** RPT-01 to RPT-05
 **Depends on:** Phase 10
 
 ---
