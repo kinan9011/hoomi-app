@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../controllers/roles_controller.dart';
+import '../../models/settings_models.dart';
+
+class RoleListTile extends ConsumerWidget {
+  const RoleListTile({
+    super.key,
+    required this.role,
+    required this.onEdit,
+  });
+
+  final GroupRole role;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final state = ref.watch(rolesControllerProvider);
+    final isDeleting = state.deletingId == role.id;
+
+    return ListTile(
+      leading: Icon(
+        role.isSystem ? Icons.lock_outlined : Icons.shield_outlined,
+        color: colorScheme.secondary,
+      ),
+      title: Text(role.name, style: theme.textTheme.bodyMedium),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            role.description,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          Row(
+            children: [
+              if (role.isSystem)
+                Chip(
+                  label: const Text('System'),
+                  backgroundColor: colorScheme.secondaryContainer,
+                  padding: EdgeInsets.zero,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  labelStyle: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSecondaryContainer,
+                  ),
+                ),
+              const SizedBox(width: HoomiSpacing.xs),
+              Text(
+                '${role.userCount} members',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      trailing: role.isSystem
+          ? Icon(
+              Icons.lock_outlined,
+              color: colorScheme.onSurfaceVariant,
+              size: 16,
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: onEdit,
+                  tooltip: 'Edit role',
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                isDeleting
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : IconButton(
+                        icon: Icon(
+                          Icons.delete_outline,
+                          color: colorScheme.error,
+                        ),
+                        onPressed: () => ref
+                            .read(rolesControllerProvider.notifier)
+                            .deleteRole(role.id),
+                        tooltip: 'Delete role',
+                      ),
+              ],
+            ),
+    );
+  }
+}
