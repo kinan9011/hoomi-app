@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/dio_provider.dart';
+import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
 
 final analyticsRepositoryProvider = Provider<AnalyticsRepository>(

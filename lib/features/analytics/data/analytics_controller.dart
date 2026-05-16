@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dashboard/data/dashboard_controller.dart'
     show DashboardSection, DashboardSectionStatus;
+import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
 import 'analytics_repository.dart';
 
