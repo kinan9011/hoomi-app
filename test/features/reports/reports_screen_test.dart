@@ -1,14 +1,92 @@
-import 'package:flutter_test/flutter_test.dart';
-// ignore: unused_import
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
-// ignore: unused_import
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-// ignore: unused_import
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/locations/data/locations_repository.dart';
+import 'package:hoomi_app/features/locations/models/location_models.dart';
+import 'package:hoomi_app/features/reports/data/reports_repository.dart';
+import 'package:hoomi_app/features/reports/ui/controllers/bom_report_controller.dart';
+import 'package:hoomi_app/features/reports/ui/controllers/insurance_report_controller.dart';
+import 'package:hoomi_app/features/reports/ui/controllers/label_sheet_controller.dart';
 import 'package:hoomi_app/features/reports/ui/reports_screen.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
+import 'package:hoomi_app/features/tags/models/tag_models.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockReportsRepository extends Mock implements ReportsRepository {}
+
+class MockLocationsRepository extends Mock implements LocationsRepository {}
+
+class MockTagsRepository extends Mock implements TagsRepository {}
 
 void main() {
-  testWidgets('RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
+  late MockReportsRepository mockReportsRepo;
+  late MockLocationsRepository mockLocationsRepo;
+  late MockTagsRepository mockTagsRepo;
+
+  setUp(() {
+    mockReportsRepo = MockReportsRepository();
+    mockLocationsRepo = MockLocationsRepository();
+    mockTagsRepo = MockTagsRepository();
+
+    // Stub repository calls so the FutureProviders inside InsuranceReportCard
+    // return empty lists without network errors.
+    when(() => mockLocationsRepo.fetchLocations(filterChildren: any(named: 'filterChildren')))
+        .thenAnswer((_) async => <LocationSummary>[]);
+    when(() => mockTagsRepo.fetchTags())
+        .thenAnswer((_) async => <InventoryTag>[]);
+
+    // Stub insurance/BOM methods (not called in this test but provider reads repo)
+    when(
+      () => mockReportsRepo.getInsurancePdf(
+        locationIds: any(named: 'locationIds'),
+        tagIds: any(named: 'tagIds'),
+        insuredOnly: any(named: 'insuredOnly'),
+      ),
+    ).thenAnswer((_) async => Uint8List(0));
+    when(() => mockReportsRepo.getBomCsv())
+        .thenAnswer((_) async => Uint8List(0));
+  });
+
+  testWidgets(
+      'RPT-01: ReportsScreen renders Insurance, Label Sheet, and BOM cards',
       (tester) async {
-    fail('RPT-01: not implemented — will pass after plan 04');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          // Repository providers
+          reportsRepositoryProvider.overrideWithValue(mockReportsRepo),
+          locationsRepositoryProvider.overrideWithValue(mockLocationsRepo),
+          tagsRepositoryProvider.overrideWithValue(mockTagsRepo),
+
+          // Controller providers — return default (idle) states.
+          insuranceReportControllerProvider.overrideWith(
+            (ref) =>
+                InsuranceReportController(repository: mockReportsRepo),
+          ),
+          bomReportControllerProvider.overrideWith(
+            (ref) => BomReportController(repository: mockReportsRepo),
+          ),
+          labelSheetControllerProvider.overrideWith(
+            (ref) => LabelSheetController(),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ReportsScreen(),
+        ),
+      ),
+    );
+
+    // Let FutureProviders and build complete.
+    await tester.pumpAndSettle();
+
+    // RPT-01: All 3 card title strings must be present in the widget tree.
+    expect(find.text('Insurance Report'), findsOneWidget);
+    expect(find.text('Label Sheet'), findsOneWidget);
+    expect(find.text('Bill of Materials'), findsOneWidget);
   });
 }
