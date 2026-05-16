@@ -2444,4 +2444,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarEventScheduled => 'Scheduled';
+
+  @override
+  String get reportsModule => 'Reports';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsInsuranceTitle => 'Insurance Report';
+
+  @override
+  String get reportsInsuranceDescription =>
+      'Generate a PDF report of insured items, filtered by location and tags.';
+
+  @override
+  String get reportsInsuranceLocationsLabel => 'Locations';
+
+  @override
+  String get reportsInsuranceTagsLabel => 'Tags';
+
+  @override
+  String get reportsInsuranceInsuredOnlyLabel => 'Insured items only';
+
+  @override
+  String get reportsInsuranceGenerate => 'Generate Report';
+
+  @override
+  String get reportsInsuranceGenerating => 'Generating…';
+
+  @override
+  String get reportsInsuranceError =>
+      'Couldn\'t generate report. Check your connection and try again.';
+
+  @override
+  String get reportsInsuranceRetry => 'Try again';
+
+  @override
+  String get reportsInsuranceAddFilter => '+ Add';
+
+  @override
+  String get reportsLabelTitle => 'Label Sheet';
+
+  @override
+  String get reportsLabelDescription =>
+      'Generate a PNG sheet of QR code labels for a range of asset IDs.';
+
+  @override
+  String get reportsLabelFromId => 'From ID';
+
+  @override
+  String get reportsLabelToId => 'To ID';
+
+  @override
+  String get reportsLabelColumnsLabel => 'Columns';
+
+  @override
+  String get reportsLabelGenerate => 'Generate Labels';
+
+  @override
+  String get reportsLabelGenerating => 'Generating…';
+
+  @override
+  String get reportsLabelError => 'Couldn\'t generate label sheet. Try again.';
+
+  @override
+  String get reportsLabelValidationRequired => 'Required';
+
+  @override
+  String get reportsLabelValidationRange => 'Must be ≥ From ID';
+
+  @override
+  String get reportsLabelValidationMaxRange => 'Max 100 labels per sheet';
+
+  @override
+  String get reportsBomTitle => 'Bill of Materials';
+
+  @override
+  String get reportsBomDescription =>
+      'Download a complete CSV export of all inventory items, including quantities, values, and locations.';
+
+  @override
+  String get reportsBomDownload => 'Download CSV';
+
+  @override
+  String get reportsBomDownloading => 'Downloading…';
+
+  @override
+  String get reportsBomError =>
+      'Couldn\'t download the file. Check your connection and try again.';
 }

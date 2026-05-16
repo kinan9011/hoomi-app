@@ -2444,4 +2444,93 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarEventScheduled => 'مجدول';
+
+  @override
+  String get reportsModule => 'التقارير';
+
+  @override
+  String get reportsTitle => 'التقارير';
+
+  @override
+  String get reportsInsuranceTitle => 'تقرير التأمين';
+
+  @override
+  String get reportsInsuranceDescription =>
+      'إنشاء تقرير PDF للعناصر المؤمنة مع التصفية حسب الموقع والعلامات.';
+
+  @override
+  String get reportsInsuranceLocationsLabel => 'المواقع';
+
+  @override
+  String get reportsInsuranceTagsLabel => 'العلامات';
+
+  @override
+  String get reportsInsuranceInsuredOnlyLabel => 'العناصر المؤمنة فقط';
+
+  @override
+  String get reportsInsuranceGenerate => 'إنشاء التقرير';
+
+  @override
+  String get reportsInsuranceGenerating => 'جارٍ الإنشاء…';
+
+  @override
+  String get reportsInsuranceError =>
+      'تعذّر إنشاء التقرير. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get reportsInsuranceRetry => 'أعد المحاولة';
+
+  @override
+  String get reportsInsuranceAddFilter => '+ إضافة';
+
+  @override
+  String get reportsLabelTitle => 'ورقة الملصقات';
+
+  @override
+  String get reportsLabelDescription =>
+      'إنشاء ورقة PNG من ملصقات QR لنطاق من معرّفات الأصول.';
+
+  @override
+  String get reportsLabelFromId => 'من المعرّف';
+
+  @override
+  String get reportsLabelToId => 'إلى المعرّف';
+
+  @override
+  String get reportsLabelColumnsLabel => 'الأعمدة';
+
+  @override
+  String get reportsLabelGenerate => 'إنشاء الملصقات';
+
+  @override
+  String get reportsLabelGenerating => 'جارٍ الإنشاء…';
+
+  @override
+  String get reportsLabelError => 'تعذّر إنشاء ورقة الملصقات. أعد المحاولة.';
+
+  @override
+  String get reportsLabelValidationRequired => 'مطلوب';
+
+  @override
+  String get reportsLabelValidationRange => 'يجب أن يكون ≥ من المعرّف';
+
+  @override
+  String get reportsLabelValidationMaxRange => 'الحد الأقصى 100 ملصق لكل ورقة';
+
+  @override
+  String get reportsBomTitle => 'قائمة المواد';
+
+  @override
+  String get reportsBomDescription =>
+      'تنزيل ملف CSV شامل لجميع عناصر المخزون بما يشمل الكميات والقيم والمواقع.';
+
+  @override
+  String get reportsBomDownload => 'تنزيل CSV';
+
+  @override
+  String get reportsBomDownloading => 'جارٍ التنزيل…';
+
+  @override
+  String get reportsBomError =>
+      'تعذّر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.';
 }

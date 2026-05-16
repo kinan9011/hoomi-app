@@ -4525,6 +4525,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled'**
   String get calendarEventScheduled;
+
+  /// No description provided for @reportsModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsModule;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsInsuranceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Report'**
+  String get reportsInsuranceTitle;
+
+  /// No description provided for @reportsInsuranceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a PDF report of insured items, filtered by location and tags.'**
+  String get reportsInsuranceDescription;
+
+  /// No description provided for @reportsInsuranceLocationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get reportsInsuranceLocationsLabel;
+
+  /// No description provided for @reportsInsuranceTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get reportsInsuranceTagsLabel;
+
+  /// No description provided for @reportsInsuranceInsuredOnlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured items only'**
+  String get reportsInsuranceInsuredOnlyLabel;
+
+  /// No description provided for @reportsInsuranceGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Report'**
+  String get reportsInsuranceGenerate;
+
+  /// No description provided for @reportsInsuranceGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get reportsInsuranceGenerating;
+
+  /// No description provided for @reportsInsuranceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t generate report. Check your connection and try again.'**
+  String get reportsInsuranceError;
+
+  /// No description provided for @reportsInsuranceRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reportsInsuranceRetry;
+
+  /// No description provided for @reportsInsuranceAddFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get reportsInsuranceAddFilter;
+
+  /// No description provided for @reportsLabelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Label Sheet'**
+  String get reportsLabelTitle;
+
+  /// No description provided for @reportsLabelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a PNG sheet of QR code labels for a range of asset IDs.'**
+  String get reportsLabelDescription;
+
+  /// No description provided for @reportsLabelFromId.
+  ///
+  /// In en, this message translates to:
+  /// **'From ID'**
+  String get reportsLabelFromId;
+
+  /// No description provided for @reportsLabelToId.
+  ///
+  /// In en, this message translates to:
+  /// **'To ID'**
+  String get reportsLabelToId;
+
+  /// No description provided for @reportsLabelColumnsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get reportsLabelColumnsLabel;
+
+  /// No description provided for @reportsLabelGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Labels'**
+  String get reportsLabelGenerate;
+
+  /// No description provided for @reportsLabelGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating…'**
+  String get reportsLabelGenerating;
+
+  /// No description provided for @reportsLabelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t generate label sheet. Try again.'**
+  String get reportsLabelError;
+
+  /// No description provided for @reportsLabelValidationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get reportsLabelValidationRequired;
+
+  /// No description provided for @reportsLabelValidationRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be ≥ From ID'**
+  String get reportsLabelValidationRange;
+
+  /// No description provided for @reportsLabelValidationMaxRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Max 100 labels per sheet'**
+  String get reportsLabelValidationMaxRange;
+
+  /// No description provided for @reportsBomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill of Materials'**
+  String get reportsBomTitle;
+
+  /// No description provided for @reportsBomDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a complete CSV export of all inventory items, including quantities, values, and locations.'**
+  String get reportsBomDescription;
+
+  /// No description provided for @reportsBomDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download CSV'**
+  String get reportsBomDownload;
+
+  /// No description provided for @reportsBomDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get reportsBomDownloading;
+
+  /// No description provided for @reportsBomError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t download the file. Check your connection and try again.'**
+  String get reportsBomError;
 }
 
 class _AppLocalizationsDelegate
