@@ -57,15 +57,14 @@ Flutter Material 3 TextTheme tokens — resolved from `Theme.of(context).textThe
 | Role | Flutter Token | Size (sp) | Weight | Line Height | Usage |
 |------|--------------|-----------|--------|-------------|-------|
 | Screen title | `titleLarge` | 22 sp | 400 (regular) | 1.27 | AppBar title for all three screens |
-| Body / tile text | `bodyMedium` | 14 sp | 400 (regular) | 1.43 | ListTile title (member name, invite token preview) |
-| Supporting / secondary | `bodySmall` | 12 sp | 400 (regular) | 1.33 | ListTile subtitle (email, created date, expiry) |
-| Label / chip | `labelMedium` | 12 sp | 500 (medium) | 1.33 | Role Chip label, section headers |
 | Form label | `bodyLarge` | 16 sp | 400 (regular) | 1.5 | TextFormField labels in CollectionScreen |
+| Body / tile text | `bodyMedium` | 14 sp | 400 (regular) | 1.43 | ListTile title (member name, invite token preview) |
+| Supporting / label | `bodySmall` | 12 sp | 400 (regular) | 1.33 | ListTile subtitle (email, created date, expiry), Role Chip label and section headers via `.copyWith(fontWeight: FontWeight.w500)` |
 
 Rules:
-- Use exactly these 5 tokens — no ad hoc `TextStyle(fontSize: ...)` inline declarations.
-- Section headers (`_SectionHeader`): `labelMedium` in `colorScheme.onSurfaceVariant` — existing pattern from SettingsScreen.
-- Do NOT introduce a 6th typography size for this phase.
+- Use exactly these 4 tokens — no ad hoc `TextStyle(fontSize: ...)` inline declarations.
+- Role Chip label and section headers (`_SectionHeader`): `bodySmall.copyWith(fontWeight: FontWeight.w500)` in `colorScheme.onSurfaceVariant` — existing pattern from SettingsScreen.
+- Do NOT introduce a 5th typography size for this phase.
 
 Source: Material 3 spec defaults; confirmed in existing SettingsScreen and SecurityScreen usage.
 
@@ -99,6 +98,18 @@ Role Chip color:
 - Non-interactive (own user): same colors, `InkWell` disabled (no ripple)
 
 Source: CONTEXT.md locked decisions + Phase 22 SecurityScreen pattern + `additional_context`.
+
+---
+
+## Visuals
+
+### Focal Points
+
+| Screen | Primary focal point | Secondary focal point |
+|--------|--------------------|-----------------------|
+| CollectionScreen | Collection Name `TextFormField` (top of form) | AppBar "Save Collection" action button |
+| MembersScreen | SearchBar (filters list immediately on type) | Member list with role chips and remove actions |
+| InvitesScreen | FAB (`+` create) bottom-right | Invitation list showing token preview + expiry status |
 
 ---
 
@@ -199,18 +210,18 @@ Member list (`ListView.builder`):
   - Initials: first letter of first name + first letter of last name (uppercase). If single-word name: first letter only. Fallback to first letter of email.
 - **Name**: `Text(member.name, style: bodyMedium)` — one line, `overflow: TextOverflow.ellipsis`
 - **Email**: `Text(member.email, style: bodySmall.copyWith(color: colorScheme.onSurfaceVariant))` — one line, ellipsis
-- **Role Chip**: `Chip(label: Text(member.role.capitalize()), backgroundColor: colorScheme.secondaryContainer, labelStyle: labelMedium.copyWith(color: colorScheme.onSecondaryContainer))`
+- **Role Chip**: `Chip(label: Text(member.role.capitalize()), backgroundColor: colorScheme.secondaryContainer, labelStyle: bodySmall.copyWith(fontWeight: FontWeight.w500, color: colorScheme.onSecondaryContainer))`
   - Tappable if `member.id != currentUserId`: wraps in `GestureDetector` or `InkWell` → shows `PopupMenuButton`
   - Non-interactive if own user: no tap, no ripple — visually identical color
   - Role options in PopupMenu: Owner, Editor, Viewer (values: `'owner'`, `'editor'`, `'viewer'`)
   - `PopupMenuItem` tap: calls `membersController.updateMemberRole(member.id, role)`
-- **Remove button** (trailing): `IconButton(icon: Icon(Icons.person_remove_outlined, color: colorScheme.error), onPressed: _onRemoveTap)`
+- **Remove button** (trailing): `IconButton(icon: Icon(Icons.person_remove_outlined, color: colorScheme.error), onPressed: _onRemoveTap, tooltip: l10n.memberRemove)`
   - Hidden (`SizedBox.shrink()`) if `member.id == currentUserId`
   - `_onRemoveTap`: shows remove confirmation `AlertDialog` (see Copywriting section)
   - Show `CircularProgressIndicator` (16 lp) in place of icon while `state.isRemoving == true` for that member ID
 
 Empty state (zero members in filtered list):
-- Centered column: `Icon(Icons.group_off_outlined, size: 48, color: colorScheme.onSurfaceVariant)` + `Text(l10n.membersEmpty, style: bodyMedium.copyWith(color: colorScheme.onSurfaceVariant))`
+- Centered column: `Icon(Icons.group_off_outlined, size: 48, color: colorScheme.onSurfaceVariant)` + `Text(l10n.membersEmpty, style: bodyMedium.copyWith(color: colorScheme.onSurfaceVariant))` + `Text(l10n.membersEmptyHint, style: bodySmall.copyWith(color: colorScheme.onSurfaceVariant))`
 
 Loading state: `state.members` is `AsyncLoading` → `Center(child: CircularProgressIndicator())`
 
@@ -268,7 +279,7 @@ Create invite dialog (`AlertDialog`):
   - Null option (first): `DropdownMenuItem(value: null, child: Text('No role (inherit default)'))`
   - Role options: Owner, Editor, Viewer (same values as member role popup)
 - Actions:
-  - `TextButton(onPressed: Navigator.pop, child: Text('Cancel'))`
+  - `TextButton(onPressed: Navigator.pop, child: Text(l10n.inviteCreateDiscard))` — "Discard"
   - `FilledButton(onPressed: _onCreate, child: Text(l10n.inviteCreate))` — "Create Invitation"
     - Disabled + shows `CircularProgressIndicator` while `state.isCreating == true`
 - On success: dialog closes, new invitation appears at top of list (prepended to state)
@@ -281,20 +292,23 @@ All strings declared in `lib/l10n/app_en.arb` and `lib/l10n/app_ar.arb`.
 
 | Element | EN Copy | Notes |
 |---------|---------|-------|
-| CollectionScreen AppBar save action | "Save" | `collectionSaveButton` |
+| CollectionScreen AppBar save action | "Save Collection" | `collectionSaveButton` — verb + noun |
 | CollectionScreen save success SnackBar | "Collection settings saved." | `collectionSaveSuccess` |
 | CollectionScreen name validation error | "Name is required." | inline field error |
 | CollectionScreen days validation error | "Must be between 1 and 365." | inline field error |
-| MembersScreen empty state | "No members found." | `membersEmpty` |
+| MembersScreen empty state (line 1) | "No members yet." | `membersEmpty` |
+| MembersScreen empty state (line 2) | "Invite someone using the Invitations screen." | `membersEmptyHint` |
 | MembersScreen search hint | "Search members..." | `membersSearchHint` |
+| Remove member IconButton tooltip | "Remove Member" | `memberRemove` |
 | Remove member AlertDialog title | "Remove {name}?" | `memberRemoveTitle` (ICU placeholder) |
 | Remove member AlertDialog body | "This member will lose access to the collection." | `memberRemoveBody` |
-| Remove member confirm button | "Remove" | `memberRemoveConfirm` — `TextButton` in `colorScheme.error` |
-| Remove member cancel button | "Cancel" | standard `TextButton` |
+| Remove member confirm button | "Remove Member" | `memberRemoveConfirm` — `TextButton` in `colorScheme.error` |
+| Remove member cancel button | "Discard" | `memberRemoveCancel` — standard `TextButton` |
 | InvitesScreen empty state heading | "No active invitations." | `invitesEmpty` |
 | InvitesScreen empty state body | "Tap + to create one." | inline, no ARB key needed |
 | Create invite FAB tooltip | "Create Invitation" | `inviteCreate` |
 | Create invite dialog title | "New Invitation" | `inviteCreateTitle` |
+| Create invite dialog discard button | "Discard" | `inviteCreateDiscard` |
 | Invite role dropdown label | "Role (optional)" | `inviteRole` |
 | Invite link copied SnackBar | "Invitation link copied." | `inviteLinkCopied` |
 | Expiry text (active) | "Expires in {days} days" | `inviteExpiresIn` (ICU plural-ready) |
@@ -305,7 +319,7 @@ All strings declared in `lib/l10n/app_en.arb` and `lib/l10n/app_ar.arb`.
 | SettingsScreen invites tile | "Invitations" | `invitesTile` |
 
 Destructive actions:
-- **Remove member**: Confirmed via `AlertDialog` — title "Remove {name}?", body explains consequence, confirm button "Remove" in `colorScheme.error` text color. Cancel is first/left button.
+- **Remove member**: Confirmed via `AlertDialog` — title "Remove {name}?", body explains consequence, confirm button "Remove Member" in `colorScheme.error` text color. "Discard" is first/left button.
 - **Delete invitation**: No confirmation — immediate. Rationale: invitation token invalidation is reversible by creating a new invite; no data loss.
 
 Error state (AuthErrorBanner):
@@ -341,7 +355,7 @@ Error state (AuthErrorBanner):
 
 ## Localization Contract
 
-Target: 28 new ARB keys. All keys added to both `app_en.arb` and `app_ar.arb`.
+Target: 30 new ARB keys. All keys added to both `app_en.arb` and `app_ar.arb`.
 
 Keys with ICU placeholders require `@key` metadata block:
 ```json
@@ -362,7 +376,7 @@ Keys with ICU placeholders require `@key` metadata block:
 Arabic (ar) RTL considerations:
 - `ListTile` leading/trailing flip automatically under `Directionality(RTL)` — no override needed
 - `PopupMenuButton` alignment respects RTL — no override needed
-- `AlertDialog` button order (Cancel / Confirm) stays consistent in RTL — Material 3 default
+- `AlertDialog` button order (Discard / Confirm) stays consistent in RTL — Material 3 default
 
 ---
 
