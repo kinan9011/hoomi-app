@@ -72,3 +72,98 @@ Map<String, dynamic> _$$GroupInvitationImplToJson(
   'createdAt': instance.createdAt.toIso8601String(),
   'expiresAt': instance.expiresAt?.toIso8601String(),
 };
+
+_$RolePermissionCategoryImpl _$$RolePermissionCategoryImplFromJson(
+  Map<String, dynamic> json,
+) => _$RolePermissionCategoryImpl(
+  name: json['name'] as String,
+  permissions: (json['permissions'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+);
+
+Map<String, dynamic> _$$RolePermissionCategoryImplToJson(
+  _$RolePermissionCategoryImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'permissions': instance.permissions,
+};
+
+_$GroupRoleImpl _$$GroupRoleImplFromJson(Map<String, dynamic> json) =>
+    _$GroupRoleImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      permissions: (json['permissions'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
+      isSystem: json['isSystem'] as bool,
+      groupId: json['groupId'] as String,
+      userCount: (json['userCount'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$GroupRoleImplToJson(_$GroupRoleImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'permissions': instance.permissions,
+      'isSystem': instance.isSystem,
+      'groupId': instance.groupId,
+      'userCount': instance.userCount,
+    };
+
+_$GroupNotifierImpl _$$GroupNotifierImplFromJson(Map<String, dynamic> json) =>
+    _$GroupNotifierImpl(
+      id: json['id'] as String,
+      userId: json['userId'] as String,
+      groupId: json['groupId'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      name: json['name'] as String,
+      isActive: json['isActive'] as bool,
+      url: json['url'] as String,
+    );
+
+Map<String, dynamic> _$$GroupNotifierImplToJson(_$GroupNotifierImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'userId': instance.userId,
+      'groupId': instance.groupId,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'name': instance.name,
+      'isActive': instance.isActive,
+      'url': instance.url,
+    };
+
+_$GroupShareImpl _$$GroupShareImplFromJson(
+  Map<String, dynamic> json,
+) => _$GroupShareImpl(
+  id: json['id'] as String,
+  shareToken: json['shareToken'] as String,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  groupId: json['groupId'] as String,
+  expiresAt: json['expiresAt'] == null
+      ? null
+      : DateTime.parse(json['expiresAt'] as String),
+  locationId: json['locationId'] as String?,
+  tagIds:
+      (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+  itemIds:
+      (json['itemIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$$GroupShareImplToJson(_$GroupShareImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'shareToken': instance.shareToken,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'groupId': instance.groupId,
+      'expiresAt': instance.expiresAt?.toIso8601String(),
+      'locationId': instance.locationId,
+      'tagIds': instance.tagIds,
+      'itemIds': instance.itemIds,
+    };

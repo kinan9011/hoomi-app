@@ -61,3 +61,68 @@ class GroupInvitation with _$GroupInvitation {
   factory GroupInvitation.fromJson(Map<String, dynamic> json) =>
       _$GroupInvitationFromJson(json);
 }
+
+/// A permission category returned by GET /api/v1/permissions.
+@freezed
+class RolePermissionCategory with _$RolePermissionCategory {
+  const factory RolePermissionCategory({
+    required String name,
+    required List<String> permissions,
+  }) = _RolePermissionCategory;
+
+  factory RolePermissionCategory.fromJson(Map<String, dynamic> json) =>
+      _$RolePermissionCategoryFromJson(json);
+}
+
+/// A custom group role returned by GET /api/v1/roles.
+@freezed
+class GroupRole with _$GroupRole {
+  const factory GroupRole({
+    required String id,
+    required String name,
+    required String description,
+    required List<String> permissions,
+    required bool isSystem,
+    required String groupId,
+    required int userCount,
+  }) = _GroupRole;
+
+  factory GroupRole.fromJson(Map<String, dynamic> json) =>
+      _$GroupRoleFromJson(json);
+}
+
+/// A webhook notifier returned by GET /api/v1/notifiers.
+@freezed
+class GroupNotifier with _$GroupNotifier {
+  const factory GroupNotifier({
+    required String id,
+    required String userId,
+    required String groupId,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required String name,
+    required bool isActive,
+    required String url,
+  }) = _GroupNotifier;
+
+  factory GroupNotifier.fromJson(Map<String, dynamic> json) =>
+      _$GroupNotifierFromJson(json);
+}
+
+/// A public share link returned by GET /api/v1/shares.
+@freezed
+class GroupShare with _$GroupShare {
+  const factory GroupShare({
+    required String id,
+    required String shareToken,
+    required DateTime createdAt,
+    required String groupId,
+    DateTime? expiresAt,
+    String? locationId,
+    @Default([]) List<String> tagIds,
+    @Default([]) List<String> itemIds,
+  }) = _GroupShare;
+
+  factory GroupShare.fromJson(Map<String, dynamic> json) =>
+      _$GroupShareFromJson(json);
+}
