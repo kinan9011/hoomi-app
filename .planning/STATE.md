@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T14:30:00.000Z"
+last_updated: "2026-05-16T18:00:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 21
+  completed_phases: 22
   total_plans: 101
-  completed_plans: 87
-  percent: 70
+  completed_plans: 91
+  percent: 71
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 22 — Profile Security and Account Management
+**Current focus:** Phase 23 — Settings: Collection, Members, Invites
 
 ## Completed Phase 13
 
@@ -77,7 +77,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Completed | 100% |
-| 22 | Profile — Security and Account Management | In Progress | 100% (4/4 plans, checkpoint pending) |
+| 22 | Profile — Security and Account Management | Completed | 100% |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
@@ -144,6 +144,17 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Plans:** 5/5 complete
 - **SUMMARY files:** `21-01-SUMMARY.md` through `21-05-SUMMARY.md`
 - **Human UAT:** Navigation and share sheet flows verified by user (2026-05-16)
+
+## Completed Phase 22
+
+- **Status:** Execution complete (2026-05-16) — all 4 plans executed, 12/12 automated checks passing.
+- **Goal:** Add security sub-screen (/profile/security) with TOTP 2FA setup/disable, recovery codes, WebAuthn count display, OIDC linked accounts (list+unlink), and delete account (Danger Zone).
+- **Requirement Coverage:** SEC-01 through SEC-05
+- **Context:** `.planning/phases/22-profile-security-and-account-management/22-CONTEXT.md`
+- **Plans:** 4/4 complete
+- **SUMMARY files:** `22-01-SUMMARY.md` through `22-04-SUMMARY.md`
+- **Human UAT:** 6 live-device flows deferred (TOTP setup/disable, recovery codes, OIDC unlink, add-link SnackBar, delete account confirmation)
+- **Key patterns:** Single SecurityController (NotifierProvider), qr_flutter for QR display, pinput for TOTP entry, AlertDialog for both recovery codes and delete confirmation, logout() via authController for post-delete cleanup
 
 ## Last Session
 

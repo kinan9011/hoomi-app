@@ -639,7 +639,7 @@ Plans:
 - [x] 22-03-PLAN.md — SecurityScreen + 4 section widgets (TOTP, WebAuthn, AuthLinks, DangerZone)
 
 **Wave 4** (blocked on Wave 3)
-- [ ] 22-04-PLAN.md — ProfileScreen Security tile + GoRoute child + ~38 ARB keys + human verification
+- [x] 22-04-PLAN.md — ProfileScreen Security tile + GoRoute child + ~38 ARB keys + human verification
 
 **Requirements:** SEC-01 to SEC-05
 
