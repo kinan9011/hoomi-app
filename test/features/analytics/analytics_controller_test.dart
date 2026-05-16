@@ -11,6 +11,34 @@ import 'package:mocktail/mocktail.dart';
 
 class MockAnalyticsRepository extends Mock implements AnalyticsRepository {}
 
+void _stubAllMethods(MockAnalyticsRepository mock) {
+  when(() => mock.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
+  when(() => mock.fetchLocationStats())
+      .thenAnswer((_) async => <LocationStat>[]);
+  when(() => mock.fetchMostExpensive()).thenAnswer((_) async => <ItemSummary>[]);
+  when(() => mock.fetchWarrantyExpiring())
+      .thenAnswer((_) async => <ItemSummary>[]);
+  when(() => mock.fetchActiveLending()).thenAnswer(
+    (_) async => const ActiveLendingResponse(count: 0, items: []),
+  );
+  when(() => mock.fetchMaintenanceCosts())
+      .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
+  when(
+    () => mock.fetchPurchasePrice(
+      start: any(named: 'start'),
+      end: any(named: 'end'),
+    ),
+  ).thenAnswer(
+    (_) async => const ValueOverTime(
+      priceAtStart: 0,
+      priceAtEnd: 0,
+      start: null,
+      end: null,
+      entries: [],
+    ),
+  );
+}
+
 void main() {
   late MockAnalyticsRepository mockRepo;
   late ProviderContainer container;
@@ -42,35 +70,17 @@ void main() {
     expect(state.activeLending.status, DashboardSectionStatus.initial);
     expect(state.maintenanceCosts.status, DashboardSectionStatus.initial);
     expect(state.valueOverTime.status, DashboardSectionStatus.initial);
-
-    fail('not implemented yet — will pass after plan 02-03');
   });
 
   // ANLT-02: load() calls all 7 repository methods
   test('ANLT-02: load() calls all 7 repository methods', () async {
-    when(() => mockRepo.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
-    when(() => mockRepo.fetchLocationStats())
-        .thenAnswer((_) async => <LocationStat>[]);
-    when(() => mockRepo.fetchMostExpensive())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchWarrantyExpiring())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(
-      () => mockRepo.fetchActiveLending(),
-    ).thenAnswer(
-      (_) async => ActiveLendingResponse(
-        summary: LendingSummary(totalActive: 0, items: []),
-      ),
-    );
-    when(() => mockRepo.fetchMaintenanceCosts())
-        .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
-    when(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
-    ).thenAnswer((_) async => ValueOverTime(entries: []));
+    _stubAllMethods(mockRepo);
 
     container = ProviderContainer(
       overrides: [
-        analyticsRepositoryProvider.overrideWithValue(mockRepo),
+        analyticsControllerProvider.overrideWith(
+          (ref) => AnalyticsController(repository: mockRepo),
+        ),
       ],
     );
 
@@ -84,10 +94,11 @@ void main() {
     verify(() => mockRepo.fetchActiveLending()).called(1);
     verify(() => mockRepo.fetchMaintenanceCosts()).called(1);
     verify(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
+      () => mockRepo.fetchPurchasePrice(
+        start: any(named: 'start'),
+        end: any(named: 'end'),
+      ),
     ).called(1);
-
-    fail('not implemented yet — will pass after plan 02-03');
   });
 
   // ANLT-03: Per-section failure isolates — others still loaded
@@ -99,22 +110,31 @@ void main() {
         .thenAnswer((_) async => <ItemSummary>[]);
     when(() => mockRepo.fetchWarrantyExpiring())
         .thenAnswer((_) async => <ItemSummary>[]);
-    when(
-      () => mockRepo.fetchActiveLending(),
-    ).thenAnswer(
-      (_) async => ActiveLendingResponse(
-        summary: LendingSummary(totalActive: 0, items: []),
-      ),
+    when(() => mockRepo.fetchActiveLending()).thenAnswer(
+      (_) async => const ActiveLendingResponse(count: 0, items: []),
     );
     when(() => mockRepo.fetchMaintenanceCosts())
         .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
     when(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
-    ).thenAnswer((_) async => ValueOverTime(entries: []));
+      () => mockRepo.fetchPurchasePrice(
+        start: any(named: 'start'),
+        end: any(named: 'end'),
+      ),
+    ).thenAnswer(
+      (_) async => const ValueOverTime(
+        priceAtStart: 0,
+        priceAtEnd: 0,
+        start: null,
+        end: null,
+        entries: [],
+      ),
+    );
 
     container = ProviderContainer(
       overrides: [
-        analyticsRepositoryProvider.overrideWithValue(mockRepo),
+        analyticsControllerProvider.overrideWith(
+          (ref) => AnalyticsController(repository: mockRepo),
+        ),
       ],
     );
 
@@ -123,36 +143,18 @@ void main() {
 
     final state = container.read(analyticsControllerProvider);
     expect(state.tagStats.status, DashboardSectionStatus.failure);
-    expect(state.locationStats.status, DashboardSectionStatus.loaded);
-
-    fail('not implemented yet — will pass after plan 02-03');
+    expect(state.locationStats.status, DashboardSectionStatus.empty);
   });
 
   // ANLT-04: setPeriod() triggers only valueOverTime reload
   test('ANLT-04: setPeriod() triggers only valueOverTime reload', () async {
-    when(() => mockRepo.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
-    when(() => mockRepo.fetchLocationStats())
-        .thenAnswer((_) async => <LocationStat>[]);
-    when(() => mockRepo.fetchMostExpensive())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchWarrantyExpiring())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(
-      () => mockRepo.fetchActiveLending(),
-    ).thenAnswer(
-      (_) async => ActiveLendingResponse(
-        summary: LendingSummary(totalActive: 0, items: []),
-      ),
-    );
-    when(() => mockRepo.fetchMaintenanceCosts())
-        .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
-    when(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
-    ).thenAnswer((_) async => ValueOverTime(entries: []));
+    _stubAllMethods(mockRepo);
 
     container = ProviderContainer(
       overrides: [
-        analyticsRepositoryProvider.overrideWithValue(mockRepo),
+        analyticsControllerProvider.overrideWith(
+          (ref) => AnalyticsController(repository: mockRepo),
+        ),
       ],
     );
 
@@ -160,40 +162,25 @@ void main() {
     await controller.load();
     await controller.setPeriod(AnalyticsPeriod.oneMonth);
 
-    // fetchPurchasePrice called 2nd time (period changed); others stay at 1
+    // fetchPurchasePrice called twice (load + setPeriod); others only once
     verify(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
+      () => mockRepo.fetchPurchasePrice(
+        start: any(named: 'start'),
+        end: any(named: 'end'),
+      ),
     ).called(2);
     verify(() => mockRepo.fetchTagStats()).called(1);
-
-    fail('not implemented yet — will pass after plan 02-03');
   });
 
   // ANLT-05: refresh() sets isRefreshing true then false
   test('ANLT-05: refresh() sets isRefreshing true then false', () async {
-    when(() => mockRepo.fetchTagStats()).thenAnswer((_) async => <TagStat>[]);
-    when(() => mockRepo.fetchLocationStats())
-        .thenAnswer((_) async => <LocationStat>[]);
-    when(() => mockRepo.fetchMostExpensive())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(() => mockRepo.fetchWarrantyExpiring())
-        .thenAnswer((_) async => <ItemSummary>[]);
-    when(
-      () => mockRepo.fetchActiveLending(),
-    ).thenAnswer(
-      (_) async => ActiveLendingResponse(
-        summary: LendingSummary(totalActive: 0, items: []),
-      ),
-    );
-    when(() => mockRepo.fetchMaintenanceCosts())
-        .thenAnswer((_) async => <MaintenanceCostByPeriod>[]);
-    when(
-      () => mockRepo.fetchPurchasePrice(start: any(named: 'start'), end: any(named: 'end')),
-    ).thenAnswer((_) async => ValueOverTime(entries: []));
+    _stubAllMethods(mockRepo);
 
     container = ProviderContainer(
       overrides: [
-        analyticsRepositoryProvider.overrideWithValue(mockRepo),
+        analyticsControllerProvider.overrideWith(
+          (ref) => AnalyticsController(repository: mockRepo),
+        ),
       ],
     );
 
@@ -209,7 +196,5 @@ void main() {
 
     expect(sawRefreshing, isTrue);
     expect(container.read(analyticsControllerProvider).isRefreshing, isFalse);
-
-    fail('not implemented yet — will pass after plan 02-03');
   });
 }
