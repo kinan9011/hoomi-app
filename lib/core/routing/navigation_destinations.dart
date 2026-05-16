@@ -111,6 +111,13 @@ const pinnedModuleDestinations = <HoomiNavigationDestination>[
     labelBuilder: _calendarModuleLabel,
   ),
   HoomiNavigationDestination(
+    id: 'reports',
+    route: '/reports',
+    icon: Icons.summarize_outlined,
+    section: HoomiDestinationSection.pinnedModules,
+    labelBuilder: _reportsModuleLabel,
+  ),
+  HoomiNavigationDestination(
     id: 'pantry',
     route: '/pantry',
     icon: Icons.kitchen_outlined,
@@ -302,3 +309,4 @@ String _collectionsModuleLabel(AppLocalizations l10n) => l10n.collectionsModule;
 String _maintenanceModuleLabel(AppLocalizations l10n) => l10n.maintenanceModule;
 String _templatesModuleLabel(AppLocalizations l10n) => l10n.templatesModule;
 String _calendarModuleLabel(AppLocalizations l10n) => l10n.calendarModule;
+String _reportsModuleLabel(AppLocalizations l10n) => l10n.reportsModule;
