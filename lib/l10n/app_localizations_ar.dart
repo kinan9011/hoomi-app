@@ -2533,4 +2533,110 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportsBomError =>
       'تعذّر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.';
+
+  @override
+  String get securityTitle => 'الأمان';
+
+  @override
+  String get securityLoadError => 'فشل تحميل إعدادات الأمان.';
+
+  @override
+  String get securityLoadRetry => 'إعادة المحاولة';
+
+  @override
+  String get securityTotpSection => 'المصادقة الثنائية';
+
+  @override
+  String get securityTotpDisabledBody =>
+      'المصادقة الثنائية غير مفعّلة. أضف طبقة حماية إضافية لحسابك.';
+
+  @override
+  String get securityTotpSetup => 'تفعيل المصادقة الثنائية';
+
+  @override
+  String get securityTotpEnabled => 'المصادقة الثنائية مفعّلة';
+
+  @override
+  String securityTotpRecoveryCodesRemaining(Object count) {
+    return '$count رمز استرداد متبقٍ';
+  }
+
+  @override
+  String get securityTotpRegenerate => 'إعادة إنشاء رموز الاسترداد';
+
+  @override
+  String get securityTotpDisable => 'تعطيل المصادقة الثنائية';
+
+  @override
+  String get securityTotpScan =>
+      'امسح رمز QR هذا بتطبيق المصادقة أو أدخل المفتاح السري يدويًا.';
+
+  @override
+  String get securityTotpEnable => 'إدخال الرمز';
+
+  @override
+  String get securityTotpEnterCode =>
+      'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة للتحقق من الإعداد.';
+
+  @override
+  String get securityTotpRecoveryCodesTitle => 'رموز الاسترداد';
+
+  @override
+  String get securityTotpCopyCode => 'نسخ الرمز';
+
+  @override
+  String get securityTotpCopyAll => 'نسخ الكل';
+
+  @override
+  String get securityWebAuthnSection => 'مفاتيح الأمان (WebAuthn)';
+
+  @override
+  String get securityWebAuthnComingSoon => 'تسجيل WebAuthn قريبًا';
+
+  @override
+  String securityWebAuthnCount(Object count) {
+    return '$count مفاتيح مسجّلة';
+  }
+
+  @override
+  String get securityLinkedAccountsSection => 'الحسابات المرتبطة';
+
+  @override
+  String get securityLinkedAccountsNone => 'لا توجد حسابات مرتبطة';
+
+  @override
+  String get securityLinkedAccountsUnlink => 'إلغاء الربط';
+
+  @override
+  String get securityLinkedAccountsAdd => 'إضافة حساب';
+
+  @override
+  String get securityLinkedAccountsUnlinkTitle => 'إلغاء ربط الحساب';
+
+  @override
+  String get securityLinkedAccountsUnlinkBody =>
+      'هل أنت متأكد أنك تريد إلغاء ربط هذا الحساب؟';
+
+  @override
+  String get securityDangerZone => 'منطقة الخطر';
+
+  @override
+  String get securityDeleteAccount => 'حذف الحساب';
+
+  @override
+  String get securityDeleteAccountBody =>
+      'حذف حسابك وجميع البيانات المرتبطة به نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get securityDeleteAccountTitle => 'حذف الحساب؟';
+
+  @override
+  String get securityDeleteAccountConfirmLabel =>
+      'اكتب عنوان بريدك الإلكتروني للتأكيد:';
+
+  @override
+  String get securityDeleteAccountConfirmHint => 'your@email.com';
+
+  @override
+  String get securityDeleteAccountConfirm => 'حذف الحساب';
 }

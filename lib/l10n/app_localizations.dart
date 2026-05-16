@@ -4693,6 +4693,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t download the file. Check your connection and try again.'**
   String get reportsBomError;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get securityTitle;
+
+  /// No description provided for @securityLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load security settings.'**
+  String get securityLoadError;
+
+  /// No description provided for @securityLoadRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get securityLoadRetry;
+
+  /// No description provided for @securityTotpSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-Factor Authentication'**
+  String get securityTotpSection;
+
+  /// No description provided for @securityTotpDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication is not enabled. Add an extra layer of security to your account.'**
+  String get securityTotpDisabledBody;
+
+  /// No description provided for @securityTotpSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable 2FA'**
+  String get securityTotpSetup;
+
+  /// No description provided for @securityTotpEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor authentication is enabled'**
+  String get securityTotpEnabled;
+
+  /// No description provided for @securityTotpRecoveryCodesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} recovery codes remaining'**
+  String securityTotpRecoveryCodesRemaining(Object count);
+
+  /// No description provided for @securityTotpRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate Recovery Codes'**
+  String get securityTotpRegenerate;
+
+  /// No description provided for @securityTotpDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable 2FA'**
+  String get securityTotpDisable;
+
+  /// No description provided for @securityTotpScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this QR code with your authenticator app, or enter the secret key manually.'**
+  String get securityTotpScan;
+
+  /// No description provided for @securityTotpEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Code'**
+  String get securityTotpEnable;
+
+  /// No description provided for @securityTotpEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app to verify setup.'**
+  String get securityTotpEnterCode;
+
+  /// No description provided for @securityTotpRecoveryCodesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery Codes'**
+  String get securityTotpRecoveryCodesTitle;
+
+  /// No description provided for @securityTotpCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get securityTotpCopyCode;
+
+  /// No description provided for @securityTotpCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy All'**
+  String get securityTotpCopyAll;
+
+  /// No description provided for @securityWebAuthnSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Security Keys (WebAuthn)'**
+  String get securityWebAuthnSection;
+
+  /// No description provided for @securityWebAuthnComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'WebAuthn registration coming soon'**
+  String get securityWebAuthnComingSoon;
+
+  /// No description provided for @securityWebAuthnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} registered keys'**
+  String securityWebAuthnCount(Object count);
+
+  /// No description provided for @securityLinkedAccountsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked Accounts'**
+  String get securityLinkedAccountsSection;
+
+  /// No description provided for @securityLinkedAccountsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No linked accounts'**
+  String get securityLinkedAccountsNone;
+
+  /// No description provided for @securityLinkedAccountsUnlink.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get securityLinkedAccountsUnlink;
+
+  /// No description provided for @securityLinkedAccountsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Account'**
+  String get securityLinkedAccountsAdd;
+
+  /// No description provided for @securityLinkedAccountsUnlinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink Account'**
+  String get securityLinkedAccountsUnlinkTitle;
+
+  /// No description provided for @securityLinkedAccountsUnlinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to unlink this account?'**
+  String get securityLinkedAccountsUnlinkBody;
+
+  /// No description provided for @securityDangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get securityDangerZone;
+
+  /// No description provided for @securityDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get securityDeleteAccount;
+
+  /// No description provided for @securityDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete your account and all associated data. This action cannot be undone.'**
+  String get securityDeleteAccountBody;
+
+  /// No description provided for @securityDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account?'**
+  String get securityDeleteAccountTitle;
+
+  /// No description provided for @securityDeleteAccountConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email address to confirm:'**
+  String get securityDeleteAccountConfirmLabel;
+
+  /// No description provided for @securityDeleteAccountConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'your@email.com'**
+  String get securityDeleteAccountConfirmHint;
+
+  /// No description provided for @securityDeleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get securityDeleteAccountConfirm;
 }
 
 class _AppLocalizationsDelegate

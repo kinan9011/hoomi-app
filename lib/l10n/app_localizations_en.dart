@@ -2533,4 +2533,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportsBomError =>
       'Couldn\'t download the file. Check your connection and try again.';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityLoadError => 'Failed to load security settings.';
+
+  @override
+  String get securityLoadRetry => 'Retry';
+
+  @override
+  String get securityTotpSection => 'Two-Factor Authentication';
+
+  @override
+  String get securityTotpDisabledBody =>
+      'Two-factor authentication is not enabled. Add an extra layer of security to your account.';
+
+  @override
+  String get securityTotpSetup => 'Enable 2FA';
+
+  @override
+  String get securityTotpEnabled => 'Two-factor authentication is enabled';
+
+  @override
+  String securityTotpRecoveryCodesRemaining(Object count) {
+    return '$count recovery codes remaining';
+  }
+
+  @override
+  String get securityTotpRegenerate => 'Regenerate Recovery Codes';
+
+  @override
+  String get securityTotpDisable => 'Disable 2FA';
+
+  @override
+  String get securityTotpScan =>
+      'Scan this QR code with your authenticator app, or enter the secret key manually.';
+
+  @override
+  String get securityTotpEnable => 'Enter Code';
+
+  @override
+  String get securityTotpEnterCode =>
+      'Enter the 6-digit code from your authenticator app to verify setup.';
+
+  @override
+  String get securityTotpRecoveryCodesTitle => 'Recovery Codes';
+
+  @override
+  String get securityTotpCopyCode => 'Copy code';
+
+  @override
+  String get securityTotpCopyAll => 'Copy All';
+
+  @override
+  String get securityWebAuthnSection => 'Security Keys (WebAuthn)';
+
+  @override
+  String get securityWebAuthnComingSoon => 'WebAuthn registration coming soon';
+
+  @override
+  String securityWebAuthnCount(Object count) {
+    return '$count registered keys';
+  }
+
+  @override
+  String get securityLinkedAccountsSection => 'Linked Accounts';
+
+  @override
+  String get securityLinkedAccountsNone => 'No linked accounts';
+
+  @override
+  String get securityLinkedAccountsUnlink => 'Unlink';
+
+  @override
+  String get securityLinkedAccountsAdd => 'Add Account';
+
+  @override
+  String get securityLinkedAccountsUnlinkTitle => 'Unlink Account';
+
+  @override
+  String get securityLinkedAccountsUnlinkBody =>
+      'Are you sure you want to unlink this account?';
+
+  @override
+  String get securityDangerZone => 'Danger Zone';
+
+  @override
+  String get securityDeleteAccount => 'Delete Account';
+
+  @override
+  String get securityDeleteAccountBody =>
+      'Permanently delete your account and all associated data. This action cannot be undone.';
+
+  @override
+  String get securityDeleteAccountTitle => 'Delete Account?';
+
+  @override
+  String get securityDeleteAccountConfirmLabel =>
+      'Type your email address to confirm:';
+
+  @override
+  String get securityDeleteAccountConfirmHint => 'your@email.com';
+
+  @override
+  String get securityDeleteAccountConfirm => 'Delete Account';
 }
