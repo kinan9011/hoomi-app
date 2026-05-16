@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T18:00:00.000Z"
+last_updated: "2026-05-16T19:30:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 22
+  completed_phases: 23
   total_plans: 101
-  completed_plans: 91
-  percent: 71
+  completed_plans: 97
+  percent: 74
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 23 — Settings: Collection, Members, Invites
+**Current focus:** Phase 24 — Settings: Roles, Notifiers, Shared Links
 
 ## Completed Phase 13
 
@@ -78,7 +78,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Completed | 100% |
 | 22 | Profile — Security and Account Management | Completed | 100% |
-| 23 | Settings — Collection, Members, Invites | Pending | 0% |
+| 23 | Settings — Collection, Members, Invites | Completed | 100% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | Pending | 0% |
@@ -168,9 +168,17 @@ Phase 22 Plan 03 executed 2026-05-16. SecurityScreen + 4 section widgets (TotpSe
 
 Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, AppRoutes.profileSecurity constant, _protectedPaths + _isProtectedPath guards extended, Security ListTile in ProfileScreen. 0 lib/ analyze errors, 8/8 SEC-* tests pass. Awaiting human checkpoint verification.
 
+## Completed Phase 23
+
+- **Status:** Execution complete (2026-05-16) — all 6 plans executed, 10/10 automated checks passing.
+- **Goal:** Add collection configuration, member management, and invitation management sub-screens under Settings.
+- **Requirement Coverage:** COL-01/02, MEM-01–04, INV-01–03, RTE-01
+- **Plans:** 6/6 complete (23-01 data layer, 23-02/03 controllers, 23-04/05 UI screens, 23-06 routing+l10n)
+- **Key patterns:** ConsumerStatefulWidget with form for collection, ConsumerWidget + search filter for members, dialog-based invite creation with StatefulBuilder, GoRouter child routes under /settings, ICU l10n placeholders (memberRemoveTitle, inviteExpiresIn)
+
 ## Next Command
 
-`/gsd-execute-phase 23` (after human verify checkpoint approved)
+`/gsd-execute-phase 24`
 
 ## Preplanned Phase 03
 
