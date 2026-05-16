@@ -4885,6 +4885,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete Account'**
   String get securityDeleteAccountConfirm;
+
+  /// No description provided for @settingsSectionCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get settingsSectionCollection;
+
+  /// No description provided for @collectionSettingsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get collectionSettingsTile;
+
+  /// No description provided for @collectionSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Settings'**
+  String get collectionSettingsTitle;
+
+  /// No description provided for @collectionNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Name'**
+  String get collectionNameLabel;
+
+  /// No description provided for @collectionCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get collectionCurrencyLabel;
+
+  /// No description provided for @warrantyAlertDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty Alert Days'**
+  String get warrantyAlertDaysLabel;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
+
+  /// No description provided for @collectionSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Collection'**
+  String get collectionSaveButton;
+
+  /// No description provided for @collectionSaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection settings saved.'**
+  String get collectionSaveSuccess;
+
+  /// No description provided for @membersTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get membersTile;
+
+  /// No description provided for @membersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get membersTitle;
+
+  /// No description provided for @membersSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members...'**
+  String get membersSearchHint;
+
+  /// No description provided for @membersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet.'**
+  String get membersEmpty;
+
+  /// No description provided for @membersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone using the Invitations screen.'**
+  String get membersEmptyHint;
+
+  /// No description provided for @memberRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Member'**
+  String get memberRemove;
+
+  /// No description provided for @memberRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String memberRemoveTitle(String name);
+
+  /// No description provided for @memberRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This member will lose access to the collection.'**
+  String get memberRemoveBody;
+
+  /// No description provided for @memberRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Member'**
+  String get memberRemoveConfirm;
+
+  /// No description provided for @memberRemoveCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get memberRemoveCancel;
+
+  /// No description provided for @invitesTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get invitesTile;
+
+  /// No description provided for @invitesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get invitesTitle;
+
+  /// No description provided for @invitesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No active invitations.'**
+  String get invitesEmpty;
+
+  /// No description provided for @inviteCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Invitation'**
+  String get inviteCreate;
+
+  /// No description provided for @inviteCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Invitation'**
+  String get inviteCreateTitle;
+
+  /// No description provided for @inviteCreateDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get inviteCreateDiscard;
+
+  /// No description provided for @inviteRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role (optional)'**
+  String get inviteRole;
+
+  /// No description provided for @inviteLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link copied.'**
+  String get inviteLinkCopied;
+
+  /// No description provided for @inviteExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days'**
+  String inviteExpiresIn(int days);
+
+  /// No description provided for @inviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get inviteExpired;
+
+  /// No description provided for @settingsSectionAccessControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Control'**
+  String get settingsSectionAccessControl;
+
+  /// No description provided for @rolesTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get rolesTile;
+
+  /// No description provided for @rolesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get rolesTitle;
+
+  /// No description provided for @rolesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom roles yet.'**
+  String get rolesEmpty;
+
+  /// No description provided for @rolesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to create a custom role.'**
+  String get rolesEmptyHint;
+
+  /// No description provided for @roleCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get roleCreate;
+
+  /// No description provided for @roleCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Role'**
+  String get roleCreateTitle;
+
+  /// No description provided for @roleEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Role'**
+  String get roleEditTitle;
+
+  /// No description provided for @roleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get roleSave;
+
+  /// Label for role name field
+  ///
+  /// In en, this message translates to:
+  /// **'Role name'**
+  String get roleName;
+
+  /// No description provided for @roleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get roleDescription;
+
+  /// No description provided for @rolePermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get rolePermissions;
+
+  /// No description provided for @notifiersTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook Notifiers'**
+  String get notifiersTile;
+
+  /// No description provided for @notifiersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook Notifiers'**
+  String get notifiersTitle;
+
+  /// No description provided for @notifiersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No webhook notifiers yet.'**
+  String get notifiersEmpty;
+
+  /// No description provided for @notifiersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add a notifier.'**
+  String get notifiersEmptyHint;
+
+  /// No description provided for @notifierCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get notifierCreate;
+
+  /// No description provided for @notifierCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Notifier'**
+  String get notifierCreateTitle;
+
+  /// No description provided for @notifierEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Notifier'**
+  String get notifierEditTitle;
+
+  /// No description provided for @notifierSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get notifierSave;
+
+  /// No description provided for @notifierName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get notifierName;
+
+  /// No description provided for @notifierUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoutrrr URL'**
+  String get notifierUrl;
+
+  /// No description provided for @notifierUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. ntfy://topic'**
+  String get notifierUrlHint;
+
+  /// No description provided for @notifierIsActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get notifierIsActive;
+
+  /// No description provided for @notifierTestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent.'**
+  String get notifierTestSuccess;
+
+  /// No description provided for @notifierTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed.'**
+  String get notifierTestFailed;
+
+  /// No description provided for @notifierDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get notifierDelete;
+
+  /// No description provided for @sharesTile.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared Links'**
+  String get sharesTile;
+
+  /// No description provided for @sharesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared Links'**
+  String get sharesTitle;
+
+  /// No description provided for @sharesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No share links yet.'**
+  String get sharesEmpty;
+
+  /// No description provided for @sharesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to create a share link.'**
+  String get sharesEmptyHint;
+
+  /// No description provided for @shareCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get shareCreate;
+
+  /// No description provided for @shareRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get shareRevoke;
+
+  /// No description provided for @shareLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied to clipboard.'**
+  String get shareLinkCopied;
+
+  /// No description provided for @shareExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days'**
+  String shareExpiresIn(int days);
+
+  /// No description provided for @shareExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get shareExpired;
+
+  /// No description provided for @subscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionTitle;
+
+  /// No description provided for @subscriptionCurrentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Plan'**
+  String get subscriptionCurrentPlan;
+
+  /// No description provided for @subscriptionPlanFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get subscriptionPlanFree;
+
+  /// No description provided for @subscriptionPlanPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get subscriptionPlanPremium;
+
+  /// No description provided for @subscriptionPlanSelfHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Hosted'**
+  String get subscriptionPlanSelfHost;
+
+  /// No description provided for @subscriptionActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subscriptionActive;
+
+  /// No description provided for @subscriptionInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get subscriptionInactive;
+
+  /// No description provided for @subscriptionExpiresLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get subscriptionExpiresLabel;
+
+  /// No description provided for @subscriptionRenewsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews'**
+  String get subscriptionRenewsLabel;
+
+  /// No description provided for @subscriptionCancelledLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subscriptionCancelledLabel;
+
+  /// No description provided for @subscriptionUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get subscriptionUpgradeCta;
+
+  /// No description provided for @subscriptionUsageSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get subscriptionUsageSection;
+
+  /// No description provided for @subscriptionUsageItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get subscriptionUsageItems;
+
+  /// No description provided for @subscriptionUsageStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage (MB)'**
+  String get subscriptionUsageStorage;
+
+  /// No description provided for @subscriptionUsageMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get subscriptionUsageMembers;
+
+  /// No description provided for @subscriptionUsageUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get subscriptionUsageUnlimited;
+
+  /// No description provided for @subscriptionUsageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {max}'**
+  String subscriptionUsageValue({required String used, required String max});
+
+  /// No description provided for @subscriptionBillingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing History'**
+  String get subscriptionBillingSection;
+
+  /// No description provided for @subscriptionBillingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No billing history available.'**
+  String get subscriptionBillingEmpty;
+
+  /// No description provided for @subscriptionBillingViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get subscriptionBillingViewAll;
+
+  /// No description provided for @subscriptionCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subscriptionCancelTitle;
+
+  /// No description provided for @subscriptionCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel? Access continues until the end of the billing period.'**
+  String get subscriptionCancelBody;
+
+  /// No description provided for @subscriptionCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subscriptionCancelConfirm;
+
+  /// No description provided for @subscriptionCancelSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled.'**
+  String get subscriptionCancelSuccess;
+
+  /// No description provided for @subscriptionCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to cancel subscription. Please try again.'**
+  String get subscriptionCancelError;
 }
 
 class _AppLocalizationsDelegate

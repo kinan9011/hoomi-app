@@ -2639,4 +2639,285 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get securityDeleteAccountConfirm => 'Delete Account';
+
+  @override
+  String get settingsSectionCollection => 'Collection';
+
+  @override
+  String get collectionSettingsTile => 'Collection';
+
+  @override
+  String get collectionSettingsTitle => 'Collection Settings';
+
+  @override
+  String get collectionNameLabel => 'Collection Name';
+
+  @override
+  String get collectionCurrencyLabel => 'Currency';
+
+  @override
+  String get warrantyAlertDaysLabel => 'Warranty Alert Days';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get collectionSaveButton => 'Save Collection';
+
+  @override
+  String get collectionSaveSuccess => 'Collection settings saved.';
+
+  @override
+  String get membersTile => 'Members';
+
+  @override
+  String get membersTitle => 'Members';
+
+  @override
+  String get membersSearchHint => 'Search members...';
+
+  @override
+  String get membersEmpty => 'No members yet.';
+
+  @override
+  String get membersEmptyHint => 'Invite someone using the Invitations screen.';
+
+  @override
+  String get memberRemove => 'Remove Member';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get memberRemoveBody =>
+      'This member will lose access to the collection.';
+
+  @override
+  String get memberRemoveConfirm => 'Remove Member';
+
+  @override
+  String get memberRemoveCancel => 'Discard';
+
+  @override
+  String get invitesTile => 'Invitations';
+
+  @override
+  String get invitesTitle => 'Invitations';
+
+  @override
+  String get invitesEmpty => 'No active invitations.';
+
+  @override
+  String get inviteCreate => 'Create Invitation';
+
+  @override
+  String get inviteCreateTitle => 'New Invitation';
+
+  @override
+  String get inviteCreateDiscard => 'Discard';
+
+  @override
+  String get inviteRole => 'Role (optional)';
+
+  @override
+  String get inviteLinkCopied => 'Invitation link copied.';
+
+  @override
+  String inviteExpiresIn(int days) {
+    return 'Expires in $days days';
+  }
+
+  @override
+  String get inviteExpired => 'Expired';
+
+  @override
+  String get settingsSectionAccessControl => 'Access Control';
+
+  @override
+  String get rolesTile => 'Roles';
+
+  @override
+  String get rolesTitle => 'Roles';
+
+  @override
+  String get rolesEmpty => 'No custom roles yet.';
+
+  @override
+  String get rolesEmptyHint => 'Tap + to create a custom role.';
+
+  @override
+  String get roleCreate => 'Create';
+
+  @override
+  String get roleCreateTitle => 'Create Role';
+
+  @override
+  String get roleEditTitle => 'Edit Role';
+
+  @override
+  String get roleSave => 'Save';
+
+  @override
+  String get roleName => 'Role name';
+
+  @override
+  String get roleDescription => 'Description';
+
+  @override
+  String get rolePermissions => 'Permissions';
+
+  @override
+  String get notifiersTile => 'Webhook Notifiers';
+
+  @override
+  String get notifiersTitle => 'Webhook Notifiers';
+
+  @override
+  String get notifiersEmpty => 'No webhook notifiers yet.';
+
+  @override
+  String get notifiersEmptyHint => 'Tap + to add a notifier.';
+
+  @override
+  String get notifierCreate => 'Add';
+
+  @override
+  String get notifierCreateTitle => 'New Notifier';
+
+  @override
+  String get notifierEditTitle => 'Edit Notifier';
+
+  @override
+  String get notifierSave => 'Save';
+
+  @override
+  String get notifierName => 'Name';
+
+  @override
+  String get notifierUrl => 'Shoutrrr URL';
+
+  @override
+  String get notifierUrlHint => 'e.g. ntfy://topic';
+
+  @override
+  String get notifierIsActive => 'Active';
+
+  @override
+  String get notifierTestSuccess => 'Test notification sent.';
+
+  @override
+  String get notifierTestFailed => 'Test failed.';
+
+  @override
+  String get notifierDelete => 'Delete';
+
+  @override
+  String get sharesTile => 'Shared Links';
+
+  @override
+  String get sharesTitle => 'Shared Links';
+
+  @override
+  String get sharesEmpty => 'No share links yet.';
+
+  @override
+  String get sharesEmptyHint => 'Tap + to create a share link.';
+
+  @override
+  String get shareCreate => 'Create';
+
+  @override
+  String get shareRevoke => 'Revoke';
+
+  @override
+  String get shareLinkCopied => 'Link copied to clipboard.';
+
+  @override
+  String shareExpiresIn(int days) {
+    return 'Expires in $days days';
+  }
+
+  @override
+  String get shareExpired => 'Expired';
+
+  @override
+  String get subscriptionTitle => 'Subscription';
+
+  @override
+  String get subscriptionCurrentPlan => 'Current Plan';
+
+  @override
+  String get subscriptionPlanFree => 'Free';
+
+  @override
+  String get subscriptionPlanPremium => 'Premium';
+
+  @override
+  String get subscriptionPlanSelfHost => 'Self-Hosted';
+
+  @override
+  String get subscriptionActive => 'Active';
+
+  @override
+  String get subscriptionInactive => 'Inactive';
+
+  @override
+  String get subscriptionExpiresLabel => 'Expires';
+
+  @override
+  String get subscriptionRenewsLabel => 'Renews';
+
+  @override
+  String get subscriptionCancelledLabel => 'Cancelled';
+
+  @override
+  String get subscriptionUpgradeCta => 'Upgrade to Premium';
+
+  @override
+  String get subscriptionUsageSection => 'Usage';
+
+  @override
+  String get subscriptionUsageItems => 'Items';
+
+  @override
+  String get subscriptionUsageStorage => 'Storage (MB)';
+
+  @override
+  String get subscriptionUsageMembers => 'Members';
+
+  @override
+  String get subscriptionUsageUnlimited => 'Unlimited';
+
+  @override
+  String subscriptionUsageValue({required String used, required String max}) {
+    return '$used / $max';
+  }
+
+  @override
+  String get subscriptionBillingSection => 'Billing History';
+
+  @override
+  String get subscriptionBillingEmpty => 'No billing history available.';
+
+  @override
+  String get subscriptionBillingViewAll => 'View all';
+
+  @override
+  String get subscriptionCancelTitle => 'Cancel Subscription';
+
+  @override
+  String get subscriptionCancelBody =>
+      'Are you sure you want to cancel? Access continues until the end of the billing period.';
+
+  @override
+  String get subscriptionCancelConfirm => 'Cancel Subscription';
+
+  @override
+  String get subscriptionCancelSuccess => 'Subscription cancelled.';
+
+  @override
+  String get subscriptionCancelError =>
+      'Failed to cancel subscription. Please try again.';
 }

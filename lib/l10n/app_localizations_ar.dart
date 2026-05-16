@@ -2639,4 +2639,283 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get securityDeleteAccountConfirm => 'حذف الحساب';
+
+  @override
+  String get settingsSectionCollection => 'المجموعة';
+
+  @override
+  String get collectionSettingsTile => 'المجموعة';
+
+  @override
+  String get collectionSettingsTitle => 'إعدادات المجموعة';
+
+  @override
+  String get collectionNameLabel => 'اسم المجموعة';
+
+  @override
+  String get collectionCurrencyLabel => 'العملة';
+
+  @override
+  String get warrantyAlertDaysLabel => 'أيام تنبيه الضمان';
+
+  @override
+  String get days => 'أيام';
+
+  @override
+  String get collectionSaveButton => 'حفظ المجموعة';
+
+  @override
+  String get collectionSaveSuccess => 'تم حفظ إعدادات المجموعة.';
+
+  @override
+  String get membersTile => 'الأعضاء';
+
+  @override
+  String get membersTitle => 'الأعضاء';
+
+  @override
+  String get membersSearchHint => 'ابحث عن الأعضاء...';
+
+  @override
+  String get membersEmpty => 'لا يوجد أعضاء حتى الآن.';
+
+  @override
+  String get membersEmptyHint => 'ادعُ شخصاً من شاشة الدعوات.';
+
+  @override
+  String get memberRemove => 'إزالة العضو';
+
+  @override
+  String memberRemoveTitle(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String get memberRemoveBody => 'سيفقد هذا العضو الوصول إلى المجموعة.';
+
+  @override
+  String get memberRemoveConfirm => 'إزالة العضو';
+
+  @override
+  String get memberRemoveCancel => 'إلغاء';
+
+  @override
+  String get invitesTile => 'الدعوات';
+
+  @override
+  String get invitesTitle => 'الدعوات';
+
+  @override
+  String get invitesEmpty => 'لا توجد دعوات نشطة.';
+
+  @override
+  String get inviteCreate => 'إنشاء دعوة';
+
+  @override
+  String get inviteCreateTitle => 'دعوة جديدة';
+
+  @override
+  String get inviteCreateDiscard => 'إلغاء';
+
+  @override
+  String get inviteRole => 'الدور (اختياري)';
+
+  @override
+  String get inviteLinkCopied => 'تم نسخ رابط الدعوة.';
+
+  @override
+  String inviteExpiresIn(int days) {
+    return 'تنتهي خلال $days أيام';
+  }
+
+  @override
+  String get inviteExpired => 'منتهية الصلاحية';
+
+  @override
+  String get settingsSectionAccessControl => 'التحكم في الوصول';
+
+  @override
+  String get rolesTile => 'الأدوار';
+
+  @override
+  String get rolesTitle => 'الأدوار';
+
+  @override
+  String get rolesEmpty => 'لا توجد أدوار مخصصة بعد.';
+
+  @override
+  String get rolesEmptyHint => 'اضغط + لإنشاء دور مخصص.';
+
+  @override
+  String get roleCreate => 'إنشاء';
+
+  @override
+  String get roleCreateTitle => 'إنشاء دور';
+
+  @override
+  String get roleEditTitle => 'تعديل الدور';
+
+  @override
+  String get roleSave => 'حفظ';
+
+  @override
+  String get roleName => 'اسم الدور';
+
+  @override
+  String get roleDescription => 'الوصف';
+
+  @override
+  String get rolePermissions => 'الصلاحيات';
+
+  @override
+  String get notifiersTile => 'إشعارات الويب هوك';
+
+  @override
+  String get notifiersTitle => 'إشعارات الويب هوك';
+
+  @override
+  String get notifiersEmpty => 'لا توجد إشعارات ويب هوك بعد.';
+
+  @override
+  String get notifiersEmptyHint => 'اضغط + لإضافة إشعار.';
+
+  @override
+  String get notifierCreate => 'إضافة';
+
+  @override
+  String get notifierCreateTitle => 'إشعار جديد';
+
+  @override
+  String get notifierEditTitle => 'تعديل الإشعار';
+
+  @override
+  String get notifierSave => 'حفظ';
+
+  @override
+  String get notifierName => 'الاسم';
+
+  @override
+  String get notifierUrl => 'رابط Shoutrrr';
+
+  @override
+  String get notifierUrlHint => 'مثال: ntfy://topic';
+
+  @override
+  String get notifierIsActive => 'نشط';
+
+  @override
+  String get notifierTestSuccess => 'تم إرسال الإشعار التجريبي.';
+
+  @override
+  String get notifierTestFailed => 'فشل الاختبار.';
+
+  @override
+  String get notifierDelete => 'حذف';
+
+  @override
+  String get sharesTile => 'الروابط المشتركة';
+
+  @override
+  String get sharesTitle => 'الروابط المشتركة';
+
+  @override
+  String get sharesEmpty => 'لا توجد روابط مشتركة بعد.';
+
+  @override
+  String get sharesEmptyHint => 'اضغط + لإنشاء رابط مشترك.';
+
+  @override
+  String get shareCreate => 'إنشاء';
+
+  @override
+  String get shareRevoke => 'إلغاء';
+
+  @override
+  String get shareLinkCopied => 'تم نسخ الرابط إلى الحافظة.';
+
+  @override
+  String shareExpiresIn(int days) {
+    return 'تنتهي خلال $days أيام';
+  }
+
+  @override
+  String get shareExpired => 'منتهية الصلاحية';
+
+  @override
+  String get subscriptionTitle => 'الاشتراك';
+
+  @override
+  String get subscriptionCurrentPlan => 'الخطة الحالية';
+
+  @override
+  String get subscriptionPlanFree => 'مجانية';
+
+  @override
+  String get subscriptionPlanPremium => 'بريميوم';
+
+  @override
+  String get subscriptionPlanSelfHost => 'استضافة ذاتية';
+
+  @override
+  String get subscriptionActive => 'نشط';
+
+  @override
+  String get subscriptionInactive => 'غير نشط';
+
+  @override
+  String get subscriptionExpiresLabel => 'تنتهي في';
+
+  @override
+  String get subscriptionRenewsLabel => 'تتجدد في';
+
+  @override
+  String get subscriptionCancelledLabel => 'ملغى في';
+
+  @override
+  String get subscriptionUpgradeCta => 'الترقية إلى بريميوم';
+
+  @override
+  String get subscriptionUsageSection => 'الاستخدام';
+
+  @override
+  String get subscriptionUsageItems => 'العناصر';
+
+  @override
+  String get subscriptionUsageStorage => 'التخزين (ميجابايت)';
+
+  @override
+  String get subscriptionUsageMembers => 'الأعضاء';
+
+  @override
+  String get subscriptionUsageUnlimited => 'غير محدود';
+
+  @override
+  String subscriptionUsageValue({required String used, required String max}) {
+    return '$used / $max';
+  }
+
+  @override
+  String get subscriptionBillingSection => 'سجل الفوترة';
+
+  @override
+  String get subscriptionBillingEmpty => 'لا يوجد سجل فوترة.';
+
+  @override
+  String get subscriptionBillingViewAll => 'عرض الكل';
+
+  @override
+  String get subscriptionCancelTitle => 'إلغاء الاشتراك';
+
+  @override
+  String get subscriptionCancelBody =>
+      'هل أنت متأكد أنك تريد الإلغاء؟ يستمر الوصول حتى نهاية فترة الفوترة.';
+
+  @override
+  String get subscriptionCancelConfirm => 'إلغاء الاشتراك';
+
+  @override
+  String get subscriptionCancelSuccess => 'تم إلغاء الاشتراك.';
+
+  @override
+  String get subscriptionCancelError => 'فشل إلغاء الاشتراك. حاول مرة أخرى.';
 }
