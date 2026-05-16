@@ -1,0 +1,107 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/settings_repository.dart';
+import '../models/settings_models.dart';
+
+class InvitesState {
+  const InvitesState({
+    required this.invitations,
+    required this.isCreating,
+    this.deletingId,
+    this.sectionError,
+  });
+
+  const InvitesState.initial()
+    : invitations = const AsyncLoading(),
+      isCreating = false,
+      deletingId = null,
+      sectionError = null;
+
+  final AsyncValue<List<GroupInvitation>> invitations;
+  final bool isCreating;
+  final String? deletingId;
+  final String? sectionError;
+
+  InvitesState copyWith({
+    AsyncValue<List<GroupInvitation>>? invitations,
+    bool? isCreating,
+    String? deletingId,
+    bool clearDeletingId = false,
+    String? sectionError,
+    bool clearSectionError = false,
+  }) {
+    return InvitesState(
+      invitations: invitations ?? this.invitations,
+      isCreating: isCreating ?? this.isCreating,
+      deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
+    );
+  }
+}
+
+final invitesControllerProvider =
+    StateNotifierProvider<InvitesController, InvitesState>((ref) {
+      return InvitesController(
+        repository: ref.read(settingsRepositoryProvider),
+      )..load();
+    });
+
+class InvitesController extends StateNotifier<InvitesState> {
+  InvitesController({required SettingsRepository repository})
+    : _repository = repository,
+      super(const InvitesState.initial());
+
+  final SettingsRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(invitations: const AsyncLoading());
+    try {
+      final data = await _repository.fetchInvitations();
+      state = state.copyWith(invitations: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(invitations: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> createInvitation({String? role}) async {
+    state = state.copyWith(isCreating: true, clearSectionError: true);
+    try {
+      final newInvite = await _repository.createInvitation(role: role);
+      final current = state.invitations.valueOrNull ?? [];
+      state = state.copyWith(
+        invitations: AsyncData([newInvite, ...current]),
+        isCreating: false,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        isCreating: false,
+        sectionError: error.toString(),
+      );
+    }
+  }
+
+  Future<void> deleteInvitation(String invitationId) async {
+    state = state.copyWith(
+      deletingId: invitationId,
+      clearSectionError: true,
+    );
+    try {
+      await _repository.deleteInvitation(invitationId);
+      final current = state.invitations;
+      if (current is AsyncData<List<GroupInvitation>>) {
+        final updated =
+            current.value.where((i) => i.id != invitationId).toList();
+        state = state.copyWith(
+          invitations: AsyncData(updated),
+          clearDeletingId: true,
+        );
+      }
+    } catch (error) {
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: error.toString(),
+      );
+    }
+  }
+}
