@@ -126,3 +126,66 @@ class GroupShare with _$GroupShare {
   factory GroupShare.fromJson(Map<String, dynamic> json) =>
       _$GroupShareFromJson(json);
 }
+
+/// Subscription detail returned by GET /api/v1/users/self/subscription.
+@freezed
+class UserSubscriptionDetail with _$UserSubscriptionDetail {
+  const factory UserSubscriptionDetail({
+    required String tier,
+    required bool isActive,
+    String? expiresAt,
+    String? renewsAt,
+    String? cancelledAt,
+  }) = _UserSubscriptionDetail;
+
+  factory UserSubscriptionDetail.fromJson(Map<String, dynamic> json) =>
+      _$UserSubscriptionDetailFromJson(json);
+}
+
+/// Usage stats returned by GET /api/v1/users/self/usage.
+/// Nullable max fields indicate unlimited (treat -1 as unlimited in UI).
+@freezed
+class UserUsage with _$UserUsage {
+  const factory UserUsage({
+    required int itemsUsed,
+    int? itemsMax,
+    required int storageUsedMb,
+    int? storageMaxMb,
+    required int membersUsed,
+    int? membersMax,
+  }) = _UserUsage;
+
+  factory UserUsage.fromJson(Map<String, dynamic> json) =>
+      _$UserUsageFromJson(json);
+}
+
+/// One entry in GET /api/v1/users/self/payments.
+@freezed
+class PaymentEntry with _$PaymentEntry {
+  const factory PaymentEntry({
+    required String id,
+    required String description,
+    required double amount,
+    required String currency,
+    required String status,
+    required DateTime paidAt,
+  }) = _PaymentEntry;
+
+  factory PaymentEntry.fromJson(Map<String, dynamic> json) =>
+      _$PaymentEntryFromJson(json);
+}
+
+/// One entry in GET /api/v1/trash.
+@freezed
+class TrashItem with _$TrashItem {
+  const factory TrashItem({
+    required String id,
+    required String name,
+    required String type,
+    required DateTime deletedAt,
+    String? locationName,
+  }) = _TrashItem;
+
+  factory TrashItem.fromJson(Map<String, dynamic> json) =>
+      _$TrashItemFromJson(json);
+}

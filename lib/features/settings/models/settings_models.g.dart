@@ -167,3 +167,81 @@ Map<String, dynamic> _$$GroupShareImplToJson(_$GroupShareImpl instance) =>
       'tagIds': instance.tagIds,
       'itemIds': instance.itemIds,
     };
+
+_$UserSubscriptionDetailImpl _$$UserSubscriptionDetailImplFromJson(
+  Map<String, dynamic> json,
+) => _$UserSubscriptionDetailImpl(
+  tier: json['tier'] as String,
+  isActive: json['isActive'] as bool,
+  expiresAt: json['expiresAt'] as String?,
+  renewsAt: json['renewsAt'] as String?,
+  cancelledAt: json['cancelledAt'] as String?,
+);
+
+Map<String, dynamic> _$$UserSubscriptionDetailImplToJson(
+  _$UserSubscriptionDetailImpl instance,
+) => <String, dynamic>{
+  'tier': instance.tier,
+  'isActive': instance.isActive,
+  'expiresAt': instance.expiresAt,
+  'renewsAt': instance.renewsAt,
+  'cancelledAt': instance.cancelledAt,
+};
+
+_$UserUsageImpl _$$UserUsageImplFromJson(Map<String, dynamic> json) =>
+    _$UserUsageImpl(
+      itemsUsed: (json['itemsUsed'] as num).toInt(),
+      itemsMax: (json['itemsMax'] as num?)?.toInt(),
+      storageUsedMb: (json['storageUsedMb'] as num).toInt(),
+      storageMaxMb: (json['storageMaxMb'] as num?)?.toInt(),
+      membersUsed: (json['membersUsed'] as num).toInt(),
+      membersMax: (json['membersMax'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$UserUsageImplToJson(_$UserUsageImpl instance) =>
+    <String, dynamic>{
+      'itemsUsed': instance.itemsUsed,
+      'itemsMax': instance.itemsMax,
+      'storageUsedMb': instance.storageUsedMb,
+      'storageMaxMb': instance.storageMaxMb,
+      'membersUsed': instance.membersUsed,
+      'membersMax': instance.membersMax,
+    };
+
+_$PaymentEntryImpl _$$PaymentEntryImplFromJson(Map<String, dynamic> json) =>
+    _$PaymentEntryImpl(
+      id: json['id'] as String,
+      description: json['description'] as String,
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      status: json['status'] as String,
+      paidAt: DateTime.parse(json['paidAt'] as String),
+    );
+
+Map<String, dynamic> _$$PaymentEntryImplToJson(_$PaymentEntryImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'description': instance.description,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'status': instance.status,
+      'paidAt': instance.paidAt.toIso8601String(),
+    };
+
+_$TrashItemImpl _$$TrashItemImplFromJson(Map<String, dynamic> json) =>
+    _$TrashItemImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      type: json['type'] as String,
+      deletedAt: DateTime.parse(json['deletedAt'] as String),
+      locationName: json['locationName'] as String?,
+    );
+
+Map<String, dynamic> _$$TrashItemImplToJson(_$TrashItemImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'type': instance.type,
+      'deletedAt': instance.deletedAt.toIso8601String(),
+      'locationName': instance.locationName,
+    };

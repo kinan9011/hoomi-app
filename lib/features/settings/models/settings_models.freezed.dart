@@ -2034,3 +2034,1059 @@ abstract class _GroupShare implements GroupShare {
   _$$GroupShareImplCopyWith<_$GroupShareImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+UserSubscriptionDetail _$UserSubscriptionDetailFromJson(
+  Map<String, dynamic> json,
+) {
+  return _UserSubscriptionDetail.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserSubscriptionDetail {
+  String get tier => throw _privateConstructorUsedError;
+  bool get isActive => throw _privateConstructorUsedError;
+  String? get expiresAt => throw _privateConstructorUsedError;
+  String? get renewsAt => throw _privateConstructorUsedError;
+  String? get cancelledAt => throw _privateConstructorUsedError;
+
+  /// Serializes this UserSubscriptionDetail to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of UserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $UserSubscriptionDetailCopyWith<UserSubscriptionDetail> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserSubscriptionDetailCopyWith<$Res> {
+  factory $UserSubscriptionDetailCopyWith(
+    UserSubscriptionDetail value,
+    $Res Function(UserSubscriptionDetail) then,
+  ) = _$UserSubscriptionDetailCopyWithImpl<$Res, UserSubscriptionDetail>;
+  @useResult
+  $Res call({
+    String tier,
+    bool isActive,
+    String? expiresAt,
+    String? renewsAt,
+    String? cancelledAt,
+  });
+}
+
+/// @nodoc
+class _$UserSubscriptionDetailCopyWithImpl<
+  $Res,
+  $Val extends UserSubscriptionDetail
+>
+    implements $UserSubscriptionDetailCopyWith<$Res> {
+  _$UserSubscriptionDetailCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of UserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? tier = null,
+    Object? isActive = null,
+    Object? expiresAt = freezed,
+    Object? renewsAt = freezed,
+    Object? cancelledAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            tier: null == tier
+                ? _value.tier
+                : tier // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            renewsAt: freezed == renewsAt
+                ? _value.renewsAt
+                : renewsAt // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            cancelledAt: freezed == cancelledAt
+                ? _value.cancelledAt
+                : cancelledAt // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$UserSubscriptionDetailImplCopyWith<$Res>
+    implements $UserSubscriptionDetailCopyWith<$Res> {
+  factory _$$UserSubscriptionDetailImplCopyWith(
+    _$UserSubscriptionDetailImpl value,
+    $Res Function(_$UserSubscriptionDetailImpl) then,
+  ) = __$$UserSubscriptionDetailImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String tier,
+    bool isActive,
+    String? expiresAt,
+    String? renewsAt,
+    String? cancelledAt,
+  });
+}
+
+/// @nodoc
+class __$$UserSubscriptionDetailImplCopyWithImpl<$Res>
+    extends
+        _$UserSubscriptionDetailCopyWithImpl<$Res, _$UserSubscriptionDetailImpl>
+    implements _$$UserSubscriptionDetailImplCopyWith<$Res> {
+  __$$UserSubscriptionDetailImplCopyWithImpl(
+    _$UserSubscriptionDetailImpl _value,
+    $Res Function(_$UserSubscriptionDetailImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of UserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? tier = null,
+    Object? isActive = null,
+    Object? expiresAt = freezed,
+    Object? renewsAt = freezed,
+    Object? cancelledAt = freezed,
+  }) {
+    return _then(
+      _$UserSubscriptionDetailImpl(
+        tier: null == tier
+            ? _value.tier
+            : tier // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        renewsAt: freezed == renewsAt
+            ? _value.renewsAt
+            : renewsAt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        cancelledAt: freezed == cancelledAt
+            ? _value.cancelledAt
+            : cancelledAt // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UserSubscriptionDetailImpl implements _UserSubscriptionDetail {
+  const _$UserSubscriptionDetailImpl({
+    required this.tier,
+    required this.isActive,
+    this.expiresAt,
+    this.renewsAt,
+    this.cancelledAt,
+  });
+
+  factory _$UserSubscriptionDetailImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserSubscriptionDetailImplFromJson(json);
+
+  @override
+  final String tier;
+  @override
+  final bool isActive;
+  @override
+  final String? expiresAt;
+  @override
+  final String? renewsAt;
+  @override
+  final String? cancelledAt;
+
+  @override
+  String toString() {
+    return 'UserSubscriptionDetail(tier: $tier, isActive: $isActive, expiresAt: $expiresAt, renewsAt: $renewsAt, cancelledAt: $cancelledAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserSubscriptionDetailImpl &&
+            (identical(other.tier, tier) || other.tier == tier) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.renewsAt, renewsAt) ||
+                other.renewsAt == renewsAt) &&
+            (identical(other.cancelledAt, cancelledAt) ||
+                other.cancelledAt == cancelledAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    tier,
+    isActive,
+    expiresAt,
+    renewsAt,
+    cancelledAt,
+  );
+
+  /// Create a copy of UserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserSubscriptionDetailImplCopyWith<_$UserSubscriptionDetailImpl>
+  get copyWith =>
+      __$$UserSubscriptionDetailImplCopyWithImpl<_$UserSubscriptionDetailImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserSubscriptionDetailImplToJson(this);
+  }
+}
+
+abstract class _UserSubscriptionDetail implements UserSubscriptionDetail {
+  const factory _UserSubscriptionDetail({
+    required final String tier,
+    required final bool isActive,
+    final String? expiresAt,
+    final String? renewsAt,
+    final String? cancelledAt,
+  }) = _$UserSubscriptionDetailImpl;
+
+  factory _UserSubscriptionDetail.fromJson(Map<String, dynamic> json) =
+      _$UserSubscriptionDetailImpl.fromJson;
+
+  @override
+  String get tier;
+  @override
+  bool get isActive;
+  @override
+  String? get expiresAt;
+  @override
+  String? get renewsAt;
+  @override
+  String? get cancelledAt;
+
+  /// Create a copy of UserSubscriptionDetail
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UserSubscriptionDetailImplCopyWith<_$UserSubscriptionDetailImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+UserUsage _$UserUsageFromJson(Map<String, dynamic> json) {
+  return _UserUsage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserUsage {
+  int get itemsUsed => throw _privateConstructorUsedError;
+  int? get itemsMax => throw _privateConstructorUsedError;
+  int get storageUsedMb => throw _privateConstructorUsedError;
+  int? get storageMaxMb => throw _privateConstructorUsedError;
+  int get membersUsed => throw _privateConstructorUsedError;
+  int? get membersMax => throw _privateConstructorUsedError;
+
+  /// Serializes this UserUsage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of UserUsage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $UserUsageCopyWith<UserUsage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserUsageCopyWith<$Res> {
+  factory $UserUsageCopyWith(UserUsage value, $Res Function(UserUsage) then) =
+      _$UserUsageCopyWithImpl<$Res, UserUsage>;
+  @useResult
+  $Res call({
+    int itemsUsed,
+    int? itemsMax,
+    int storageUsedMb,
+    int? storageMaxMb,
+    int membersUsed,
+    int? membersMax,
+  });
+}
+
+/// @nodoc
+class _$UserUsageCopyWithImpl<$Res, $Val extends UserUsage>
+    implements $UserUsageCopyWith<$Res> {
+  _$UserUsageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of UserUsage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? itemsUsed = null,
+    Object? itemsMax = freezed,
+    Object? storageUsedMb = null,
+    Object? storageMaxMb = freezed,
+    Object? membersUsed = null,
+    Object? membersMax = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            itemsUsed: null == itemsUsed
+                ? _value.itemsUsed
+                : itemsUsed // ignore: cast_nullable_to_non_nullable
+                      as int,
+            itemsMax: freezed == itemsMax
+                ? _value.itemsMax
+                : itemsMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            storageUsedMb: null == storageUsedMb
+                ? _value.storageUsedMb
+                : storageUsedMb // ignore: cast_nullable_to_non_nullable
+                      as int,
+            storageMaxMb: freezed == storageMaxMb
+                ? _value.storageMaxMb
+                : storageMaxMb // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            membersUsed: null == membersUsed
+                ? _value.membersUsed
+                : membersUsed // ignore: cast_nullable_to_non_nullable
+                      as int,
+            membersMax: freezed == membersMax
+                ? _value.membersMax
+                : membersMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$UserUsageImplCopyWith<$Res>
+    implements $UserUsageCopyWith<$Res> {
+  factory _$$UserUsageImplCopyWith(
+    _$UserUsageImpl value,
+    $Res Function(_$UserUsageImpl) then,
+  ) = __$$UserUsageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int itemsUsed,
+    int? itemsMax,
+    int storageUsedMb,
+    int? storageMaxMb,
+    int membersUsed,
+    int? membersMax,
+  });
+}
+
+/// @nodoc
+class __$$UserUsageImplCopyWithImpl<$Res>
+    extends _$UserUsageCopyWithImpl<$Res, _$UserUsageImpl>
+    implements _$$UserUsageImplCopyWith<$Res> {
+  __$$UserUsageImplCopyWithImpl(
+    _$UserUsageImpl _value,
+    $Res Function(_$UserUsageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of UserUsage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? itemsUsed = null,
+    Object? itemsMax = freezed,
+    Object? storageUsedMb = null,
+    Object? storageMaxMb = freezed,
+    Object? membersUsed = null,
+    Object? membersMax = freezed,
+  }) {
+    return _then(
+      _$UserUsageImpl(
+        itemsUsed: null == itemsUsed
+            ? _value.itemsUsed
+            : itemsUsed // ignore: cast_nullable_to_non_nullable
+                  as int,
+        itemsMax: freezed == itemsMax
+            ? _value.itemsMax
+            : itemsMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        storageUsedMb: null == storageUsedMb
+            ? _value.storageUsedMb
+            : storageUsedMb // ignore: cast_nullable_to_non_nullable
+                  as int,
+        storageMaxMb: freezed == storageMaxMb
+            ? _value.storageMaxMb
+            : storageMaxMb // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        membersUsed: null == membersUsed
+            ? _value.membersUsed
+            : membersUsed // ignore: cast_nullable_to_non_nullable
+                  as int,
+        membersMax: freezed == membersMax
+            ? _value.membersMax
+            : membersMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UserUsageImpl implements _UserUsage {
+  const _$UserUsageImpl({
+    required this.itemsUsed,
+    this.itemsMax,
+    required this.storageUsedMb,
+    this.storageMaxMb,
+    required this.membersUsed,
+    this.membersMax,
+  });
+
+  factory _$UserUsageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserUsageImplFromJson(json);
+
+  @override
+  final int itemsUsed;
+  @override
+  final int? itemsMax;
+  @override
+  final int storageUsedMb;
+  @override
+  final int? storageMaxMb;
+  @override
+  final int membersUsed;
+  @override
+  final int? membersMax;
+
+  @override
+  String toString() {
+    return 'UserUsage(itemsUsed: $itemsUsed, itemsMax: $itemsMax, storageUsedMb: $storageUsedMb, storageMaxMb: $storageMaxMb, membersUsed: $membersUsed, membersMax: $membersMax)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserUsageImpl &&
+            (identical(other.itemsUsed, itemsUsed) ||
+                other.itemsUsed == itemsUsed) &&
+            (identical(other.itemsMax, itemsMax) ||
+                other.itemsMax == itemsMax) &&
+            (identical(other.storageUsedMb, storageUsedMb) ||
+                other.storageUsedMb == storageUsedMb) &&
+            (identical(other.storageMaxMb, storageMaxMb) ||
+                other.storageMaxMb == storageMaxMb) &&
+            (identical(other.membersUsed, membersUsed) ||
+                other.membersUsed == membersUsed) &&
+            (identical(other.membersMax, membersMax) ||
+                other.membersMax == membersMax));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    itemsUsed,
+    itemsMax,
+    storageUsedMb,
+    storageMaxMb,
+    membersUsed,
+    membersMax,
+  );
+
+  /// Create a copy of UserUsage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserUsageImplCopyWith<_$UserUsageImpl> get copyWith =>
+      __$$UserUsageImplCopyWithImpl<_$UserUsageImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserUsageImplToJson(this);
+  }
+}
+
+abstract class _UserUsage implements UserUsage {
+  const factory _UserUsage({
+    required final int itemsUsed,
+    final int? itemsMax,
+    required final int storageUsedMb,
+    final int? storageMaxMb,
+    required final int membersUsed,
+    final int? membersMax,
+  }) = _$UserUsageImpl;
+
+  factory _UserUsage.fromJson(Map<String, dynamic> json) =
+      _$UserUsageImpl.fromJson;
+
+  @override
+  int get itemsUsed;
+  @override
+  int? get itemsMax;
+  @override
+  int get storageUsedMb;
+  @override
+  int? get storageMaxMb;
+  @override
+  int get membersUsed;
+  @override
+  int? get membersMax;
+
+  /// Create a copy of UserUsage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UserUsageImplCopyWith<_$UserUsageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PaymentEntry _$PaymentEntryFromJson(Map<String, dynamic> json) {
+  return _PaymentEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PaymentEntry {
+  String get id => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  DateTime get paidAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PaymentEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PaymentEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PaymentEntryCopyWith<PaymentEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PaymentEntryCopyWith<$Res> {
+  factory $PaymentEntryCopyWith(
+    PaymentEntry value,
+    $Res Function(PaymentEntry) then,
+  ) = _$PaymentEntryCopyWithImpl<$Res, PaymentEntry>;
+  @useResult
+  $Res call({
+    String id,
+    String description,
+    double amount,
+    String currency,
+    String status,
+    DateTime paidAt,
+  });
+}
+
+/// @nodoc
+class _$PaymentEntryCopyWithImpl<$Res, $Val extends PaymentEntry>
+    implements $PaymentEntryCopyWith<$Res> {
+  _$PaymentEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PaymentEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? description = null,
+    Object? amount = null,
+    Object? currency = null,
+    Object? status = null,
+    Object? paidAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            paidAt: null == paidAt
+                ? _value.paidAt
+                : paidAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PaymentEntryImplCopyWith<$Res>
+    implements $PaymentEntryCopyWith<$Res> {
+  factory _$$PaymentEntryImplCopyWith(
+    _$PaymentEntryImpl value,
+    $Res Function(_$PaymentEntryImpl) then,
+  ) = __$$PaymentEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String description,
+    double amount,
+    String currency,
+    String status,
+    DateTime paidAt,
+  });
+}
+
+/// @nodoc
+class __$$PaymentEntryImplCopyWithImpl<$Res>
+    extends _$PaymentEntryCopyWithImpl<$Res, _$PaymentEntryImpl>
+    implements _$$PaymentEntryImplCopyWith<$Res> {
+  __$$PaymentEntryImplCopyWithImpl(
+    _$PaymentEntryImpl _value,
+    $Res Function(_$PaymentEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PaymentEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? description = null,
+    Object? amount = null,
+    Object? currency = null,
+    Object? status = null,
+    Object? paidAt = null,
+  }) {
+    return _then(
+      _$PaymentEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        paidAt: null == paidAt
+            ? _value.paidAt
+            : paidAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PaymentEntryImpl implements _PaymentEntry {
+  const _$PaymentEntryImpl({
+    required this.id,
+    required this.description,
+    required this.amount,
+    required this.currency,
+    required this.status,
+    required this.paidAt,
+  });
+
+  factory _$PaymentEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PaymentEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String description;
+  @override
+  final double amount;
+  @override
+  final String currency;
+  @override
+  final String status;
+  @override
+  final DateTime paidAt;
+
+  @override
+  String toString() {
+    return 'PaymentEntry(id: $id, description: $description, amount: $amount, currency: $currency, status: $status, paidAt: $paidAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PaymentEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.paidAt, paidAt) || other.paidAt == paidAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    description,
+    amount,
+    currency,
+    status,
+    paidAt,
+  );
+
+  /// Create a copy of PaymentEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PaymentEntryImplCopyWith<_$PaymentEntryImpl> get copyWith =>
+      __$$PaymentEntryImplCopyWithImpl<_$PaymentEntryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PaymentEntryImplToJson(this);
+  }
+}
+
+abstract class _PaymentEntry implements PaymentEntry {
+  const factory _PaymentEntry({
+    required final String id,
+    required final String description,
+    required final double amount,
+    required final String currency,
+    required final String status,
+    required final DateTime paidAt,
+  }) = _$PaymentEntryImpl;
+
+  factory _PaymentEntry.fromJson(Map<String, dynamic> json) =
+      _$PaymentEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get description;
+  @override
+  double get amount;
+  @override
+  String get currency;
+  @override
+  String get status;
+  @override
+  DateTime get paidAt;
+
+  /// Create a copy of PaymentEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PaymentEntryImplCopyWith<_$PaymentEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TrashItem _$TrashItemFromJson(Map<String, dynamic> json) {
+  return _TrashItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TrashItem {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  DateTime get deletedAt => throw _privateConstructorUsedError;
+  String? get locationName => throw _privateConstructorUsedError;
+
+  /// Serializes this TrashItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TrashItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TrashItemCopyWith<TrashItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TrashItemCopyWith<$Res> {
+  factory $TrashItemCopyWith(TrashItem value, $Res Function(TrashItem) then) =
+      _$TrashItemCopyWithImpl<$Res, TrashItem>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String type,
+    DateTime deletedAt,
+    String? locationName,
+  });
+}
+
+/// @nodoc
+class _$TrashItemCopyWithImpl<$Res, $Val extends TrashItem>
+    implements $TrashItemCopyWith<$Res> {
+  _$TrashItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TrashItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? type = null,
+    Object? deletedAt = null,
+    Object? locationName = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            deletedAt: null == deletedAt
+                ? _value.deletedAt
+                : deletedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            locationName: freezed == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TrashItemImplCopyWith<$Res>
+    implements $TrashItemCopyWith<$Res> {
+  factory _$$TrashItemImplCopyWith(
+    _$TrashItemImpl value,
+    $Res Function(_$TrashItemImpl) then,
+  ) = __$$TrashItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String type,
+    DateTime deletedAt,
+    String? locationName,
+  });
+}
+
+/// @nodoc
+class __$$TrashItemImplCopyWithImpl<$Res>
+    extends _$TrashItemCopyWithImpl<$Res, _$TrashItemImpl>
+    implements _$$TrashItemImplCopyWith<$Res> {
+  __$$TrashItemImplCopyWithImpl(
+    _$TrashItemImpl _value,
+    $Res Function(_$TrashItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TrashItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? type = null,
+    Object? deletedAt = null,
+    Object? locationName = freezed,
+  }) {
+    return _then(
+      _$TrashItemImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        deletedAt: null == deletedAt
+            ? _value.deletedAt
+            : deletedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        locationName: freezed == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TrashItemImpl implements _TrashItem {
+  const _$TrashItemImpl({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.deletedAt,
+    this.locationName,
+  });
+
+  factory _$TrashItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TrashItemImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String type;
+  @override
+  final DateTime deletedAt;
+  @override
+  final String? locationName;
+
+  @override
+  String toString() {
+    return 'TrashItem(id: $id, name: $name, type: $type, deletedAt: $deletedAt, locationName: $locationName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TrashItemImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.deletedAt, deletedAt) ||
+                other.deletedAt == deletedAt) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, type, deletedAt, locationName);
+
+  /// Create a copy of TrashItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TrashItemImplCopyWith<_$TrashItemImpl> get copyWith =>
+      __$$TrashItemImplCopyWithImpl<_$TrashItemImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TrashItemImplToJson(this);
+  }
+}
+
+abstract class _TrashItem implements TrashItem {
+  const factory _TrashItem({
+    required final String id,
+    required final String name,
+    required final String type,
+    required final DateTime deletedAt,
+    final String? locationName,
+  }) = _$TrashItemImpl;
+
+  factory _TrashItem.fromJson(Map<String, dynamic> json) =
+      _$TrashItemImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get type;
+  @override
+  DateTime get deletedAt;
+  @override
+  String? get locationName;
+
+  /// Create a copy of TrashItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TrashItemImplCopyWith<_$TrashItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
