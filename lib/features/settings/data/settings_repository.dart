@@ -52,6 +52,96 @@ class SettingsRepository {
     // Returns 204 No Content — no body to parse.
   }
 
+  /// Fetches the group info from GET /api/v1/groups.
+  Future<GroupInfo> fetchGroup() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/groups'),
+    );
+    return GroupInfo.fromJson(r.data ?? {});
+  }
+
+  /// Updates the group via PUT /api/v1/groups (204 No Content).
+  /// Sends all three fields always (per RESEARCH.md A3).
+  Future<void> updateGroup({
+    required String name,
+    required String currency,
+    required int warrantyAlertDays,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/groups',
+        data: {
+          'name': name,
+          'currency': currency,
+          'warrantyAlertDays': warrantyAlertDays,
+        },
+      ),
+    );
+  }
+
+  /// Fetches all group members from GET /api/v1/groups/members.
+  Future<List<GroupMember>> fetchMembers() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/groups/members'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(GroupMember.fromJson)
+        .toList();
+  }
+
+  /// Removes a member via DELETE /api/v1/groups/members/{id} (204 No Content).
+  Future<void> removeMember(String id) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/groups/members/$id'),
+    );
+  }
+
+  /// Updates a member's role via PUT /api/v1/groups/members/{id}/role (204 No Content).
+  Future<void> updateMemberRole(String id, String role) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/groups/members/$id/role',
+        data: {'role': role},
+      ),
+    );
+  }
+
+  /// Fetches all group invitations from GET /api/v1/groups/invitations.
+  Future<List<GroupInvitation>> fetchInvitations() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/groups/invitations'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(GroupInvitation.fromJson)
+        .toList();
+  }
+
+  /// Creates an invitation via POST /api/v1/groups/invitations.
+  Future<GroupInvitation> createInvitation({String? role}) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/groups/invitations',
+        data: role != null ? {'role': role} : {},
+      ),
+    );
+    return GroupInvitation.fromJson(r.data ?? {});
+  }
+
+  /// Deletes an invitation via DELETE /api/v1/groups/invitations/{id} (204 No Content).
+  Future<void> deleteInvitation(String id) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/groups/invitations/$id'),
+    );
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
