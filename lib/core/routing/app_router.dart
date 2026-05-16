@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/ui/admin_shell.dart';
+import '../../features/admin/ui/admin_unblock_screen.dart';
+import '../../features/admin/ui/admin_users_screen.dart';
 import '../../features/analytics/ui/analytics_screen.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/auth/ui/login_screen.dart';
@@ -74,6 +77,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth.status == AuthStatus.authenticated) {
+        if (currentLocation.startsWith('/admin') &&
+            auth.user?.isSuperuser != true) {
+          return AppRoutes.dashboard;
+        }
         if (_authOnlyPaths.contains(currentLocation) ||
             currentLocation == AppRoutes.loading) {
           return redirectTarget ?? AppRoutes.dashboard;
@@ -333,6 +340,23 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      ShellRoute(
+        builder: (context, state, child) => AdminShell(child: child),
+        routes: [
+          GoRoute(
+            path: AppRoutes.admin,
+            builder: (context, state) => const AdminUsersScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminUsers,
+            builder: (context, state) => const AdminUsersScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminUnblockRequests,
+            builder: (context, state) => const AdminUnblockScreen(),
+          ),
+        ],
+      ),
     ],
   );
   ref.onDispose(router.dispose);
@@ -381,6 +405,10 @@ abstract final class AppRoutes {
   static const calendar = '/calendar';
   static const reports = '/reports';
 
+  static const admin = '/admin';
+  static const adminUsers = '/admin/users';
+  static const adminUnblockRequests = '/admin/unblock-requests';
+
   static String itemDetail(String id) => '/items/$id';
 
   static String itemEdit(String id) => '/items/$id/edit';
@@ -427,6 +455,9 @@ const _protectedPaths = <String>{
   AppRoutes.templates,
   AppRoutes.calendar,
   AppRoutes.reports,
+  AppRoutes.admin,
+  AppRoutes.adminUsers,
+  AppRoutes.adminUnblockRequests,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
@@ -448,7 +479,8 @@ bool _isProtectedPath(String path) {
       path.startsWith('${AppRoutes.items}/') ||
       path.startsWith('${AppRoutes.settings}/') ||
       path.startsWith('${AppRoutes.templates}/') ||
-      path.startsWith('${AppRoutes.profile}/');
+      path.startsWith('${AppRoutes.profile}/') ||
+      path.startsWith('${AppRoutes.admin}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {
