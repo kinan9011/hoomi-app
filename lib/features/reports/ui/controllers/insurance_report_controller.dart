@@ -1,6 +1,14 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../data/reports_repository.dart';
+
+// Sentinel used so copyWith(error: null) actually clears the error field.
+const Object _sentinel = Object();
 
 class InsuranceReportState {
   const InsuranceReportState({
@@ -19,14 +27,14 @@ class InsuranceReportState {
 
   InsuranceReportState copyWith({
     bool? isLoading,
-    Object? error,
+    Object? error = _sentinel,
     List<String>? selectedLocationIds,
     List<String>? selectedTagIds,
     bool? insuredOnly,
   }) {
     return InsuranceReportState(
       isLoading: isLoading ?? this.isLoading,
-      error: error ?? this.error,
+      error: identical(error, _sentinel) ? this.error : error,
       selectedLocationIds: selectedLocationIds ?? this.selectedLocationIds,
       selectedTagIds: selectedTagIds ?? this.selectedTagIds,
       insuredOnly: insuredOnly ?? this.insuredOnly,
@@ -49,11 +57,49 @@ class InsuranceReportController
 
   final ReportsRepository _repository;
 
-  Future<void> generate() => throw UnimplementedError('stub');
+  Future<void> generate() async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final bytes = await _repository.getInsurancePdf(
+        locationIds: state.selectedLocationIds,
+        tagIds: state.selectedTagIds,
+        insuredOnly: state.insuredOnly,
+      );
+      await _shareBytes(bytes, 'insurance_report.pdf');
+      state = state.copyWith(isLoading: false);
+    } catch (error) {
+      state = state.copyWith(isLoading: false, error: error);
+    }
+  }
 
-  void toggleLocation(String id) => throw UnimplementedError('stub');
+  void toggleLocation(String id) {
+    final ids = List<String>.from(state.selectedLocationIds);
+    if (ids.contains(id)) {
+      ids.remove(id);
+    } else {
+      ids.add(id);
+    }
+    state = state.copyWith(selectedLocationIds: ids);
+  }
 
-  void toggleTag(String id) => throw UnimplementedError('stub');
+  void toggleTag(String id) {
+    final ids = List<String>.from(state.selectedTagIds);
+    if (ids.contains(id)) {
+      ids.remove(id);
+    } else {
+      ids.add(id);
+    }
+    state = state.copyWith(selectedTagIds: ids);
+  }
 
-  void setInsuredOnly(bool v) => throw UnimplementedError('stub');
+  void setInsuredOnly(bool v) {
+    state = state.copyWith(insuredOnly: v);
+  }
+
+  Future<void> _shareBytes(Uint8List bytes, String filename) async {
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/$filename');
+    await file.writeAsBytes(bytes);
+    await Share.shareXFiles([XFile(file.path)]);
+  }
 }
