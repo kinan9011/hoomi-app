@@ -43,8 +43,6 @@ void main() {
     test(
       'SHR-01: load() populates shares with AsyncData<List<GroupShare>>',
       () async {
-        fail('SHR-01: not implemented');
-        // ignore: dead_code
         when(() => mockRepo.fetchShares())
             .thenAnswer((_) async => [share1, share2]);
 
@@ -62,8 +60,6 @@ void main() {
     test(
       'SHR-02: revokeShare() removes share optimistically and re-adds on backend error',
       () async {
-        fail('SHR-02: not implemented');
-        // ignore: dead_code
         when(() => mockRepo.fetchShares())
             .thenAnswer((_) async => [share1, share2]);
         when(() => mockRepo.deleteShare(any()))

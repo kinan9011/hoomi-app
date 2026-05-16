@@ -147,8 +147,6 @@ void main() {
     testWidgets(
       'RTE-02: navigating to /settings/roles renders RolesScreen',
       (tester) async {
-        fail('RTE-02: not implemented');
-        // ignore: dead_code
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
 
@@ -168,6 +166,8 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
+        when(() => mockSettingsRepo.fetchRoles()).thenAnswer((_) async => []);
+        when(() => mockSettingsRepo.fetchPermissions()).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(
@@ -208,8 +208,6 @@ void main() {
     testWidgets(
       'RTE-03: navigating to /settings/notifiers renders NotifiersScreen',
       (tester) async {
-        fail('RTE-03: not implemented');
-        // ignore: dead_code
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
 
@@ -229,6 +227,7 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
+        when(() => mockSettingsRepo.fetchNotifiers()).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(
@@ -269,8 +268,6 @@ void main() {
     testWidgets(
       'RTE-04: navigating to /settings/shares renders SharesScreen',
       (tester) async {
-        fail('RTE-04: not implemented');
-        // ignore: dead_code
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
 
@@ -290,6 +287,7 @@ void main() {
           ),
         );
         final mockSettingsRepo = _MockSettingsRepository();
+        when(() => mockSettingsRepo.fetchShares()).thenAnswer((_) async => []);
 
         await tester.pumpWidget(
           ProviderScope(

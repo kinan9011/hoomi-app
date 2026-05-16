@@ -52,8 +52,6 @@ void main() {
     test(
       'ROL-01: load() populates roles with AsyncData<List<GroupRole>> and populates permissions list',
       () async {
-        fail('ROL-01: not implemented');
-        // ignore: dead_code
         when(() => mockRepo.fetchRoles())
             .thenAnswer((_) async => [role1, role2]);
         when(() => mockRepo.fetchPermissions())
@@ -72,8 +70,6 @@ void main() {
     );
 
     test('ROL-02: createRole() prepends new role to front of list', () async {
-      fail('ROL-02: not implemented');
-      // ignore: dead_code
       when(() => mockRepo.fetchRoles())
           .thenAnswer((_) async => [role1]);
       when(() => mockRepo.fetchPermissions())

@@ -50,8 +50,6 @@ void main() {
     test(
       'NOT-01: load() populates notifiers with AsyncData<List<GroupNotifier>>',
       () async {
-        fail('NOT-01: not implemented');
-        // ignore: dead_code
         when(() => mockRepo.fetchNotifiers())
             .thenAnswer((_) async => [notifier1, notifier2]);
 
@@ -69,8 +67,6 @@ void main() {
     test(
       'NOT-02: createNotifier() prepends new notifier to front of list',
       () async {
-        fail('NOT-02: not implemented');
-        // ignore: dead_code
         when(() => mockRepo.fetchNotifiers())
             .thenAnswer((_) async => [notifier1]);
         when(() => mockRepo.createNotifier(any(), any(), any()))
