@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
-status: verifying
-stopped_at: context exhaustion at 75% (2026-05-15)
-last_updated: "2026-05-15T19:50:43.207Z"
+status: executing
+stopped_at: Phase 19 planned — ready to execute
+last_updated: "2026-05-16T07:21:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 10
-  total_plans: 91
-  completed_plans: 58
-  percent: 32
+  completed_phases: 11
+  total_plans: 98
+  completed_plans: 67
+  percent: 35
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -73,9 +73,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 14 | Item Form — Full Attachment Management and Receipt OCR | Completed | 100% |
 | 15 | Items List — Table View and Import/Export | Completed | 100% |
 | 16 | Maintenance — CRUD and Global Screen | Completed | 100% |
-| 17 | Locations — Enhancements and Floor Plans | Pending | 0% |
-| 18 | Templates Screen | In Progress | 50% (2/4 plans) |
-| 19 | Calendar Screen | Pending | 0% |
+| 17 | Locations — Enhancements and Floor Plans | Completed | 100% |
+| 18 | Templates Screen | Completed | 100% |
+| 19 | Calendar Screen | Planned | 0% (3 plans ready) |
 | 20 | Analytics Screen | Pending | 0% |
 | 21 | Reports Screen | Pending | 0% |
 | 22 | Profile — Security and Account Management | Pending | 0% |
@@ -95,13 +95,32 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - Fresh planning state was generated from `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`.
 - App source code was not modified during reinitialization.
 
+## Completed Phase 17
+
+- **Status:** Execution complete (2026-05-15) — all 5 plans executed, verified.
+- **Goal:** Location tree enhancements (drag reorder, color/icon pickers, QR link) and floor plan editor (upload, pin items, navigate).
+- **Context:** `.planning/phases/17-locations-enhancements-and-floor-plans/17-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/17-locations-enhancements-and-floor-plans/17-UI-SPEC.md`
+- **Plans:** 5/5 complete
+- **SUMMARY files:** `17-01-SUMMARY.md` through `17-05-SUMMARY.md`
+
+## Completed Phase 18
+
+- **Status:** Execution complete (2026-05-16) — all 4 plans executed, verified.
+- **Goal:** Add a Templates screen to browse, create, edit, and delete item templates.
+- **Requirement Coverage:** TMPL-01 through TMPL-04
+- **Context:** `.planning/phases/18-templates-screen/18-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/18-templates-screen/18-UI-SPEC.md`
+- **Plans:** 4/4 complete
+- **SUMMARY files:** `18-01-SUMMARY.md` through `18-04-SUMMARY.md`
+
 ## Last Session
 
-Phase 15 completed 2026-05-15. 3 plans executed across 3 waves. ItemsTableView (5-col DataTable), ItemsSearchTipsSheet, extended ItemsSearchField, import/export flows, asset ID shortcut, SharedPrefs persistence. 5 code review fixes applied. 6/6 automated must-haves verified. 7 human UAT items pending device testing.
+Phase 19 planned 2026-05-16. 3 plans created: 19-01 (CalendarRepository + CalendarController), 19-02 (CalendarScreen UI + event dots + day list), 19-03 (routing, navigation, 11 ARB keys, tests). All 8 CAL requirements verified. table_calendar ^3.1.3 dependency identified. Critical: /calendar must be added to _protectedPaths.
 
 ## Next Command
 
-`/gsd-autonomous --from 16`
+`/gsd-execute-phase 19`
 
 ## Preplanned Phase 03
 
@@ -124,7 +143,7 @@ Phase 15 completed 2026-05-15. 3 plans executed across 3 waves. ItemsTableView (
 
 ## Last Session
 
-- **Stopped at:** Phase 18, Plan 18-02 complete (2026-05-15)
+- **Stopped at:** context exhaustion at 76% (2026-05-16)
 - **Resume file:** None
 - **Completed:** 18-01 (data layer), 18-02 (TemplatesScreen + TemplateCard)
 
