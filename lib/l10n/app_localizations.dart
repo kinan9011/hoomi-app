@@ -5425,6 +5425,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to cancel subscription. Please try again.'**
   String get subscriptionCancelError;
+
+  /// No description provided for @trashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trashTitle;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash is empty'**
+  String get trashEmpty;
+
+  /// No description provided for @trashEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items will appear here and can be restored.'**
+  String get trashEmptyHint;
+
+  /// No description provided for @trashRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get trashRestore;
+
+  /// No description provided for @trashRestoreAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore All'**
+  String get trashRestoreAll;
+
+  /// No description provided for @trashRestoreAllConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore All Items?'**
+  String get trashRestoreAllConfirmTitle;
+
+  /// No description provided for @trashRestoreAllConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All deleted items will be restored to their original locations.'**
+  String get trashRestoreAllConfirmBody;
+
+  /// No description provided for @trashRestoreAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore All'**
+  String get trashRestoreAllConfirm;
+
+  /// No description provided for @trashRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Item restored.'**
+  String get trashRestoreSuccess;
+
+  /// No description provided for @trashRestoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to restore item. Please try again.'**
+  String get trashRestoreError;
+
+  /// No description provided for @trashRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get trashRetry;
 }
 
 class _AppLocalizationsDelegate

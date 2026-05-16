@@ -2918,4 +2918,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionCancelError => 'فشل إلغاء الاشتراك. حاول مرة أخرى.';
+
+  @override
+  String get trashTitle => 'المحذوفات';
+
+  @override
+  String get trashEmpty => 'المحذوفات فارغة';
+
+  @override
+  String get trashEmptyHint =>
+      'ستظهر العناصر المحذوفة هنا ويمكن استعادتها.';
+
+  @override
+  String get trashRestore => 'استعادة';
+
+  @override
+  String get trashRestoreAll => 'استعادة الكل';
+
+  @override
+  String get trashRestoreAllConfirmTitle => 'استعادة جميع العناصر؟';
+
+  @override
+  String get trashRestoreAllConfirmBody =>
+      'سيتم استعادة جميع العناصر المحذوفة إلى مواقعها الأصلية.';
+
+  @override
+  String get trashRestoreAllConfirm => 'استعادة الكل';
+
+  @override
+  String get trashRestoreSuccess => 'تمت استعادة العنصر.';
+
+  @override
+  String get trashRestoreError =>
+      'فشل استعادة العنصر. حاول مرة أخرى.';
+
+  @override
+  String get trashRetry => 'إعادة المحاولة';
 }

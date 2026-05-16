@@ -2920,4 +2920,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get subscriptionCancelError =>
       'Failed to cancel subscription. Please try again.';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashEmpty => 'Trash is empty';
+
+  @override
+  String get trashEmptyHint =>
+      'Deleted items will appear here and can be restored.';
+
+  @override
+  String get trashRestore => 'Restore';
+
+  @override
+  String get trashRestoreAll => 'Restore All';
+
+  @override
+  String get trashRestoreAllConfirmTitle => 'Restore All Items?';
+
+  @override
+  String get trashRestoreAllConfirmBody =>
+      'All deleted items will be restored to their original locations.';
+
+  @override
+  String get trashRestoreAllConfirm => 'Restore All';
+
+  @override
+  String get trashRestoreSuccess => 'Item restored.';
+
+  @override
+  String get trashRestoreError =>
+      'Failed to restore item. Please try again.';
+
+  @override
+  String get trashRetry => 'Retry';
 }
