@@ -28,7 +28,10 @@ import '../../features/settings/ui/change_password_screen.dart';
 import '../../features/settings/ui/collection_screen.dart';
 import '../../features/settings/ui/invites_screen.dart';
 import '../../features/settings/ui/members_screen.dart';
+import '../../features/settings/ui/notifiers_screen.dart';
+import '../../features/settings/ui/roles_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
+import '../../features/settings/ui/shares_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import '../widgets/loading_view.dart';
@@ -160,6 +163,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'invites',
                     builder: (context, state) => const InvitesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'roles',
+                    builder: (context, state) => const RolesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notifiers',
+                    builder: (context, state) => const NotifiersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'shares',
+                    builder: (context, state) => const SharesScreen(),
                   ),
                 ],
               ),
@@ -329,6 +344,9 @@ abstract final class AppRoutes {
   static const settingsCollection = '/settings/collection';
   static const settingsMembers = '/settings/members';
   static const settingsInvites = '/settings/invites';
+  static const settingsRoles = '/settings/roles';
+  static const settingsNotifiers = '/settings/notifiers';
+  static const settingsShares = '/settings/shares';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
