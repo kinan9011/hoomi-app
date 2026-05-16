@@ -520,13 +520,18 @@ Plans:
 
 **Goal:** Add a calendar view showing maintenance events by date.
 
-**Features:**
-- Calendar widget (add `table_calendar` package)
-- Display maintenance events on dates
-- Tap event → navigate to item detail maintenance tab
-- Month/week navigation toggle
-- Color-code by status (scheduled vs completed)
-- Route: add `/calendar` to router and module drawer
+**Plans:** 3 plans
+
+Plans:
+- [ ] 19-01-PLAN.md — Data layer: CalendarRepository, CalendarController, CalendarState
+- [ ] 19-02-PLAN.md — CalendarScreen UI: TableCalendar, event dots, day list, all states
+- [ ] 19-03-PLAN.md — Routing, navigation destination, ARB keys, widget tests
+
+**Wave 1:** 19-01-PLAN.md
+**Wave 2:** 19-02-PLAN.md
+**Wave 3:** 19-03-PLAN.md
+
+**Requirements:** CAL-01 to CAL-08
 
 **Depends on:** Phase 16
 
