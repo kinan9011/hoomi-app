@@ -1,0 +1,142 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/settings_repository.dart';
+import '../models/settings_models.dart';
+
+class RolesState {
+  const RolesState({
+    required this.roles,
+    required this.permissions,
+    required this.isSubmitting,
+    this.deletingId,
+    this.sectionError,
+  });
+
+  const RolesState.initial()
+    : roles = const AsyncLoading(),
+      permissions = const [],
+      isSubmitting = false,
+      deletingId = null,
+      sectionError = null;
+
+  final AsyncValue<List<GroupRole>> roles;
+  final List<RolePermissionCategory> permissions;
+  final bool isSubmitting;
+  final String? deletingId;
+  final String? sectionError;
+
+  RolesState copyWith({
+    AsyncValue<List<GroupRole>>? roles,
+    List<RolePermissionCategory>? permissions,
+    bool? isSubmitting,
+    String? deletingId,
+    bool clearDeletingId = false,
+    String? sectionError,
+    bool clearSectionError = false,
+  }) {
+    return RolesState(
+      roles: roles ?? this.roles,
+      permissions: permissions ?? this.permissions,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
+    );
+  }
+}
+
+final rolesControllerProvider =
+    StateNotifierProvider<RolesController, RolesState>((ref) {
+      return RolesController(
+        repository: ref.read(settingsRepositoryProvider),
+      )..load();
+    });
+
+class RolesController extends StateNotifier<RolesState> {
+  RolesController({required SettingsRepository repository})
+    : _repository = repository,
+      super(const RolesState.initial());
+
+  final SettingsRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(roles: const AsyncLoading());
+    try {
+      final results = await Future.wait([
+        _repository.fetchRoles(),
+        _repository.fetchPermissions(),
+      ]);
+      state = state.copyWith(
+        roles: AsyncData(results[0] as List<GroupRole>),
+        permissions: results[1] as List<RolePermissionCategory>,
+      );
+    } catch (error, stack) {
+      state = state.copyWith(roles: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> createRole(
+    String name,
+    String description,
+    List<String> permissions,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      final newRole =
+          await _repository.createRole(name, description, permissions);
+      final current = state.roles.valueOrNull ?? [];
+      state = state.copyWith(
+        roles: AsyncData([newRole, ...current]),
+        isSubmitting: false,
+      );
+    } catch (error) {
+      state =
+          state.copyWith(isSubmitting: false, sectionError: error.toString());
+    }
+  }
+
+  Future<void> updateRole(
+    String id,
+    String name,
+    String description,
+    List<String> permissions,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.updateRole(id, name, description, permissions);
+      final current = state.roles.valueOrNull ?? [];
+      final updated = current
+          .map(
+            (r) => r.id == id
+                ? r.copyWith(
+                    name: name,
+                    description: description,
+                    permissions: permissions,
+                  )
+                : r,
+          )
+          .toList();
+      state = state.copyWith(roles: AsyncData(updated), isSubmitting: false);
+    } catch (error) {
+      state =
+          state.copyWith(isSubmitting: false, sectionError: error.toString());
+    }
+  }
+
+  Future<void> deleteRole(String id) async {
+    state = state.copyWith(deletingId: id, clearSectionError: true);
+    try {
+      await _repository.deleteRole(id);
+      final current = state.roles.valueOrNull ?? [];
+      state = state.copyWith(
+        roles: AsyncData(current.where((r) => r.id != id).toList()),
+        clearDeletingId: true,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: error.toString(),
+      );
+    }
+  }
+}

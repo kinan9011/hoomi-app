@@ -1,0 +1,173 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/settings_repository.dart';
+import '../models/settings_models.dart';
+
+class NotifiersState {
+  const NotifiersState({
+    required this.notifiers,
+    required this.isSubmitting,
+    this.testingId,
+    this.deletingId,
+    this.sectionError,
+  });
+
+  const NotifiersState.initial()
+    : notifiers = const AsyncLoading(),
+      isSubmitting = false,
+      testingId = null,
+      deletingId = null,
+      sectionError = null;
+
+  final AsyncValue<List<GroupNotifier>> notifiers;
+  final bool isSubmitting;
+  final String? testingId;
+  final String? deletingId;
+  final String? sectionError;
+
+  NotifiersState copyWith({
+    AsyncValue<List<GroupNotifier>>? notifiers,
+    bool? isSubmitting,
+    String? testingId,
+    bool clearTestingId = false,
+    String? deletingId,
+    bool clearDeletingId = false,
+    String? sectionError,
+    bool clearSectionError = false,
+  }) {
+    return NotifiersState(
+      notifiers: notifiers ?? this.notifiers,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      testingId: clearTestingId ? null : (testingId ?? this.testingId),
+      deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
+    );
+  }
+}
+
+final notifiersControllerProvider =
+    StateNotifierProvider<NotifiersController, NotifiersState>((ref) {
+      return NotifiersController(
+        repository: ref.read(settingsRepositoryProvider),
+      )..load();
+    });
+
+class NotifiersController extends StateNotifier<NotifiersState> {
+  NotifiersController({required SettingsRepository repository})
+    : _repository = repository,
+      super(const NotifiersState.initial());
+
+  final SettingsRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(notifiers: const AsyncLoading());
+    try {
+      final data = await _repository.fetchNotifiers();
+      state = state.copyWith(notifiers: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(notifiers: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> createNotifier(
+    String name,
+    String url,
+    bool isActive,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      final newNotifier =
+          await _repository.createNotifier(name, url, isActive);
+      final current = state.notifiers.valueOrNull ?? [];
+      state = state.copyWith(
+        notifiers: AsyncData([newNotifier, ...current]),
+        isSubmitting: false,
+      );
+    } catch (error) {
+      state =
+          state.copyWith(isSubmitting: false, sectionError: error.toString());
+    }
+  }
+
+  Future<void> updateNotifier(
+    String id, {
+    required String name,
+    String? url,
+    required bool isActive,
+  }) async {
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.updateNotifier(id, name: name, url: url, isActive: isActive);
+      final current = state.notifiers.valueOrNull ?? [];
+      final updated = current
+          .map(
+            (n) => n.id == id
+                ? n.copyWith(name: name, isActive: isActive)
+                : n,
+          )
+          .toList();
+      state =
+          state.copyWith(notifiers: AsyncData(updated), isSubmitting: false);
+    } catch (error) {
+      state =
+          state.copyWith(isSubmitting: false, sectionError: error.toString());
+    }
+  }
+
+  Future<void> toggleActive(String id, bool isActive) async {
+    final current = state.notifiers.valueOrNull ?? [];
+    final notifier = current.firstWhere((n) => n.id == id);
+    // Optimistic update
+    state = state.copyWith(
+      notifiers: AsyncData(
+        current
+            .map((n) => n.id == id ? n.copyWith(isActive: isActive) : n)
+            .toList(),
+      ),
+    );
+    try {
+      await _repository.updateNotifier(
+        id,
+        name: notifier.name,
+        isActive: isActive,
+      );
+    } catch (error) {
+      // Roll back
+      state = state.copyWith(
+        notifiers: AsyncData(current),
+        sectionError: error.toString(),
+      );
+    }
+  }
+
+  Future<void> deleteNotifier(String id) async {
+    state = state.copyWith(deletingId: id, clearSectionError: true);
+    try {
+      await _repository.deleteNotifier(id);
+      final current = state.notifiers.valueOrNull ?? [];
+      state = state.copyWith(
+        notifiers: AsyncData(current.where((n) => n.id != id).toList()),
+        clearDeletingId: true,
+      );
+    } catch (error) {
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: error.toString(),
+      );
+    }
+  }
+
+  Future<void> testNotifier(String id) async {
+    state = state.copyWith(testingId: id);
+    try {
+      await _repository.testNotifier(id);
+      state = state.copyWith(clearTestingId: true);
+    } catch (error) {
+      state = state.copyWith(
+        clearTestingId: true,
+        sectionError: error.toString(),
+      );
+    }
+  }
+}
