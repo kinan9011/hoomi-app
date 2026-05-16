@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -97,6 +98,13 @@ class _ProfileBody extends StatelessWidget {
                 leading: const Icon(Icons.email_outlined),
                 title: Text(l10n.emailAddressLabel),
                 subtitle: Text(user.email),
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.security_outlined),
+                title: Text(l10n.securityTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(AppRoutes.profileSecurity),
               ),
             ],
           ),

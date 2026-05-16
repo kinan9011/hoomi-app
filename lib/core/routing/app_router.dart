@@ -20,6 +20,7 @@ import '../../features/templates/ui/templates_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
+import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
@@ -276,6 +277,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.profile,
                 builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'security',
+                    builder: (context, state) => const SecurityScreen(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -299,6 +306,7 @@ abstract final class AppRoutes {
   static const scan = '/scan';
   static const analytics = '/analytics';
   static const profile = '/profile';
+  static const profileSecurity = '/profile/security';
   static const settings = '/settings';
   static const settingsEditProfile = '/settings/edit-profile';
   static const settingsChangePassword = '/settings/change-password';
@@ -343,6 +351,7 @@ const _protectedPaths = <String>{
   AppRoutes.scan,
   AppRoutes.analytics,
   AppRoutes.profile,
+  AppRoutes.profileSecurity,
   AppRoutes.settings,
   AppRoutes.settingsEditProfile,
   AppRoutes.settingsChangePassword,
@@ -381,7 +390,8 @@ bool _isProtectedPath(String path) {
   return _protectedPaths.contains(path) ||
       path.startsWith('${AppRoutes.items}/') ||
       path.startsWith('${AppRoutes.settings}/') ||
-      path.startsWith('${AppRoutes.templates}/');
+      path.startsWith('${AppRoutes.templates}/') ||
+      path.startsWith('${AppRoutes.profile}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {
