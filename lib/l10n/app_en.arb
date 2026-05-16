@@ -1027,5 +1027,27 @@
   "templatesUpdateError": "Could not update template. Try again.",
   "templatesDeleteError": "Could not delete template. Try again.",
   "templatesDuplicateError": "Could not duplicate template. Try again.",
-  "templatesCreateItemError": "Could not create item from template. Try again."
+  "templatesCreateItemError": "Could not create item from template. Try again.",
+  "calendarModule": "Calendar",
+  "calendarLoadError": "Couldn't load calendar events",
+  "calendarRetry": "Try again",
+  "calendarEmptyTitle": "Nothing scheduled",
+  "calendarEmptyBody": "No maintenance events are scheduled for this month",
+  "calendarEventsForDay": "Events for {date}",
+  "@calendarEventsForDay": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "calendarNoDayEvents": "No maintenance on {date}",
+  "@calendarNoDayEvents": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "calendarSwitchToWeekView": "Switch to week view",
+  "calendarSwitchToMonthView": "Switch to month view",
+  "calendarLoading": "Loading events",
+  "calendarEventCompleted": "Completed",
+  "calendarEventScheduled": "Scheduled"
 }

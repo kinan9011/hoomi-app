@@ -14,6 +14,7 @@ import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
+import '../../features/calendar/ui/calendar_screen.dart';
 import '../../features/templates/ui/templates_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
@@ -208,6 +209,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.templates,
                 builder: (context, state) => const TemplatesScreen(),
               ),
+              GoRoute(
+                path: AppRoutes.calendar,
+                builder: (context, state) => const CalendarScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -306,6 +311,7 @@ abstract final class AppRoutes {
   static const collections = '/collections';
   static const maintenance = '/maintenance';
   static const templates = '/templates';
+  static const calendar = '/calendar';
 
   static String itemDetail(String id) => '/items/$id';
 
@@ -347,6 +353,7 @@ const _protectedPaths = <String>{
   AppRoutes.collections,
   AppRoutes.maintenance,
   AppRoutes.templates,
+  AppRoutes.calendar,
 };
 
 String? _sanitizeRestoreTarget(String? value) {

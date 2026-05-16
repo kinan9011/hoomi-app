@@ -4303,6 +4303,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not create item from template. Try again.'**
   String get templatesCreateItemError;
+
+  /// No description provided for @calendarModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarModule;
+
+  /// No description provided for @calendarLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load calendar events'**
+  String get calendarLoadError;
+
+  /// No description provided for @calendarRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get calendarRetry;
+
+  /// No description provided for @calendarEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled'**
+  String get calendarEmptyTitle;
+
+  /// No description provided for @calendarEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance events are scheduled for this month'**
+  String get calendarEmptyBody;
+
+  /// No description provided for @calendarEventsForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Events for {date}'**
+  String calendarEventsForDay(String date);
+
+  /// No description provided for @calendarNoDayEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance on {date}'**
+  String calendarNoDayEvents(String date);
+
+  /// No description provided for @calendarSwitchToWeekView.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to week view'**
+  String get calendarSwitchToWeekView;
+
+  /// No description provided for @calendarSwitchToMonthView.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to month view'**
+  String get calendarSwitchToMonthView;
+
+  /// No description provided for @calendarLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading events'**
+  String get calendarLoading;
+
+  /// No description provided for @calendarEventCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get calendarEventCompleted;
+
+  /// No description provided for @calendarEventScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get calendarEventScheduled;
 }
 
 class _AppLocalizationsDelegate

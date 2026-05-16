@@ -2328,4 +2328,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get templatesCreateItemError =>
       'Could not create item from template. Try again.';
+
+  @override
+  String get calendarModule => 'Calendar';
+
+  @override
+  String get calendarLoadError => 'Couldn\'t load calendar events';
+
+  @override
+  String get calendarRetry => 'Try again';
+
+  @override
+  String get calendarEmptyTitle => 'Nothing scheduled';
+
+  @override
+  String get calendarEmptyBody =>
+      'No maintenance events are scheduled for this month';
+
+  @override
+  String calendarEventsForDay(String date) {
+    return 'Events for $date';
+  }
+
+  @override
+  String calendarNoDayEvents(String date) {
+    return 'No maintenance on $date';
+  }
+
+  @override
+  String get calendarSwitchToWeekView => 'Switch to week view';
+
+  @override
+  String get calendarSwitchToMonthView => 'Switch to month view';
+
+  @override
+  String get calendarLoading => 'Loading events';
+
+  @override
+  String get calendarEventCompleted => 'Completed';
+
+  @override
+  String get calendarEventScheduled => 'Scheduled';
 }

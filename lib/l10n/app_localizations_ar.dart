@@ -2329,4 +2329,44 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get templatesCreateItemError =>
       'تعذّر إنشاء عنصر من القالب. أعد المحاولة.';
+
+  @override
+  String get calendarModule => 'التقويم';
+
+  @override
+  String get calendarLoadError => 'تعذّر تحميل أحداث التقويم';
+
+  @override
+  String get calendarRetry => 'حاول مجددًا';
+
+  @override
+  String get calendarEmptyTitle => 'لا شيء مجدول';
+
+  @override
+  String get calendarEmptyBody => 'لا توجد أحداث صيانة مجدولة لهذا الشهر';
+
+  @override
+  String calendarEventsForDay(String date) {
+    return 'الأحداث في $date';
+  }
+
+  @override
+  String calendarNoDayEvents(String date) {
+    return 'لا صيانة في $date';
+  }
+
+  @override
+  String get calendarSwitchToWeekView => 'التبديل إلى عرض الأسبوع';
+
+  @override
+  String get calendarSwitchToMonthView => 'التبديل إلى عرض الشهر';
+
+  @override
+  String get calendarLoading => 'جارٍ تحميل الأحداث';
+
+  @override
+  String get calendarEventCompleted => 'مكتمل';
+
+  @override
+  String get calendarEventScheduled => 'مجدول';
 }

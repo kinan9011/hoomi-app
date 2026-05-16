@@ -1024,5 +1024,27 @@
   "templatesUpdateError": "تعذّر تحديث القالب. أعد المحاولة.",
   "templatesDeleteError": "تعذّر حذف القالب. أعد المحاولة.",
   "templatesDuplicateError": "تعذّر تكرار القالب. أعد المحاولة.",
-  "templatesCreateItemError": "تعذّر إنشاء عنصر من القالب. أعد المحاولة."
+  "templatesCreateItemError": "تعذّر إنشاء عنصر من القالب. أعد المحاولة.",
+  "calendarModule": "التقويم",
+  "calendarLoadError": "تعذّر تحميل أحداث التقويم",
+  "calendarRetry": "حاول مجددًا",
+  "calendarEmptyTitle": "لا شيء مجدول",
+  "calendarEmptyBody": "لا توجد أحداث صيانة مجدولة لهذا الشهر",
+  "calendarEventsForDay": "الأحداث في {date}",
+  "@calendarEventsForDay": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "calendarNoDayEvents": "لا صيانة في {date}",
+  "@calendarNoDayEvents": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "calendarSwitchToWeekView": "التبديل إلى عرض الأسبوع",
+  "calendarSwitchToMonthView": "التبديل إلى عرض الشهر",
+  "calendarLoading": "جارٍ تحميل الأحداث",
+  "calendarEventCompleted": "مكتمل",
+  "calendarEventScheduled": "مجدول"
 }
