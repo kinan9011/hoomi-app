@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T08:10:00.000Z"
+last_updated: "2026-05-16T12:00:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 20
+  completed_phases: 21
   total_plans: 101
-  completed_plans: 79
-  percent: 65
+  completed_plans: 84
+  percent: 68
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 21 — Reports Screen
+**Current focus:** Phase 22 — Profile Security and Account Management
 
 ## Completed Phase 13
 
@@ -76,7 +76,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 18 | Templates Screen | Completed | 100% |
 | 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Completed | 100% |
-| 21 | Reports Screen | Pending | 0% |
+| 21 | Reports Screen | Completed | 100% |
 | 22 | Profile — Security and Account Management | Pending | 0% |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
@@ -134,13 +134,26 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Plans:** 5/5 complete
 - **SUMMARY files:** `20-01-SUMMARY.md` through `20-05-SUMMARY.md`
 
+## Completed Phase 21
+
+- **Status:** Execution complete (2026-05-16) — all 5 plans executed, 17/17 RPT tests passing.
+- **Goal:** Add a reports screen for generating insurance reports, label sheets, and bill of materials.
+- **Requirement Coverage:** RPT-01 through RPT-05
+- **Context:** `.planning/phases/21-reports-screen/21-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/21-reports-screen/21-UI-SPEC.md`
+- **Plans:** 5/5 complete
+- **SUMMARY files:** `21-01-SUMMARY.md` through `21-05-SUMMARY.md`
+- **Human UAT:** Navigation and share sheet flows verified by user (2026-05-16)
+
 ## Last Session
 
 Phase 20 executed and verified 2026-05-16. All 8 ANLT requirements met. 8/8 tests passing. ConsumerWidget with 7 section cards, period chips as headerExtra, pull-to-refresh, responsive layout. fl_chart donut/line/bar charts all rendered.
 
+Phase 21 executed and verified 2026-05-16. All 17 RPT tests passing (RPT-01..05 covered). ReportsScreen with 3 cards (Insurance PDF, Label Sheet PNG, BOM CSV), /reports GoRoute, module drawer entry, 28 ARB keys, OOM cap at 100 labels.
+
 ## Next Command
 
-`/gsd-autonomous --from 21`
+`/gsd-autonomous --from 22`
 
 ## Preplanned Phase 03
 

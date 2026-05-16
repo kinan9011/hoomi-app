@@ -594,11 +594,11 @@ Plans:
 **Wave 5:** 21-05-PLAN.md
 
 Plans:
-- [ ] 21-01-PLAN.md — RED test stubs for RPT-01..05 + stub source files
-- [ ] 21-02-PLAN.md — ReportsRepository (HTTP bytes), 25 ARB keys
-- [ ] 21-03-PLAN.md — InsuranceReportController, BomReportController, LabelSheetController
-- [ ] 21-04-PLAN.md — ReportsScreen UI + 3 card widgets + MultiSelectChipField
-- [ ] 21-05-PLAN.md — Route /reports, drawer entry, RPT-05 GREEN, human verify
+- [x] 21-01-PLAN.md — RED test stubs for RPT-01..05 + stub source files
+- [x] 21-02-PLAN.md — ReportsRepository (HTTP bytes), 28 ARB keys
+- [x] 21-03-PLAN.md — InsuranceReportController, BomReportController, LabelSheetController
+- [x] 21-04-PLAN.md — ReportsScreen UI + 3 card widgets + MultiSelectChipField
+- [x] 21-05-PLAN.md — Route /reports, drawer entry, RPT-05 GREEN, human verified
 
 **Requirements:** RPT-01 to RPT-05
 **Depends on:** Phase 10
