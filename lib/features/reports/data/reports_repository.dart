@@ -6,9 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 
-final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
-  return ReportsRepository(ref.read(dioProvider));
-});
+final reportsRepositoryProvider = Provider<ReportsRepository>((ref) =>
+    ReportsRepository(ref.read(dioProvider)));
 
 class ReportsRepository {
   ReportsRepository(this._dio);
@@ -19,10 +18,31 @@ class ReportsRepository {
     List<String> locationIds = const [],
     List<String> tagIds = const [],
     bool insuredOnly = false,
-  }) =>
-      throw UnimplementedError('stub');
+  }) async {
+    final queryParameters = <String, dynamic>{};
+    if (locationIds.isNotEmpty) queryParameters['location_id'] = locationIds.join(',');
+    if (tagIds.isNotEmpty) queryParameters['tag_id'] = tagIds.join(',');
+    if (insuredOnly) queryParameters['insured_only'] = 'true';
 
-  Future<Uint8List> getBomCsv() => throw UnimplementedError('stub');
+    final resp = await _guard(
+      () => _dio.get<List<int>>(
+        '/v1/reporting/insurance',
+        queryParameters: queryParameters,
+        options: Options(responseType: ResponseType.bytes),
+      ),
+    );
+    return Uint8List.fromList(resp.data!);
+  }
+
+  Future<Uint8List> getBomCsv() async {
+    final resp = await _guard(
+      () => _dio.get<List<int>>(
+        '/v1/reporting/bill-of-materials',
+        options: Options(responseType: ResponseType.bytes),
+      ),
+    );
+    return Uint8List.fromList(resp.data!);
+  }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
