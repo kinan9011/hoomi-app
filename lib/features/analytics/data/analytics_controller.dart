@@ -1,12 +1,31 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dashboard/data/dashboard_controller.dart'
-    show DashboardSection, DashboardSectionStatus;
+    show DashboardSection;
 import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
 import 'analytics_repository.dart';
 
 enum AnalyticsPeriod { oneMonth, threeMonths, sixMonths, oneYear, all }
+
+extension _AnalyticsPeriodExtension on AnalyticsPeriod {
+  (String start, String end) toDateRange() {
+    final now = DateTime.now();
+    final endStr =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final startDate = switch (this) {
+      AnalyticsPeriod.oneMonth => now.subtract(const Duration(days: 30)),
+      AnalyticsPeriod.threeMonths =>
+        DateTime(now.year, now.month - 3, now.day),
+      AnalyticsPeriod.sixMonths => DateTime(now.year, now.month - 6, now.day),
+      AnalyticsPeriod.oneYear => DateTime(now.year - 1, now.month, now.day),
+      AnalyticsPeriod.all => DateTime(2000, 1, 1),
+    };
+    final startStr =
+        '${startDate.year.toString().padLeft(4, '0')}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}';
+    return (startStr, endStr);
+  }
+}
 
 class AnalyticsState {
   const AnalyticsState({
@@ -112,70 +131,247 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
   final AnalyticsRepository _repository;
 
   Future<void> load() async {
-    state = const AnalyticsState.initial();
+    state = state.copyWith(
+      tagStats: DashboardSection<List<TagStat>>.loading(
+        previousData: state.tagStats.data,
+      ),
+      locationStats: DashboardSection<List<LocationStat>>.loading(
+        previousData: state.locationStats.data,
+      ),
+      mostExpensive: DashboardSection<List<ItemSummary>>.loading(
+        previousData: state.mostExpensive.data,
+      ),
+      warrantyExpiring: DashboardSection<List<ItemSummary>>.loading(
+        previousData: state.warrantyExpiring.data,
+      ),
+      activeLending: DashboardSection<ActiveLendingResponse>.loading(
+        previousData: state.activeLending.data,
+      ),
+      maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.loading(
+        previousData: state.maintenanceCosts.data,
+      ),
+      valueOverTime: DashboardSection<ValueOverTime>.loading(
+        previousData: state.valueOverTime.data,
+      ),
+    );
+
+    await Future.wait([
+      _loadTagStats(),
+      _loadLocationStats(),
+      _loadMostExpensive(),
+      _loadWarrantyExpiring(),
+      _loadActiveLending(),
+      _loadMaintenanceCosts(),
+      _loadValueOverTime(),
+    ]);
   }
 
   Future<void> refresh() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(isRefreshing: true);
+    try {
+      await load();
+    } finally {
+      state = state.copyWith(isRefreshing: false);
+    }
   }
 
   Future<void> setPeriod(AnalyticsPeriod period) async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      period: period,
+      valueOverTime: DashboardSection<ValueOverTime>.loading(
+        previousData: state.valueOverTime.data,
+      ),
+    );
+    await _loadValueOverTime();
   }
 
   Future<void> reloadTagStats() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      tagStats: DashboardSection<List<TagStat>>.loading(
+        previousData: state.tagStats.data,
+      ),
+    );
+    await _loadTagStats();
   }
 
   Future<void> reloadLocationStats() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      locationStats: DashboardSection<List<LocationStat>>.loading(
+        previousData: state.locationStats.data,
+      ),
+    );
+    await _loadLocationStats();
   }
 
   Future<void> reloadMostExpensive() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      mostExpensive: DashboardSection<List<ItemSummary>>.loading(
+        previousData: state.mostExpensive.data,
+      ),
+    );
+    await _loadMostExpensive();
   }
 
   Future<void> reloadWarrantyExpiring() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      warrantyExpiring: DashboardSection<List<ItemSummary>>.loading(
+        previousData: state.warrantyExpiring.data,
+      ),
+    );
+    await _loadWarrantyExpiring();
   }
 
   Future<void> reloadActiveLending() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      activeLending: DashboardSection<ActiveLendingResponse>.loading(
+        previousData: state.activeLending.data,
+      ),
+    );
+    await _loadActiveLending();
   }
 
   Future<void> reloadMaintenanceCosts() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.loading(
+        previousData: state.maintenanceCosts.data,
+      ),
+    );
+    await _loadMaintenanceCosts();
   }
 
   Future<void> reloadValueOverTime() async {
-    throw UnimplementedError('stub');
+    state = state.copyWith(
+      valueOverTime: DashboardSection<ValueOverTime>.loading(
+        previousData: state.valueOverTime.data,
+      ),
+    );
+    await _loadValueOverTime();
   }
 
   Future<void> _loadTagStats() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchTagStats();
+      state = state.copyWith(
+        tagStats: data.isEmpty
+            ? DashboardSection<List<TagStat>>.empty(data: data)
+            : DashboardSection<List<TagStat>>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        tagStats: DashboardSection<List<TagStat>>.failure(
+          error,
+          previousData: state.tagStats.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadLocationStats() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchLocationStats();
+      state = state.copyWith(
+        locationStats: data.isEmpty
+            ? DashboardSection<List<LocationStat>>.empty(data: data)
+            : DashboardSection<List<LocationStat>>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        locationStats: DashboardSection<List<LocationStat>>.failure(
+          error,
+          previousData: state.locationStats.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadMostExpensive() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchMostExpensive();
+      state = state.copyWith(
+        mostExpensive: data.isEmpty
+            ? DashboardSection<List<ItemSummary>>.empty(data: data)
+            : DashboardSection<List<ItemSummary>>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        mostExpensive: DashboardSection<List<ItemSummary>>.failure(
+          error,
+          previousData: state.mostExpensive.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadWarrantyExpiring() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchWarrantyExpiring();
+      state = state.copyWith(
+        warrantyExpiring: data.isEmpty
+            ? DashboardSection<List<ItemSummary>>.empty(data: data)
+            : DashboardSection<List<ItemSummary>>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        warrantyExpiring: DashboardSection<List<ItemSummary>>.failure(
+          error,
+          previousData: state.warrantyExpiring.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadActiveLending() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchActiveLending();
+      state = state.copyWith(
+        activeLending: data.count == 0
+            ? DashboardSection<ActiveLendingResponse>.empty(data: data)
+            : DashboardSection<ActiveLendingResponse>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        activeLending: DashboardSection<ActiveLendingResponse>.failure(
+          error,
+          previousData: state.activeLending.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadMaintenanceCosts() async {
-    throw UnimplementedError('stub');
+    try {
+      final data = await _repository.fetchMaintenanceCosts();
+      state = state.copyWith(
+        maintenanceCosts: data.isEmpty
+            ? DashboardSection<List<MaintenanceCostByPeriod>>.empty(data: data)
+            : DashboardSection<List<MaintenanceCostByPeriod>>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.failure(
+          error,
+          previousData: state.maintenanceCosts.data,
+        ),
+      );
+    }
   }
 
   Future<void> _loadValueOverTime() async {
-    throw UnimplementedError('stub');
+    try {
+      final (start, end) = state.period.toDateRange();
+      final data = await _repository.fetchPurchasePrice(start: start, end: end);
+      state = state.copyWith(
+        valueOverTime: data.entries.isEmpty
+            ? DashboardSection<ValueOverTime>.empty(data: data)
+            : DashboardSection<ValueOverTime>.loaded(data),
+      );
+    } catch (error) {
+      state = state.copyWith(
+        valueOverTime: DashboardSection<ValueOverTime>.failure(
+          error,
+          previousData: state.valueOverTime.data,
+        ),
+      );
+    }
   }
 }
