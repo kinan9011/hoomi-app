@@ -4,6 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/reports/ui/controllers/label_sheet_controller.dart';
 
 void main() {
+  // Required so GlobalKey.currentContext doesn't throw BindingNotInitialized.
+  setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+  });
+
   late ProviderContainer container;
 
   setUp(() {
