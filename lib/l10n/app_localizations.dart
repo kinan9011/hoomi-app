@@ -5276,6 +5276,228 @@ abstract class AppLocalizations {
   /// **'Expired'**
   String get shareExpired;
 
+  /// Settings screen data section header
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsSectionData;
+
+  /// Settings screen tools tile label
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTile;
+
+  /// Settings screen trash tile label
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trashTile;
+
+  /// Settings screen subscription tile label
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionTile;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsTitle;
+
+  /// No description provided for @toolsSectionCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV Import / Export'**
+  String get toolsSectionCsv;
+
+  /// No description provided for @toolsSectionBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get toolsSectionBackup;
+
+  /// No description provided for @toolsSectionUtilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get toolsSectionUtilities;
+
+  /// No description provided for @toolsSectionDangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get toolsSectionDangerZone;
+
+  /// No description provided for @toolsBackupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Backup'**
+  String get toolsBackupExport;
+
+  /// No description provided for @toolsBackupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Backup'**
+  String get toolsBackupImport;
+
+  /// No description provided for @toolsBackupExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting backup…'**
+  String get toolsBackupExporting;
+
+  /// No description provided for @toolsBackupImporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing backup…'**
+  String get toolsBackupImporting;
+
+  /// No description provided for @toolsBackupExportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported.'**
+  String get toolsBackupExportSuccess;
+
+  /// No description provided for @toolsBackupImportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup imported.'**
+  String get toolsBackupImportSuccess;
+
+  /// No description provided for @toolsBackupExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup export failed. Try again.'**
+  String get toolsBackupExportError;
+
+  /// No description provided for @toolsBackupImportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup import failed. Try again.'**
+  String get toolsBackupImportError;
+
+  /// No description provided for @toolsBackupSelectModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Select modules to export'**
+  String get toolsBackupSelectModules;
+
+  /// No description provided for @toolsBackupSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get toolsBackupSelectAll;
+
+  /// No description provided for @toolsBackupImportStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Import strategy'**
+  String get toolsBackupImportStrategy;
+
+  /// No description provided for @toolsBackupStrategyMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge (add new, keep existing)'**
+  String get toolsBackupStrategyMerge;
+
+  /// No description provided for @toolsBackupStrategyReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace (overwrite existing)'**
+  String get toolsBackupStrategyReplace;
+
+  /// No description provided for @toolsBackupStrategySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip duplicates'**
+  String get toolsBackupStrategySkip;
+
+  /// No description provided for @toolsBackupImportCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get toolsBackupImportCta;
+
+  /// No description provided for @toolsUtilityEnsureAssetIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure Asset IDs'**
+  String get toolsUtilityEnsureAssetIds;
+
+  /// No description provided for @toolsUtilitySetPrimaryPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Primary Photos'**
+  String get toolsUtilitySetPrimaryPhotos;
+
+  /// No description provided for @toolsUtilityCreateThumbnails.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Thumbnails'**
+  String get toolsUtilityCreateThumbnails;
+
+  /// No description provided for @toolsUtilityZeroDatetimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Datetimes'**
+  String get toolsUtilityZeroDatetimes;
+
+  /// No description provided for @toolsUtilityRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running…'**
+  String get toolsUtilityRunning;
+
+  /// No description provided for @toolsUtilitySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility completed.'**
+  String get toolsUtilitySuccess;
+
+  /// No description provided for @toolsUtilityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility failed. Try again.'**
+  String get toolsUtilityError;
+
+  /// No description provided for @toolsWipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe Inventory'**
+  String get toolsWipeTitle;
+
+  /// No description provided for @toolsWipeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all items, locations, and related data. This cannot be undone.'**
+  String get toolsWipeBody;
+
+  /// No description provided for @toolsWipeConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get toolsWipeConfirmLabel;
+
+  /// No description provided for @toolsWipeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe Everything'**
+  String get toolsWipeConfirm;
+
+  /// No description provided for @toolsWipeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory wiped.'**
+  String get toolsWipeSuccess;
+
+  /// No description provided for @toolsWipeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe failed. Try again.'**
+  String get toolsWipeError;
+
   /// No description provided for @subscriptionTitle.
   ///
   /// In en, this message translates to:
@@ -5303,7 +5525,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionPlanSelfHost.
   ///
   /// In en, this message translates to:
-  /// **'Self-Hosted'**
+  /// **'Self-Host'**
   String get subscriptionPlanSelfHost;
 
   /// No description provided for @subscriptionActive.
@@ -5336,12 +5558,6 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get subscriptionCancelledLabel;
 
-  /// No description provided for @subscriptionUpgradeCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Premium'**
-  String get subscriptionUpgradeCta;
-
   /// No description provided for @subscriptionUsageSection.
   ///
   /// In en, this message translates to:
@@ -5357,7 +5573,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionUsageStorage.
   ///
   /// In en, this message translates to:
-  /// **'Storage (MB)'**
+  /// **'Storage'**
   String get subscriptionUsageStorage;
 
   /// No description provided for @subscriptionUsageMembers.
@@ -5376,7 +5592,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{used} / {max}'**
-  String subscriptionUsageValue({required String used, required String max});
+  String subscriptionUsageValue(Object used, Object max);
 
   /// No description provided for @subscriptionBillingSection.
   ///
@@ -5387,7 +5603,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionBillingEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No billing history available.'**
+  /// **'No billing history.'**
   String get subscriptionBillingEmpty;
 
   /// No description provided for @subscriptionBillingViewAll.
@@ -5405,7 +5621,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionCancelBody.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to cancel? Access continues until the end of the billing period.'**
+  /// **'Are you sure you want to cancel? You will retain access until the end of the billing period.'**
   String get subscriptionCancelBody;
 
   /// No description provided for @subscriptionCancelConfirm.
@@ -5423,8 +5639,26 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionCancelError.
   ///
   /// In en, this message translates to:
-  /// **'Failed to cancel subscription. Please try again.'**
+  /// **'Could not cancel subscription. Try again.'**
   String get subscriptionCancelError;
+
+  /// No description provided for @subscriptionUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Plan'**
+  String get subscriptionUpgradeCta;
+
+  /// No description provided for @subscriptionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load subscription details.'**
+  String get subscriptionLoadError;
+
+  /// No description provided for @subscriptionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get subscriptionRetry;
 
   /// No description provided for @trashTitle.
   ///
@@ -5435,13 +5669,13 @@ abstract class AppLocalizations {
   /// No description provided for @trashEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Trash is empty'**
+  /// **'Trash is empty.'**
   String get trashEmpty;
 
   /// No description provided for @trashEmptyHint.
   ///
   /// In en, this message translates to:
-  /// **'Deleted items will appear here and can be restored.'**
+  /// **'Deleted items appear here and can be restored.'**
   String get trashEmptyHint;
 
   /// No description provided for @trashRestore.
@@ -5449,6 +5683,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore'**
   String get trashRestore;
+
+  /// No description provided for @trashRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Item restored.'**
+  String get trashRestoreSuccess;
+
+  /// No description provided for @trashRestoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore item. Try again.'**
+  String get trashRestoreError;
 
   /// No description provided for @trashRestoreAll.
   ///
@@ -5465,7 +5711,7 @@ abstract class AppLocalizations {
   /// No description provided for @trashRestoreAllConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'All deleted items will be restored to their original locations.'**
+  /// **'All items in trash will be restored to inventory.'**
   String get trashRestoreAllConfirmBody;
 
   /// No description provided for @trashRestoreAllConfirm.
@@ -5474,17 +5720,11 @@ abstract class AppLocalizations {
   /// **'Restore All'**
   String get trashRestoreAllConfirm;
 
-  /// No description provided for @trashRestoreSuccess.
+  /// No description provided for @trashLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Item restored.'**
-  String get trashRestoreSuccess;
-
-  /// No description provided for @trashRestoreError.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to restore item. Please try again.'**
-  String get trashRestoreError;
+  /// **'Could not load trash.'**
+  String get trashLoadError;
 
   /// No description provided for @trashRetry.
   ///

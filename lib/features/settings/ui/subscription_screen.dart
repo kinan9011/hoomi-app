@@ -79,7 +79,7 @@ class SubscriptionScreen extends ConsumerWidget {
           max: usageValue.itemsMax,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used: used, max: max),
+              l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 8),
         _UsageMeter(
@@ -88,7 +88,7 @@ class SubscriptionScreen extends ConsumerWidget {
           max: usageValue.storageMaxMb,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used: used, max: max),
+              l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 8),
         _UsageMeter(
@@ -97,7 +97,7 @@ class SubscriptionScreen extends ConsumerWidget {
           max: usageValue.membersMax,
           unlimitedLabel: l10n.subscriptionUsageUnlimited,
           valueLabel: (used, max) =>
-              l10n.subscriptionUsageValue(used: used, max: max),
+              l10n.subscriptionUsageValue(used, max),
         ),
         const SizedBox(height: 24),
 

@@ -31,6 +31,12 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push(AppRoutes.settingsChangePassword),
           ),
           ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l10n.subscriptionTile),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.settingsSubscription),
+          ),
+          ListTile(
             leading: const Icon(Icons.logout),
             title: Text(l10n.signOut),
             onTap: () =>
@@ -75,6 +81,20 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.sharesTile),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.settingsShares),
+          ),
+          const Divider(),
+          _SectionHeader(title: l10n.settingsSectionData),
+          ListTile(
+            leading: const Icon(Icons.build_outlined),
+            title: Text(l10n.toolsTile),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.settingsTools),
+          ),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: Text(l10n.trashTile),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.settingsTrash),
           ),
           const Divider(),
           _SectionHeader(title: l10n.settingsSectionAppearance),

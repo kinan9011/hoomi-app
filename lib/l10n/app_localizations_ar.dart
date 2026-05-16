@@ -2842,6 +2842,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareExpired => 'منتهية الصلاحية';
 
   @override
+  String get settingsSectionData => 'البيانات';
+
+  @override
+  String get toolsTile => 'الأدوات';
+
+  @override
+  String get trashTile => 'المهملات';
+
+  @override
+  String get subscriptionTile => 'الاشتراك';
+
+  @override
+  String get toolsTitle => 'الأدوات';
+
+  @override
+  String get toolsSectionCsv => 'استيراد / تصدير CSV';
+
+  @override
+  String get toolsSectionBackup => 'النسخ الاحتياطي';
+
+  @override
+  String get toolsSectionUtilities => 'الأدوات المساعدة';
+
+  @override
+  String get toolsSectionDangerZone => 'منطقة الخطر';
+
+  @override
+  String get toolsBackupExport => 'تصدير نسخة احتياطية';
+
+  @override
+  String get toolsBackupImport => 'استيراد نسخة احتياطية';
+
+  @override
+  String get toolsBackupExporting => 'جارٍ التصدير…';
+
+  @override
+  String get toolsBackupImporting => 'جارٍ الاستيراد…';
+
+  @override
+  String get toolsBackupExportSuccess => 'تم تصدير النسخة الاحتياطية.';
+
+  @override
+  String get toolsBackupImportSuccess => 'تم استيراد النسخة الاحتياطية.';
+
+  @override
+  String get toolsBackupExportError =>
+      'فشل تصدير النسخة الاحتياطية. حاول مجددًا.';
+
+  @override
+  String get toolsBackupImportError =>
+      'فشل استيراد النسخة الاحتياطية. حاول مجددًا.';
+
+  @override
+  String get toolsBackupSelectModules => 'اختر الوحدات للتصدير';
+
+  @override
+  String get toolsBackupSelectAll => 'تحديد الكل';
+
+  @override
+  String get toolsBackupImportStrategy => 'استراتيجية الاستيراد';
+
+  @override
+  String get toolsBackupStrategyMerge => 'دمج (إضافة جديد، الاحتفاظ بالموجود)';
+
+  @override
+  String get toolsBackupStrategyReplace => 'استبدال (الكتابة فوق الموجود)';
+
+  @override
+  String get toolsBackupStrategySkip => 'تخطي المكررات';
+
+  @override
+  String get toolsBackupImportCta => 'استيراد';
+
+  @override
+  String get toolsUtilityEnsureAssetIds => 'ضمان معرّفات الأصول';
+
+  @override
+  String get toolsUtilitySetPrimaryPhotos => 'تعيين الصور الأساسية';
+
+  @override
+  String get toolsUtilityCreateThumbnails => 'إنشاء الصور المصغرة';
+
+  @override
+  String get toolsUtilityZeroDatetimes => 'إعادة ضبط التواريخ';
+
+  @override
+  String get toolsUtilityRunning => 'جارٍ التشغيل…';
+
+  @override
+  String get toolsUtilitySuccess => 'اكتملت الأداة المساعدة.';
+
+  @override
+  String get toolsUtilityError => 'فشلت الأداة المساعدة. حاول مجددًا.';
+
+  @override
+  String get toolsWipeTitle => 'مسح المخزون';
+
+  @override
+  String get toolsWipeBody =>
+      'سيؤدي هذا إلى حذف جميع العناصر والمواقع والبيانات ذات الصلة نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get toolsWipeConfirmLabel => 'اكتب DELETE للتأكيد';
+
+  @override
+  String get toolsWipeConfirm => 'مسح كل شيء';
+
+  @override
+  String get toolsWipeSuccess => 'تم مسح المخزون.';
+
+  @override
+  String get toolsWipeError => 'فشل المسح. حاول مجددًا.';
+
+  @override
   String get subscriptionTitle => 'الاشتراك';
 
   @override
@@ -2851,7 +2965,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionPlanFree => 'مجانية';
 
   @override
-  String get subscriptionPlanPremium => 'بريميوم';
+  String get subscriptionPlanPremium => 'مميزة';
 
   @override
   String get subscriptionPlanSelfHost => 'استضافة ذاتية';
@@ -2866,13 +2980,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionExpiresLabel => 'تنتهي في';
 
   @override
-  String get subscriptionRenewsLabel => 'تتجدد في';
+  String get subscriptionRenewsLabel => 'تجديد في';
 
   @override
   String get subscriptionCancelledLabel => 'ملغى في';
-
-  @override
-  String get subscriptionUpgradeCta => 'الترقية إلى بريميوم';
 
   @override
   String get subscriptionUsageSection => 'الاستخدام';
@@ -2881,7 +2992,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionUsageItems => 'العناصر';
 
   @override
-  String get subscriptionUsageStorage => 'التخزين (ميجابايت)';
+  String get subscriptionUsageStorage => 'التخزين';
 
   @override
   String get subscriptionUsageMembers => 'الأعضاء';
@@ -2890,15 +3001,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionUsageUnlimited => 'غير محدود';
 
   @override
-  String subscriptionUsageValue({required String used, required String max}) {
+  String subscriptionUsageValue(Object used, Object max) {
     return '$used / $max';
   }
 
   @override
-  String get subscriptionBillingSection => 'سجل الفوترة';
+  String get subscriptionBillingSection => 'سجل الفواتير';
 
   @override
-  String get subscriptionBillingEmpty => 'لا يوجد سجل فوترة.';
+  String get subscriptionBillingEmpty => 'لا يوجد سجل فواتير.';
 
   @override
   String get subscriptionBillingViewAll => 'عرض الكل';
@@ -2908,7 +3019,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscriptionCancelBody =>
-      'هل أنت متأكد أنك تريد الإلغاء؟ يستمر الوصول حتى نهاية فترة الفوترة.';
+      'هل أنت متأكد من رغبتك في الإلغاء؟ ستحتفظ بالوصول حتى نهاية دورة الفوترة.';
 
   @override
   String get subscriptionCancelConfirm => 'إلغاء الاشتراك';
@@ -2917,20 +3028,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscriptionCancelSuccess => 'تم إلغاء الاشتراك.';
 
   @override
-  String get subscriptionCancelError => 'فشل إلغاء الاشتراك. حاول مرة أخرى.';
+  String get subscriptionCancelError => 'تعذّر إلغاء الاشتراك. حاول مجددًا.';
 
   @override
-  String get trashTitle => 'المحذوفات';
+  String get subscriptionUpgradeCta => 'ترقية الخطة';
 
   @override
-  String get trashEmpty => 'المحذوفات فارغة';
+  String get subscriptionLoadError => 'تعذّر تحميل تفاصيل الاشتراك.';
 
   @override
-  String get trashEmptyHint =>
-      'ستظهر العناصر المحذوفة هنا ويمكن استعادتها.';
+  String get subscriptionRetry => 'إعادة المحاولة';
+
+  @override
+  String get trashTitle => 'المهملات';
+
+  @override
+  String get trashEmpty => 'المهملات فارغة.';
+
+  @override
+  String get trashEmptyHint => 'تظهر العناصر المحذوفة هنا ويمكن استعادتها.';
 
   @override
   String get trashRestore => 'استعادة';
+
+  @override
+  String get trashRestoreSuccess => 'تم استعادة العنصر.';
+
+  @override
+  String get trashRestoreError => 'تعذّرت استعادة العنصر. حاول مجددًا.';
 
   @override
   String get trashRestoreAll => 'استعادة الكل';
@@ -2940,17 +3065,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trashRestoreAllConfirmBody =>
-      'سيتم استعادة جميع العناصر المحذوفة إلى مواقعها الأصلية.';
+      'سيتم استعادة جميع العناصر في المهملات إلى المخزون.';
 
   @override
   String get trashRestoreAllConfirm => 'استعادة الكل';
 
   @override
-  String get trashRestoreSuccess => 'تمت استعادة العنصر.';
-
-  @override
-  String get trashRestoreError =>
-      'فشل استعادة العنصر. حاول مرة أخرى.';
+  String get trashLoadError => 'تعذّر تحميل المهملات.';
 
   @override
   String get trashRetry => 'إعادة المحاولة';

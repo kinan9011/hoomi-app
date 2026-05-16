@@ -2843,6 +2843,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareExpired => 'Expired';
 
   @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get toolsTile => 'Tools';
+
+  @override
+  String get trashTile => 'Trash';
+
+  @override
+  String get subscriptionTile => 'Subscription';
+
+  @override
+  String get toolsTitle => 'Tools';
+
+  @override
+  String get toolsSectionCsv => 'CSV Import / Export';
+
+  @override
+  String get toolsSectionBackup => 'Backup';
+
+  @override
+  String get toolsSectionUtilities => 'Utilities';
+
+  @override
+  String get toolsSectionDangerZone => 'Danger Zone';
+
+  @override
+  String get toolsBackupExport => 'Export Backup';
+
+  @override
+  String get toolsBackupImport => 'Import Backup';
+
+  @override
+  String get toolsBackupExporting => 'Exporting backup…';
+
+  @override
+  String get toolsBackupImporting => 'Importing backup…';
+
+  @override
+  String get toolsBackupExportSuccess => 'Backup exported.';
+
+  @override
+  String get toolsBackupImportSuccess => 'Backup imported.';
+
+  @override
+  String get toolsBackupExportError => 'Backup export failed. Try again.';
+
+  @override
+  String get toolsBackupImportError => 'Backup import failed. Try again.';
+
+  @override
+  String get toolsBackupSelectModules => 'Select modules to export';
+
+  @override
+  String get toolsBackupSelectAll => 'Select All';
+
+  @override
+  String get toolsBackupImportStrategy => 'Import strategy';
+
+  @override
+  String get toolsBackupStrategyMerge => 'Merge (add new, keep existing)';
+
+  @override
+  String get toolsBackupStrategyReplace => 'Replace (overwrite existing)';
+
+  @override
+  String get toolsBackupStrategySkip => 'Skip duplicates';
+
+  @override
+  String get toolsBackupImportCta => 'Import';
+
+  @override
+  String get toolsUtilityEnsureAssetIds => 'Ensure Asset IDs';
+
+  @override
+  String get toolsUtilitySetPrimaryPhotos => 'Set Primary Photos';
+
+  @override
+  String get toolsUtilityCreateThumbnails => 'Create Thumbnails';
+
+  @override
+  String get toolsUtilityZeroDatetimes => 'Zero Datetimes';
+
+  @override
+  String get toolsUtilityRunning => 'Running…';
+
+  @override
+  String get toolsUtilitySuccess => 'Utility completed.';
+
+  @override
+  String get toolsUtilityError => 'Utility failed. Try again.';
+
+  @override
+  String get toolsWipeTitle => 'Wipe Inventory';
+
+  @override
+  String get toolsWipeBody =>
+      'This will permanently delete all items, locations, and related data. This cannot be undone.';
+
+  @override
+  String get toolsWipeConfirmLabel => 'Type DELETE to confirm';
+
+  @override
+  String get toolsWipeConfirm => 'Wipe Everything';
+
+  @override
+  String get toolsWipeSuccess => 'Inventory wiped.';
+
+  @override
+  String get toolsWipeError => 'Wipe failed. Try again.';
+
+  @override
   String get subscriptionTitle => 'Subscription';
 
   @override
@@ -2855,7 +2967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionPlanPremium => 'Premium';
 
   @override
-  String get subscriptionPlanSelfHost => 'Self-Hosted';
+  String get subscriptionPlanSelfHost => 'Self-Host';
 
   @override
   String get subscriptionActive => 'Active';
@@ -2873,16 +2985,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionCancelledLabel => 'Cancelled';
 
   @override
-  String get subscriptionUpgradeCta => 'Upgrade to Premium';
-
-  @override
   String get subscriptionUsageSection => 'Usage';
 
   @override
   String get subscriptionUsageItems => 'Items';
 
   @override
-  String get subscriptionUsageStorage => 'Storage (MB)';
+  String get subscriptionUsageStorage => 'Storage';
 
   @override
   String get subscriptionUsageMembers => 'Members';
@@ -2891,7 +3000,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionUsageUnlimited => 'Unlimited';
 
   @override
-  String subscriptionUsageValue({required String used, required String max}) {
+  String subscriptionUsageValue(Object used, Object max) {
     return '$used / $max';
   }
 
@@ -2899,7 +3008,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionBillingSection => 'Billing History';
 
   @override
-  String get subscriptionBillingEmpty => 'No billing history available.';
+  String get subscriptionBillingEmpty => 'No billing history.';
 
   @override
   String get subscriptionBillingViewAll => 'View all';
@@ -2909,7 +3018,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionCancelBody =>
-      'Are you sure you want to cancel? Access continues until the end of the billing period.';
+      'Are you sure you want to cancel? You will retain access until the end of the billing period.';
 
   @override
   String get subscriptionCancelConfirm => 'Cancel Subscription';
@@ -2919,20 +3028,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscriptionCancelError =>
-      'Failed to cancel subscription. Please try again.';
+      'Could not cancel subscription. Try again.';
+
+  @override
+  String get subscriptionUpgradeCta => 'Upgrade Plan';
+
+  @override
+  String get subscriptionLoadError => 'Could not load subscription details.';
+
+  @override
+  String get subscriptionRetry => 'Retry';
 
   @override
   String get trashTitle => 'Trash';
 
   @override
-  String get trashEmpty => 'Trash is empty';
+  String get trashEmpty => 'Trash is empty.';
 
   @override
-  String get trashEmptyHint =>
-      'Deleted items will appear here and can be restored.';
+  String get trashEmptyHint => 'Deleted items appear here and can be restored.';
 
   @override
   String get trashRestore => 'Restore';
+
+  @override
+  String get trashRestoreSuccess => 'Item restored.';
+
+  @override
+  String get trashRestoreError => 'Could not restore item. Try again.';
 
   @override
   String get trashRestoreAll => 'Restore All';
@@ -2942,17 +3065,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trashRestoreAllConfirmBody =>
-      'All deleted items will be restored to their original locations.';
+      'All items in trash will be restored to inventory.';
 
   @override
   String get trashRestoreAllConfirm => 'Restore All';
 
   @override
-  String get trashRestoreSuccess => 'Item restored.';
-
-  @override
-  String get trashRestoreError =>
-      'Failed to restore item. Please try again.';
+  String get trashLoadError => 'Could not load trash.';
 
   @override
   String get trashRetry => 'Retry';
