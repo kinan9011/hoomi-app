@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/notifiers_controller.dart';
 import '../models/settings_models.dart';
@@ -12,18 +13,17 @@ class NotifiersScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(notifiersControllerProvider);
     final controller = ref.read(notifiersControllerProvider.notifier);
 
     return Scaffold(
-      // TODO(l10n): replace with l10n.notifiersTitle
-      appBar: AppBar(title: const Text('Notifiers')),
+      appBar: AppBar(title: Text(l10n.notifiersTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showNotifierDialog(context, ref),
-        // TODO(l10n): replace with l10n.notifierCreate
-        tooltip: 'Add Notifier',
+        tooltip: l10n.notifierCreate,
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
@@ -68,6 +68,7 @@ class NotifiersScreen extends ConsumerWidget {
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -79,15 +80,13 @@ class NotifiersScreen extends ConsumerWidget {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
-            // TODO(l10n): replace with l10n.notifiersEmpty
-            'No notifiers configured',
+            l10n.notifiersEmpty,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           Text(
-            // TODO(l10n): replace with l10n.notifiersEmptyHint
-            'Tap + to add a webhook notifier.',
+            l10n.notifiersEmptyHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -102,6 +101,7 @@ class NotifiersScreen extends ConsumerWidget {
     WidgetRef ref, {
     GroupNotifier? existing,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
     final urlCtrl = TextEditingController(text: existing?.url ?? '');
     bool isActive = existing?.isActive ?? true;
@@ -111,30 +111,26 @@ class NotifiersScreen extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setStateLocal) {
           // Listen for text changes to rebuild Consumer for submit-disabled state.
-          // We attach listeners once and use setStateLocal to trigger rebuild.
           nameCtrl.addListener(() => setStateLocal(() {}));
           urlCtrl.addListener(() => setStateLocal(() {}));
 
           return AlertDialog(
-            // TODO(l10n): replace with l10n.notifierCreateTitle / l10n.notifierEditTitle
-            title: Text(existing == null ? 'Add Notifier' : 'Edit Notifier'),
+            title: Text(existing == null ? l10n.notifierCreateTitle : l10n.notifierEditTitle),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: nameCtrl,
-                  decoration: const InputDecoration(
-                    // TODO(l10n): replace with l10n.notifierName
-                    labelText: 'Name',
+                  decoration: InputDecoration(
+                    labelText: l10n.notifierName,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextField(
                   controller: urlCtrl,
-                  decoration: const InputDecoration(
-                    // TODO(l10n): replace with l10n.notifierUrl
-                    labelText: 'URL',
-                    helperText: 'Shoutrrr URL (e.g. ntfy://topic)',
+                  decoration: InputDecoration(
+                    labelText: l10n.notifierUrl,
+                    helperText: l10n.notifierUrlHint,
                     helperMaxLines: 2,
                   ),
                   keyboardType: TextInputType.url,
@@ -143,8 +139,7 @@ class NotifiersScreen extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // TODO(l10n): replace with l10n.notifierIsActive
-                    const Text('Active'),
+                    Text(l10n.notifierIsActive),
                     Switch(
                       value: isActive,
                       onChanged: (v) => setStateLocal(() => isActive = v),
@@ -156,8 +151,7 @@ class NotifiersScreen extends ConsumerWidget {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                // TODO(l10n): replace with l10n.cancel
-                child: const Text('Cancel'),
+                child: Text(l10n.cancel),
               ),
               Consumer(
                 builder: (context, ref, _) {
@@ -199,8 +193,7 @@ class NotifiersScreen extends ConsumerWidget {
                             ),
                           )
                         : Text(
-                            // TODO(l10n): replace with l10n.notifierCreate / l10n.notifierSave
-                            existing == null ? 'Add Notifier' : 'Save',
+                            existing == null ? l10n.notifierCreate : l10n.notifierSave,
                           ),
                   );
                 },

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../controllers/shares_controller.dart';
 import '../../models/settings_models.dart';
 
@@ -57,21 +58,20 @@ class ShareListTile extends ConsumerWidget {
     ColorScheme colorScheme,
     DateTime expiresAt,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final now = DateTime.now();
     if (expiresAt.isAfter(now)) {
       final diff = expiresAt.difference(now);
       final days = diff.inDays + (diff.inSeconds % 86400 > 0 ? 1 : 0);
-      // TODO: l10n.shareExpiresIn(days)
       return Text(
-        'Expires in $days day${days == 1 ? '' : 's'}',
+        l10n.shareExpiresIn(days),
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant,
         ),
       );
     }
-    // TODO: l10n.shareExpired
     return Text(
-      'Expired',
+      l10n.shareExpired,
       style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.error),
     );
   }
@@ -93,9 +93,8 @@ class ShareListTile extends ConsumerWidget {
     final link = '$baseUrl/share/${share.shareToken}';
     await Clipboard.setData(ClipboardData(text: link));
     if (context.mounted) {
-      // TODO: l10n.shareLinkCopied
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Link copied to clipboard')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.shareLinkCopied)),
       );
     }
   }

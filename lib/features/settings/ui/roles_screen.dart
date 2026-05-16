@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/roles_controller.dart';
 import '../models/settings_models.dart';
@@ -12,6 +13,7 @@ class RolesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(rolesControllerProvider);
@@ -19,13 +21,11 @@ class RolesScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        // TODO(l10n): replace with l10n.rolesTitle when Plan 08 adds the key
-        title: const Text('Roles'),
+        title: Text(l10n.rolesTitle),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showRoleDialog(context, ref),
-        // TODO(l10n): replace with l10n.roleCreate when Plan 08 adds the key
-        tooltip: 'Create Role',
+        tooltip: l10n.roleCreate,
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
@@ -70,6 +70,7 @@ class RolesScreen extends ConsumerWidget {
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -81,15 +82,13 @@ class RolesScreen extends ConsumerWidget {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
-            // TODO(l10n): replace with l10n.rolesEmpty when Plan 08 adds the key
-            'No custom roles yet',
+            l10n.rolesEmpty,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           Text(
-            // TODO(l10n): replace with l10n.rolesEmptyHint when Plan 08 adds the key
-            'Tap + to create a custom role.',
+            l10n.rolesEmptyHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -104,6 +103,7 @@ class RolesScreen extends ConsumerWidget {
     WidgetRef ref, {
     GroupRole? existing,
   }) {
+    final l10n = AppLocalizations.of(context)!;
     final categories = ref.read(rolesControllerProvider).permissions;
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
     final descCtrl = TextEditingController(text: existing?.description ?? '');
@@ -112,8 +112,7 @@ class RolesScreen extends ConsumerWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        // TODO(l10n): replace with l10n.roleCreateTitle / l10n.roleEditTitle when Plan 08 adds keys
-        title: Text(existing == null ? 'Create Role' : 'Edit Role'),
+        title: Text(existing == null ? l10n.roleCreateTitle : l10n.roleEditTitle),
         content: StatefulBuilder(
           builder: (context, setStateLocal) => SizedBox(
             width: double.maxFinite,
@@ -122,24 +121,21 @@ class RolesScreen extends ConsumerWidget {
               children: [
                 TextField(
                   controller: nameCtrl,
-                  decoration: const InputDecoration(
-                    // TODO(l10n): replace with l10n.roleName when Plan 08 adds the key
-                    labelText: 'Name',
+                  decoration: InputDecoration(
+                    labelText: l10n.roleName,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextField(
                   controller: descCtrl,
                   maxLines: 2,
-                  decoration: const InputDecoration(
-                    // TODO(l10n): replace with l10n.roleDescription when Plan 08 adds the key
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: l10n.roleDescription,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 Text(
-                  // TODO(l10n): replace with l10n.rolePermissions when Plan 08 adds the key
-                  'Permissions',
+                  l10n.rolePermissions,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w500,
                       ),
@@ -190,8 +186,7 @@ class RolesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            // TODO(l10n): replace with l10n.cancel when confirmed key exists
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           Consumer(
             builder: (context, ref, _) {
@@ -231,8 +226,7 @@ class RolesScreen extends ConsumerWidget {
                         ),
                       )
                     : Text(
-                        // TODO(l10n): replace with l10n.roleCreate / l10n.roleSave when Plan 08 adds keys
-                        existing == null ? 'Create Role' : 'Save',
+                        existing == null ? l10n.roleCreate : l10n.roleSave,
                       ),
               );
             },

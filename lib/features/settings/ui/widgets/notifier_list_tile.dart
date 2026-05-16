@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../controllers/notifiers_controller.dart';
 import '../../models/settings_models.dart';
 
@@ -17,6 +18,7 @@ class NotifierListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(notifiersControllerProvider);
@@ -54,8 +56,7 @@ class NotifierListTile extends ConsumerWidget {
               ),
               const SizedBox(width: HoomiSpacing.xs),
               Text(
-                // TODO(l10n): replace with l10n.notifierActive / l10n.notifierInactive
-                notifier.isActive ? 'Active' : 'Inactive',
+                notifier.isActive ? l10n.notifierIsActive : 'Inactive',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: notifier.isActive
                       ? colorScheme.primary
@@ -84,7 +85,6 @@ class NotifierListTile extends ConsumerWidget {
                     Icons.send_outlined,
                     color: colorScheme.secondary,
                   ),
-                  // TODO(l10n): replace with l10n.notifierTest
                   tooltip: 'Test',
                   onPressed: () => _testNotifier(context, ref),
                 ),
@@ -99,8 +99,7 @@ class NotifierListTile extends ConsumerWidget {
                     Icons.delete_outline,
                     color: colorScheme.error,
                   ),
-                  // TODO(l10n): replace with l10n.notifierDelete
-                  tooltip: 'Delete',
+                  tooltip: l10n.notifierDelete,
                   onPressed: () => controller.deleteNotifier(notifier.id),
                 ),
         ],
@@ -111,15 +110,13 @@ class NotifierListTile extends ConsumerWidget {
   Future<void> _testNotifier(BuildContext context, WidgetRef ref) async {
     await ref.read(notifiersControllerProvider.notifier).testNotifier(notifier.id);
     if (context.mounted) {
+      final l10n = AppLocalizations.of(context)!;
       final hasError =
           ref.read(notifiersControllerProvider).sectionError != null;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            // TODO(l10n): replace with l10n.notifierTestSuccess / l10n.notifierTestFailed
-            hasError
-                ? 'Test failed. Check the URL and try again.'
-                : 'Notifier test sent.',
+            hasError ? l10n.notifierTestFailed : l10n.notifierTestSuccess,
           ),
         ),
       );

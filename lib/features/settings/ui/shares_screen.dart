@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/shares_controller.dart';
 import 'widgets/share_list_tile.dart';
@@ -11,17 +12,17 @@ class SharesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(sharesControllerProvider);
     final notifier = ref.read(sharesControllerProvider.notifier);
 
     return Scaffold(
-      // TODO: l10n.sharesTitle
-      appBar: AppBar(title: const Text('Share Links')),
+      appBar: AppBar(title: Text(l10n.sharesTitle)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _createShare(context, ref),
-        tooltip: 'Create share link',
+        tooltip: l10n.shareCreate,
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         child: const Icon(Icons.add),
@@ -61,6 +62,7 @@ class SharesScreen extends ConsumerWidget {
     ThemeData theme,
     ColorScheme colorScheme,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -71,15 +73,14 @@ class SharesScreen extends ConsumerWidget {
             color: colorScheme.onSurfaceVariant,
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          // TODO: l10n.sharesEmpty
           Text(
-            'No share links yet.',
+            l10n.sharesEmpty,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           Text(
-            'Tap + to create one.',
+            l10n.sharesEmptyHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
