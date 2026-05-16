@@ -32,6 +32,9 @@ import '../../features/settings/ui/notifiers_screen.dart';
 import '../../features/settings/ui/roles_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
 import '../../features/settings/ui/shares_screen.dart';
+import '../../features/settings/ui/subscription_screen.dart';
+import '../../features/settings/ui/tools_screen.dart';
+import '../../features/settings/ui/trash_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import '../widgets/loading_view.dart';
@@ -175,6 +178,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'shares',
                     builder: (context, state) => const SharesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tools',
+                    builder: (context, state) => const ToolsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'subscription',
+                    builder: (context, state) => const SubscriptionScreen(),
+                  ),
+                  GoRoute(
+                    path: 'trash',
+                    builder: (context, state) => const TrashScreen(),
                   ),
                 ],
               ),
@@ -347,6 +362,9 @@ abstract final class AppRoutes {
   static const settingsRoles = '/settings/roles';
   static const settingsNotifiers = '/settings/notifiers';
   static const settingsShares = '/settings/shares';
+  static const settingsTools = '/settings/tools';
+  static const settingsSubscription = '/settings/subscription';
+  static const settingsTrash = '/settings/trash';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
