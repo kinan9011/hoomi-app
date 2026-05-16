@@ -661,17 +661,19 @@ Step 2.6: SKIPPED (no new external dependencies — all tooling and packages alr
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Does existing `ItemSummary` from items feature have `fromJson`?**
    - What we know: Backend returns `[]repo.ItemSummary` for most-expensive and warranty-expiring
    - What's unclear: Whether the Flutter-side `ItemSummary` (if it exists) maps these fields
    - Recommendation: Check `lib/features/items/models/item_models.dart` at plan time; reuse or create
+   - **RESOLVED:** Yes — `ItemSummary` model in `lib/features/items/models/item_models.dart` has `fromJson` factory (confirmed by plan 02 action importing it)
 
 2. **Currency formatting for total values in donut center label?**
    - What we know: Dashboard uses `num totalItemPrice` — no currency symbol in model
    - What's unclear: Whether group currency is available to format values (e.g., "$5,000" vs "5000")
    - Recommendation: Use `NumberFormat.currency(locale: ...).format(value)` with system locale; defer group-level currency to Phase 23
+   - **RESOLVED:** Use `NumberFormat.compact()` from the `intl` package for donut center values (already in pubspec; plan 04 uses it)
 
 ---
 
