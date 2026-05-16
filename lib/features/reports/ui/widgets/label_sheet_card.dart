@@ -1,0 +1,320 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../controllers/label_sheet_controller.dart';
+
+/// Label sheet card: asset ID range fields, columns selector,
+/// Generate Labels button, and a hidden RepaintBoundary for PNG capture.
+///
+/// Uses [ConsumerStatefulWidget] because it owns a [GlobalKey] for the
+/// [RepaintBoundary] and [TextEditingController]s for the ID fields.
+class LabelSheetCard extends ConsumerStatefulWidget {
+  const LabelSheetCard({super.key});
+
+  @override
+  ConsumerState<LabelSheetCard> createState() => _LabelSheetCardState();
+}
+
+class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
+  // MUST stay in tree — Offstage not conditional rendering (RESEARCH.md Pitfall 2)
+  final GlobalKey _repaintKey = GlobalKey();
+
+  late final TextEditingController _fromController;
+  late final TextEditingController _toController;
+
+  // Local validation errors (fires on button tap — not on-change).
+  String? _fromError;
+  String? _toError;
+
+  @override
+  void initState() {
+    super.initState();
+    _fromController = TextEditingController();
+    _toController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _fromController.dispose();
+    _toController.dispose();
+    super.dispose();
+  }
+
+  /// Validates fields and calls generate().
+  /// T-21-08: parse and validate integers; reject if range > 100.
+  Future<void> _onGenerate(LabelSheetController notifier) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final fromText = _fromController.text.trim();
+    final toText = _toController.text.trim();
+
+    final from = int.tryParse(fromText);
+    final to = int.tryParse(toText);
+
+    String? fromErr;
+    String? toErr;
+
+    if (fromText.isEmpty || from == null) {
+      fromErr = l10n.reportsLabelValidationRequired;
+    }
+
+    if (toText.isEmpty || to == null) {
+      toErr = l10n.reportsLabelValidationRequired;
+    } else if (from != null && to < from) {
+      toErr = l10n.reportsLabelValidationRange;
+    } else if (from != null && (to - from) > 100) {
+      toErr = l10n.reportsLabelValidationMaxRange;
+    }
+
+    if (fromErr != null || toErr != null) {
+      setState(() {
+        _fromError = fromErr;
+        _toError = toErr;
+      });
+      return;
+    }
+
+    // Clear local validation errors before calling controller.
+    setState(() {
+      _fromError = null;
+      _toError = null;
+    });
+
+    // Parse text fields BEFORE calling notifier methods.
+    notifier.setFromId(from);
+    notifier.setToId(to);
+    await notifier.generate(_repaintKey);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final state = ref.watch(labelSheetControllerProvider);
+    final notifier = ref.read(labelSheetControllerProvider.notifier);
+
+    // Current values for the hidden QR grid.
+    final fromId = state.fromId ?? 1;
+    final toId = state.toId ?? 1;
+    final columns = state.columns;
+
+    return Column(
+      children: [
+        HoomiCard(
+          style: HoomiCardStyle.elevated,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title
+              Text(
+                l10n.reportsLabelTitle,
+                style: theme.textTheme.headlineLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              // Description
+              Text(
+                l10n.reportsLabelDescription,
+                style: theme.textTheme.bodyLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+
+              // From ID / To ID fields — side by side
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _fromController,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.reportsLabelFromId,
+                        errorText: _fromError,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: HoomiSpacing.md,
+                        ),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: TextField(
+                      controller: _toController,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.reportsLabelToId,
+                        errorText: _toError,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: HoomiSpacing.md,
+                        ),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+
+              // Columns label
+              Text(
+                l10n.reportsLabelColumnsLabel,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+
+              // Columns segmented button (1-4)
+              SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 1, label: Text('1')),
+                  ButtonSegment(value: 2, label: Text('2')),
+                  ButtonSegment(value: 3, label: Text('3')),
+                  ButtonSegment(value: 4, label: Text('4')),
+                ],
+                selected: {state.columns},
+                onSelectionChanged: (selection) {
+                  notifier.setColumns(selection.first);
+                },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+
+              // Generate Labels button
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: state.isLoading
+                      ? null
+                      : () => _onGenerate(notifier),
+                  child: state.isLoading
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(l10n.reportsLabelGenerate),
+                ),
+              ),
+
+              // Inline error row (controller-level errors, e.g. null repaintKey)
+              if (state.error != null) ...[
+                const SizedBox(height: HoomiSpacing.sm),
+                _InlineErrorRow(
+                  message: l10n.reportsLabelError,
+                ),
+              ],
+            ],
+          ),
+        ),
+
+        // CRITICAL: RepaintBoundary MUST stay in widget tree at all times.
+        // Use Offstage (hidden but laid out + in render tree) so the controller
+        // can call repaintKey.currentContext!.findRenderObject() successfully.
+        // Never conditionally render this with if/else. (RESEARCH.md Pitfall 2)
+        Offstage(
+          // Always offstage: this widget is never meant to be visible.
+          offstage: true,
+          child: RepaintBoundary(
+            key: _repaintKey,
+            child: _QrLabelGrid(
+              fromId: fromId,
+              toId: toId,
+              columns: columns,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Inline error row for label sheet (no retry TextButton — button tap = retry).
+class _InlineErrorRow extends StatelessWidget {
+  const _InlineErrorRow({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dangerColor = theme.colorScheme.error;
+
+    return Row(
+      children: [
+        Icon(Icons.error_outline, size: 16, color: dangerColor),
+        const SizedBox(width: HoomiSpacing.xs),
+        Expanded(
+          child: Text(
+            message,
+            style: theme.textTheme.bodySmall?.copyWith(color: dangerColor),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Private widget that renders a grid of QR code labels for asset ID range
+/// [fromId] to [toId] inclusive with [columns] columns per row.
+///
+/// This widget is always inside an Offstage RepaintBoundary and is never
+/// directly visible to the user. The PNG bytes are captured via
+/// [RenderRepaintBoundary.toImage] and shared externally.
+class _QrLabelGrid extends StatelessWidget {
+  const _QrLabelGrid({
+    required this.fromId,
+    required this.toId,
+    required this.columns,
+  });
+
+  final int fromId;
+  final int toId;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    // Clamp to safe range — extra OOM guard at render level.
+    final effectiveTo = toId > fromId + 100 ? fromId + 100 : toId;
+    final ids = List.generate(
+      (effectiveTo - fromId + 1).clamp(0, 101),
+      (i) => fromId + i,
+    );
+
+    return Container(
+      color: Colors.white,
+      child: GridView.count(
+        crossAxisCount: columns,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        children: ids.map((assetId) {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              QrImageView(
+                data: assetId.toString(),
+                version: QrVersions.auto,
+                size: 80,
+              ),
+              const SizedBox(height: HoomiSpacing.xs),
+              Text(
+                assetId.toString(),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ],
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
