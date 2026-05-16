@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T12:00:00.000Z"
+last_updated: "2026-05-16T14:30:00.000Z"
 progress:
   total_phases: 31
   completed_phases: 21
   total_plans: 101
-  completed_plans: 84
+  completed_plans: 85
   percent: 68
 ---
 
@@ -77,7 +77,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Completed | 100% |
-| 22 | Profile — Security and Account Management | Pending | 0% |
+| 22 | Profile — Security and Account Management | In Progress | 25% (1/4 plans) |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
@@ -147,13 +147,13 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Phase 20 executed and verified 2026-05-16. All 8 ANLT requirements met. 8/8 tests passing. ConsumerWidget with 7 section cards, period chips as headerExtra, pull-to-refresh, responsive layout. fl_chart donut/line/bar charts all rendered.
-
 Phase 21 executed and verified 2026-05-16. All 17 RPT tests passing (RPT-01..05 covered). ReportsScreen with 3 cards (Insurance PDF, Label Sheet PNG, BOM CSV), /reports GoRoute, module drawer entry, 28 ARB keys, OOM cap at 100 labels.
+
+Phase 22 Plan 01 executed 2026-05-16. Security data layer: 4 freezed models (TotpSetupResponse, TwoFactorStatus, AuthLink, WebAuthnCredential) + SecurityRepository with 9 endpoint methods. build_runner clean, 0 flutter analyze errors.
 
 ## Next Command
 
-`/gsd-autonomous --from 22`
+`/gsd-execute-phase 22 --plan 02`
 
 ## Preplanned Phase 03
 
