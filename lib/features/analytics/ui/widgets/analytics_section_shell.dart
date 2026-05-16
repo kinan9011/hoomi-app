@@ -18,6 +18,7 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
     this.subtitle,
     this.emptyMessage = '',
     this.shimmerHeight = 200,
+    this.headerExtra,
   });
 
   final String title;
@@ -27,6 +28,12 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
   final String? subtitle;
   final String emptyMessage;
   final double shimmerHeight;
+
+  /// Optional widget rendered between the title/subtitle row and the
+  /// status content branch (shimmer / data / error / empty).
+  /// Use this for controls (e.g. period chips) that must remain visible
+  /// and interactive even while the section is reloading.
+  final Widget? headerExtra;
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +72,7 @@ class AnalyticsSectionShell<T> extends StatelessWidget {
               ],
             ),
           ),
+          if (headerExtra != null) headerExtra!,
           if (section.status == DashboardSectionStatus.empty)
             _SectionEmpty(message: emptyMessage)
           else if (section.isFailure && !section.hasData)
