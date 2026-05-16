@@ -9,7 +9,7 @@ progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 99
+  completed_plans: 100
   percent: 55
 ---
 
@@ -82,7 +82,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 23 | Settings — Collection, Members, Invites | Completed | 100% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
-| 26 | Admin Panel — Shell, Users, Unblock Requests | Pending | 0% |
+| 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 17% |
 | 27 | Admin Panel — Subscriptions, Collections, Branding | Pending | 0% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
@@ -195,6 +195,14 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **Plans:** 6/6 complete (25-01 data layer, 25-02 TDD controllers, 25-03/04/05 screens, 25-06 integration)
 - **Key patterns:** share_plus for export, file_picker for import, backup bottom sheet (module checkboxes), typed "DELETE" wipe confirmation, LinearProgressIndicator usage meters, SubscriptionController parallel load (Future.wait)
 - **SUMMARY files:** `25-01-SUMMARY.md` through `25-06-SUMMARY.md`
+
+## Completed Phase 26 (In Progress)
+
+- **Status:** Execution in progress — 1/6 plans complete.
+- **Goal:** Admin panel shell, user management, and unblock request handling.
+- **Plans:** 1/6 complete (26-01 @freezed models done)
+- **SUMMARY files:** `26-01-SUMMARY.md`
+- **Key decisions:** All AdminUser/PaginatedUsers/UnblockRequest fields required; DateTime for createdAt via json_serializable default ISO 8601 parsing
 
 ## Next Command
 
