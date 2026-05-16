@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T07:45:00.000Z"
+last_updated: "2026-05-16T12:00:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 12
+  completed_phases: 13
   total_plans: 101
-  completed_plans: 73
-  percent: 39
+  completed_plans: 74
+  percent: 40
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -75,7 +75,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 17 | Locations — Enhancements and Floor Plans | Completed | 100% |
 | 18 | Templates Screen | Completed | 100% |
 | 19 | Calendar Screen | Completed | 100% |
-| 20 | Analytics Screen | In Progress | 80% |
+| 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Pending | 0% |
 | 22 | Profile — Security and Account Management | Pending | 0% |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
@@ -124,13 +124,23 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **SUMMARY files:** `19-01-SUMMARY.md` through `19-03-SUMMARY.md`
 - **Human UAT:** 4 UI interaction items deferred (visual rendering, day selection, month paging, card tap navigation)
 
+## Completed Phase 20
+
+- **Status:** Execution complete (2026-05-16) — all 5 plans executed, 8/8 ANLT tests passing.
+- **Goal:** Replace AnalyticsScreen placeholder with full analytics screen: 7 section cards using fl_chart, per-section DashboardSection state, parallel data load, period chip selector.
+- **Requirement Coverage:** ANLT-01 through ANLT-08
+- **Context:** `.planning/phases/20-analytics-screen/20-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/20-analytics-screen/20-UI-SPEC.md`
+- **Plans:** 5/5 complete
+- **SUMMARY files:** `20-01-SUMMARY.md` through `20-05-SUMMARY.md`
+
 ## Last Session
 
-Phase 19 executed and verified 2026-05-16. All 8 CAL requirements met. 12/12 tests passing. /calendar route auth-guarded, Calendar in pinned nav (5th position), 12 ARB keys (EN+AR). 4 stale worktrees cleaned. AppBar title uses hardcoded string instead of ARB key (non-blocking).
+Phase 20 executed and verified 2026-05-16. All 8 ANLT requirements met. 8/8 tests passing. ConsumerWidget with 7 section cards, period chips as headerExtra, pull-to-refresh, responsive layout. fl_chart donut/line/bar charts all rendered.
 
 ## Next Command
 
-`/gsd-autonomous --from 20`
+`/gsd-autonomous --from 21`
 
 ## Preplanned Phase 03
 
