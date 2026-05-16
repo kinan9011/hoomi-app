@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/members_controller.dart';
 import 'widgets/member_list_tile.dart';
@@ -11,13 +12,14 @@ class MembersScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final state = ref.watch(membersControllerProvider);
     final notifier = ref.read(membersControllerProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Members')),
+      appBar: AppBar(title: Text(l10n.membersTitle)),
       body: Column(
         children: [
           if (state.sectionError != null)
@@ -29,8 +31,8 @@ class MembersScreen extends ConsumerWidget {
             ),
             child: TextField(
               onChanged: notifier.setSearchQuery,
-              decoration: const InputDecoration(
-                hintText: 'Search members...',
+              decoration: InputDecoration(
+                hintText: l10n.membersSearchHint,
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),
@@ -78,13 +80,13 @@ class MembersScreen extends ConsumerWidget {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           Text(
-            'No members yet.',
+            AppLocalizations.of(context)!.membersEmpty,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           Text(
-            'Invite someone using the Invitations screen.',
+            AppLocalizations.of(context)!.membersEmptyHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

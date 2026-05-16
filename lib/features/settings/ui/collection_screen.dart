@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/collection_controller.dart';
 
@@ -41,6 +42,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(collectionControllerProvider);
 
     ref.listen<CollectionState>(collectionControllerProvider, (prev, next) {
@@ -56,7 +58,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           next.sectionError == null) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Collection settings saved.')),
+            SnackBar(content: Text(l10n.collectionSaveSuccess)),
           );
         }
       }
@@ -64,7 +66,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Collection Settings'),
+        title: Text(l10n.collectionSettingsTitle),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: HoomiSpacing.sm),
@@ -76,7 +78,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                   )
                 : TextButton(
                     onPressed: _onSave,
-                    child: const Text('Save Collection'),
+                    child: Text(l10n.collectionSaveButton),
                   ),
           ),
         ],
@@ -108,6 +110,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   }
 
   Widget _buildForm() {
+    final l10n = AppLocalizations.of(context)!;
     return Form(
       key: _formKey,
       child: Column(
@@ -115,7 +118,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         children: [
           TextFormField(
             controller: _nameController,
-            decoration: const InputDecoration(labelText: 'Collection Name'),
+            decoration: InputDecoration(labelText: l10n.collectionNameLabel),
             textInputAction: TextInputAction.next,
             validator: (v) =>
                 (v == null || v.trim().isEmpty) ? 'Name is required.' : null,
@@ -124,7 +127,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           DropdownButtonFormField<String>(
             key: ValueKey(_selectedCurrency),
             initialValue: _selectedCurrency,
-            decoration: const InputDecoration(labelText: 'Currency'),
+            decoration: InputDecoration(labelText: l10n.collectionCurrencyLabel),
             items: _currencies
                 .map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2)))
                 .toList(),
@@ -134,9 +137,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
           const SizedBox(height: HoomiSpacing.md),
           TextFormField(
             controller: _warrantyDaysController,
-            decoration: const InputDecoration(
-              labelText: 'Warranty Alert Days',
-              suffixText: 'days',
+            decoration: InputDecoration(
+              labelText: l10n.warrantyAlertDaysLabel,
+              suffixText: l10n.days,
             ),
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],

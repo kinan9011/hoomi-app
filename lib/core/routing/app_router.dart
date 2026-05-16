@@ -25,6 +25,9 @@ import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
+import '../../features/settings/ui/collection_screen.dart';
+import '../../features/settings/ui/invites_screen.dart';
+import '../../features/settings/ui/members_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
@@ -145,6 +148,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'about',
                     builder: (context, state) => const AboutScreen(),
+                  ),
+                  GoRoute(
+                    path: 'collection',
+                    builder: (context, state) => const CollectionScreen(),
+                  ),
+                  GoRoute(
+                    path: 'members',
+                    builder: (context, state) => const MembersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'invites',
+                    builder: (context, state) => const InvitesScreen(),
                   ),
                 ],
               ),
@@ -311,6 +326,9 @@ abstract final class AppRoutes {
   static const settingsEditProfile = '/settings/edit-profile';
   static const settingsChangePassword = '/settings/change-password';
   static const settingsAbout = '/settings/about';
+  static const settingsCollection = '/settings/collection';
+  static const settingsMembers = '/settings/members';
+  static const settingsInvites = '/settings/invites';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
@@ -356,6 +374,9 @@ const _protectedPaths = <String>{
   AppRoutes.settingsEditProfile,
   AppRoutes.settingsChangePassword,
   AppRoutes.settingsAbout,
+  AppRoutes.settingsCollection,
+  AppRoutes.settingsMembers,
+  AppRoutes.settingsInvites,
   AppRoutes.pantry,
   AppRoutes.shopping,
   AppRoutes.recipes,
