@@ -727,6 +727,30 @@ Plans:
 - Routes: `/admin`, `/admin/users`, `/admin/unblock-requests`
 - Add admin entry to module drawer (superuser only)
 
+**Plans:** 9 plans
+
+**Wave 0** (unblocked — RED test stubs)
+- [ ] 26-00-PLAN.md — RED test stubs: 8 failing tests USR-01..05 + UBR-01..03 + stub source files
+
+**Wave 1** (blocked on Wave 0; 26-01 and 26-02 run in parallel)
+- [ ] 26-01-PLAN.md — Freezed models: AdminUser, PaginatedUsers, UnblockRequest + build_runner
+- [ ] 26-02-PLAN.md — L10n: 23 admin* keys in app_en.arb + app_ar.arb
+
+**Wave 2** (blocked on Wave 1)
+- [ ] 26-03-PLAN.md — AdminRepository: 8 Dio methods + _guard() + adminRepositoryProvider
+
+**Wave 3** (blocked on Wave 2; 26-04 and 26-05 run in parallel)
+- [ ] 26-04-PLAN.md — UsersController: pagination + search + block/delete + USR tests GREEN
+- [ ] 26-05-PLAN.md — UnblockRequestsController: load/approve/deny + UBR tests GREEN
+
+**Wave 4** (blocked on Wave 3; 26-06 and 26-07 run in parallel)
+- [ ] 26-06-PLAN.md — AdminUsersScreen + UserListTile (search bar, scroll pagination, PopupMenuButton)
+- [ ] 26-07-PLAN.md — AdminUnblockScreen + UnblockRequestCard (Approve/Deny inline buttons)
+
+**Wave 5** (blocked on Wave 4)
+- [ ] 26-08-PLAN.md — AdminShell + GoRouter ShellRoute + superuser guard + module drawer + human verify
+
+**Requirements:** ADM-01 to ADM-10
 **Depends on:** Phases 3 and 8
 
 ## Phase 27: Admin Panel — Subscriptions, Collections, Branding
