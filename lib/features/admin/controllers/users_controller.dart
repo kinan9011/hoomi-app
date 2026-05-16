@@ -48,15 +48,19 @@ class UsersState {
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      actionUserId: clearActionUserId ? null : (actionUserId ?? this.actionUserId),
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      actionUserId:
+          clearActionUserId ? null : (actionUserId ?? this.actionUserId),
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
     );
   }
 }
 
 final usersControllerProvider =
     StateNotifierProvider<UsersController, UsersState>((ref) {
-      return UsersController(repository: ref.read(adminRepositoryProvider));
+      return UsersController(
+        repository: ref.read(adminRepositoryProvider),
+      )..load();
     });
 
 class UsersController extends StateNotifier<UsersState> {
@@ -65,19 +69,97 @@ class UsersController extends StateNotifier<UsersState> {
       super(const UsersState.initial());
 
   final AdminRepository _repository;
+  static const _pageSize = 20;
 
-  Future<void> load() async => throw UnimplementedError();
+  Future<void> load() async {
+    state = state.copyWith(
+      users: const AsyncLoading(),
+      currentPage: 1,
+      hasMore: true,
+    );
+    try {
+      final result = await _repository.fetchUsers(
+        page: 1,
+        pageSize: _pageSize,
+        query: state.searchQuery,
+      );
+      state = state.copyWith(
+        users: AsyncData(result.items),
+        currentPage: 1,
+      );
+    } catch (e, st) {
+      state = state.copyWith(users: AsyncError(e, st));
+    }
+  }
 
-  Future<void> loadMore() async => throw UnimplementedError();
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) return;
+    final existingItems =
+        (state.users as AsyncData<List<AdminUser>>).value;
+    state = state.copyWith(isLoadingMore: true);
+    try {
+      final nextPage = state.currentPage + 1;
+      final result = await _repository.fetchUsers(
+        page: nextPage,
+        pageSize: _pageSize,
+        query: state.searchQuery,
+      );
+      state = state.copyWith(
+        users: AsyncData([...existingItems, ...result.items]),
+        currentPage: nextPage,
+        hasMore: result.items.length == _pageSize,
+        isLoadingMore: false,
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isLoadingMore: false,
+        sectionError: e.toString(),
+      );
+    }
+  }
 
-  Future<void> setSearchQuery(String query) async => throw UnimplementedError();
+  Future<void> setSearchQuery(String query) async {
+    state = state.copyWith(searchQuery: query, currentPage: 1);
+    await load();
+  }
 
-  Future<void> blockUser(String userId) async => throw UnimplementedError();
+  Future<void> blockUser(String userId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.blockUser(userId);
+      await load();
+    } catch (e) {
+      state = state.copyWith(sectionError: e.toString());
+    }
+  }
 
-  Future<void> unblockUser(String userId) async => throw UnimplementedError();
+  Future<void> unblockUser(String userId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.unblockUser(userId);
+      await load();
+    } catch (e) {
+      state = state.copyWith(sectionError: e.toString());
+    }
+  }
 
-  Future<void> deleteUser(String userId) async => throw UnimplementedError();
+  Future<void> deleteUser(String userId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.deleteUser(userId);
+      await load();
+    } catch (e) {
+      state = state.copyWith(sectionError: e.toString());
+    }
+  }
 
-  Future<void> assignRole(String userId, String role) async =>
-      throw UnimplementedError();
+  Future<void> assignRole(String userId, String role) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.assignRole(userId, role);
+      await load();
+    } catch (e) {
+      state = state.copyWith(sectionError: e.toString());
+    }
+  }
 }
