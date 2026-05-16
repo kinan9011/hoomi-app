@@ -14,7 +14,6 @@ class BomReportCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
 
     final state = ref.watch(bomReportControllerProvider);
     final notifier = ref.read(bomReportControllerProvider.notifier);

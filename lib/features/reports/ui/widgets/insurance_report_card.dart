@@ -82,7 +82,7 @@ class InsuranceReportCard extends ConsumerWidget {
               height: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
-            error: (_, __) => MultiSelectChipField(
+            error: (_, _e) => MultiSelectChipField(
               items: const [],
               selectedIds: state.selectedLocationIds,
               onToggle: notifier.toggleLocation,
@@ -122,7 +122,7 @@ class InsuranceReportCard extends ConsumerWidget {
               height: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
-            error: (_, __) => MultiSelectChipField(
+            error: (_, _e) => MultiSelectChipField(
               items: const [],
               selectedIds: state.selectedTagIds,
               onToggle: notifier.toggleTag,
