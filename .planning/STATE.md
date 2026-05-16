@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T20:35:00.000Z"
+last_updated: "2026-05-16T22:00:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 23
-  total_plans: 101
-  completed_plans: 98
-  percent: 75
+  completed_phases: 25
+  total_plans: 107
+  completed_plans: 104
+  percent: 81
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 24 — Settings: Roles, Notifiers, Shared Links
+**Current focus:** Phase 26 — Admin Panel: Shell, Users, Unblock Requests
 
 ## Completed Phase 13
 
@@ -178,9 +178,26 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **Plans:** 6/6 complete (23-01 data layer, 23-02/03 controllers, 23-04/05 UI screens, 23-06 routing+l10n)
 - **Key patterns:** ConsumerStatefulWidget with form for collection, ConsumerWidget + search filter for members, dialog-based invite creation with StatefulBuilder, GoRouter child routes under /settings, ICU l10n placeholders (memberRemoveTitle, inviteExpiresIn)
 
+## Completed Phase 24
+
+- **Status:** Execution complete (2026-05-16) — all 8 plans executed, 18/18 tests GREEN.
+- **Goal:** Add Roles, Notifiers, and Shared Links settings sub-screens under /settings/roles, /settings/notifiers, /settings/shares.
+- **Requirement Coverage:** ROL-01/02, NOT-01/02, SHR-01/02, RTE-02/03/04
+- **Plans:** 8/8 complete
+- **Key patterns:** Freezed models (GroupRole, RolePermissionCategory, GroupNotifier, GroupShare), StateNotifier controllers, Access Control section in SettingsScreen
+
+## Completed Phase 25
+
+- **Status:** Execution complete (2026-05-16) — all 6 plans executed, 21/21 tests GREEN, 12/12 must-haves verified.
+- **Goal:** Add Tools, Subscription management, and Trash sub-screens under /settings/tools, /settings/subscription, /settings/trash.
+- **Requirement Coverage:** TLS-01/02, SUB-01/02, TRS-01/02, RTE-05/06/07
+- **Plans:** 6/6 complete (25-01 data layer, 25-02 TDD controllers, 25-03/04/05 screens, 25-06 integration)
+- **Key patterns:** share_plus for export, file_picker for import, backup bottom sheet (module checkboxes), typed "DELETE" wipe confirmation, LinearProgressIndicator usage meters, SubscriptionController parallel load (Future.wait)
+- **SUMMARY files:** `25-01-SUMMARY.md` through `25-06-SUMMARY.md`
+
 ## Next Command
 
-`/gsd-execute-phase 25` (25-02 complete; resume at 25-03)
+`/gsd-autonomous --from 26`
 
 ## Preplanned Phase 03
 

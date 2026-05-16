@@ -684,6 +684,8 @@ Plans:
 
 **Depends on:** Phase 23
 
+**Status:** ✅ Complete (2026-05-16) — 8/8 plans, 18/18 tests GREEN
+
 ## Phase 25: Settings — Import/Export Tools and Subscription Management
 
 **Goal:** Add tools, backup, subscription management, and trash sub-screens to settings.
@@ -704,6 +706,8 @@ Plans:
 - Routes: `/settings/tools`, `/settings/subscription`, `/settings/trash`
 
 **Depends on:** Phases 24 and 9
+
+**Status:** ✅ Complete (2026-05-16) — 6/6 plans, 21/21 tests GREEN, 12/12 must-haves verified
 
 ---
 
