@@ -159,7 +159,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 25-02-PLAN.md — 6 tests GREEN, 0 analyze errors (2026-05-16T20:35Z).
+Completed 26-03-PLAN.md — AdminRepository 8 real Dio methods, _guard() pattern, 0 analyze errors, 8 RED tests (controllers still stub — correct for wave 2) (2026-05-17T00:35Z).
 
 Phase 25 Plan 02 executed 2026-05-16. TDD: ToolsController, SubscriptionController, TrashController implemented via RED-GREEN cycle. 6 mocktail unit tests all pass (TLS-01, TLS-02, SUB-01, SUB-02, TRS-01, TRS-02). 0 flutter analyze errors. Deviations: used mocktail (not mockito), importBackup takes File (not String), TrashItem.deletedAt is DateTime.
 
@@ -198,11 +198,11 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Completed Phase 26 (In Progress)
 
-- **Status:** Execution in progress — 1/6 plans complete.
+- **Status:** Execution in progress — 3/9 plans complete (26-00 RED baseline, 26-01 models, 26-02 l10n, 26-03 repository).
 - **Goal:** Admin panel shell, user management, and unblock request handling.
-- **Plans:** 1/6 complete (26-01 @freezed models done)
-- **SUMMARY files:** `26-01-SUMMARY.md`
-- **Key decisions:** All AdminUser/PaginatedUsers/UnblockRequest fields required; DateTime for createdAt via json_serializable default ISO 8601 parsing
+- **Plans:** 3/9 complete
+- **SUMMARY files:** `26-01-SUMMARY.md`, `26-03-SUMMARY.md`
+- **Key decisions:** All AdminUser/PaginatedUsers/UnblockRequest fields required; DateTime for createdAt via json_serializable default ISO 8601 parsing; denyUnblockRequest uses positional String reason (not optional named) to match controller+test contract
 
 ## Next Command
 
