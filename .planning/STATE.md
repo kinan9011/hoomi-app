@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T12:00:00.000Z"
+last_updated: "2026-05-16T08:10:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 13
+  completed_phases: 20
   total_plans: 101
-  completed_plans: 74
-  percent: 40
+  completed_plans: 79
+  percent: 65
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 20 — Analytics Screen
+**Current focus:** Phase 21 — Reports Screen
 
 ## Completed Phase 13
 
