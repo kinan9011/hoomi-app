@@ -1,6 +1,14 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../data/reports_repository.dart';
+
+// Sentinel used so copyWith(error: null) actually clears the error field.
+const Object _sentinel = Object();
 
 class BomReportState {
   const BomReportState({
@@ -13,11 +21,11 @@ class BomReportState {
 
   BomReportState copyWith({
     bool? isLoading,
-    Object? error,
+    Object? error = _sentinel,
   }) {
     return BomReportState(
       isLoading: isLoading ?? this.isLoading,
-      error: error ?? this.error,
+      error: identical(error, _sentinel) ? this.error : error,
     );
   }
 }
@@ -36,5 +44,21 @@ class BomReportController extends StateNotifier<BomReportState> {
 
   final ReportsRepository _repository;
 
-  Future<void> download() => throw UnimplementedError('stub');
+  Future<void> download() async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final bytes = await _repository.getBomCsv();
+      await _shareBytes(bytes, 'bill_of_materials.csv');
+      state = state.copyWith(isLoading: false);
+    } catch (error) {
+      state = state.copyWith(isLoading: false, error: error);
+    }
+  }
+
+  Future<void> _shareBytes(Uint8List bytes, String filename) async {
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/$filename');
+    await file.writeAsBytes(bytes);
+    await Share.shareXFiles([XFile(file.path)]);
+  }
 }
