@@ -1132,5 +1132,89 @@
   "securityDeleteAccountTitle": "حذف الحساب؟",
   "securityDeleteAccountConfirmLabel": "اكتب عنوان بريدك الإلكتروني للتأكيد:",
   "securityDeleteAccountConfirmHint": "your@email.com",
-  "securityDeleteAccountConfirm": "حذف الحساب"
+  "securityDeleteAccountConfirm": "حذف الحساب",
+
+  "settingsSectionCollection": "المجموعة",
+  "collectionSettingsTile": "المجموعة",
+  "collectionSettingsTitle": "إعدادات المجموعة",
+  "collectionNameLabel": "اسم المجموعة",
+  "collectionCurrencyLabel": "العملة",
+  "warrantyAlertDaysLabel": "أيام تنبيه الضمان",
+  "days": "أيام",
+  "collectionSaveButton": "حفظ المجموعة",
+  "collectionSaveSuccess": "تم حفظ إعدادات المجموعة.",
+  "membersTile": "الأعضاء",
+  "membersTitle": "الأعضاء",
+  "membersSearchHint": "ابحث عن الأعضاء...",
+  "membersEmpty": "لا يوجد أعضاء حتى الآن.",
+  "membersEmptyHint": "ادعُ شخصاً من شاشة الدعوات.",
+  "memberRemove": "إزالة العضو",
+  "memberRemoveTitle": "إزالة {name}؟",
+  "@memberRemoveTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "memberRemoveBody": "سيفقد هذا العضو الوصول إلى المجموعة.",
+  "memberRemoveConfirm": "إزالة العضو",
+  "memberRemoveCancel": "إلغاء",
+  "invitesTile": "الدعوات",
+  "invitesTitle": "الدعوات",
+  "invitesEmpty": "لا توجد دعوات نشطة.",
+  "inviteCreate": "إنشاء دعوة",
+  "inviteCreateTitle": "دعوة جديدة",
+  "inviteCreateDiscard": "إلغاء",
+  "inviteRole": "الدور (اختياري)",
+  "inviteLinkCopied": "تم نسخ رابط الدعوة.",
+  "inviteExpiresIn": "تنتهي خلال {days} أيام",
+  "@inviteExpiresIn": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "inviteExpired": "منتهية الصلاحية",
+  "settingsSectionAccessControl": "التحكم في الوصول",
+  "rolesTile": "الأدوار",
+  "rolesTitle": "الأدوار",
+  "rolesEmpty": "لا توجد أدوار مخصصة بعد.",
+  "rolesEmptyHint": "اضغط + لإنشاء دور مخصص.",
+  "roleCreate": "إنشاء",
+  "roleCreateTitle": "إنشاء دور",
+  "roleEditTitle": "تعديل الدور",
+  "roleSave": "حفظ",
+  "roleName": "اسم الدور",
+  "@roleName": {
+    "description": "Label for role name field"
+  },
+  "roleDescription": "الوصف",
+  "rolePermissions": "الصلاحيات",
+  "notifiersTile": "إشعارات الويب هوك",
+  "notifiersTitle": "إشعارات الويب هوك",
+  "notifiersEmpty": "لا توجد إشعارات ويب هوك بعد.",
+  "notifiersEmptyHint": "اضغط + لإضافة إشعار.",
+  "notifierCreate": "إضافة",
+  "notifierCreateTitle": "إشعار جديد",
+  "notifierEditTitle": "تعديل الإشعار",
+  "notifierSave": "حفظ",
+  "notifierName": "الاسم",
+  "notifierUrl": "رابط Shoutrrr",
+  "notifierUrlHint": "مثال: ntfy://topic",
+  "notifierIsActive": "نشط",
+  "notifierTestSuccess": "تم إرسال الإشعار التجريبي.",
+  "notifierTestFailed": "فشل الاختبار.",
+  "notifierDelete": "حذف",
+  "sharesTile": "الروابط المشتركة",
+  "sharesTitle": "الروابط المشتركة",
+  "sharesEmpty": "لا توجد روابط مشتركة بعد.",
+  "sharesEmptyHint": "اضغط + لإنشاء رابط مشترك.",
+  "shareCreate": "إنشاء",
+  "shareRevoke": "إلغاء",
+  "shareLinkCopied": "تم نسخ الرابط إلى الحافظة.",
+  "shareExpiresIn": "تنتهي خلال {days} أيام",
+  "@shareExpiresIn": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "shareExpired": "منتهية الصلاحية"
 }

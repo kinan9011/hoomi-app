@@ -1135,5 +1135,89 @@
   "securityDeleteAccountTitle": "Delete Account?",
   "securityDeleteAccountConfirmLabel": "Type your email address to confirm:",
   "securityDeleteAccountConfirmHint": "your@email.com",
-  "securityDeleteAccountConfirm": "Delete Account"
+  "securityDeleteAccountConfirm": "Delete Account",
+
+  "settingsSectionCollection": "Collection",
+  "collectionSettingsTile": "Collection",
+  "collectionSettingsTitle": "Collection Settings",
+  "collectionNameLabel": "Collection Name",
+  "collectionCurrencyLabel": "Currency",
+  "warrantyAlertDaysLabel": "Warranty Alert Days",
+  "days": "days",
+  "collectionSaveButton": "Save Collection",
+  "collectionSaveSuccess": "Collection settings saved.",
+  "membersTile": "Members",
+  "membersTitle": "Members",
+  "membersSearchHint": "Search members...",
+  "membersEmpty": "No members yet.",
+  "membersEmptyHint": "Invite someone using the Invitations screen.",
+  "memberRemove": "Remove Member",
+  "memberRemoveTitle": "Remove {name}?",
+  "@memberRemoveTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "memberRemoveBody": "This member will lose access to the collection.",
+  "memberRemoveConfirm": "Remove Member",
+  "memberRemoveCancel": "Discard",
+  "invitesTile": "Invitations",
+  "invitesTitle": "Invitations",
+  "invitesEmpty": "No active invitations.",
+  "inviteCreate": "Create Invitation",
+  "inviteCreateTitle": "New Invitation",
+  "inviteCreateDiscard": "Discard",
+  "inviteRole": "Role (optional)",
+  "inviteLinkCopied": "Invitation link copied.",
+  "inviteExpiresIn": "Expires in {days} days",
+  "@inviteExpiresIn": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "inviteExpired": "Expired",
+  "settingsSectionAccessControl": "Access Control",
+  "rolesTile": "Roles",
+  "rolesTitle": "Roles",
+  "rolesEmpty": "No custom roles yet.",
+  "rolesEmptyHint": "Tap + to create a custom role.",
+  "roleCreate": "Create",
+  "roleCreateTitle": "Create Role",
+  "roleEditTitle": "Edit Role",
+  "roleSave": "Save",
+  "roleName": "Role name",
+  "@roleName": {
+    "description": "Label for role name field"
+  },
+  "roleDescription": "Description",
+  "rolePermissions": "Permissions",
+  "notifiersTile": "Webhook Notifiers",
+  "notifiersTitle": "Webhook Notifiers",
+  "notifiersEmpty": "No webhook notifiers yet.",
+  "notifiersEmptyHint": "Tap + to add a notifier.",
+  "notifierCreate": "Add",
+  "notifierCreateTitle": "New Notifier",
+  "notifierEditTitle": "Edit Notifier",
+  "notifierSave": "Save",
+  "notifierName": "Name",
+  "notifierUrl": "Shoutrrr URL",
+  "notifierUrlHint": "e.g. ntfy://topic",
+  "notifierIsActive": "Active",
+  "notifierTestSuccess": "Test notification sent.",
+  "notifierTestFailed": "Test failed.",
+  "notifierDelete": "Delete",
+  "sharesTile": "Shared Links",
+  "sharesTitle": "Shared Links",
+  "sharesEmpty": "No share links yet.",
+  "sharesEmptyHint": "Tap + to create a share link.",
+  "shareCreate": "Create",
+  "shareRevoke": "Revoke",
+  "shareLinkCopied": "Link copied to clipboard.",
+  "shareExpiresIn": "Expires in {days} days",
+  "@shareExpiresIn": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "shareExpired": "Expired"
 }
