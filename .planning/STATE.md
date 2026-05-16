@@ -2,15 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
-status: executing
-stopped_at: Phase 19 planned — ready to execute
-last_updated: "2026-05-16T07:21:00.000Z"
+status: in_progress
+last_updated: "2026-05-16T06:34:00.000Z"
 progress:
   total_phases: 31
-  completed_phases: 11
-  total_plans: 98
-  completed_plans: 67
-  percent: 35
+  completed_phases: 12
+  total_plans: 101
+  completed_plans: 72
+  percent: 39
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -20,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 16 — Maintenance — CRUD and Global Screen
+**Current focus:** Phase 20 — Analytics Screen
 
 ## Completed Phase 13
 
@@ -75,7 +74,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 16 | Maintenance — CRUD and Global Screen | Completed | 100% |
 | 17 | Locations — Enhancements and Floor Plans | Completed | 100% |
 | 18 | Templates Screen | Completed | 100% |
-| 19 | Calendar Screen | Planned | 0% (3 plans ready) |
+| 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Pending | 0% |
 | 21 | Reports Screen | Pending | 0% |
 | 22 | Profile — Security and Account Management | Pending | 0% |
@@ -114,13 +113,24 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Plans:** 4/4 complete
 - **SUMMARY files:** `18-01-SUMMARY.md` through `18-04-SUMMARY.md`
 
+## Completed Phase 19
+
+- **Status:** Execution complete (2026-05-16) — all 3 plans executed, verified (9/9 must-haves, 4 UI items pending human UAT).
+- **Goal:** Add a calendar view showing maintenance events by date.
+- **Requirement Coverage:** CAL-01 through CAL-08
+- **Context:** `.planning/phases/19-calendar-screen/19-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/19-calendar-screen/19-UI-SPEC.md`
+- **Plans:** 3/3 complete
+- **SUMMARY files:** `19-01-SUMMARY.md` through `19-03-SUMMARY.md`
+- **Human UAT:** 4 UI interaction items deferred (visual rendering, day selection, month paging, card tap navigation)
+
 ## Last Session
 
-Phase 19 planned 2026-05-16. 3 plans created: 19-01 (CalendarRepository + CalendarController), 19-02 (CalendarScreen UI + event dots + day list), 19-03 (routing, navigation, 11 ARB keys, tests). All 8 CAL requirements verified. table_calendar ^3.1.3 dependency identified. Critical: /calendar must be added to _protectedPaths.
+Phase 19 executed and verified 2026-05-16. All 8 CAL requirements met. 12/12 tests passing. /calendar route auth-guarded, Calendar in pinned nav (5th position), 12 ARB keys (EN+AR). 4 stale worktrees cleaned. AppBar title uses hardcoded string instead of ARB key (non-blocking).
 
 ## Next Command
 
-`/gsd-execute-phase 19`
+`/gsd-autonomous --from 20`
 
 ## Preplanned Phase 03
 
@@ -143,7 +153,7 @@ Phase 19 planned 2026-05-16. 3 plans created: 19-01 (CalendarRepository + Calend
 
 ## Last Session
 
-- **Stopped at:** context exhaustion at 76% (2026-05-16)
+- **Stopped at:** context exhaustion at 75% (2026-05-16)
 - **Resume file:** None
 - **Completed:** 18-01 (data layer), 18-02 (TemplatesScreen + TemplateCard)
 
