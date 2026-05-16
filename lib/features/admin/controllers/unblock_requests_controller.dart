@@ -41,7 +41,7 @@ final unblockRequestsControllerProvider =
     StateNotifierProvider<UnblockRequestsController, UnblockRequestsState>(
       (ref) => UnblockRequestsController(
         repository: ref.read(adminRepositoryProvider),
-      ),
+      )..load(),
     );
 
 class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
@@ -51,11 +51,49 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
 
   final AdminRepository _repository;
 
-  Future<void> load() async => throw UnimplementedError();
+  Future<void> load() async {
+    state = state.copyWith(requests: const AsyncLoading());
+    try {
+      final data = await _repository.fetchUnblockRequests();
+      state = state.copyWith(requests: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(requests: AsyncError(error, stack));
+    }
+  }
 
-  Future<void> approveRequest(String requestId) async =>
-      throw UnimplementedError();
+  Future<void> approveRequest(String requestId) async {
+    state = state.copyWith(
+      actionRequestId: requestId,
+      clearSectionError: true,
+    );
+    try {
+      await _repository.approveUnblockRequest(requestId);
+      await load();
+    } catch (error) {
+      state = state.copyWith(
+        clearActionRequestId: true,
+        sectionError: error.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(clearActionRequestId: true);
+  }
 
-  Future<void> denyRequest(String requestId, String reason) async =>
-      throw UnimplementedError();
+  Future<void> denyRequest(String requestId, String reason) async {
+    state = state.copyWith(
+      actionRequestId: requestId,
+      clearSectionError: true,
+    );
+    try {
+      await _repository.denyUnblockRequest(requestId, reason);
+      await load();
+    } catch (error) {
+      state = state.copyWith(
+        clearActionRequestId: true,
+        sectionError: error.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(clearActionRequestId: true);
+  }
 }
