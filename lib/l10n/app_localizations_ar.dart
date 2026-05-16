@@ -3075,4 +3075,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trashRetry => 'إعادة المحاولة';
+
+  @override
+  String get adminDrawerLabel => 'الإدارة';
+
+  @override
+  String get adminPanelTitle => 'لوحة الإدارة';
+
+  @override
+  String get adminUsersTitle => 'المستخدمون';
+
+  @override
+  String get adminUnblockTitle => 'طلبات رفع الحظر';
+
+  @override
+  String get adminUsersSearch => 'ابحث عن مستخدمين...';
+
+  @override
+  String get adminUsersEmptyHeading => 'لا يوجد مستخدمون';
+
+  @override
+  String get adminUsersEmptyBody => 'جرّب كلمة بحث مختلفة.';
+
+  @override
+  String get adminUsersLoadError => 'فشل تحميل المستخدمين. اسحب للمحاولة مجدداً.';
+
+  @override
+  String get adminUnblockEmptyHeading => 'لا توجد طلبات معلّقة';
+
+  @override
+  String get adminUnblockEmptyBody => 'تمت معالجة جميع طلبات رفع الحظر.';
+
+  @override
+  String get adminUnblockLoadError => 'فشل تحميل الطلبات. اسحب للمحاولة مجدداً.';
+
+  @override
+  String get adminBlockUserTitle => 'حظر هذا المستخدم؟';
+
+  @override
+  String get adminBlockUserBody => 'سيفقد الوصول حتى يتم رفع الحظر.';
+
+  @override
+  String get adminDeleteUserTitle => 'حذف هذا المستخدم؟';
+
+  @override
+  String get adminDeleteUserBody => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get adminDenyTitle => 'رفض طلب رفع الحظر';
+
+  @override
+  String get adminAssignRoleTitle => 'تعيين دور';
+
+  @override
+  String get adminApprove => 'موافقة';
+
+  @override
+  String get adminDeny => 'رفض';
+
+  @override
+  String get adminBlock => 'حظر';
+
+  @override
+  String get adminUnblock => 'رفع الحظر';
+
+  @override
+  String get adminDelete => 'حذف';
+
+  @override
+  String get adminAssign => 'تعيين';
 }

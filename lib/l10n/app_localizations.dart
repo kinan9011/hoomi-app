@@ -5731,6 +5731,75 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get trashRetry;
+
+  /// No description provided for @adminDrawerLabel.
+  String get adminDrawerLabel;
+
+  /// No description provided for @adminPanelTitle.
+  String get adminPanelTitle;
+
+  /// No description provided for @adminUsersTitle.
+  String get adminUsersTitle;
+
+  /// No description provided for @adminUnblockTitle.
+  String get adminUnblockTitle;
+
+  /// No description provided for @adminUsersSearch.
+  String get adminUsersSearch;
+
+  /// No description provided for @adminUsersEmptyHeading.
+  String get adminUsersEmptyHeading;
+
+  /// No description provided for @adminUsersEmptyBody.
+  String get adminUsersEmptyBody;
+
+  /// No description provided for @adminUsersLoadError.
+  String get adminUsersLoadError;
+
+  /// No description provided for @adminUnblockEmptyHeading.
+  String get adminUnblockEmptyHeading;
+
+  /// No description provided for @adminUnblockEmptyBody.
+  String get adminUnblockEmptyBody;
+
+  /// No description provided for @adminUnblockLoadError.
+  String get adminUnblockLoadError;
+
+  /// No description provided for @adminBlockUserTitle.
+  String get adminBlockUserTitle;
+
+  /// No description provided for @adminBlockUserBody.
+  String get adminBlockUserBody;
+
+  /// No description provided for @adminDeleteUserTitle.
+  String get adminDeleteUserTitle;
+
+  /// No description provided for @adminDeleteUserBody.
+  String get adminDeleteUserBody;
+
+  /// No description provided for @adminDenyTitle.
+  String get adminDenyTitle;
+
+  /// No description provided for @adminAssignRoleTitle.
+  String get adminAssignRoleTitle;
+
+  /// No description provided for @adminApprove.
+  String get adminApprove;
+
+  /// No description provided for @adminDeny.
+  String get adminDeny;
+
+  /// No description provided for @adminBlock.
+  String get adminBlock;
+
+  /// No description provided for @adminUnblock.
+  String get adminUnblock;
+
+  /// No description provided for @adminDelete.
+  String get adminDelete;
+
+  /// No description provided for @adminAssign.
+  String get adminAssign;
 }
 
 class _AppLocalizationsDelegate

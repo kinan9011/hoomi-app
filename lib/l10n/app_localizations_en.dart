@@ -3075,4 +3075,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trashRetry => 'Retry';
+
+  @override
+  String get adminDrawerLabel => 'Admin';
+
+  @override
+  String get adminPanelTitle => 'Admin Panel';
+
+  @override
+  String get adminUsersTitle => 'Users';
+
+  @override
+  String get adminUnblockTitle => 'Unblock Requests';
+
+  @override
+  String get adminUsersSearch => 'Search users...';
+
+  @override
+  String get adminUsersEmptyHeading => 'No users found';
+
+  @override
+  String get adminUsersEmptyBody => 'Try a different search term.';
+
+  @override
+  String get adminUsersLoadError => 'Failed to load users. Pull to retry.';
+
+  @override
+  String get adminUnblockEmptyHeading => 'No pending requests';
+
+  @override
+  String get adminUnblockEmptyBody => 'All unblock requests have been handled.';
+
+  @override
+  String get adminUnblockLoadError => 'Failed to load requests. Pull to retry.';
+
+  @override
+  String get adminBlockUserTitle => 'Block this user?';
+
+  @override
+  String get adminBlockUserBody => 'They will lose access until unblocked.';
+
+  @override
+  String get adminDeleteUserTitle => 'Delete this user?';
+
+  @override
+  String get adminDeleteUserBody => 'This action cannot be undone.';
+
+  @override
+  String get adminDenyTitle => 'Deny unblock request';
+
+  @override
+  String get adminAssignRoleTitle => 'Assign role';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminDeny => 'Deny';
+
+  @override
+  String get adminBlock => 'Block';
+
+  @override
+  String get adminUnblock => 'Unblock';
+
+  @override
+  String get adminDelete => 'Delete';
+
+  @override
+  String get adminAssign => 'Assign';
 }
