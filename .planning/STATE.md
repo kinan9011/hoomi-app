@@ -8,8 +8,8 @@ progress:
   total_phases: 31
   completed_phases: 21
   total_plans: 101
-  completed_plans: 85
-  percent: 68
+  completed_plans: 86
+  percent: 69
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -77,7 +77,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 19 | Calendar Screen | Completed | 100% |
 | 20 | Analytics Screen | Completed | 100% |
 | 21 | Reports Screen | Completed | 100% |
-| 22 | Profile — Security and Account Management | In Progress | 25% (1/4 plans) |
+| 22 | Profile — Security and Account Management | In Progress | 75% (3/4 plans) |
 | 23 | Settings — Collection, Members, Invites | Pending | 0% |
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
@@ -151,9 +151,13 @@ Phase 21 executed and verified 2026-05-16. All 17 RPT tests passing (RPT-01..05 
 
 Phase 22 Plan 01 executed 2026-05-16. Security data layer: 4 freezed models (TotpSetupResponse, TwoFactorStatus, AuthLink, WebAuthnCredential) + SecurityRepository with 9 endpoint methods. build_runner clean, 0 flutter analyze errors.
 
+Phase 22 Plan 02 executed 2026-05-16. SecurityController StateNotifier with TotpStep enum, SecurityState (7 fields), 9 async action methods, 8 passing mocktail unit tests (SEC-01..SEC-08).
+
+Phase 22 Plan 03 executed 2026-05-16. SecurityScreen + 4 section widgets (TotpSection, WebAuthnSection, AuthLinksSection, DangerZone). QrImageView + Pinput TOTP flow, unlink confirm dialog, email-typed delete confirmation. 35 EN+AR l10n keys. 0 analyze errors.
+
 ## Next Command
 
-`/gsd-execute-phase 22 --plan 02`
+`/gsd-execute-phase 22 --plan 04`
 
 ## Preplanned Phase 03
 

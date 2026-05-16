@@ -630,13 +630,13 @@ Plans:
 **Plans:** 4 plans
 
 **Wave 1** (foundational data layer)
-- [ ] 22-01-PLAN.md — security_models.dart (4 freezed models) + security_repository.dart (9 endpoints)
+- [x] 22-01-PLAN.md — security_models.dart (4 freezed models) + security_repository.dart (9 endpoints)
 
 **Wave 2** (blocked on Wave 1)
-- [ ] 22-02-PLAN.md — security_controller.dart (SecurityState + TotpStep + SecurityController) + 8 passing unit tests
+- [x] 22-02-PLAN.md — security_controller.dart (SecurityState + TotpStep + SecurityController) + 8 passing unit tests
 
 **Wave 3** (blocked on Wave 2)
-- [ ] 22-03-PLAN.md — SecurityScreen + 4 section widgets (TOTP, WebAuthn, AuthLinks, DangerZone)
+- [x] 22-03-PLAN.md — SecurityScreen + 4 section widgets (TOTP, WebAuthn, AuthLinks, DangerZone)
 
 **Wave 4** (blocked on Wave 3)
 - [ ] 22-04-PLAN.md — ProfileScreen Security tile + GoRoute child + ~38 ARB keys + human verification
