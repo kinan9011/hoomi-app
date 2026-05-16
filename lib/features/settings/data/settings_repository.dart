@@ -142,6 +142,146 @@ class SettingsRepository {
     );
   }
 
+  // --- Roles ---
+
+  /// Fetches all custom roles from GET /api/v1/roles.
+  Future<List<GroupRole>> fetchRoles() async {
+    final r = await _guard(() => _dio.get<dynamic>('/api/v1/roles'));
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(GroupRole.fromJson).toList();
+  }
+
+  /// Fetches permission categories from GET /api/v1/permissions.
+  Future<List<RolePermissionCategory>> fetchPermissions() async {
+    final r = await _guard(() => _dio.get<dynamic>('/api/v1/permissions'));
+    final list = r.data as List;
+    return list
+        .cast<Map<String, dynamic>>()
+        .map(RolePermissionCategory.fromJson)
+        .toList();
+  }
+
+  /// Creates a custom role via POST /api/v1/roles.
+  Future<GroupRole> createRole(
+    String name,
+    String description,
+    List<String> permissions,
+  ) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/roles',
+        data: {'name': name, 'description': description, 'permissions': permissions},
+      ),
+    );
+    return GroupRole.fromJson(r.data ?? {});
+  }
+
+  /// Updates a role via PUT /api/v1/roles/{id} (204 No Content).
+  Future<void> updateRole(
+    String id,
+    String name,
+    String description,
+    List<String> permissions,
+  ) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/roles/$id',
+        data: {'name': name, 'description': description, 'permissions': permissions},
+      ),
+    );
+  }
+
+  /// Deletes a role via DELETE /api/v1/roles/{id} (204 No Content).
+  Future<void> deleteRole(String id) async {
+    await _guard(() => _dio.delete<void>('/api/v1/roles/$id'));
+  }
+
+  // --- Notifiers ---
+
+  /// Fetches all notifiers from GET /api/v1/notifiers.
+  Future<List<GroupNotifier>> fetchNotifiers() async {
+    final r = await _guard(() => _dio.get<dynamic>('/api/v1/notifiers'));
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(GroupNotifier.fromJson)
+        .toList();
+  }
+
+  /// Creates a notifier via POST /api/v1/notifiers.
+  Future<GroupNotifier> createNotifier(
+    String name,
+    String url,
+    bool isActive,
+  ) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/notifiers',
+        data: {'name': name, 'url': url, 'isActive': isActive},
+      ),
+    );
+    return GroupNotifier.fromJson(r.data ?? {});
+  }
+
+  /// Updates a notifier via PUT /api/v1/notifiers/{id} (204 No Content).
+  /// [url] is optional — only sent when non-null.
+  Future<void> updateNotifier(
+    String id, {
+    required String name,
+    String? url,
+    required bool isActive,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/notifiers/$id',
+        data: {'name': name, 'url': url, 'isActive': isActive},
+      ),
+    );
+  }
+
+  /// Deletes a notifier via DELETE /api/v1/notifiers/{id} (204 No Content).
+  Future<void> deleteNotifier(String id) async {
+    await _guard(() => _dio.delete<void>('/api/v1/notifiers/$id'));
+  }
+
+  /// Sends a test notification via POST /api/v1/notifiers/test.
+  Future<void> testNotifier(String id) async {
+    await _guard(
+      () => _dio.post<void>('/api/v1/notifiers/test', data: {'id': id}),
+    );
+  }
+
+  // --- Shares ---
+
+  /// Fetches all share links from GET /api/v1/shares.
+  Future<List<GroupShare>> fetchShares() async {
+    final r = await _guard(() => _dio.get<dynamic>('/api/v1/shares'));
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(GroupShare.fromJson)
+        .toList();
+  }
+
+  /// Creates a share link via POST /api/v1/shares (open share, no filters).
+  Future<GroupShare> createShare() async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>('/api/v1/shares', data: {}),
+    );
+    return GroupShare.fromJson(r.data ?? {});
+  }
+
+  /// Deletes a share link via DELETE /api/v1/shares/{id} (204 No Content).
+  Future<void> deleteShare(String id) async {
+    await _guard(() => _dio.delete<void>('/api/v1/shares/$id'));
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
