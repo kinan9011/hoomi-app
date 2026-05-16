@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-last_updated: "2026-05-16T19:30:00.000Z"
+last_updated: "2026-05-16T20:35:00.000Z"
 progress:
   total_phases: 31
   completed_phases: 23
   total_plans: 101
-  completed_plans: 97
-  percent: 74
+  completed_plans: 98
+  percent: 75
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -158,7 +158,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Phase 21 executed and verified 2026-05-16. All 17 RPT tests passing (RPT-01..05 covered). ReportsScreen with 3 cards (Insurance PDF, Label Sheet PNG, BOM CSV), /reports GoRoute, module drawer entry, 28 ARB keys, OOM cap at 100 labels.
+Completed 25-02-PLAN.md — 6 tests GREEN, 0 analyze errors (2026-05-16T20:35Z).
+
+Phase 25 Plan 02 executed 2026-05-16. TDD: ToolsController, SubscriptionController, TrashController implemented via RED-GREEN cycle. 6 mocktail unit tests all pass (TLS-01, TLS-02, SUB-01, SUB-02, TRS-01, TRS-02). 0 flutter analyze errors. Deviations: used mocktail (not mockito), importBackup takes File (not String), TrashItem.deletedAt is DateTime.
 
 Phase 22 Plan 01 executed 2026-05-16. Security data layer: 4 freezed models (TotpSetupResponse, TwoFactorStatus, AuthLink, WebAuthnCredential) + SecurityRepository with 9 endpoint methods. build_runner clean, 0 flutter analyze errors.
 
@@ -178,7 +180,7 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Next Command
 
-`/gsd-execute-phase 24`
+`/gsd-execute-phase 25` (25-02 complete; resume at 25-03)
 
 ## Preplanned Phase 03
 
