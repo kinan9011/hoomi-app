@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -112,74 +114,77 @@ class ItemFormScreen extends ConsumerWidget {
       },
     );
 
-    return Scaffold(
+    Future<void> doSave() async {
+      await controller.save();
+      if (!context.mounted) return;
+
+      final postState = ref.read(itemFormControllerProvider(args));
+
+      // 409 conflict snackbar
+      if (postState.conflictItemId != null) {
+        ScaffoldMessenger.of(context).clearSnackBars();
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(l10n.itemForm409Conflict),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: l10n.itemForm409ViewItem,
+            onPressed: () {
+              if (context.mounted) {
+                context.go(AppRoutes.itemDetail(postState.conflictItemId!));
+              }
+            },
+          ),
+        ));
+        return;
+      }
+
+      // Generic failure snackbar
+      if (postState.status == ItemFormStatus.failure &&
+          postState.savedItemId == null) {
+        ScaffoldMessenger.of(context).clearSnackBars();
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(l10n.itemFormSaveError),
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: l10n.itemFormSaveRetry,
+            onPressed: () async {
+              if (context.mounted) {
+                await ref
+                    .read(itemFormControllerProvider(args).notifier)
+                    .save();
+              }
+            },
+          ),
+        ));
+        return;
+      }
+
+      final savedItemId = postState.savedItemId;
+      if (savedItemId == null) return;
+
+      await ref
+          .read(itemsControllerProvider.notifier)
+          .refreshAfterItemMutation();
+      await ref.read(dashboardControllerProvider.notifier).refresh();
+      await ref.read(taxonomyControllerProvider.notifier).refresh();
+      if (context.mounted) {
+        context.go(AppRoutes.itemDetail(savedItemId));
+      }
+    }
+
+    final isDesktop = !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.macOS ||
+            defaultTargetPlatform == TargetPlatform.linux ||
+            defaultTargetPlatform == TargetPlatform.windows);
+
+    final scaffold = Scaffold(
       appBar: AppBar(
         title: Text(title),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: HoomiSpacing.md),
             child: FilledButton(
-              onPressed: isSubmitting
-                  ? null
-                  : () async {
-                      await controller.save();
-                      if (!context.mounted) return;
-
-                      final postState = ref.read(itemFormControllerProvider(args));
-
-                      // 409 conflict snackbar
-                      if (postState.conflictItemId != null) {
-                        ScaffoldMessenger.of(context).clearSnackBars();
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text(l10n.itemForm409Conflict),
-                          duration: const Duration(seconds: 6),
-                          action: SnackBarAction(
-                            label: l10n.itemForm409ViewItem,
-                            onPressed: () {
-                              if (context.mounted) {
-                                context.go(AppRoutes.itemDetail(postState.conflictItemId!));
-                              }
-                            },
-                          ),
-                        ));
-                        return;
-                      }
-
-                      // Generic failure snackbar
-                      if (postState.status == ItemFormStatus.failure &&
-                          postState.savedItemId == null) {
-                        ScaffoldMessenger.of(context).clearSnackBars();
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text(l10n.itemFormSaveError),
-                          duration: const Duration(seconds: 6),
-                          action: SnackBarAction(
-                            label: l10n.itemFormSaveRetry,
-                            onPressed: () async {
-                              if (context.mounted) {
-                                await ref.read(itemFormControllerProvider(args).notifier).save();
-                              }
-                            },
-                          ),
-                        ));
-                        return;
-                      }
-
-                      final savedItemId = postState.savedItemId;
-                      if (savedItemId == null) return;
-
-                      await ref
-                          .read(itemsControllerProvider.notifier)
-                          .refreshAfterItemMutation();
-                      await ref
-                          .read(dashboardControllerProvider.notifier)
-                          .refresh();
-                      await ref
-                          .read(taxonomyControllerProvider.notifier)
-                          .refresh();
-                      if (context.mounted) {
-                        context.go(AppRoutes.itemDetail(savedItemId));
-                      }
-                    },
+              onPressed: isSubmitting ? null : doSave,
               child: Text(primaryAction),
             ),
           ),
@@ -364,5 +369,36 @@ class ItemFormScreen extends ConsumerWidget {
         ),
       ),
     );
+
+    if (!isDesktop) return scaffold;
+
+    return Shortcuts(
+      shortcuts: {
+        LogicalKeySet(
+          defaultTargetPlatform == TargetPlatform.macOS
+              ? LogicalKeyboardKey.meta
+              : LogicalKeyboardKey.control,
+          LogicalKeyboardKey.keyS,
+        ): const _SaveFormIntent(),
+      },
+      child: Actions(
+        actions: {
+          _SaveFormIntent: CallbackAction<_SaveFormIntent>(
+            onInvoke: (_) {
+              if (!isSubmitting) doSave();
+              return null;
+            },
+          ),
+        },
+        child: Focus(
+          autofocus: true,
+          child: scaffold,
+        ),
+      ),
+    );
   }
+}
+
+class _SaveFormIntent extends Intent {
+  const _SaveFormIntent();
 }
