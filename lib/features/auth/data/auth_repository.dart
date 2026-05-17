@@ -74,14 +74,42 @@ class AuthRepository {
     await _guard(() => _dio.post<void>('/api/v1/users/logout'));
   }
 
-  Future<List<dynamic>> fetchOidcProviders() =>
-      throw UnimplementedError('fetchOidcProviders');
+  Future<List<OidcProvider>> fetchOidcProviders() async {
+    try {
+      final r = await _guard(
+        () => _dio.get<dynamic>('/api/v1/auth/providers'),
+      );
+      final data = r.data;
+      final List<dynamic> items = data is List
+          ? data
+          : ((data as Map<String, dynamic>)['items'] as List?) ?? [];
+      return items
+          .cast<Map<String, dynamic>>()
+          .map(OidcProvider.fromJson)
+          .toList();
+    } catch (_) {
+      // Public endpoint; never block login form on provider fetch failure
+      return [];
+    }
+  }
 
-  Future<void> forgotPassword(String email) =>
-      throw UnimplementedError('forgotPassword');
+  Future<void> forgotPassword(String email) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/users/forgot-password',
+        data: {'email': email},
+      ),
+    );
+  }
 
-  Future<void> submitUnblockRequest(String reason) =>
-      throw UnimplementedError('submitUnblockRequest');
+  Future<void> submitUnblockRequest(String reason) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/users/self/unblock-request',
+        data: {'reason': reason},
+      ),
+    );
+  }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
