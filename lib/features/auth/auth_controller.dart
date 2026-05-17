@@ -13,6 +13,7 @@ enum AuthStatus {
   twoFactorRequired,
   authenticated,
   failure,
+  blocked,
 }
 
 class AuthState {

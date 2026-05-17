@@ -74,6 +74,15 @@ class AuthRepository {
     await _guard(() => _dio.post<void>('/api/v1/users/logout'));
   }
 
+  Future<List<dynamic>> fetchOidcProviders() =>
+      throw UnimplementedError('fetchOidcProviders');
+
+  Future<void> forgotPassword(String email) =>
+      throw UnimplementedError('forgotPassword');
+
+  Future<void> submitUnblockRequest(String reason) =>
+      throw UnimplementedError('submitUnblockRequest');
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
