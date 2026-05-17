@@ -3238,4 +3238,140 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminDeleteLogo => 'حذف الشعار';
+
+  @override
+  String get adminLandingPageTitle => 'الصفحة الرئيسية';
+
+  @override
+  String get adminLandingPageHtmlLabel => 'محتوى HTML';
+
+  @override
+  String get adminLandingPageHtmlHelper =>
+      'أدخل كود HTML للصفحة الرئيسية العامة. يمكن معاينتها على الواجهة الأمامية.';
+
+  @override
+  String get adminLandingPageLoadError =>
+      'فشل تحميل الصفحة الرئيسية. اسحب للمحاولة مجدداً.';
+
+  @override
+  String get adminUnsavedTitle => 'تغييرات غير محفوظة';
+
+  @override
+  String get adminUnsavedBody =>
+      'لديك تغييرات غير محفوظة. هل تريد المغادرة دون حفظ؟';
+
+  @override
+  String get adminDiscard => 'تجاهل';
+
+  @override
+  String get adminAuthTitle => 'موفرو المصادقة';
+
+  @override
+  String get adminAuthAddProvider => 'إضافة موفر';
+
+  @override
+  String get adminAuthEditProvider => 'تعديل الموفر';
+
+  @override
+  String get adminAuthEnabled => 'مفعّل';
+
+  @override
+  String get adminAuthEmptyHeading => 'لا يوجد موفرو مصادقة';
+
+  @override
+  String get adminAuthEmptyBody => 'أضف موفر OIDC لتفعيل تسجيل الدخول الموحد.';
+
+  @override
+  String get adminAuthLoadError => 'فشل تحميل موفري المصادقة.';
+
+  @override
+  String get adminAuthDeleteTitle => 'حذف الموفر؟';
+
+  @override
+  String get adminAuthDeleteBody =>
+      'سيؤدي هذا إلى إزالة موفر OIDC. لن يتمكن المستخدمون الذين سجلوا دخولهم عبر هذا الموفر من تسجيل الدخول.';
+
+  @override
+  String get adminAiTitle => 'الذكاء الاصطناعي / MCP';
+
+  @override
+  String get adminAiLoadError => 'فشل تحميل إعدادات الذكاء الاصطناعي.';
+
+  @override
+  String get adminBackupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get adminBackupFilesTab => 'الملفات';
+
+  @override
+  String get adminBackupSchedulesTab => 'الجداول الزمنية';
+
+  @override
+  String get adminBackupExport => 'تصدير نسخة احتياطية';
+
+  @override
+  String get adminBackupImport => 'استيراد نسخة احتياطية';
+
+  @override
+  String get adminBackupExporting => 'جاري التصدير…';
+
+  @override
+  String get adminBackupDownload => 'تنزيل';
+
+  @override
+  String get adminBackupImportTitle => 'استيراد نسخة احتياطية';
+
+  @override
+  String get adminBackupImportBody =>
+      'حدد ملف النسخة الاحتياطية واختر استراتيجية الاستعادة.';
+
+  @override
+  String get adminBackupSelectFile => 'اختر ملفاً…';
+
+  @override
+  String get adminBackupStrategy => 'استراتيجية الاستعادة';
+
+  @override
+  String get adminBackupStartImport => 'بدء الاستيراد';
+
+  @override
+  String get adminBackupEmptyHeading => 'لا توجد نسخ احتياطية بعد';
+
+  @override
+  String get adminBackupEmptyBody => 'قم بتصدير نسخة احتياطية لإنشاء أول لقطة.';
+
+  @override
+  String get adminBackupDeleteTitle => 'حذف النسخة الاحتياطية؟';
+
+  @override
+  String get adminBackupDeleteBody =>
+      'سيتم حذف ملف النسخة الاحتياطية هذا نهائياً.';
+
+  @override
+  String get adminBackupAddSchedule => 'إضافة جدول';
+
+  @override
+  String get adminBackupEditSchedule => 'تعديل الجدول';
+
+  @override
+  String get adminBackupDeleteScheduleTitle => 'حذف الجدول؟';
+
+  @override
+  String get adminBackupDeleteScheduleBody =>
+      'سيتم إزالة هذه النسخة الاحتياطية المجدولة.';
+
+  @override
+  String get adminModulesTitle => 'الوحدات';
+
+  @override
+  String get adminModulesEmptyHeading => 'لا توجد وحدات';
+
+  @override
+  String get adminModulesEmptyBody => 'لا توجد وحدات قابلة للتكوين.';
+
+  @override
+  String get adminModulesLoadError => 'فشل تحميل الوحدات.';
+
+  @override
+  String get adminSave => 'حفظ';
 }

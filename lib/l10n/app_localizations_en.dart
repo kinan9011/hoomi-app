@@ -3236,4 +3236,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminDeleteLogo => 'Delete logo';
+
+  @override
+  String get adminLandingPageTitle => 'Landing Page';
+
+  @override
+  String get adminLandingPageHtmlLabel => 'HTML Content';
+
+  @override
+  String get adminLandingPageHtmlHelper =>
+      'Enter HTML for the public landing page. Preview on the web frontend.';
+
+  @override
+  String get adminLandingPageLoadError =>
+      'Failed to load landing page. Pull to retry.';
+
+  @override
+  String get adminUnsavedTitle => 'Unsaved changes';
+
+  @override
+  String get adminUnsavedBody =>
+      'You have unsaved changes. Leave without saving?';
+
+  @override
+  String get adminDiscard => 'Discard';
+
+  @override
+  String get adminAuthTitle => 'Auth Providers';
+
+  @override
+  String get adminAuthAddProvider => 'Add Provider';
+
+  @override
+  String get adminAuthEditProvider => 'Edit Provider';
+
+  @override
+  String get adminAuthEnabled => 'Enabled';
+
+  @override
+  String get adminAuthEmptyHeading => 'No auth providers';
+
+  @override
+  String get adminAuthEmptyBody => 'Add an OIDC provider to enable SSO login.';
+
+  @override
+  String get adminAuthLoadError => 'Failed to load auth providers.';
+
+  @override
+  String get adminAuthDeleteTitle => 'Delete provider?';
+
+  @override
+  String get adminAuthDeleteBody =>
+      'This will remove the OIDC provider. Users who signed in via this provider will not be able to log in.';
+
+  @override
+  String get adminAiTitle => 'AI / MCP';
+
+  @override
+  String get adminAiLoadError => 'Failed to load AI config.';
+
+  @override
+  String get adminBackupTitle => 'Backup';
+
+  @override
+  String get adminBackupFilesTab => 'Files';
+
+  @override
+  String get adminBackupSchedulesTab => 'Schedules';
+
+  @override
+  String get adminBackupExport => 'Export Backup';
+
+  @override
+  String get adminBackupImport => 'Import Backup';
+
+  @override
+  String get adminBackupExporting => 'Exporting…';
+
+  @override
+  String get adminBackupDownload => 'Download';
+
+  @override
+  String get adminBackupImportTitle => 'Import Backup';
+
+  @override
+  String get adminBackupImportBody =>
+      'Select a backup file and choose a restore strategy.';
+
+  @override
+  String get adminBackupSelectFile => 'Select file…';
+
+  @override
+  String get adminBackupStrategy => 'Restore strategy';
+
+  @override
+  String get adminBackupStartImport => 'Start Import';
+
+  @override
+  String get adminBackupEmptyHeading => 'No backups yet';
+
+  @override
+  String get adminBackupEmptyBody =>
+      'Export a backup to create your first snapshot.';
+
+  @override
+  String get adminBackupDeleteTitle => 'Delete backup?';
+
+  @override
+  String get adminBackupDeleteBody =>
+      'This backup file will be permanently deleted.';
+
+  @override
+  String get adminBackupAddSchedule => 'Add Schedule';
+
+  @override
+  String get adminBackupEditSchedule => 'Edit Schedule';
+
+  @override
+  String get adminBackupDeleteScheduleTitle => 'Delete schedule?';
+
+  @override
+  String get adminBackupDeleteScheduleBody =>
+      'This scheduled backup will be removed.';
+
+  @override
+  String get adminModulesTitle => 'Modules';
+
+  @override
+  String get adminModulesEmptyHeading => 'No modules';
+
+  @override
+  String get adminModulesEmptyBody => 'No configurable modules are available.';
+
+  @override
+  String get adminModulesLoadError => 'Failed to load modules.';
+
+  @override
+  String get adminSave => 'Save';
 }

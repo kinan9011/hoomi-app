@@ -6049,6 +6049,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete logo'**
   String get adminDeleteLogo;
+
+  /// No description provided for @adminLandingPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Landing Page'**
+  String get adminLandingPageTitle;
+
+  /// No description provided for @adminLandingPageHtmlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'HTML Content'**
+  String get adminLandingPageHtmlLabel;
+
+  /// No description provided for @adminLandingPageHtmlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter HTML for the public landing page. Preview on the web frontend.'**
+  String get adminLandingPageHtmlHelper;
+
+  /// No description provided for @adminLandingPageLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load landing page. Pull to retry.'**
+  String get adminLandingPageLoadError;
+
+  /// No description provided for @adminUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get adminUnsavedTitle;
+
+  /// No description provided for @adminUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. Leave without saving?'**
+  String get adminUnsavedBody;
+
+  /// No description provided for @adminDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get adminDiscard;
+
+  /// No description provided for @adminAuthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth Providers'**
+  String get adminAuthTitle;
+
+  /// No description provided for @adminAuthAddProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Provider'**
+  String get adminAuthAddProvider;
+
+  /// No description provided for @adminAuthEditProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Provider'**
+  String get adminAuthEditProvider;
+
+  /// No description provided for @adminAuthEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get adminAuthEnabled;
+
+  /// No description provided for @adminAuthEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No auth providers'**
+  String get adminAuthEmptyHeading;
+
+  /// No description provided for @adminAuthEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an OIDC provider to enable SSO login.'**
+  String get adminAuthEmptyBody;
+
+  /// No description provided for @adminAuthLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load auth providers.'**
+  String get adminAuthLoadError;
+
+  /// No description provided for @adminAuthDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete provider?'**
+  String get adminAuthDeleteTitle;
+
+  /// No description provided for @adminAuthDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove the OIDC provider. Users who signed in via this provider will not be able to log in.'**
+  String get adminAuthDeleteBody;
+
+  /// No description provided for @adminAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI / MCP'**
+  String get adminAiTitle;
+
+  /// No description provided for @adminAiLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load AI config.'**
+  String get adminAiLoadError;
+
+  /// No description provided for @adminBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get adminBackupTitle;
+
+  /// No description provided for @adminBackupFilesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get adminBackupFilesTab;
+
+  /// No description provided for @adminBackupSchedulesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get adminBackupSchedulesTab;
+
+  /// No description provided for @adminBackupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Backup'**
+  String get adminBackupExport;
+
+  /// No description provided for @adminBackupImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Backup'**
+  String get adminBackupImport;
+
+  /// No description provided for @adminBackupExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting…'**
+  String get adminBackupExporting;
+
+  /// No description provided for @adminBackupDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get adminBackupDownload;
+
+  /// No description provided for @adminBackupImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Backup'**
+  String get adminBackupImportTitle;
+
+  /// No description provided for @adminBackupImportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a backup file and choose a restore strategy.'**
+  String get adminBackupImportBody;
+
+  /// No description provided for @adminBackupSelectFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Select file…'**
+  String get adminBackupSelectFile;
+
+  /// No description provided for @adminBackupStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore strategy'**
+  String get adminBackupStrategy;
+
+  /// No description provided for @adminBackupStartImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Import'**
+  String get adminBackupStartImport;
+
+  /// No description provided for @adminBackupEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet'**
+  String get adminBackupEmptyHeading;
+
+  /// No description provided for @adminBackupEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Export a backup to create your first snapshot.'**
+  String get adminBackupEmptyBody;
+
+  /// No description provided for @adminBackupDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete backup?'**
+  String get adminBackupDeleteTitle;
+
+  /// No description provided for @adminBackupDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file will be permanently deleted.'**
+  String get adminBackupDeleteBody;
+
+  /// No description provided for @adminBackupAddSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Schedule'**
+  String get adminBackupAddSchedule;
+
+  /// No description provided for @adminBackupEditSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Schedule'**
+  String get adminBackupEditSchedule;
+
+  /// No description provided for @adminBackupDeleteScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete schedule?'**
+  String get adminBackupDeleteScheduleTitle;
+
+  /// No description provided for @adminBackupDeleteScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This scheduled backup will be removed.'**
+  String get adminBackupDeleteScheduleBody;
+
+  /// No description provided for @adminModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules'**
+  String get adminModulesTitle;
+
+  /// No description provided for @adminModulesEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No modules'**
+  String get adminModulesEmptyHeading;
+
+  /// No description provided for @adminModulesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No configurable modules are available.'**
+  String get adminModulesEmptyBody;
+
+  /// No description provided for @adminModulesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load modules.'**
+  String get adminModulesLoadError;
+
+  /// No description provided for @adminSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get adminSave;
 }
 
 class _AppLocalizationsDelegate
