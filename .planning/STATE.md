@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-04-PLAN.md — LandingPageController + AiConfigController implemented, CTR28-01 GREEN (2026-05-17)
-last_updated: "2026-05-17T06:21:00Z"
+stopped_at: Completed 28-05-PLAN.md — AuthProvidersController + ModulesController implemented, CTR28-02 and CTR28-04 GREEN (2026-05-17)
+last_updated: "2026-05-17T07:00:00Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 107
+  completed_plans: 108
   percent: 55
 ---
 
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-02-PLAN.md — Admin l10n keys Wave 1. 2/2 tasks complete. 43 new admin* l10n keys added to app_en.arb and app_ar.arb for Landing Page, Auth Providers, AI/MCP, Backup, and Modules screens. flutter gen-l10n exit 0. No duplicates. (2026-05-17)
+Completed 28-05-PLAN.md — AuthProvidersController + ModulesController. 2/2 tasks complete. AuthProvidersController (load, createProvider, updateProvider, deleteProvider with isSubmitting/deletingId guards), ModulesController (load, toggleModule with actionId guard). CTR28-02 and CTR28-04 GREEN. 0 flutter analyze errors. Deviation: CTR28-04 test updated from RED-phase stub assertion to GREEN behavior verification. (2026-05-17)
+
+Previously: Completed 28-02-PLAN.md — Admin l10n keys Wave 1. 2/2 tasks complete. 43 new admin* l10n keys added to app_en.arb and app_ar.arb for Landing Page, Auth Providers, AI/MCP, Backup, and Modules screens. flutter gen-l10n exit 0. No duplicates. (2026-05-17)
 
 Previously: Completed 28-01-PLAN.md — @freezed models Wave 1. 2/2 tasks complete. 10 stub Dart classes replaced with @freezed classes. build_runner regenerated admin_models.freezed.dart + admin_models.g.dart. 0 analyze errors. RED tests still fail at runtime (2026-05-17).
 
