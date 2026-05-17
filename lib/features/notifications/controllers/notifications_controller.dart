@@ -50,9 +50,11 @@ class NotificationsState {
 }
 
 final notificationsControllerProvider =
-    StateNotifierProvider<NotificationsController, NotificationsState>(
-      (ref) => throw UnimplementedError(),
-    );
+    StateNotifierProvider<NotificationsController, NotificationsState>((ref) {
+  return NotificationsController(
+    repository: ref.read(notificationsRepositoryProvider),
+  )..load();
+});
 
 class NotificationsController extends StateNotifier<NotificationsState> {
   NotificationsController({required NotificationsRepository repository})
@@ -60,14 +62,89 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       super(const NotificationsState.initial());
 
   final NotificationsRepository _repository;
+  static const _pageSize = 20;
 
-  Future<void> load() => throw UnimplementedError();
+  Future<void> load() async {
+    state = state.copyWith(
+      notifications: const AsyncLoading(),
+      currentPage: 1,
+      hasMore: true,
+      clearSectionError: true,
+    );
+    try {
+      final result = await _repository.fetchNotifications(
+        page: 1,
+        pageSize: _pageSize,
+      );
+      state = state.copyWith(
+        notifications: AsyncData(result.items),
+        currentPage: 1,
+      );
+    } catch (e, st) {
+      state = state.copyWith(notifications: AsyncError(e, st));
+    }
+  }
 
-  Future<void> loadMore() => throw UnimplementedError();
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) return;
+    if (state.notifications is! AsyncData<List<AppNotification>>) return;
+    final existing =
+        (state.notifications as AsyncData<List<AppNotification>>).value;
+    state = state.copyWith(isLoadingMore: true);
+    try {
+      final nextPage = state.currentPage + 1;
+      final result = await _repository.fetchNotifications(
+        page: nextPage,
+        pageSize: _pageSize,
+      );
+      state = state.copyWith(
+        notifications: AsyncData([...existing, ...result.items]),
+        currentPage: nextPage,
+        hasMore: result.items.length == _pageSize,
+        isLoadingMore: false,
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isLoadingMore: false,
+        sectionError: e.toString(),
+      );
+    }
+  }
 
-  Future<void> deleteNotification(String id) => throw UnimplementedError();
+  Future<void> deleteNotification(String id) async {
+    if (state.notifications is! AsyncData<List<AppNotification>>) return;
+    final current =
+        (state.notifications as AsyncData<List<AppNotification>>).value;
+    // Optimistically remove from list
+    state = state.copyWith(
+      notifications: AsyncData(current.where((n) => n.id != id).toList()),
+    );
+    try {
+      await _repository.deleteNotification(id);
+    } catch (e) {
+      // Restore original list on failure
+      await load();
+      rethrow;
+    }
+  }
 
-  Future<void> markAllRead() => throw UnimplementedError();
+  Future<void> markAllRead() async {
+    try {
+      await _repository.markAllRead();
+      await fetchUnreadCount();
+    } catch (e) {
+      rethrow;
+    }
+  }
 
-  Future<void> fetchUnreadCount() => throw UnimplementedError();
+  Future<void> fetchUnreadCount() async {
+    try {
+      final count = await _repository.fetchUnreadCount();
+      if (mounted) {
+        state = state.copyWith(unreadCount: count);
+      }
+    } catch (_) {
+      // Silent failure — badge shows stale count
+    }
+  }
 }
