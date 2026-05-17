@@ -3146,4 +3146,96 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminAssign => 'تعيين';
+
+  @override
+  String get adminSubscriptionsTitle => 'الاشتراكات';
+
+  @override
+  String get adminTiersTab => 'المستويات';
+
+  @override
+  String get adminUsersTab => 'المستخدمون';
+
+  @override
+  String get adminAddTier => 'إضافة مستوى';
+
+  @override
+  String get adminEditTier => 'تعديل المستوى';
+
+  @override
+  String get adminTierName => 'الاسم';
+
+  @override
+  String get adminTierLimits => 'الحدود (JSON)';
+
+  @override
+  String get adminTierPrice => 'السعر';
+
+  @override
+  String get adminTierStripeLink => 'رابط Stripe';
+
+  @override
+  String get adminSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get adminDeleteTier => 'حذف المستوى';
+
+  @override
+  String get adminDeleteTierConfirm => 'سيتم حذف هذا المستوى نهائيًا.';
+
+  @override
+  String get adminAssignTier => 'تعيين المستوى';
+
+  @override
+  String get adminBulkAssign => 'تعيين مجمّع';
+
+  @override
+  String get adminApply => 'تطبيق';
+
+  @override
+  String get adminTiersEmptyHeading => 'لا توجد مستويات اشتراك';
+
+  @override
+  String get adminTiersEmptyBody => 'أضف مستوى للبدء.';
+
+  @override
+  String get adminUsersTabEmptyHeading => 'لا توجد اشتراكات للمستخدمين';
+
+  @override
+  String get adminUsersTabEmptyBody => 'لم يتم تعيين أي اشتراكات.';
+
+  @override
+  String get adminCollectionsTitle => 'المجموعات';
+
+  @override
+  String get adminDeleteCollection => 'حذف المجموعة';
+
+  @override
+  String get adminDeleteCollectionConfirm =>
+      'ستُحذف هذه المجموعة وجميع بياناتها نهائيًا.';
+
+  @override
+  String get adminCollectionsEmptyHeading => 'لا توجد مجموعات';
+
+  @override
+  String get adminCollectionsEmptyBody =>
+      'ستظهر هنا المجموعات التي أنشأها المستخدمون.';
+
+  @override
+  String get adminBrandingTitle => 'العلامة التجارية';
+
+  @override
+  String get adminAppName => 'اسم التطبيق';
+
+  @override
+  String get adminSupportUrl => 'رابط الدعم';
+
+  @override
+  String get adminPrivacyUrl => 'رابط الخصوصية';
+
+  @override
+  String get adminUploadLogo => 'رفع الشعار';
+
+  @override
+  String get adminDeleteLogo => 'حذف الشعار';
 }

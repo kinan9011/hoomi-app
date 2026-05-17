@@ -3144,4 +3144,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAssign => 'Assign';
+
+  @override
+  String get adminSubscriptionsTitle => 'Subscriptions';
+
+  @override
+  String get adminTiersTab => 'Tiers';
+
+  @override
+  String get adminUsersTab => 'Users';
+
+  @override
+  String get adminAddTier => 'Add Tier';
+
+  @override
+  String get adminEditTier => 'Edit Tier';
+
+  @override
+  String get adminTierName => 'Name';
+
+  @override
+  String get adminTierLimits => 'Limits (JSON)';
+
+  @override
+  String get adminTierPrice => 'Price';
+
+  @override
+  String get adminTierStripeLink => 'Stripe Link';
+
+  @override
+  String get adminSaveChanges => 'Save changes';
+
+  @override
+  String get adminDeleteTier => 'Delete tier';
+
+  @override
+  String get adminDeleteTierConfirm => 'This tier will be permanently removed.';
+
+  @override
+  String get adminAssignTier => 'Assign tier';
+
+  @override
+  String get adminBulkAssign => 'Bulk assign';
+
+  @override
+  String get adminApply => 'Apply';
+
+  @override
+  String get adminTiersEmptyHeading => 'No subscription tiers';
+
+  @override
+  String get adminTiersEmptyBody => 'Add a tier to get started.';
+
+  @override
+  String get adminUsersTabEmptyHeading => 'No user subscriptions';
+
+  @override
+  String get adminUsersTabEmptyBody => 'No subscriptions have been assigned.';
+
+  @override
+  String get adminCollectionsTitle => 'Collections';
+
+  @override
+  String get adminDeleteCollection => 'Delete collection';
+
+  @override
+  String get adminDeleteCollectionConfirm =>
+      'This collection and all its data will be permanently removed.';
+
+  @override
+  String get adminCollectionsEmptyHeading => 'No collections';
+
+  @override
+  String get adminCollectionsEmptyBody =>
+      'Collections created by users will appear here.';
+
+  @override
+  String get adminBrandingTitle => 'Branding';
+
+  @override
+  String get adminAppName => 'App name';
+
+  @override
+  String get adminSupportUrl => 'Support URL';
+
+  @override
+  String get adminPrivacyUrl => 'Privacy URL';
+
+  @override
+  String get adminUploadLogo => 'Upload logo';
+
+  @override
+  String get adminDeleteLogo => 'Delete logo';
 }

@@ -1333,5 +1333,42 @@
   "adminBlock": "Block",
   "adminUnblock": "Unblock",
   "adminDelete": "Delete",
-  "adminAssign": "Assign"
+  "adminAssign": "Assign",
+
+  "adminSubscriptionsTitle": "Subscriptions",
+  "adminTiersTab": "Tiers",
+  "adminUsersTab": "Users",
+
+  "adminAddTier": "Add Tier",
+  "adminEditTier": "Edit Tier",
+  "adminTierName": "Name",
+  "adminTierLimits": "Limits (JSON)",
+  "adminTierPrice": "Price",
+  "adminTierStripeLink": "Stripe Link",
+  "adminSaveChanges": "Save changes",
+
+  "adminDeleteTier": "Delete tier",
+  "adminDeleteTierConfirm": "This tier will be permanently removed.",
+  "adminAssignTier": "Assign tier",
+  "adminBulkAssign": "Bulk assign",
+  "adminApply": "Apply",
+
+  "adminTiersEmptyHeading": "No subscription tiers",
+  "adminTiersEmptyBody": "Add a tier to get started.",
+
+  "adminUsersTabEmptyHeading": "No user subscriptions",
+  "adminUsersTabEmptyBody": "No subscriptions have been assigned.",
+
+  "adminCollectionsTitle": "Collections",
+  "adminDeleteCollection": "Delete collection",
+  "adminDeleteCollectionConfirm": "This collection and all its data will be permanently removed.",
+  "adminCollectionsEmptyHeading": "No collections",
+  "adminCollectionsEmptyBody": "Collections created by users will appear here.",
+
+  "adminBrandingTitle": "Branding",
+  "adminAppName": "App name",
+  "adminSupportUrl": "Support URL",
+  "adminPrivacyUrl": "Privacy URL",
+  "adminUploadLogo": "Upload logo",
+  "adminDeleteLogo": "Delete logo"
 }

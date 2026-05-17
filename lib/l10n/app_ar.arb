@@ -1326,5 +1326,42 @@
   "adminBlock": "حظر",
   "adminUnblock": "رفع الحظر",
   "adminDelete": "حذف",
-  "adminAssign": "تعيين"
+  "adminAssign": "تعيين",
+
+  "adminSubscriptionsTitle": "الاشتراكات",
+  "adminTiersTab": "المستويات",
+  "adminUsersTab": "المستخدمون",
+
+  "adminAddTier": "إضافة مستوى",
+  "adminEditTier": "تعديل المستوى",
+  "adminTierName": "الاسم",
+  "adminTierLimits": "الحدود (JSON)",
+  "adminTierPrice": "السعر",
+  "adminTierStripeLink": "رابط Stripe",
+  "adminSaveChanges": "حفظ التغييرات",
+
+  "adminDeleteTier": "حذف المستوى",
+  "adminDeleteTierConfirm": "سيتم حذف هذا المستوى نهائيًا.",
+  "adminAssignTier": "تعيين المستوى",
+  "adminBulkAssign": "تعيين مجمّع",
+  "adminApply": "تطبيق",
+
+  "adminTiersEmptyHeading": "لا توجد مستويات اشتراك",
+  "adminTiersEmptyBody": "أضف مستوى للبدء.",
+
+  "adminUsersTabEmptyHeading": "لا توجد اشتراكات للمستخدمين",
+  "adminUsersTabEmptyBody": "لم يتم تعيين أي اشتراكات.",
+
+  "adminCollectionsTitle": "المجموعات",
+  "adminDeleteCollection": "حذف المجموعة",
+  "adminDeleteCollectionConfirm": "ستُحذف هذه المجموعة وجميع بياناتها نهائيًا.",
+  "adminCollectionsEmptyHeading": "لا توجد مجموعات",
+  "adminCollectionsEmptyBody": "ستظهر هنا المجموعات التي أنشأها المستخدمون.",
+
+  "adminBrandingTitle": "العلامة التجارية",
+  "adminAppName": "اسم التطبيق",
+  "adminSupportUrl": "رابط الدعم",
+  "adminPrivacyUrl": "رابط الخصوصية",
+  "adminUploadLogo": "رفع الشعار",
+  "adminDeleteLogo": "حذف الشعار"
 }

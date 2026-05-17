@@ -5869,6 +5869,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assign'**
   String get adminAssign;
+
+  /// No description provided for @adminSubscriptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get adminSubscriptionsTitle;
+
+  /// No description provided for @adminTiersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiers'**
+  String get adminTiersTab;
+
+  /// No description provided for @adminUsersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminUsersTab;
+
+  /// No description provided for @adminAddTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tier'**
+  String get adminAddTier;
+
+  /// No description provided for @adminEditTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Tier'**
+  String get adminEditTier;
+
+  /// No description provided for @adminTierName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get adminTierName;
+
+  /// No description provided for @adminTierLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Limits (JSON)'**
+  String get adminTierLimits;
+
+  /// No description provided for @adminTierPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get adminTierPrice;
+
+  /// No description provided for @adminTierStripeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe Link'**
+  String get adminTierStripeLink;
+
+  /// No description provided for @adminSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get adminSaveChanges;
+
+  /// No description provided for @adminDeleteTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tier'**
+  String get adminDeleteTier;
+
+  /// No description provided for @adminDeleteTierConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This tier will be permanently removed.'**
+  String get adminDeleteTierConfirm;
+
+  /// No description provided for @adminAssignTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign tier'**
+  String get adminAssignTier;
+
+  /// No description provided for @adminBulkAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk assign'**
+  String get adminBulkAssign;
+
+  /// No description provided for @adminApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get adminApply;
+
+  /// No description provided for @adminTiersEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription tiers'**
+  String get adminTiersEmptyHeading;
+
+  /// No description provided for @adminTiersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tier to get started.'**
+  String get adminTiersEmptyBody;
+
+  /// No description provided for @adminUsersTabEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No user subscriptions'**
+  String get adminUsersTabEmptyHeading;
+
+  /// No description provided for @adminUsersTabEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions have been assigned.'**
+  String get adminUsersTabEmptyBody;
+
+  /// No description provided for @adminCollectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get adminCollectionsTitle;
+
+  /// No description provided for @adminDeleteCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete collection'**
+  String get adminDeleteCollection;
+
+  /// No description provided for @adminDeleteCollectionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This collection and all its data will be permanently removed.'**
+  String get adminDeleteCollectionConfirm;
+
+  /// No description provided for @adminCollectionsEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No collections'**
+  String get adminCollectionsEmptyHeading;
+
+  /// No description provided for @adminCollectionsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections created by users will appear here.'**
+  String get adminCollectionsEmptyBody;
+
+  /// No description provided for @adminBrandingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding'**
+  String get adminBrandingTitle;
+
+  /// No description provided for @adminAppName.
+  ///
+  /// In en, this message translates to:
+  /// **'App name'**
+  String get adminAppName;
+
+  /// No description provided for @adminSupportUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Support URL'**
+  String get adminSupportUrl;
+
+  /// No description provided for @adminPrivacyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy URL'**
+  String get adminPrivacyUrl;
+
+  /// No description provided for @adminUploadLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logo'**
+  String get adminUploadLogo;
+
+  /// No description provided for @adminDeleteLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete logo'**
+  String get adminDeleteLogo;
 }
 
 class _AppLocalizationsDelegate
