@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
-status: verifying
-stopped_at: context exhaustion at 79% (2026-05-17)
-last_updated: "2026-05-17T15:27:38.268Z"
+status: executing
+stopped_at: context exhaustion at 82% — Wave 1 complete, Waves 2-5 remain (2026-05-17)
+last_updated: "2026-05-17T17:35:00.000Z"
 progress:
   total_phases: 31
   completed_phases: 21
   total_plans: 186
-  completed_plans: 145
+  completed_plans: 146
   percent: 68
 ---
 
@@ -20,7 +20,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 27 — Admin Panel: Subscriptions, Collections, Branding (verifying)
+**Current focus:** Phase 31 — Cross-Cutting: Real-Time Updates, Global Search, Polish (executing Wave 2/5)
 
 ## Completed Phase 13
 
@@ -86,8 +86,8 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 100% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | In Progress | 8% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
-| 30 | Cross-Cutting — Notifications, Collections, Permissions | Planned | 0% |
-| 31 | Cross-Cutting — Real-Time Updates, Global Search, Polish | Pending | 0% |
+| 30 | Cross-Cutting — Notifications, Collections, Permissions | Completed | 100% |
+| 31 | Cross-Cutting — Real-Time Updates, Global Search, Polish | In Progress | 14% |
 
 ## Reinitialization Notes
 
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 30-02-PLAN.md — ARB Localization. 2/2 tasks complete. 38 new notif*/apiKey*/group* keys added to app_en.arb + Arabic translations in app_ar.arb. flutter gen-l10n exits 0, 0 errors. No collisions with existing notificationsModule/Toggle keys. (2026-05-17)
+Completed 31-01-PLAN.md — Foundation models, constants, localization. 2/2 tasks complete. WsEvent @freezed model (6 event types), Env.wsPath/wsReconnectMax/globalSearchDebounceMsec constants, RecentSearchesStore (SharedPreferences max 5), web_socket_channel added to pubspec, 24 EN + 24 AR ARB keys. Wave 1 of 5 complete, Waves 2-5 remain. (2026-05-17)
+
+Previously: Completed 30-02-PLAN.md — ARB Localization. 2/2 tasks complete. 38 new notif*/apiKey*/group* keys added to app_en.arb + Arabic translations in app_ar.arb. flutter gen-l10n exits 0, 0 errors. No collisions with existing notificationsModule/Toggle keys. (2026-05-17)
 
 Previously: Completed 30-01-PLAN.md — Freezed Models. 2/2 tasks complete. AppNotification/NotificationPreferences/PaginatedNotifications @freezed classes in notification_models.dart. ApiKey @freezed appended to settings_models.dart (String? value, T-30-01-01). Stub ApiKey removed from api_keys_controller.dart. build_runner 440 outputs, flutter analyze 0 errors. (2026-05-17)
 
