@@ -211,3 +211,149 @@ Map<String, dynamic> _$$BrandingInputImplToJson(_$BrandingInputImpl instance) =>
       'supportUrl': instance.supportUrl,
       'privacyUrl': instance.privacyUrl,
     };
+
+_$LandingPageContentImpl _$$LandingPageContentImplFromJson(
+  Map<String, dynamic> json,
+) => _$LandingPageContentImpl(content: json['content'] as String);
+
+Map<String, dynamic> _$$LandingPageContentImplToJson(
+  _$LandingPageContentImpl instance,
+) => <String, dynamic>{'content': instance.content};
+
+_$AuthProviderImpl _$$AuthProviderImplFromJson(Map<String, dynamic> json) =>
+    _$AuthProviderImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      clientId: json['clientId'] as String,
+      clientSecret: json['clientSecret'] as String?,
+      callbackUrl: json['callbackUrl'] as String?,
+      enabled: json['enabled'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$$AuthProviderImplToJson(_$AuthProviderImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'clientId': instance.clientId,
+      'clientSecret': instance.clientSecret,
+      'callbackUrl': instance.callbackUrl,
+      'enabled': instance.enabled,
+    };
+
+_$AuthProviderInputImpl _$$AuthProviderInputImplFromJson(
+  Map<String, dynamic> json,
+) => _$AuthProviderInputImpl(
+  name: json['name'] as String,
+  clientId: json['clientId'] as String,
+  clientSecret: json['clientSecret'] as String,
+  callbackUrl: json['callbackUrl'] as String?,
+  enabled: json['enabled'] as bool? ?? true,
+);
+
+Map<String, dynamic> _$$AuthProviderInputImplToJson(
+  _$AuthProviderInputImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'clientId': instance.clientId,
+  'clientSecret': instance.clientSecret,
+  'callbackUrl': instance.callbackUrl,
+  'enabled': instance.enabled,
+};
+
+_$McpConfigImpl _$$McpConfigImplFromJson(Map<String, dynamic> json) =>
+    _$McpConfigImpl(
+      settings: json['settings'] as Map<String, dynamic>? ?? const {},
+    );
+
+Map<String, dynamic> _$$McpConfigImplToJson(_$McpConfigImpl instance) =>
+    <String, dynamic>{'settings': instance.settings};
+
+_$BackupFileImpl _$$BackupFileImplFromJson(Map<String, dynamic> json) =>
+    _$BackupFileImpl(
+      id: json['id'] as String,
+      filename: json['filename'] as String,
+      size: (json['size'] as num).toInt(),
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      downloadUrl: json['downloadUrl'] as String,
+    );
+
+Map<String, dynamic> _$$BackupFileImplToJson(_$BackupFileImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'filename': instance.filename,
+      'size': instance.size,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'downloadUrl': instance.downloadUrl,
+    };
+
+_$BackupJobImpl _$$BackupJobImplFromJson(Map<String, dynamic> json) =>
+    _$BackupJobImpl(
+      id: json['id'] as String,
+      status: json['status'] as String,
+      progress: (json['progress'] as num?)?.toDouble() ?? 0.0,
+    );
+
+Map<String, dynamic> _$$BackupJobImplToJson(_$BackupJobImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'status': instance.status,
+      'progress': instance.progress,
+    };
+
+_$BackupExportRequestImpl _$$BackupExportRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$BackupExportRequestImpl(
+  modules:
+      (json['modules'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$$BackupExportRequestImplToJson(
+  _$BackupExportRequestImpl instance,
+) => <String, dynamic>{'modules': instance.modules};
+
+_$BackupScheduleImpl _$$BackupScheduleImplFromJson(Map<String, dynamic> json) =>
+    _$BackupScheduleImpl(
+      id: json['id'] as String,
+      label: json['label'] as String,
+      cron: json['cron'] as String,
+      nextRun: json['nextRun'] == null
+          ? null
+          : DateTime.parse(json['nextRun'] as String),
+    );
+
+Map<String, dynamic> _$$BackupScheduleImplToJson(
+  _$BackupScheduleImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'label': instance.label,
+  'cron': instance.cron,
+  'nextRun': instance.nextRun?.toIso8601String(),
+};
+
+_$BackupScheduleInputImpl _$$BackupScheduleInputImplFromJson(
+  Map<String, dynamic> json,
+) => _$BackupScheduleInputImpl(
+  label: json['label'] as String,
+  cron: json['cron'] as String,
+);
+
+Map<String, dynamic> _$$BackupScheduleInputImplToJson(
+  _$BackupScheduleInputImpl instance,
+) => <String, dynamic>{'label': instance.label, 'cron': instance.cron};
+
+_$AppModuleImpl _$$AppModuleImplFromJson(Map<String, dynamic> json) =>
+    _$AppModuleImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String,
+      enabled: json['enabled'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$$AppModuleImplToJson(_$AppModuleImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'enabled': instance.enabled,
+    };

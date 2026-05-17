@@ -2673,3 +2673,2053 @@ abstract class _BrandingInput implements BrandingInput {
   _$$BrandingInputImplCopyWith<_$BrandingInputImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+LandingPageContent _$LandingPageContentFromJson(Map<String, dynamic> json) {
+  return _LandingPageContent.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LandingPageContent {
+  String get content => throw _privateConstructorUsedError;
+
+  /// Serializes this LandingPageContent to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LandingPageContent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LandingPageContentCopyWith<LandingPageContent> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LandingPageContentCopyWith<$Res> {
+  factory $LandingPageContentCopyWith(
+    LandingPageContent value,
+    $Res Function(LandingPageContent) then,
+  ) = _$LandingPageContentCopyWithImpl<$Res, LandingPageContent>;
+  @useResult
+  $Res call({String content});
+}
+
+/// @nodoc
+class _$LandingPageContentCopyWithImpl<$Res, $Val extends LandingPageContent>
+    implements $LandingPageContentCopyWith<$Res> {
+  _$LandingPageContentCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LandingPageContent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? content = null}) {
+    return _then(
+      _value.copyWith(
+            content: null == content
+                ? _value.content
+                : content // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LandingPageContentImplCopyWith<$Res>
+    implements $LandingPageContentCopyWith<$Res> {
+  factory _$$LandingPageContentImplCopyWith(
+    _$LandingPageContentImpl value,
+    $Res Function(_$LandingPageContentImpl) then,
+  ) = __$$LandingPageContentImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String content});
+}
+
+/// @nodoc
+class __$$LandingPageContentImplCopyWithImpl<$Res>
+    extends _$LandingPageContentCopyWithImpl<$Res, _$LandingPageContentImpl>
+    implements _$$LandingPageContentImplCopyWith<$Res> {
+  __$$LandingPageContentImplCopyWithImpl(
+    _$LandingPageContentImpl _value,
+    $Res Function(_$LandingPageContentImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LandingPageContent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? content = null}) {
+    return _then(
+      _$LandingPageContentImpl(
+        content: null == content
+            ? _value.content
+            : content // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LandingPageContentImpl implements _LandingPageContent {
+  const _$LandingPageContentImpl({required this.content});
+
+  factory _$LandingPageContentImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LandingPageContentImplFromJson(json);
+
+  @override
+  final String content;
+
+  @override
+  String toString() {
+    return 'LandingPageContent(content: $content)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LandingPageContentImpl &&
+            (identical(other.content, content) || other.content == content));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, content);
+
+  /// Create a copy of LandingPageContent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LandingPageContentImplCopyWith<_$LandingPageContentImpl> get copyWith =>
+      __$$LandingPageContentImplCopyWithImpl<_$LandingPageContentImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LandingPageContentImplToJson(this);
+  }
+}
+
+abstract class _LandingPageContent implements LandingPageContent {
+  const factory _LandingPageContent({required final String content}) =
+      _$LandingPageContentImpl;
+
+  factory _LandingPageContent.fromJson(Map<String, dynamic> json) =
+      _$LandingPageContentImpl.fromJson;
+
+  @override
+  String get content;
+
+  /// Create a copy of LandingPageContent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LandingPageContentImplCopyWith<_$LandingPageContentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AuthProvider _$AuthProviderFromJson(Map<String, dynamic> json) {
+  return _AuthProvider.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AuthProvider {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get clientId => throw _privateConstructorUsedError;
+  String? get clientSecret => throw _privateConstructorUsedError;
+  String? get callbackUrl => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this AuthProvider to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AuthProviderCopyWith<AuthProvider> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AuthProviderCopyWith<$Res> {
+  factory $AuthProviderCopyWith(
+    AuthProvider value,
+    $Res Function(AuthProvider) then,
+  ) = _$AuthProviderCopyWithImpl<$Res, AuthProvider>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String clientId,
+    String? clientSecret,
+    String? callbackUrl,
+    bool enabled,
+  });
+}
+
+/// @nodoc
+class _$AuthProviderCopyWithImpl<$Res, $Val extends AuthProvider>
+    implements $AuthProviderCopyWith<$Res> {
+  _$AuthProviderCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? clientId = null,
+    Object? clientSecret = freezed,
+    Object? callbackUrl = freezed,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            clientId: null == clientId
+                ? _value.clientId
+                : clientId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            clientSecret: freezed == clientSecret
+                ? _value.clientSecret
+                : clientSecret // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            callbackUrl: freezed == callbackUrl
+                ? _value.callbackUrl
+                : callbackUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AuthProviderImplCopyWith<$Res>
+    implements $AuthProviderCopyWith<$Res> {
+  factory _$$AuthProviderImplCopyWith(
+    _$AuthProviderImpl value,
+    $Res Function(_$AuthProviderImpl) then,
+  ) = __$$AuthProviderImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String clientId,
+    String? clientSecret,
+    String? callbackUrl,
+    bool enabled,
+  });
+}
+
+/// @nodoc
+class __$$AuthProviderImplCopyWithImpl<$Res>
+    extends _$AuthProviderCopyWithImpl<$Res, _$AuthProviderImpl>
+    implements _$$AuthProviderImplCopyWith<$Res> {
+  __$$AuthProviderImplCopyWithImpl(
+    _$AuthProviderImpl _value,
+    $Res Function(_$AuthProviderImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? clientId = null,
+    Object? clientSecret = freezed,
+    Object? callbackUrl = freezed,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _$AuthProviderImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        clientId: null == clientId
+            ? _value.clientId
+            : clientId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        clientSecret: freezed == clientSecret
+            ? _value.clientSecret
+            : clientSecret // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        callbackUrl: freezed == callbackUrl
+            ? _value.callbackUrl
+            : callbackUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AuthProviderImpl implements _AuthProvider {
+  const _$AuthProviderImpl({
+    required this.id,
+    required this.name,
+    required this.clientId,
+    this.clientSecret,
+    this.callbackUrl,
+    this.enabled = false,
+  });
+
+  factory _$AuthProviderImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AuthProviderImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String clientId;
+  @override
+  final String? clientSecret;
+  @override
+  final String? callbackUrl;
+  @override
+  @JsonKey()
+  final bool enabled;
+
+  @override
+  String toString() {
+    return 'AuthProvider(id: $id, name: $name, clientId: $clientId, clientSecret: $clientSecret, callbackUrl: $callbackUrl, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AuthProviderImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.clientId, clientId) ||
+                other.clientId == clientId) &&
+            (identical(other.clientSecret, clientSecret) ||
+                other.clientSecret == clientSecret) &&
+            (identical(other.callbackUrl, callbackUrl) ||
+                other.callbackUrl == callbackUrl) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    clientId,
+    clientSecret,
+    callbackUrl,
+    enabled,
+  );
+
+  /// Create a copy of AuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AuthProviderImplCopyWith<_$AuthProviderImpl> get copyWith =>
+      __$$AuthProviderImplCopyWithImpl<_$AuthProviderImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AuthProviderImplToJson(this);
+  }
+}
+
+abstract class _AuthProvider implements AuthProvider {
+  const factory _AuthProvider({
+    required final String id,
+    required final String name,
+    required final String clientId,
+    final String? clientSecret,
+    final String? callbackUrl,
+    final bool enabled,
+  }) = _$AuthProviderImpl;
+
+  factory _AuthProvider.fromJson(Map<String, dynamic> json) =
+      _$AuthProviderImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get clientId;
+  @override
+  String? get clientSecret;
+  @override
+  String? get callbackUrl;
+  @override
+  bool get enabled;
+
+  /// Create a copy of AuthProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AuthProviderImplCopyWith<_$AuthProviderImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AuthProviderInput _$AuthProviderInputFromJson(Map<String, dynamic> json) {
+  return _AuthProviderInput.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AuthProviderInput {
+  String get name => throw _privateConstructorUsedError;
+  String get clientId => throw _privateConstructorUsedError;
+  String get clientSecret => throw _privateConstructorUsedError;
+  String? get callbackUrl => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this AuthProviderInput to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AuthProviderInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AuthProviderInputCopyWith<AuthProviderInput> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AuthProviderInputCopyWith<$Res> {
+  factory $AuthProviderInputCopyWith(
+    AuthProviderInput value,
+    $Res Function(AuthProviderInput) then,
+  ) = _$AuthProviderInputCopyWithImpl<$Res, AuthProviderInput>;
+  @useResult
+  $Res call({
+    String name,
+    String clientId,
+    String clientSecret,
+    String? callbackUrl,
+    bool enabled,
+  });
+}
+
+/// @nodoc
+class _$AuthProviderInputCopyWithImpl<$Res, $Val extends AuthProviderInput>
+    implements $AuthProviderInputCopyWith<$Res> {
+  _$AuthProviderInputCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AuthProviderInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? clientId = null,
+    Object? clientSecret = null,
+    Object? callbackUrl = freezed,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            clientId: null == clientId
+                ? _value.clientId
+                : clientId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            clientSecret: null == clientSecret
+                ? _value.clientSecret
+                : clientSecret // ignore: cast_nullable_to_non_nullable
+                      as String,
+            callbackUrl: freezed == callbackUrl
+                ? _value.callbackUrl
+                : callbackUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AuthProviderInputImplCopyWith<$Res>
+    implements $AuthProviderInputCopyWith<$Res> {
+  factory _$$AuthProviderInputImplCopyWith(
+    _$AuthProviderInputImpl value,
+    $Res Function(_$AuthProviderInputImpl) then,
+  ) = __$$AuthProviderInputImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String clientId,
+    String clientSecret,
+    String? callbackUrl,
+    bool enabled,
+  });
+}
+
+/// @nodoc
+class __$$AuthProviderInputImplCopyWithImpl<$Res>
+    extends _$AuthProviderInputCopyWithImpl<$Res, _$AuthProviderInputImpl>
+    implements _$$AuthProviderInputImplCopyWith<$Res> {
+  __$$AuthProviderInputImplCopyWithImpl(
+    _$AuthProviderInputImpl _value,
+    $Res Function(_$AuthProviderInputImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthProviderInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? clientId = null,
+    Object? clientSecret = null,
+    Object? callbackUrl = freezed,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _$AuthProviderInputImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        clientId: null == clientId
+            ? _value.clientId
+            : clientId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        clientSecret: null == clientSecret
+            ? _value.clientSecret
+            : clientSecret // ignore: cast_nullable_to_non_nullable
+                  as String,
+        callbackUrl: freezed == callbackUrl
+            ? _value.callbackUrl
+            : callbackUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AuthProviderInputImpl implements _AuthProviderInput {
+  const _$AuthProviderInputImpl({
+    required this.name,
+    required this.clientId,
+    required this.clientSecret,
+    this.callbackUrl,
+    this.enabled = true,
+  });
+
+  factory _$AuthProviderInputImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AuthProviderInputImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String clientId;
+  @override
+  final String clientSecret;
+  @override
+  final String? callbackUrl;
+  @override
+  @JsonKey()
+  final bool enabled;
+
+  @override
+  String toString() {
+    return 'AuthProviderInput(name: $name, clientId: $clientId, clientSecret: $clientSecret, callbackUrl: $callbackUrl, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AuthProviderInputImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.clientId, clientId) ||
+                other.clientId == clientId) &&
+            (identical(other.clientSecret, clientSecret) ||
+                other.clientSecret == clientSecret) &&
+            (identical(other.callbackUrl, callbackUrl) ||
+                other.callbackUrl == callbackUrl) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    clientId,
+    clientSecret,
+    callbackUrl,
+    enabled,
+  );
+
+  /// Create a copy of AuthProviderInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AuthProviderInputImplCopyWith<_$AuthProviderInputImpl> get copyWith =>
+      __$$AuthProviderInputImplCopyWithImpl<_$AuthProviderInputImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AuthProviderInputImplToJson(this);
+  }
+}
+
+abstract class _AuthProviderInput implements AuthProviderInput {
+  const factory _AuthProviderInput({
+    required final String name,
+    required final String clientId,
+    required final String clientSecret,
+    final String? callbackUrl,
+    final bool enabled,
+  }) = _$AuthProviderInputImpl;
+
+  factory _AuthProviderInput.fromJson(Map<String, dynamic> json) =
+      _$AuthProviderInputImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get clientId;
+  @override
+  String get clientSecret;
+  @override
+  String? get callbackUrl;
+  @override
+  bool get enabled;
+
+  /// Create a copy of AuthProviderInput
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AuthProviderInputImplCopyWith<_$AuthProviderInputImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+McpConfig _$McpConfigFromJson(Map<String, dynamic> json) {
+  return _McpConfig.fromJson(json);
+}
+
+/// @nodoc
+mixin _$McpConfig {
+  Map<String, dynamic> get settings => throw _privateConstructorUsedError;
+
+  /// Serializes this McpConfig to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of McpConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $McpConfigCopyWith<McpConfig> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $McpConfigCopyWith<$Res> {
+  factory $McpConfigCopyWith(McpConfig value, $Res Function(McpConfig) then) =
+      _$McpConfigCopyWithImpl<$Res, McpConfig>;
+  @useResult
+  $Res call({Map<String, dynamic> settings});
+}
+
+/// @nodoc
+class _$McpConfigCopyWithImpl<$Res, $Val extends McpConfig>
+    implements $McpConfigCopyWith<$Res> {
+  _$McpConfigCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of McpConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? settings = null}) {
+    return _then(
+      _value.copyWith(
+            settings: null == settings
+                ? _value.settings
+                : settings // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$McpConfigImplCopyWith<$Res>
+    implements $McpConfigCopyWith<$Res> {
+  factory _$$McpConfigImplCopyWith(
+    _$McpConfigImpl value,
+    $Res Function(_$McpConfigImpl) then,
+  ) = __$$McpConfigImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, dynamic> settings});
+}
+
+/// @nodoc
+class __$$McpConfigImplCopyWithImpl<$Res>
+    extends _$McpConfigCopyWithImpl<$Res, _$McpConfigImpl>
+    implements _$$McpConfigImplCopyWith<$Res> {
+  __$$McpConfigImplCopyWithImpl(
+    _$McpConfigImpl _value,
+    $Res Function(_$McpConfigImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of McpConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? settings = null}) {
+    return _then(
+      _$McpConfigImpl(
+        settings: null == settings
+            ? _value._settings
+            : settings // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$McpConfigImpl implements _McpConfig {
+  const _$McpConfigImpl({final Map<String, dynamic> settings = const {}})
+    : _settings = settings;
+
+  factory _$McpConfigImpl.fromJson(Map<String, dynamic> json) =>
+      _$$McpConfigImplFromJson(json);
+
+  final Map<String, dynamic> _settings;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get settings {
+    if (_settings is EqualUnmodifiableMapView) return _settings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_settings);
+  }
+
+  @override
+  String toString() {
+    return 'McpConfig(settings: $settings)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$McpConfigImpl &&
+            const DeepCollectionEquality().equals(other._settings, _settings));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_settings));
+
+  /// Create a copy of McpConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$McpConfigImplCopyWith<_$McpConfigImpl> get copyWith =>
+      __$$McpConfigImplCopyWithImpl<_$McpConfigImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$McpConfigImplToJson(this);
+  }
+}
+
+abstract class _McpConfig implements McpConfig {
+  const factory _McpConfig({final Map<String, dynamic> settings}) =
+      _$McpConfigImpl;
+
+  factory _McpConfig.fromJson(Map<String, dynamic> json) =
+      _$McpConfigImpl.fromJson;
+
+  @override
+  Map<String, dynamic> get settings;
+
+  /// Create a copy of McpConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$McpConfigImplCopyWith<_$McpConfigImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BackupFile _$BackupFileFromJson(Map<String, dynamic> json) {
+  return _BackupFile.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupFile {
+  String get id => throw _privateConstructorUsedError;
+  String get filename => throw _privateConstructorUsedError;
+  int get size => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  String get downloadUrl => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupFile to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupFile
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupFileCopyWith<BackupFile> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupFileCopyWith<$Res> {
+  factory $BackupFileCopyWith(
+    BackupFile value,
+    $Res Function(BackupFile) then,
+  ) = _$BackupFileCopyWithImpl<$Res, BackupFile>;
+  @useResult
+  $Res call({
+    String id,
+    String filename,
+    int size,
+    DateTime createdAt,
+    String downloadUrl,
+  });
+}
+
+/// @nodoc
+class _$BackupFileCopyWithImpl<$Res, $Val extends BackupFile>
+    implements $BackupFileCopyWith<$Res> {
+  _$BackupFileCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupFile
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? filename = null,
+    Object? size = null,
+    Object? createdAt = null,
+    Object? downloadUrl = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            filename: null == filename
+                ? _value.filename
+                : filename // ignore: cast_nullable_to_non_nullable
+                      as String,
+            size: null == size
+                ? _value.size
+                : size // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            downloadUrl: null == downloadUrl
+                ? _value.downloadUrl
+                : downloadUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupFileImplCopyWith<$Res>
+    implements $BackupFileCopyWith<$Res> {
+  factory _$$BackupFileImplCopyWith(
+    _$BackupFileImpl value,
+    $Res Function(_$BackupFileImpl) then,
+  ) = __$$BackupFileImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String filename,
+    int size,
+    DateTime createdAt,
+    String downloadUrl,
+  });
+}
+
+/// @nodoc
+class __$$BackupFileImplCopyWithImpl<$Res>
+    extends _$BackupFileCopyWithImpl<$Res, _$BackupFileImpl>
+    implements _$$BackupFileImplCopyWith<$Res> {
+  __$$BackupFileImplCopyWithImpl(
+    _$BackupFileImpl _value,
+    $Res Function(_$BackupFileImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupFile
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? filename = null,
+    Object? size = null,
+    Object? createdAt = null,
+    Object? downloadUrl = null,
+  }) {
+    return _then(
+      _$BackupFileImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filename: null == filename
+            ? _value.filename
+            : filename // ignore: cast_nullable_to_non_nullable
+                  as String,
+        size: null == size
+            ? _value.size
+            : size // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        downloadUrl: null == downloadUrl
+            ? _value.downloadUrl
+            : downloadUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupFileImpl implements _BackupFile {
+  const _$BackupFileImpl({
+    required this.id,
+    required this.filename,
+    required this.size,
+    required this.createdAt,
+    required this.downloadUrl,
+  });
+
+  factory _$BackupFileImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupFileImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String filename;
+  @override
+  final int size;
+  @override
+  final DateTime createdAt;
+  @override
+  final String downloadUrl;
+
+  @override
+  String toString() {
+    return 'BackupFile(id: $id, filename: $filename, size: $size, createdAt: $createdAt, downloadUrl: $downloadUrl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupFileImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.filename, filename) ||
+                other.filename == filename) &&
+            (identical(other.size, size) || other.size == size) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.downloadUrl, downloadUrl) ||
+                other.downloadUrl == downloadUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, filename, size, createdAt, downloadUrl);
+
+  /// Create a copy of BackupFile
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupFileImplCopyWith<_$BackupFileImpl> get copyWith =>
+      __$$BackupFileImplCopyWithImpl<_$BackupFileImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupFileImplToJson(this);
+  }
+}
+
+abstract class _BackupFile implements BackupFile {
+  const factory _BackupFile({
+    required final String id,
+    required final String filename,
+    required final int size,
+    required final DateTime createdAt,
+    required final String downloadUrl,
+  }) = _$BackupFileImpl;
+
+  factory _BackupFile.fromJson(Map<String, dynamic> json) =
+      _$BackupFileImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get filename;
+  @override
+  int get size;
+  @override
+  DateTime get createdAt;
+  @override
+  String get downloadUrl;
+
+  /// Create a copy of BackupFile
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupFileImplCopyWith<_$BackupFileImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BackupJob _$BackupJobFromJson(Map<String, dynamic> json) {
+  return _BackupJob.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupJob {
+  String get id => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  double get progress => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupJob to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupJob
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupJobCopyWith<BackupJob> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupJobCopyWith<$Res> {
+  factory $BackupJobCopyWith(BackupJob value, $Res Function(BackupJob) then) =
+      _$BackupJobCopyWithImpl<$Res, BackupJob>;
+  @useResult
+  $Res call({String id, String status, double progress});
+}
+
+/// @nodoc
+class _$BackupJobCopyWithImpl<$Res, $Val extends BackupJob>
+    implements $BackupJobCopyWith<$Res> {
+  _$BackupJobCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupJob
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? status = null,
+    Object? progress = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            progress: null == progress
+                ? _value.progress
+                : progress // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupJobImplCopyWith<$Res>
+    implements $BackupJobCopyWith<$Res> {
+  factory _$$BackupJobImplCopyWith(
+    _$BackupJobImpl value,
+    $Res Function(_$BackupJobImpl) then,
+  ) = __$$BackupJobImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String status, double progress});
+}
+
+/// @nodoc
+class __$$BackupJobImplCopyWithImpl<$Res>
+    extends _$BackupJobCopyWithImpl<$Res, _$BackupJobImpl>
+    implements _$$BackupJobImplCopyWith<$Res> {
+  __$$BackupJobImplCopyWithImpl(
+    _$BackupJobImpl _value,
+    $Res Function(_$BackupJobImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupJob
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? status = null,
+    Object? progress = null,
+  }) {
+    return _then(
+      _$BackupJobImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        progress: null == progress
+            ? _value.progress
+            : progress // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupJobImpl implements _BackupJob {
+  const _$BackupJobImpl({
+    required this.id,
+    required this.status,
+    this.progress = 0.0,
+  });
+
+  factory _$BackupJobImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupJobImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String status;
+  @override
+  @JsonKey()
+  final double progress;
+
+  @override
+  String toString() {
+    return 'BackupJob(id: $id, status: $status, progress: $progress)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupJobImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.progress, progress) ||
+                other.progress == progress));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, status, progress);
+
+  /// Create a copy of BackupJob
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupJobImplCopyWith<_$BackupJobImpl> get copyWith =>
+      __$$BackupJobImplCopyWithImpl<_$BackupJobImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupJobImplToJson(this);
+  }
+}
+
+abstract class _BackupJob implements BackupJob {
+  const factory _BackupJob({
+    required final String id,
+    required final String status,
+    final double progress,
+  }) = _$BackupJobImpl;
+
+  factory _BackupJob.fromJson(Map<String, dynamic> json) =
+      _$BackupJobImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get status;
+  @override
+  double get progress;
+
+  /// Create a copy of BackupJob
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupJobImplCopyWith<_$BackupJobImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BackupExportRequest _$BackupExportRequestFromJson(Map<String, dynamic> json) {
+  return _BackupExportRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupExportRequest {
+  List<String> get modules => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupExportRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupExportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupExportRequestCopyWith<BackupExportRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupExportRequestCopyWith<$Res> {
+  factory $BackupExportRequestCopyWith(
+    BackupExportRequest value,
+    $Res Function(BackupExportRequest) then,
+  ) = _$BackupExportRequestCopyWithImpl<$Res, BackupExportRequest>;
+  @useResult
+  $Res call({List<String> modules});
+}
+
+/// @nodoc
+class _$BackupExportRequestCopyWithImpl<$Res, $Val extends BackupExportRequest>
+    implements $BackupExportRequestCopyWith<$Res> {
+  _$BackupExportRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupExportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? modules = null}) {
+    return _then(
+      _value.copyWith(
+            modules: null == modules
+                ? _value.modules
+                : modules // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupExportRequestImplCopyWith<$Res>
+    implements $BackupExportRequestCopyWith<$Res> {
+  factory _$$BackupExportRequestImplCopyWith(
+    _$BackupExportRequestImpl value,
+    $Res Function(_$BackupExportRequestImpl) then,
+  ) = __$$BackupExportRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<String> modules});
+}
+
+/// @nodoc
+class __$$BackupExportRequestImplCopyWithImpl<$Res>
+    extends _$BackupExportRequestCopyWithImpl<$Res, _$BackupExportRequestImpl>
+    implements _$$BackupExportRequestImplCopyWith<$Res> {
+  __$$BackupExportRequestImplCopyWithImpl(
+    _$BackupExportRequestImpl _value,
+    $Res Function(_$BackupExportRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupExportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? modules = null}) {
+    return _then(
+      _$BackupExportRequestImpl(
+        modules: null == modules
+            ? _value._modules
+            : modules // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupExportRequestImpl implements _BackupExportRequest {
+  const _$BackupExportRequestImpl({final List<String> modules = const []})
+    : _modules = modules;
+
+  factory _$BackupExportRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupExportRequestImplFromJson(json);
+
+  final List<String> _modules;
+  @override
+  @JsonKey()
+  List<String> get modules {
+    if (_modules is EqualUnmodifiableListView) return _modules;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_modules);
+  }
+
+  @override
+  String toString() {
+    return 'BackupExportRequest(modules: $modules)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupExportRequestImpl &&
+            const DeepCollectionEquality().equals(other._modules, _modules));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_modules));
+
+  /// Create a copy of BackupExportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupExportRequestImplCopyWith<_$BackupExportRequestImpl> get copyWith =>
+      __$$BackupExportRequestImplCopyWithImpl<_$BackupExportRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupExportRequestImplToJson(this);
+  }
+}
+
+abstract class _BackupExportRequest implements BackupExportRequest {
+  const factory _BackupExportRequest({final List<String> modules}) =
+      _$BackupExportRequestImpl;
+
+  factory _BackupExportRequest.fromJson(Map<String, dynamic> json) =
+      _$BackupExportRequestImpl.fromJson;
+
+  @override
+  List<String> get modules;
+
+  /// Create a copy of BackupExportRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupExportRequestImplCopyWith<_$BackupExportRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BackupSchedule _$BackupScheduleFromJson(Map<String, dynamic> json) {
+  return _BackupSchedule.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupSchedule {
+  String get id => throw _privateConstructorUsedError;
+  String get label => throw _privateConstructorUsedError;
+  String get cron => throw _privateConstructorUsedError;
+  DateTime? get nextRun => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupSchedule to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupSchedule
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupScheduleCopyWith<BackupSchedule> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupScheduleCopyWith<$Res> {
+  factory $BackupScheduleCopyWith(
+    BackupSchedule value,
+    $Res Function(BackupSchedule) then,
+  ) = _$BackupScheduleCopyWithImpl<$Res, BackupSchedule>;
+  @useResult
+  $Res call({String id, String label, String cron, DateTime? nextRun});
+}
+
+/// @nodoc
+class _$BackupScheduleCopyWithImpl<$Res, $Val extends BackupSchedule>
+    implements $BackupScheduleCopyWith<$Res> {
+  _$BackupScheduleCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupSchedule
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? label = null,
+    Object? cron = null,
+    Object? nextRun = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            label: null == label
+                ? _value.label
+                : label // ignore: cast_nullable_to_non_nullable
+                      as String,
+            cron: null == cron
+                ? _value.cron
+                : cron // ignore: cast_nullable_to_non_nullable
+                      as String,
+            nextRun: freezed == nextRun
+                ? _value.nextRun
+                : nextRun // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupScheduleImplCopyWith<$Res>
+    implements $BackupScheduleCopyWith<$Res> {
+  factory _$$BackupScheduleImplCopyWith(
+    _$BackupScheduleImpl value,
+    $Res Function(_$BackupScheduleImpl) then,
+  ) = __$$BackupScheduleImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String label, String cron, DateTime? nextRun});
+}
+
+/// @nodoc
+class __$$BackupScheduleImplCopyWithImpl<$Res>
+    extends _$BackupScheduleCopyWithImpl<$Res, _$BackupScheduleImpl>
+    implements _$$BackupScheduleImplCopyWith<$Res> {
+  __$$BackupScheduleImplCopyWithImpl(
+    _$BackupScheduleImpl _value,
+    $Res Function(_$BackupScheduleImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupSchedule
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? label = null,
+    Object? cron = null,
+    Object? nextRun = freezed,
+  }) {
+    return _then(
+      _$BackupScheduleImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        label: null == label
+            ? _value.label
+            : label // ignore: cast_nullable_to_non_nullable
+                  as String,
+        cron: null == cron
+            ? _value.cron
+            : cron // ignore: cast_nullable_to_non_nullable
+                  as String,
+        nextRun: freezed == nextRun
+            ? _value.nextRun
+            : nextRun // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupScheduleImpl implements _BackupSchedule {
+  const _$BackupScheduleImpl({
+    required this.id,
+    required this.label,
+    required this.cron,
+    this.nextRun,
+  });
+
+  factory _$BackupScheduleImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupScheduleImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String label;
+  @override
+  final String cron;
+  @override
+  final DateTime? nextRun;
+
+  @override
+  String toString() {
+    return 'BackupSchedule(id: $id, label: $label, cron: $cron, nextRun: $nextRun)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupScheduleImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.label, label) || other.label == label) &&
+            (identical(other.cron, cron) || other.cron == cron) &&
+            (identical(other.nextRun, nextRun) || other.nextRun == nextRun));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, label, cron, nextRun);
+
+  /// Create a copy of BackupSchedule
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupScheduleImplCopyWith<_$BackupScheduleImpl> get copyWith =>
+      __$$BackupScheduleImplCopyWithImpl<_$BackupScheduleImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupScheduleImplToJson(this);
+  }
+}
+
+abstract class _BackupSchedule implements BackupSchedule {
+  const factory _BackupSchedule({
+    required final String id,
+    required final String label,
+    required final String cron,
+    final DateTime? nextRun,
+  }) = _$BackupScheduleImpl;
+
+  factory _BackupSchedule.fromJson(Map<String, dynamic> json) =
+      _$BackupScheduleImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get label;
+  @override
+  String get cron;
+  @override
+  DateTime? get nextRun;
+
+  /// Create a copy of BackupSchedule
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupScheduleImplCopyWith<_$BackupScheduleImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BackupScheduleInput _$BackupScheduleInputFromJson(Map<String, dynamic> json) {
+  return _BackupScheduleInput.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupScheduleInput {
+  String get label => throw _privateConstructorUsedError;
+  String get cron => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupScheduleInput to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupScheduleInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupScheduleInputCopyWith<BackupScheduleInput> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupScheduleInputCopyWith<$Res> {
+  factory $BackupScheduleInputCopyWith(
+    BackupScheduleInput value,
+    $Res Function(BackupScheduleInput) then,
+  ) = _$BackupScheduleInputCopyWithImpl<$Res, BackupScheduleInput>;
+  @useResult
+  $Res call({String label, String cron});
+}
+
+/// @nodoc
+class _$BackupScheduleInputCopyWithImpl<$Res, $Val extends BackupScheduleInput>
+    implements $BackupScheduleInputCopyWith<$Res> {
+  _$BackupScheduleInputCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupScheduleInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? label = null, Object? cron = null}) {
+    return _then(
+      _value.copyWith(
+            label: null == label
+                ? _value.label
+                : label // ignore: cast_nullable_to_non_nullable
+                      as String,
+            cron: null == cron
+                ? _value.cron
+                : cron // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupScheduleInputImplCopyWith<$Res>
+    implements $BackupScheduleInputCopyWith<$Res> {
+  factory _$$BackupScheduleInputImplCopyWith(
+    _$BackupScheduleInputImpl value,
+    $Res Function(_$BackupScheduleInputImpl) then,
+  ) = __$$BackupScheduleInputImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String label, String cron});
+}
+
+/// @nodoc
+class __$$BackupScheduleInputImplCopyWithImpl<$Res>
+    extends _$BackupScheduleInputCopyWithImpl<$Res, _$BackupScheduleInputImpl>
+    implements _$$BackupScheduleInputImplCopyWith<$Res> {
+  __$$BackupScheduleInputImplCopyWithImpl(
+    _$BackupScheduleInputImpl _value,
+    $Res Function(_$BackupScheduleInputImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupScheduleInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? label = null, Object? cron = null}) {
+    return _then(
+      _$BackupScheduleInputImpl(
+        label: null == label
+            ? _value.label
+            : label // ignore: cast_nullable_to_non_nullable
+                  as String,
+        cron: null == cron
+            ? _value.cron
+            : cron // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupScheduleInputImpl implements _BackupScheduleInput {
+  const _$BackupScheduleInputImpl({required this.label, required this.cron});
+
+  factory _$BackupScheduleInputImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupScheduleInputImplFromJson(json);
+
+  @override
+  final String label;
+  @override
+  final String cron;
+
+  @override
+  String toString() {
+    return 'BackupScheduleInput(label: $label, cron: $cron)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupScheduleInputImpl &&
+            (identical(other.label, label) || other.label == label) &&
+            (identical(other.cron, cron) || other.cron == cron));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, label, cron);
+
+  /// Create a copy of BackupScheduleInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupScheduleInputImplCopyWith<_$BackupScheduleInputImpl> get copyWith =>
+      __$$BackupScheduleInputImplCopyWithImpl<_$BackupScheduleInputImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupScheduleInputImplToJson(this);
+  }
+}
+
+abstract class _BackupScheduleInput implements BackupScheduleInput {
+  const factory _BackupScheduleInput({
+    required final String label,
+    required final String cron,
+  }) = _$BackupScheduleInputImpl;
+
+  factory _BackupScheduleInput.fromJson(Map<String, dynamic> json) =
+      _$BackupScheduleInputImpl.fromJson;
+
+  @override
+  String get label;
+  @override
+  String get cron;
+
+  /// Create a copy of BackupScheduleInput
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupScheduleInputImplCopyWith<_$BackupScheduleInputImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AppModule _$AppModuleFromJson(Map<String, dynamic> json) {
+  return _AppModule.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AppModule {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this AppModule to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AppModule
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AppModuleCopyWith<AppModule> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AppModuleCopyWith<$Res> {
+  factory $AppModuleCopyWith(AppModule value, $Res Function(AppModule) then) =
+      _$AppModuleCopyWithImpl<$Res, AppModule>;
+  @useResult
+  $Res call({String id, String name, String description, bool enabled});
+}
+
+/// @nodoc
+class _$AppModuleCopyWithImpl<$Res, $Val extends AppModule>
+    implements $AppModuleCopyWith<$Res> {
+  _$AppModuleCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AppModule
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AppModuleImplCopyWith<$Res>
+    implements $AppModuleCopyWith<$Res> {
+  factory _$$AppModuleImplCopyWith(
+    _$AppModuleImpl value,
+    $Res Function(_$AppModuleImpl) then,
+  ) = __$$AppModuleImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, String name, String description, bool enabled});
+}
+
+/// @nodoc
+class __$$AppModuleImplCopyWithImpl<$Res>
+    extends _$AppModuleCopyWithImpl<$Res, _$AppModuleImpl>
+    implements _$$AppModuleImplCopyWith<$Res> {
+  __$$AppModuleImplCopyWithImpl(
+    _$AppModuleImpl _value,
+    $Res Function(_$AppModuleImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AppModule
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _$AppModuleImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AppModuleImpl implements _AppModule {
+  const _$AppModuleImpl({
+    required this.id,
+    required this.name,
+    required this.description,
+    this.enabled = false,
+  });
+
+  factory _$AppModuleImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AppModuleImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  @JsonKey()
+  final bool enabled;
+
+  @override
+  String toString() {
+    return 'AppModule(id: $id, name: $name, description: $description, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AppModuleImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name, description, enabled);
+
+  /// Create a copy of AppModule
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AppModuleImplCopyWith<_$AppModuleImpl> get copyWith =>
+      __$$AppModuleImplCopyWithImpl<_$AppModuleImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AppModuleImplToJson(this);
+  }
+}
+
+abstract class _AppModule implements AppModule {
+  const factory _AppModule({
+    required final String id,
+    required final String name,
+    required final String description,
+    final bool enabled,
+  }) = _$AppModuleImpl;
+
+  factory _AppModule.fromJson(Map<String, dynamic> json) =
+      _$AppModuleImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  bool get enabled;
+
+  /// Create a copy of AppModule
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AppModuleImplCopyWith<_$AppModuleImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
