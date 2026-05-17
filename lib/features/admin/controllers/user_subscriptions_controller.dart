@@ -1,0 +1,158 @@
+// ignore_for_file: unused_import
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/admin_repository.dart';
+import '../models/admin_models.dart';
+
+class UserSubscriptionsState {
+  const UserSubscriptionsState({
+    required this.users,
+    required this.tiers,
+    required this.selectedUserIds,
+    required this.currentPage,
+    required this.hasMore,
+    required this.isLoadingMore,
+    this.sectionError,
+  });
+
+  const UserSubscriptionsState.initial()
+    : users = const AsyncLoading(),
+      tiers = const [],
+      selectedUserIds = const {},
+      currentPage = 1,
+      hasMore = true,
+      isLoadingMore = false,
+      sectionError = null;
+
+  final AsyncValue<List<UserSubscription>> users;
+  final List<SubscriptionTier> tiers;
+  final Set<String> selectedUserIds;
+  final int currentPage;
+  final bool hasMore;
+  final bool isLoadingMore;
+  final String? sectionError;
+
+  UserSubscriptionsState copyWith({
+    AsyncValue<List<UserSubscription>>? users,
+    List<SubscriptionTier>? tiers,
+    Set<String>? selectedUserIds,
+    int? currentPage,
+    bool? hasMore,
+    bool? isLoadingMore,
+    String? sectionError,
+    bool clearSectionError = false,
+  }) {
+    return UserSubscriptionsState(
+      users: users ?? this.users,
+      tiers: tiers ?? this.tiers,
+      selectedUserIds: selectedUserIds ?? this.selectedUserIds,
+      currentPage: currentPage ?? this.currentPage,
+      hasMore: hasMore ?? this.hasMore,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
+    );
+  }
+}
+
+final userSubscriptionsControllerProvider = StateNotifierProvider<
+  UserSubscriptionsController,
+  UserSubscriptionsState
+>(
+  (ref) => UserSubscriptionsController(
+    repository: ref.read(adminRepositoryProvider),
+  )..load(),
+);
+
+class UserSubscriptionsController
+    extends StateNotifier<UserSubscriptionsState> {
+  UserSubscriptionsController({required AdminRepository repository})
+    : _repository = repository,
+      super(const UserSubscriptionsState.initial());
+
+  final AdminRepository _repository;
+  static const _pageSize = 20;
+
+  Future<void> load() async {
+    state = state.copyWith(
+      users: const AsyncLoading(),
+      currentPage: 1,
+      hasMore: true,
+    );
+    try {
+      final result = await _repository.fetchUserSubscriptions(
+        page: 1,
+        pageSize: _pageSize,
+      );
+      final tiers = await _repository.fetchTiers();
+      state = state.copyWith(
+        users: AsyncData(result.items),
+        tiers: tiers,
+        currentPage: 1,
+      );
+    } catch (e, st) {
+      state = state.copyWith(users: AsyncError(e, st));
+    }
+  }
+
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) return;
+    final existingItems =
+        (state.users as AsyncData<List<UserSubscription>>).value;
+    state = state.copyWith(isLoadingMore: true);
+    try {
+      final nextPage = state.currentPage + 1;
+      final result = await _repository.fetchUserSubscriptions(
+        page: nextPage,
+        pageSize: _pageSize,
+      );
+      state = state.copyWith(
+        users: AsyncData([...existingItems, ...result.items]),
+        currentPage: nextPage,
+        hasMore: result.items.length == _pageSize,
+        isLoadingMore: false,
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isLoadingMore: false,
+        sectionError: e.toString(),
+      );
+    }
+  }
+
+  Future<void> assignTier(String userId, String tierId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.assignUserTier(userId, tierId);
+      await load();
+    } catch (error) {
+      state = state.copyWith(sectionError: error.toString());
+    }
+  }
+
+  Future<void> bulkAssign(List<String> userIds, String tierId) async {
+    state = state.copyWith(clearSectionError: true);
+    try {
+      await _repository.bulkAssignTier(userIds, tierId);
+      state = state.copyWith(selectedUserIds: {});
+      await load();
+    } catch (error) {
+      state = state.copyWith(sectionError: error.toString());
+    }
+  }
+
+  void toggleSelect(String userId) {
+    final updated = Set<String>.from(state.selectedUserIds);
+    if (updated.contains(userId)) {
+      updated.remove(userId);
+    } else {
+      updated.add(userId);
+    }
+    state = state.copyWith(selectedUserIds: updated);
+  }
+
+  void clearSelection() {
+    state = state.copyWith(selectedUserIds: {});
+  }
+}
