@@ -234,6 +234,96 @@ class AdminRepository {
     );
   }
 
+  // --- Landing Page ---
+
+  /// Fetches landing page HTML from GET /api/v1/admin/landing-page.
+  Future<LandingPageContent> fetchLandingPage() async {
+    throw UnimplementedError();
+  }
+
+  /// Saves landing page HTML via PUT /api/v1/admin/landing-page.
+  Future<void> saveLandingPage(String content) async {
+    throw UnimplementedError();
+  }
+
+  // --- Auth Providers ---
+
+  /// Fetches auth providers from GET /api/v1/admin/auth/providers.
+  Future<List<AuthProvider>> fetchAuthProviders() async {
+    throw UnimplementedError();
+  }
+
+  /// Creates an auth provider via POST /api/v1/admin/auth/providers.
+  Future<AuthProvider> createAuthProvider(AuthProviderInput input) async {
+    throw UnimplementedError();
+  }
+
+  /// Updates an auth provider via PUT /api/v1/admin/auth/providers/{id}.
+  Future<AuthProvider> updateAuthProvider(String id, AuthProviderInput input) async {
+    throw UnimplementedError();
+  }
+
+  /// Deletes an auth provider via DELETE /api/v1/admin/auth/providers/{id}.
+  Future<void> deleteAuthProvider(String id) async {
+    throw UnimplementedError();
+  }
+
+  // --- Backups ---
+
+  /// Starts a backup export job via POST /api/v1/admin/backups/export.
+  Future<BackupJob> startExport(List<String> modules) async {
+    throw UnimplementedError();
+  }
+
+  /// Fetches backup job status via GET /api/v1/admin/backups/jobs/{jobId}.
+  Future<BackupJob> fetchBackupJob(String jobId) async {
+    throw UnimplementedError();
+  }
+
+  /// Imports a backup via POST /api/v1/admin/backups/import.
+  Future<void> importBackup(String filePath, String mode) async {
+    throw UnimplementedError();
+  }
+
+  /// Deletes a backup file via DELETE /api/v1/admin/backups/{id}.
+  Future<void> deleteBackup(String id) async {
+    throw UnimplementedError();
+  }
+
+  // --- Backup Schedules ---
+
+  /// Fetches scheduled backups from GET /api/v1/admin/backups/schedules.
+  Future<List<BackupSchedule>> fetchSchedules() async {
+    throw UnimplementedError();
+  }
+
+  /// Creates a backup schedule via POST /api/v1/admin/backups/schedules.
+  Future<BackupSchedule> createSchedule(BackupScheduleInput input) async {
+    throw UnimplementedError();
+  }
+
+  /// Updates a backup schedule via PUT /api/v1/admin/backups/schedules/{id}.
+  Future<BackupSchedule> updateSchedule(String id, BackupScheduleInput input) async {
+    throw UnimplementedError();
+  }
+
+  /// Deletes a backup schedule via DELETE /api/v1/admin/backups/schedules/{id}.
+  Future<void> deleteSchedule(String id) async {
+    throw UnimplementedError();
+  }
+
+  // --- Modules ---
+
+  /// Fetches app modules from GET /api/v1/admin/modules.
+  Future<List<AppModule>> fetchModules() async {
+    throw UnimplementedError();
+  }
+
+  /// Toggles a module via PUT /api/v1/admin/modules/{id}.
+  Future<void> toggleModule(String id, bool enabled) async {
+    throw UnimplementedError();
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
