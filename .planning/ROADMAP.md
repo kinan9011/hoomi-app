@@ -764,6 +764,30 @@ Plans:
 - **Branding:** App name, logo upload/delete, support links — `PUT /branding`, `POST/DELETE /branding/logo`
 - Routes: `/admin/subscriptions`, `/admin/collections`, `/admin/branding`
 
+**Plans:** 9 plans
+
+**Wave 0** (unblocked — RED test stubs)
+- [ ] 27-00-PLAN.md — RED test stubs: 12-15 failing tests for 4 controllers + repository phase 27 methods
+
+**Wave 1** (blocked on Wave 0; 27-01 and 27-02 run in parallel)
+- [ ] 27-01-PLAN.md — @freezed models: AdminSubscriptionTier, AdminSubscriptionTierInput, PaginatedSubscriptionTiers, UserSubscription, PaginatedUserSubscriptions, AdminCollection, BrandingSettings, BrandingInput + build_runner
+- [ ] 27-02-PLAN.md — L10n: 33 admin* keys in app_en.arb + app_ar.arb
+
+**Wave 2** (blocked on Wave 1)
+- [ ] 27-03-PLAN.md — Extend AdminRepository with 13 new Dio methods (tiers, user subs, collections, branding)
+
+**Wave 3** (blocked on Wave 2; 27-04 and 27-05 run in parallel)
+- [ ] 27-04-PLAN.md — SubscriptionTiersController + UserSubscriptionsController (8 tests GREEN)
+- [ ] 27-05-PLAN.md — CollectionsController + BrandingController (6 tests GREEN)
+
+**Wave 4** (blocked on Wave 3; 27-06 and 27-07 run in parallel)
+- [ ] 27-06-PLAN.md — AdminSubscriptionsScreen (DefaultTabController + Tiers tab + Users tab + TierListTile + UserTierListTile)
+- [ ] 27-07-PLAN.md — AdminCollectionsScreen + CollectionListTile + AdminBrandingScreen
+
+**Wave 5** (blocked on Wave 4)
+- [ ] 27-08-PLAN.md — AdminShell update (5 destinations) + 3 new GoRoutes + human checkpoint
+
+**Requirements:** ADM-01 to ADM-10
 **Depends on:** Phase 26
 
 ## Phase 28: Admin Panel — Landing Page, Auth, Backups, Modules
