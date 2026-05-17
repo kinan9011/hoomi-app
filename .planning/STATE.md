@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-02-PLAN.md — 43 admin l10n keys for Phase 28 screens (2026-05-17)
-last_updated: "2026-05-17T06:14:00Z"
+stopped_at: Completed 28-04-PLAN.md — LandingPageController + AiConfigController implemented, CTR28-01 GREEN (2026-05-17)
+last_updated: "2026-05-17T06:21:00Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 106
+  completed_plans: 107
   percent: 55
 ---
 
