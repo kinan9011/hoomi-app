@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-05-PLAN.md — AuthProvidersController + ModulesController implemented, CTR28-02 and CTR28-04 GREEN (2026-05-17)
-last_updated: "2026-05-17T07:00:00Z"
+stopped_at: Completed 28-09-PLAN.md — AdminBackupScreen (2-tab), ScheduleDialog (2026-05-17)
+last_updated: "2026-05-17T06:28:00Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 108
+  completed_plans: 109
   percent: 55
 ---
 
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-05-PLAN.md — AuthProvidersController + ModulesController. 2/2 tasks complete. AuthProvidersController (load, createProvider, updateProvider, deleteProvider with isSubmitting/deletingId guards), ModulesController (load, toggleModule with actionId guard). CTR28-02 and CTR28-04 GREEN. 0 flutter analyze errors. Deviation: CTR28-04 test updated from RED-phase stub assertion to GREEN behavior verification. (2026-05-17)
+Completed 28-08-PLAN.md — Auth Providers UI. 2/2 tasks complete. AuthProviderDialog (5 fields, obscured secret, context.mounted+sectionError==null pop guard, l10n.cancel), AuthProviderListTile (enabled chip, deletingId spinner, delete confirm dialog), AdminAuthScreen (no AppBar, FAB, RefreshIndicator, EmptyStateView). 0 flutter analyze errors. Deviation: _save() refactored to accept BuildContext as parameter for lint compliance. (2026-05-17)
+
+Previously: Completed 28-05-PLAN.md — AuthProvidersController + ModulesController. 2/2 tasks complete. AuthProvidersController (load, createProvider, updateProvider, deleteProvider with isSubmitting/deletingId guards), ModulesController (load, toggleModule with actionId guard). CTR28-02 and CTR28-04 GREEN. 0 flutter analyze errors. Deviation: CTR28-04 test updated from RED-phase stub assertion to GREEN behavior verification. (2026-05-17)
 
 Previously: Completed 28-02-PLAN.md — Admin l10n keys Wave 1. 2/2 tasks complete. 43 new admin* l10n keys added to app_en.arb and app_ar.arb for Landing Page, Auth Providers, AI/MCP, Backup, and Modules screens. flutter gen-l10n exit 0. No duplicates. (2026-05-17)
 
