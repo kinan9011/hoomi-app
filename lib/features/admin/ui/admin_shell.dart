@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../l10n/app_localizations.dart';
-import '../../../core/theme/breakpoints.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 
 class AdminShell extends ConsumerWidget {
   const AdminShell({super.key, required this.child});
@@ -24,13 +25,30 @@ class AdminShell extends ConsumerWidget {
                 ? 3
                 : currentRoute.startsWith(AppRoutes.adminBranding)
                     ? 4
-                    : 0;
+                    : currentRoute.startsWith(AppRoutes.adminLandingPage)
+                        ? 5
+                        : currentRoute.startsWith(AppRoutes.adminAuth)
+                            ? 6
+                            : currentRoute.startsWith(AppRoutes.adminAi)
+                                ? 7
+                                : currentRoute.startsWith(AppRoutes.adminBackup)
+                                    ? 8
+                                    : currentRoute.startsWith(
+                                          AppRoutes.adminModules,
+                                        )
+                                        ? 9
+                                        : 0;
 
     void onDestinationSelected(int i) => context.go(switch (i) {
       1 => AppRoutes.adminUnblockRequests,
       2 => AppRoutes.adminSubscriptions,
       3 => AppRoutes.adminCollections,
       4 => AppRoutes.adminBranding,
+      5 => AppRoutes.adminLandingPage,
+      6 => AppRoutes.adminAuth,
+      7 => AppRoutes.adminAi,
+      8 => AppRoutes.adminBackup,
+      9 => AppRoutes.adminModules,
       _ => AppRoutes.adminUsers,
     });
 
@@ -59,6 +77,31 @@ class AdminShell extends ConsumerWidget {
         icon: const Icon(Icons.palette_outlined),
         selectedIcon: const Icon(Icons.palette),
         label: Text(l10n.adminBrandingTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.web_outlined),
+        selectedIcon: const Icon(Icons.web),
+        label: Text(l10n.adminLandingPageTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.security_outlined),
+        selectedIcon: const Icon(Icons.security),
+        label: Text(l10n.adminAuthTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.smart_toy_outlined),
+        selectedIcon: const Icon(Icons.smart_toy),
+        label: Text(l10n.adminAiTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.backup_outlined),
+        selectedIcon: const Icon(Icons.backup),
+        label: Text(l10n.adminBackupTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.view_module_outlined),
+        selectedIcon: const Icon(Icons.view_module),
+        label: Text(l10n.adminModulesTitle),
       ),
     ];
 
@@ -106,6 +149,51 @@ class AdminShell extends ConsumerWidget {
         title: Text(l10n.adminBrandingTitle),
         selected: selectedIndex == 4,
         onTap: () => context.go(AppRoutes.adminBranding),
+      ),
+      const Divider(
+        height: 1,
+        indent: HoomiSpacing.md,
+        endIndent: HoomiSpacing.md,
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 5 ? Icons.web : Icons.web_outlined,
+        ),
+        title: Text(l10n.adminLandingPageTitle),
+        selected: selectedIndex == 5,
+        onTap: () => context.go(AppRoutes.adminLandingPage),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 6 ? Icons.security : Icons.security_outlined,
+        ),
+        title: Text(l10n.adminAuthTitle),
+        selected: selectedIndex == 6,
+        onTap: () => context.go(AppRoutes.adminAuth),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 7 ? Icons.smart_toy : Icons.smart_toy_outlined,
+        ),
+        title: Text(l10n.adminAiTitle),
+        selected: selectedIndex == 7,
+        onTap: () => context.go(AppRoutes.adminAi),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 8 ? Icons.backup : Icons.backup_outlined,
+        ),
+        title: Text(l10n.adminBackupTitle),
+        selected: selectedIndex == 8,
+        onTap: () => context.go(AppRoutes.adminBackup),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 9 ? Icons.view_module : Icons.view_module_outlined,
+        ),
+        title: Text(l10n.adminModulesTitle),
+        selected: selectedIndex == 9,
+        onTap: () => context.go(AppRoutes.adminModules),
       ),
     ];
 
