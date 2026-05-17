@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: verifying
-stopped_at: context exhaustion at 85% (2026-05-16)
-last_updated: "2026-05-17T03:05:00.000Z"
+stopped_at: Completed 28-00-PLAN.md — TDD RED baseline (2026-05-17)
+last_updated: "2026-05-17T04:00:00.000Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 103
+  completed_plans: 104
   percent: 55
 ---
 
@@ -84,7 +84,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 67% |
 | 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 100% |
-| 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
+| 28 | Admin Panel — Landing Page, Auth, Backups, Modules | In Progress | 8% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
 | 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
 | 31 | Cross-Cutting — Real-Time Updates, Global Search, Polish | Pending | 0% |
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 26-06-PLAN.md — AdminUsersScreen + UserListTile. 2/2 tasks complete. 8/8 admin tests GREEN. 0 analyze errors (2026-05-17).
+Completed 28-00-PLAN.md — TDD RED baseline for Phase 28. 3/3 tasks complete. 16 repo RED tests + 4 controller RED tests. 5 stub controllers created. 0 analyze errors (2026-05-17).
+
+Previously: Completed 26-06-PLAN.md — AdminUsersScreen + UserListTile. 2/2 tasks complete. 8/8 admin tests GREEN. 0 analyze errors (2026-05-17).
 
 Phase 25 Plan 02 executed 2026-05-16. TDD: ToolsController, SubscriptionController, TrashController implemented via RED-GREEN cycle. 6 mocktail unit tests all pass (TLS-01, TLS-02, SUB-01, SUB-02, TRS-01, TRS-02). 0 flutter analyze errors. Deviations: used mocktail (not mockito), importBackup takes File (not String), TrashItem.deletedAt is DateTime.
 
