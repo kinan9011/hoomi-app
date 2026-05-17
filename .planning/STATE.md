@@ -206,11 +206,11 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Completed Phase 27 (In Progress)
 
-- **Status:** Execution in progress — 1/9 plans complete (27-01 models + build_runner).
+- **Status:** Execution in progress — 3/9 plans complete (27-00 RED stubs, 27-01 models + build_runner, 27-03 AdminRepository 13 methods).
 - **Goal:** Admin subscriptions (tier CRUD, user subs), collections list, and branding settings.
-- **Plans:** 1/9 complete
-- **SUMMARY files:** `27-01-SUMMARY.md`
-- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase
+- **Plans:** 3/9 complete
+- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`
+- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await
 
 ## Next Command
 
