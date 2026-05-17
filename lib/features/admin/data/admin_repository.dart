@@ -96,6 +96,139 @@ class AdminRepository {
     );
   }
 
+  // --- Subscription Tiers ---
+
+  /// Fetches all subscription tiers from GET /api/v1/admin/subscription/tiers.
+  Future<List<AdminSubscriptionTier>> fetchTiers() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/subscription/tiers'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(AdminSubscriptionTier.fromJson).toList();
+  }
+
+  /// Creates a subscription tier via POST /api/v1/admin/subscription/tiers.
+  Future<AdminSubscriptionTier> createTier(AdminSubscriptionTierInput input) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/admin/subscription/tiers',
+        data: input.toJson(),
+      ),
+    );
+    return AdminSubscriptionTier.fromJson(r.data ?? {});
+  }
+
+  /// Updates a subscription tier via PUT /api/v1/admin/subscription/tiers/{id}.
+  Future<AdminSubscriptionTier> updateTier(
+      String id, AdminSubscriptionTierInput input) async {
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/admin/subscription/tiers/$id',
+        data: input.toJson(),
+      ),
+    );
+    return AdminSubscriptionTier.fromJson(r.data ?? {});
+  }
+
+  /// Deletes a subscription tier via DELETE /api/v1/admin/subscription/tiers/{id}.
+  Future<void> deleteTier(String id) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/admin/subscription/tiers/$id'),
+    );
+  }
+
+  // --- User Subscriptions ---
+
+  /// Fetches paginated user subscriptions from GET /api/v1/admin/subscription/users.
+  Future<PaginatedUserSubscriptions> fetchUserSubscriptions({
+    int page = 1,
+    int pageSize = 20,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        '/api/v1/admin/subscription/users',
+        queryParameters: {'page': page, 'pageSize': pageSize},
+      ),
+    );
+    return PaginatedUserSubscriptions.fromJson(r.data as Map<String, dynamic>);
+  }
+
+  /// Assigns a subscription tier to a user via PUT /api/v1/admin/subscription/users/{userId}.
+  Future<void> assignUserTier(String userId, String tierId) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/admin/subscription/users/$userId',
+        data: {'tierId': tierId},
+      ),
+    );
+  }
+
+  /// Bulk assigns a tier to multiple users via POST /api/v1/admin/subscription/users/bulk.
+  Future<void> bulkAssignTier(List<String> userIds, String tierId) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/admin/subscription/users/bulk',
+        data: {'userIds': userIds, 'tierId': tierId},
+      ),
+    );
+  }
+
+  // --- Collections ---
+
+  /// Fetches all collections from GET /api/v1/admin/collections.
+  Future<List<AdminCollection>> fetchCollections() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/collections'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(AdminCollection.fromJson).toList();
+  }
+
+  /// Deletes a collection via DELETE /api/v1/admin/collections/{collectionId}.
+  Future<void> deleteCollection(String collectionId) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/admin/collections/$collectionId'),
+    );
+  }
+
+  // --- Branding ---
+
+  /// Fetches branding settings from GET /api/v1/branding.
+  Future<BrandingSettings> fetchBranding() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/branding'),
+    );
+    return BrandingSettings.fromJson(r.data ?? {});
+  }
+
+  /// Saves branding text fields via PUT /api/v1/branding.
+  Future<void> saveBranding(BrandingInput input) async {
+    await _guard(
+      () => _dio.put<void>('/api/v1/branding', data: input.toJson()),
+    );
+  }
+
+  /// Uploads a logo via POST /api/v1/branding/logo (multipart).
+  Future<void> uploadLogo(String filePath) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/branding/logo',
+        data: FormData.fromMap({'file': MultipartFile.fromFileSync(filePath)}),
+      ),
+    );
+  }
+
+  /// Deletes the logo via DELETE /api/v1/branding/logo.
+  Future<void> deleteLogo() async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/branding/logo'),
+    );
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
