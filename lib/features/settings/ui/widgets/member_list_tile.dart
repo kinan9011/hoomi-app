@@ -7,9 +7,14 @@ import '../../controllers/members_controller.dart';
 import '../../models/settings_models.dart';
 
 class MemberListTile extends ConsumerWidget {
-  const MemberListTile({super.key, required this.member});
+  const MemberListTile({
+    super.key,
+    required this.member,
+    this.canManage = true,
+  });
 
   final GroupMember member;
+  final bool canManage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,8 +55,10 @@ class MemberListTile extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildRoleChip(context, notifier, colorScheme, theme, isSelf),
-          const SizedBox(width: HoomiSpacing.xs),
-          _buildRemoveButton(context, notifier, colorScheme, isSelf, isRemoving),
+          if (canManage) ...[
+            const SizedBox(width: HoomiSpacing.xs),
+            _buildRemoveButton(context, notifier, colorScheme, isSelf, isRemoving),
+          ],
         ],
       ),
     );
@@ -84,7 +91,7 @@ class MemberListTile extends ConsumerWidget {
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
 
-    if (isSelf) return chip;
+    if (isSelf || !canManage) return chip;
 
     return PopupMenuButton<String>(
       onSelected: (role) => notifier.updateMemberRole(member.id, role),

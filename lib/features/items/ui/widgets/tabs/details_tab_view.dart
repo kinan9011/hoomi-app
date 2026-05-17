@@ -24,6 +24,7 @@ class DetailsTabView extends StatelessWidget {
     required this.path,
     required this.showAll,
     this.onSetPrimary,
+    this.canWrite = true,
   });
 
   final String itemId;
@@ -31,6 +32,7 @@ class DetailsTabView extends StatelessWidget {
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
+  final bool canWrite;
 
   @override
   Widget build(BuildContext context) {
@@ -56,13 +58,17 @@ class DetailsTabView extends StatelessWidget {
                           item: detail,
                           onBack: () => Navigator.of(context).maybePop(),
                           onShare: () {},
-                          onEdit: () => context.go(AppRoutes.itemEdit(itemId)),
-                          onDelete: () => _showDeleteDialog(
-                            context,
-                            ref,
-                            detail.name,
-                            controller,
-                          ),
+                          onEdit: canWrite
+                              ? () => context.go(AppRoutes.itemEdit(itemId))
+                              : null,
+                          onDelete: canWrite
+                              ? () => _showDeleteDialog(
+                                    context,
+                                    ref,
+                                    detail.name,
+                                    controller,
+                                  )
+                              : null,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailSections(
@@ -94,14 +100,18 @@ class DetailsTabView extends StatelessWidget {
                                 item: detail,
                                 onBack: () => Navigator.of(context).maybePop(),
                                 onShare: () {},
-                                onEdit: () =>
-                                    context.go(AppRoutes.itemEdit(itemId)),
-                                onDelete: () => _showDeleteDialog(
-                                  context,
-                                  ref,
-                                  detail.name,
-                                  controller,
-                                ),
+                                onEdit: canWrite
+                                    ? () =>
+                                        context.go(AppRoutes.itemEdit(itemId))
+                                    : null,
+                                onDelete: canWrite
+                                    ? () => _showDeleteDialog(
+                                          context,
+                                          ref,
+                                          detail.name,
+                                          controller,
+                                        )
+                                    : null,
                               ),
                               const SizedBox(height: HoomiSpacing.md),
                               ItemDetailSections(

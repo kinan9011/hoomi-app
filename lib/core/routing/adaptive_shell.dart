@@ -3,19 +3,47 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth_controller.dart';
+import '../../features/notifications/controllers/notifications_controller.dart';
+import '../../features/shell/widgets/collection_switcher.dart';
+import '../../features/shell/widgets/notification_bell.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/breakpoints.dart';
 import '../theme/hoomi_spacing.dart';
 import 'module_drawer.dart';
 import 'navigation_destinations.dart';
 
-class AdaptiveShell extends ConsumerWidget {
+class AdaptiveShell extends ConsumerStatefulWidget {
   const AdaptiveShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AdaptiveShell> createState() => _AdaptiveShellState();
+}
+
+class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(notificationsControllerProvider.notifier).fetchUnreadCount();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final currentRoute = GoRouterState.of(context).uri.path;
@@ -23,24 +51,26 @@ class AdaptiveShell extends ConsumerWidget {
     return switch (breakpoint) {
       LayoutBreakpoint.compact => Scaffold(
         appBar: AppBar(
-          title: Text(l10n.appTitle),
+          title: const CollectionSwitcherTitle(),
           leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+          actions: const [NotificationBell()],
         ),
         drawer: ModuleDrawer(
           selectedRoute: currentRoute,
           onNavigate: (route) => _navigateFromDrawer(context, route),
         ),
-        body: navigationShell,
+        body: widget.navigationShell,
         bottomNavigationBar: NavigationBar(
-          selectedIndex: navigationShell.currentIndex,
+          selectedIndex: widget.navigationShell.currentIndex,
           destinations: _primaryNavigationDestinations(l10n),
           onDestinationSelected: (index) => _goToBranch(index),
         ),
       ),
       LayoutBreakpoint.medium => Scaffold(
         appBar: AppBar(
-          title: Text(l10n.appTitle),
+          title: const CollectionSwitcherTitle(),
           leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+          actions: const [NotificationBell()],
         ),
         drawer: ModuleDrawer(
           selectedRoute: currentRoute,
@@ -49,13 +79,13 @@ class AdaptiveShell extends ConsumerWidget {
         body: Row(
           children: [
             NavigationRail(
-              selectedIndex: navigationShell.currentIndex,
+              selectedIndex: widget.navigationShell.currentIndex,
               labelType: NavigationRailLabelType.all,
               destinations: _primaryRailDestinations(l10n),
               onDestinationSelected: (index) => _goToBranch(index),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: navigationShell),
+            Expanded(child: widget.navigationShell),
           ],
         ),
       ),
@@ -67,7 +97,7 @@ class AdaptiveShell extends ConsumerWidget {
               child: SafeArea(
                 child: _DesktopSidebar(
                   currentRoute: currentRoute,
-                  selectedIndex: navigationShell.currentIndex,
+                  selectedIndex: widget.navigationShell.currentIndex,
                   onPrimarySelected: _goToBranch,
                   onNavigate: (route) => context.go(route),
                   onSignOut: () {
@@ -77,7 +107,7 @@ class AdaptiveShell extends ConsumerWidget {
               ),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: navigationShell),
+            Expanded(child: widget.navigationShell),
           ],
         ),
       ),
@@ -85,9 +115,9 @@ class AdaptiveShell extends ConsumerWidget {
   }
 
   void _goToBranch(int index) {
-    navigationShell.goBranch(
+    widget.navigationShell.goBranch(
       index,
-      initialLocation: index == navigationShell.currentIndex,
+      initialLocation: index == widget.navigationShell.currentIndex,
     );
   }
 
@@ -149,15 +179,16 @@ class _DesktopSidebar extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
+          ListTile(
+            leading: const Icon(Icons.home_work_outlined),
+            title: const CollectionSwitcherTitle(),
+            contentPadding: const EdgeInsets.symmetric(
               horizontal: HoomiSpacing.sm,
-              vertical: HoomiSpacing.xs,
             ),
-            child: Text(
-              l10n.appTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: NotificationBell(),
           ),
           const SizedBox(height: HoomiSpacing.md),
           ...List.generate(primaryDestinations.length, (index) {

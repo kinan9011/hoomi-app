@@ -12,15 +12,15 @@ class ItemDetailHeader extends StatelessWidget {
     required this.item,
     required this.onBack,
     required this.onShare,
-    required this.onEdit,
-    required this.onDelete,
+    this.onEdit,
+    this.onDelete,
   });
 
   final ItemDetail item;
   final VoidCallback onBack;
   final VoidCallback onShare;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -45,16 +45,18 @@ class ItemDetailHeader extends StatelessWidget {
               onPressed: onShare,
               icon: const Icon(Icons.share_outlined),
             ),
-            IconButton(
-              tooltip: l10n.itemEditTooltip,
-              onPressed: onEdit,
-              icon: const Icon(Icons.edit_outlined),
-            ),
-            IconButton(
-              tooltip: l10n.itemDeleteTooltip,
-              onPressed: onDelete,
-              icon: const Icon(Icons.delete_outline),
-            ),
+            if (onEdit != null)
+              IconButton(
+                tooltip: l10n.itemEditTooltip,
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+            if (onDelete != null)
+              IconButton(
+                tooltip: l10n.itemDeleteTooltip,
+                onPressed: onDelete,
+                icon: const Icon(Icons.delete_outline),
+              ),
           ],
         ),
         const SizedBox(height: HoomiSpacing.sm),

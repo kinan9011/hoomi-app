@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
+import '../../auth/auth_controller.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -69,6 +71,8 @@ class ItemDetailScreen extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
+    final user = ref.watch(authControllerProvider).user;
+    final canWrite = user?.can('items:write') ?? false;
     final isActionInFlight =
         state.actionStatus == ItemActionStatus.submitting;
 
@@ -93,62 +97,63 @@ class ItemDetailScreen extends ConsumerWidget {
                 ref.read(showAllFieldsProvider.notifier).state = !showAll;
               },
             ),
-            PopupMenuButton<String>(
-              enabled: !isActionInFlight,
-              onSelected: (value) async {
-                switch (value) {
-                  case 'duplicate':
-                    await showDialog<void>(
-                      context: context,
-                      builder: (_) =>
-                          DuplicateItemDialog(itemId: itemId),
-                    );
-                  case 'subitem':
-                    if (context.mounted) {
-                      context.push(
-                        Uri(
-                          path: AppRoutes.itemsNew,
-                          queryParameters: {'parentId': itemId},
-                        ).toString(),
+            if (canWrite)
+              PopupMenuButton<String>(
+                enabled: !isActionInFlight,
+                onSelected: (value) async {
+                  switch (value) {
+                    case 'duplicate':
+                      await showDialog<void>(
+                        context: context,
+                        builder: (_) =>
+                            DuplicateItemDialog(itemId: itemId),
                       );
-                    }
-                  case 'template':
-                    final success = await controller.saveAsTemplate();
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          success
-                              ? l10n.saveAsTemplateSuccess
-                              : l10n.saveAsTemplateError,
+                    case 'subitem':
+                      if (context.mounted) {
+                        context.push(
+                          Uri(
+                            path: AppRoutes.itemsNew,
+                            queryParameters: {'parentId': itemId},
+                          ).toString(),
+                        );
+                      }
+                    case 'template':
+                      final success = await controller.saveAsTemplate();
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            success
+                                ? l10n.saveAsTemplateSuccess
+                                : l10n.saveAsTemplateError,
+                          ),
+                          action: success
+                              ? null
+                              : SnackBarAction(
+                                  label: l10n.saveAsTemplateRetry,
+                                  onPressed: () async {
+                                    await controller.saveAsTemplate();
+                                  },
+                                ),
                         ),
-                        action: success
-                            ? null
-                            : SnackBarAction(
-                                label: l10n.saveAsTemplateRetry,
-                                onPressed: () async {
-                                  await controller.saveAsTemplate();
-                                },
-                              ),
-                      ),
-                    );
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: 'duplicate',
-                  child: Text(l10n.duplicateItemMenuLabel),
-                ),
-                PopupMenuItem(
-                  value: 'subitem',
-                  child: Text(l10n.createSubItemMenuLabel),
-                ),
-                PopupMenuItem(
-                  value: 'template',
-                  child: Text(l10n.saveAsTemplateMenuLabel),
-                ),
-              ],
-            ),
+                      );
+                  }
+                },
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: 'duplicate',
+                    child: Text(l10n.duplicateItemMenuLabel),
+                  ),
+                  PopupMenuItem(
+                    value: 'subitem',
+                    child: Text(l10n.createSubItemMenuLabel),
+                  ),
+                  PopupMenuItem(
+                    value: 'template',
+                    child: Text(l10n.saveAsTemplateMenuLabel),
+                  ),
+                ],
+              ),
           ],
           bottom: TabBar(
             // D-03: horizontal TabBar on all screen sizes — no conditionals
@@ -179,6 +184,7 @@ class ItemDetailScreen extends ConsumerWidget {
               path: state.path,
               showAll: showAll,
               onSetPrimary: controller.setPrimaryPhoto,
+              canWrite: canWrite,
             ),
             MaintenanceTabView(itemId: itemId),
             LendingTabView(itemId: itemId),

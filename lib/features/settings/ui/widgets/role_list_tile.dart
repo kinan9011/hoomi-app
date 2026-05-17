@@ -9,11 +9,13 @@ class RoleListTile extends ConsumerWidget {
   const RoleListTile({
     super.key,
     required this.role,
-    required this.onEdit,
+    this.onEdit,
+    this.canManage = true,
   });
 
   final GroupRole role;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
+  final bool canManage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,33 +69,36 @@ class RoleListTile extends ConsumerWidget {
               color: colorScheme.onSurfaceVariant,
               size: 16,
             )
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.edit_outlined),
-                  onPressed: onEdit,
-                  tooltip: 'Edit role',
-                ),
-                const SizedBox(width: HoomiSpacing.xs),
-                isDeleting
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : IconButton(
-                        icon: Icon(
-                          Icons.delete_outline,
-                          color: colorScheme.error,
-                        ),
-                        onPressed: () => ref
-                            .read(rolesControllerProvider.notifier)
-                            .deleteRole(role.id),
-                        tooltip: 'Delete role',
+          : canManage
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (onEdit != null)
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: onEdit,
+                        tooltip: 'Edit role',
                       ),
-              ],
-            ),
+                    const SizedBox(width: HoomiSpacing.xs),
+                    isDeleting
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : IconButton(
+                            icon: Icon(
+                              Icons.delete_outline,
+                              color: colorScheme.error,
+                            ),
+                            onPressed: () => ref
+                                .read(rolesControllerProvider.notifier)
+                                .deleteRole(role.id),
+                            tooltip: 'Delete role',
+                          ),
+                  ],
+                )
+              : null,
     );
   }
 }
