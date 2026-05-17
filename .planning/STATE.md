@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-09-PLAN.md — AdminBackupScreen (2-tab), ScheduleDialog (2026-05-17)
-last_updated: "2026-05-17T08:49:00Z"
+stopped_at: Completed 28-10-PLAN.md — AdminModulesScreen with actionId toggle guard (2026-05-17)
+last_updated: "2026-05-17T06:36:23Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 109
+  completed_plans: 110
   percent: 55
 ---
 
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-08-PLAN.md — Auth Providers UI. 2/2 tasks complete. AuthProviderDialog (5 fields, obscured secret, context.mounted+sectionError==null pop guard, l10n.cancel), AuthProviderListTile (enabled chip, deletingId spinner, delete confirm dialog), AdminAuthScreen (no AppBar, FAB, RefreshIndicator, EmptyStateView). 0 flutter analyze errors. Deviation: _save() refactored to accept BuildContext as parameter for lint compliance. (2026-05-17)
+Completed 28-10-PLAN.md — AdminModulesScreen. 2/2 tasks complete. AdminModulesScreen ConsumerWidget (no AppBar, RefreshIndicator, state.modules.when()), _ModuleTile ConsumerWidget (Card + SwitchListTile, actionId guard disables onChanged, CircularProgressIndicator 24x24 in secondary while toggling). All 11 Phase 28 tests GREEN. 0 flutter analyze errors. Deviation: replaced deprecated activeColor with activeThumbColor. (2026-05-17)
+
+Previously: Completed 28-08-PLAN.md — Auth Providers UI. 2/2 tasks complete. AuthProviderDialog (5 fields, obscured secret, context.mounted+sectionError==null pop guard, l10n.cancel), AuthProviderListTile (enabled chip, deletingId spinner, delete confirm dialog), AdminAuthScreen (no AppBar, FAB, RefreshIndicator, EmptyStateView). 0 flutter analyze errors. Deviation: _save() refactored to accept BuildContext as parameter for lint compliance. (2026-05-17)
 
 Previously: Completed 28-05-PLAN.md — AuthProvidersController + ModulesController. 2/2 tasks complete. AuthProvidersController (load, createProvider, updateProvider, deleteProvider with isSubmitting/deletingId guards), ModulesController (load, toggleModule with actionId guard). CTR28-02 and CTR28-04 GREEN. 0 flutter analyze errors. Deviation: CTR28-04 test updated from RED-phase stub assertion to GREEN behavior verification. (2026-05-17)
 
