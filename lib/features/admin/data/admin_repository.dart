@@ -347,11 +347,12 @@ class AdminRepository {
 
   /// Imports a backup via POST /api/v1/admin/backups/import (multipart).
   Future<void> importBackup(String filePath, String strategy) async {
+    final file = await MultipartFile.fromFile(filePath);
     await _guard(
       () => _dio.post<void>(
         '/api/v1/admin/backups/import',
         data: FormData.fromMap({
-          'file': MultipartFile.fromFileSync(filePath),
+          'file': file,
           'strategy': strategy,
         }),
       ),
