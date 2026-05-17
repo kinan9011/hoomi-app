@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/ui/admin_ai_screen.dart';
+import '../../features/admin/ui/admin_auth_screen.dart';
+import '../../features/admin/ui/admin_backup_screen.dart';
 import '../../features/admin/ui/admin_branding_screen.dart';
 import '../../features/admin/ui/admin_collections_screen.dart';
+import '../../features/admin/ui/admin_landing_page_screen.dart';
+import '../../features/admin/ui/admin_modules_screen.dart';
 import '../../features/admin/ui/admin_shell.dart';
 import '../../features/admin/ui/admin_subscriptions_screen.dart';
 import '../../features/admin/ui/admin_unblock_screen.dart';
@@ -370,6 +375,26 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.adminBranding,
             builder: (context, state) => const AdminBrandingScreen(),
           ),
+          GoRoute(
+            path: AppRoutes.adminLandingPage,
+            builder: (context, state) => const AdminLandingPageScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminAuth,
+            builder: (context, state) => const AdminAuthScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminAi,
+            builder: (context, state) => const AdminAiScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminBackup,
+            builder: (context, state) => const AdminBackupScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminModules,
+            builder: (context, state) => const AdminModulesScreen(),
+          ),
         ],
       ),
     ],
@@ -425,7 +450,12 @@ abstract final class AppRoutes {
   static const adminUnblockRequests = '/admin/unblock-requests';
   static const adminSubscriptions = '/admin/subscriptions';
   static const adminCollections   = '/admin/collections';
-  static const adminBranding      = '/admin/branding';
+  static const adminBranding       = '/admin/branding';
+  static const adminLandingPage    = '/admin/landing-page';
+  static const adminAuth           = '/admin/auth';
+  static const adminAi             = '/admin/ai';
+  static const adminBackup         = '/admin/backup';
+  static const adminModules        = '/admin/modules';
 
   static String itemDetail(String id) => '/items/$id';
 
