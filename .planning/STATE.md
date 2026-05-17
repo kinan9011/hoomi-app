@@ -83,7 +83,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 67% |
-| 27 | Admin Panel — Subscriptions, Collections, Branding | Pending | 0% |
+| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 14% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
 | 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
@@ -204,9 +204,17 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **SUMMARY files:** `26-01-SUMMARY.md`, `26-03-SUMMARY.md`, `26-04-SUMMARY.md`, `26-05-SUMMARY.md`, `26-06-SUMMARY.md`
 - **Key decisions:** All AdminUser/PaginatedUsers/UnblockRequest fields required; DateTime for createdAt via json_serializable default ISO 8601 parsing; denyUnblockRequest uses positional String reason (not optional named) to match controller+test contract; load() resets hasMore=true (optimistic); only loadMore() sets hasMore=false when page not full; commonCancel l10n key does not exist — use cancel; DropdownButtonFormField uses initialValue not value (Flutter 3.41.5)
 
+## Completed Phase 27 (In Progress)
+
+- **Status:** Execution in progress — 1/9 plans complete (27-01 models + build_runner).
+- **Goal:** Admin subscriptions (tier CRUD, user subs), collections list, and branding settings.
+- **Plans:** 1/9 complete
+- **SUMMARY files:** `27-01-SUMMARY.md`
+- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase
+
 ## Next Command
 
-`/gsd-autonomous --from 26`
+`/gsd-autonomous --from 27`
 
 ## Preplanned Phase 03
 
