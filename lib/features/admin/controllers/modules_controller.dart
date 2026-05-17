@@ -45,10 +45,25 @@ class ModulesController extends StateNotifier<ModulesState> {
   final AdminRepository _repository;
 
   Future<void> load() async {
-    throw UnimplementedError();
+    state = state.copyWith(modules: const AsyncLoading());
+    try {
+      final data = await _repository.fetchModules();
+      state = state.copyWith(modules: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(modules: AsyncError(error, stack));
+    }
   }
 
   Future<void> toggleModule(String id, bool enabled) async {
-    throw UnimplementedError();
+    if (state.actionId == id) return;
+    state = state.copyWith(actionId: id, clearSectionError: true);
+    try {
+      await _repository.toggleModule(id, enabled);
+      await load();
+    } catch (error) {
+      state = state.copyWith(clearActionId: true, sectionError: error.toString());
+      return;
+    }
+    state = state.copyWith(clearActionId: true);
   }
 }

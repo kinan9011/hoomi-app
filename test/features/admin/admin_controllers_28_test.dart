@@ -193,17 +193,18 @@ void main() {
 
         final notifier = container.read(modulesControllerProvider.notifier);
 
-        // Stub throws UnimplementedError in RED phase
-        // This verifies controller exists with actionId field
+        // Before toggle: actionId is null
         expect(
           container.read(modulesControllerProvider).actionId,
           isNull,
         );
 
-        expect(
-          () => notifier.toggleModule('m1', true),
-          throwsA(isA<UnimplementedError>()),
-        );
+        // After toggleModule completes: actionId cleared, modules loaded
+        await notifier.toggleModule('m1', true);
+
+        final state = container.read(modulesControllerProvider);
+        expect(state.actionId, isNull);
+        expect(state.modules, isA<AsyncData<List<AppModule>>>());
       },
     );
   });
