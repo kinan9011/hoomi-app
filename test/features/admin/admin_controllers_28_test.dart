@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -112,15 +114,13 @@ void main() {
     test(
       'CTR28-03: startExport sets state.isExporting to true while job running',
       () async {
+        // Use a Completer to pause startExport so we can check isExporting=true
+        // before the async repository call completes.
+        final completer = Completer<BackupJob>();
+
         when(
           () => mockRepo.startExport(any()),
-        ).thenAnswer(
-          (_) async => BackupJob(
-            id: 'job1',
-            status: 'pending',
-            progress: 0.0,
-          ),
-        );
+        ).thenAnswer((_) => completer.future);
 
         // fetchBackupJob called during polling — returns completed job
         when(
@@ -128,10 +128,15 @@ void main() {
         ).thenAnswer(
           (_) async => BackupJob(
             id: 'job1',
-            status: 'complete',
+            status: 'completed',
             progress: 1.0,
           ),
         );
+
+        // fetchBackups called by loadBackups() after timer completes
+        when(
+          () => mockRepo.fetchBackups(),
+        ).thenAnswer((_) async => <BackupFile>[]);
 
         final container = ProviderContainer(
           overrides: [
@@ -150,12 +155,21 @@ void main() {
           isFalse,
         );
 
-        // Call startExport — stub throws UnimplementedError in RED phase
-        // This test verifies the controller exists and state field is declared
+        // Start export (do not await) — isExporting=true set synchronously
+        // before the first await inside startExport
+        unawaited(notifier.startExport(['all']));
+
+        // Yield to let synchronous state update propagate
+        await Future.microtask(() {});
+
+        // isExporting must be true while the job is still in-flight
         expect(
-          () => notifier.startExport(['all']),
-          throwsA(isA<UnimplementedError>()),
+          container.read(backupControllerProvider).isExporting,
+          isTrue,
         );
+
+        // Unblock the repository call to allow clean teardown
+        completer.complete(BackupJob(id: 'job1', status: 'pending', progress: 0.0));
       },
     );
   });
