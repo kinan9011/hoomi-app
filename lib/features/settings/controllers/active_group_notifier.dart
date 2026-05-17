@@ -1,18 +1,65 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/settings_models.dart';
 
+const _activeGroupIdKey = 'active_group_id';
+
+/// Simple [StateProvider] that holds the active group ID as a string.
+///
+/// [GroupHeaderInterceptor] reads this via `ref.read` (not watch) to inject
+/// the `X-Group-Id` header on every Dio request.
 final activeGroupIdProvider = StateProvider<String?>((ref) => null);
 
+/// Manages the currently active group ([GroupInfo]) with persistence.
+///
+/// - [setGroup] updates state, syncs [activeGroupIdProvider], and persists
+///   the group ID to [SharedPreferences].
+/// - [init] restores the persisted group ID on app startup.
 final activeGroupNotifierProvider =
-    StateNotifierProvider<ActiveGroupNotifier, GroupInfo?>(
-      (ref) => throw UnimplementedError(),
-    );
+    StateNotifierProvider<ActiveGroupNotifier, GroupInfo?>((ref) {
+  final notifier = ActiveGroupNotifier();
+  notifier._ref = ref;
+  notifier.init();
+  return notifier;
+});
 
 class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
   ActiveGroupNotifier() : super(null);
 
-  Future<void> init() => throw UnimplementedError();
+  /// Set by the production provider; null in tests.
+  Ref? _ref;
 
-  Future<void> setGroup(GroupInfo group) => throw UnimplementedError();
+  /// Loads the persisted group ID from [SharedPreferences] and syncs
+  /// [activeGroupIdProvider]. The full [GroupInfo] is loaded lazily when the
+  /// user opens the collection switcher.
+  Future<void> init() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final storedId = prefs.getString(_activeGroupIdKey);
+      if (storedId != null && mounted) {
+        _ref?.read(activeGroupIdProvider.notifier).state = storedId;
+      }
+    } catch (_) {
+      // SharedPreferences requires platform binding; silently skip in tests.
+    }
+  }
+
+  /// Switches the active group: updates state, syncs the string provider
+  /// for the Dio interceptor, and persists to [SharedPreferences].
+  Future<void> setGroup(GroupInfo group) async {
+    state = group;
+    _ref?.read(activeGroupIdProvider.notifier).state = group.id;
+    await _persist(group.id);
+  }
+
+  Future<void> _persist(String groupId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_activeGroupIdKey, groupId);
+    } catch (_) {
+      // SharedPreferences requires platform binding; silently skip in tests
+      // or environments where the binding is not initialized.
+    }
+  }
 }

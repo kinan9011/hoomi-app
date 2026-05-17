@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../auth/models/auth_models.dart';
+import '../../notifications/models/notification_models.dart';
 import '../models/settings_models.dart';
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
@@ -396,13 +397,58 @@ class SettingsRepository {
     );
   }
 
-  // --- API Keys (stub — Wave 4 will implement) ---
+  // ─── Notification Preferences ───────────────────────────────────────────────
 
-  Future<List<dynamic>> fetchApiKeys() => throw UnimplementedError();
+  /// Fetches notification preferences from GET /api/v1/notifications/preferences.
+  Future<NotificationPreferences> fetchNotificationPreferences() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/notifications/preferences'),
+    );
+    return NotificationPreferences.fromJson(r.data ?? {});
+  }
 
-  Future<dynamic> createApiKey(String name) => throw UnimplementedError();
+  /// Updates notification preferences via PUT /api/v1/notifications/preferences.
+  Future<void> updateNotificationPreferences(
+    NotificationPreferences prefs,
+  ) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/notifications/preferences',
+        data: prefs.toJson(),
+      ),
+    );
+  }
 
-  Future<void> deleteApiKey(String id) => throw UnimplementedError();
+  // ─── API Keys ────────────────────────────────────────────────────────────────
+
+  /// Fetches all API keys from GET /api/v1/api-keys.
+  Future<List<ApiKey>> fetchApiKeys() async {
+    final r = await _guard(
+      () => _dio.get<List<dynamic>>('/api/v1/api-keys'),
+    );
+    return (r.data ?? [])
+        .cast<Map<String, dynamic>>()
+        .map(ApiKey.fromJson)
+        .toList();
+  }
+
+  /// Creates an API key via POST /api/v1/api-keys.
+  Future<ApiKey> createApiKey(String name) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/api-keys',
+        data: {'name': name},
+      ),
+    );
+    return ApiKey.fromJson(r.data ?? {});
+  }
+
+  /// Deletes an API key via DELETE /api/v1/api-keys/{id} (204 No Content).
+  Future<void> deleteApiKey(String id) async {
+    await _guard(
+      () => _dio.delete<void>('/api/v1/api-keys/$id'),
+    );
+  }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
