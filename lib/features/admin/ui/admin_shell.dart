@@ -16,12 +16,23 @@ class AdminShell extends ConsumerWidget {
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final currentRoute = GoRouterState.of(context).uri.path;
-    final selectedIndex =
-        currentRoute.startsWith(AppRoutes.adminUnblockRequests) ? 1 : 0;
+    final selectedIndex = currentRoute.startsWith(AppRoutes.adminUnblockRequests)
+        ? 1
+        : currentRoute.startsWith(AppRoutes.adminSubscriptions)
+            ? 2
+            : currentRoute.startsWith(AppRoutes.adminCollections)
+                ? 3
+                : currentRoute.startsWith(AppRoutes.adminBranding)
+                    ? 4
+                    : 0;
 
-    void onDestinationSelected(int i) => context.go(
-      i == 0 ? AppRoutes.adminUsers : AppRoutes.adminUnblockRequests,
-    );
+    void onDestinationSelected(int i) => context.go(switch (i) {
+      1 => AppRoutes.adminUnblockRequests,
+      2 => AppRoutes.adminSubscriptions,
+      3 => AppRoutes.adminCollections,
+      4 => AppRoutes.adminBranding,
+      _ => AppRoutes.adminUsers,
+    });
 
     final railDestinations = [
       NavigationRailDestination(
@@ -33,6 +44,21 @@ class AdminShell extends ConsumerWidget {
         icon: const Icon(Icons.lock_open_outlined),
         selectedIcon: const Icon(Icons.lock_open),
         label: Text(l10n.adminUnblockTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.subscriptions_outlined),
+        selectedIcon: const Icon(Icons.subscriptions),
+        label: Text(l10n.adminSubscriptionsTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.folder_outlined),
+        selectedIcon: const Icon(Icons.folder),
+        label: Text(l10n.adminCollectionsTitle),
+      ),
+      NavigationRailDestination(
+        icon: const Icon(Icons.palette_outlined),
+        selectedIcon: const Icon(Icons.palette),
+        label: Text(l10n.adminBrandingTitle),
       ),
     ];
 
@@ -54,6 +80,32 @@ class AdminShell extends ConsumerWidget {
         title: Text(l10n.adminUnblockTitle),
         selected: selectedIndex == 1,
         onTap: () => context.go(AppRoutes.adminUnblockRequests),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 2
+              ? Icons.subscriptions
+              : Icons.subscriptions_outlined,
+        ),
+        title: Text(l10n.adminSubscriptionsTitle),
+        selected: selectedIndex == 2,
+        onTap: () => context.go(AppRoutes.adminSubscriptions),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 3 ? Icons.folder : Icons.folder_outlined,
+        ),
+        title: Text(l10n.adminCollectionsTitle),
+        selected: selectedIndex == 3,
+        onTap: () => context.go(AppRoutes.adminCollections),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 4 ? Icons.palette : Icons.palette_outlined,
+        ),
+        title: Text(l10n.adminBrandingTitle),
+        selected: selectedIndex == 4,
+        onTap: () => context.go(AppRoutes.adminBranding),
       ),
     ];
 
