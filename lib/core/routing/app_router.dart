@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/notifications/ui/notification_preferences_screen.dart';
+import '../../features/notifications/ui/notifications_screen.dart';
+import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/admin/ui/admin_ai_screen.dart';
 import '../../features/admin/ui/admin_auth_screen.dart';
 import '../../features/admin/ui/admin_backup_screen.dart';
@@ -272,8 +275,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.notifications,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.notifications),
+                builder: (context, state) => const NotificationsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'preferences',
+                    builder: (context, state) =>
+                        const NotificationPreferencesScreen(),
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.collections,
@@ -295,6 +304,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.reports,
                 builder: (context, state) => const ReportsScreen(),
+              ),
+              GoRoute(
+                path: AppRoutes.apiKeys,
+                builder: (context, state) => const ApiKeysScreen(),
               ),
             ],
           ),
@@ -458,6 +471,8 @@ abstract final class AppRoutes {
   static const equipment = '/equipment';
   static const backups = '/backups';
   static const notifications = '/notifications';
+  static const notificationPreferences = '/notifications/preferences';
+  static const apiKeys = '/api-keys';
   static const collections = '/collections';
   static const maintenance = '/maintenance';
   static const templates = '/templates';
@@ -530,6 +545,7 @@ const _protectedPaths = <String>{
   AppRoutes.adminSubscriptions,
   AppRoutes.adminCollections,
   AppRoutes.adminBranding,
+  AppRoutes.apiKeys,
 };
 
 String? _sanitizeRestoreTarget(String? value) {

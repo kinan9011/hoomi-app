@@ -71,6 +71,13 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push(AppRoutes.settingsRoles),
           ),
           ListTile(
+            leading: const Icon(Icons.key_outlined),
+            title: Text(l10n.apiKeySettingsTile),
+            subtitle: Text(l10n.apiKeySettingsTileSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.apiKeys),
+          ),
+          ListTile(
             leading: const Icon(Icons.webhook_outlined),
             title: Text(l10n.notifiersTile),
             trailing: const Icon(Icons.chevron_right),
