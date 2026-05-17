@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:hoomi_app/features/settings/controllers/api_keys_controller.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
 
 class MockSettingsRepository extends Mock implements SettingsRepository {}
 
