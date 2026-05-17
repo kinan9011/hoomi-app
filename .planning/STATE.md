@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-11-PLAN.md — AdminShell + Router Integration. 2/2 tasks complete. AdminShell extended to 10 NavigationRailDestinations, Drawer Divider at index 4/5 boundary, selectedIndex chain 0-9, onDestinationSelected cases 0-9. app_router.dart: 5 AppRoutes constants, 5 GoRoutes, 5 imports. Prerequisite: created AdminLandingPageScreen + AdminAiScreen (missing from worktree). All 20 Phase 28 tests GREEN. 0 flutter analyze errors. (2026-05-17)
+Completed 30-01-PLAN.md — Freezed Models. 2/2 tasks complete. AppNotification/NotificationPreferences/PaginatedNotifications @freezed classes in notification_models.dart. ApiKey @freezed appended to settings_models.dart (String? value, T-30-01-01). Stub ApiKey removed from api_keys_controller.dart. build_runner 440 outputs, flutter analyze 0 errors. (2026-05-17)
+
+Previously: Completed 28-11-PLAN.md — AdminShell + Router Integration. 2/2 tasks complete. AdminShell extended to 10 NavigationRailDestinations, Drawer Divider at index 4/5 boundary, selectedIndex chain 0-9, onDestinationSelected cases 0-9. app_router.dart: 5 AppRoutes constants, 5 GoRoutes, 5 imports. Prerequisite: created AdminLandingPageScreen + AdminAiScreen (missing from worktree). All 20 Phase 28 tests GREEN. 0 flutter analyze errors. (2026-05-17)
 
 Previously: Completed 28-10-PLAN.md — AdminModulesScreen. 2/2 tasks complete. AdminModulesScreen ConsumerWidget (no AppBar, RefreshIndicator, state.modules.when()), _ModuleTile ConsumerWidget (Card + SwitchListTile, actionId guard disables onChanged, CircularProgressIndicator 24x24 in secondary while toggling). All 11 Phase 28 tests GREEN. 0 flutter analyze errors. Deviation: replaced deprecated activeColor with activeThumbColor. (2026-05-17)
 
@@ -236,14 +238,14 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Active Phase 30
 
-- **Status:** Executing (2026-05-17) — Plan 1/10 complete (30-00 TDD RED baseline)
+- **Status:** Executing (2026-05-17) — Plan 2/10 complete (30-00 TDD RED baseline, 30-01 freezed models)
 - **Goal:** Add notification system, collection switcher, permission-based UI gating, and API keys CRUD app-wide.
 - **Plans:** 10 (30-00 TDD RED, 30-01 models, 30-02 ARB keys, 30-03 notifications repo+permissions ext, 30-04 settings repo+group interceptor, 30-05 notifications controllers, 30-06 API keys controller, 30-07 NotificationsScreen UI, 30-08 ApiKeysScreen UI, 30-09 shell wiring+router+permission gating)
 - **Research:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-RESEARCH.md`
 - **Context:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-CONTEXT.md`
 - **UI-SPEC:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-UI-SPEC.md`
 - **Validation:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-VALIDATION.md`
-- **Key decisions:** Bell icon in AdaptiveShell app bar with unread badge; swipe-to-delete + mark-all-read; collection switcher via tappable app bar title → BottomSheet; can()/canAny() extension on AuthUser hides restricted actions; API key value shown once on creation; /api-keys top-level protected route
+- **Key decisions:** Bell icon in AdaptiveShell app bar with unread badge; swipe-to-delete + mark-all-read; collection switcher via tappable app bar title → BottomSheet; can()/canAny() extension on AuthUser hides restricted actions; API key value shown once on creation; /api-keys top-level protected route; PaginatedNotifications is a concrete @freezed class (no shared PaginatedResult<T> generic); ApiKey.value is String? nullable per threat T-30-01-01
 
 ## Next Command
 
