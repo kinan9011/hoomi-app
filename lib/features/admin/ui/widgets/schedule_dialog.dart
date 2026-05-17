@@ -49,9 +49,9 @@ class _ScheduleDialogState extends ConsumerState<ScheduleDialog> {
       await notifier.createSchedule(input);
     }
 
-    if (!context.mounted) return;
+    if (!mounted) return;
     final error = ref.read(backupControllerProvider).sectionError;
-    if (error == null) {
+    if (error == null && context.mounted) {
       Navigator.pop(context);
     }
   }
