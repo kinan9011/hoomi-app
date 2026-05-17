@@ -73,8 +73,16 @@ class BrandingController extends StateNotifier<BrandingState> {
     try {
       await _repository.saveBranding(input);
       if (state.pendingLogoPath != null) {
-        await _repository.uploadLogo(state.pendingLogoPath!);
-        state = state.copyWith(clearPendingLogoPath: true);
+        try {
+          await _repository.uploadLogo(state.pendingLogoPath!);
+          state = state.copyWith(clearPendingLogoPath: true);
+        } catch (error) {
+          state = state.copyWith(
+            isSubmitting: false,
+            sectionError: 'Logo upload failed: ${error.toString()}',
+          );
+          return;
+        }
       }
       await load();
     } catch (error) {
