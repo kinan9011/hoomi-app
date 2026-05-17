@@ -224,9 +224,9 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`, `27-05-SUMMARY.md`, `27-06-SUMMARY.md`, `27-07-SUMMARY.md`, `27-08-SUMMARY.md`
 - **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await; SubscriptionTier/SubscriptionTierInput typedefs added in admin_models.dart so test files compile without name collision; UserSubscriptionsController.load() fetches users + tiers sequentially (fetchUserSubscriptions then fetchTiers); AdminBrandingScreen AppBar omitted (AdminShell owns outer AppBar per existing pattern); pickLogo() wired via file_picker in UI before controller.pickLogo(path)
 
-## Planned Phase 29
+## Completed Phase 29
 
-- **Status:** Planned (2026-05-17) — 7 plans in 4 waves; ready for execution.
+- **Status:** Execution complete (2026-05-17) — all 7/7 plans complete. Awaiting human UAT (5 items).
 - **Goal:** Add OIDC social login, forgot password flow, and blocked user screen to the auth screens.
 - **Plans:** 7 (29-00 TDD RED, 29-01 model+l10n, 29-02 repository, 29-03 controller, 29-04 ForgotPasswordScreen, 29-05 BlockedScreen, 29-06 router+LoginScreen integration)
 - **Research:** `.planning/phases/29-cross-cutting-auth-enhancements/29-RESEARCH.md`
@@ -236,7 +236,7 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Next Command
 
-`/gsd-autonomous --from 29`
+`/gsd-autonomous --from 30`
 
 ## Preplanned Phase 03
 
