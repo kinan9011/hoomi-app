@@ -87,6 +87,14 @@ class AuthController extends StateNotifier<AuthState> {
     try {
       read(activeAuthTokenProvider.notifier).state = storedToken;
       final user = await _repository.currentUser();
+      if (user.isBlocked) {
+        state = AuthState(
+          status: AuthStatus.blocked,
+          user: user,
+          keepSignedIn: true,
+        );
+        return;
+      }
       state = AuthState(
         status: AuthStatus.authenticated,
         user: user,
@@ -240,6 +248,14 @@ class AuthController extends StateNotifier<AuthState> {
         await _tokenStore.clearToken();
       }
       final user = await _repository.currentUser();
+      if (user.isBlocked) {
+        state = AuthState(
+          status: AuthStatus.blocked,
+          user: user,
+          keepSignedIn: keepSignedIn,
+        );
+        return;
+      }
       state = AuthState(
         status: AuthStatus.authenticated,
         user: user,
