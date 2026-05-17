@@ -91,71 +91,71 @@ flutter pub add web_socket_channel
 ### System Architecture Diagram
 
 ```
-                    ┌─────────────────────────────┐
-                    │       Hoomi Backend          │
-                    │  GET /api/v1/items?q=...     │
-                    │  WS  /ws (mutation events)   │
-                    └────────┬──────────┬──────────┘
-                             │ HTTP     │ WebSocket
-                    ┌────────┴──────────┴──────────┐
-                    │      Dart Client Layer        │
-                    │                               │
-                    │  ItemsRepository.fetchItems() │
-                    │  WebSocketService             │
-                    │    ├─ connect(token, baseUrl)  │
-                    │    ├─ disconnect()             │
-                    │    ├─ stream → WsEvent         │
-                    │    └─ _reconnectWithBackoff()  │
-                    └────────┬──────────┬──────────┘
-                             │          │
-              ┌──────────────┴──┐  ┌────┴─────────────────┐
-              │ Search Provider  │  │ WS Event Dispatcher  │
-              │ (search overlay) │  │ (StreamProvider →    │
-              │                  │  │  invalidate providers)│
-              └────────┬─────────┘  └────┬────────────────┘
-                       │                 │
-              ┌────────┴─────────────────┴──────────┐
-              │          AdaptiveShell               │
-              │  ┌─────────────────────────────┐     │
-              │  │ AppBar: [search] [bell]     │     │
-              │  ├─────────────────────────────┤     │
-              │  │ Shortcuts+Actions wrapper    │     │
-              │  │  Ctrl+N → QuickCreateSheet  │     │
-              │  │  Ctrl+F → Search overlay    │     │
-              │  │  Ctrl+/ → Help dialog       │     │
-              │  ├─────────────────────────────┤     │
-              │  │ Body: navigation shell       │     │
-              │  │  + WS reconnection banner   │     │
-              │  └─────────────────────────────┘     │
-              │                                      │
-              │  Dashboard: QuickCreateFAB           │
-              │  Items List: QuickCreateFAB           │
-              │  Form screens: Ctrl+S (local)         │
-              └──────────────────────────────────────┘
+                    +-----------------------------+
+                    |       Hoomi Backend          |
+                    |  GET /api/v1/items?q=...     |
+                    |  WS  /ws (mutation events)   |
+                    +--------+-----------+---------+
+                             | HTTP      | WebSocket
+                    +--------+-----------+---------+
+                    |      Dart Client Layer        |
+                    |                               |
+                    |  ItemsRepository.fetchItems() |
+                    |  WebSocketService             |
+                    |    +- connect(token, baseUrl)  |
+                    |    +- disconnect()             |
+                    |    +- stream -> WsEvent        |
+                    |    +- _reconnectWithBackoff()  |
+                    +--------+-----------+----------+
+                             |           |
+              +--------------+--+  +-----+----------------+
+              | Search Provider  |  | WS Event Dispatcher  |
+              | (search overlay) |  | (StreamProvider ->   |
+              |                  |  |  invalidate providers)|
+              +--------+---------+  +-----+---------------+
+                       |                  |
+              +--------+------------------+--------+
+              |          AdaptiveShell               |
+              |  +-----------------------------+     |
+              |  | AppBar: [search] [bell]     |     |
+              |  +-----------------------------+     |
+              |  | Shortcuts+Actions wrapper    |     |
+              |  |  Ctrl+N -> QuickCreateSheet  |     |
+              |  |  Ctrl+F -> Search overlay    |     |
+              |  |  Ctrl+/ -> Help dialog       |     |
+              |  +-----------------------------+     |
+              |  | Body: navigation shell       |     |
+              |  |  + WS reconnection banner   |     |
+              |  +-----------------------------+     |
+              |                                      |
+              |  Dashboard: QuickCreateFAB           |
+              |  Items List: QuickCreateFAB           |
+              |  Form screens: Ctrl+S (local)         |
+              +--------------------------------------+
 ```
 
 ### Recommended Project Structure
 ```
 lib/
-├── core/
-│   ├── routing/
-│   │   └── adaptive_shell.dart          # MODIFY: add search icon, Shortcuts/Actions wrapper, WS banner
-│   └── websocket/
-│       ├── websocket_service.dart       # NEW: connection management, reconnect, stream
-│       ├── websocket_event.dart         # NEW: @freezed WsEvent union type
-│       └── websocket_provider.dart      # NEW: StreamProvider, event dispatcher, provider invalidation
-├── features/
-│   ├── search/
-│   │   ├── ui/
-│   │   │   ├── global_search_overlay.dart    # NEW: full-screen search overlay
-│   │   │   └── search_result_tile.dart       # NEW: item result tile widget
-│   │   └── data/
-│   │       └── recent_searches_store.dart    # NEW: SharedPreferences recent searches
-│   └── shell/
-│       └── widgets/
-│           ├── quick_create_fab.dart          # NEW: permission-gated FAB
-│           ├── quick_create_sheet.dart        # NEW: bottom sheet with 3 options
-│           └── keyboard_shortcuts_dialog.dart # NEW: Ctrl+/ help dialog
++-- core/
+|   +-- routing/
+|   |   +-- adaptive_shell.dart          # MODIFY: add search icon, Shortcuts/Actions wrapper, WS banner
+|   +-- websocket/
+|       +-- websocket_service.dart       # NEW: connection management, reconnect, stream
+|       +-- websocket_event.dart         # NEW: @freezed WsEvent union type
+|       +-- websocket_provider.dart      # NEW: StreamProvider, event dispatcher, provider invalidation
++-- features/
+    +-- search/
+    |   +-- ui/
+    |   |   +-- global_search_overlay.dart    # NEW: full-screen search overlay
+    |   |   +-- search_result_tile.dart       # NEW: item result tile widget
+    |   +-- data/
+    |       +-- recent_searches_store.dart    # NEW: SharedPreferences recent searches
+    +-- shell/
+        +-- widgets/
+            +-- quick_create_fab.dart          # NEW: permission-gated FAB
+            +-- quick_create_sheet.dart        # NEW: bottom sheet with 3 options
+            +-- keyboard_shortcuts_dialog.dart # NEW: Ctrl+/ help dialog
 ```
 
 ### Pattern 1: WebSocket Service (Connection + Reconnect)
@@ -468,20 +468,23 @@ class QuickCreateFab extends ConsumerWidget {
 
 ## Open Questions
 
-1. **WebSocket endpoint path and auth mechanism**
+1. **WebSocket endpoint path and auth mechanism** (RESOLVED)
    - What we know: Backend exists at the base URL. CONTEXT.md says "WebSocket URL derived from existing server URL config (same base, `/ws` path)."
    - What's unclear: Exact WS endpoint path, how auth token is passed (header, query param, or protocol), and what message format the server uses.
    - Recommendation: Plan should include a discovery step or make the WS path/auth configurable. Use `/ws` as default per CONTEXT.md.
+   - **Resolution:** Use `/ws` default per CONTEXT.md. Auth token passed via protocols array. Plan 02 implements this.
 
-2. **WebSocket message format from backend**
+2. **WebSocket message format from backend** (RESOLVED)
    - What we know: CONTEXT.md says "typed event classes" and Claude has discretion over format design.
    - What's unclear: Whether backend already sends WS events, or if this is client-only infrastructure awaiting backend support.
    - Recommendation: Design the client-side event model. If backend WS is not ready, the service layer connects and silently handles empty/no-event streams. The invalidation infrastructure is still useful for manual refresh triggers.
+   - **Resolution:** WsEvent @freezed union model with type+payload designed in Plan 01. Client-side event model is the contract; backend adapts to it.
 
-3. **Debounce value: 300ms vs existing 400ms**
+3. **Debounce value: 300ms vs existing 400ms** (RESOLVED)
    - What we know: CONTEXT.md locks 300ms for global search. `Env.searchDebounceMsec` is 400ms (used by items search field).
    - What's unclear: Whether to update the existing constant or add a new one.
    - Recommendation: Add `Env.globalSearchDebounceMsec = 300` as a separate constant. Items list search can keep 400ms. They are different UX contexts.
+   - **Resolution:** Add `Env.globalSearchDebounceMsec = 300` as separate constant in Plan 01. Existing 400ms unchanged.
 
 ## Environment Availability
 
