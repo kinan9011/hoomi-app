@@ -7,46 +7,63 @@ import '../models/admin_models.dart';
 
 class BackupState {
   const BackupState({
-    required this.files,
+    required this.backups,
     required this.schedules,
-    this.activeJob,
+    this.sectionError,
     this.isExporting = false,
     this.isImporting = false,
-    this.sectionError,
+    this.isSubmitting = false,
+    this.jobId,
+    this.jobProgress = 0.0,
+    this.deletingId,
   });
 
   const BackupState.initial()
-      : files = const AsyncLoading(),
+      : backups = const AsyncLoading(),
         schedules = const AsyncLoading(),
-        activeJob = null,
+        sectionError = null,
         isExporting = false,
         isImporting = false,
-        sectionError = null;
+        isSubmitting = false,
+        jobId = null,
+        jobProgress = 0.0,
+        deletingId = null;
 
-  final AsyncValue<List<BackupFile>> files;
+  final AsyncValue<List<BackupFile>> backups;
   final AsyncValue<List<BackupSchedule>> schedules;
-  final BackupJob? activeJob;
+  final String? sectionError;
   final bool isExporting;
   final bool isImporting;
-  final String? sectionError;
+  final bool isSubmitting;
+  final String? jobId;
+  final double jobProgress;
+  final String? deletingId;
 
   BackupState copyWith({
-    AsyncValue<List<BackupFile>>? files,
+    AsyncValue<List<BackupFile>>? backups,
     AsyncValue<List<BackupSchedule>>? schedules,
-    BackupJob? activeJob,
-    bool clearActiveJob = false,
-    bool? isExporting,
-    bool? isImporting,
     String? sectionError,
     bool clearSectionError = false,
+    bool? isExporting,
+    bool? isImporting,
+    bool? isSubmitting,
+    String? jobId,
+    bool clearJobId = false,
+    double? jobProgress,
+    String? deletingId,
+    bool clearDeletingId = false,
   }) {
     return BackupState(
-      files: files ?? this.files,
+      backups: backups ?? this.backups,
       schedules: schedules ?? this.schedules,
-      activeJob: clearActiveJob ? null : (activeJob ?? this.activeJob),
+      sectionError:
+          clearSectionError ? null : (sectionError ?? this.sectionError),
       isExporting: isExporting ?? this.isExporting,
       isImporting: isImporting ?? this.isImporting,
-      sectionError: clearSectionError ? null : (sectionError ?? this.sectionError),
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+      jobId: clearJobId ? null : (jobId ?? this.jobId),
+      jobProgress: jobProgress ?? this.jobProgress,
+      deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
   }
 }
@@ -66,37 +83,157 @@ class BackupController extends StateNotifier<BackupState> {
   final AdminRepository _repository;
   Timer? _pollTimer;
 
-  Future<void> load() async {
-    throw UnimplementedError();
+  // ---------------------------------------------------------------------------
+  // Load
+  // ---------------------------------------------------------------------------
+
+  Future<void> loadBackups() async {
+    state = state.copyWith(backups: const AsyncLoading());
+    try {
+      final data = await _repository.fetchBackups();
+      state = state.copyWith(backups: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(backups: AsyncError(error, stack));
+    }
   }
+
+  Future<void> loadSchedules() async {
+    state = state.copyWith(schedules: const AsyncLoading());
+    try {
+      final data = await _repository.fetchSchedules();
+      state = state.copyWith(schedules: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(schedules: AsyncError(error, stack));
+    }
+  }
+
+  Future<void> load() async {
+    await Future.wait([loadBackups(), loadSchedules()]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Export with Timer polling
+  // ---------------------------------------------------------------------------
 
   Future<void> startExport(List<String> modules) async {
-    throw UnimplementedError();
+    state = state.copyWith(isExporting: true, clearSectionError: true);
+    try {
+      final job = await _repository.startExport(modules);
+      state = state.copyWith(jobId: job.id);
+      _pollTimer =
+          Timer.periodic(const Duration(seconds: 3), (_) => _pollJob(job.id));
+    } catch (e) {
+      state = state.copyWith(isExporting: false, sectionError: e.toString());
+    }
   }
 
-  Future<void> importBackup(String filePath, String mode) async {
-    throw UnimplementedError();
+  Future<void> _pollJob(String jobId) async {
+    try {
+      final job = await _repository.fetchBackupJob(jobId);
+      state = state.copyWith(jobProgress: job.progress);
+      if (job.status == 'completed' || job.status == 'failed') {
+        _pollTimer?.cancel();
+        _pollTimer = null;
+        state = state.copyWith(isExporting: false, clearJobId: true);
+        if (job.status == 'completed') await loadBackups();
+      }
+    } catch (_) {
+      // Silent — keep polling
+    }
   }
+
+  // ---------------------------------------------------------------------------
+  // Import
+  // ---------------------------------------------------------------------------
+
+  Future<void> importBackup(String filePath, String strategy) async {
+    state = state.copyWith(isImporting: true, clearSectionError: true);
+    try {
+      await _repository.importBackup(filePath, strategy);
+      await loadBackups();
+    } catch (e) {
+      state = state.copyWith(isImporting: false, sectionError: e.toString());
+      return;
+    }
+    state = state.copyWith(isImporting: false);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Delete backup
+  // ---------------------------------------------------------------------------
 
   Future<void> deleteBackup(String id) async {
-    throw UnimplementedError();
+    if (state.deletingId == id) return;
+    state = state.copyWith(deletingId: id, clearSectionError: true);
+    try {
+      await _repository.deleteBackup(id);
+      await loadBackups();
+    } catch (e) {
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: e.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(clearDeletingId: true);
   }
 
+  // ---------------------------------------------------------------------------
+  // Schedule CRUD
+  // ---------------------------------------------------------------------------
+
   Future<void> createSchedule(BackupScheduleInput input) async {
-    throw UnimplementedError();
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.createSchedule(input);
+      await loadSchedules();
+    } catch (e) {
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(isSubmitting: false);
   }
 
   Future<void> updateSchedule(String id, BackupScheduleInput input) async {
-    throw UnimplementedError();
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.updateSchedule(id, input);
+      await loadSchedules();
+    } catch (e) {
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(isSubmitting: false);
   }
 
   Future<void> deleteSchedule(String id) async {
-    throw UnimplementedError();
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.deleteSchedule(id);
+      await loadSchedules();
+    } catch (e) {
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(isSubmitting: false);
   }
+
+  // ---------------------------------------------------------------------------
+  // Lifecycle
+  // ---------------------------------------------------------------------------
 
   @override
   void dispose() {
-    _pollTimer?.cancel();
+    _pollTimer?.cancel(); // CRITICAL — prevents setState-after-dispose
     super.dispose();
   }
 }
