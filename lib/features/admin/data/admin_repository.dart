@@ -238,90 +238,196 @@ class AdminRepository {
 
   /// Fetches landing page HTML from GET /api/v1/admin/landing-page.
   Future<LandingPageContent> fetchLandingPage() async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/landing-page'),
+    );
+    return LandingPageContent.fromJson(r.data ?? {});
   }
 
   /// Saves landing page HTML via PUT /api/v1/admin/landing-page.
   Future<void> saveLandingPage(String content) async {
-    throw UnimplementedError();
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/admin/landing-page',
+        data: {'content': content},
+      ),
+    );
   }
 
   // --- Auth Providers ---
 
   /// Fetches auth providers from GET /api/v1/admin/auth/providers.
   Future<List<AuthProvider>> fetchAuthProviders() async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/auth/providers'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(AuthProvider.fromJson).toList();
   }
 
   /// Creates an auth provider via POST /api/v1/admin/auth/providers.
   Future<AuthProvider> createAuthProvider(AuthProviderInput input) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/admin/auth/providers',
+        data: input.toJson(),
+      ),
+    );
+    return AuthProvider.fromJson(r.data ?? {});
   }
 
   /// Updates an auth provider via PUT /api/v1/admin/auth/providers/{id}.
   Future<AuthProvider> updateAuthProvider(String id, AuthProviderInput input) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/admin/auth/providers/$id',
+        data: input.toJson(),
+      ),
+    );
+    return AuthProvider.fromJson(r.data ?? {});
   }
 
   /// Deletes an auth provider via DELETE /api/v1/admin/auth/providers/{id}.
   Future<void> deleteAuthProvider(String id) async {
-    throw UnimplementedError();
+    await _guard(
+      () => _dio.delete<void>('/api/v1/admin/auth/providers/$id'),
+    );
+  }
+
+  // --- AI / MCP Config ---
+
+  /// Fetches MCP configuration from GET /api/v1/admin/mcp/config.
+  Future<McpConfig> fetchMcpConfig() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/mcp/config'),
+    );
+    return McpConfig.fromJson(r.data ?? {});
+  }
+
+  /// Saves MCP configuration via PUT /api/v1/admin/mcp/config.
+  Future<void> saveMcpConfig(McpConfig config) async {
+    await _guard(
+      () => _dio.put<void>('/api/v1/admin/mcp/config', data: config.settings),
+    );
   }
 
   // --- Backups ---
 
+  /// Fetches backup files from GET /api/v1/admin/backups.
+  Future<List<BackupFile>> fetchBackups() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/backups'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(BackupFile.fromJson).toList();
+  }
+
   /// Starts a backup export job via POST /api/v1/admin/backups/export.
   Future<BackupJob> startExport(List<String> modules) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/admin/backups/export',
+        data: {'modules': modules},
+      ),
+    );
+    return BackupJob.fromJson(r.data ?? {});
   }
 
   /// Fetches backup job status via GET /api/v1/admin/backups/jobs/{jobId}.
   Future<BackupJob> fetchBackupJob(String jobId) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/backups/jobs/$jobId'),
+    );
+    return BackupJob.fromJson(r.data ?? {});
   }
 
-  /// Imports a backup via POST /api/v1/admin/backups/import.
-  Future<void> importBackup(String filePath, String mode) async {
-    throw UnimplementedError();
+  /// Imports a backup via POST /api/v1/admin/backups/import (multipart).
+  Future<void> importBackup(String filePath, String strategy) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/admin/backups/import',
+        data: FormData.fromMap({
+          'file': MultipartFile.fromFileSync(filePath),
+          'strategy': strategy,
+        }),
+      ),
+    );
   }
 
   /// Deletes a backup file via DELETE /api/v1/admin/backups/{id}.
   Future<void> deleteBackup(String id) async {
-    throw UnimplementedError();
+    await _guard(
+      () => _dio.delete<void>('/api/v1/admin/backups/$id'),
+    );
   }
 
   // --- Backup Schedules ---
 
   /// Fetches scheduled backups from GET /api/v1/admin/backups/schedules.
   Future<List<BackupSchedule>> fetchSchedules() async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/backups/schedules'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(BackupSchedule.fromJson).toList();
   }
 
   /// Creates a backup schedule via POST /api/v1/admin/backups/schedules.
   Future<BackupSchedule> createSchedule(BackupScheduleInput input) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/admin/backups/schedules',
+        data: input.toJson(),
+      ),
+    );
+    return BackupSchedule.fromJson(r.data ?? {});
   }
 
   /// Updates a backup schedule via PUT /api/v1/admin/backups/schedules/{id}.
   Future<BackupSchedule> updateSchedule(String id, BackupScheduleInput input) async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/admin/backups/schedules/$id',
+        data: input.toJson(),
+      ),
+    );
+    return BackupSchedule.fromJson(r.data ?? {});
   }
 
   /// Deletes a backup schedule via DELETE /api/v1/admin/backups/schedules/{id}.
   Future<void> deleteSchedule(String id) async {
-    throw UnimplementedError();
+    await _guard(
+      () => _dio.delete<void>('/api/v1/admin/backups/schedules/$id'),
+    );
   }
 
   // --- Modules ---
 
   /// Fetches app modules from GET /api/v1/admin/modules.
   Future<List<AppModule>> fetchModules() async {
-    throw UnimplementedError();
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/admin/modules'),
+    );
+    final data = r.data;
+    final items =
+        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(AppModule.fromJson).toList();
   }
 
   /// Toggles a module via PUT /api/v1/admin/modules/{id}.
   Future<void> toggleModule(String id, bool enabled) async {
-    throw UnimplementedError();
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/admin/modules/$id',
+        data: {'enabled': enabled},
+      ),
+    );
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
