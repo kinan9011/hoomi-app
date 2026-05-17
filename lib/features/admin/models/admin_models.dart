@@ -139,6 +139,11 @@ class AdminCollection with _$AdminCollection {
       _$AdminCollectionFromJson(json);
 }
 
+/// Type aliases so tests can use shorter names without colliding with the
+/// payments enum `SubscriptionTier` (which lives in a different package tree).
+typedef SubscriptionTier = AdminSubscriptionTier;
+typedef SubscriptionTierInput = AdminSubscriptionTierInput;
+
 /// Branding settings returned by GET /api/v1/admin/branding.
 @freezed
 class BrandingSettings with _$BrandingSettings {
