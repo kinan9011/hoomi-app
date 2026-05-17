@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-11-PLAN.md — AdminShell 10 destinations + 5 GoRoutes (2026-05-17)
+stopped_at: Phase 28 complete — starting Phase 29 (Cross-Cutting Auth Enhancements) (2026-05-17)
 last_updated: "2026-05-17"
 progress:
   total_phases: 31
-  completed_phases: 17
+  completed_phases: 20
   total_plans: 141
-  completed_plans: 111
-  percent: 55
+  completed_plans: 123
+  percent: 65
 ---
 
 # Project State: Hoomi Flutter App MVP
@@ -224,9 +224,19 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`, `27-05-SUMMARY.md`, `27-06-SUMMARY.md`, `27-07-SUMMARY.md`, `27-08-SUMMARY.md`
 - **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await; SubscriptionTier/SubscriptionTierInput typedefs added in admin_models.dart so test files compile without name collision; UserSubscriptionsController.load() fetches users + tiers sequentially (fetchUserSubscriptions then fetchTiers); AdminBrandingScreen AppBar omitted (AdminShell owns outer AppBar per existing pattern); pickLogo() wired via file_picker in UI before controller.pickLogo(path)
 
+## Planned Phase 29
+
+- **Status:** Planned (2026-05-17) — 7 plans in 4 waves; ready for execution.
+- **Goal:** Add OIDC social login, forgot password flow, and blocked user screen to the auth screens.
+- **Plans:** 7 (29-00 TDD RED, 29-01 model+l10n, 29-02 repository, 29-03 controller, 29-04 ForgotPasswordScreen, 29-05 BlockedScreen, 29-06 router+LoginScreen integration)
+- **Research:** `.planning/phases/29-cross-cutting-auth-enhancements/29-RESEARCH.md`
+- **Context:** `.planning/phases/29-cross-cutting-auth-enhancements/29-CONTEXT.md`
+- **Validation:** `.planning/phases/29-cross-cutting-auth-enhancements/29-VALIDATION.md`
+- **Key decisions:** OIDC buttons below credentials with divider; url_launcher external browser; /forgot-password + /blocked use AuthFormShell; AuthStatus.blocked new enum value; router state listener redirects; OidcProvider in auth/models/; GET /api/v1/auth/providers public endpoint
+
 ## Next Command
 
-`/gsd-autonomous --from 27`
+`/gsd-autonomous --from 29`
 
 ## Preplanned Phase 03
 
