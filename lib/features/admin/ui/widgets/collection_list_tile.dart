@@ -87,6 +87,7 @@ class CollectionListTile extends ConsumerWidget {
     );
 
     if (result == true) {
+      if (!context.mounted) return;
       ref
           .read(collectionsControllerProvider.notifier)
           .deleteCollection(collection.id);
