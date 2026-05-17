@@ -9,7 +9,7 @@ progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 102
+  completed_plans: 103
   percent: 55
 ---
 
@@ -20,7 +20,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 27 — Admin Panel: Subscriptions, Collections, Branding (Wave 5 remaining)
+**Current focus:** Phase 27 — Admin Panel: Subscriptions, Collections, Branding (verifying)
 
 ## Completed Phase 13
 
@@ -83,7 +83,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 67% |
-| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 14% |
+| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 100% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
 | 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
@@ -206,10 +206,10 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Completed Phase 27 (In Progress)
 
-- **Status:** Execution in progress — 8/9 plans complete (Wave 4 done: 27-06 AdminSubscriptionsScreen, 27-07 AdminCollectionsScreen + AdminBrandingScreen). Wave 5 (27-08: shell wiring + routing) remains.
+- **Status:** Execution complete (2026-05-17) — all 9/9 plans complete. AdminShell wired with 5 destinations, 3 new GoRoutes. Awaiting verification.
 - **Goal:** Admin subscriptions (tier CRUD, user subs), collections list, and branding settings.
-- **Plans:** 8/9 complete
-- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`, `27-05-SUMMARY.md`, `27-06-SUMMARY.md`, `27-07-SUMMARY.md`
+- **Plans:** 9/9 complete
+- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`, `27-05-SUMMARY.md`, `27-06-SUMMARY.md`, `27-07-SUMMARY.md`, `27-08-SUMMARY.md`
 - **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await; SubscriptionTier/SubscriptionTierInput typedefs added in admin_models.dart so test files compile without name collision; UserSubscriptionsController.load() fetches users + tiers sequentially (fetchUserSubscriptions then fetchTiers); AdminBrandingScreen AppBar omitted (AdminShell owns outer AppBar per existing pattern); pickLogo() wired via file_picker in UI before controller.pickLogo(path)
 
 ## Next Command
