@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 30-01-PLAN.md — Freezed Models. 2/2 tasks complete. AppNotification/NotificationPreferences/PaginatedNotifications @freezed classes in notification_models.dart. ApiKey @freezed appended to settings_models.dart (String? value, T-30-01-01). Stub ApiKey removed from api_keys_controller.dart. build_runner 440 outputs, flutter analyze 0 errors. (2026-05-17)
+Completed 30-02-PLAN.md — ARB Localization. 2/2 tasks complete. 38 new notif*/apiKey*/group* keys added to app_en.arb + Arabic translations in app_ar.arb. flutter gen-l10n exits 0, 0 errors. No collisions with existing notificationsModule/Toggle keys. (2026-05-17)
+
+Previously: Completed 30-01-PLAN.md — Freezed Models. 2/2 tasks complete. AppNotification/NotificationPreferences/PaginatedNotifications @freezed classes in notification_models.dart. ApiKey @freezed appended to settings_models.dart (String? value, T-30-01-01). Stub ApiKey removed from api_keys_controller.dart. build_runner 440 outputs, flutter analyze 0 errors. (2026-05-17)
 
 Previously: Completed 28-11-PLAN.md — AdminShell + Router Integration. 2/2 tasks complete. AdminShell extended to 10 NavigationRailDestinations, Drawer Divider at index 4/5 boundary, selectedIndex chain 0-9, onDestinationSelected cases 0-9. app_router.dart: 5 AppRoutes constants, 5 GoRoutes, 5 imports. Prerequisite: created AdminLandingPageScreen + AdminAiScreen (missing from worktree). All 20 Phase 28 tests GREEN. 0 flutter analyze errors. (2026-05-17)
 
@@ -238,7 +240,7 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Active Phase 30
 
-- **Status:** Executing (2026-05-17) — Plan 2/10 complete (30-00 TDD RED baseline, 30-01 freezed models)
+- **Status:** Executing (2026-05-17) — Plan 3/10 complete (30-00 TDD RED baseline, 30-01 freezed models, 30-02 ARB localization)
 - **Goal:** Add notification system, collection switcher, permission-based UI gating, and API keys CRUD app-wide.
 - **Plans:** 10 (30-00 TDD RED, 30-01 models, 30-02 ARB keys, 30-03 notifications repo+permissions ext, 30-04 settings repo+group interceptor, 30-05 notifications controllers, 30-06 API keys controller, 30-07 NotificationsScreen UI, 30-08 ApiKeysScreen UI, 30-09 shell wiring+router+permission gating)
 - **Research:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-RESEARCH.md`
