@@ -83,7 +83,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 67% |
-| 27 | Admin Panel — Subscriptions, Collections, Branding | Pending | 0% |
+| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 56% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
 | 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
@@ -158,6 +158,10 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 - **Key patterns:** Single SecurityController (NotifierProvider), qr_flutter for QR display, pinput for TOTP entry, AlertDialog for both recovery codes and delete confirmation, logout() via authController for post-delete cleanup
 
 ## Last Session
+
+Completed 27-05-PLAN.md — CollectionsController + BrandingController. 2/2 tasks complete (combined commit). COL-01..03 + BRD-01..05 GREEN (8 tests). 16 total admin tests GREEN. 0 analyze errors (2026-05-17).
+
+## Last Session (prior)
 
 Completed 26-06-PLAN.md — AdminUsersScreen + UserListTile. 2/2 tasks complete. 8/8 admin tests GREEN. 0 analyze errors (2026-05-17).
 
