@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: verifying
-stopped_at: Completed 28-00-PLAN.md — TDD RED baseline (2026-05-17)
-last_updated: "2026-05-17T04:00:00.000Z"
+stopped_at: Completed 28-01-PLAN.md — @freezed model codegen Wave 1 (2026-05-17)
+last_updated: "2026-05-17T06:08:51Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 104
+  completed_plans: 105
   percent: 55
 ---
 
@@ -159,7 +159,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-00-PLAN.md — TDD RED baseline for Phase 28. 3/3 tasks complete. 16 repo RED tests + 4 controller RED tests. 5 stub controllers created. 0 analyze errors (2026-05-17).
+Completed 28-01-PLAN.md — @freezed models Wave 1. 2/2 tasks complete. 10 stub Dart classes replaced with @freezed classes. build_runner regenerated admin_models.freezed.dart + admin_models.g.dart. 0 analyze errors. RED tests still fail at runtime (2026-05-17).
 
 Previously: Completed 26-06-PLAN.md — AdminUsersScreen + UserListTile. 2/2 tasks complete. 8/8 admin tests GREEN. 0 analyze errors (2026-05-17).
 
