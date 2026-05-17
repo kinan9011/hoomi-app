@@ -98,8 +98,9 @@ class UserSubscriptionsController
 
   Future<void> loadMore() async {
     if (state.isLoadingMore || !state.hasMore) return;
-    final existingItems =
-        (state.users as AsyncData<List<UserSubscription>>).value;
+    final existingData = state.users;
+    if (existingData is! AsyncData<List<UserSubscription>>) return;
+    final existingItems = existingData.value;
     state = state.copyWith(isLoadingMore: true);
     try {
       final nextPage = state.currentPage + 1;
@@ -110,7 +111,7 @@ class UserSubscriptionsController
       state = state.copyWith(
         users: AsyncData([...existingItems, ...result.items]),
         currentPage: nextPage,
-        hasMore: result.items.length == _pageSize,
+        hasMore: (existingItems.length + result.items.length) < result.total,
         isLoadingMore: false,
       );
     } catch (e) {
