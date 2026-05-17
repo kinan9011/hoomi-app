@@ -875,6 +875,32 @@ Plans:
 
 **Depends on:** Phases 3 and 23
 
+**Plans:** 10 plans
+
+**Wave 0** (unblocked — RED test stubs)
+- [ ] 30-00-PLAN.md — RED test stubs: 14 failing tests (NOT-01..05, COL-SW-01..02, PERM-01..02, KEY-01..03, RTE-30..31) + stub source files
+
+**Wave 1** (blocked on Wave 0; parallel)
+- [ ] 30-01-PLAN.md — @freezed models: AppNotification, NotificationPreferences, PaginatedNotifications, ApiKey + build_runner
+- [ ] 30-02-PLAN.md — L10n: 42 new notif*/group*/apiKey* keys in app_en.arb + app_ar.arb
+
+**Wave 2** (blocked on Wave 1; parallel)
+- [ ] 30-03-PLAN.md — NotificationsRepository (6 Dio methods) + AuthUserPermissions extension (can/canAny)
+- [ ] 30-04-PLAN.md — SettingsRepository: 5 new methods (notif prefs + api keys CRUD) + ActiveGroupNotifier + GroupHeaderInterceptor + dioProvider wiring
+
+**Wave 3** (blocked on Wave 2; parallel)
+- [ ] 30-05-PLAN.md — NotificationsController (paginated + unread count) + NotificationPreferencesController
+- [ ] 30-06-PLAN.md — ApiKeysController (load/createKey/deleteKey)
+
+**Wave 4** (blocked on Wave 3; parallel)
+- [ ] 30-07-PLAN.md — NotificationsScreen + NotificationTile + NotificationPreferencesScreen
+- [ ] 30-08-PLAN.md — ApiKeysScreen + ApiKeyTile + create/delete dialogs
+
+**Wave 5** (blocked on Wave 4)
+- [ ] 30-09-PLAN.md — AdaptiveShell (bell + group title) + GroupSwitcherSheet + router wiring + SettingsScreen tile + human verify
+
+**Requirements:** NOT-01..05, COL-SW-01..02, PERM-01..02, KEY-01..03, RTE-30..31
+
 ## Phase 31: Cross-Cutting — Real-Time Updates, Global Search, Polish
 
 **Goal:** Add WebSocket live updates, global inventory search, quick-create shortcuts, and desktop keyboard bindings.
