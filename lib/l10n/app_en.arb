@@ -1560,5 +1560,30 @@
   "@apiKeySettingsTile": {},
 
   "apiKeySettingsTileSubtitle": "Manage API keys for external integrations",
-  "@apiKeySettingsTileSubtitle": {}
+  "@apiKeySettingsTileSubtitle": {},
+
+  "globalSearchTooltip": "Search",
+  "globalSearchHint": "Search your inventory",
+  "globalSearchHintBody": "Find items by name, description, or asset ID",
+  "globalSearchPlaceholder": "Search items...",
+  "globalSearchNoResults": "No items found",
+  "globalSearchNoResultsBody": "Try a different search term",
+  "globalSearchRecent": "Recent",
+  "globalSearchClearRecent": "Clear recent",
+  "globalSearchError": "Could not load results. Try again.",
+  "quickCreateTitle": "Create New",
+  "quickCreateItem": "New Item",
+  "quickCreateLocation": "New Location",
+  "quickCreateTag": "New Tag",
+  "wsReconnecting": "Reconnecting...",
+  "wsDisconnected": "Connection lost. Data may be outdated.",
+  "wsRetry": "Retry",
+  "wsConnected": "Connected",
+  "shortcutsTitle": "Keyboard Shortcuts",
+  "shortcutsClose": "Close",
+  "shortcutsNew": "Create new item, location, or tag",
+  "shortcutsSave": "Save current form",
+  "shortcutsSearch": "Open search",
+  "shortcutsHelp": "Show keyboard shortcuts",
+  "shortcutsEscape": "Close overlay or dialog"
 }

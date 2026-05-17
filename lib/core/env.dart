@@ -50,4 +50,13 @@ class Env {
 
   /// Debounce duration for search input in milliseconds.
   static const int searchDebounceMsec = 400;
+
+  /// SharedPreferences key for persisted recent search queries.
+  static const String recentSearchesKey = 'recent_searches';
+
+  /// Debounce duration for global search input in milliseconds.
+  static const int globalSearchDebounceMsec = 300;
+
+  /// Maximum exponential back-off cap for WebSocket reconnection in seconds.
+  static const int wsMaxBackoffSeconds = 30;
 }
