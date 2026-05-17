@@ -3556,4 +3556,77 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get apiKeySettingsTileSubtitle =>
       'Manage API keys for external integrations';
+
+  @override
+  String get globalSearchTooltip => 'Search';
+
+  @override
+  String get globalSearchHint => 'Search your inventory';
+
+  @override
+  String get globalSearchHintBody =>
+      'Find items by name, description, or asset ID';
+
+  @override
+  String get globalSearchPlaceholder => 'Search items...';
+
+  @override
+  String get globalSearchNoResults => 'No items found';
+
+  @override
+  String get globalSearchNoResultsBody => 'Try a different search term';
+
+  @override
+  String get globalSearchRecent => 'Recent';
+
+  @override
+  String get globalSearchClearRecent => 'Clear recent';
+
+  @override
+  String get globalSearchError => 'Could not load results. Try again.';
+
+  @override
+  String get quickCreateTitle => 'Create New';
+
+  @override
+  String get quickCreateItem => 'New Item';
+
+  @override
+  String get quickCreateLocation => 'New Location';
+
+  @override
+  String get quickCreateTag => 'New Tag';
+
+  @override
+  String get wsReconnecting => 'Reconnecting...';
+
+  @override
+  String get wsDisconnected => 'Connection lost. Data may be outdated.';
+
+  @override
+  String get wsRetry => 'Retry';
+
+  @override
+  String get wsConnected => 'Connected';
+
+  @override
+  String get shortcutsTitle => 'Keyboard Shortcuts';
+
+  @override
+  String get shortcutsClose => 'Close';
+
+  @override
+  String get shortcutsNew => 'Create new item, location, or tag';
+
+  @override
+  String get shortcutsSave => 'Save current form';
+
+  @override
+  String get shortcutsSearch => 'Open search';
+
+  @override
+  String get shortcutsHelp => 'Show keyboard shortcuts';
+
+  @override
+  String get shortcutsEscape => 'Close overlay or dialog';
 }

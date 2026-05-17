@@ -6643,6 +6643,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage API keys for external integrations'**
   String get apiKeySettingsTileSubtitle;
+
+  /// No description provided for @globalSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get globalSearchTooltip;
+
+  /// No description provided for @globalSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your inventory'**
+  String get globalSearchHint;
+
+  /// No description provided for @globalSearchHintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find items by name, description, or asset ID'**
+  String get globalSearchHintBody;
+
+  /// No description provided for @globalSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items...'**
+  String get globalSearchPlaceholder;
+
+  /// No description provided for @globalSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get globalSearchNoResults;
+
+  /// No description provided for @globalSearchNoResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term'**
+  String get globalSearchNoResultsBody;
+
+  /// No description provided for @globalSearchRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get globalSearchRecent;
+
+  /// No description provided for @globalSearchClearRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent'**
+  String get globalSearchClearRecent;
+
+  /// No description provided for @globalSearchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load results. Try again.'**
+  String get globalSearchError;
+
+  /// No description provided for @quickCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New'**
+  String get quickCreateTitle;
+
+  /// No description provided for @quickCreateItem.
+  ///
+  /// In en, this message translates to:
+  /// **'New Item'**
+  String get quickCreateItem;
+
+  /// No description provided for @quickCreateLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'New Location'**
+  String get quickCreateLocation;
+
+  /// No description provided for @quickCreateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New Tag'**
+  String get quickCreateTag;
+
+  /// No description provided for @wsReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting...'**
+  String get wsReconnecting;
+
+  /// No description provided for @wsDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Data may be outdated.'**
+  String get wsDisconnected;
+
+  /// No description provided for @wsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get wsRetry;
+
+  /// No description provided for @wsConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get wsConnected;
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard Shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get shortcutsClose;
+
+  /// No description provided for @shortcutsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new item, location, or tag'**
+  String get shortcutsNew;
+
+  /// No description provided for @shortcutsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save current form'**
+  String get shortcutsSave;
+
+  /// No description provided for @shortcutsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Open search'**
+  String get shortcutsSearch;
+
+  /// No description provided for @shortcutsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show keyboard shortcuts'**
+  String get shortcutsHelp;
+
+  /// No description provided for @shortcutsEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Close overlay or dialog'**
+  String get shortcutsEscape;
 }
 
 class _AppLocalizationsDelegate

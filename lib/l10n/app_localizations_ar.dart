@@ -3554,4 +3554,77 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get apiKeySettingsTileSubtitle =>
       'إدارة مفاتيح API للتكاملات الخارجية';
+
+  @override
+  String get globalSearchTooltip => 'بحث';
+
+  @override
+  String get globalSearchHint => 'ابحث في مخزونك';
+
+  @override
+  String get globalSearchHintBody =>
+      'ابحث عن العناصر بالاسم أو الوصف أو رقم الأصل';
+
+  @override
+  String get globalSearchPlaceholder => 'ابحث عن عناصر...';
+
+  @override
+  String get globalSearchNoResults => 'لم يتم العثور على عناصر';
+
+  @override
+  String get globalSearchNoResultsBody => 'جرّب مصطلح بحث مختلف';
+
+  @override
+  String get globalSearchRecent => 'الأخيرة';
+
+  @override
+  String get globalSearchClearRecent => 'مسح الأخيرة';
+
+  @override
+  String get globalSearchError => 'تعذّر تحميل النتائج. حاول مجددًا.';
+
+  @override
+  String get quickCreateTitle => 'إنشاء جديد';
+
+  @override
+  String get quickCreateItem => 'عنصر جديد';
+
+  @override
+  String get quickCreateLocation => 'موقع جديد';
+
+  @override
+  String get quickCreateTag => 'وسم جديد';
+
+  @override
+  String get wsReconnecting => 'جارٍ إعادة الاتصال...';
+
+  @override
+  String get wsDisconnected => 'انقطع الاتصال. قد تكون البيانات قديمة.';
+
+  @override
+  String get wsRetry => 'إعادة المحاولة';
+
+  @override
+  String get wsConnected => 'متصل';
+
+  @override
+  String get shortcutsTitle => 'اختصارات لوحة المفاتيح';
+
+  @override
+  String get shortcutsClose => 'إغلاق';
+
+  @override
+  String get shortcutsNew => 'إنشاء عنصر أو موقع أو وسم جديد';
+
+  @override
+  String get shortcutsSave => 'حفظ النموذج الحالي';
+
+  @override
+  String get shortcutsSearch => 'فتح البحث';
+
+  @override
+  String get shortcutsHelp => 'عرض اختصارات لوحة المفاتيح';
+
+  @override
+  String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
 }
