@@ -245,3 +245,22 @@ Map<String, dynamic> _$$TrashItemImplToJson(_$TrashItemImpl instance) =>
       'deletedAt': instance.deletedAt.toIso8601String(),
       'locationName': instance.locationName,
     };
+
+_$ApiKeyImpl _$$ApiKeyImplFromJson(Map<String, dynamic> json) => _$ApiKeyImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  lastUsedAt: json['lastUsedAt'] == null
+      ? null
+      : DateTime.parse(json['lastUsedAt'] as String),
+  value: json['value'] as String?,
+);
+
+Map<String, dynamic> _$$ApiKeyImplToJson(_$ApiKeyImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'lastUsedAt': instance.lastUsedAt?.toIso8601String(),
+      'value': instance.value,
+    };

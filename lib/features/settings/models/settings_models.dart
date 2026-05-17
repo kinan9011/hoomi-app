@@ -189,3 +189,20 @@ class TrashItem with _$TrashItem {
   factory TrashItem.fromJson(Map<String, dynamic> json) =>
       _$TrashItemFromJson(json);
 }
+
+/// An API key returned by GET /api/v1/api-keys.
+/// The [value] field is only populated in the POST create response;
+/// it is null in all subsequent GET list responses.
+@freezed
+class ApiKey with _$ApiKey {
+  const factory ApiKey({
+    required String id,
+    required String name,
+    required DateTime createdAt,
+    DateTime? lastUsedAt,
+    String? value,
+  }) = _ApiKey;
+
+  factory ApiKey.fromJson(Map<String, dynamic> json) =>
+      _$ApiKeyFromJson(json);
+}

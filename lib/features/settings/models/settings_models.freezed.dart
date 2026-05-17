@@ -3090,3 +3090,244 @@ abstract class _TrashItem implements TrashItem {
   _$$TrashItemImplCopyWith<_$TrashItemImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ApiKey _$ApiKeyFromJson(Map<String, dynamic> json) {
+  return _ApiKey.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ApiKey {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  DateTime? get lastUsedAt => throw _privateConstructorUsedError;
+  String? get value => throw _privateConstructorUsedError;
+
+  /// Serializes this ApiKey to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ApiKey
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ApiKeyCopyWith<ApiKey> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ApiKeyCopyWith<$Res> {
+  factory $ApiKeyCopyWith(ApiKey value, $Res Function(ApiKey) then) =
+      _$ApiKeyCopyWithImpl<$Res, ApiKey>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    DateTime createdAt,
+    DateTime? lastUsedAt,
+    String? value,
+  });
+}
+
+/// @nodoc
+class _$ApiKeyCopyWithImpl<$Res, $Val extends ApiKey>
+    implements $ApiKeyCopyWith<$Res> {
+  _$ApiKeyCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ApiKey
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? createdAt = null,
+    Object? lastUsedAt = freezed,
+    Object? value = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            lastUsedAt: freezed == lastUsedAt
+                ? _value.lastUsedAt
+                : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            value: freezed == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ApiKeyImplCopyWith<$Res> implements $ApiKeyCopyWith<$Res> {
+  factory _$$ApiKeyImplCopyWith(
+    _$ApiKeyImpl value,
+    $Res Function(_$ApiKeyImpl) then,
+  ) = __$$ApiKeyImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    DateTime createdAt,
+    DateTime? lastUsedAt,
+    String? value,
+  });
+}
+
+/// @nodoc
+class __$$ApiKeyImplCopyWithImpl<$Res>
+    extends _$ApiKeyCopyWithImpl<$Res, _$ApiKeyImpl>
+    implements _$$ApiKeyImplCopyWith<$Res> {
+  __$$ApiKeyImplCopyWithImpl(
+    _$ApiKeyImpl _value,
+    $Res Function(_$ApiKeyImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ApiKey
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? createdAt = null,
+    Object? lastUsedAt = freezed,
+    Object? value = freezed,
+  }) {
+    return _then(
+      _$ApiKeyImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        lastUsedAt: freezed == lastUsedAt
+            ? _value.lastUsedAt
+            : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        value: freezed == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ApiKeyImpl implements _ApiKey {
+  const _$ApiKeyImpl({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    this.lastUsedAt,
+    this.value,
+  });
+
+  factory _$ApiKeyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ApiKeyImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final DateTime createdAt;
+  @override
+  final DateTime? lastUsedAt;
+  @override
+  final String? value;
+
+  @override
+  String toString() {
+    return 'ApiKey(id: $id, name: $name, createdAt: $createdAt, lastUsedAt: $lastUsedAt, value: $value)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ApiKeyImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.lastUsedAt, lastUsedAt) ||
+                other.lastUsedAt == lastUsedAt) &&
+            (identical(other.value, value) || other.value == value));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, createdAt, lastUsedAt, value);
+
+  /// Create a copy of ApiKey
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ApiKeyImplCopyWith<_$ApiKeyImpl> get copyWith =>
+      __$$ApiKeyImplCopyWithImpl<_$ApiKeyImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ApiKeyImplToJson(this);
+  }
+}
+
+abstract class _ApiKey implements ApiKey {
+  const factory _ApiKey({
+    required final String id,
+    required final String name,
+    required final DateTime createdAt,
+    final DateTime? lastUsedAt,
+    final String? value,
+  }) = _$ApiKeyImpl;
+
+  factory _ApiKey.fromJson(Map<String, dynamic> json) = _$ApiKeyImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  DateTime get createdAt;
+  @override
+  DateTime? get lastUsedAt;
+  @override
+  String? get value;
+
+  /// Create a copy of ApiKey
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ApiKeyImplCopyWith<_$ApiKeyImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

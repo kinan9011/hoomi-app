@@ -1,24 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// TODO: move to settings_models.dart in Wave 1
-class ApiKey {
-  final String id;
-  final String name;
-  final DateTime createdAt;
-  final DateTime? lastUsedAt;
-  final String? value;
-
-  const ApiKey({
-    required this.id,
-    required this.name,
-    required this.createdAt,
-    this.lastUsedAt,
-    this.value,
-  });
-
-  factory ApiKey.fromJson(Map<String, dynamic> json) =>
-      throw UnimplementedError();
-}
+import '../models/settings_models.dart';
 
 class ApiKeysState {
   const ApiKeysState({
