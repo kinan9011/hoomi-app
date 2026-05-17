@@ -913,6 +913,27 @@ Plans:
 
 **Depends on:** All prior phases
 
+**Plans:** 7 plans
+
+**Wave 1** (unblocked)
+- [ ] 31-01-PLAN.md — Models + Env constants + pubspec dep + ARB keys + RecentSearchesStore
+
+**Wave 2** (blocked on Wave 1)
+- [ ] 31-02-PLAN.md — WebSocketService + WebSocketProvider (connection, reconnect, event dispatch)
+
+**Wave 3** (blocked on Wave 1; 31-03 and 31-04 run in parallel)
+- [ ] 31-03-PLAN.md — GlobalSearchOverlay + SearchResultTile + search tests
+- [ ] 31-04-PLAN.md — QuickCreateFab + QuickCreateSheet + KeyboardShortcutsDialog + FAB tests
+
+**Wave 4** (blocked on Waves 2-3; 31-05 and 31-06 run in parallel)
+- [ ] 31-05-PLAN.md — AdaptiveShell integration (search icon, shortcuts wrapper, WS banner)
+- [ ] 31-06-PLAN.md — DashboardScreen + ItemsListScreen FAB + ItemFormScreen Ctrl+S
+
+**Wave 5** (blocked on Wave 4)
+- [ ] 31-07-PLAN.md — Full verification + human checkpoint
+
+**Requirements:** RT-01..04, SRCH-01..03, QC-01..03, KB-01..04
+
 ---
 
 ## Dependency Graph
