@@ -46,6 +46,23 @@
 
 </details>
 
+### Post-v1.0 QA
+
+- [ ] Phase 32: UI Completeness Audit Against Design Handoff
+  - **Goal:** Systematically verify every route, screen, feature, option, button, modal, dialog, navigation element, and back button from UI_FUNCTIONALITY_DESIGN_HANDOFF.md exists and is functional in the Flutter app. Produce a comprehensive gap analysis report.
+  - **Canonical refs:** `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend/UI_FUNCTIONALITY_DESIGN_HANDOFF.md`
+  - **Plans:** 9 plans
+  - Plans:
+    - [ ] 32-01-PLAN.md — Audit Auth and Onboarding section
+    - [ ] 32-02-PLAN.md — Audit Dashboard section
+    - [ ] 32-03-PLAN.md — Audit Inventory section (largest: items, locations, tags, templates, maintenance, calendar)
+    - [ ] 32-04-PLAN.md — Audit Reports and Tools section
+    - [ ] 32-05-PLAN.md — Audit Account Pages section
+    - [ ] 32-06-PLAN.md — Audit Collection Settings section
+    - [ ] 32-07-PLAN.md — Audit Admin Pages section
+    - [ ] 32-08-PLAN.md — Audit Shell, Reusable Components, and Permissions section
+    - [ ] 32-09-PLAN.md — Consolidate all sections into final 32-AUDIT-REPORT.md
+
 ## Progress
 
 | Milestone | Phases | Plans | Status | Shipped |
