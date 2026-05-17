@@ -32,20 +32,20 @@ See: .planning/PROJECT.md (updated 2026-05-17)
 
 ### Phase 32: UI Completeness Audit Against Design Handoff
 
-- **Status:** Complete (6/8 sections audited; sections 06, 07 pending re-execution)
+- **Status:** Complete (all 8 sections audited)
 - **Plans:** 9 (8 parallel audits + 1 consolidation)
 - **Completed Plans:** 9
 - **Waves:** 2
-- **Key Finding:** 66% overall UI coverage across audited sections (244/369 items)
-- **Gaps:** 12 Critical, 30 Major, 35 Minor
+- **Key Finding:** 63% overall UI coverage (325/518 items)
+- **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
 - **Report:** `.planning/phases/32-ui-completeness-audit/32-AUDIT-REPORT.md`
 
 ## Decisions
 
-- Sections 06 (Collection Settings) and 07 (Admin) need re-execution -- audit reports not produced
 - Partial items counted as 0.5 in coverage scoring
 - 3-tier severity: Critical (route/screen missing), Major (feature missing), Minor (UI detail missing)
+- Platform adaptations (route renames, UX pattern changes) are NOT counted as gaps
 
 ## Next Command
 
-Review audit report, then re-execute plans 32-06 and 32-07 for missing sections.
+Review consolidated audit report for gap closure planning.

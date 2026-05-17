@@ -10,7 +10,7 @@
 
 ### Overall Coverage
 
-**Audited sections: 6 of 8** (Sections 06 Collection Settings and 07 Admin Pages are AUDIT PENDING -- see note below)
+**Audited sections: 8 of 8** (All sections complete)
 
 | # | Section | Checked | Exists | Partial | Missing | Coverage |
 |---|---------|---------|--------|---------|---------|----------|
@@ -19,29 +19,23 @@
 | 3 | Inventory | 147 | 113 | 3 | 17 | 84% |
 | 4 | Reports and Tools | 51 | 27 | 7 | 17 | 60% |
 | 5 | Account Pages | 32 | 15 | 3 | 12 | 52% |
-| 6 | Collection Settings | -- | -- | -- | -- | AUDIT PENDING |
-| 7 | Admin Pages | -- | -- | -- | -- | AUDIT PENDING |
+| 6 | Collection Settings | 55 | 32 | 7 | 15 | 65% |
+| 7 | Admin Pages | 94 | 39 | 13 | 42 | 48% |
 | 8 | Shell, Reusable, Permissions | 91 | 53 | 6 | 23 | 65% |
-| **Overall (audited)** | **369** | **233** | **22** | **85** | **66%** |
+| **Overall** | **518** | **304** | **42** | **142** | **63%** |
 
 **Counting rule:** Full = 1.0, Partial = 0.5, Missing = 0.0. Coverage = (Exists + 0.5 * Partial) / Checked.
 
-Overall score across audited sections: **(233 + 11) / 369 = 244 / 369 = 66%**
+Overall score: **(304 + 21) / 518 = 325 / 518 = 63%**
 
 ### Gap Count by Severity
 
 | Severity | Count | Description |
 |----------|-------|-------------|
-| Critical | 12 | Route or screen entirely missing |
-| Major | 30 | Key feature, action, or widget missing |
-| Minor | 35 | UI detail, option, or polish item missing |
-| **Total** | **77** | Across 6 audited sections |
-
-### AUDIT PENDING Sections
-
-**Section 06: Collection Settings** -- Audit report file `sections/06-collection-settings.md` was not produced. This section covers `/settings/collection`, `/settings/members`, `/settings/invites`, `/settings/roles`, `/settings/notifiers`. Needs re-execution of plan 32-06.
-
-**Section 07: Admin Pages** -- Audit report file `sections/07-admin.md` was not produced. This section covers `/admin/*` routes (users, collections, subscriptions, branding, auth, backups, modules, landing). Needs re-execution of plan 32-07.
+| Critical | 34 | Route or screen entirely missing |
+| Major | 54 | Key feature, action, or widget missing |
+| Minor | 58 | UI detail, option, or polish item missing |
+| **Total** | **146** | Across all 8 sections |
 
 ---
 
@@ -548,37 +542,98 @@ No route registered. No equivalent screen found. 0/3 (0%).
 
 ## Section 6: Collection Settings
 
-### AUDIT PENDING
+Audited against: `UI_FUNCTIONALITY_DESIGN_HANDOFF.md` lines 632-730
 
-Report file `sections/06-collection-settings.md` was not produced during wave 1 execution. This section covers:
+### Coverage Summary
 
-- `/settings/collection` -- Collection details and branding
-- `/settings/members` -- Member management
-- `/settings/invites` -- Invitation management
-- `/settings/roles` -- Role/permission management
-- `/settings/notifiers` -- Notification rule management
+| Sub-section | Items | Exists | Partial | Missing | Coverage |
+|---|---|---|---|---|---|
+| Parent/Sidebar | 3 | 1 | 1 | 1 | 50% |
+| A: General | 6 | 4 | 1 | 0 | 83% |
+| B: Members | 8 | 4 | 0 | 4 | 50% |
+| C: Invites | 7 | 5 | 1 | 1 | 79% |
+| D: Roles | 10 | 8 | 1 | 1 | 85% |
+| E: Notifiers | 7 | 6 | 0 | 1 | 86% |
+| F: Notification Log | 4 | 0 | 0 | 4 | 0% |
+| G: Subscription | 10 | 4 | 3 | 3 | 65% |
+| **Total** | **55** | **32** | **7** | **15** | **65%** |
 
-**Action required:** Re-execute plan 32-06 to produce this section audit.
+### Key Gaps
+
+- **Notification Log** (`/settings/notification-log`): Entire screen missing (Critical) -- no route, no filters, no event table
+- **Settings nav gating**: No permission/module checks; all items shown to all users (Critical)
+- **Members screen**: Missing sort controls and grouped-by-home mode (Major)
+- **Telegram wizard**: No Telegram bot setup in notifiers (Major)
+- **Subscription screen**: Missing module availability, billing portal, downgrade action (Major)
+- **Known stub**: Billing history "View All" button has `onPressed: null`
+
+### Platform Adaptations
+
+| Handoff | Flutter | Rationale |
+|---|---|---|
+| `/settings/general` | `/settings/collection` | Flutter uses "Collection" as general settings label |
+| Responsive sidebar | Flat `ListView` with section headers | Mobile-first pattern |
+
+### Collection Settings Coverage: 35.5/55 (65%)
+
+- Critical: 4 (notification-log route/filters/table, nav gating)
+- Major: 6 (member sort, grouped-by-home, Telegram wizard, module availability, billing portal, downgrade)
+- Minor: 8 (group defaults, superuser/2FA indicators, desktop table, remaining uses, category toggle, payment display, show-more stub)
+
+Full details: `sections/06-collection-settings.md`
 
 ---
 
 ## Section 7: Admin Pages
 
-### AUDIT PENDING
+Audited against: `UI_FUNCTIONALITY_DESIGN_HANDOFF.md` lines 752-975
 
-Report file `sections/07-admin.md` was not produced during wave 1 execution. This section covers:
+### Coverage Summary
 
-- `/admin` -- Admin dashboard
-- `/admin/users` -- User management
-- `/admin/collections` -- Collection management
-- `/admin/subscriptions` -- Subscription management
-- `/admin/branding` -- Branding/theming
-- `/admin/auth` -- Auth configuration (OIDC, LDAP)
-- `/admin/backups` -- Backup management
-- `/admin/modules` -- Module configuration
-- `/admin/landing` -- Landing page editor
+| Sub-section | Items | Exists | Partial | Missing | Coverage |
+|---|---|---|---|---|---|
+| Admin Parent/Sidebar | 5 | 3 | 1 | 1 | 70% |
+| A: Instance Settings | 10 | 0 | 0 | 10 | 0% |
+| B: Users | 6 | 3 | 1 | 2 | 58% |
+| C: Subscriptions | 15 | 7 | 4 | 4 | 60% |
+| D: Collections | 6 | 1 | 1 | 4 | 25% |
+| E: Branding | 4 | 3 | 0 | 1 | 75% |
+| F: Authentication | 3 | 3 | 0 | 0 | 100% |
+| G: AI Access | 6 | 1 | 0 | 5 | 17% |
+| H: Support Links | 6 | 0 | 0 | 6 | 0% |
+| I: Backup | 15 | 8 | 4 | 3 | 67% |
+| J: Unblock Requests | 5 | 2 | 1 | 2 | 50% |
+| K: Modules | 4 | 2 | 1 | 1 | 63% |
+| L: Landing Page | 10 | 3 | 0 | 7 | 30% |
+| **Total** | **95** (94 exc.) | **39** | **13** | **42** | **48%** |
 
-**Action required:** Re-execute plan 32-07 to produce this section audit.
+### Key Gaps
+
+- **Instance Settings** (`/admin/settings`): Entire screen missing (Critical, 10 items) -- registration, security, limits, subscription system, landing page config
+- **Support Links** (`/admin/support-links`): Entire screen missing (Critical, 6 items) -- docs/bug/feature URLs, custom links
+- **AI API Keys** (`/admin/ai`): MCP config exists but API key management entirely absent (Critical, 4 items) -- list, create, reveal, revoke
+- **Collections**: Missing search, sort, view-members, copy-ID (Major)
+- **Landing Page**: Only code editor mode; no visual editor with hero/features/testimonials/CTA sections (Major, 5 items)
+- **Users**: Missing sort and per-user homes display (Major)
+- **Subscriptions**: Tier limits as raw JSON instead of typed fields; user management incomplete (Major)
+
+### Platform Adaptations
+
+| Handoff | Flutter | Rationale |
+|---|---|---|
+| `/admin/ai-access` | `/admin/ai` | Shorter path, functionally equivalent |
+| Admin sidebar as permanent rail | Responsive `NavigationRail`/`Drawer` | Breakpoint-based layout |
+| Export/Import as separate tabs | Single "Files" tab | Combined export/import actions |
+| Tier limits as individual fields | Generic JSON map | Functional but less user-friendly |
+| `/admin/roles` | Excluded | Compatibility route per CONTEXT.md |
+
+### Admin Coverage: 45.5/94 (48%)
+
+- Critical: 18 (Instance Settings 10, Support Links 6, AI API Keys 4)
+- Major: 18 (sidebar items, unblock badge, user sort/homes, tier limits, user management, collections search/sort/members, branding links, AI toggle, backup schedules, unblock filters, module versions, landing visual mode)
+- Minor: 15 (per-home role, tier slug/active/trial/currency, collection layout, backup tabs/modules/import, unblock status/cancel, module warnings, landing preview/pricing)
+
+Full details: `sections/07-admin.md`
 
 ---
 
@@ -698,8 +753,13 @@ Full coverage: 10/10 (100%).
 | 7 | 8-Shell | C1 | Subscription blocked modal missing | Create SubscriptionBlockedDialog shown when subscription limits hit |
 | 8 | 8-Shell | C11/E25 | Collection create modal missing | Create CollectionCreateSheet with name/description form |
 | 9 | 8-Shell | C12/E26 | Collection join modal missing | Create CollectionJoinSheet with invite code input |
+| 10 | 6-Settings | F1-F4 | `/settings/notification-log` route and all features missing (4 items) | Create NotificationLogScreen with filter bar, clear history, event table |
+| 11 | 6-Settings | Nav | Settings nav has no permission/module gating | Add permission/module checks to settings nav items |
+| 12 | 7-Admin | F6-F15 | `/admin/settings` Instance Settings screen missing (10 items) | Create AdminSettingsScreen with registration, security, limits, subscription system, landing page config |
+| 13 | 7-Admin | F56-F61 | `/admin/support-links` screen missing (6 items) | Create AdminSupportLinksScreen with docs/bug/feature URLs and custom links |
+| 14 | 7-Admin | F52-F55 | `/admin/ai` API key management missing (4 items) | Add API key list, create dialog, one-time reveal, revoke to AdminAiScreen |
 
-**Total unique Critical gaps: 12 items across 9 distinct features**
+**Total unique Critical gaps: 34 items across 15 distinct features**
 
 ### Major Gaps (Key Feature/Action Missing)
 
@@ -727,15 +787,37 @@ Full coverage: 10/10 (100%).
 | 20 | 5-Account | C2 | No MD3 seed color picker | Add color swatch picker to theme settings |
 | 21 | 5-Account | E5, E8 | API key module permissions + create dialog incomplete | Extend create dialog + add permission display |
 | 22 | 5-Account | F3 | Homes collection membership info | Add membership info to homes screen |
-| 23 | 8-Shell | A7 | Theme toggle in shell missing | Add ThemeToggle widget to app bar or settings |
-| 24 | 8-Shell | A8 | Help/support links in shell missing | Add help icon/link to app bar or drawer |
-| 25 | 8-Shell | B8/F7 | Subscription status banners (suspended/past-due) | Create SubscriptionBanner widget in shell |
-| 26 | 8-Shell | C3 | Outdated app modal missing | Add version check + update prompt dialog |
-| 27 | 8-Shell | E11 | Location selector combobox missing | Create LocationSelector with search/clear |
-| 28 | 8-Shell | E12 | Item selector combobox missing | Create ItemSelector with async search |
-| 29 | 8-Shell | E22 | Receipt OCR component missing | Implement ReceiptOCR upload + field extraction |
+| 23 | 6-Settings | B3 | Members sort controls missing | Add sort dropdown (name, email, role, joined date) |
+| 24 | 6-Settings | B4 | Members grouped-by-home mode missing | Add toggle between flat and grouped-by-home views |
+| 25 | 6-Settings | E7 | Telegram wizard entry missing | Add Telegram bot setup wizard to notifiers |
+| 26 | 6-Settings | G5 | Module availability/warnings missing | Add module status display to subscription screen |
+| 27 | 6-Settings | G6 | Manage billing portal missing | Add Stripe billing portal redirect button |
+| 28 | 6-Settings | G8 | Downgrade action missing | Add downgrade option with confirmation dialog |
+| 29 | 7-Admin | F3 | Admin sidebar nav items incomplete | Add Instance Settings and Support Links nav entries |
+| 30 | 7-Admin | F4 | Unblock requests count badge missing | Add badge widget to unblock nav item |
+| 31 | 7-Admin | F17 | Admin users sort missing | Add sort dropdown to users screen |
+| 32 | 7-Admin | F18 | Per-user homes/collections display missing | Add homes/collections to user model and display |
+| 33 | 7-Admin | F29 | Tier limits as raw JSON | Replace with discrete form fields per limit type |
+| 34 | 7-Admin | F33-F34 | User subscription management incomplete | Add manage sheet with expiry, quick-add, notes |
+| 35 | 7-Admin | F36 | Stripe override warning missing | Add confirmation for reassigning Stripe subscriptions |
+| 36 | 7-Admin | F37-F38 | Collections search/sort missing | Add search field and sort dropdown |
+| 37 | 7-Admin | F40 | View collection members missing | Add members expansion or dialog |
+| 38 | 7-Admin | F46 | Branding login page links missing | Add dynamic link list (icon, label, URL, add/remove) |
+| 39 | 7-Admin | F50 | AI access enable switch missing | Add dedicated toggle switch |
+| 40 | 7-Admin | F74 | Backup schedule enable/disable missing | Add switch toggle per schedule |
+| 41 | 7-Admin | F76 | Backup test destinations missing | Add test button per schedule |
+| 42 | 7-Admin | F77 | Unblock filter tabs missing | Add pending/approved/denied TabBar |
+| 43 | 7-Admin | F83 | Module version info missing | Add version/update fields to model and display |
+| 44 | 7-Admin | F87, F90-F93 | Landing page visual mode missing | Add Visual tab with hero/features/testimonials/CTA sections |
+| 45 | 8-Shell | A7 | Theme toggle in shell missing | Add ThemeToggle widget to app bar or settings |
+| 46 | 8-Shell | A8 | Help/support links in shell missing | Add help icon/link to app bar or drawer |
+| 47 | 8-Shell | B8/F7 | Subscription status banners (suspended/past-due) | Create SubscriptionBanner widget in shell |
+| 48 | 8-Shell | C3 | Outdated app modal missing | Add version check + update prompt dialog |
+| 49 | 8-Shell | E11 | Location selector combobox missing | Create LocationSelector with search/clear |
+| 50 | 8-Shell | E12 | Item selector combobox missing | Create ItemSelector with async search |
+| 51 | 8-Shell | E22 | Receipt OCR component missing | Implement ReceiptOCR upload + field extraction |
 
-**Total Major gaps: ~30 items**
+**Total Major gaps: ~54 items**
 
 ### Minor Gaps (UI Detail/Option Missing)
 
@@ -746,9 +828,11 @@ Full coverage: 10/10 (100%).
 | 3 | 3-Inventory | A5-A7, A26-A27, B9, B15, C14-C16, D23-D24, H11, J7 | Filter options, export options, form fields, breadcrumbs, view toggles |
 | 4 | 4-Reports | A7, B1, B4, B8, C2-C4, C8, D1 | Empty state, label route, QR sizing, pagination, tool links |
 | 5 | 5-Account | A5, C3-C6, E4, E7 | Duplicate defaults, date/time/timezone formats, image-fit, expiry display |
-| 6 | 8-Shell | A5-A6, B1, B7, E1, E8-E9, E14, E20, E24, E33-E38 | Scanner placement, greeting, warnings, components, backup UI |
+| 6 | 6-Settings | A5, B7-B8, C3, C6, D8, D10, G9-G10 | Group defaults, superuser/2FA indicators, desktop table, remaining uses, category toggle, permission switches, payment display, show-more stub |
+| 7 | 7-Admin | F19, F27-F28, F30-F31, F39, F42, F62-F63, F67-F69, F71, F78, F81, F84, F89, F94 | Per-home role, tier slug/active/trial/currency, collection layout, backup tabs/modules/import, unblock status, module warnings, landing preview/pricing |
+| 8 | 8-Shell | A5-A6, B1, B7, E1, E8-E9, E14, E20, E24, E33-E38 | Scanner placement, greeting, warnings, components, backup UI |
 
-**Total Minor gaps: ~35 items**
+**Total Minor gaps: ~58 items**
 
 ---
 
@@ -768,6 +852,8 @@ These are intentional Flutter adaptations of the web-first handoff design. They 
 | `/account/security` | `/profile/security` | Sub-route of profile |
 | `/account/notifications` | `/notifications/preferences` | Own top-level namespace |
 | `/account/api-keys` | `/api-keys` | Own top-level route |
+| `/settings/general` | `/settings/collection` | Flutter uses "Collection" label |
+| `/admin/ai-access` | `/admin/ai` | Shorter path |
 
 ### UX Pattern Differences
 
@@ -785,6 +871,10 @@ These are intentional Flutter adaptations of the web-first handoff design. They 
 | Label generator as separate route | Card within `/reports` | Fewer navigation steps |
 | Settings imports as separate route | Consolidated into `/settings/tools` | Fewer screens |
 | CSV export via download | Share sheet | Mobile platform standard |
+| Responsive settings sidebar | Flat `ListView` with section headers | Mobile-first pattern |
+| Admin sidebar as permanent rail | Responsive `NavigationRail`/`Drawer` | Breakpoint-based |
+| Backup Export/Import separate tabs | Single "Files" tab | Combined actions |
+| Tier limits as individual fields | Generic JSON map | Functional but less friendly |
 
 ---
 
@@ -797,6 +887,8 @@ These items are explicitly excluded from the audit per decisions made during pla
 | `/collection/*` routes | Backwards-compat redirects, not distinct features |
 | `/settings/auth` route | Legacy compatibility route |
 | `/admin/roles` route | Legacy compatibility route |
+| `/settings/auth` route | Legacy compatibility route |
+| `/settings/ai-access` route | Backwards-compat redirect |
 | `/assets/:id` route | URL alias redirect to `/item/:id` |
 | `/a/:id` route | URL alias redirect to `/item/:id` |
 | Web-only keyboard shortcuts | Flagged as platform-adapted, not missing |
@@ -831,12 +923,11 @@ These items are explicitly excluded from the audit per decisions made during pla
 ### Limitations
 
 1. **Static analysis only** -- runtime behavior not tested
-2. **Two sections pending** -- Collection Settings (06) and Admin Pages (07) not yet audited
-3. **Handoff ambiguity** -- some handoff items are vague; auditor judgment applied
-4. **File references are snapshot** -- line numbers may shift with code changes
+2. **Handoff ambiguity** -- some handoff items are vague; auditor judgment applied
+3. **File references are snapshot** -- line numbers may shift with code changes
 
 ---
 
 *Report generated: 2026-05-17*
-*Audited sections: 6 of 8 (Sections 06, 07 pending)*
-*Next action: Re-execute plans 32-06 and 32-07, then update this report with those sections*
+*All 8 sections audited*
+*518 items checked | 304 exist | 42 partial | 142 missing | 63% coverage*
