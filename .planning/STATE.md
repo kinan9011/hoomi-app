@@ -86,7 +86,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 100% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | In Progress | 8% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
-| 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
+| 30 | Cross-Cutting — Notifications, Collections, Permissions | Planned | 0% |
 | 31 | Cross-Cutting — Real-Time Updates, Global Search, Polish | Pending | 0% |
 
 ## Reinitialization Notes
@@ -234,9 +234,20 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **Validation:** `.planning/phases/29-cross-cutting-auth-enhancements/29-VALIDATION.md`
 - **Key decisions:** OIDC buttons below credentials with divider; url_launcher external browser; /forgot-password + /blocked use AuthFormShell; AuthStatus.blocked new enum value; router state listener redirects; OidcProvider in auth/models/; GET /api/v1/auth/providers public endpoint
 
+## Planned Phase 30
+
+- **Status:** Planned (2026-05-17) — 10 plans, 6 waves, verified (2 checker passes)
+- **Goal:** Add notification system, collection switcher, permission-based UI gating, and API keys CRUD app-wide.
+- **Plans:** 10 (30-00 TDD RED, 30-01 models, 30-02 ARB keys, 30-03 notifications repo+permissions ext, 30-04 settings repo+group interceptor, 30-05 notifications controllers, 30-06 API keys controller, 30-07 NotificationsScreen UI, 30-08 ApiKeysScreen UI, 30-09 shell wiring+router+permission gating)
+- **Research:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-RESEARCH.md`
+- **Context:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-CONTEXT.md`
+- **UI-SPEC:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-UI-SPEC.md`
+- **Validation:** `.planning/phases/30-cross-cutting-notifications-collections-permissions/30-VALIDATION.md`
+- **Key decisions:** Bell icon in AdaptiveShell app bar with unread badge; swipe-to-delete + mark-all-read; collection switcher via tappable app bar title → BottomSheet; can()/canAny() extension on AuthUser hides restricted actions; API key value shown once on creation; /api-keys top-level protected route
+
 ## Next Command
 
-`/gsd-autonomous --from 30`
+`/gsd-execute-phase 30`
 
 ## Preplanned Phase 03
 

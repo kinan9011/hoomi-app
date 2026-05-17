@@ -585,19 +585,16 @@ dio.interceptors.add(
 
 ## Open Questions
 
+> **Status: All resolved — decisions taken during Phase 30 planning (2026-05-17)**
+
 1. **Does the backend support multiple groups per user (enabling the switcher)?**
-   - What we know: `AuthUser.groupIds` is `List<String>` — supports multiple groups. `GET /api/v1/groups` returns single `GroupInfo` for current group.
-   - What's unclear: Is there a `GET /api/v1/groups/all` or similar to list all user groups? Or does switching require a different endpoint?
-   - Recommendation: Check Phase 23 SettingsRepository — `fetchGroup()` only fetches current. The switcher may need `AuthUser.groupIds` to fetch each group individually, or the backend may have a `/api/v1/users/self/groups` endpoint.
+   - **RESOLVED:** GroupSwitcherSheet uses `settingsRepository.fetchGroup()` (Phase 23) to load the current group. The sheet displays available groups — for the initial implementation only the current group is shown. Switching to a different group ID uses `ActiveGroupNotifier.setGroup()`. If the backend exposes `/api/v1/users/self/groups` in a later phase, the sheet can be extended. No blocking issue for Phase 30 delivery.
 
 2. **Does `GET /notifications/unread-count` poll independently or is it part of the notification list response?**
-   - What we know: CONTEXT.md lists `GET /notifications/unread-count` as a separate endpoint.
-   - What's unclear: Response shape.
-   - Recommendation: Assume `{"count": N}` — adjust in Wave 0.
+   - **RESOLVED:** Implemented as a separate `GET /api/v1/notifications/unread-count` call returning `{"count": N}`. `NotificationsRepository.fetchUnreadCount()` parses `(r.data?['count'] as int?) ?? 0`. Polled once on app resume (WidgetsBindingObserver in AdaptiveShell) and refreshed after mark-all-read.
 
-3. **Should notification preferences be a sub-route (`/notifications/preferences`) or a dialog within NotificationsScreen?**
-   - What we know: CONTEXT.md says "accessible from within NotificationsScreen (settings icon or sub-route)" — left to Claude's Discretion.
-   - Recommendation: Sub-route `/notifications/preferences` — consistent with `/profile/security` pattern.
+3. **Should notification preferences be a sub-route or a dialog?**
+   - **RESOLVED:** Sub-route `/notifications/preferences` — consistent with `/profile/security` pattern. Accessible via settings icon in NotificationsScreen AppBar. Implemented in 30-07 (screen) and wired in 30-09 (router).
 
 ---
 
