@@ -3433,4 +3433,125 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orContinueWith => 'أو تابع بـ';
+
+  @override
+  String get notifBell => 'الإشعارات';
+
+  @override
+  String get notifScreenTitle => 'الإشعارات';
+
+  @override
+  String get notifMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifMarkAllReadError => 'تعذّر تحديد الكل كمقروء. حاول مرة أخرى.';
+
+  @override
+  String get notifPreferencesTitle => 'تفضيلات الإشعارات';
+
+  @override
+  String get notifDeleteError => 'تعذّر حذف الإشعار. حاول مرة أخرى.';
+
+  @override
+  String get notifEmptyTitle => 'لا يوجد جديد';
+
+  @override
+  String get notifEmptyBody => 'لا توجد إشعارات حتى الآن. تحقق لاحقًا.';
+
+  @override
+  String get notifLoadError => 'تعذّر تحميل الإشعارات. اسحب للتحديث.';
+
+  @override
+  String get notifPrefEmailLabel => 'إشعارات البريد الإلكتروني';
+
+  @override
+  String get notifPrefPushLabel => 'الإشعارات الفورية';
+
+  @override
+  String get notifPrefInAppLabel => 'الإشعارات داخل التطبيق';
+
+  @override
+  String get groupSwitcherTitle => 'تبديل المجموعة';
+
+  @override
+  String get groupLoadError => 'تعذّر تحميل المجموعات. حاول مرة أخرى.';
+
+  @override
+  String groupSwitchedSuccess(String name) {
+    return 'تم التبديل إلى $name';
+  }
+
+  @override
+  String get groupNoOthers => 'لا توجد مجموعات أخرى';
+
+  @override
+  String get apiKeyScreenTitle => 'مفاتيح API';
+
+  @override
+  String get apiKeyCreate => 'إنشاء مفتاح API';
+
+  @override
+  String get apiKeyNameLabel => 'اسم المفتاح';
+
+  @override
+  String get apiKeyNameHint => 'مثال: تكامل تطبيقي';
+
+  @override
+  String get apiKeyNameRequired => 'اسم المفتاح مطلوب';
+
+  @override
+  String get apiKeyCreatedTitle => 'تم إنشاء مفتاح API';
+
+  @override
+  String get apiKeyCreatedBody => 'انسخ هذا المفتاح الآن — لن يُعرض مرة أخرى.';
+
+  @override
+  String get apiKeyCopyAndClose => 'نسخ وإغلاق';
+
+  @override
+  String get apiKeyEmptyTitle => 'لا توجد مفاتيح API بعد';
+
+  @override
+  String get apiKeyEmptyBody => 'أنشئ مفتاح API للتكامل مع الخدمات الخارجية.';
+
+  @override
+  String get apiKeyDeleteTitle => 'حذف مفتاح API؟';
+
+  @override
+  String get apiKeyDeleteBody =>
+      'سيتوقف هذا المفتاح عن العمل فورًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get apiKeyDeleteConfirm => 'حذف';
+
+  @override
+  String get apiKeyDeleteError => 'تعذّر حذف هذا المفتاح. حاول مرة أخرى.';
+
+  @override
+  String get apiKeyCreateError => 'تعذّر إنشاء مفتاح API. حاول مرة أخرى.';
+
+  @override
+  String get apiKeyLoadError => 'تعذّر تحميل مفاتيح API. حاول مرة أخرى.';
+
+  @override
+  String get apiKeyLastUsedNever => 'لم يُستخدم قط';
+
+  @override
+  String apiKeyLastUsed(String date) {
+    return 'آخر استخدام $date';
+  }
+
+  @override
+  String get apiKeyCopiedHint =>
+      'احتفظ بهذا المفتاح سرًّا — تعامل معه كلمة مرور.';
+
+  @override
+  String get apiKeyCreateTitle => 'مفتاح API جديد';
+
+  @override
+  String get apiKeySettingsTile => 'مفاتيح API';
+
+  @override
+  String get apiKeySettingsTileSubtitle =>
+      'إدارة مفاتيح API للتكاملات الخارجية';
 }

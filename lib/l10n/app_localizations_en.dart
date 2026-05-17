@@ -3433,4 +3433,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orContinueWith => 'Or continue with';
+
+  @override
+  String get notifBell => 'Notifications';
+
+  @override
+  String get notifScreenTitle => 'Notifications';
+
+  @override
+  String get notifMarkAllRead => 'Mark all read';
+
+  @override
+  String get notifMarkAllReadError => 'Could not mark all as read. Try again.';
+
+  @override
+  String get notifPreferencesTitle => 'Notification Preferences';
+
+  @override
+  String get notifDeleteError => 'Could not delete notification. Try again.';
+
+  @override
+  String get notifEmptyTitle => 'All caught up';
+
+  @override
+  String get notifEmptyBody => 'No notifications yet. Check back later.';
+
+  @override
+  String get notifLoadError => 'Could not load notifications. Pull to refresh.';
+
+  @override
+  String get notifPrefEmailLabel => 'Email notifications';
+
+  @override
+  String get notifPrefPushLabel => 'Push notifications';
+
+  @override
+  String get notifPrefInAppLabel => 'In-app notifications';
+
+  @override
+  String get groupSwitcherTitle => 'Switch Collection';
+
+  @override
+  String get groupLoadError => 'Could not load collections. Try again.';
+
+  @override
+  String groupSwitchedSuccess(String name) {
+    return 'Switched to $name';
+  }
+
+  @override
+  String get groupNoOthers => 'No other collections';
+
+  @override
+  String get apiKeyScreenTitle => 'API Keys';
+
+  @override
+  String get apiKeyCreate => 'Create API Key';
+
+  @override
+  String get apiKeyNameLabel => 'Key Name';
+
+  @override
+  String get apiKeyNameHint => 'e.g. My App Integration';
+
+  @override
+  String get apiKeyNameRequired => 'Key name is required';
+
+  @override
+  String get apiKeyCreatedTitle => 'API Key Created';
+
+  @override
+  String get apiKeyCreatedBody =>
+      'Copy this key now — it will not be shown again.';
+
+  @override
+  String get apiKeyCopyAndClose => 'Copy and Close';
+
+  @override
+  String get apiKeyEmptyTitle => 'No API keys yet';
+
+  @override
+  String get apiKeyEmptyBody =>
+      'Create an API key to integrate with external services.';
+
+  @override
+  String get apiKeyDeleteTitle => 'Delete API Key?';
+
+  @override
+  String get apiKeyDeleteBody =>
+      'This key will stop working immediately. This cannot be undone.';
+
+  @override
+  String get apiKeyDeleteConfirm => 'Delete';
+
+  @override
+  String get apiKeyDeleteError => 'Could not delete this key. Try again.';
+
+  @override
+  String get apiKeyCreateError => 'Could not create API key. Try again.';
+
+  @override
+  String get apiKeyLoadError => 'Could not load API keys. Try again.';
+
+  @override
+  String get apiKeyLastUsedNever => 'Never used';
+
+  @override
+  String apiKeyLastUsed(String date) {
+    return 'Last used $date';
+  }
+
+  @override
+  String get apiKeyCopiedHint =>
+      'Keep this key secret — treat it like a password.';
+
+  @override
+  String get apiKeyCreateTitle => 'New API Key';
+
+  @override
+  String get apiKeySettingsTile => 'API Keys';
+
+  @override
+  String get apiKeySettingsTileSubtitle =>
+      'Manage API keys for external integrations';
 }

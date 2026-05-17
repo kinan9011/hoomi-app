@@ -1438,5 +1438,127 @@
   "blockedSuccessTitle": "Request submitted",
   "blockedSuccessBody": "Your unblock request has been sent. The administrator will review it.",
   "blockedError": "Hoomi could not submit your request. Check your connection and try again.",
-  "orContinueWith": "Or continue with"
+  "orContinueWith": "Or continue with",
+
+  "notifBell": "Notifications",
+  "@notifBell": { "description": "Tooltip for notification bell icon button" },
+
+  "notifScreenTitle": "Notifications",
+  "@notifScreenTitle": {},
+
+  "notifMarkAllRead": "Mark all read",
+  "@notifMarkAllRead": {},
+
+  "notifMarkAllReadError": "Could not mark all as read. Try again.",
+  "@notifMarkAllReadError": {},
+
+  "notifPreferencesTitle": "Notification Preferences",
+  "@notifPreferencesTitle": {},
+
+  "notifDeleteError": "Could not delete notification. Try again.",
+  "@notifDeleteError": {},
+
+  "notifEmptyTitle": "All caught up",
+  "@notifEmptyTitle": {},
+
+  "notifEmptyBody": "No notifications yet. Check back later.",
+  "@notifEmptyBody": {},
+
+  "notifLoadError": "Could not load notifications. Pull to refresh.",
+  "@notifLoadError": {},
+
+  "notifPrefEmailLabel": "Email notifications",
+  "@notifPrefEmailLabel": {},
+
+  "notifPrefPushLabel": "Push notifications",
+  "@notifPrefPushLabel": {},
+
+  "notifPrefInAppLabel": "In-app notifications",
+  "@notifPrefInAppLabel": {},
+
+  "groupSwitcherTitle": "Switch Collection",
+  "@groupSwitcherTitle": {},
+
+  "groupLoadError": "Could not load collections. Try again.",
+  "@groupLoadError": {},
+
+  "groupSwitchedSuccess": "Switched to {name}",
+  "@groupSwitchedSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "groupNoOthers": "No other collections",
+  "@groupNoOthers": {},
+
+  "apiKeyScreenTitle": "API Keys",
+  "@apiKeyScreenTitle": {},
+
+  "apiKeyCreate": "Create API Key",
+  "@apiKeyCreate": {},
+
+  "apiKeyNameLabel": "Key Name",
+  "@apiKeyNameLabel": {},
+
+  "apiKeyNameHint": "e.g. My App Integration",
+  "@apiKeyNameHint": {},
+
+  "apiKeyNameRequired": "Key name is required",
+  "@apiKeyNameRequired": {},
+
+  "apiKeyCreatedTitle": "API Key Created",
+  "@apiKeyCreatedTitle": {},
+
+  "apiKeyCreatedBody": "Copy this key now — it will not be shown again.",
+  "@apiKeyCreatedBody": {},
+
+  "apiKeyCopyAndClose": "Copy and Close",
+  "@apiKeyCopyAndClose": {},
+
+  "apiKeyEmptyTitle": "No API keys yet",
+  "@apiKeyEmptyTitle": {},
+
+  "apiKeyEmptyBody": "Create an API key to integrate with external services.",
+  "@apiKeyEmptyBody": {},
+
+  "apiKeyDeleteTitle": "Delete API Key?",
+  "@apiKeyDeleteTitle": {},
+
+  "apiKeyDeleteBody": "This key will stop working immediately. This cannot be undone.",
+  "@apiKeyDeleteBody": {},
+
+  "apiKeyDeleteConfirm": "Delete",
+  "@apiKeyDeleteConfirm": {},
+
+  "apiKeyDeleteError": "Could not delete this key. Try again.",
+  "@apiKeyDeleteError": {},
+
+  "apiKeyCreateError": "Could not create API key. Try again.",
+  "@apiKeyCreateError": {},
+
+  "apiKeyLoadError": "Could not load API keys. Try again.",
+  "@apiKeyLoadError": {},
+
+  "apiKeyLastUsedNever": "Never used",
+  "@apiKeyLastUsedNever": {},
+
+  "apiKeyLastUsed": "Last used {date}",
+  "@apiKeyLastUsed": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+
+  "apiKeyCopiedHint": "Keep this key secret — treat it like a password.",
+  "@apiKeyCopiedHint": {},
+
+  "apiKeyCreateTitle": "New API Key",
+  "@apiKeyCreateTitle": {},
+
+  "apiKeySettingsTile": "API Keys",
+  "@apiKeySettingsTile": {},
+
+  "apiKeySettingsTileSubtitle": "Manage API keys for external integrations",
+  "@apiKeySettingsTileSubtitle": {}
 }

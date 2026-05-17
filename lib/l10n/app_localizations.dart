@@ -6415,6 +6415,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or continue with'**
   String get orContinueWith;
+
+  /// Tooltip for notification bell icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifBell;
+
+  /// No description provided for @notifScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifScreenTitle;
+
+  /// No description provided for @notifMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notifMarkAllRead;
+
+  /// No description provided for @notifMarkAllReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark all as read. Try again.'**
+  String get notifMarkAllReadError;
+
+  /// No description provided for @notifPreferencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Preferences'**
+  String get notifPreferencesTitle;
+
+  /// No description provided for @notifDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete notification. Try again.'**
+  String get notifDeleteError;
+
+  /// No description provided for @notifEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get notifEmptyTitle;
+
+  /// No description provided for @notifEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet. Check back later.'**
+  String get notifEmptyBody;
+
+  /// No description provided for @notifLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications. Pull to refresh.'**
+  String get notifLoadError;
+
+  /// No description provided for @notifPrefEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email notifications'**
+  String get notifPrefEmailLabel;
+
+  /// No description provided for @notifPrefPushLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifPrefPushLabel;
+
+  /// No description provided for @notifPrefInAppLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app notifications'**
+  String get notifPrefInAppLabel;
+
+  /// No description provided for @groupSwitcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Collection'**
+  String get groupSwitcherTitle;
+
+  /// No description provided for @groupLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load collections. Try again.'**
+  String get groupLoadError;
+
+  /// No description provided for @groupSwitchedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {name}'**
+  String groupSwitchedSuccess(String name);
+
+  /// No description provided for @groupNoOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'No other collections'**
+  String get groupNoOthers;
+
+  /// No description provided for @apiKeyScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'API Keys'**
+  String get apiKeyScreenTitle;
+
+  /// No description provided for @apiKeyCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create API Key'**
+  String get apiKeyCreate;
+
+  /// No description provided for @apiKeyNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Name'**
+  String get apiKeyNameLabel;
+
+  /// No description provided for @apiKeyNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. My App Integration'**
+  String get apiKeyNameHint;
+
+  /// No description provided for @apiKeyNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Key name is required'**
+  String get apiKeyNameRequired;
+
+  /// No description provided for @apiKeyCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'API Key Created'**
+  String get apiKeyCreatedTitle;
+
+  /// No description provided for @apiKeyCreatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this key now — it will not be shown again.'**
+  String get apiKeyCreatedBody;
+
+  /// No description provided for @apiKeyCopyAndClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy and Close'**
+  String get apiKeyCopyAndClose;
+
+  /// No description provided for @apiKeyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No API keys yet'**
+  String get apiKeyEmptyTitle;
+
+  /// No description provided for @apiKeyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an API key to integrate with external services.'**
+  String get apiKeyEmptyBody;
+
+  /// No description provided for @apiKeyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete API Key?'**
+  String get apiKeyDeleteTitle;
+
+  /// No description provided for @apiKeyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This key will stop working immediately. This cannot be undone.'**
+  String get apiKeyDeleteBody;
+
+  /// No description provided for @apiKeyDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get apiKeyDeleteConfirm;
+
+  /// No description provided for @apiKeyDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete this key. Try again.'**
+  String get apiKeyDeleteError;
+
+  /// No description provided for @apiKeyCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create API key. Try again.'**
+  String get apiKeyCreateError;
+
+  /// No description provided for @apiKeyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load API keys. Try again.'**
+  String get apiKeyLoadError;
+
+  /// No description provided for @apiKeyLastUsedNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never used'**
+  String get apiKeyLastUsedNever;
+
+  /// No description provided for @apiKeyLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {date}'**
+  String apiKeyLastUsed(String date);
+
+  /// No description provided for @apiKeyCopiedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this key secret — treat it like a password.'**
+  String get apiKeyCopiedHint;
+
+  /// No description provided for @apiKeyCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New API Key'**
+  String get apiKeyCreateTitle;
+
+  /// No description provided for @apiKeySettingsTile.
+  ///
+  /// In en, this message translates to:
+  /// **'API Keys'**
+  String get apiKeySettingsTile;
+
+  /// No description provided for @apiKeySettingsTileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage API keys for external integrations'**
+  String get apiKeySettingsTileSubtitle;
 }
 
 class _AppLocalizationsDelegate
