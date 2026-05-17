@@ -1,0 +1,90 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import 'package:hoomi_app/features/admin/controllers/collections_controller.dart';
+import 'package:hoomi_app/features/admin/data/admin_repository.dart';
+import 'package:hoomi_app/features/admin/models/admin_models.dart';
+
+class MockAdminRepository extends Mock implements AdminRepository {}
+
+void main() {
+  late MockAdminRepository mockRepo;
+  late ProviderContainer container;
+
+  final tCollection = AdminCollection(
+    id: 'c1',
+    name: 'My Home',
+    ownerEmail: 'a@test.com',
+    itemCount: 42,
+    createdAt: DateTime(2026, 1, 1),
+  );
+
+  setUp(() {
+    mockRepo = MockAdminRepository();
+    container = ProviderContainer(
+      overrides: [
+        collectionsControllerProvider.overrideWith(
+          (ref) => CollectionsController(repository: mockRepo),
+        ),
+      ],
+    );
+  });
+
+  tearDown(() => container.dispose());
+
+  group('CollectionsController', () {
+    test(
+      'COL-01: load() sets state.collections to AsyncData<List<AdminCollection>>',
+      () async {
+        when(
+          () => mockRepo.fetchCollections(),
+        ).thenAnswer((_) async => [tCollection]);
+
+        final notifier = container.read(collectionsControllerProvider.notifier);
+        await notifier.load();
+
+        final state = container.read(collectionsControllerProvider);
+        expect(state.collections, isA<AsyncData<List<AdminCollection>>>());
+        expect(
+          (state.collections as AsyncData<List<AdminCollection>>).value.length,
+          1,
+        );
+      },
+    );
+
+    test(
+      'COL-02: load() sets AsyncError when repo throws',
+      () async {
+        when(
+          () => mockRepo.fetchCollections(),
+        ).thenThrow(Exception('network'));
+
+        final notifier = container.read(collectionsControllerProvider.notifier);
+        await notifier.load();
+
+        expect(
+          container.read(collectionsControllerProvider).collections,
+          isA<AsyncError>(),
+        );
+      },
+    );
+
+    test(
+      'COL-03: deleteCollection(id) calls repo.deleteCollection then load()',
+      () async {
+        when(
+          () => mockRepo.deleteCollection('c1'),
+        ).thenAnswer((_) async {});
+        when(
+          () => mockRepo.fetchCollections(),
+        ).thenAnswer((_) async => [tCollection]);
+
+        final notifier = container.read(collectionsControllerProvider.notifier);
+        await notifier.deleteCollection('c1');
+
+        verify(() => mockRepo.deleteCollection('c1')).called(1);
+      },
+    );
+  });
+}
