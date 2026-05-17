@@ -3373,4 +3373,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSave => 'Save';
+
+  @override
+  String get forgotPasswordHeading => 'Forgot your password?';
+
+  @override
+  String get forgotPasswordBody =>
+      'Enter your email address and we\'\'ll send you a reset link.';
+
+  @override
+  String get forgotPasswordSubmit => 'Send Reset Link';
+
+  @override
+  String get forgotPasswordSubmitting => 'Sending…';
+
+  @override
+  String get forgotPasswordSuccessTitle => 'Check your email';
+
+  @override
+  String get forgotPasswordSuccessBody =>
+      'If an account exists for that address, a reset link has been sent.';
+
+  @override
+  String get forgotPasswordSendAgain => 'Send again';
+
+  @override
+  String get forgotPasswordError =>
+      'Hoomi could not send the reset link. Check your connection and try again.';
+
+  @override
+  String get blockedHeading => 'Account Blocked';
+
+  @override
+  String get blockedBody =>
+      'Your account has been blocked. Submit a request to the administrator to restore access.';
+
+  @override
+  String get blockedReasonLabel => 'Reason for unblock request';
+
+  @override
+  String get blockedReasonRequired => 'Enter a reason before submitting.';
+
+  @override
+  String get blockedSubmit => 'Submit Request';
+
+  @override
+  String get blockedSubmitting => 'Submitting…';
+
+  @override
+  String get blockedSuccessTitle => 'Request submitted';
+
+  @override
+  String get blockedSuccessBody =>
+      'Your unblock request has been sent. The administrator will review it.';
+
+  @override
+  String get blockedError =>
+      'Hoomi could not submit your request. Check your connection and try again.';
+
+  @override
+  String get orContinueWith => 'Or continue with';
 }

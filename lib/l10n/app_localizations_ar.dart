@@ -3374,4 +3374,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminSave => 'حفظ';
+
+  @override
+  String get forgotPasswordHeading => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get forgotPasswordBody =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.';
+
+  @override
+  String get forgotPasswordSubmit => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get forgotPasswordSubmitting => 'جارٍ الإرسال…';
+
+  @override
+  String get forgotPasswordSuccessTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get forgotPasswordSuccessBody =>
+      'إذا كان هناك حساب مرتبط بهذا البريد، فقد أُرسل رابط إعادة تعيين.';
+
+  @override
+  String get forgotPasswordSendAgain => 'إرسال مجددًا';
+
+  @override
+  String get forgotPasswordError =>
+      'تعذّر على هومي إرسال رابط إعادة التعيين. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get blockedHeading => 'الحساب محظور';
+
+  @override
+  String get blockedBody =>
+      'تم حظر حسابك. أرسل طلبًا إلى المسؤول لاستعادة الوصول.';
+
+  @override
+  String get blockedReasonLabel => 'سبب طلب رفع الحظر';
+
+  @override
+  String get blockedReasonRequired => 'أدخل سببًا قبل الإرسال.';
+
+  @override
+  String get blockedSubmit => 'إرسال الطلب';
+
+  @override
+  String get blockedSubmitting => 'جارٍ الإرسال…';
+
+  @override
+  String get blockedSuccessTitle => 'تم إرسال الطلب';
+
+  @override
+  String get blockedSuccessBody => 'تم إرسال طلب رفع الحظر. سيراجعه المسؤول.';
+
+  @override
+  String get blockedError =>
+      'تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get orContinueWith => 'أو تابع بـ';
 }

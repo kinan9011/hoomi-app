@@ -6307,6 +6307,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get adminSave;
+
+  /// No description provided for @forgotPasswordHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get forgotPasswordHeading;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address and we\'\'ll send you a reset link.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @forgotPasswordSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get forgotPasswordSubmit;
+
+  /// No description provided for @forgotPasswordSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get forgotPasswordSubmitting;
+
+  /// No description provided for @forgotPasswordSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get forgotPasswordSuccessTitle;
+
+  /// No description provided for @forgotPasswordSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that address, a reset link has been sent.'**
+  String get forgotPasswordSuccessBody;
+
+  /// No description provided for @forgotPasswordSendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get forgotPasswordSendAgain;
+
+  /// No description provided for @forgotPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not send the reset link. Check your connection and try again.'**
+  String get forgotPasswordError;
+
+  /// No description provided for @blockedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Blocked'**
+  String get blockedHeading;
+
+  /// No description provided for @blockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been blocked. Submit a request to the administrator to restore access.'**
+  String get blockedBody;
+
+  /// No description provided for @blockedReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for unblock request'**
+  String get blockedReasonLabel;
+
+  /// No description provided for @blockedReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason before submitting.'**
+  String get blockedReasonRequired;
+
+  /// No description provided for @blockedSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Request'**
+  String get blockedSubmit;
+
+  /// No description provided for @blockedSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting…'**
+  String get blockedSubmitting;
+
+  /// No description provided for @blockedSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request submitted'**
+  String get blockedSuccessTitle;
+
+  /// No description provided for @blockedSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unblock request has been sent. The administrator will review it.'**
+  String get blockedSuccessBody;
+
+  /// No description provided for @blockedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not submit your request. Check your connection and try again.'**
+  String get blockedError;
+
+  /// No description provided for @orContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get orContinueWith;
 }
 
 class _AppLocalizationsDelegate

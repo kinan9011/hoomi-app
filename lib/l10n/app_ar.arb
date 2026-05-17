@@ -1412,5 +1412,24 @@
   "adminModulesEmptyBody": "لا توجد وحدات قابلة للتكوين.",
   "adminModulesLoadError": "فشل تحميل الوحدات.",
 
-  "adminSave": "حفظ"
+  "adminSave": "حفظ",
+
+  "forgotPasswordHeading": "هل نسيت كلمة المرور؟",
+  "forgotPasswordBody": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.",
+  "forgotPasswordSubmit": "إرسال رابط إعادة التعيين",
+  "forgotPasswordSubmitting": "جارٍ الإرسال…",
+  "forgotPasswordSuccessTitle": "تحقق من بريدك الإلكتروني",
+  "forgotPasswordSuccessBody": "إذا كان هناك حساب مرتبط بهذا البريد، فقد أُرسل رابط إعادة تعيين.",
+  "forgotPasswordSendAgain": "إرسال مجددًا",
+  "forgotPasswordError": "تعذّر على هومي إرسال رابط إعادة التعيين. تحقق من الاتصال وحاول مرة أخرى.",
+  "blockedHeading": "الحساب محظور",
+  "blockedBody": "تم حظر حسابك. أرسل طلبًا إلى المسؤول لاستعادة الوصول.",
+  "blockedReasonLabel": "سبب طلب رفع الحظر",
+  "blockedReasonRequired": "أدخل سببًا قبل الإرسال.",
+  "blockedSubmit": "إرسال الطلب",
+  "blockedSubmitting": "جارٍ الإرسال…",
+  "blockedSuccessTitle": "تم إرسال الطلب",
+  "blockedSuccessBody": "تم إرسال طلب رفع الحظر. سيراجعه المسؤول.",
+  "blockedError": "تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.",
+  "orContinueWith": "أو تابع بـ"
 }

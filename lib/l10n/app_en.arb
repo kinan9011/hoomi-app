@@ -1419,5 +1419,24 @@
   "adminModulesEmptyBody": "No configurable modules are available.",
   "adminModulesLoadError": "Failed to load modules.",
 
-  "adminSave": "Save"
+  "adminSave": "Save",
+
+  "forgotPasswordHeading": "Forgot your password?",
+  "forgotPasswordBody": "Enter your email address and we''ll send you a reset link.",
+  "forgotPasswordSubmit": "Send Reset Link",
+  "forgotPasswordSubmitting": "Sending…",
+  "forgotPasswordSuccessTitle": "Check your email",
+  "forgotPasswordSuccessBody": "If an account exists for that address, a reset link has been sent.",
+  "forgotPasswordSendAgain": "Send again",
+  "forgotPasswordError": "Hoomi could not send the reset link. Check your connection and try again.",
+  "blockedHeading": "Account Blocked",
+  "blockedBody": "Your account has been blocked. Submit a request to the administrator to restore access.",
+  "blockedReasonLabel": "Reason for unblock request",
+  "blockedReasonRequired": "Enter a reason before submitting.",
+  "blockedSubmit": "Submit Request",
+  "blockedSubmitting": "Submitting…",
+  "blockedSuccessTitle": "Request submitted",
+  "blockedSuccessBody": "Your unblock request has been sent. The administrator will review it.",
+  "blockedError": "Hoomi could not submit your request. Check your connection and try again.",
+  "orContinueWith": "Or continue with"
 }
