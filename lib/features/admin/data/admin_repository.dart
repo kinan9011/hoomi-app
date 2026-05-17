@@ -152,7 +152,12 @@ class AdminRepository {
         queryParameters: {'page': page, 'pageSize': pageSize},
       ),
     );
-    return PaginatedUserSubscriptions.fromJson(r.data as Map<String, dynamic>);
+    final data = r.data;
+    if (data == null || data is! Map<String, dynamic>) {
+      throw FormatException(
+          'Unexpected response shape for fetchUserSubscriptions: $data');
+    }
+    return PaginatedUserSubscriptions.fromJson(data);
   }
 
   /// Assigns a subscription tier to a user via PUT /api/v1/admin/subscription/users/{userId}.
