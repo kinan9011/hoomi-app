@@ -396,6 +396,14 @@ class SettingsRepository {
     );
   }
 
+  // --- API Keys (stub — Wave 4 will implement) ---
+
+  Future<List<dynamic>> fetchApiKeys() => throw UnimplementedError();
+
+  Future<dynamic> createApiKey(String name) => throw UnimplementedError();
+
+  Future<void> deleteApiKey(String id) => throw UnimplementedError();
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
