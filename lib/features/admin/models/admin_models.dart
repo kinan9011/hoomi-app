@@ -171,129 +171,125 @@ class BrandingInput with _$BrandingInput {
       _$BrandingInputFromJson(json);
 }
 
-// --- Phase 28 stub models (plain Dart, NOT @freezed — replaced by codegen in Wave 1) ---
+// --- Phase 28 @freezed models (Wave 1 codegen) ---
 
 /// Landing page HTML content returned by GET /api/v1/admin/landing-page.
-class LandingPageContent {
-  const LandingPageContent({required this.content});
-  final String content;
+@freezed
+class LandingPageContent with _$LandingPageContent {
+  const factory LandingPageContent({required String content}) =
+      _LandingPageContent;
+  factory LandingPageContent.fromJson(Map<String, dynamic> json) =>
+      _$LandingPageContentFromJson(json);
 }
 
 /// An authentication provider returned by GET /api/v1/admin/auth/providers.
-class AuthProvider {
-  const AuthProvider({
-    required this.id,
-    required this.name,
-    required this.clientId,
-    this.clientSecret,
-    this.callbackUrl,
-    required this.enabled,
-  });
-  final String id;
-  final String name;
-  final String clientId;
-  final String? clientSecret;
-  final String? callbackUrl;
-  final bool enabled;
+@freezed
+class AuthProvider with _$AuthProvider {
+  const factory AuthProvider({
+    required String id,
+    required String name,
+    required String clientId,
+    String? clientSecret,
+    String? callbackUrl,
+    @Default(false) bool enabled,
+  }) = _AuthProvider;
+  factory AuthProvider.fromJson(Map<String, dynamic> json) =>
+      _$AuthProviderFromJson(json);
 }
 
 /// Request body for POST/PUT /api/v1/admin/auth/providers.
-class AuthProviderInput {
-  const AuthProviderInput({
-    required this.name,
-    required this.clientId,
-    required this.clientSecret,
-    this.callbackUrl,
-    required this.enabled,
-  });
-  final String name;
-  final String clientId;
-  final String clientSecret;
-  final String? callbackUrl;
-  final bool enabled;
-
-  Map<String, dynamic> toJson() => {
-    'name': name,
-    'clientId': clientId,
-    'clientSecret': clientSecret,
-    if (callbackUrl != null) 'callbackUrl': callbackUrl,
-    'enabled': enabled,
-  };
+@freezed
+class AuthProviderInput with _$AuthProviderInput {
+  const factory AuthProviderInput({
+    required String name,
+    required String clientId,
+    required String clientSecret,
+    String? callbackUrl,
+    @Default(true) bool enabled,
+  }) = _AuthProviderInput;
+  factory AuthProviderInput.fromJson(Map<String, dynamic> json) =>
+      _$AuthProviderInputFromJson(json);
 }
 
 /// MCP configuration settings.
-class McpConfig {
-  const McpConfig({required this.settings});
-  final Map<String, dynamic> settings;
+@freezed
+class McpConfig with _$McpConfig {
+  const factory McpConfig({
+    @Default({}) Map<String, dynamic> settings,
+  }) = _McpConfig;
+  factory McpConfig.fromJson(Map<String, dynamic> json) =>
+      _$McpConfigFromJson(json);
 }
 
 /// A backup file entry.
-class BackupFile {
-  const BackupFile({
-    required this.id,
-    required this.filename,
-    required this.size,
-    required this.createdAt,
-    required this.downloadUrl,
-  });
-  final String id;
-  final String filename;
-  final int size;
-  final DateTime createdAt;
-  final String downloadUrl;
+@freezed
+class BackupFile with _$BackupFile {
+  const factory BackupFile({
+    required String id,
+    required String filename,
+    required int size,
+    required DateTime createdAt,
+    required String downloadUrl,
+  }) = _BackupFile;
+  factory BackupFile.fromJson(Map<String, dynamic> json) =>
+      _$BackupFileFromJson(json);
 }
 
 /// A backup job (export/import) returned by POST /api/v1/admin/backups/export.
-class BackupJob {
-  const BackupJob({
-    required this.id,
-    required this.status,
-    required this.progress,
-  });
-  final String id;
-  final String status;
-  final double progress;
+@freezed
+class BackupJob with _$BackupJob {
+  const factory BackupJob({
+    required String id,
+    required String status,
+    @Default(0.0) double progress,
+  }) = _BackupJob;
+  factory BackupJob.fromJson(Map<String, dynamic> json) =>
+      _$BackupJobFromJson(json);
 }
 
 /// Request body for POST /api/v1/admin/backups/export.
-class BackupExportRequest {
-  const BackupExportRequest({required this.modules});
-  final List<String> modules;
+@freezed
+class BackupExportRequest with _$BackupExportRequest {
+  const factory BackupExportRequest({
+    @Default([]) List<String> modules,
+  }) = _BackupExportRequest;
+  factory BackupExportRequest.fromJson(Map<String, dynamic> json) =>
+      _$BackupExportRequestFromJson(json);
 }
 
 /// A scheduled backup entry.
-class BackupSchedule {
-  const BackupSchedule({
-    required this.id,
-    required this.label,
-    required this.cron,
-    this.nextRun,
-  });
-  final String id;
-  final String label;
-  final String cron;
-  final DateTime? nextRun;
+@freezed
+class BackupSchedule with _$BackupSchedule {
+  const factory BackupSchedule({
+    required String id,
+    required String label,
+    required String cron,
+    DateTime? nextRun,
+  }) = _BackupSchedule;
+  factory BackupSchedule.fromJson(Map<String, dynamic> json) =>
+      _$BackupScheduleFromJson(json);
 }
 
 /// Request body for POST/PUT /api/v1/admin/backups/schedules.
-class BackupScheduleInput {
-  const BackupScheduleInput({required this.label, required this.cron});
-  final String label;
-  final String cron;
-
-  Map<String, dynamic> toJson() => {'label': label, 'cron': cron};
+@freezed
+class BackupScheduleInput with _$BackupScheduleInput {
+  const factory BackupScheduleInput({
+    required String label,
+    required String cron,
+  }) = _BackupScheduleInput;
+  factory BackupScheduleInput.fromJson(Map<String, dynamic> json) =>
+      _$BackupScheduleInputFromJson(json);
 }
 
 /// An application module returned by GET /api/v1/admin/modules.
-class AppModule {
-  const AppModule({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.enabled,
-  });
-  final String id;
-  final String name;
-  final String description;
-  final bool enabled;
+@freezed
+class AppModule with _$AppModule {
+  const factory AppModule({
+    required String id,
+    required String name,
+    required String description,
+    @Default(false) bool enabled,
+  }) = _AppModule;
+  factory AppModule.fromJson(Map<String, dynamic> json) =>
+      _$AppModuleFromJson(json);
 }
