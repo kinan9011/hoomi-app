@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/admin/ui/admin_branding_screen.dart';
+import '../../features/admin/ui/admin_collections_screen.dart';
 import '../../features/admin/ui/admin_shell.dart';
+import '../../features/admin/ui/admin_subscriptions_screen.dart';
 import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
 import '../../features/analytics/ui/analytics_screen.dart';
@@ -355,6 +358,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.adminUnblockRequests,
             builder: (context, state) => const AdminUnblockScreen(),
           ),
+          GoRoute(
+            path: AppRoutes.adminSubscriptions,
+            builder: (context, state) => const AdminSubscriptionsScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminCollections,
+            builder: (context, state) => const AdminCollectionsScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminBranding,
+            builder: (context, state) => const AdminBrandingScreen(),
+          ),
         ],
       ),
     ],
@@ -408,6 +423,9 @@ abstract final class AppRoutes {
   static const admin = '/admin';
   static const adminUsers = '/admin/users';
   static const adminUnblockRequests = '/admin/unblock-requests';
+  static const adminSubscriptions = '/admin/subscriptions';
+  static const adminCollections   = '/admin/collections';
+  static const adminBranding      = '/admin/branding';
 
   static String itemDetail(String id) => '/items/$id';
 
@@ -458,6 +476,9 @@ const _protectedPaths = <String>{
   AppRoutes.admin,
   AppRoutes.adminUsers,
   AppRoutes.adminUnblockRequests,
+  AppRoutes.adminSubscriptions,
+  AppRoutes.adminCollections,
+  AppRoutes.adminBranding,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
