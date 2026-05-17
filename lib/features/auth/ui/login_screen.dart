@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/server_config_provider.dart';
@@ -8,6 +9,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
 import '../data/auth_repository.dart';
+import '../models/auth_models.dart';
 import 'auth_error_banner.dart';
 import 'auth_form_shell.dart';
 
@@ -37,6 +39,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _keepSignedIn = false;
   bool _obscurePassword = true;
   _ConnectionState _connectionState = _ConnectionState.idle;
+  List<OidcProvider> _oidcProviders = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOidcProviders();
+  }
+
+  Future<void> _loadOidcProviders() async {
+    try {
+      final providers =
+          await ref.read(authRepositoryProvider).fetchOidcProviders();
+      if (mounted) setState(() => _oidcProviders = providers);
+    } catch (_) {
+      // Silent failure — OIDC section simply won't appear
+    }
+  }
+
+  Future<void> _launchOidc(String url) async {
+    final uri = Uri.parse(url);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 
   @override
   void dispose() {
@@ -204,6 +228,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
               ],
             ),
+            if (_oidcProviders.isNotEmpty) ...[
+              const SizedBox(height: HoomiSpacing.md),
+              _OrContinueWithDivider(label: l10n.orContinueWith),
+              const SizedBox(height: HoomiSpacing.sm),
+              ..._oidcProviders.map(
+                (p) => Padding(
+                  padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+                  child: OutlinedButton(
+                    onPressed: isSubmitting ? null : () => _launchOidc(p.redirectUrl),
+                    child: Text(p.name),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -285,5 +323,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           password: _passwordController.text,
           keepSignedIn: _keepSignedIn,
         );
+  }
+}
+
+class _OrContinueWithDivider extends StatelessWidget {
+  const _OrContinueWithDivider({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+        const Expanded(child: Divider()),
+      ],
+    );
   }
 }
