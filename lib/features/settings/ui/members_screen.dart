@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/members_controller.dart';
 import 'widgets/member_list_tile.dart';
@@ -17,6 +19,8 @@ class MembersScreen extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(membersControllerProvider);
     final notifier = ref.read(membersControllerProvider.notifier);
+    final user = ref.watch(authControllerProvider).user;
+    final canManage = user?.can('members:manage') ?? false;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.membersTitle)),
@@ -53,7 +57,10 @@ class MembersScreen extends ConsumerWidget {
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
                     itemCount: members.length,
-                    itemBuilder: (_, i) => MemberListTile(member: members[i]),
+                    itemBuilder: (_, i) => MemberListTile(
+                      member: members[i],
+                      canManage: canManage,
+                    ),
                   );
                 },
               ),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/roles_controller.dart';
 import '../models/settings_models.dart';
@@ -18,18 +20,22 @@ class RolesScreen extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(rolesControllerProvider);
     final notifier = ref.read(rolesControllerProvider.notifier);
+    final user = ref.watch(authControllerProvider).user;
+    final canManageRoles = user?.can('roles:manage') ?? false;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.rolesTitle),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showRoleDialog(context, ref),
-        tooltip: l10n.roleCreate,
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: canManageRoles
+          ? FloatingActionButton(
+              onPressed: () => _showRoleDialog(context, ref),
+              tooltip: l10n.roleCreate,
+              backgroundColor: colorScheme.primary,
+              foregroundColor: colorScheme.onPrimary,
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: Column(
         children: [
           if (state.sectionError != null)
@@ -52,8 +58,11 @@ class RolesScreen extends ConsumerWidget {
                     itemCount: roles.length,
                     itemBuilder: (_, i) => RoleListTile(
                       role: roles[i],
-                      onEdit: () =>
-                          _showRoleDialog(context, ref, existing: roles[i]),
+                      onEdit: canManageRoles
+                          ? () => _showRoleDialog(context, ref,
+                              existing: roles[i])
+                          : null,
+                      canManage: canManageRoles,
                     ),
                   );
                 },

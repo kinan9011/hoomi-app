@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/invites_controller.dart';
 import 'widgets/invitation_list_tile.dart';
@@ -15,16 +17,20 @@ class InvitesScreen extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final state = ref.watch(invitesControllerProvider);
     final notifier = ref.read(invitesControllerProvider.notifier);
+    final user = ref.watch(authControllerProvider).user;
+    final canManage = user?.can('members:manage') ?? false;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Invitations')),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _showCreateDialog(context, ref),
-        tooltip: 'Create Invitation',
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: canManage
+          ? FloatingActionButton(
+              onPressed: () => _showCreateDialog(context, ref),
+              tooltip: 'Create Invitation',
+              backgroundColor: colorScheme.primary,
+              foregroundColor: colorScheme.onPrimary,
+              child: const Icon(Icons.add),
+            )
+          : null,
       body: Column(
         children: [
           if (state.sectionError != null)
