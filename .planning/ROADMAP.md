@@ -841,6 +841,23 @@ Plans:
 - **Blocked user screen:** Display reason, unblock request form → `POST /users/self/unblock-request`
 - Routes: `/blocked`, `/forgot-password`
 
+**Plans:** 7 plans
+
+**Wave 1** (parallel, foundational)
+- [ ] 29-00-PLAN.md — TDD RED baseline: auth_controller_blocked_test + auth_repository_oidc_test (7 failing tests + stubs)
+- [ ] 29-01-PLAN.md — OidcProvider @freezed model + build_runner + 18 l10n keys (EN+AR)
+
+**Wave 2** (blocked on Wave 1; parallel)
+- [ ] 29-02-PLAN.md — AuthRepository: fetchOidcProviders, forgotPassword, submitUnblockRequest
+- [ ] 29-03-PLAN.md — AuthController: AuthStatus.blocked + isBlocked detection in checkSession + _completeAuthenticatedSession
+
+**Wave 3** (blocked on Wave 2; parallel)
+- [ ] 29-04-PLAN.md — ForgotPasswordScreen (AuthFormShell, inline state, success message, Send again)
+- [ ] 29-05-PLAN.md — BlockedScreen (AuthFormShell, reason field, inline success, disabled submit)
+
+**Wave 4** (blocked on Waves 2-3)
+- [ ] 29-06-PLAN.md — Router wiring: AppRoutes constants, GoRoutes, _authOnlyPaths, blocked redirect, onResetPassword; LoginScreen OIDC section; flutter analyze
+
 **Depends on:** Phase 2
 
 ## Phase 30: Cross-Cutting — Notifications, Collections, Permissions
