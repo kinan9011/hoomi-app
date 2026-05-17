@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: in_progress
-stopped_at: Completed 28-10-PLAN.md — AdminModulesScreen with actionId toggle guard (2026-05-17)
-last_updated: "2026-05-17T06:36:23Z"
+stopped_at: Completed 28-11-PLAN.md — AdminShell 10 destinations + 5 GoRoutes (2026-05-17)
+last_updated: "2026-05-17"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 110
+  completed_plans: 111
   percent: 55
 ---
 
@@ -159,7 +159,9 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
-Completed 28-10-PLAN.md — AdminModulesScreen. 2/2 tasks complete. AdminModulesScreen ConsumerWidget (no AppBar, RefreshIndicator, state.modules.when()), _ModuleTile ConsumerWidget (Card + SwitchListTile, actionId guard disables onChanged, CircularProgressIndicator 24x24 in secondary while toggling). All 11 Phase 28 tests GREEN. 0 flutter analyze errors. Deviation: replaced deprecated activeColor with activeThumbColor. (2026-05-17)
+Completed 28-11-PLAN.md — AdminShell + Router Integration. 2/2 tasks complete. AdminShell extended to 10 NavigationRailDestinations, Drawer Divider at index 4/5 boundary, selectedIndex chain 0-9, onDestinationSelected cases 0-9. app_router.dart: 5 AppRoutes constants, 5 GoRoutes, 5 imports. Prerequisite: created AdminLandingPageScreen + AdminAiScreen (missing from worktree). All 20 Phase 28 tests GREEN. 0 flutter analyze errors. (2026-05-17)
+
+Previously: Completed 28-10-PLAN.md — AdminModulesScreen. 2/2 tasks complete. AdminModulesScreen ConsumerWidget (no AppBar, RefreshIndicator, state.modules.when()), _ModuleTile ConsumerWidget (Card + SwitchListTile, actionId guard disables onChanged, CircularProgressIndicator 24x24 in secondary while toggling). All 11 Phase 28 tests GREEN. 0 flutter analyze errors. Deviation: replaced deprecated activeColor with activeThumbColor. (2026-05-17)
 
 Previously: Completed 28-08-PLAN.md — Auth Providers UI. 2/2 tasks complete. AuthProviderDialog (5 fields, obscured secret, context.mounted+sectionError==null pop guard, l10n.cancel), AuthProviderListTile (enabled chip, deletingId spinner, delete confirm dialog), AdminAuthScreen (no AppBar, FAB, RefreshIndicator, EmptyStateView). 0 flutter analyze errors. Deviation: _save() refactored to accept BuildContext as parameter for lint compliance. (2026-05-17)
 
