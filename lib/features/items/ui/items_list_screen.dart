@@ -27,6 +27,7 @@ import 'widgets/items_results_grid.dart';
 import 'widgets/items_search_field.dart';
 import 'widgets/items_search_tips_sheet.dart';
 import 'widgets/items_table_view.dart';
+import '../../shell/widgets/quick_create_fab.dart';
 
 enum _AppBarAction { importCsv, exportCsv }
 
@@ -89,6 +90,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     }
 
     return Scaffold(
+      floatingActionButton: const QuickCreateFab(),
       appBar: AppBar(
         title: Text(l10n.itemsInventoryTitle),
         actions: [

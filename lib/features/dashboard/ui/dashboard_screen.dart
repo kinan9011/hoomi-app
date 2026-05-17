@@ -15,6 +15,7 @@ import 'widgets/dashboard_stats_grid.dart';
 import 'widgets/home_pulse_card.dart';
 import 'widgets/maintenance_alerts_section.dart';
 import 'widgets/recent_items_section.dart';
+import '../../shell/widgets/quick_create_fab.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -47,6 +48,7 @@ class DashboardScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      floatingActionButton: const QuickCreateFab(),
       body: SafeArea(
         child: RefreshIndicator(
           semanticsLabel: l10n.dashboardRefreshing,
