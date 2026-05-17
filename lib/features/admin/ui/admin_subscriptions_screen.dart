@@ -362,7 +362,11 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
       await notifier.createTier(input);
     }
 
-    if (context.mounted) Navigator.pop(context);
+    if (!context.mounted) return;
+    final error = ref.read(subscriptionTiersControllerProvider).sectionError;
+    if (error == null) {
+      Navigator.pop(context);
+    }
   }
 
   @override
