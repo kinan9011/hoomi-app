@@ -10,28 +10,34 @@ class SubscriptionTiersState {
     required this.tiers,
     this.sectionError,
     this.isSubmitting = false,
+    this.deletingId,
   });
 
   const SubscriptionTiersState.initial()
     : tiers = const AsyncLoading(),
       sectionError = null,
-      isSubmitting = false;
+      isSubmitting = false,
+      deletingId = null;
 
   final AsyncValue<List<SubscriptionTier>> tiers;
   final String? sectionError;
   final bool isSubmitting;
+  final String? deletingId;
 
   SubscriptionTiersState copyWith({
     AsyncValue<List<SubscriptionTier>>? tiers,
     String? sectionError,
     bool clearSectionError = false,
     bool? isSubmitting,
+    String? deletingId,
+    bool clearDeletingId = false,
   }) {
     return SubscriptionTiersState(
       tiers: tiers ?? this.tiers,
       sectionError:
           clearSectionError ? null : (sectionError ?? this.sectionError),
       isSubmitting: isSubmitting ?? this.isSubmitting,
+      deletingId: clearDeletingId ? null : (deletingId ?? this.deletingId),
     );
   }
 }
@@ -92,12 +98,18 @@ class SubscriptionTiersController
   }
 
   Future<void> deleteTier(String id) async {
-    state = state.copyWith(clearSectionError: true);
+    if (state.deletingId == id) return;
+    state = state.copyWith(deletingId: id, clearSectionError: true);
     try {
       await _repository.deleteTier(id);
       await load();
     } catch (error) {
-      state = state.copyWith(sectionError: error.toString());
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: error.toString(),
+      );
+      return;
     }
+    state = state.copyWith(clearDeletingId: true);
   }
 }

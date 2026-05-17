@@ -22,6 +22,8 @@ class TierListTile extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final hoomiColors = theme.extension<HoomiColors>();
     final l10n = AppLocalizations.of(context)!;
+    final isDeleting =
+        ref.watch(subscriptionTiersControllerProvider).deletingId == tier.id;
 
     return ListTile(
       leading: Icon(Icons.layers_outlined, color: colorScheme.primary),
@@ -33,12 +35,18 @@ class TierListTile extends ConsumerWidget {
         ),
       ),
       onTap: onEdit,
-      trailing: PopupMenuButton<String>(
-        icon: const Icon(Icons.more_vert),
-        onSelected: (value) =>
-            _onAction(context, ref, l10n, hoomiColors, colorScheme, value),
-        itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
-      ),
+      trailing: isDeleting
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert),
+              onSelected: (value) =>
+                  _onAction(context, ref, l10n, hoomiColors, colorScheme, value),
+              itemBuilder: (_) => _buildItems(l10n, hoomiColors, colorScheme),
+            ),
     );
   }
 
