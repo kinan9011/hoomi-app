@@ -15,6 +15,8 @@ import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
 import '../../features/analytics/ui/analytics_screen.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/auth/ui/blocked_screen.dart';
+import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/login_screen.dart';
 import '../../features/auth/ui/register_screen.dart';
 import '../../features/auth/ui/two_factor_screen.dart';
@@ -84,6 +86,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         return AppRoutes.verifyTwoFactor;
       }
 
+      if (auth.status == AuthStatus.blocked &&
+          currentLocation != AppRoutes.blocked) {
+        return AppRoutes.blocked;
+      }
+
       if (auth.status == AuthStatus.authenticated) {
         if (currentLocation.startsWith('/admin') &&
             auth.user?.isSuperuser != true) {
@@ -131,8 +138,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) =>
-            LoginScreen(onCreateAccount: () => context.go(AppRoutes.register)),
+        builder: (context, state) => LoginScreen(
+          onCreateAccount: () => context.go(AppRoutes.register),
+          onResetPassword: () => context.push(AppRoutes.forgotPassword),
+        ),
       ),
       GoRoute(
         path: AppRoutes.register,
@@ -142,6 +151,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.verifyTwoFactor,
         builder: (context, state) => const TwoFactorScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.blocked,
+        builder: (context, state) => const BlockedScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -408,6 +425,8 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const register = '/register';
   static const verifyTwoFactor = '/verify-2fa';
+  static const forgotPassword = '/forgot-password';
+  static const blocked = '/blocked';
   static const dashboard = '/dashboard';
   static const items = '/items';
   static const itemsNew = '/items/new';
@@ -472,6 +491,8 @@ const _authOnlyPaths = <String>{
   AppRoutes.login,
   AppRoutes.register,
   AppRoutes.verifyTwoFactor,
+  AppRoutes.forgotPassword,
+  AppRoutes.blocked,
 };
 
 const _protectedPaths = <String>{
