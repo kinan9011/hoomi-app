@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: Build the Hoomi Flutter app across 31 phases. Phases 1–11 form the MVP core. Phases 12–31 add web-frontend feature parity organized in six execution waves
 status: verifying
 stopped_at: context exhaustion at 85% (2026-05-16)
-last_updated: "2026-05-16T19:21:53.014Z"
+last_updated: "2026-05-17T03:05:00.000Z"
 progress:
   total_phases: 31
   completed_phases: 17
   total_plans: 141
-  completed_plans: 100
+  completed_plans: 102
   percent: 55
 ---
 
@@ -20,7 +20,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Phase 26 — Admin Panel: Shell, Users, Unblock Requests
+**Current focus:** Phase 27 — Admin Panel: Subscriptions, Collections, Branding (Wave 5 remaining)
 
 ## Completed Phase 13
 
@@ -206,11 +206,11 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 
 ## Completed Phase 27 (In Progress)
 
-- **Status:** Execution in progress — 4/9 plans complete (27-00 RED stubs, 27-01 models + build_runner, 27-03 AdminRepository 13 methods, 27-04 SubscriptionTiersController + UserSubscriptionsController).
+- **Status:** Execution in progress — 8/9 plans complete (Wave 4 done: 27-06 AdminSubscriptionsScreen, 27-07 AdminCollectionsScreen + AdminBrandingScreen). Wave 5 (27-08: shell wiring + routing) remains.
 - **Goal:** Admin subscriptions (tier CRUD, user subs), collections list, and branding settings.
-- **Plans:** 4/9 complete
-- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`
-- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await; SubscriptionTier/SubscriptionTierInput typedefs added in admin_models.dart so test files compile without name collision; UserSubscriptionsController.load() fetches users + tiers sequentially (fetchUserSubscriptions then fetchTiers)
+- **Plans:** 8/9 complete
+- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`, `27-04-SUMMARY.md`, `27-05-SUMMARY.md`, `27-06-SUMMARY.md`, `27-07-SUMMARY.md`
+- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await; SubscriptionTier/SubscriptionTierInput typedefs added in admin_models.dart so test files compile without name collision; UserSubscriptionsController.load() fetches users + tiers sequentially (fetchUserSubscriptions then fetchTiers); AdminBrandingScreen AppBar omitted (AdminShell owns outer AppBar per existing pattern); pickLogo() wired via file_picker in UI before controller.pickLogo(path)
 
 ## Next Command
 
