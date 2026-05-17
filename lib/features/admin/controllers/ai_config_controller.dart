@@ -44,10 +44,27 @@ class AiConfigController extends StateNotifier<AiConfigState> {
   final AdminRepository _repository;
 
   Future<void> load() async {
-    throw UnimplementedError();
+    state = state.copyWith(config: const AsyncLoading());
+    try {
+      final data = await _repository.fetchMcpConfig();
+      state = state.copyWith(config: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(config: AsyncError(error, stack));
+    }
   }
 
-  Future<void> save(Map<String, dynamic> settings) async {
-    throw UnimplementedError();
+  Future<void> save(McpConfig config) async {
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.saveMcpConfig(config);
+      await load();
+    } catch (error) {
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: error.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(isSubmitting: false);
   }
 }

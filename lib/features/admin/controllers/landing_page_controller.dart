@@ -44,10 +44,27 @@ class LandingPageController extends StateNotifier<LandingPageState> {
   final AdminRepository _repository;
 
   Future<void> load() async {
-    throw UnimplementedError();
+    state = state.copyWith(content: const AsyncLoading());
+    try {
+      final data = await _repository.fetchLandingPage();
+      state = state.copyWith(content: AsyncData(data));
+    } catch (error, stack) {
+      state = state.copyWith(content: AsyncError(error, stack));
+    }
   }
 
   Future<void> save(String content) async {
-    throw UnimplementedError();
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      await _repository.saveLandingPage(content);
+      await load();
+    } catch (error) {
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: error.toString(),
+      );
+      return;
+    }
+    state = state.copyWith(isSubmitting: false);
   }
 }
