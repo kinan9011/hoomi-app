@@ -82,3 +82,15 @@ class TwoFactorVerifyRequest with _$TwoFactorVerifyRequest {
   factory TwoFactorVerifyRequest.fromJson(Map<String, dynamic> json) =>
       _$TwoFactorVerifyRequestFromJson(json);
 }
+
+@freezed
+class OidcProvider with _$OidcProvider {
+  const factory OidcProvider({
+    required String id,
+    required String name,
+    @JsonKey(name: 'redirect_url') required String redirectUrl,
+  }) = _OidcProvider;
+
+  factory OidcProvider.fromJson(Map<String, dynamic> json) =>
+      _$OidcProviderFromJson(json);
+}

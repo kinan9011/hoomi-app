@@ -114,3 +114,17 @@ _$TwoFactorVerifyRequestImpl _$$TwoFactorVerifyRequestImplFromJson(
 Map<String, dynamic> _$$TwoFactorVerifyRequestImplToJson(
   _$TwoFactorVerifyRequestImpl instance,
 ) => <String, dynamic>{'method': instance.method, 'code': instance.code};
+
+_$OidcProviderImpl _$$OidcProviderImplFromJson(Map<String, dynamic> json) =>
+    _$OidcProviderImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      redirectUrl: json['redirect_url'] as String,
+    );
+
+Map<String, dynamic> _$$OidcProviderImplToJson(_$OidcProviderImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'redirect_url': instance.redirectUrl,
+    };

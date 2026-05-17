@@ -1443,3 +1443,210 @@ abstract class _TwoFactorVerifyRequest implements TwoFactorVerifyRequest {
   _$$TwoFactorVerifyRequestImplCopyWith<_$TwoFactorVerifyRequestImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
+
+OidcProvider _$OidcProviderFromJson(Map<String, dynamic> json) {
+  return _OidcProvider.fromJson(json);
+}
+
+/// @nodoc
+mixin _$OidcProvider {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'redirect_url')
+  String get redirectUrl => throw _privateConstructorUsedError;
+
+  /// Serializes this OidcProvider to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of OidcProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $OidcProviderCopyWith<OidcProvider> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $OidcProviderCopyWith<$Res> {
+  factory $OidcProviderCopyWith(
+    OidcProvider value,
+    $Res Function(OidcProvider) then,
+  ) = _$OidcProviderCopyWithImpl<$Res, OidcProvider>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'redirect_url') String redirectUrl,
+  });
+}
+
+/// @nodoc
+class _$OidcProviderCopyWithImpl<$Res, $Val extends OidcProvider>
+    implements $OidcProviderCopyWith<$Res> {
+  _$OidcProviderCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of OidcProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? redirectUrl = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            redirectUrl: null == redirectUrl
+                ? _value.redirectUrl
+                : redirectUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$OidcProviderImplCopyWith<$Res>
+    implements $OidcProviderCopyWith<$Res> {
+  factory _$$OidcProviderImplCopyWith(
+    _$OidcProviderImpl value,
+    $Res Function(_$OidcProviderImpl) then,
+  ) = __$$OidcProviderImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'redirect_url') String redirectUrl,
+  });
+}
+
+/// @nodoc
+class __$$OidcProviderImplCopyWithImpl<$Res>
+    extends _$OidcProviderCopyWithImpl<$Res, _$OidcProviderImpl>
+    implements _$$OidcProviderImplCopyWith<$Res> {
+  __$$OidcProviderImplCopyWithImpl(
+    _$OidcProviderImpl _value,
+    $Res Function(_$OidcProviderImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of OidcProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? redirectUrl = null,
+  }) {
+    return _then(
+      _$OidcProviderImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        redirectUrl: null == redirectUrl
+            ? _value.redirectUrl
+            : redirectUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$OidcProviderImpl implements _OidcProvider {
+  const _$OidcProviderImpl({
+    required this.id,
+    required this.name,
+    @JsonKey(name: 'redirect_url') required this.redirectUrl,
+  });
+
+  factory _$OidcProviderImpl.fromJson(Map<String, dynamic> json) =>
+      _$$OidcProviderImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'redirect_url')
+  final String redirectUrl;
+
+  @override
+  String toString() {
+    return 'OidcProvider(id: $id, name: $name, redirectUrl: $redirectUrl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$OidcProviderImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.redirectUrl, redirectUrl) ||
+                other.redirectUrl == redirectUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name, redirectUrl);
+
+  /// Create a copy of OidcProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$OidcProviderImplCopyWith<_$OidcProviderImpl> get copyWith =>
+      __$$OidcProviderImplCopyWithImpl<_$OidcProviderImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$OidcProviderImplToJson(this);
+  }
+}
+
+abstract class _OidcProvider implements OidcProvider {
+  const factory _OidcProvider({
+    required final String id,
+    required final String name,
+    @JsonKey(name: 'redirect_url') required final String redirectUrl,
+  }) = _$OidcProviderImpl;
+
+  factory _OidcProvider.fromJson(Map<String, dynamic> json) =
+      _$OidcProviderImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'redirect_url')
+  String get redirectUrl;
+
+  /// Create a copy of OidcProvider
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$OidcProviderImplCopyWith<_$OidcProviderImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
