@@ -83,7 +83,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 | 24 | Settings — Roles, Notifiers, Shared Links | Pending | 0% |
 | 25 | Settings — Import/Export Tools and Subscription Management | Pending | 0% |
 | 26 | Admin Panel — Shell, Users, Unblock Requests | In Progress | 67% |
-| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 14% |
+| 27 | Admin Panel — Subscriptions, Collections, Branding | In Progress | 56% |
 | 28 | Admin Panel — Landing Page, Auth, Backups, Modules | Pending | 0% |
 | 29 | Cross-Cutting — Auth Enhancements | Pending | 0% |
 | 30 | Cross-Cutting — Notifications, Collections, Permissions | Pending | 0% |
@@ -159,6 +159,10 @@ See: `.planning/PROJECT.md` (updated 2026-05-08)
 
 ## Last Session
 
+Completed 27-05-PLAN.md — CollectionsController + BrandingController. 2/2 tasks complete (combined commit). COL-01..03 + BRD-01..05 GREEN (8 tests). 16 total admin tests GREEN. 0 analyze errors (2026-05-17).
+
+## Last Session (prior)
+
 Completed 26-06-PLAN.md — AdminUsersScreen + UserListTile. 2/2 tasks complete. 8/8 admin tests GREEN. 0 analyze errors (2026-05-17).
 
 Phase 25 Plan 02 executed 2026-05-16. TDD: ToolsController, SubscriptionController, TrashController implemented via RED-GREEN cycle. 6 mocktail unit tests all pass (TLS-01, TLS-02, SUB-01, SUB-02, TRS-01, TRS-02). 0 flutter analyze errors. Deviations: used mocktail (not mockito), importBackup takes File (not String), TrashItem.deletedAt is DateTime.
@@ -204,17 +208,9 @@ Phase 22 Plan 04 executed 2026-05-16. /profile/security GoRoute child added, App
 - **SUMMARY files:** `26-01-SUMMARY.md`, `26-03-SUMMARY.md`, `26-04-SUMMARY.md`, `26-05-SUMMARY.md`, `26-06-SUMMARY.md`
 - **Key decisions:** All AdminUser/PaginatedUsers/UnblockRequest fields required; DateTime for createdAt via json_serializable default ISO 8601 parsing; denyUnblockRequest uses positional String reason (not optional named) to match controller+test contract; load() resets hasMore=true (optimistic); only loadMore() sets hasMore=false when page not full; commonCancel l10n key does not exist — use cancel; DropdownButtonFormField uses initialValue not value (Flutter 3.41.5)
 
-## Completed Phase 27 (In Progress)
-
-- **Status:** Execution in progress — 3/9 plans complete (27-00 RED stubs, 27-01 models + build_runner, 27-03 AdminRepository 13 methods).
-- **Goal:** Admin subscriptions (tier CRUD, user subs), collections list, and branding settings.
-- **Plans:** 3/9 complete
-- **SUMMARY files:** `27-01-SUMMARY.md`, `27-03-SUMMARY.md`
-- **Key decisions:** Named AdminSubscriptionTier (not SubscriptionTier) to avoid collision with enum SubscriptionTier in payments feature; stub methods throw UnimplementedError for TDD RED phase; MultipartFile.fromFileSync (sync) used in uploadLogo to fit _guard() lambda without await
-
 ## Next Command
 
-`/gsd-autonomous --from 27`
+`/gsd-autonomous --from 26`
 
 ## Preplanned Phase 03
 
