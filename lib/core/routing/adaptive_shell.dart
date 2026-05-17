@@ -389,10 +389,13 @@ class _WsReconnectionBanner extends ConsumerWidget {
                     color: colorScheme.onErrorContainer,
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    l10n.wsDisconnected,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onErrorContainer,
+                  Flexible(
+                    child: Text(
+                      l10n.wsDisconnected,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onErrorContainer,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
