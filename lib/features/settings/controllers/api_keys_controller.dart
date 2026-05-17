@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
 class ApiKeysState {
@@ -40,16 +41,74 @@ class ApiKeysState {
 }
 
 final apiKeysControllerProvider =
-    StateNotifierProvider<ApiKeysController, ApiKeysState>(
-      (ref) => throw UnimplementedError(),
-    );
+    StateNotifierProvider<ApiKeysController, ApiKeysState>((ref) {
+  return ApiKeysController(
+    repository: ref.read(settingsRepositoryProvider),
+  )..load();
+});
 
 class ApiKeysController extends StateNotifier<ApiKeysState> {
-  ApiKeysController() : super(const ApiKeysState.initial());
+  ApiKeysController({required SettingsRepository repository})
+      : _repository = repository,
+        super(const ApiKeysState.initial());
 
-  Future<void> load() => throw UnimplementedError();
+  final SettingsRepository _repository;
 
-  Future<ApiKey?> createKey(String name) => throw UnimplementedError();
+  Future<void> load() async {
+    state = state.copyWith(apiKeys: const AsyncLoading(), clearSectionError: true);
+    try {
+      final keys = await _repository.fetchApiKeys();
+      state = state.copyWith(apiKeys: AsyncData(keys));
+    } catch (e, st) {
+      state = state.copyWith(apiKeys: AsyncError(e, st));
+    }
+  }
 
-  Future<void> deleteKey(String id) => throw UnimplementedError();
+  /// Returns the created [ApiKey] WITH its `value` field populated (for the
+  /// "show once" UI dialog). The key stored in [state.apiKeys] has `value`
+  /// set to null — mirroring the shape returned by GET /api/v1/api-keys.
+  Future<ApiKey?> createKey(String name) async {
+    if (state.isSubmitting) return null;
+    state = state.copyWith(isSubmitting: true, clearSectionError: true);
+    try {
+      final newKey = await _repository.createApiKey(name.trim());
+      // Add to list WITHOUT the value field (mirrors GET list response shape)
+      final current = state.apiKeys is AsyncData<List<ApiKey>>
+          ? (state.apiKeys as AsyncData<List<ApiKey>>).value
+          : <ApiKey>[];
+      final keyForList = ApiKey(
+        id: newKey.id,
+        name: newKey.name,
+        createdAt: newKey.createdAt,
+        lastUsedAt: newKey.lastUsedAt,
+        // value intentionally omitted (null) in list
+      );
+      state = state.copyWith(
+        apiKeys: AsyncData([keyForList, ...current]),
+        isSubmitting: false,
+      );
+      return newKey; // Return WITH value — caller (UI) shows it once in dialog
+    } catch (e) {
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      return null;
+    }
+  }
+
+  Future<void> deleteKey(String id) async {
+    if (state.deletingId != null) return;
+    state = state.copyWith(deletingId: id);
+    try {
+      await _repository.deleteApiKey(id);
+      if (state.apiKeys is AsyncData<List<ApiKey>>) {
+        final current = (state.apiKeys as AsyncData<List<ApiKey>>).value;
+        state = state.copyWith(
+          apiKeys: AsyncData(current.where((k) => k.id != id).toList()),
+          clearDeletingId: true,
+        );
+      }
+    } catch (e) {
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
+      rethrow;
+    }
+  }
 }

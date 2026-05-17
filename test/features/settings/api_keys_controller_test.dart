@@ -29,7 +29,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         apiKeysControllerProvider.overrideWith(
-          (ref) => ApiKeysController(),
+          (ref) => ApiKeysController(repository: mockRepo),
         ),
       ],
     );
