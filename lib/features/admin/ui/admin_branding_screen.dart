@@ -114,6 +114,15 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
                 decoration: InputDecoration(labelText: l10n.adminSupportUrl),
                 keyboardType: TextInputType.url,
                 textInputAction: TextInputAction.next,
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) return null;
+                  final uri = Uri.tryParse(v.trim());
+                  if (uri == null ||
+                      (!uri.isScheme('http') && !uri.isScheme('https'))) {
+                    return 'Must be a valid https:// URL';
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
@@ -121,6 +130,15 @@ class _AdminBrandingScreenState extends ConsumerState<AdminBrandingScreen> {
                 decoration: InputDecoration(labelText: l10n.adminPrivacyUrl),
                 keyboardType: TextInputType.url,
                 textInputAction: TextInputAction.done,
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) return null;
+                  final uri = Uri.tryParse(v.trim());
+                  if (uri == null ||
+                      (!uri.isScheme('http') && !uri.isScheme('https'))) {
+                    return 'Must be a valid https:// URL';
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: HoomiSpacing.lg),
 
