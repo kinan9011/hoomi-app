@@ -96,6 +96,32 @@ class AdminRepository {
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // Phase 27 stubs — implemented in plans 27-02 through 27-05.
+  // These throw UnimplementedError so TDD RED tests fail at runtime, not compile-time.
+  // ---------------------------------------------------------------------------
+
+  /// Fetches a paginated list of subscription tiers.
+  /// Stub: implemented in plan 27-02.
+  Future<List<AdminSubscriptionTier>> fetchTiers({
+    int page = 1,
+    int pageSize = 20,
+  }) async {
+    throw UnimplementedError('fetchTiers not yet implemented — see plan 27-02');
+  }
+
+  /// Fetches a paginated list of collections.
+  /// Stub: implemented in plan 27-03.
+  Future<List<AdminCollection>> fetchCollections() async {
+    throw UnimplementedError('fetchCollections not yet implemented — see plan 27-03');
+  }
+
+  /// Fetches branding settings.
+  /// Stub: implemented in plan 27-04.
+  Future<BrandingSettings> fetchBranding() async {
+    throw UnimplementedError('fetchBranding not yet implemented — see plan 27-04');
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();

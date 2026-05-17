@@ -757,3 +757,1919 @@ abstract class _UnblockRequest implements UnblockRequest {
   _$$UnblockRequestImplCopyWith<_$UnblockRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+AdminSubscriptionTier _$AdminSubscriptionTierFromJson(
+  Map<String, dynamic> json,
+) {
+  return _AdminSubscriptionTier.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AdminSubscriptionTier {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  Map<String, dynamic> get limits => throw _privateConstructorUsedError;
+  double get price => throw _privateConstructorUsedError;
+  String? get stripeLink => throw _privateConstructorUsedError;
+
+  /// Serializes this AdminSubscriptionTier to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AdminSubscriptionTier
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AdminSubscriptionTierCopyWith<AdminSubscriptionTier> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AdminSubscriptionTierCopyWith<$Res> {
+  factory $AdminSubscriptionTierCopyWith(
+    AdminSubscriptionTier value,
+    $Res Function(AdminSubscriptionTier) then,
+  ) = _$AdminSubscriptionTierCopyWithImpl<$Res, AdminSubscriptionTier>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    Map<String, dynamic> limits,
+    double price,
+    String? stripeLink,
+  });
+}
+
+/// @nodoc
+class _$AdminSubscriptionTierCopyWithImpl<
+  $Res,
+  $Val extends AdminSubscriptionTier
+>
+    implements $AdminSubscriptionTierCopyWith<$Res> {
+  _$AdminSubscriptionTierCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AdminSubscriptionTier
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? limits = null,
+    Object? price = null,
+    Object? stripeLink = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            limits: null == limits
+                ? _value.limits
+                : limits // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            stripeLink: freezed == stripeLink
+                ? _value.stripeLink
+                : stripeLink // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AdminSubscriptionTierImplCopyWith<$Res>
+    implements $AdminSubscriptionTierCopyWith<$Res> {
+  factory _$$AdminSubscriptionTierImplCopyWith(
+    _$AdminSubscriptionTierImpl value,
+    $Res Function(_$AdminSubscriptionTierImpl) then,
+  ) = __$$AdminSubscriptionTierImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    Map<String, dynamic> limits,
+    double price,
+    String? stripeLink,
+  });
+}
+
+/// @nodoc
+class __$$AdminSubscriptionTierImplCopyWithImpl<$Res>
+    extends
+        _$AdminSubscriptionTierCopyWithImpl<$Res, _$AdminSubscriptionTierImpl>
+    implements _$$AdminSubscriptionTierImplCopyWith<$Res> {
+  __$$AdminSubscriptionTierImplCopyWithImpl(
+    _$AdminSubscriptionTierImpl _value,
+    $Res Function(_$AdminSubscriptionTierImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AdminSubscriptionTier
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? limits = null,
+    Object? price = null,
+    Object? stripeLink = freezed,
+  }) {
+    return _then(
+      _$AdminSubscriptionTierImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        limits: null == limits
+            ? _value._limits
+            : limits // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        stripeLink: freezed == stripeLink
+            ? _value.stripeLink
+            : stripeLink // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AdminSubscriptionTierImpl implements _AdminSubscriptionTier {
+  const _$AdminSubscriptionTierImpl({
+    required this.id,
+    required this.name,
+    final Map<String, dynamic> limits = const {},
+    required this.price,
+    this.stripeLink,
+  }) : _limits = limits;
+
+  factory _$AdminSubscriptionTierImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AdminSubscriptionTierImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  final Map<String, dynamic> _limits;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get limits {
+    if (_limits is EqualUnmodifiableMapView) return _limits;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_limits);
+  }
+
+  @override
+  final double price;
+  @override
+  final String? stripeLink;
+
+  @override
+  String toString() {
+    return 'AdminSubscriptionTier(id: $id, name: $name, limits: $limits, price: $price, stripeLink: $stripeLink)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AdminSubscriptionTierImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            const DeepCollectionEquality().equals(other._limits, _limits) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.stripeLink, stripeLink) ||
+                other.stripeLink == stripeLink));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    const DeepCollectionEquality().hash(_limits),
+    price,
+    stripeLink,
+  );
+
+  /// Create a copy of AdminSubscriptionTier
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AdminSubscriptionTierImplCopyWith<_$AdminSubscriptionTierImpl>
+  get copyWith =>
+      __$$AdminSubscriptionTierImplCopyWithImpl<_$AdminSubscriptionTierImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AdminSubscriptionTierImplToJson(this);
+  }
+}
+
+abstract class _AdminSubscriptionTier implements AdminSubscriptionTier {
+  const factory _AdminSubscriptionTier({
+    required final String id,
+    required final String name,
+    final Map<String, dynamic> limits,
+    required final double price,
+    final String? stripeLink,
+  }) = _$AdminSubscriptionTierImpl;
+
+  factory _AdminSubscriptionTier.fromJson(Map<String, dynamic> json) =
+      _$AdminSubscriptionTierImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  Map<String, dynamic> get limits;
+  @override
+  double get price;
+  @override
+  String? get stripeLink;
+
+  /// Create a copy of AdminSubscriptionTier
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AdminSubscriptionTierImplCopyWith<_$AdminSubscriptionTierImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+AdminSubscriptionTierInput _$AdminSubscriptionTierInputFromJson(
+  Map<String, dynamic> json,
+) {
+  return _AdminSubscriptionTierInput.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AdminSubscriptionTierInput {
+  String get name => throw _privateConstructorUsedError;
+  Map<String, dynamic> get limits => throw _privateConstructorUsedError;
+  double get price => throw _privateConstructorUsedError;
+  String? get stripeLink => throw _privateConstructorUsedError;
+
+  /// Serializes this AdminSubscriptionTierInput to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AdminSubscriptionTierInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AdminSubscriptionTierInputCopyWith<AdminSubscriptionTierInput>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AdminSubscriptionTierInputCopyWith<$Res> {
+  factory $AdminSubscriptionTierInputCopyWith(
+    AdminSubscriptionTierInput value,
+    $Res Function(AdminSubscriptionTierInput) then,
+  ) =
+      _$AdminSubscriptionTierInputCopyWithImpl<
+        $Res,
+        AdminSubscriptionTierInput
+      >;
+  @useResult
+  $Res call({
+    String name,
+    Map<String, dynamic> limits,
+    double price,
+    String? stripeLink,
+  });
+}
+
+/// @nodoc
+class _$AdminSubscriptionTierInputCopyWithImpl<
+  $Res,
+  $Val extends AdminSubscriptionTierInput
+>
+    implements $AdminSubscriptionTierInputCopyWith<$Res> {
+  _$AdminSubscriptionTierInputCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AdminSubscriptionTierInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? limits = null,
+    Object? price = null,
+    Object? stripeLink = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            limits: null == limits
+                ? _value.limits
+                : limits // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            stripeLink: freezed == stripeLink
+                ? _value.stripeLink
+                : stripeLink // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AdminSubscriptionTierInputImplCopyWith<$Res>
+    implements $AdminSubscriptionTierInputCopyWith<$Res> {
+  factory _$$AdminSubscriptionTierInputImplCopyWith(
+    _$AdminSubscriptionTierInputImpl value,
+    $Res Function(_$AdminSubscriptionTierInputImpl) then,
+  ) = __$$AdminSubscriptionTierInputImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    Map<String, dynamic> limits,
+    double price,
+    String? stripeLink,
+  });
+}
+
+/// @nodoc
+class __$$AdminSubscriptionTierInputImplCopyWithImpl<$Res>
+    extends
+        _$AdminSubscriptionTierInputCopyWithImpl<
+          $Res,
+          _$AdminSubscriptionTierInputImpl
+        >
+    implements _$$AdminSubscriptionTierInputImplCopyWith<$Res> {
+  __$$AdminSubscriptionTierInputImplCopyWithImpl(
+    _$AdminSubscriptionTierInputImpl _value,
+    $Res Function(_$AdminSubscriptionTierInputImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AdminSubscriptionTierInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? limits = null,
+    Object? price = null,
+    Object? stripeLink = freezed,
+  }) {
+    return _then(
+      _$AdminSubscriptionTierInputImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        limits: null == limits
+            ? _value._limits
+            : limits // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        stripeLink: freezed == stripeLink
+            ? _value.stripeLink
+            : stripeLink // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AdminSubscriptionTierInputImpl implements _AdminSubscriptionTierInput {
+  const _$AdminSubscriptionTierInputImpl({
+    required this.name,
+    final Map<String, dynamic> limits = const {},
+    required this.price,
+    this.stripeLink,
+  }) : _limits = limits;
+
+  factory _$AdminSubscriptionTierInputImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$AdminSubscriptionTierInputImplFromJson(json);
+
+  @override
+  final String name;
+  final Map<String, dynamic> _limits;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get limits {
+    if (_limits is EqualUnmodifiableMapView) return _limits;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_limits);
+  }
+
+  @override
+  final double price;
+  @override
+  final String? stripeLink;
+
+  @override
+  String toString() {
+    return 'AdminSubscriptionTierInput(name: $name, limits: $limits, price: $price, stripeLink: $stripeLink)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AdminSubscriptionTierInputImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            const DeepCollectionEquality().equals(other._limits, _limits) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.stripeLink, stripeLink) ||
+                other.stripeLink == stripeLink));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    const DeepCollectionEquality().hash(_limits),
+    price,
+    stripeLink,
+  );
+
+  /// Create a copy of AdminSubscriptionTierInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AdminSubscriptionTierInputImplCopyWith<_$AdminSubscriptionTierInputImpl>
+  get copyWith =>
+      __$$AdminSubscriptionTierInputImplCopyWithImpl<
+        _$AdminSubscriptionTierInputImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AdminSubscriptionTierInputImplToJson(this);
+  }
+}
+
+abstract class _AdminSubscriptionTierInput
+    implements AdminSubscriptionTierInput {
+  const factory _AdminSubscriptionTierInput({
+    required final String name,
+    final Map<String, dynamic> limits,
+    required final double price,
+    final String? stripeLink,
+  }) = _$AdminSubscriptionTierInputImpl;
+
+  factory _AdminSubscriptionTierInput.fromJson(Map<String, dynamic> json) =
+      _$AdminSubscriptionTierInputImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  Map<String, dynamic> get limits;
+  @override
+  double get price;
+  @override
+  String? get stripeLink;
+
+  /// Create a copy of AdminSubscriptionTierInput
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AdminSubscriptionTierInputImplCopyWith<_$AdminSubscriptionTierInputImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+PaginatedSubscriptionTiers _$PaginatedSubscriptionTiersFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PaginatedSubscriptionTiers.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PaginatedSubscriptionTiers {
+  List<AdminSubscriptionTier> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+
+  /// Serializes this PaginatedSubscriptionTiers to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PaginatedSubscriptionTiers
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PaginatedSubscriptionTiersCopyWith<PaginatedSubscriptionTiers>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PaginatedSubscriptionTiersCopyWith<$Res> {
+  factory $PaginatedSubscriptionTiersCopyWith(
+    PaginatedSubscriptionTiers value,
+    $Res Function(PaginatedSubscriptionTiers) then,
+  ) =
+      _$PaginatedSubscriptionTiersCopyWithImpl<
+        $Res,
+        PaginatedSubscriptionTiers
+      >;
+  @useResult
+  $Res call({
+    List<AdminSubscriptionTier> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class _$PaginatedSubscriptionTiersCopyWithImpl<
+  $Res,
+  $Val extends PaginatedSubscriptionTiers
+>
+    implements $PaginatedSubscriptionTiersCopyWith<$Res> {
+  _$PaginatedSubscriptionTiersCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PaginatedSubscriptionTiers
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<AdminSubscriptionTier>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PaginatedSubscriptionTiersImplCopyWith<$Res>
+    implements $PaginatedSubscriptionTiersCopyWith<$Res> {
+  factory _$$PaginatedSubscriptionTiersImplCopyWith(
+    _$PaginatedSubscriptionTiersImpl value,
+    $Res Function(_$PaginatedSubscriptionTiersImpl) then,
+  ) = __$$PaginatedSubscriptionTiersImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<AdminSubscriptionTier> items,
+    int total,
+    int page,
+    int pageSize,
+  });
+}
+
+/// @nodoc
+class __$$PaginatedSubscriptionTiersImplCopyWithImpl<$Res>
+    extends
+        _$PaginatedSubscriptionTiersCopyWithImpl<
+          $Res,
+          _$PaginatedSubscriptionTiersImpl
+        >
+    implements _$$PaginatedSubscriptionTiersImplCopyWith<$Res> {
+  __$$PaginatedSubscriptionTiersImplCopyWithImpl(
+    _$PaginatedSubscriptionTiersImpl _value,
+    $Res Function(_$PaginatedSubscriptionTiersImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PaginatedSubscriptionTiers
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _$PaginatedSubscriptionTiersImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<AdminSubscriptionTier>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PaginatedSubscriptionTiersImpl implements _PaginatedSubscriptionTiers {
+  const _$PaginatedSubscriptionTiersImpl({
+    required final List<AdminSubscriptionTier> items,
+    required this.total,
+    required this.page,
+    required this.pageSize,
+  }) : _items = items;
+
+  factory _$PaginatedSubscriptionTiersImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$PaginatedSubscriptionTiersImplFromJson(json);
+
+  final List<AdminSubscriptionTier> _items;
+  @override
+  List<AdminSubscriptionTier> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  final int total;
+  @override
+  final int page;
+  @override
+  final int pageSize;
+
+  @override
+  String toString() {
+    return 'PaginatedSubscriptionTiers(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PaginatedSubscriptionTiersImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of PaginatedSubscriptionTiers
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PaginatedSubscriptionTiersImplCopyWith<_$PaginatedSubscriptionTiersImpl>
+  get copyWith =>
+      __$$PaginatedSubscriptionTiersImplCopyWithImpl<
+        _$PaginatedSubscriptionTiersImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PaginatedSubscriptionTiersImplToJson(this);
+  }
+}
+
+abstract class _PaginatedSubscriptionTiers
+    implements PaginatedSubscriptionTiers {
+  const factory _PaginatedSubscriptionTiers({
+    required final List<AdminSubscriptionTier> items,
+    required final int total,
+    required final int page,
+    required final int pageSize,
+  }) = _$PaginatedSubscriptionTiersImpl;
+
+  factory _PaginatedSubscriptionTiers.fromJson(Map<String, dynamic> json) =
+      _$PaginatedSubscriptionTiersImpl.fromJson;
+
+  @override
+  List<AdminSubscriptionTier> get items;
+  @override
+  int get total;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+
+  /// Create a copy of PaginatedSubscriptionTiers
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PaginatedSubscriptionTiersImplCopyWith<_$PaginatedSubscriptionTiersImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+UserSubscription _$UserSubscriptionFromJson(Map<String, dynamic> json) {
+  return _UserSubscription.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserSubscription {
+  String get userId => throw _privateConstructorUsedError;
+  String get userEmail => throw _privateConstructorUsedError;
+  String get tierId => throw _privateConstructorUsedError;
+  String get tierName => throw _privateConstructorUsedError;
+
+  /// Serializes this UserSubscription to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $UserSubscriptionCopyWith<UserSubscription> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserSubscriptionCopyWith<$Res> {
+  factory $UserSubscriptionCopyWith(
+    UserSubscription value,
+    $Res Function(UserSubscription) then,
+  ) = _$UserSubscriptionCopyWithImpl<$Res, UserSubscription>;
+  @useResult
+  $Res call({String userId, String userEmail, String tierId, String tierName});
+}
+
+/// @nodoc
+class _$UserSubscriptionCopyWithImpl<$Res, $Val extends UserSubscription>
+    implements $UserSubscriptionCopyWith<$Res> {
+  _$UserSubscriptionCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? userId = null,
+    Object? userEmail = null,
+    Object? tierId = null,
+    Object? tierName = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            userId: null == userId
+                ? _value.userId
+                : userId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            userEmail: null == userEmail
+                ? _value.userEmail
+                : userEmail // ignore: cast_nullable_to_non_nullable
+                      as String,
+            tierId: null == tierId
+                ? _value.tierId
+                : tierId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            tierName: null == tierName
+                ? _value.tierName
+                : tierName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$UserSubscriptionImplCopyWith<$Res>
+    implements $UserSubscriptionCopyWith<$Res> {
+  factory _$$UserSubscriptionImplCopyWith(
+    _$UserSubscriptionImpl value,
+    $Res Function(_$UserSubscriptionImpl) then,
+  ) = __$$UserSubscriptionImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String userId, String userEmail, String tierId, String tierName});
+}
+
+/// @nodoc
+class __$$UserSubscriptionImplCopyWithImpl<$Res>
+    extends _$UserSubscriptionCopyWithImpl<$Res, _$UserSubscriptionImpl>
+    implements _$$UserSubscriptionImplCopyWith<$Res> {
+  __$$UserSubscriptionImplCopyWithImpl(
+    _$UserSubscriptionImpl _value,
+    $Res Function(_$UserSubscriptionImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? userId = null,
+    Object? userEmail = null,
+    Object? tierId = null,
+    Object? tierName = null,
+  }) {
+    return _then(
+      _$UserSubscriptionImpl(
+        userId: null == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        userEmail: null == userEmail
+            ? _value.userEmail
+            : userEmail // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tierId: null == tierId
+            ? _value.tierId
+            : tierId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        tierName: null == tierName
+            ? _value.tierName
+            : tierName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UserSubscriptionImpl implements _UserSubscription {
+  const _$UserSubscriptionImpl({
+    required this.userId,
+    required this.userEmail,
+    required this.tierId,
+    required this.tierName,
+  });
+
+  factory _$UserSubscriptionImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserSubscriptionImplFromJson(json);
+
+  @override
+  final String userId;
+  @override
+  final String userEmail;
+  @override
+  final String tierId;
+  @override
+  final String tierName;
+
+  @override
+  String toString() {
+    return 'UserSubscription(userId: $userId, userEmail: $userEmail, tierId: $tierId, tierName: $tierName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserSubscriptionImpl &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.userEmail, userEmail) ||
+                other.userEmail == userEmail) &&
+            (identical(other.tierId, tierId) || other.tierId == tierId) &&
+            (identical(other.tierName, tierName) ||
+                other.tierName == tierName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, userId, userEmail, tierId, tierName);
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserSubscriptionImplCopyWith<_$UserSubscriptionImpl> get copyWith =>
+      __$$UserSubscriptionImplCopyWithImpl<_$UserSubscriptionImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UserSubscriptionImplToJson(this);
+  }
+}
+
+abstract class _UserSubscription implements UserSubscription {
+  const factory _UserSubscription({
+    required final String userId,
+    required final String userEmail,
+    required final String tierId,
+    required final String tierName,
+  }) = _$UserSubscriptionImpl;
+
+  factory _UserSubscription.fromJson(Map<String, dynamic> json) =
+      _$UserSubscriptionImpl.fromJson;
+
+  @override
+  String get userId;
+  @override
+  String get userEmail;
+  @override
+  String get tierId;
+  @override
+  String get tierName;
+
+  /// Create a copy of UserSubscription
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UserSubscriptionImplCopyWith<_$UserSubscriptionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PaginatedUserSubscriptions _$PaginatedUserSubscriptionsFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PaginatedUserSubscriptions.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PaginatedUserSubscriptions {
+  List<UserSubscription> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+  int get page => throw _privateConstructorUsedError;
+  int get pageSize => throw _privateConstructorUsedError;
+
+  /// Serializes this PaginatedUserSubscriptions to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PaginatedUserSubscriptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PaginatedUserSubscriptionsCopyWith<PaginatedUserSubscriptions>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PaginatedUserSubscriptionsCopyWith<$Res> {
+  factory $PaginatedUserSubscriptionsCopyWith(
+    PaginatedUserSubscriptions value,
+    $Res Function(PaginatedUserSubscriptions) then,
+  ) =
+      _$PaginatedUserSubscriptionsCopyWithImpl<
+        $Res,
+        PaginatedUserSubscriptions
+      >;
+  @useResult
+  $Res call({List<UserSubscription> items, int total, int page, int pageSize});
+}
+
+/// @nodoc
+class _$PaginatedUserSubscriptionsCopyWithImpl<
+  $Res,
+  $Val extends PaginatedUserSubscriptions
+>
+    implements $PaginatedUserSubscriptionsCopyWith<$Res> {
+  _$PaginatedUserSubscriptionsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PaginatedUserSubscriptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<UserSubscription>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+            page: null == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int,
+            pageSize: null == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PaginatedUserSubscriptionsImplCopyWith<$Res>
+    implements $PaginatedUserSubscriptionsCopyWith<$Res> {
+  factory _$$PaginatedUserSubscriptionsImplCopyWith(
+    _$PaginatedUserSubscriptionsImpl value,
+    $Res Function(_$PaginatedUserSubscriptionsImpl) then,
+  ) = __$$PaginatedUserSubscriptionsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<UserSubscription> items, int total, int page, int pageSize});
+}
+
+/// @nodoc
+class __$$PaginatedUserSubscriptionsImplCopyWithImpl<$Res>
+    extends
+        _$PaginatedUserSubscriptionsCopyWithImpl<
+          $Res,
+          _$PaginatedUserSubscriptionsImpl
+        >
+    implements _$$PaginatedUserSubscriptionsImplCopyWith<$Res> {
+  __$$PaginatedUserSubscriptionsImplCopyWithImpl(
+    _$PaginatedUserSubscriptionsImpl _value,
+    $Res Function(_$PaginatedUserSubscriptionsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PaginatedUserSubscriptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = null,
+    Object? page = null,
+    Object? pageSize = null,
+  }) {
+    return _then(
+      _$PaginatedUserSubscriptionsImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<UserSubscription>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+        page: null == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int,
+        pageSize: null == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PaginatedUserSubscriptionsImpl implements _PaginatedUserSubscriptions {
+  const _$PaginatedUserSubscriptionsImpl({
+    required final List<UserSubscription> items,
+    required this.total,
+    required this.page,
+    required this.pageSize,
+  }) : _items = items;
+
+  factory _$PaginatedUserSubscriptionsImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$PaginatedUserSubscriptionsImplFromJson(json);
+
+  final List<UserSubscription> _items;
+  @override
+  List<UserSubscription> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  final int total;
+  @override
+  final int page;
+  @override
+  final int pageSize;
+
+  @override
+  String toString() {
+    return 'PaginatedUserSubscriptions(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PaginatedUserSubscriptionsImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of PaginatedUserSubscriptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PaginatedUserSubscriptionsImplCopyWith<_$PaginatedUserSubscriptionsImpl>
+  get copyWith =>
+      __$$PaginatedUserSubscriptionsImplCopyWithImpl<
+        _$PaginatedUserSubscriptionsImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PaginatedUserSubscriptionsImplToJson(this);
+  }
+}
+
+abstract class _PaginatedUserSubscriptions
+    implements PaginatedUserSubscriptions {
+  const factory _PaginatedUserSubscriptions({
+    required final List<UserSubscription> items,
+    required final int total,
+    required final int page,
+    required final int pageSize,
+  }) = _$PaginatedUserSubscriptionsImpl;
+
+  factory _PaginatedUserSubscriptions.fromJson(Map<String, dynamic> json) =
+      _$PaginatedUserSubscriptionsImpl.fromJson;
+
+  @override
+  List<UserSubscription> get items;
+  @override
+  int get total;
+  @override
+  int get page;
+  @override
+  int get pageSize;
+
+  /// Create a copy of PaginatedUserSubscriptions
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PaginatedUserSubscriptionsImplCopyWith<_$PaginatedUserSubscriptionsImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+AdminCollection _$AdminCollectionFromJson(Map<String, dynamic> json) {
+  return _AdminCollection.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AdminCollection {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get ownerEmail => throw _privateConstructorUsedError;
+  int get itemCount => throw _privateConstructorUsedError;
+  DateTime get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this AdminCollection to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AdminCollection
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AdminCollectionCopyWith<AdminCollection> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AdminCollectionCopyWith<$Res> {
+  factory $AdminCollectionCopyWith(
+    AdminCollection value,
+    $Res Function(AdminCollection) then,
+  ) = _$AdminCollectionCopyWithImpl<$Res, AdminCollection>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String ownerEmail,
+    int itemCount,
+    DateTime createdAt,
+  });
+}
+
+/// @nodoc
+class _$AdminCollectionCopyWithImpl<$Res, $Val extends AdminCollection>
+    implements $AdminCollectionCopyWith<$Res> {
+  _$AdminCollectionCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AdminCollection
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? ownerEmail = null,
+    Object? itemCount = null,
+    Object? createdAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            ownerEmail: null == ownerEmail
+                ? _value.ownerEmail
+                : ownerEmail // ignore: cast_nullable_to_non_nullable
+                      as String,
+            itemCount: null == itemCount
+                ? _value.itemCount
+                : itemCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AdminCollectionImplCopyWith<$Res>
+    implements $AdminCollectionCopyWith<$Res> {
+  factory _$$AdminCollectionImplCopyWith(
+    _$AdminCollectionImpl value,
+    $Res Function(_$AdminCollectionImpl) then,
+  ) = __$$AdminCollectionImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String ownerEmail,
+    int itemCount,
+    DateTime createdAt,
+  });
+}
+
+/// @nodoc
+class __$$AdminCollectionImplCopyWithImpl<$Res>
+    extends _$AdminCollectionCopyWithImpl<$Res, _$AdminCollectionImpl>
+    implements _$$AdminCollectionImplCopyWith<$Res> {
+  __$$AdminCollectionImplCopyWithImpl(
+    _$AdminCollectionImpl _value,
+    $Res Function(_$AdminCollectionImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AdminCollection
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? ownerEmail = null,
+    Object? itemCount = null,
+    Object? createdAt = null,
+  }) {
+    return _then(
+      _$AdminCollectionImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        ownerEmail: null == ownerEmail
+            ? _value.ownerEmail
+            : ownerEmail // ignore: cast_nullable_to_non_nullable
+                  as String,
+        itemCount: null == itemCount
+            ? _value.itemCount
+            : itemCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AdminCollectionImpl implements _AdminCollection {
+  const _$AdminCollectionImpl({
+    required this.id,
+    required this.name,
+    required this.ownerEmail,
+    required this.itemCount,
+    required this.createdAt,
+  });
+
+  factory _$AdminCollectionImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AdminCollectionImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String ownerEmail;
+  @override
+  final int itemCount;
+  @override
+  final DateTime createdAt;
+
+  @override
+  String toString() {
+    return 'AdminCollection(id: $id, name: $name, ownerEmail: $ownerEmail, itemCount: $itemCount, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AdminCollectionImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.ownerEmail, ownerEmail) ||
+                other.ownerEmail == ownerEmail) &&
+            (identical(other.itemCount, itemCount) ||
+                other.itemCount == itemCount) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, ownerEmail, itemCount, createdAt);
+
+  /// Create a copy of AdminCollection
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AdminCollectionImplCopyWith<_$AdminCollectionImpl> get copyWith =>
+      __$$AdminCollectionImplCopyWithImpl<_$AdminCollectionImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AdminCollectionImplToJson(this);
+  }
+}
+
+abstract class _AdminCollection implements AdminCollection {
+  const factory _AdminCollection({
+    required final String id,
+    required final String name,
+    required final String ownerEmail,
+    required final int itemCount,
+    required final DateTime createdAt,
+  }) = _$AdminCollectionImpl;
+
+  factory _AdminCollection.fromJson(Map<String, dynamic> json) =
+      _$AdminCollectionImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get ownerEmail;
+  @override
+  int get itemCount;
+  @override
+  DateTime get createdAt;
+
+  /// Create a copy of AdminCollection
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AdminCollectionImplCopyWith<_$AdminCollectionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BrandingSettings _$BrandingSettingsFromJson(Map<String, dynamic> json) {
+  return _BrandingSettings.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BrandingSettings {
+  String get appName => throw _privateConstructorUsedError;
+  String get supportUrl => throw _privateConstructorUsedError;
+  String get privacyUrl => throw _privateConstructorUsedError;
+  String? get logoUrl => throw _privateConstructorUsedError;
+
+  /// Serializes this BrandingSettings to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BrandingSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BrandingSettingsCopyWith<BrandingSettings> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BrandingSettingsCopyWith<$Res> {
+  factory $BrandingSettingsCopyWith(
+    BrandingSettings value,
+    $Res Function(BrandingSettings) then,
+  ) = _$BrandingSettingsCopyWithImpl<$Res, BrandingSettings>;
+  @useResult
+  $Res call({
+    String appName,
+    String supportUrl,
+    String privacyUrl,
+    String? logoUrl,
+  });
+}
+
+/// @nodoc
+class _$BrandingSettingsCopyWithImpl<$Res, $Val extends BrandingSettings>
+    implements $BrandingSettingsCopyWith<$Res> {
+  _$BrandingSettingsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BrandingSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? appName = null,
+    Object? supportUrl = null,
+    Object? privacyUrl = null,
+    Object? logoUrl = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            appName: null == appName
+                ? _value.appName
+                : appName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            supportUrl: null == supportUrl
+                ? _value.supportUrl
+                : supportUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            privacyUrl: null == privacyUrl
+                ? _value.privacyUrl
+                : privacyUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            logoUrl: freezed == logoUrl
+                ? _value.logoUrl
+                : logoUrl // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BrandingSettingsImplCopyWith<$Res>
+    implements $BrandingSettingsCopyWith<$Res> {
+  factory _$$BrandingSettingsImplCopyWith(
+    _$BrandingSettingsImpl value,
+    $Res Function(_$BrandingSettingsImpl) then,
+  ) = __$$BrandingSettingsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String appName,
+    String supportUrl,
+    String privacyUrl,
+    String? logoUrl,
+  });
+}
+
+/// @nodoc
+class __$$BrandingSettingsImplCopyWithImpl<$Res>
+    extends _$BrandingSettingsCopyWithImpl<$Res, _$BrandingSettingsImpl>
+    implements _$$BrandingSettingsImplCopyWith<$Res> {
+  __$$BrandingSettingsImplCopyWithImpl(
+    _$BrandingSettingsImpl _value,
+    $Res Function(_$BrandingSettingsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BrandingSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? appName = null,
+    Object? supportUrl = null,
+    Object? privacyUrl = null,
+    Object? logoUrl = freezed,
+  }) {
+    return _then(
+      _$BrandingSettingsImpl(
+        appName: null == appName
+            ? _value.appName
+            : appName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        supportUrl: null == supportUrl
+            ? _value.supportUrl
+            : supportUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        privacyUrl: null == privacyUrl
+            ? _value.privacyUrl
+            : privacyUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        logoUrl: freezed == logoUrl
+            ? _value.logoUrl
+            : logoUrl // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BrandingSettingsImpl implements _BrandingSettings {
+  const _$BrandingSettingsImpl({
+    required this.appName,
+    required this.supportUrl,
+    required this.privacyUrl,
+    this.logoUrl,
+  });
+
+  factory _$BrandingSettingsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BrandingSettingsImplFromJson(json);
+
+  @override
+  final String appName;
+  @override
+  final String supportUrl;
+  @override
+  final String privacyUrl;
+  @override
+  final String? logoUrl;
+
+  @override
+  String toString() {
+    return 'BrandingSettings(appName: $appName, supportUrl: $supportUrl, privacyUrl: $privacyUrl, logoUrl: $logoUrl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BrandingSettingsImpl &&
+            (identical(other.appName, appName) || other.appName == appName) &&
+            (identical(other.supportUrl, supportUrl) ||
+                other.supportUrl == supportUrl) &&
+            (identical(other.privacyUrl, privacyUrl) ||
+                other.privacyUrl == privacyUrl) &&
+            (identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, appName, supportUrl, privacyUrl, logoUrl);
+
+  /// Create a copy of BrandingSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BrandingSettingsImplCopyWith<_$BrandingSettingsImpl> get copyWith =>
+      __$$BrandingSettingsImplCopyWithImpl<_$BrandingSettingsImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BrandingSettingsImplToJson(this);
+  }
+}
+
+abstract class _BrandingSettings implements BrandingSettings {
+  const factory _BrandingSettings({
+    required final String appName,
+    required final String supportUrl,
+    required final String privacyUrl,
+    final String? logoUrl,
+  }) = _$BrandingSettingsImpl;
+
+  factory _BrandingSettings.fromJson(Map<String, dynamic> json) =
+      _$BrandingSettingsImpl.fromJson;
+
+  @override
+  String get appName;
+  @override
+  String get supportUrl;
+  @override
+  String get privacyUrl;
+  @override
+  String? get logoUrl;
+
+  /// Create a copy of BrandingSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BrandingSettingsImplCopyWith<_$BrandingSettingsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BrandingInput _$BrandingInputFromJson(Map<String, dynamic> json) {
+  return _BrandingInput.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BrandingInput {
+  String get appName => throw _privateConstructorUsedError;
+  String get supportUrl => throw _privateConstructorUsedError;
+  String get privacyUrl => throw _privateConstructorUsedError;
+
+  /// Serializes this BrandingInput to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BrandingInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BrandingInputCopyWith<BrandingInput> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BrandingInputCopyWith<$Res> {
+  factory $BrandingInputCopyWith(
+    BrandingInput value,
+    $Res Function(BrandingInput) then,
+  ) = _$BrandingInputCopyWithImpl<$Res, BrandingInput>;
+  @useResult
+  $Res call({String appName, String supportUrl, String privacyUrl});
+}
+
+/// @nodoc
+class _$BrandingInputCopyWithImpl<$Res, $Val extends BrandingInput>
+    implements $BrandingInputCopyWith<$Res> {
+  _$BrandingInputCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BrandingInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? appName = null,
+    Object? supportUrl = null,
+    Object? privacyUrl = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            appName: null == appName
+                ? _value.appName
+                : appName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            supportUrl: null == supportUrl
+                ? _value.supportUrl
+                : supportUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            privacyUrl: null == privacyUrl
+                ? _value.privacyUrl
+                : privacyUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BrandingInputImplCopyWith<$Res>
+    implements $BrandingInputCopyWith<$Res> {
+  factory _$$BrandingInputImplCopyWith(
+    _$BrandingInputImpl value,
+    $Res Function(_$BrandingInputImpl) then,
+  ) = __$$BrandingInputImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String appName, String supportUrl, String privacyUrl});
+}
+
+/// @nodoc
+class __$$BrandingInputImplCopyWithImpl<$Res>
+    extends _$BrandingInputCopyWithImpl<$Res, _$BrandingInputImpl>
+    implements _$$BrandingInputImplCopyWith<$Res> {
+  __$$BrandingInputImplCopyWithImpl(
+    _$BrandingInputImpl _value,
+    $Res Function(_$BrandingInputImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BrandingInput
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? appName = null,
+    Object? supportUrl = null,
+    Object? privacyUrl = null,
+  }) {
+    return _then(
+      _$BrandingInputImpl(
+        appName: null == appName
+            ? _value.appName
+            : appName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        supportUrl: null == supportUrl
+            ? _value.supportUrl
+            : supportUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        privacyUrl: null == privacyUrl
+            ? _value.privacyUrl
+            : privacyUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BrandingInputImpl implements _BrandingInput {
+  const _$BrandingInputImpl({
+    required this.appName,
+    required this.supportUrl,
+    required this.privacyUrl,
+  });
+
+  factory _$BrandingInputImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BrandingInputImplFromJson(json);
+
+  @override
+  final String appName;
+  @override
+  final String supportUrl;
+  @override
+  final String privacyUrl;
+
+  @override
+  String toString() {
+    return 'BrandingInput(appName: $appName, supportUrl: $supportUrl, privacyUrl: $privacyUrl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BrandingInputImpl &&
+            (identical(other.appName, appName) || other.appName == appName) &&
+            (identical(other.supportUrl, supportUrl) ||
+                other.supportUrl == supportUrl) &&
+            (identical(other.privacyUrl, privacyUrl) ||
+                other.privacyUrl == privacyUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, appName, supportUrl, privacyUrl);
+
+  /// Create a copy of BrandingInput
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BrandingInputImplCopyWith<_$BrandingInputImpl> get copyWith =>
+      __$$BrandingInputImplCopyWithImpl<_$BrandingInputImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BrandingInputImplToJson(this);
+  }
+}
+
+abstract class _BrandingInput implements BrandingInput {
+  const factory _BrandingInput({
+    required final String appName,
+    required final String supportUrl,
+    required final String privacyUrl,
+  }) = _$BrandingInputImpl;
+
+  factory _BrandingInput.fromJson(Map<String, dynamic> json) =
+      _$BrandingInputImpl.fromJson;
+
+  @override
+  String get appName;
+  @override
+  String get supportUrl;
+  @override
+  String get privacyUrl;
+
+  /// Create a copy of BrandingInput
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BrandingInputImplCopyWith<_$BrandingInputImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

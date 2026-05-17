@@ -44,7 +44,7 @@ void main() {
         );
 
         final result = await repository.fetchTiers();
-        expect(result, isA<List<SubscriptionTier>>());
+        expect(result, isA<List<AdminSubscriptionTier>>());
         expect(result.first.id, 't1');
       },
     );
