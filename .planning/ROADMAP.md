@@ -805,6 +805,24 @@ Plans:
 - **Module management:** Enable/disable toggles — `GET /modules/status`, `PUT /admin/modules/{id}`
 - Routes: `/admin/landing-page`, `/admin/auth`, `/admin/ai`, `/admin/backup`, `/admin/modules`
 
+**Plans:** 12 plans
+
+Plans:
+- [ ] 28-00-PLAN.md — RED baseline: failing tests + stub controllers/models
+- [ ] 28-01-PLAN.md — @freezed models (10 new) + build_runner codegen
+- [ ] 28-02-PLAN.md — L10n: 43 new admin* keys (EN + AR)
+- [ ] 28-03-PLAN.md — AdminRepository: 16 new methods for all Phase 28 endpoints
+- [ ] 28-04-PLAN.md — LandingPageController + AiConfigController (request-response pattern)
+- [ ] 28-05-PLAN.md — AuthProvidersController (CRUD + deletingId) + ModulesController (actionId toggle)
+- [ ] 28-06-PLAN.md — BackupController (Timer.periodic polling + schedule CRUD)
+- [ ] 28-07-PLAN.md — AdminLandingPageScreen (PopScope HTML editor) + AdminAiScreen (Card form)
+- [ ] 28-08-PLAN.md — AdminAuthScreen + AuthProviderDialog + AuthProviderListTile
+- [ ] 28-09-PLAN.md — AdminBackupScreen (2-tab) + ScheduleDialog
+- [ ] 28-10-PLAN.md — AdminModulesScreen (SwitchListTile cards)
+- [ ] 28-11-PLAN.md — AdminShell 5→10 destinations + Drawer Divider + 5 GoRoutes
+
+**Requirements:** ADM-11 to ADM-20
+
 **Depends on:** Phase 27
 
 ---
