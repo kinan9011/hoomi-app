@@ -1,39 +1,42 @@
 import 'package:flutter/material.dart';
 
-class LocationDeleteDialog extends StatelessWidget {
-  const LocationDeleteDialog({
-    super.key,
-    required this.locationName,
-    required this.childCount,
-    required this.itemCount,
-    this.onConfirm,
-  });
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 
-  final String locationName;
-  final int childCount;
-  final int itemCount;
-  final VoidCallback? onConfirm;
+/// Thin callsite helper for location deletion confirmation.
+///
+/// Replaces the old AlertDialog-based StatelessWidget with a Material 3
+/// bottom sheet using [ConfirmDeleteSheet].
+class LocationDeleteDialog {
+  const LocationDeleteDialog._();
 
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Delete Location'),
-      content: Text(
-        'Delete $locationName? This affects $childCount child locations and $itemCount inventory items.',
+  static Future<void> show(
+    BuildContext context, {
+    required String locationName,
+    required int childCount,
+    required int itemCount,
+    required VoidCallback onConfirm,
+  }) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      backgroundColor: colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () {
-            onConfirm?.call();
-            Navigator.of(context).pop();
-          },
-          child: const Text('Delete Location'),
-        ),
-      ],
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: 'Delete location?',
+        description:
+            'This will permanently remove the location. Items inside will not be deleted.',
+        onConfirm: onConfirm,
+        destructiveLabel: 'Delete',
+        keepLabel: 'Keep location',
+      ),
     );
   }
 }
