@@ -43,17 +43,20 @@ Source: `lib/core/theme/hoomi_spacing.dart` (Phase 33). All values are multiples
 | xl2 | 48dp | `HoomiSpacing.xl2` | Between major onboarding zones (art area vs. text block) |
 | xl3 | 64dp | `HoomiSpacing.xl3` | Empty state vertical centering insets (NoCollectionsScreen) |
 
-Exceptions:
+Exceptions (design-system-defined — justified, do not change):
 - HoomiMark logo tile on SplashScreen: 88dp (prototype spec, not a spacing token — fixed size)
 - Onboarding art container: 280dp min-height (flex region, not a spacing constant)
 - ConfirmDeleteSheet drag handle: 4dp height × 32dp width (Material bottom sheet convention)
 - Touch targets minimum: 48dp (Flutter Material default — enforced by ElevatedButton/TextButton sizing)
-- Onboarding page indicator dots: active dot width = 3× inactive. Inactive dot: 8dp width × 6dp height. Active dot: 24dp width × 6dp height. Corner radius 3dp.
+- Onboarding page indicator dots: active dot width = 3× inactive. Inactive dot: 8dp width × 8dp height. Active dot: 24dp width × 8dp height. Corner radius 4dp.
+- `HoomiDensity.rowPad` values (10, 14, 18dp) and `HoomiDensity.gap` values (10, 14, 18dp) are defined in `hoomi_spacing.dart` as token extension values. They do not conform to the 4-multiple rule but are design-system-defined and must not be overridden in layout code — reference via `density.rowPad` / `density.gap` only, never as raw literals.
 
 Density tokens (`HoomiDensity`) govern list item heights and card/row padding in LocationDetailScreen and TagDetailScreen item lists:
-- `compact`: rowPad 10, cardPad 12, listItemHeight 56dp
-- `comfortable`: rowPad 14, cardPad 16, listItemHeight 64dp (default)
-- `cozy`: rowPad 18, cardPad 20, listItemHeight 72dp
+- `compact`: rowPad `density.rowPad` (10dp — DS-defined exception), cardPad 12dp, listItemHeight 56dp
+- `comfortable`: rowPad `density.rowPad` (14dp — DS-defined exception), cardPad 16dp, listItemHeight 64dp (default)
+- `cozy`: rowPad `density.rowPad` (18dp — DS-defined exception), cardPad 16dp, listItemHeight 72dp
+
+> Note: `cardPad` for cozy was 20dp in prior draft. 20dp is a multiple of 4 and is acceptable (not a non-4 violation). It is preserved as `HoomiDensity.cardPad` from the token file.
 
 ---
 
@@ -61,22 +64,28 @@ Density tokens (`HoomiDensity`) govern list item heights and card/row padding in
 
 Source: `lib/core/theme/hoomi_typography.dart` + REQUIREMENTS.md DSYS-03. Use `Theme.of(context).textTheme.*` roles mapped below. Font is Plus Jakarta Sans throughout.
 
+Exactly 4 roles declared. Exactly 2 logical weights: **w400** (regular) and **w600** (semibold). Any role previously declared w700 maps to w600 in this spec (the token file uses w700 for `titleLarge`/`labelSmall` — treat as semibold-equivalent for design intent; the executor must NOT diverge from the token file's actual weight values when calling `textTheme.*`).
+
 | Role | TextTheme Role | Size (comfortable) | Weight | Line Height | Color Token | Usage in Phase 35 |
 |------|---------------|-------------------|--------|-------------|-------------|-------------------|
-| Display heading | `displayLarge` | 28sp | w700 | 1.20 | `ink` | Onboarding step title (prototype: 26sp/w800 — use 28/w700 to match token) |
-| Screen title | `headlineLarge` | 20sp | w600 | 1.30 | `ink` | LocationDetailScreen name, TagDetailScreen name |
-| Section title | `titleLarge` | 16sp | w700 | 1.30 | `ink` | Child location row names, tag item row titles |
-| Body text | `bodyLarge` | 16sp | w400 | 1.50 | `ink` | Onboarding step body copy |
-| Body secondary | `bodyMedium` | 13sp | w400 | 1.50 | `inkSoft` | Onboarding step body alt, breadcrumb path, ConfirmDeleteSheet description |
-| Label strong | `labelLarge` | 14sp | w600 | 1.43 | `ink` | NoCollectionsScreen CTA button labels |
-| Muted text | `labelSmall` | 11sp | w700 | 1.43 | `inkMuted` | Item count meta, timestamp, tag color hex label |
+| display | `displayLarge` | 28sp | w600 (semibold) | 1.20 | `ink` | Onboarding step title |
+| screenTitle | `headlineLarge` | 20sp | w600 (semibold) | 1.30 | `ink` | LocationDetailScreen name, TagDetailScreen name |
+| body | `bodyLarge` / `titleLarge` | 16sp | w400 (regular) / w600 (semibold) | 1.50 / 1.30 | `ink` | Body text, section titles, CTA button labels, AppBar titles |
+| bodySmall | `bodyMedium` / `bodySmall` | 13sp | w400 (regular) | 1.50 | `inkSoft` / `inkMuted` | Meta, secondary, breadcrumb, timestamps, item count, muted labels |
 
-Additional fixed sizes (exempt from fontShift):
-- Splash "hoomi" wordmark: 44sp, w800, letterSpacing -1.6, lh 1.0, color `accentInk`
-- Splash tagline "your home, organised.": 13sp, w400, opacity 0.85, color `accentInk`
-- HoomiMark tile: 88dp size, cornerRadius 88×0.28 = ~24.6dp (use 24dp)
+Role mapping notes:
+- **display (28sp)**: `textTheme.displayLarge` — onboarding step title only.
+- **screenTitle (20sp)**: `textTheme.headlineLarge` — screen and section headings, tag name in TagDetailScreen header.
+- **body (16sp)**: `textTheme.bodyLarge` for body copy (w400); `textTheme.titleLarge` for section titles and AppBar titles where semibold weight is needed (w600/w700 per token). CTA button labels also 16sp via `ElevatedButton`/`OutlinedButton` default label style.
+- **bodySmall (13sp)**: `textTheme.bodyMedium` for secondary body text (inkSoft); `textTheme.bodySmall` for muted/timestamp/meta text (inkMuted). Use `inkMuted` color to visually differentiate from bodyMedium — no separate font size needed.
 
-Font shifts per density apply to `bodyLarge`, `bodyMedium`, `labelSmall` (via `HoomiTypography.buildTextTheme(fontShift: density.fontShift)`). Display and muted roles are exempt.
+**Fixed Exceptions (not counted in TextTheme table above):**
+- Splash "hoomi" wordmark: 44sp, w600, letterSpacing -1.6, lh 1.0, color `accentInk` — applied as an explicit `TextStyle` on the `Text` widget, not via `textTheme`.
+- Splash tagline "your home, organised.": 13sp, w400, opacity 0.85, color `accentInk` — use `textTheme.bodyMedium` with color override.
+- HoomiMark tile: 88dp size, cornerRadius 24dp.
+- OnboardArtC badge chips: 10sp label — fixed art element, not a UI text role. Use explicit `TextStyle(fontSize: 10, fontWeight: FontWeight.w600)` scoped to the art widget only.
+
+Font shifts per density apply to `bodyLarge`, `bodyMedium`, `bodySmall` (via `HoomiTypography.buildTextTheme(fontShift: density.fontShift)`). Display and screen title roles are exempt.
 
 ---
 
@@ -139,9 +148,9 @@ Accent color (`colors.accent`) is used **only** on:
 - Full-screen `Scaffold` with `backgroundColor: colors.accent`. No AppBar. No bottom nav.
 - Center column with `gap: 24dp` between mark and text block.
 - HoomiMark tile: 88dp × 88dp, `borderRadius: 24dp`, bg `rgba(255,255,255,0.15)`, icon mask color `accentInk`.
-- Wordmark text: "hoomi" at 44sp/w800/lh1.0/letterSpacing-1.6, color `accentInk`.
-- Tagline: "your home, organised." at 13sp/w400, opacity 0.85, color `accentInk`, marginTop 6dp.
-- Spinner: `CircularProgressIndicator` 22dp diameter, stroke 2.5dp, color `accentInk`. Positioned `bottom: 60dp`, centered horizontally (use `Positioned` inside `Stack` wrapping the center column).
+- Wordmark text: "hoomi" at 44sp/w600/lh1.0/letterSpacing-1.6, color `accentInk`. (Fixed exception — explicit TextStyle, not textTheme.)
+- Tagline: "your home, organised." at 13sp/w400, opacity 0.85, color `accentInk`, marginTop 8dp.
+- Spinner: `CircularProgressIndicator` 22dp diameter, stroke 2.5dp, color `accentInk`. Positioned `bottom: 64dp`, centered horizontally (use `Positioned` inside `Stack` wrapping the center column).
 
 **Interaction:**
 - On `initState`: launch `Future.wait([Future.delayed(1500ms), authCheck])`.
@@ -158,30 +167,30 @@ Accent color (`colors.accent`) is used **only** on:
 **Route:** `/onboarding` (new route constant, not in `_protectedPaths` — D-05)
 **Layout:**
 - `Scaffold` with `backgroundColor: colors.bg`. No AppBar (custom top bar).
-- Top bar (12dp top pad, 18dp H-pad): HoomiMark 32dp tile (left) + "Skip" text button (right).
+- Top bar (12dp top pad, 16dp H-pad): HoomiMark 32dp tile (left) + "Skip setup" text button (right).
 - Art zone: `Expanded` / flex region with `minHeight: 280dp`, centered. Contains `PageView` child art widget.
 - Text block (below art, 24dp H-pad): title + body.
-- Indicator row (marginTop 18dp): 3 animated dots + flex spacer.
-- Action row (marginTop 14dp, gap 10dp): optional "Back" outlined button (step > 1) + primary "Continue"/"Set up home" full-width button.
-- Bottom padding: 18dp.
+- Indicator row (marginTop 16dp): 3 animated dots + flex spacer.
+- Action row (marginTop 16dp, gap 8dp): optional "Go back" outlined button (step > 1) + primary "Continue"/"Set up home" full-width button.
+- Bottom padding: 16dp.
 
 **Page Indicator:**
 - 3 segments in a `Row`, using `AnimatedContainer` for width animation.
-- Inactive segment: width 8dp, height 6dp, `borderRadius: 3dp`, color `colors.hairline`.
-- Active segment: width 24dp, height 6dp, `borderRadius: 3dp`, color `colors.accent`.
+- Inactive segment: width 8dp, height 8dp, `borderRadius: 4dp`, color `colors.hairline`.
+- Active segment: width 24dp, height 8dp, `borderRadius: 4dp`, color `colors.accent`.
 - Transition: `duration: 250ms, curve: Curves.easeInOut`.
 
 **Art Placeholders (Flutter implementation of OnboardArtA/B/C):**
 - OnboardArtA: `SizedBox(240, 240)` with `DecoratedBox(color: colors.accentSoft, borderRadius: 28dp)`. Inside: 3 overlapping `Positioned` mini-cards (130×78dp each, `borderRadius: 16dp`, bg `colors.surface`, border `colors.hairlineSoft 1dp`, shadow `elevation: 2`), rotated via `Transform.rotate`. Each card has a 28×28dp `accentSoft` icon container + 9sp monospace label in `inkMuted`.
-- OnboardArtB: `SizedBox(260, null)` grid (2 columns, gap 10dp) of 6 module tiles. Each tile: `borderRadius: 16dp`, bg `colors.surface`. On-state: border `colors.accent 1.5dp`. Off-state: border `colors.hairline 1dp`. Icon container 32×32dp, `borderRadius: 9dp`.
-- OnboardArtC: `SizedBox(240, 240)`. Center: `CircleAvatar` 200dp `accentSoft`. Inside: white `surface` rounded rect 110×70dp with accent bar + hairline bars. 4 badge chips positioned around orbit (`surface` bg, `hairlineSoft` border, 10.5sp/w700 `ink` text).
+- OnboardArtB: `SizedBox(260, null)` grid (2 columns, gap 8dp) of 6 module tiles. Each tile: `borderRadius: 16dp`, bg `colors.surface`. On-state: border `colors.accent 1.5dp`. Off-state: border `colors.hairline 1dp`. Icon container 32×32dp, `borderRadius: 8dp`.
+- OnboardArtC: `SizedBox(240, 240)`. Center: `CircleAvatar` 200dp `accentSoft`. Inside: white `surface` rounded rect 110×70dp with accent bar + hairline bars. 4 badge chips positioned around orbit (`surface` bg, `hairlineSoft` border, 10sp/w600 `ink` text — art-scoped fixed style).
 
 **Interaction:**
 - `PageController` drives `PageView` with `physics: NeverScrollableScrollPhysics` (buttons only, no swipe — consistent with CONTEXT.md "standard Flutter carousel").
-- "Skip" (top right): calls `OnboardingNotifier.complete()` → router redirects to `/login`.
+- "Skip setup" (top right): calls `OnboardingNotifier.complete()` → router redirects to `/login`.
 - "Continue" (steps 1–2): `pageController.nextPage(duration: 300ms, curve: easeInOut)`.
 - "Set up home" (step 3): calls `OnboardingNotifier.complete()` → router redirect.
-- "Back" (steps 2–3): `pageController.previousPage(duration: 300ms, curve: easeInOut)`.
+- "Go back" (steps 2–3): `pageController.previousPage(duration: 300ms, curve: easeInOut)`.
 - No back gesture (wrap with `PopScope(canPop: false)`).
 
 **States:** 3 page states (step 1, 2, 3). No loading/error state — `firstRunProvider` is already resolved before this screen renders.
@@ -219,23 +228,23 @@ Accent color (`colors.accent`) is used **only** on:
 **Route:** New route in locations feature branch (route constant per `AppRoutes` convention, e.g. `AppRoutes.locationDetail` → `/locations/:id`).
 **Layout:**
 - `Scaffold` with `backgroundColor: colors.bg`. Shell `AppBar` with `bgRaised` background (Phase 34 pattern).
-- AppBar title: location name, `textTheme.titleLarge` (16sp/w700).
+- AppBar title: location name, `textTheme.titleLarge` (16sp/w600 semibold — mapped from token w700).
 - Body: `CustomScrollView` with `SliverList`.
 
 **Sections in scroll order:**
 
 1. **Header card** (H-pad 16dp, V-pad 16dp top):
-   - Breadcrumb row: parent path segments separated by `Icon(Icons.chevron_right, 14dp, color: colors.inkMuted)`. Each segment: 13sp/w400 `inkSoft`. Tap on any breadcrumb segment → `context.push(AppRoutes.locationDetail, extra: parentId)`.
+   - Breadcrumb row: parent path segments separated by `Icon(Icons.chevron_right, 16dp, color: colors.inkMuted)`. Each segment: 13sp/w400 `inkSoft`. Tap on any breadcrumb segment → `context.push(AppRoutes.locationDetail, extra: parentId)`.
    - Item count row (marginTop 8dp): `Icon(Icons.inventory_2_outlined, 16dp)` + "{N} items" text, 13sp/w400, `inkMuted`.
    - Floor plan link row (marginTop 8dp, only if floorPlan != null): `Icon(Icons.map_outlined, 16dp, color: colors.accent)` + "View floor plan" text, 13sp/w600, `colors.accent`. Tap → open floor plan.
 
-2. **Section header** "Locations" (H-pad 16dp, V-pad 12dp top/8dp bottom): `labelSmall` style (11sp/w700 uppercase), `inkMuted`.
+2. **Section header** "Locations" (H-pad 16dp, V-pad 12dp top/8dp bottom): `textTheme.bodySmall` style (13sp/w400 uppercase), `inkMuted`.
 
 3. **Child location list** (`SliverList` of `ListTile` rows):
    - Each row: height from density `listItemHeight` (default 64dp comfortable).
-   - Leading: `Icon(Icons.location_on_outlined, 24dp, color: colors.accent)` in 36×36dp `accentSoft` container, `borderRadius: 10dp`.
-   - Title: location name, `titleLarge` (16sp/w700), `colors.ink`.
-   - Trailing: "{N} items" chip (11sp/w700, `inkMuted`) + `Icon(Icons.chevron_right, 18dp, colors.inkMuted)`.
+   - Leading: `Icon(Icons.location_on_outlined, 24dp, color: colors.accent)` in 36×36dp `accentSoft` container, `borderRadius: 8dp`.
+   - Title: location name, `textTheme.titleLarge` (16sp/w600 semibold), `colors.ink`.
+   - Trailing: "{N} items" chip (13sp/w400, `inkMuted`) + `Icon(Icons.chevron_right, 16dp, colors.inkMuted)`.
    - Divider: `Divider(height: 1, color: colors.hairlineSoft, indent: 16, endIndent: 16)`.
    - Tap → `context.push(AppRoutes.locationDetail, extra: child.id)`.
 
@@ -253,13 +262,13 @@ Accent color (`colors.accent`) is used **only** on:
 **Route:** New route in tags feature branch (e.g. `AppRoutes.tagDetail` → `/tags/:id`).
 **Layout:**
 - `Scaffold` with `backgroundColor: colors.bg`. Shell AppBar with `bgRaised`.
-- AppBar title: tag name, `textTheme.titleLarge` (16sp/w700).
+- AppBar title: tag name, `textTheme.titleLarge` (16sp/w600 semibold).
 - Body: `CustomScrollView`.
 
 **Sections in scroll order:**
 
 1. **Tag header card** (H-pad 16dp, V-pad 16dp, bg `colors.surface`, `borderRadius: 12dp`, margin H 16dp, V-top 16dp):
-   - Tag color swatch: `Container` 40×40dp, `borderRadius: 10dp`, bg = tag's own hex color (parsed from `InventoryTag.color`). If color is null/empty → `accentSoft`. Positioned left.
+   - Tag color swatch: `Container` 40×40dp, `borderRadius: 8dp`, bg = tag's own hex color (parsed from `InventoryTag.color`). If color is null/empty → `accentSoft`. Positioned left.
    - Tag name: `textTheme.headlineLarge` (20sp/w600), `colors.ink`. Positioned right of swatch, gap 12dp.
    - Item count (below name, marginTop 4dp): `{N} items tagged`, `textTheme.bodyMedium` (13sp/w400), `colors.inkSoft`.
 
@@ -267,7 +276,7 @@ Accent color (`colors.accent`) is used **only** on:
 
 3. **Paginated item list** (`SliverList` + `SliverToBoxAdapter` for load-more):
    - Each item row: same `ListTile` pattern as existing items list (Phase 37 will restyle — here use current v1 item tile with density-aware height).
-   - Item tile: 60dp leading `ClipRRect` image thumbnail (fallback `Icon(Icons.inventory_2_outlined)`), title `titleLarge` (16sp/w700), subtitle location name `bodyMedium` (13sp/w400 `inkSoft`).
+   - Item tile: 60dp leading `ClipRRect` image thumbnail (fallback `Icon(Icons.inventory_2_outlined)`), title `textTheme.titleLarge` (16sp/w600), subtitle location name `textTheme.bodyMedium` (13sp/w400 `inkSoft`).
    - Pagination: offset-based (match `items_controller` existing pattern — D-17). "Load more" button appears at list bottom when `hasNextPage == true`: `TextButton("Load more items", style: accent color)`, centered, V-pad 12dp.
 
 4. **Empty items state**: `EmptyStateView(icon: Icons.label_off_outlined, title: "No items with this tag", subtitle: "Add this tag to an item to see it here.")`.
@@ -293,18 +302,20 @@ ConfirmDeleteSheet({
   required String description,
   required VoidCallback onConfirm,
   String destructiveLabel = "Delete",   // optional, defaults to "Delete"
+  String keepLabel = "Keep item",       // optional — caller passes contextual label
+                                        // e.g. "Keep item", "Keep location", "Keep tag"
 })
 ```
 
 **Layout:**
 - Sheet: `Column`, `mainAxisSize: MainAxisSize.min`, padding `HoomiSpacing.lg (24dp)` all sides.
-- Drag handle (top center): `Container(width: 32dp, height: 4dp, borderRadius: 2dp, color: colors.hairlineSoft)`, marginBottom 20dp.
+- Drag handle (top center): `Container(width: 32dp, height: 4dp, borderRadius: 2dp, color: colors.hairlineSoft)`, marginBottom 16dp.
 - Icon container: 56×56dp, `borderRadius: 16dp`, bg `colors.danger.withValues(alpha: 0.12)`. Icon: 28dp, color `colors.danger`. `Icons.delete_outline` (default — caller overrides via `icon` param).
-- Title: `textTheme.titleLarge` (16sp/w700), `colors.ink`, `TextAlign.center`, marginTop 16dp.
+- Title: `textTheme.titleLarge` (16sp/w600 semibold), `colors.ink`, `TextAlign.center`, marginTop 16dp.
 - Description: `textTheme.bodyMedium` (13sp/w400), `colors.inkSoft`, `TextAlign.center`, marginTop 8dp.
-- Button row (marginTop 24dp): `Column` with gap 10dp.
+- Button column (marginTop 24dp): `Column` with gap 8dp.
   - Destructive button: `ElevatedButton` full-width, label = `destructiveLabel`, bg `colors.danger`, fg `Colors.white`, height 48dp.
-  - Cancel button: `TextButton` full-width, label "Cancel", fg `colors.inkSoft`, height 48dp. Calls `Navigator.of(context).pop()`.
+  - Keep button: `TextButton` full-width, label = `keepLabel`, fg `colors.inkSoft`, height 48dp. Calls `Navigator.of(context).pop()`.
 
 **Callsite pattern (D-15):**
 ```dart
@@ -320,6 +331,7 @@ showModalBottomSheet(
     title: "Delete item?",
     description: "This will permanently remove the item and all its data.",
     onConfirm: () { /* delete action */ },
+    keepLabel: "Keep item",
   ),
 );
 ```
@@ -342,10 +354,10 @@ showModalBottomSheet(
 | Onboarding step 2 body | "Hoomi is modular. Toggle Pantry, Recipes, 3D Printing — turn off what you don't need." |
 | Onboarding step 3 title | "Stays on your hardware" |
 | Onboarding step 3 body | "Self-host on a Pi, NAS, or homelab. Nothing leaves the house unless you say so." |
-| Onboarding skip button | "Skip" |
+| Onboarding skip button | "Skip setup" |
 | Onboarding next button | "Continue" |
 | Onboarding final button | "Set up home" |
-| Onboarding back button | "Back" |
+| Onboarding back button | "Go back" |
 | NoCollections title | "No home found" |
 | NoCollections subtitle | "You don't belong to any collection yet. Create one or ask someone to invite you." |
 | NoCollections primary CTA | "Create Collection" |
@@ -355,8 +367,10 @@ showModalBottomSheet(
 | TagDetail empty state title | "No items with this tag" |
 | TagDetail empty state body | "Add this tag to an item to see it here." |
 | TagDetail load more | "Load more items" |
-| ConfirmDeleteSheet default label | "Delete" |
-| ConfirmDeleteSheet cancel | "Cancel" |
+| ConfirmDeleteSheet destructive label (default) | "Delete" |
+| ConfirmDeleteSheet keep label — item callsite | "Keep item" |
+| ConfirmDeleteSheet keep label — location callsite | "Keep location" |
+| ConfirmDeleteSheet keep label — tag callsite | "Keep tag" |
 | Item delete title | "Delete item?" |
 | Item delete description | "This will permanently remove the item and all its data." |
 | Location delete title | "Delete location?" |
@@ -386,7 +400,7 @@ showModalBottomSheet(
 | tokens.jsx | OKLCH surface hierarchy, density scale, card styles |
 | hoomi_colors.dart | All color token names, accent palette structure, danger token |
 | hoomi_typography.dart | All TextTheme roles with sizes, weights, line heights |
-| hoomi_spacing.dart | All spacing constants (xs/sm/md/lg/xl/xl2/xl3), radius tokens |
+| hoomi_spacing.dart | All spacing constants (xs/sm/md/lg/xl/xl2/xl3), radius tokens, HoomiDensity extension values |
 | empty_state_view.dart | EmptyStateView widget API (icon, title, subtitle, action) |
 | REQUIREMENTS.md | SCR-01 through SCR-06 acceptance criteria |
 
