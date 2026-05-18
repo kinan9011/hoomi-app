@@ -10,7 +10,7 @@ import '../features/payments/data/subscription_status_notifier.dart';
 import '../features/payments/models/subscription_models.dart';
 import 'routing/app_router.dart';
 import '../features/settings/data/locale_notifier.dart';
-import '../features/settings/data/theme_mode_notifier.dart';
+import '../features/settings/data/appearance_notifier.dart';
 import '../l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 
@@ -103,14 +103,14 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(goRouterProvider);
-    final themeMode = ref.watch(themeModeNotifierProvider);
+    final appearance = ref.watch(appearanceNotifierProvider);
     final locale = ref.watch(localeNotifierProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: themeMode,
+      theme: AppTheme.buildTheme(state: appearance, brightness: Brightness.light),
+      darkTheme: AppTheme.buildTheme(state: appearance, brightness: Brightness.dark),
+      themeMode: appearance.themeMode,
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
