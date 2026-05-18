@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Hoomi is a cross-platform Flutter home inventory app for Android, iOS, Linux, Windows, and macOS. The MVP connects to the Hoomi Go backend REST API and supports both hosted cloud subscriptions and self-hosted purchases. It gives households a practical way to catalog items, locations, tags, photos, values, maintenance signals, and barcode/QR lookup flows from one app.
+Hoomi is a cross-platform Flutter home inventory app for Android, iOS, Linux, Windows, and macOS. It connects to the Hoomi Go backend REST API and supports both hosted cloud subscriptions and self-hosted purchases. It provides full web-frontend feature parity: item management with search/filter/sort/bulk-edit, location trees with floor plans, tag management, 5-tab item detail (details, maintenance, lending, activity, condition history), analytics with 7 chart types, reports (insurance/BOM/label sheets), calendar, templates, scanner with barcode lookup, 10-screen admin panel, real-time WebSocket updates, global search, notification system, collection switching, and permission-based UI gating.
 
 Source plan: `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`
 
@@ -10,50 +10,69 @@ Source plan: `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`
 
 Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
 
+## Current State
+
+**Shipped:** v1.0 MVP (2026-05-17)
+**Codebase:** 89,086 LOC Dart (312 files) + 16,364 LOC tests
+**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar
+**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 14 product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search)
+
+## Current Milestone: v2.0 UI Redesign
+
+**Goal:** Pixel-match the app to the new Claude Design prototype across all 37 screens, overhauling the design token system with multi-accent palette support and delivering 8 new screens.
+
+**Target features:**
+- Design System v2 — multi-accent palettes (terracotta/forest/indigo/graphite/tan), new token architecture (bg/bgRaised/surface/surfaceAlt/ink/inkSoft/inkMuted), updated typography, wired density system
+- Shell & Navigation — Profile tab → More menu screen, Scan tab → raised FAB, Dashboard → Home rename
+- New Screens — Splash, Onboarding (3 steps), NoCollections, LocationDetail, TagDetail, ConfirmDelete, AppearanceScreen
+- Full visual restyling of all 24 existing screens to pixel-match design prototype
+- Auth screens, Dashboard, Items, Organize, Workflows, Settings, Sheets & modals
+
 ## Requirements
 
 ### Validated
 
-(None yet - ship to validate)
+- ✓ Rebuild the Flutter app around a feature-first clean architecture with shared `core/` infrastructure — v1.0
+- ✓ Implement a design-system foundation that follows the provided Hoomi design references — v1.0
+- ✓ Connect to the Hoomi Go backend through Dio with authentication, typed errors, and repository patterns — v1.0
+- ✓ Provide full email/password authentication, registration, 2FA verification UI, session persistence, and logout — v1.0
+- ✓ Provide adaptive navigation across phone, tablet, and desktop with five primary tabs and a module drawer — v1.0
+- ✓ Implement dashboard statistics, recent items, and maintenance alerts — v1.0
+- ✓ Implement inventory list/search/filter/sort/pagination and bulk-selection workflows — v1.0
+- ✓ Implement locations and tags, including location tree CRUD and tag management — v1.0
+- ✓ Implement item detail, create/edit forms, photos, attachments, and deletion — v1.0
+- ✓ Implement profile and settings, including appearance, language, server URL, and about views — v1.0
+- ✓ Implement subscription/payment flows for native mobile purchases, desktop Stripe checkout, self-host unlock, restore, and feature gating — v1.0
+- ✓ Implement barcode/QR scanning, scan-to-find, scan-to-add, and QR label generation — v1.0
+- ✓ Keep localization in English and Arabic and expand it as features are added — v1.0
+- ✓ Verify each phase with code generation, `flutter analyze --no-fatal-infos`, and a Linux smoke run when feasible — v1.0
 
 ### Active
 
-- [ ] Rebuild the Flutter app around a feature-first clean architecture with shared `core/` infrastructure.
-- [ ] Implement a design-system foundation that follows the provided Hoomi design references.
-- [ ] Connect to the Hoomi Go backend through Dio with authentication, typed errors, and repository patterns.
-- [ ] Provide full email/password authentication, registration, 2FA verification UI, session persistence, and logout.
-- [ ] Provide adaptive navigation across phone, tablet, and desktop with five primary tabs and a module drawer.
-- [ ] Implement dashboard statistics, recent items, and maintenance alerts.
-- [ ] Implement inventory list/search/filter/sort/pagination and bulk-selection workflows.
-- [ ] Implement locations and tags, including location tree CRUD and tag management.
-- [ ] Implement item detail, create/edit forms, photos, attachments, and deletion.
-- [ ] Implement profile and settings, including appearance, language, server URL, and about views.
-- [ ] Implement subscription/payment flows for native mobile purchases, desktop Stripe checkout, self-host unlock, restore, and feature gating.
-- [ ] Implement barcode/QR scanning, scan-to-find, scan-to-add, and QR label generation.
-- [ ] Keep localization in English and Arabic and expand it as features are added.
-- [ ] Verify each phase with code generation, `flutter analyze --no-fatal-infos`, and a Linux smoke run when feasible.
+- [ ] Design System v2: multi-accent palette switching, new token names, updated typography and spacing — v2.0
+- [ ] New screens: Splash, Onboarding (3), NoCollections, LocationDetail, TagDetail, ConfirmDelete, AppearanceScreen — v2.0
+- [ ] Shell redesign: More menu screen, Scan FAB variant, Dashboard→Home rename — v2.0
+- [ ] Full screen restyling: all 24+ existing screens pixel-matched to design prototype — v2.0
 
 ### Out of Scope
 
-- Backend implementation changes - the MVP consumes the existing Go backend API.
-- Generated OpenAPI/path package dependency - the plan explicitly removes `packages/hoomi_api/` in favor of hand-crafted repositories.
-- Real-time collaboration or live sync - not included in the source MVP plan.
-- Web-first product strategy - supported platforms are mobile and desktop; web is not part of the stated MVP target.
-- Advanced analytics beyond the initial dashboard/charts - defer until core inventory workflows are reliable.
+- Backend implementation changes — the MVP consumes the existing Go backend API.
+- Generated OpenAPI/path package dependency — replaced with hand-crafted Dio repositories.
+- Web-first product strategy — supported platforms are mobile and desktop; web is not part of the stated MVP target.
 
 ## Context
 
-The source plan is an implementation plan, not a vague product brief. It defines a Flutter 3.x app using Riverpod code generation, GoRouter, Dio, Drift, freezed/json_serializable, secure storage, in_app_purchase, mobile_scanner, fl_chart, qr_flutter, google_fonts, and supporting UI utilities.
+Shipped v1.0 with 89,086 LOC Dart across 312 files and 16,364 LOC of tests. 31 phases executed over 31 days with 728 commits. Full web-frontend feature parity achieved including admin panel, real-time updates, global search, and notification system.
 
-Design references live at `/home/kinan/Other/Develope/Design/hoomi app/project/` and include `tokens.jsx`, `screens-auth.jsx`, `screens-modules.jsx`, `screens-more.jsx`, and `ui.jsx`.
+Design references (v1.0): `/home/kinan/Other/Develope/Design/hoomi app/project/` — tokens.jsx, screens-auth.jsx, screens-modules.jsx, screens-more.jsx, ui.jsx.
+
+Design references (v2.0): `docs/design/project/` — Hoomi Mobile App.html (37-screen prototype), tokens.jsx, ui.jsx, screens-auth.jsx, screens-modules.jsx, screens-more.jsx, icons.jsx, data.jsx. Phase 32 audit found 63% coverage (146 gaps: 34 critical, 54 major, 58 minor).
 
 Backend references live at `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/`; routes are in `app/api/routes_*.go`, with v1 handlers under `app/api/handlers/v1/`.
 
-The plan says to keep `pubspec.yaml`, `analysis_options.yaml`, platform directories, existing theme pieces, `lib/src/env.dart`, `lib/src/services/secure_storage_provider.dart`, `l10n.yaml`, ARB files, and assets. It says to remove old generated API/features/routing/services/planning/conductor/tools/configs during Phase 1 execution.
-
 ## Constraints
 
-- **Tech stack**: Flutter 3.x, Riverpod codegen, GoRouter, Dio, Drift, freezed/json_serializable, secure storage, in_app_purchase, mobile_scanner, fl_chart, qr_flutter, google_fonts - chosen by the MVP plan.
+- **Tech stack**: Flutter 3.x, Riverpod codegen, GoRouter, Dio, Drift, freezed/json_serializable, secure storage, in_app_purchase, mobile_scanner, fl_chart, qr_flutter, google_fonts — chosen by the MVP plan.
 - **Architecture**: Feature-first clean architecture with `core/` for shared infrastructure and `features/` for product modules.
 - **Backend dependency**: The app must match the existing Hoomi Go backend REST API.
 - **Design dependency**: UI should be informed by the existing Hoomi design reference files.
@@ -65,11 +84,14 @@ The plan says to keep `pubspec.yaml`, `analysis_options.yaml`, platform director
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Reinitialize GSD planning from the MVP implementation plan | The previous `.planning` state described a partially completed older roadmap and conflicted with the requested new MVP plan | Pending |
-| Preserve old `.planning` state as `.planning.backup-20260508-224335` | The previous planning tree had uncommitted edits and should remain recoverable | Pending |
-| Use feature-first clean architecture | Matches the source plan and gives each feature clear ownership | Pending |
-| Replace generated `hoomi_api` package with hand-crafted Dio repositories | Matches the source plan and reduces dependency on stale generated client code | Pending |
-| Carry forward fine-grained, quality-focused GSD config | The existing config already preferred detailed phases, research, plan checks, verification, UI review, and code review | Pending |
+| Reinitialize GSD planning from the MVP implementation plan | The previous `.planning` state described a partially completed older roadmap and conflicted with the requested new MVP plan | ✓ Good — clean slate enabled 31-phase execution |
+| Use feature-first clean architecture | Matches the source plan and gives each feature clear ownership | ✓ Good — 14 feature modules cleanly separated |
+| Replace generated `hoomi_api` package with hand-crafted Dio repositories | Matches the source plan and reduces dependency on stale generated client code | ✓ Good — 15 repositories, each with typed error handling |
+| Riverpod StateNotifier pattern for all controllers | Consistent state management across all features | ✓ Good — uniform pattern, easy to test |
+| Adaptive navigation with 3 breakpoints | Phone (bottom nav), tablet (rail), desktop (sidebar) | ✓ Good — responsive across all target platforms |
+| TDD-first workflow from Phase 20 onward | RED baseline → implementation → GREEN reduces regressions | ✓ Good — caught issues early in later phases |
+| Wave-based parallel execution with worktrees | Multiple independent plans execute simultaneously | ✓ Good — reduced wall-clock time significantly |
+| 6-wave structure (A-F) for phases 12-31 | Organized post-MVP work into coherent feature groups | ✓ Good — clear dependency management |
 
 ## Evolution
 
@@ -84,9 +106,9 @@ This document evolves at phase transitions and milestone boundaries.
 
 **After each milestone**:
 1. Full review of all sections.
-2. Core Value check - still the right priority?
-3. Audit Out of Scope - reasons still valid?
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-05-08 after reinitialization from MVP implementation plan*
+*Last updated: 2026-05-18 after v2.0 milestone start*

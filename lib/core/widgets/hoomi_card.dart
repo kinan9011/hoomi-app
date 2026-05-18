@@ -38,7 +38,7 @@ class HoomiCard extends StatelessWidget {
         color: theme.colorScheme.surface,
         border: Border.all(color: theme.colorScheme.outlineVariant),
         borderRadius: radius,
-        boxShadow: HoomiShadows.md,
+        boxShadow: HoomiShadows.md(theme.brightness),
       ),
     };
 

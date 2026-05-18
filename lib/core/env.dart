@@ -24,6 +24,18 @@ class Env {
   /// Values: 'light', 'dark', 'system' (default when absent).
   static const String themeModeKey = 'theme_mode';
 
+  /// SharedPreferences key for the user's preferred accent palette.
+  /// Values: 'terracotta' (default), 'forest', 'indigo', 'graphite', 'tan'.
+  static const String accentPaletteKey = 'accent_palette';
+
+  /// SharedPreferences key for the user's preferred UI density.
+  /// Values: 'compact', 'comfortable' (default), 'cozy'.
+  static const String densityKey = 'density';
+
+  /// SharedPreferences key for the user's preferred card style.
+  /// Values: 'flat', 'outlined', 'elevated' (default).
+  static const String cardStyleKey = 'card_style';
+
   /// SharedPreferences key for the user's preferred app locale.
   /// Values: 'en', 'ar' (null/absent = device default).
   static const String appLocaleKey = 'app_locale';
@@ -50,4 +62,13 @@ class Env {
 
   /// Debounce duration for search input in milliseconds.
   static const int searchDebounceMsec = 400;
+
+  /// SharedPreferences key for persisted recent search queries.
+  static const String recentSearchesKey = 'recent_searches';
+
+  /// Debounce duration for global search input in milliseconds.
+  static const int globalSearchDebounceMsec = 300;
+
+  /// Maximum exponential back-off cap for WebSocket reconnection in seconds.
+  static const int wsMaxBackoffSeconds = 30;
 }
