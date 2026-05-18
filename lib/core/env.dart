@@ -24,6 +24,18 @@ class Env {
   /// Values: 'light', 'dark', 'system' (default when absent).
   static const String themeModeKey = 'theme_mode';
 
+  /// SharedPreferences key for the user's preferred accent palette.
+  /// Values: 'terracotta' (default), 'forest', 'indigo', 'graphite', 'tan'.
+  static const String accentPaletteKey = 'accent_palette';
+
+  /// SharedPreferences key for the user's preferred UI density.
+  /// Values: 'compact', 'comfortable' (default), 'cozy'.
+  static const String densityKey = 'density';
+
+  /// SharedPreferences key for the user's preferred card style.
+  /// Values: 'flat', 'outlined', 'elevated' (default).
+  static const String cardStyleKey = 'card_style';
+
   /// SharedPreferences key for the user's preferred app locale.
   /// Values: 'en', 'ar' (null/absent = device default).
   static const String appLocaleKey = 'app_locale';

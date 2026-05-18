@@ -42,21 +42,33 @@ abstract final class HoomiSpacing {
 enum HoomiDensity { compact, comfortable, cozy }
 
 extension HoomiDensityTokens on HoomiDensity {
-  double get padding => switch (this) {
-    HoomiDensity.compact => HoomiSpacing.sm,
-    HoomiDensity.comfortable => HoomiSpacing.md,
-    HoomiDensity.cozy => HoomiSpacing.lg,
+  double get rowPad => switch (this) {
+    HoomiDensity.compact => 10.0,
+    HoomiDensity.comfortable => 14.0,
+    HoomiDensity.cozy => 18.0,
+  };
+
+  double get cardPad => switch (this) {
+    HoomiDensity.compact => 12.0,
+    HoomiDensity.comfortable => 16.0,
+    HoomiDensity.cozy => 20.0,
   };
 
   double get gap => switch (this) {
-    HoomiDensity.compact => HoomiSpacing.sm,
-    HoomiDensity.comfortable => HoomiSpacing.md,
-    HoomiDensity.cozy => HoomiSpacing.lg,
+    HoomiDensity.compact => 10.0,
+    HoomiDensity.comfortable => 14.0,
+    HoomiDensity.cozy => 18.0,
   };
 
   double get listItemHeight => switch (this) {
     HoomiDensity.compact => 56.0,
     HoomiDensity.comfortable => 64.0,
     HoomiDensity.cozy => 72.0,
+  };
+
+  double get fontShift => switch (this) {
+    HoomiDensity.compact => -1.0,
+    HoomiDensity.comfortable => 0.0,
+    HoomiDensity.cozy => 1.0,
   };
 }
