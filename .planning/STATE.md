@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-18)
 
 ## Current Position
 
-Phase: 34 (next to execute)
-Plan: —
-Status: Ready — Phase 33 complete, Phase 34 is next
-Last activity: 2026-05-18 — Phase 33 Design System v2 complete
+Phase: 34 (ready to execute)
+Plan: 34-01 (Wave 1)
+Status: Planned — 4 plans created, executing next
+Last activity: 2026-05-18 — Phase 34 planned (4 plans, 2 waves)
 
 ```
 Progress: [████░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 1/8 phases (13%)
@@ -57,7 +57,7 @@ Progress: [████░░░░░░░░░░░░░░░░░░░
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
 | 33 | Design System v2 | DSYS-01 – DSYS-07 | Complete ✅ 2026-05-18 |
-| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Not started |
+| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Planned (4 plans, 2 waves) |
 | 35 | New & Missing Screens | SCR-01 – SCR-06 | Not started |
 | 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Not started |
 | 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Not started |
