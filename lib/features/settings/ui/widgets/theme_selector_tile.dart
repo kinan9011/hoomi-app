@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../l10n/app_localizations.dart';
-import '../../data/theme_mode_notifier.dart';
+import '../../data/appearance_notifier.dart';
 
 /// A settings tile that allows the user to select a theme mode.
 /// Uses a [SegmentedButton] with three segments: Light, Dark, System.
@@ -36,7 +36,7 @@ class ThemeSelectorTile extends ConsumerWidget {
         multiSelectionEnabled: false,
         onSelectionChanged: (selection) {
           ref
-              .read(themeModeNotifierProvider.notifier)
+              .read(appearanceNotifierProvider.notifier)
               .setThemeMode(selection.first);
         },
       ),
