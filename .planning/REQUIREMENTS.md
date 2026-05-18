@@ -11,7 +11,7 @@ Requirements derived from `docs/design/project/Hoomi Mobile App.html` (37-screen
 
 - [ ] **DSYS-01**: User can switch between 5 accent palettes (terracotta, forest, indigo, graphite, tan) from Appearance settings
 - [ ] **DSYS-02**: App surfaces correct background layers (bg/bgRaised/surface/surfaceAlt) in all screens — page bg, sticky headers, cards, and alt surfaces are visually distinct
-- [ ] **DSYS-03**: App applies updated typography — 28/w800 display titles, 16/w700 section titles, 13/w700 values, 12.5/regular labels, 11/w700 small labels (Plus Jakarta Sans)
+- [ ] **DSYS-03**: App applies updated typography — 28/w700 display titles, 16/w700 section titles, 13/w700 values, 12.5/regular labels, 11/w700 small labels (Plus Jakarta Sans)
 - [ ] **DSYS-04**: App applies density-aware spacing via separate rowPad and cardPad tokens across all list items and cards for compact/comfortable/cozy presets
 - [ ] **DSYS-05**: Cards render in flat/outlined/elevated style matching user's selected card style preference
 - [ ] **DSYS-06**: Shadow tokens adapt to light/dark mode (darker alphas in light, near-invisible in dark)
