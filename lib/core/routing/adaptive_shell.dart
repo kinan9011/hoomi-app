@@ -13,7 +13,9 @@ import '../../features/shell/widgets/notification_bell.dart';
 import '../../features/shell/widgets/quick_create_fab.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/breakpoints.dart';
+import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
+import 'app_router.dart';
 import '../websocket/websocket_provider.dart';
 import '../websocket/websocket_service.dart';
 import 'module_drawer.dart';
@@ -56,6 +58,7 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
 
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
+    final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
     final currentRoute = GoRouterState.of(context).uri.path;
     final isDesktop = !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.macOS ||
@@ -85,10 +88,29 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
               Expanded(child: widget.navigationShell),
             ],
           ),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: widget.navigationShell.currentIndex,
-            destinations: _primaryNavigationDestinations(l10n),
-            onDestinationSelected: (index) => _goToBranch(index),
+          floatingActionButton: FloatingActionButton(
+            heroTag: 'scan-fab',
+            backgroundColor: hoomiColors.accent,
+            foregroundColor: hoomiColors.accentInk,
+            elevation: 4,
+            tooltip: 'Scan Item',
+            onPressed: () => context.go(AppRoutes.scan),
+            child: const Icon(Icons.qr_code_scanner_outlined, size: 26),
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+          bottomNavigationBar: DecoratedBox(
+            decoration: BoxDecoration(
+              color: hoomiColors.bgRaised,
+              border: Border(
+                top: BorderSide(color: hoomiColors.hairlineSoft, width: 0.5),
+              ),
+            ),
+            child: NavigationBar(
+              backgroundColor: Colors.transparent,
+              selectedIndex: widget.navigationShell.currentIndex,
+              destinations: _primaryNavigationDestinations(l10n),
+              onDestinationSelected: _goToBranch,
+            ),
           ),
         ),
         LayoutBreakpoint.medium => Scaffold(
