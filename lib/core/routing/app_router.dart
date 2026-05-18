@@ -38,6 +38,8 @@ import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
+import '../../features/shell/ui/more_menu_screen.dart';
+import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
@@ -309,6 +311,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.apiKeys,
                 builder: (context, state) => const ApiKeysScreen(),
               ),
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'security',
+                    builder: (context, state) => const SecurityScreen(),
+                  ),
+                ],
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -349,14 +361,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.scan,
-                builder: (context, state) => const ScannerScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: AppRoutes.analytics,
                 builder: (context, state) => const AnalyticsScreen(),
               ),
@@ -365,18 +369,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.profile,
-                builder: (context, state) => const ProfileScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'security',
-                    builder: (context, state) => const SecurityScreen(),
-                  ),
-                ],
+                path: AppRoutes.more,
+                builder: (context, state) => const MoreMenuScreen(),
               ),
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.scan,
+        builder: (context, state) => const ScannerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.appearance,
+        builder: (context, state) => const AppearanceScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) => AdminShell(child: child),
@@ -448,6 +454,8 @@ abstract final class AppRoutes {
   static const analytics = '/analytics';
   static const profile = '/profile';
   static const profileSecurity = '/profile/security';
+  static const more = '/more';
+  static const appearance = '/appearance';
   static const settings = '/settings';
   static const settingsEditProfile = '/settings/edit-profile';
   static const settingsChangePassword = '/settings/change-password';
@@ -546,6 +554,8 @@ const _protectedPaths = <String>{
   AppRoutes.adminCollections,
   AppRoutes.adminBranding,
   AppRoutes.apiKeys,
+  AppRoutes.more,
+  AppRoutes.appearance,
 };
 
 String? _sanitizeRestoreTarget(String? value) {
