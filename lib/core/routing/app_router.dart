@@ -165,6 +165,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.blocked,
         builder: (context, state) => const BlockedScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        // TODO(35-04): replace SizedBox.shrink() with OnboardingScreen once created
+        builder: (context, state) => const SizedBox.shrink(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AdaptiveShell(navigationShell: navigationShell);
@@ -355,6 +360,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.locations,
                 builder: (context, state) => const LocationsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    // TODO(35-06): replace with LocationDetailScreen(locationId: state.pathParameters['id']!) once created
+                    builder: (context, state) => const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.tags,
+                builder: (context, state) =>
+                    const SizedBox.shrink(), // tags list is out of scope for Phase 35
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    // TODO(35-07): replace with TagDetailScreen(tagId: state.pathParameters['id']!) once created
+                    builder: (context, state) => const SizedBox.shrink(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -499,9 +523,16 @@ abstract final class AppRoutes {
   static const adminBackup         = '/admin/backup';
   static const adminModules        = '/admin/modules';
 
+  static const onboarding = '/onboarding';
+  static const tags = '/tags';
+
   static String itemDetail(String id) => '/items/$id';
 
   static String itemEdit(String id) => '/items/$id/edit';
+
+  static String locationDetail(String id) => '/locations/$id';
+
+  static String tagDetail(String id) => '/tags/$id';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -575,6 +606,8 @@ String? _sanitizeRestoreTarget(String? value) {
 bool _isProtectedPath(String path) {
   return _protectedPaths.contains(path) ||
       path.startsWith('${AppRoutes.items}/') ||
+      path.startsWith('${AppRoutes.locations}/') ||
+      path.startsWith('${AppRoutes.tags}/') ||
       path.startsWith('${AppRoutes.settings}/') ||
       path.startsWith('${AppRoutes.templates}/') ||
       path.startsWith('${AppRoutes.profile}/') ||
