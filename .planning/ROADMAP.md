@@ -68,7 +68,7 @@
 
 ### v2.0 UI Redesign (Phases 33-40)
 
-- [ ] **Phase 33: Design System v2** — Token architecture, multi-accent palettes, typography, density, shadows, card style
+- [x] **Phase 33: Design System v2** — Token architecture, multi-accent palettes, typography, density, shadows, card style — completed 2026-05-18
 - [ ] **Phase 34: Shell & Navigation** — More menu screen, raised-FAB scan tab, Home rename, bgRaised bottom bar, Appearance screen
 - [ ] **Phase 35: New & Missing Screens** — Splash, Onboarding (3-step), NoCollections, LocationDetail, TagDetail, ConfirmDeleteSheet
 - [ ] **Phase 36: Auth UI Restyling** — AuthFormShell v2, Login, Register, 2FA/ForgotPassword/Blocked, PaywallScreen
@@ -93,11 +93,11 @@
   5. Cards render flat/outlined/elevated per user preference; shadows are darker in light mode and near-invisible in dark mode; inkMuted renders correctly for placeholder, disabled, and timestamp text
 **Plans:** 5 plans
 Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+- [x] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
+- [x] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
+- [x] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
+- [x] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
+- [x] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
 **UI hint**: yes
 
 ### Phase 34: Shell & Navigation
@@ -110,13 +110,7 @@ Plans:
   3. The first tab is labeled "Home" with a home icon (not "Dashboard")
   4. The bottom bar background uses the bgRaised token with a hairlineSoft top border, visually separated from page content
   5. Appearance screen is reachable from the More menu and provides theme mode toggle, accent palette picker (5 options with live preview), card style selector, density selector, and language picker
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 35: New & Missing Screens
@@ -130,13 +124,7 @@ Plans:
   4. Tapping a location opens LocationDetail showing name, breadcrumb path, item count, child locations list, and floor plan link
   5. Tapping a tag opens TagDetail showing tag name, color swatch, item count, and a paginated item list
   6. Destructive actions throughout the app use ConfirmDeleteSheet (icon + title + description + destructive action callback) instead of ad-hoc AlertDialogs
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 36: Auth UI Restyling
@@ -148,13 +136,7 @@ Plans:
   2. Register screen matches prototype field layout and HoomiMark header with v2 input field styling
   3. 2FA, Forgot Password, and Blocked screens each use AuthFormShell v2 shell with updated heading and input styling
   4. PaywallScreen tier cards display a rounded card, feature list, and per-tier CTA button matching prototype visual style
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 37: Dashboard & Items Restyling
@@ -171,13 +153,7 @@ Plans:
   7. Item Edit form fields, label styles, section headers, and dividers match prototype styling
   8. Item Activity is a standalone screen reachable from Item Detail, showing a chronological timeline with avatar, action description, and timestamp
   9. Item Lending is a standalone screen reachable from Item Detail, showing active and history lending cards with borrower name, date range, and return action
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 38: Organize & Workflows Restyling
@@ -191,13 +167,7 @@ Plans:
   4. Calendar event cards show a colored status dot, event title at 16/w700, and date/time meta; tapping navigates to item detail
   5. Maintenance entry cards show a status badge (scheduled/overdue/completed), item name, due date, and a quick-complete action button
   6. Reports screen cards show an icon in accent-soft circle, title at 16/w700, description at 13/regular, and a primary action button
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 39: Settings & Profile Restyling
@@ -210,13 +180,7 @@ Plans:
   3. People & Roles screen has 3 tabs (Members, Roles, Invitations) unified in one screen
   4. Profile screen shows an 80dp circular avatar, name at 20/w700, email at 14/regular, tier badge chip, and action tiles for Edit Profile and Change Password
   5. Security screen TOTP and WebAuthn sections each use a card layout with icon header, description, and action button matching prototype
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ### Phase 40: Sheets, Modals & Polish
@@ -229,13 +193,7 @@ Plans:
   3. Lend item sheet and Invite member sheet form fields, spacing, and button styling match prototype
   4. Notifications screen shows card-based items (icon + title + body + timestamp) with swipe-to-dismiss
   5. Global search overlay shows a recent-search chips row and result tiles with 48dp image, title at 16/w700, and location in 13/regular inkSoft
-**Plans:** 5 plans
-Plans:
-- [ ] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
-- [ ] 33-02-PLAN.md — Rewrite HoomiColors v2 with oklchToColor + HoomiAccentPalette enum
-- [ ] 33-03-PLAN.md — Expand HoomiTypography semantic fields + create AppearanceNotifier
-- [ ] 33-04-PLAN.md — Migrate HoomiCard to ConsumerWidget with v2 tokens and density padding
-- [ ] 33-05-PLAN.md — Replace AppTheme static getters with buildTheme(), wire app.dart, fix theme_selector_tile
+**Plans:** TBD (created during plan-phase)
 **UI hint**: yes
 
 ---
@@ -263,11 +221,11 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 |-----------|--------|-------|--------|---------|
 | v1.0 MVP | 31 | 186 | Complete | 2026-05-17 |
 | Post-v1.0 QA | 1 | 9 | Complete | 2026-05-18 |
-| v2.0 UI Redesign | 8 | TBD | In progress | - |
+| v2.0 UI Redesign | 8 | In progress | - |
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 33. Design System v2 | 0/5 | Not started | - |
+| 33. Design System v2 | 5/5 | Complete | 2026-05-18 |
 | 34. Shell & Navigation | 0/? | Not started | - |
 | 35. New & Missing Screens | 0/? | Not started | - |
 | 36. Auth UI Restyling | 0/? | Not started | - |
@@ -296,4 +254,4 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-18 — v2.0 UI Redesign phases added (Phases 33-40)*
+*Last updated: 2026-05-18 — Phase 33 Design System v2 complete (5/5 plans)*
