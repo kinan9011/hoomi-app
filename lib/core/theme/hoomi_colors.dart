@@ -1,10 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Custom ThemeExtension for Hoomi brand color tokens.
 /// Access via: Theme.of(context).extension<`HoomiColors`>()!
-@immutable
+// Note: @immutable removed — v2 tokens are runtime-computed via oklchToColor (not const-evaluable).
 class HoomiColors extends ThemeExtension<HoomiColors> {
-  const HoomiColors({
+  HoomiColors({
     required this.primary,
     required this.onPrimary,
     required this.primaryContainer,
@@ -50,52 +52,91 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
   final Color outline;
   final Color outlineVariant;
 
-  static const light = HoomiColors(
-    primary: Color(0xFFB86B45),
-    onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFF2DED2),
-    secondary: Color(0xFF5B6784),
-    secondaryContainer: Color(0xFFDFE3F6),
-    surface: Color(0xFFFBFAF6),
-    surfaceVariant: Color(0xFFF3F1EC),
-    onSurface: Color(0xFF2C241E),
-    onSurfaceVariant: Color(0xFF5E5147),
-    error: Color(0xFFB3261E),
-    errorContainer: Color(0xFFF9DEDC),
-    success: Color(0xFF2E7D32),
-    successContainer: Color(0xFFE8F5E9),
-    warning: Color(0xFFF9A825),
-    warningContainer: Color(0xFFFFF8E1),
-    danger: Color(0xFFC62828),
-    dangerContainer: Color(0xFFFFEBEE),
-    info: Color(0xFF1565C0),
-    infoContainer: Color(0xFFE3F2FD),
-    outline: Color(0xFFCFC1B6),
-    outlineVariant: Color(0xFFE8DED5),
+  /// Converts an OKLCH color to a Flutter [Color].
+  ///
+  /// Algorithm: OKLCH → OKLab → linear sRGB → gamma-compressed sRGB.
+  /// Source: CSS Color Level 4 spec + OKLab paper (Ottosson 2020).
+  static Color oklchToColor(double l, double c, double h) {
+    // Step 1: OKLCH → OKLab
+    final hRad = h * (math.pi / 180.0);
+    final a = c * math.cos(hRad);
+    final b = c * math.sin(hRad);
+
+    // Step 2: OKLab → linear sRGB (via OKLab→XYZ→sRGB matrix)
+    final lr = l + 0.3963377774 * a + 0.2158037573 * b;
+    final mr = l - 0.1055613458 * a - 0.0638541728 * b;
+    final sr = l - 0.0894841775 * a - 1.2914855480 * b;
+
+    final lx = lr * lr * lr;
+    final mx = mr * mr * mr;
+    final sx = sr * sr * sr;
+
+    final red = 4.0767416621 * lx - 3.3077115913 * mx + 0.2309699292 * sx;
+    final green = -1.2684380046 * lx + 2.6097574011 * mx - 0.3413193965 * sx;
+    final blue = -0.0041960863 * lx - 0.7034186147 * mx + 1.7076147010 * sx;
+
+    // Step 3: sRGB gamma compression
+    double gamma(double v) {
+      final clamped = v.clamp(0.0, 1.0);
+      return clamped <= 0.0031308
+          ? 12.92 * clamped
+          : 1.055 * (math.pow(clamped, 1.0 / 2.4) as double) - 0.055;
+    }
+
+    return Color.fromARGB(
+      255,
+      (gamma(red) * 255).round().clamp(0, 255),
+      (gamma(green) * 255).round().clamp(0, 255),
+      (gamma(blue) * 255).round().clamp(0, 255),
+    );
+  }
+
+  static final light = HoomiColors(
+    primary: const Color(0xFFB86B45),
+    onPrimary: const Color(0xFFFFFFFF),
+    primaryContainer: const Color(0xFFF2DED2),
+    secondary: const Color(0xFF5B6784),
+    secondaryContainer: const Color(0xFFDFE3F6),
+    surface: const Color(0xFFFBFAF6),
+    surfaceVariant: const Color(0xFFF3F1EC),
+    onSurface: const Color(0xFF2C241E),
+    onSurfaceVariant: const Color(0xFF5E5147),
+    error: const Color(0xFFB3261E),
+    errorContainer: const Color(0xFFF9DEDC),
+    success: const Color(0xFF2E7D32),
+    successContainer: const Color(0xFFE8F5E9),
+    warning: const Color(0xFFF9A825),
+    warningContainer: const Color(0xFFFFF8E1),
+    danger: const Color(0xFFC62828),
+    dangerContainer: const Color(0xFFFFEBEE),
+    info: const Color(0xFF1565C0),
+    infoContainer: const Color(0xFFE3F2FD),
+    outline: const Color(0xFFCFC1B6),
+    outlineVariant: const Color(0xFFE8DED5),
   );
 
-  static const dark = HoomiColors(
-    primary: Color(0xFFD9946F),
-    onPrimary: Color(0xFF2A140A),
-    primaryContainer: Color(0xFF5C3323),
-    secondary: Color(0xFFD8C2B5),
-    secondaryContainer: Color(0xFF4A3A31),
-    surface: Color(0xFF24211D),
-    surfaceVariant: Color(0xFF332F29),
-    onSurface: Color(0xFFF4EEE8),
-    onSurfaceVariant: Color(0xFFD5C7BC),
-    error: Color(0xFFF2B8B5),
-    errorContainer: Color(0xFF8C1D18),
-    success: Color(0xFF81C784),
-    successContainer: Color(0xFF1B5E20),
-    warning: Color(0xFFFFD54F),
-    warningContainer: Color(0xFF5D4037),
-    danger: Color(0xFFEF9A9A),
-    dangerContainer: Color(0xFF8C1D18),
-    info: Color(0xFF64B5F6),
-    infoContainer: Color(0xFF0D47A1),
-    outline: Color(0xFF5F564F),
-    outlineVariant: Color(0xFF4A433D),
+  static final dark = HoomiColors(
+    primary: const Color(0xFFD9946F),
+    onPrimary: const Color(0xFF2A140A),
+    primaryContainer: const Color(0xFF5C3323),
+    secondary: const Color(0xFFD8C2B5),
+    secondaryContainer: const Color(0xFF4A3A31),
+    surface: const Color(0xFF24211D),
+    surfaceVariant: const Color(0xFF332F29),
+    onSurface: const Color(0xFFF4EEE8),
+    onSurfaceVariant: const Color(0xFFD5C7BC),
+    error: const Color(0xFFF2B8B5),
+    errorContainer: const Color(0xFF8C1D18),
+    success: const Color(0xFF81C784),
+    successContainer: const Color(0xFF1B5E20),
+    warning: const Color(0xFFFFD54F),
+    warningContainer: const Color(0xFF5D4037),
+    danger: const Color(0xFFEF9A9A),
+    dangerContainer: const Color(0xFF8C1D18),
+    info: const Color(0xFF64B5F6),
+    infoContainer: const Color(0xFF0D47A1),
+    outline: const Color(0xFF5F564F),
+    outlineVariant: const Color(0xFF4A433D),
   );
 
   @override
@@ -195,3 +236,5 @@ class HoomiColors extends ThemeExtension<HoomiColors> {
     );
   }
 }
+
+enum HoomiAccentPalette { terracotta, forest, indigo, graphite, tan }
