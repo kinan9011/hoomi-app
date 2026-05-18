@@ -29,7 +29,7 @@ created: 2026-05-18
 
 ## Spacing Scale
 
-Declared values (multiples of 4 or density-driven):
+Declared values — multiples of 4 only:
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -41,18 +41,19 @@ Declared values (multiples of 4 or density-driven):
 | 2xl | 48dp | Major section breaks |
 | 3xl | 64dp | Not used in this phase |
 
-**Density-driven overrides (from `HoomiDensityTokens` — `hoomi_spacing.dart`):**
+**Exceptions (justified deviations from the standard scale):**
 
-| Density | rowPad | cardPad | gap | listH |
-|---------|--------|---------|-----|-------|
-| compact | 10dp | 12dp | 10dp | 56dp |
-| comfortable | 14dp | 16dp | 14dp | 64dp |
-| cozy | 18dp | 20dp | 18dp | 72dp |
+- Density row/gap values (10/14/18dp) and cardPad (12/16/20dp) are inherited from `lib/core/theme/hoomi_spacing.dart` established in Phase 33. These use a density-step formula (base ± 4), not the standard spacing scale. Values are fixed by the existing persistence layer and cannot be changed without a Phase 33 revision.
 
-**Exceptions:**
+  | Density | rowPad | cardPad | gap | listH |
+  |---------|--------|---------|-----|-------|
+  | compact | 10dp | 12dp | 10dp | 56dp |
+  | comfortable | 14dp | 16dp | 14dp | 64dp |
+  | cozy | 18dp | 20dp | 18dp | 72dp |
+
 - Scan FAB: 56dp diameter (fixed, not density-driven) — `FloatingActionButton` default size
-- FAB top edge appears 22dp above top of `NavigationBar` (per prototype `BottomNav` variant `tabsAction`: `top: -22`)
-- `NavigationBar` height: 78dp total (per prototype `BottomNav` `tabsAction` height)
+- FAB top offset: 22dp above top of `NavigationBar` — per prototype `BottomNav` variant `tabsAction`: `top: -22`. Prototype-derived constant.
+- `NavigationBar` height: 78dp total — per prototype `BottomNav` `tabsAction` height. Prototype-derived constant matching production prototype.
 - `NavigationBar` item indicator pill: 56dp × 28dp, radius 14dp
 - Touch target minimum: 48dp (Flutter M3 default tap area around `NavigationBar` items)
 - `hairlineSoft` top border: 0.5dp width (not 1dp — thinner than standard `hairline`)
@@ -73,7 +74,7 @@ All type uses **Plus Jakarta Sans**. Values from `lib/core/theme/hoomi_typograph
 | Label / small | 11sp | w400 | 1.4 | `NavigationBar` tab labels (10.5sp in prototype → use 11sp Flutter M3 default) |
 | Label / small bold | 11sp | w700 | 1.4 | Active tab label (bold when selected) |
 | Section header | 11sp | w700 | 1.2 | Uppercase section headers in AppearanceScreen (`SectionHeader` component: uppercase, letterSpacing 0.6) |
-| Swatch label | 13sp | w400 | 1.4 | Accent palette swatch tile label (`_AccentSwatchTile` title) |
+| Swatch label | 16sp | w400 | 1.5 | Accent palette swatch tile label (`_AccentSwatchTile` title — rendered in `ListTile.title` context, use body size) |
 
 **fontShift:** density-driven — compact: −1, comfortable: 0, cozy: +1. Applied to body text via `HoomiDensity.fontShift`.
 
@@ -161,6 +162,7 @@ FloatingActionButton(
   backgroundColor: hoomiColors.accent,
   foregroundColor: hoomiColors.accentInk,
   elevation: 4,
+  tooltip: 'Scan Item',
   onPressed: () => context.go(AppRoutes.scan),
   child: const Icon(Icons.qr_code_scanner_outlined, size: 26),
 )
@@ -220,7 +222,7 @@ floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
 
 **Swatch tile spec:**
 - `leading`: `CircleAvatar(backgroundColor: accentColor, radius: 16)` → 32dp diameter
-- `title`: palette display name, 16sp/w400/`ink`
+- `title`: palette display name, 16sp/w400/`ink` (body size — tile renders in `ListTile.title` context)
 - `trailing`: `Icon(Icons.check, color: hoomiColors.accent)` when selected; `null` when not selected
 - `onTap`: `ref.read(appearanceNotifierProvider.notifier).setAccentPalette(palette)` — live repaint
 
@@ -258,7 +260,7 @@ floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat
 | Home tab label | "Home" (was "Dashboard") |
 | MoreMenuScreen AppBar title | "More" |
 | AppearanceScreen AppBar title | "Appearance" |
-| Scan FAB tooltip | "Scan" (Flutter `FloatingActionButton.tooltip`) |
+| Scan FAB tooltip | "Scan Item" (Flutter `FloatingActionButton.tooltip` — verb + noun for screen-reader clarity) |
 | Appearance section — accent | "Accent Color" (uppercase section header: "ACCENT COLOR") |
 | Appearance section — card | "Card Style" → "CARD STYLE" |
 | Appearance section — density | "Density" → "DENSITY" |
@@ -366,7 +368,7 @@ No new packages. No third-party UI registries. Registry safety gate: not applica
 | AppearanceScreen composition | CONTEXT.md D-14 to D-21, RESEARCH.md Pattern 5 |
 | Typography scale | `lib/core/theme/hoomi_typography.dart` (direct inspection) |
 | Color tokens (OKLCH values) | `lib/core/theme/hoomi_colors.dart` (direct inspection) |
-| Density spacing values | `lib/core/theme/hoomi_spacing.dart` (direct inspection) |
+| Density spacing values (exceptions) | `lib/core/theme/hoomi_spacing.dart` (Phase 33 persistence layer) |
 | Accent palettes | `lib/core/theme/hoomi_colors.dart` enum + tokens.jsx |
 | L10n gaps | RESEARCH.md §L10n Gaps |
 | Copywriting | REQUIREMENTS.md NAV-01 to SCR-07, CONTEXT.md decisions |
