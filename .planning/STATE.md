@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: UI Redesign
 status: in_progress
-last_updated: "2026-05-18T22:00:00.000Z"
-last_activity: 2026-05-18 — Phase 33 Design System v2 complete (5/5 plans)
+last_updated: "2026-05-18T23:00:00.000Z"
+last_activity: 2026-05-18 — Phase 34 Plan 01 complete (routing/l10n foundation)
 progress:
   total_phases: 8
   completed_phases: 1
-  total_plans: 5
-  completed_plans: 5
-  percent: 13
+  total_plans: 9
+  completed_plans: 6
+  percent: 15
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-18)
 
 ## Current Position
 
-Phase: 34 (ready to execute)
-Plan: 34-01 (Wave 1)
-Status: Planned — 4 plans created, executing next
-Last activity: 2026-05-18 — Phase 34 planned (4 plans, 2 waves)
+Phase: 34
+Plan: 34-02 (Wave 2 — next)
+Status: In progress — 1/4 plans complete (Wave 1 done)
+Last activity: 2026-05-18 — Phase 34-01 complete (routing/l10n foundation)
 
 ```
 Progress: [████░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 1/8 phases (13%)
@@ -73,10 +73,11 @@ Progress: [████░░░░░░░░░░░░░░░░░░░
 - v2.0 design source: `docs/design/project/Hoomi Mobile App.html` (37 screens)
 - OKLCH colors in design prototype → convert to sRGB hex for Flutter Color class
 - Multi-accent palette switching: full 5-palette implementation (terracotta/forest/indigo/graphite/tan)
-- Navigation: keep 5-tab structure, Profile tab → More menu, Scan tab → raised FAB variant
+- Navigation: 4-tab structure (home/items/analytics/more), /scan top-level GoRoute, Profile tab removed (routes in dashboard branch)
+- Dashboard tab label: l10n.home (not dashboard); icon: Icons.home_outlined
 - Phase numbering: continues from Phase 32 → starts at Phase 33
 - Phase 33 is the foundational gate — all other v2.0 phases depend on its token architecture
 
 ## Next Command
 
-`/gsd:discuss-phase 34` — Shell & Navigation (More menu, raised FAB, Appearance screen)
+Execute Wave 2 plans (34-02, 34-03, 34-04) in parallel — AdaptiveShell, MoreMenuScreen, AppearanceScreen
