@@ -1,7 +1,7 @@
 ---
 phase: 33
 slug: design-system-v2
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-05-18
@@ -184,6 +184,8 @@ Phase 33 extends the existing enum with exact values from tokens.jsx:
 | comfortable | 14dp | 16dp | 14dp | 64dp | 0sp |
 | cozy | 18dp | 20dp | 18dp | 72dp | +1sp |
 
+**Design-spec exception — density rowPad/gap:** Values 10dp, 14dp, 18dp are sourced verbatim from `docs/design/project/tokens.jsx` (the authoritative design handoff). These intentional intermediate values were chosen by the designer to achieve a specific visual rhythm between density steps. They override the standard 4dp grid rule for density-specific row/gap measurements only. `cardPad` (12, 16, 20) and `listH` (56, 64, 72) are all multiples of 4.
+
 **Contract rules:**
 - `rowPad` = vertical padding on list tile rows (top + bottom symmetrical)
 - `cardPad` = `EdgeInsets.all(cardPad)` on `HoomiCard` default padding
@@ -201,12 +203,14 @@ Font: **Plus Jakarta Sans** (google_fonts). Loaded via `GoogleFonts.plusJakartaS
 
 ### Base Type Scale (comfortable / fontShift = 0)
 
+**Two weights only: w400 (regular) and w700 (emphasis). Four sizes: 28sp / 16sp / 13sp / 11sp.**
+
 | Role | Semantic Field | Size | Weight | Line Height | Color token |
 |------|---------------|------|--------|-------------|-------------|
-| Display title | `displayTitle` | 28sp | w800 | 1.20 | `ink` |
+| Display title | `displayTitle` | 28sp | w700 | 1.20 | `ink` |
 | Section title | `titleLarge` (Material) | 16sp | w700 | 1.30 | `ink` |
 | Value figure | `valueFigure` | 13sp | w700 | 1.25 | `ink` |
-| Label | `labelStrong` | 12.5sp | w700 | 1.40 | `ink` |
+| Label | `labelStrong` | 13sp | w700 | 1.40 | `ink` |
 | Body | `bodyLarge` (Material) | 16sp | w400 | 1.50 | `ink` |
 | Body small | `bodySmall` (Material) | 13sp | w400 | 1.43 | `inkSoft` |
 | Muted / placeholder | `mutedText` | 11sp | w400 | 1.40 | `inkMuted` |
@@ -220,9 +224,9 @@ Four new named `TextStyle` fields on `HoomiTypography`:
 
 | Field | Size | Weight | Color |
 |-------|------|--------|-------|
-| `displayTitle` | 28sp | w800 | `ink` (passed in) |
+| `displayTitle` | 28sp | w700 | `ink` (passed in) |
 | `valueFigure` | 13sp + fontShift | w700 | `ink` |
-| `labelStrong` | 12.5sp + fontShift | w700 | `ink` |
+| `labelStrong` | 13sp + fontShift | w700 | `ink` (distinguished from valueFigure by line-height 1.40 vs 1.25) |
 | `mutedText` | 11sp | w400 | `inkMuted` (passed in) |
 
 These fields are computed at `buildTheme()` time with the correct color token and fontShift value injected. They are read via `Theme.of(context).extension<HoomiTypography>()!.displayTitle`.
@@ -231,13 +235,14 @@ These fields are computed at `buildTheme()` time with the correct color token an
 
 | Material Role | New Size | New Weight | Note |
 |--------------|----------|------------|------|
-| `displayLarge` / `displayMedium` | 28sp | w800 | was w600 |
+| `displayLarge` / `displayMedium` | 28sp | w700 | was w600 |
 | `titleLarge` | 16sp | w700 | was 20sp/w600 |
-| `titleMedium` | 14sp | w600 | unchanged |
 | `bodyLarge` | 16sp | w400 | unchanged |
 | `bodyMedium` | 13sp | w400 | was 16sp |
 | `bodySmall` | 13sp | w400 | unchanged |
 | `labelSmall` | 11sp | w700 | was 14sp/w600 |
+
+Note: `titleMedium` not overridden in Phase 33 — deferred to screen restyling phases (35-40) when widget-level usage is known.
 
 ---
 
@@ -398,14 +403,14 @@ Phase 33 is infrastructure — no new gesture or animation contracts. However:
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-05-18
 
 ---
 
