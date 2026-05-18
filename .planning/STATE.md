@@ -3,6 +3,7 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: UI Redesign
 status: planning
+next_phase: 33
 last_updated: "2026-05-18T00:00:00Z"
 progress:
   total_phases: 8
@@ -12,7 +13,7 @@ progress:
   percent: 0
 ---
 
-# Project State: Hoomi Flutter App MVP
+# Project State: Hoomi Flutter App
 
 ## Project Reference
 
@@ -23,10 +24,14 @@ See: .planning/PROJECT.md (updated 2026-05-18)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 33 (next to execute)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-05-18 — Milestone v2.0 started
+Status: Ready — roadmap defined, requirements mapped, Phase 33 is next
+Last activity: 2026-05-18 — Milestone v2.0 roadmap created
+
+```
+Progress: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0/8 phases (0%)
+```
 
 ## Milestone v1.0 — SHIPPED
 
@@ -45,6 +50,21 @@ Last activity: 2026-05-18 — Milestone v2.0 started
 - **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
 - **Report:** `.planning/phases/32-ui-completeness-audit/32-AUDIT-REPORT.md`
 
+## Milestone v2.0 — IN PROGRESS
+
+### Phase Structure
+
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 33 | Design System v2 | DSYS-01 – DSYS-07 | Not started |
+| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Not started |
+| 35 | New & Missing Screens | SCR-01 – SCR-06 | Not started |
+| 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Not started |
+| 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Not started |
+| 38 | Organize & Workflows Restyling | ORG-01 – ORG-03, WORK-01 – WORK-03 | Not started |
+| 39 | Settings & Profile Restyling | SET-01 – SET-05 | Not started |
+| 40 | Sheets, Modals & Polish | MOD-01 – MOD-05 | Not started |
+
 ## Decisions
 
 - Partial items counted as 0.5 in coverage scoring (Phase 32 audit)
@@ -55,7 +75,8 @@ Last activity: 2026-05-18 — Milestone v2.0 started
 - Multi-accent palette switching: full 5-palette implementation (terracotta/forest/indigo/graphite/tan)
 - Navigation: keep 5-tab structure, Profile tab → More menu, Scan tab → raised FAB variant
 - Phase numbering: continues from Phase 32 → starts at Phase 33
+- Phase 33 is the foundational gate — all other v2.0 phases depend on its token architecture
 
 ## Next Command
 
-`/gsd:discuss-phase 33` — Design System v2 token architecture
+`/gsd:plan-phase 33` — Design System v2 token architecture and multi-accent palette
