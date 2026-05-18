@@ -110,7 +110,12 @@ Plans:
   3. The first tab is labeled "Home" with a home icon (not "Dashboard")
   4. The bottom bar background uses the bgRaised token with a hairlineSoft top border, visually separated from page content
   5. Appearance screen is reachable from the More menu and provides theme mode toggle, accent palette picker (5 options with live preview), card style selector, density selector, and language picker
-**Plans:** TBD (created during plan-phase)
+**Plans:** 4 plans
+Plans:
+- [ ] 34-01-PLAN.md — L10n keys, AppRoutes constants, 4-branch GoRouter restructuring
+- [ ] 34-02-PLAN.md — AdaptiveShell: Scan FAB + bgRaised NavigationBar
+- [ ] 34-03-PLAN.md — MoreMenuScreen (7 tiles)
+- [ ] 34-04-PLAN.md — AppearanceScreen (theme, accent, card style, density, language)
 **UI hint**: yes
 
 ### Phase 35: New & Missing Screens
