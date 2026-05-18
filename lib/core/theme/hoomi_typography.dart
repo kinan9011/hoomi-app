@@ -2,37 +2,66 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Custom ThemeExtension for Hoomi typography tokens.
-/// Access via: Theme.of(context).extension<`HoomiTypography`>()!
+/// Access via: Theme.of(context).extension[HoomiTypography]()!
 /// Prefer Theme.of(context).textTheme for standard Material roles.
-/// Use this extension for Hoomi-specific overrides.
-@immutable
+/// Use this extension for Hoomi-specific semantic overrides.
 class HoomiTypography extends ThemeExtension<HoomiTypography> {
-  const HoomiTypography({required this.fontFamily});
+  HoomiTypography({
+    required this.fontFamily,
+    required this.displayTitle,
+    required this.valueFigure,
+    required this.labelStrong,
+    required this.mutedText,
+  });
 
   final String fontFamily;
 
-  static const String _fontFamily = 'Plus Jakarta Sans';
+  /// 28sp, w700, lh 1.20 — page/section display headings.
+  /// Exempt from fontShift; size is fixed.
+  final TextStyle displayTitle;
 
-  static TextTheme buildTextTheme({Brightness brightness = Brightness.light}) {
+  /// 13sp + fontShift, w700, lh 1.25 — monetary / numeric value emphasis.
+  final TextStyle valueFigure;
+
+  /// 13sp + fontShift, w700, lh 1.40 — strong inline labels and metadata.
+  final TextStyle labelStrong;
+
+  /// 11sp, w400, lh 1.40 — muted/placeholder/timestamp text.
+  /// Exempt from fontShift; size is fixed.
+  final TextStyle mutedText;
+
+  /// Builds a Material [TextTheme] for the given [brightness].
+  ///
+  /// [fontShift] is added to body/label font sizes (not display). Default 0.0.
+  /// [inkColor] is the primary text color override; falls back to hardcoded values.
+  /// [inkSoftColor] is the secondary text color override; falls back to hardcoded values.
+  static TextTheme buildTextTheme({
+    required Brightness brightness,
+    double fontShift = 0.0,
+    Color? inkColor,
+    Color? inkSoftColor,
+  }) {
     final base = GoogleFonts.plusJakartaSansTextTheme();
-    final color = brightness == Brightness.light
-        ? const Color(0xFF2C241E)
-        : const Color(0xFFF4EEE8);
-    final secondaryColor = brightness == Brightness.light
-        ? const Color(0xFF5E5147)
-        : const Color(0xFFD5C7BC);
+    final color = inkColor ??
+        (brightness == Brightness.light
+            ? const Color(0xFF2C241E)
+            : const Color(0xFFF4EEE8));
+    final secondaryColor = inkSoftColor ??
+        (brightness == Brightness.light
+            ? const Color(0xFF5E5147)
+            : const Color(0xFFD5C7BC));
 
     return base.copyWith(
       displayLarge: base.displayLarge?.copyWith(
         fontSize: 28,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         height: 1.20,
         letterSpacing: 0,
         color: color,
       ),
       displayMedium: base.displayMedium?.copyWith(
         fontSize: 28,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         height: 1.20,
         letterSpacing: 0,
         color: color,
@@ -52,8 +81,8 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
         color: color,
       ),
       titleLarge: base.titleLarge?.copyWith(
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
         height: 1.30,
         letterSpacing: 0,
         color: color,
@@ -66,21 +95,21 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
         color: color,
       ),
       bodyLarge: base.bodyLarge?.copyWith(
-        fontSize: 16,
+        fontSize: 16 + fontShift,
         fontWeight: FontWeight.w400,
         height: 1.50,
         letterSpacing: 0,
         color: color,
       ),
       bodyMedium: base.bodyMedium?.copyWith(
-        fontSize: 16,
+        fontSize: 13 + fontShift,
         fontWeight: FontWeight.w400,
         height: 1.50,
         letterSpacing: 0,
-        color: secondaryColor,
+        color: color,
       ),
       bodySmall: base.bodySmall?.copyWith(
-        fontSize: 14,
+        fontSize: 13 + fontShift,
         fontWeight: FontWeight.w400,
         height: 1.43,
         letterSpacing: 0,
@@ -101,8 +130,8 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
         color: color,
       ),
       labelSmall: base.labelSmall?.copyWith(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontSize: 11 + fontShift,
+        fontWeight: FontWeight.w700,
         height: 1.43,
         letterSpacing: 0,
         color: secondaryColor,
@@ -110,14 +139,32 @@ class HoomiTypography extends ThemeExtension<HoomiTypography> {
     );
   }
 
-  static const light = HoomiTypography(fontFamily: _fontFamily);
-  static const dark = HoomiTypography(fontFamily: _fontFamily);
-
   @override
-  HoomiTypography copyWith({String? fontFamily}) {
-    return HoomiTypography(fontFamily: fontFamily ?? this.fontFamily);
+  HoomiTypography copyWith({
+    String? fontFamily,
+    TextStyle? displayTitle,
+    TextStyle? valueFigure,
+    TextStyle? labelStrong,
+    TextStyle? mutedText,
+  }) {
+    return HoomiTypography(
+      fontFamily: fontFamily ?? this.fontFamily,
+      displayTitle: displayTitle ?? this.displayTitle,
+      valueFigure: valueFigure ?? this.valueFigure,
+      labelStrong: labelStrong ?? this.labelStrong,
+      mutedText: mutedText ?? this.mutedText,
+    );
   }
 
   @override
-  HoomiTypography lerp(HoomiTypography? other, double t) => this;
+  HoomiTypography lerp(HoomiTypography? other, double t) {
+    if (other is! HoomiTypography) return this;
+    return HoomiTypography(
+      fontFamily: fontFamily,
+      displayTitle: TextStyle.lerp(displayTitle, other.displayTitle, t)!,
+      valueFigure: TextStyle.lerp(valueFigure, other.valueFigure, t)!,
+      labelStrong: TextStyle.lerp(labelStrong, other.labelStrong, t)!,
+      mutedText: TextStyle.lerp(mutedText, other.mutedText, t)!,
+    );
+  }
 }
