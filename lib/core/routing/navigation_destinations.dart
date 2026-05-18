@@ -32,7 +32,7 @@ const primaryDestinations = <HoomiNavigationDestination>[
   HoomiNavigationDestination(
     id: 'dashboard',
     route: '/dashboard',
-    icon: Icons.dashboard_outlined,
+    icon: Icons.home_outlined,
     section: HoomiDestinationSection.primary,
     labelBuilder: _dashboardLabel,
     placeholderTitleBuilder: _dashboardPlaceholderTitle,
@@ -48,13 +48,6 @@ const primaryDestinations = <HoomiNavigationDestination>[
     placeholderBodyBuilder: _itemsPlaceholderBody,
   ),
   HoomiNavigationDestination(
-    id: 'scan',
-    route: '/scan',
-    icon: Icons.qr_code_scanner_outlined,
-    section: HoomiDestinationSection.primary,
-    labelBuilder: _scanLabel,
-  ),
-  HoomiNavigationDestination(
     id: 'analytics',
     route: '/analytics',
     icon: Icons.analytics_outlined,
@@ -64,13 +57,11 @@ const primaryDestinations = <HoomiNavigationDestination>[
     placeholderBodyBuilder: _analyticsPlaceholderBody,
   ),
   HoomiNavigationDestination(
-    id: 'profile',
-    route: '/profile',
-    icon: Icons.person_outline,
+    id: 'more',
+    route: '/more',
+    icon: Icons.more_horiz_outlined,
     section: HoomiDestinationSection.primary,
-    labelBuilder: _profileLabel,
-    placeholderTitleBuilder: _profilePlaceholderTitle,
-    placeholderBodyBuilder: _profilePlaceholderBody,
+    labelBuilder: _moreLabel,
   ),
 ];
 
@@ -260,11 +251,10 @@ HoomiNavigationDestination? destinationByRoute(String route) {
   return null;
 }
 
-String _dashboardLabel(AppLocalizations l10n) => l10n.dashboard;
+String _dashboardLabel(AppLocalizations l10n) => l10n.home;
 String _itemsLabel(AppLocalizations l10n) => l10n.items;
-String _scanLabel(AppLocalizations l10n) => l10n.scan;
 String _analyticsLabel(AppLocalizations l10n) => l10n.analytics;
-String _profileLabel(AppLocalizations l10n) => l10n.profile;
+String _moreLabel(AppLocalizations l10n) => l10n.more;
 String _settingsLabel(AppLocalizations l10n) => l10n.settings;
 String _signOutLabel(AppLocalizations l10n) => l10n.signOut;
 String _dashboardPlaceholderTitle(AppLocalizations l10n) =>
@@ -279,10 +269,6 @@ String _analyticsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.analyticsPlaceholderTitle;
 String _analyticsPlaceholderBody(AppLocalizations l10n) =>
     l10n.analyticsPlaceholderBody;
-String _profilePlaceholderTitle(AppLocalizations l10n) =>
-    l10n.profilePlaceholderTitle;
-String _profilePlaceholderBody(AppLocalizations l10n) =>
-    l10n.profilePlaceholderBody;
 String _settingsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.settingsPlaceholderTitle;
 String _settingsPlaceholderBody(AppLocalizations l10n) =>
