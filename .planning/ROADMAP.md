@@ -129,7 +129,15 @@ Plans:
   4. Tapping a location opens LocationDetail showing name, breadcrumb path, item count, child locations list, and floor plan link
   5. Tapping a tag opens TagDetail showing tag name, color swatch, item count, and a paginated item list
   6. Destructive actions throughout the app use ConfirmDeleteSheet (icon + title + description + destructive action callback) instead of ad-hoc AlertDialogs
-**Plans:** TBD (created during plan-phase)
+**Plans:** 7 plans
+Plans:
+- [ ] 35-01-PLAN.md — ConfirmDeleteSheet widget + migrate 3 delete dialogs (SCR-06)
+- [ ] 35-02-PLAN.md — Router scaffolding: AppRoutes constants, /onboarding, /locations/:id, /tags/:id, getLocation repo method
+- [ ] 35-03-PLAN.md — OnboardingNotifier (firstRunProvider), SplashScreen, router firstRun redirect
+- [ ] 35-04-PLAN.md — OnboardingScreen 3-step carousel with art placeholders (SCR-02)
+- [ ] 35-05-PLAN.md — NoCollectionsScreen + DashboardScreen guard (SCR-03)
+- [ ] 35-06-PLAN.md — LocationDetailController + LocationDetailScreen (SCR-04)
+- [ ] 35-07-PLAN.md — TagDetailController + TagDetailScreen (SCR-05)
 **UI hint**: yes
 
 ### Phase 36: Auth UI Restyling
