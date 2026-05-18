@@ -9,7 +9,9 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
+import '../../settings/controllers/collection_controller.dart';
 import '../data/dashboard_controller.dart';
+import 'no_collections_screen.dart';
 import 'widgets/dashboard_header.dart';
 import 'widgets/dashboard_stats_grid.dart';
 import 'widgets/home_pulse_card.dart';
@@ -25,7 +27,23 @@ class DashboardScreen extends ConsumerWidget {
     final authState = ref.watch(authControllerProvider);
     final state = ref.watch(dashboardControllerProvider);
     final controller = ref.read(dashboardControllerProvider.notifier);
+    // SCR-03: NoCollections guard — watch before any conditional returns (Riverpod rule).
+    final collectionState = ref.watch(collectionControllerProvider);
     final firstName = _firstName(authState.user?.name);
+
+    // SCR-03: Show spinner while collection membership is being checked (D-09).
+    if (collectionState.groupInfo is AsyncLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    // SCR-03: When fetch fails (e.g. user has no group / 404), show NoCollectionsScreen (D-10).
+    if (collectionState.groupInfo is AsyncError) {
+      return const Scaffold(
+        body: Center(child: NoCollectionsScreen()),
+      );
+    }
 
     if (state.isInitialLoading) {
       return Scaffold(
