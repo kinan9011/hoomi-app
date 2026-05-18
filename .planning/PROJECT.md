@@ -17,6 +17,17 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 14 product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search)
 
+## Current Milestone: v2.0 UI Redesign
+
+**Goal:** Pixel-match the app to the new Claude Design prototype across all 37 screens, overhauling the design token system with multi-accent palette support and delivering 8 new screens.
+
+**Target features:**
+- Design System v2 — multi-accent palettes (terracotta/forest/indigo/graphite/tan), new token architecture (bg/bgRaised/surface/surfaceAlt/ink/inkSoft/inkMuted), updated typography, wired density system
+- Shell & Navigation — Profile tab → More menu screen, Scan tab → raised FAB, Dashboard → Home rename
+- New Screens — Splash, Onboarding (3 steps), NoCollections, LocationDetail, TagDetail, ConfirmDelete, AppearanceScreen
+- Full visual restyling of all 24 existing screens to pixel-match design prototype
+- Auth screens, Dashboard, Items, Organize, Workflows, Settings, Sheets & modals
+
 ## Requirements
 
 ### Validated
@@ -38,7 +49,10 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ### Active
 
-(None — next milestone requirements TBD via `/gsd-new-milestone`)
+- [ ] Design System v2: multi-accent palette switching, new token names, updated typography and spacing — v2.0
+- [ ] New screens: Splash, Onboarding (3), NoCollections, LocationDetail, TagDetail, ConfirmDelete, AppearanceScreen — v2.0
+- [ ] Shell redesign: More menu screen, Scan FAB variant, Dashboard→Home rename — v2.0
+- [ ] Full screen restyling: all 24+ existing screens pixel-matched to design prototype — v2.0
 
 ### Out of Scope
 
@@ -50,7 +64,9 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 Shipped v1.0 with 89,086 LOC Dart across 312 files and 16,364 LOC of tests. 31 phases executed over 31 days with 728 commits. Full web-frontend feature parity achieved including admin panel, real-time updates, global search, and notification system.
 
-Design references live at `/home/kinan/Other/Develope/Design/hoomi app/project/` and include `tokens.jsx`, `screens-auth.jsx`, `screens-modules.jsx`, `screens-more.jsx`, and `ui.jsx`.
+Design references (v1.0): `/home/kinan/Other/Develope/Design/hoomi app/project/` — tokens.jsx, screens-auth.jsx, screens-modules.jsx, screens-more.jsx, ui.jsx.
+
+Design references (v2.0): `docs/design/project/` — Hoomi Mobile App.html (37-screen prototype), tokens.jsx, ui.jsx, screens-auth.jsx, screens-modules.jsx, screens-more.jsx, icons.jsx, data.jsx. Phase 32 audit found 63% coverage (146 gaps: 34 critical, 54 major, 58 minor).
 
 Backend references live at `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/`; routes are in `app/api/routes_*.go`, with v1 handlers under `app/api/handlers/v1/`.
 
@@ -95,4 +111,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-05-17 after v1.0 milestone*
+*Last updated: 2026-05-18 after v2.0 milestone start*
