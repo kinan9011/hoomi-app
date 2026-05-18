@@ -90,13 +90,11 @@ class _TagBoardSectionState extends ConsumerState<TagBoardSection> {
                         _editingTag = tag;
                         _isCreating = false;
                       }),
-                      onDelete: () => showDialog<void>(
-                        context: context,
-                        builder: (context) => TagDeleteDialog(
-                          tagName: tag.name,
-                          itemCount: tag.itemCount,
-                          onConfirm: () => controller.deleteTag(tag.id),
-                        ),
+                      onDelete: () => TagDeleteDialog.show(
+                        context,
+                        tagName: tag.name,
+                        itemCount: tag.itemCount,
+                        onConfirm: () => controller.deleteTag(tag.id),
                       ),
                     ),
                 ],

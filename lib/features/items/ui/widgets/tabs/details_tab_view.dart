@@ -187,29 +187,27 @@ class DetailsTabView extends StatelessWidget {
     String itemName,
     ItemDetailController controller,
   ) {
-    return showDialog<void>(
-      context: context,
-      builder: (context) => ItemDeleteDialog(
-        itemName: itemName,
-        onConfirm: () async {
-          await controller.deleteItem();
-          final deleteStatus = ref
-              .read(itemDetailControllerProvider(itemId))
-              .deleteStatus;
-          if (!context.mounted || deleteStatus != ItemDeleteStatus.success) {
-            return;
-          }
+    return ItemDeleteDialog.show(
+      context,
+      itemName: itemName,
+      onConfirm: () async {
+        await controller.deleteItem();
+        final deleteStatus = ref
+            .read(itemDetailControllerProvider(itemId))
+            .deleteStatus;
+        if (!context.mounted || deleteStatus != ItemDeleteStatus.success) {
+          return;
+        }
 
-          await ref
-              .read(itemsControllerProvider.notifier)
-              .refreshAfterItemMutation();
-          await ref.read(dashboardControllerProvider.notifier).refresh();
-          await ref.read(taxonomyControllerProvider.notifier).refresh();
-          if (context.mounted) {
-            context.go(AppRoutes.items);
-          }
-        },
-      ),
+        await ref
+            .read(itemsControllerProvider.notifier)
+            .refreshAfterItemMutation();
+        await ref.read(dashboardControllerProvider.notifier).refresh();
+        await ref.read(taxonomyControllerProvider.notifier).refresh();
+        if (context.mounted) {
+          context.go(AppRoutes.items);
+        }
+      },
     );
   }
 }
