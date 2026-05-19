@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/error_view.dart';
@@ -86,6 +88,7 @@ class _TagBoardSectionState extends ConsumerState<TagBoardSection> {
                   for (final tag in state.tags)
                     TagChip(
                       tag: tag,
+                      onTap: () => context.push(AppRoutes.tagDetail(tag.id)),
                       onEdit: () => setState(() {
                         _editingTag = tag;
                         _isCreating = false;
