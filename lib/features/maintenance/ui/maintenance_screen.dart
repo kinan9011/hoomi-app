@@ -50,29 +50,52 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.maintenanceModule),
-        bottom: TabBar(
-          controller: _tabController,
-          indicatorColor: colors.primary,
-          labelStyle: textTheme.titleMedium,
-          unselectedLabelStyle: textTheme.bodySmall,
-          tabAlignment: TabAlignment.fill,
-          tabs: [
-            Tab(text: l10n.maintenanceTabScheduled),
-            Tab(text: l10n.maintenanceTabCompleted),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
-        children: const [
-          _MaintenanceTabBody(status: MaintenanceFilterStatus.scheduled),
-          _MaintenanceTabBody(status: MaintenanceFilterStatus.completed),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            backgroundColor: colors.surface,
+            surfaceTintColor: Colors.transparent,
+            elevation: 0,
+            title: Text(
+              l10n.maintenanceModule,
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                color: colors.ink,
+              ),
+            ),
+            bottom: TabBar(
+              controller: _tabController,
+              indicatorColor: colors.accent,
+              labelColor: colors.ink,
+              unselectedLabelColor: colors.inkMuted,
+              labelStyle: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+              unselectedLabelStyle: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+              ),
+              tabs: [
+                Tab(text: l10n.maintenanceTabScheduled),
+                Tab(text: l10n.maintenanceTabCompleted),
+              ],
+            ),
+          ),
+          SliverFillRemaining(
+            child: TabBarView(
+              controller: _tabController,
+              children: const [
+                _MaintenanceTabBody(status: MaintenanceFilterStatus.scheduled),
+                _MaintenanceTabBody(status: MaintenanceFilterStatus.completed),
+              ],
+            ),
+          ),
         ],
       ),
     );
