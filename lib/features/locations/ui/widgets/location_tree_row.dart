@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -26,6 +27,7 @@ class LocationTreeRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final expanded = expandedIds.contains(node.id);
     final hasChildren = node.children.isNotEmpty;
     final indent = (level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg).toDouble();
@@ -35,9 +37,12 @@ class LocationTreeRow extends ConsumerWidget {
       children: [
         Padding(
           padding: EdgeInsetsDirectional.only(start: indent),
-          child: HoomiCard(
-            style: HoomiCardStyle.outlined,
+          child: Container(
             padding: const EdgeInsets.all(HoomiSpacing.sm),
+            decoration: BoxDecoration(
+              color: colors.surfaceAlt,
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            ),
             child: Row(
               children: [
                 SizedBox(
@@ -50,6 +55,7 @@ class LocationTreeRow extends ConsumerWidget {
                             expanded
                                 ? Icons.expand_more
                                 : Icons.chevron_right,
+                            color: colors.inkSoft,
                           ),
                         )
                       : const SizedBox.shrink(),
@@ -58,7 +64,14 @@ class LocationTreeRow extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(node.name),
+                      Text(
+                        node.name,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: colors.ink,
+                        ),
+                      ),
                       if (node.description != null && node.description!.isNotEmpty) ...[
                         const SizedBox(height: HoomiSpacing.xs),
                         Text(
@@ -71,7 +84,11 @@ class LocationTreeRow extends ConsumerWidget {
                       const SizedBox(height: HoomiSpacing.xs),
                       Text(
                         '${node.recursiveItemCount} items',
-                        style: Theme.of(context).textTheme.bodySmall,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: colors.inkMuted,
+                        ),
                       ),
                     ],
                   ),
