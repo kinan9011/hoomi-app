@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: UI Redesign
 status: completed
-last_updated: "2026-05-19T18:08:00Z"
-last_activity: 2026-05-19 — Phase 39 plan 39-01 complete (SET-01 MoreMenuScreen restyle)
+last_updated: "2026-05-19T18:15:00Z"
+last_activity: 2026-05-19 — Phase 39 plan 39-05 complete (SET-05 SecurityTotpSection + SecurityWebAuthnSection card restyle)
 progress:
   total_phases: 8
   completed_phases: 6
   total_plans: 42
-  completed_plans: 34
-  percent: 76
+  completed_plans: 38
+  percent: 81
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-05-18)
 ## Current Position
 
 Phase: 39
-Plan: 39-01 through 39-05
-Status: Phase 39 planned — executing 5 plans (SET-01/02/03/04/05)
-Last activity: 2026-05-19 — Phase 39 planned; 5 plans created; all wave 1 (parallel)
+Plan: 39-05 (complete)
+Status: Phase 39 complete — all 5 plans done (SET-01/02/03/04/05)
+Last activity: 2026-05-19 — Phase 39 plan 39-05 complete; SecurityTotpSection + SecurityWebAuthnSection card restyled
 
 ```
-Progress: [█████████████████████████░░░░░░░] 6/8 phases complete
+Progress: [████████████████████████████░░░░] 7/8 phases complete
 ```
 
 ## Milestone v1.0 — SHIPPED
@@ -62,7 +62,7 @@ Progress: [███████████████████████
 | 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Complete ✅ 2026-05-19 |
 | 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Complete ✅ 2026-05-19 |
 | 38 | Organize & Workflows Restyling | ORG-01 – ORG-03, WORK-01 – WORK-03 | Complete ✅ 2026-05-19 |
-| 39 | Settings & Profile Restyling | SET-01 – SET-05 | In progress (1/5 plans done) |
+| 39 | Settings & Profile Restyling | SET-01 – SET-05 | Complete ✅ 2026-05-19 |
 | 40 | Sheets, Modals & Polish | MOD-01 – MOD-05 | Not started |
 
 ## Decisions
