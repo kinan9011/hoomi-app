@@ -127,7 +127,7 @@ Plans:
   2. Onboarding presents 3 steps with illustration placeholder, title, body, page indicator, Skip, and Next/Done; completing it never replays on subsequent launches
   3. An authenticated user with zero collections lands on a NoCollections screen with create-collection and join-collection CTAs — not an empty dashboard
   4. Tapping a location opens LocationDetail showing name, breadcrumb path, item count, child locations list, and floor plan link
-  5. Tapping a tag opens TagDetail showing tag name, color swatch, item count, and a paginated item list
+  5. Tapping a tag opens TagDetail showing tag name, color swatch, item count, and a paginated list of items with that tag
   6. Destructive actions throughout the app use ConfirmDeleteSheet (icon + title + description + destructive action callback) instead of ad-hoc AlertDialogs
 **Plans:** 7 plans
 Plans:
@@ -149,7 +149,13 @@ Plans:
   2. Register screen matches prototype field layout and HoomiMark header with v2 input field styling
   3. 2FA, Forgot Password, and Blocked screens each use AuthFormShell v2 shell with updated heading and input styling
   4. PaywallScreen tier cards display a rounded card, feature list, and per-tier CTA button matching prototype visual style
-**Plans:** TBD (created during plan-phase)
+**Plans:** 5 plans
+Plans:
+- [ ] 36-01-PLAN.md — HoomiMark widget + AuthFormShell v2 restyle
+- [ ] 36-02-PLAN.md — LoginScreen v2 FieldGroup inputs + OIDC grid
+- [ ] 36-03-PLAN.md — RegisterScreen + TwoFactor + ForgotPassword + Blocked v2 inputs
+- [ ] 36-04-PLAN.md — PaywallScreen TierCard HoomiColors migration + inline header
+- [ ] 36-05-PLAN.md — Phase integration check + human verification
 **UI hint**: yes
 
 ### Phase 37: Dashboard & Items Restyling
@@ -166,7 +172,13 @@ Plans:
   7. Item Edit form fields, label styles, section headers, and dividers match prototype styling
   8. Item Activity is a standalone screen reachable from Item Detail, showing a chronological timeline with avatar, action description, and timestamp
   9. Item Lending is a standalone screen reachable from Item Detail, showing active and history lending cards with borrower name, date range, and return action
-**Plans:** TBD (created during plan-phase)
+**Plans:** 5 plans
+Plans:
+- [ ] 37-01-PLAN.md — SectionHeader widget + dashboard bento grid + StatCard restyle (DASH-01, DASH-02, DASH-03)
+- [ ] 37-02-PLAN.md — Items list SliverAppBar + embedded search + ItemCard restyle (INV-01, INV-02)
+- [ ] 37-03-PLAN.md — Item detail hero + sections restyle + form fields + View Activity/Lending links (INV-03, INV-04)
+- [ ] 37-04-PLAN.md — ItemActivityScreen + ItemLendingScreen + GoRouter registration (INV-05, INV-06)
+- [ ] 37-05-PLAN.md — Full analyze sweep + human visual verification (all requirements)
 **UI hint**: yes
 
 ### Phase 38: Organize & Workflows Restyling
@@ -242,7 +254,7 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 | 34. Shell & Navigation | 0/? | Not started | - |
 | 35. New & Missing Screens | 0/? | Not started | - |
 | 36. Auth UI Restyling | 0/? | Not started | - |
-| 37. Dashboard & Items Restyling | 0/? | Not started | - |
+| 37. Dashboard & Items Restyling | 0/5 | Not started | - |
 | 38. Organize & Workflows Restyling | 0/? | Not started | - |
 | 39. Settings & Profile Restyling | 0/? | Not started | - |
 | 40. Sheets, Modals & Polish | 0/? | Not started | - |
@@ -267,4 +279,4 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-18 — Phase 33 Design System v2 complete (5/5 plans)*
+*Last updated: 2026-05-19 — Phase 37 Dashboard & Items Restyling planned (5 plans)*
