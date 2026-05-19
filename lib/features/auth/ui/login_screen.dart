@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -5,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/api/server_url.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
@@ -70,9 +72,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
+  InputDecoration _fieldDecoration(HoomiColors colors, {Widget? suffixIcon}) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: colors.hairlineSoft),
+    );
+    return InputDecoration(
+      filled: true,
+      fillColor: colors.surfaceAlt,
+      floatingLabelBehavior: FloatingLabelBehavior.never,
+      labelText: null,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      border: border,
+      enabledBorder: border,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.accent, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger, width: 1.5),
+      ),
+      suffixIcon: suffixIcon,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final authState = ref.watch(authControllerProvider);
     final serverConfig = ref.watch(serverConfigControllerProvider);
 
@@ -91,6 +123,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         authState.status == AuthStatus.failure &&
         authState.errorMessage == 'login';
 
+    final eyeButton = IconButton(
+      tooltip: _obscurePassword ? l10n.showPassword : l10n.hidePassword,
+      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+      icon: Icon(
+        _obscurePassword
+            ? Icons.visibility_off_outlined
+            : Icons.visibility_outlined,
+        color: colors.inkMuted,
+      ),
+    );
+
     return AuthFormShell(
       title: l10n.loginHeading,
       subtitle: l10n.loginBody,
@@ -103,34 +146,53 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               AuthErrorBanner(message: l10n.loginBackendError),
               const SizedBox(height: HoomiSpacing.md),
             ],
-            TextFormField(
-              controller: _serverController,
-              decoration: InputDecoration(
-                labelText: l10n.serverUrl,
-                helperText: l10n.serverUrlHelper,
-              ),
-              textInputAction: TextInputAction.next,
-              validator: (value) {
-                final result = validateServerUrl(value ?? '');
-                if (!result.isValid) {
-                  return l10n.invalidServerUrlError;
-                }
-                return null;
-              },
-              onChanged: (_) {
-                setState(() {
-                  _connectionState = _ConnectionState.idle;
-                });
-              },
+
+            // SERVER URL field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.serverUrl.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _serverController,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.ink,
+                  ),
+                  decoration: _fieldDecoration(colors),
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    final result = validateServerUrl(value ?? '');
+                    if (!result.isValid) {
+                      return l10n.invalidServerUrlError;
+                    }
+                    return null;
+                  },
+                  onChanged: (_) {
+                    setState(() {
+                      _connectionState = _ConnectionState.idle;
+                    });
+                  },
+                ),
+              ],
             ),
             if (showInsecureWarning) ...[
               const SizedBox(height: HoomiSpacing.sm),
               Text(
                 l10n.insecureHttpWarning,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: TextStyle(fontSize: 12, color: colors.inkSoft),
               ),
             ],
-            const SizedBox(height: HoomiSpacing.md),
+            const SizedBox(height: HoomiSpacing.sm),
             Wrap(
               spacing: HoomiSpacing.sm,
               runSpacing: HoomiSpacing.sm,
@@ -144,103 +206,221 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         : l10n.checkServerConnection,
                   ),
                 ),
-                if (_connectionLabel(l10n) case final label?)
+                if (_connectionState == _ConnectionState.connected)
+                  Chip(
+                    label: Text(
+                      l10n.connected,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: colors.success,
+                      ),
+                    ),
+                    backgroundColor: colors.success.withValues(alpha: 0.15),
+                    padding: EdgeInsets.zero,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  )
+                else if (_connectionLabel(l10n) case final label?)
                   Chip(label: Text(label)),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _emailController,
-              decoration: InputDecoration(labelText: l10n.email),
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              validator: (value) {
-                final trimmed = value?.trim() ?? '';
-                if (trimmed.isEmpty || !trimmed.contains('@')) {
-                  return l10n.email;
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _passwordController,
-              decoration: InputDecoration(
-                labelText: l10n.password,
-                suffixIcon: IconButton(
-                  tooltip: _obscurePassword
-                      ? l10n.showPassword
-                      : l10n.hidePassword,
-                  onPressed: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
-                  },
-                  icon: Icon(
-                    _obscurePassword
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined,
+            const SizedBox(height: 8),
+
+            // EMAIL ADDRESS field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.email.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
+                    color: colors.inkMuted,
                   ),
                 ),
-              ),
-              obscureText: _obscurePassword,
-              validator: (value) {
-                if ((value ?? '').isEmpty) {
-                  return l10n.password;
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _keepSignedIn,
-              onChanged: isSubmitting
-                  ? null
-                  : (value) {
-                      setState(() {
-                        _keepSignedIn = value ?? false;
-                      });
-                    },
-              title: Text(l10n.keepMeSignedIn),
-              controlAffinity: ListTileControlAffinity.leading,
-            ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                onPressed: widget.onResetPassword,
-                child: Text(l10n.resetPassword),
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            FilledButton(
-              onPressed: isSubmitting ? null : _submit,
-              child: Text(isSubmitting ? l10n.signingIn : l10n.signInToHoomi),
-            ),
-            const SizedBox(height: HoomiSpacing.md),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(child: Text(l10n.newToHoomi)),
-                TextButton(
-                  onPressed: isSubmitting ? null : widget.onCreateAccount,
-                  child: Text(l10n.createAccount),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _emailController,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.ink,
+                  ),
+                  decoration: _fieldDecoration(colors),
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  validator: (value) {
+                    final trimmed = value?.trim() ?? '';
+                    if (trimmed.isEmpty || !trimmed.contains('@')) {
+                      return l10n.email;
+                    }
+                    return null;
+                  },
                 ),
               ],
             ),
+            const SizedBox(height: 8),
+
+            // PASSWORD field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.password.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
+                    color: colors.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _passwordController,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.ink,
+                  ),
+                  decoration: _fieldDecoration(colors, suffixIcon: eyeButton),
+                  obscureText: _obscurePassword,
+                  validator: (value) {
+                    if ((value ?? '').isEmpty) {
+                      return l10n.password;
+                    }
+                    return null;
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+
+            // Remember me + Forgot? row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Checkbox(
+                      value: _keepSignedIn,
+                      onChanged: isSubmitting
+                          ? null
+                          : (v) => setState(() => _keepSignedIn = v ?? false),
+                      fillColor: WidgetStateProperty.resolveWith(
+                        (states) => states.contains(WidgetState.selected)
+                            ? colors.accent
+                            : null,
+                      ),
+                    ),
+                    Text(
+                      l10n.keepMeSignedIn,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: colors.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+                TextButton(
+                  onPressed: widget.onResetPassword,
+                  child: Text(
+                    'Forgot?',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: colors.accent,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // Sign In CTA
+            SizedBox(
+              width: double.infinity,
+              height: 44,
+              child: FilledButton(
+                onPressed: isSubmitting ? null : _submit,
+                child: Text(
+                  isSubmitting ? l10n.signingIn : l10n.signInToHoomi,
+                ),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+
+            // Footer
+            Center(
+              child: RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: colors.inkSoft,
+                  ),
+                  children: [
+                    TextSpan(text: '${l10n.newToHoomi} '),
+                    TextSpan(
+                      text: l10n.createAccount,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: colors.accent,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = isSubmitting ? null : widget.onCreateAccount,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // OIDC grid
             if (_oidcProviders.isNotEmpty) ...[
               const SizedBox(height: HoomiSpacing.md),
               _OrContinueWithDivider(label: l10n.orContinueWith),
-              const SizedBox(height: HoomiSpacing.sm),
-              ..._oidcProviders.map(
-                (p) => Padding(
-                  padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-                  child: OutlinedButton(
-                    onPressed: isSubmitting ? null : () => _launchOidc(p.redirectUrl),
-                    child: Text(p.name),
-                  ),
+              const SizedBox(height: 16),
+              if (_oidcProviders.length == 2)
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: isSubmitting
+                            ? null
+                            : () => _launchOidc(_oidcProviders[0].redirectUrl),
+                        child: Text(_oidcProviders[0].name),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: isSubmitting
+                            ? null
+                            : () => _launchOidc(_oidcProviders[1].redirectUrl),
+                        child: Text(_oidcProviders[1].name),
+                      ),
+                    ),
+                  ],
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _oidcProviders
+                      .map(
+                        (p) => FractionallySizedBox(
+                          widthFactor: 0.48,
+                          child: OutlinedButton(
+                            onPressed: isSubmitting
+                                ? null
+                                : () => _launchOidc(p.redirectUrl),
+                            child: Text(p.name),
+                          ),
+                        ),
+                      )
+                      .toList(),
                 ),
-              ),
             ],
           ],
         ),
