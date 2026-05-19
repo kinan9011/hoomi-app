@@ -18,6 +18,8 @@ import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
 import '../../features/analytics/ui/analytics_screen.dart';
 import '../../features/auth/auth_controller.dart';
+import '../../features/onboarding/data/onboarding_notifier.dart';
+import '../../features/onboarding/ui/splash_screen.dart';
 import '../../features/auth/ui/blocked_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/login_screen.dart';
@@ -55,7 +57,6 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/settings/ui/trash_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
-import '../widgets/loading_view.dart';
 import 'adaptive_shell.dart';
 import 'navigation_destinations.dart';
 
@@ -64,6 +65,9 @@ final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
 final goRouterProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefreshNotifier();
   ref.listen<AuthState>(authControllerProvider, (previous, next) {
+    refresh.notify();
+  });
+  ref.listen<OnboardingState>(firstRunProvider, (prev, next) {
     refresh.notify();
   });
   ref.onDispose(refresh.dispose);
@@ -109,6 +113,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
 
       if (auth.status == AuthStatus.unauthenticated ||
           auth.status == AuthStatus.failure) {
+        // First-run check: redirect to /onboarding only after prefs have loaded.
+        final onboardingState = ref.read(firstRunProvider);
+        if (!onboardingState.isLoading && onboardingState.isFirstRun) {
+          if (currentLocation == AppRoutes.onboarding) return null; // already there
+          return AppRoutes.onboarding;
+        }
+
         if (currentLocation == AppRoutes.loading && redirectTarget != null) {
           final from = Uri.encodeComponent(redirectTarget);
           return '${AppRoutes.login}?from=$from';
@@ -131,15 +142,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.loading,
-        builder: (context, state) {
-          final l10n = AppLocalizations.of(context)!;
-          return Scaffold(
-            body: LoadingView(
-              message: l10n.sessionLoading,
-              semanticsLabel: l10n.sessionLoading,
-            ),
-          );
-        },
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: AppRoutes.login,
