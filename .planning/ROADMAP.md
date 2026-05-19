@@ -72,7 +72,7 @@
 - [ ] **Phase 34: Shell & Navigation** — More menu screen, raised-FAB scan tab, Home rename, bgRaised bottom bar, Appearance screen
 - [ ] **Phase 35: New & Missing Screens** — Splash, Onboarding (3-step), NoCollections, LocationDetail, TagDetail, ConfirmDeleteSheet
 - [ ] **Phase 36: Auth UI Restyling** — AuthFormShell v2, Login, Register, 2FA/ForgotPassword/Blocked, PaywallScreen
-- [ ] **Phase 37: Dashboard & Items Restyling** — Bento-grid dashboard, Items list/card/detail/edit, Activity and Lending standalone screens
+- [x] **Phase 37: Dashboard & Items Restyling** — Bento-grid dashboard, Items list/card/detail/edit, Activity and Lending standalone screens — completed 2026-05-19
 - [ ] **Phase 38: Organize & Workflows Restyling** — Locations tree, Templates grid, Calendar, Maintenance, Reports
 - [ ] **Phase 39: Settings & Profile Restyling** — More menu tiles, Home Settings hub, People & Roles tabs, Profile, Security
 - [ ] **Phase 40: Sheets, Modals & Polish** — Scanner overlay, Quick-create sheet, Lend/Invite sheets, Notifications, Global search
@@ -251,10 +251,10 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 33. Design System v2 | 5/5 | Complete | 2026-05-18 |
-| 34. Shell & Navigation | 0/? | Not started | - |
-| 35. New & Missing Screens | 0/? | Not started | - |
-| 36. Auth UI Restyling | 0/? | Not started | - |
-| 37. Dashboard & Items Restyling | 0/5 | Not started | - |
+| 34. Shell & Navigation | ?/? | Code complete, UAT pending | - |
+| 35. New & Missing Screens | 7/7 | Complete | 2026-05-19 |
+| 36. Auth UI Restyling | 5/5 | Complete | 2026-05-19 |
+| 37. Dashboard & Items Restyling | 5/5 | Complete | 2026-05-19 |
 | 38. Organize & Workflows Restyling | 0/? | Not started | - |
 | 39. Settings & Profile Restyling | 0/? | Not started | - |
 | 40. Sheets, Modals & Polish | 0/? | Not started | - |
@@ -279,4 +279,4 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-19 — Phase 37 Dashboard & Items Restyling planned (5 plans)*
+*Last updated: 2026-05-19 — Phase 37 complete; advancing to Phase 38 Organize & Workflows Restyling*
