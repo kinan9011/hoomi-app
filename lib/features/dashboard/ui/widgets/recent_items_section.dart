@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_controller.dart';
 import '../../models/dashboard_models.dart';
@@ -15,11 +16,13 @@ class RecentItemsSection extends StatelessWidget {
     required this.section,
     required this.onRetry,
     this.onOpenItem,
+    this.onSeeAll,
   });
 
   final DashboardSection<List<RecentDashboardItem>> section;
   final VoidCallback onRetry;
   final ValueChanged<String>? onOpenItem;
+  final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +32,11 @@ class RecentItemsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.dashboardRecentItems,
-            style: Theme.of(context).textTheme.titleLarge,
+          SectionHeader(
+            label: 'Recent Items',
+            actionLabel: onSeeAll != null ? 'See All' : null,
+            onAction: onSeeAll,
           ),
-          const SizedBox(height: HoomiSpacing.md),
           if (section.status == DashboardSectionStatus.empty)
             EmptyStateView(
               icon: Icons.inventory_2_outlined,

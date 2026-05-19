@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/theme/breakpoints.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../settings/data/appearance_notifier.dart';
 import '../../data/dashboard_controller.dart';
 import 'dashboard_inline_error.dart';
 import 'stat_card.dart';
 
-class DashboardStatsGrid extends StatelessWidget {
+class DashboardStatsGrid extends ConsumerWidget {
   const DashboardStatsGrid({
     super.key,
     required this.statsSection,
@@ -21,84 +22,80 @@ class DashboardStatsGrid extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final density = ref.watch(appearanceNotifierProvider).density;
     final stats = statsSection.data;
+    final isLoading = statsSection.isLoading && !statsSection.hasData;
+
+    String? totalItems = isLoading
+        ? null
+        : NumberFormat.decimalPattern(locale).format(stats?.totalItems ?? 0);
+    String? totalValue = isLoading
+        ? null
+        : NumberFormat.compactCurrency(
+            locale: locale,
+            symbol: '\$',
+            decimalDigits: 0,
+          ).format(stats?.totalItemPrice ?? 0);
+    String? totalLocations = isLoading
+        ? null
+        : NumberFormat.decimalPattern(locale).format(stats?.totalLocations ?? 0);
+    String? maintenanceDue = isLoading
+        ? null
+        : NumberFormat.decimalPattern(locale).format(maintenanceCount);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.dashboardInventorySnapshot,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
         if (statsSection.isFailure) ...[
-          const SizedBox(height: HoomiSpacing.md),
           DashboardInlineError(
             message: l10n.dashboardStatsError,
             retryLabel: l10n.dashboardStatsRetry,
             onRetry: onRetry,
           ),
+          SizedBox(height: density.gap),
         ],
-        if (stats != null) ...[
-          const SizedBox(height: HoomiSpacing.md),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final columns = switch (constraints.breakpoint) {
-                LayoutBreakpoint.compact => 1,
-                LayoutBreakpoint.medium => 2,
-                LayoutBreakpoint.expanded => 3,
-              };
-
-              final cards = [
-                StatCard(
-                  icon: Icons.inventory_2_outlined,
-                  label: l10n.dashboardTotalItems,
-                  value: NumberFormat.decimalPattern(
-                    locale,
-                  ).format(stats.totalItems),
-                ),
-                StatCard(
-                  icon: Icons.shield_outlined,
-                  label: l10n.dashboardTotalValue,
-                  value: NumberFormat.compactCurrency(
-                    locale: locale,
-                    symbol: '\$',
-                    decimalDigits: 0,
-                  ).format(stats.totalItemPrice),
-                ),
-                StatCard(
-                  icon: Icons.place_outlined,
-                  label: l10n.dashboardLocations,
-                  value: NumberFormat.decimalPattern(
-                    locale,
-                  ).format(stats.totalLocations),
-                ),
-                StatCard(
-                  icon: Icons.event_note_outlined,
-                  label: l10n.dashboardMaintenanceDue,
-                  value: NumberFormat.decimalPattern(
-                    locale,
-                  ).format(maintenanceCount),
-                ),
-              ];
-
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: cards.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: columns,
-                  crossAxisSpacing: HoomiSpacing.md,
-                  mainAxisSpacing: HoomiSpacing.md,
-                  mainAxisExtent: columns == 1 ? 136 : 152,
-                ),
-                itemBuilder: (context, index) => cards[index],
-              );
-            },
-          ),
-        ],
+        Row(
+          children: [
+            Expanded(
+              child: StatCard(
+                icon: Icons.inventory_2_outlined,
+                label: l10n.dashboardTotalItems,
+                value: totalItems,
+              ),
+            ),
+            SizedBox(width: density.gap),
+            Expanded(
+              child: StatCard(
+                icon: Icons.shield_outlined,
+                label: l10n.dashboardTotalValue,
+                value: totalValue,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: density.gap),
+        Row(
+          children: [
+            Expanded(
+              child: StatCard(
+                icon: Icons.place_outlined,
+                label: l10n.dashboardLocations,
+                value: totalLocations,
+              ),
+            ),
+            SizedBox(width: density.gap),
+            Expanded(
+              child: StatCard(
+                icon: Icons.event_note_outlined,
+                label: l10n.dashboardMaintenanceDue,
+                value: maintenanceDue,
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

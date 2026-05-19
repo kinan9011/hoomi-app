@@ -4,16 +4,20 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../settings/controllers/collection_controller.dart';
+import '../../settings/data/appearance_notifier.dart';
 import '../data/dashboard_controller.dart';
 import 'no_collections_screen.dart';
 import 'widgets/dashboard_header.dart';
 import 'widgets/dashboard_stats_grid.dart';
+import 'widgets/gated_stats_section.dart';
 import 'widgets/home_pulse_card.dart';
 import 'widgets/maintenance_alerts_section.dart';
 import 'widgets/recent_items_section.dart';
@@ -30,6 +34,8 @@ class DashboardScreen extends ConsumerWidget {
     final controller = ref.read(dashboardControllerProvider.notifier);
     // SCR-03: NoCollections guard — watch before any conditional returns (Riverpod rule).
     final collectionState = ref.watch(collectionControllerProvider);
+    final density = ref.watch(appearanceNotifierProvider).density;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final firstName = _firstName(authState.user?.name);
 
     // SCR-03: Show spinner while collection membership is being checked (D-09).
@@ -80,33 +86,35 @@ class DashboardScreen extends ConsumerWidget {
                 LayoutBreakpoint.expanded => HoomiSpacing.xl,
               };
 
-              return SingleChildScrollView(
+              return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPadding,
-                  HoomiSpacing.lg,
-                  horizontalPadding,
-                  HoomiSpacing.xl,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: breakpoint == LayoutBreakpoint.expanded
-                          ? 1120
-                          : double.infinity,
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    backgroundColor: colors.bgRaised,
+                    title: Text(
+                      'Home',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                        color: colors.ink,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPadding,
+                      HoomiSpacing.lg,
+                      horizontalPadding,
+                      HoomiSpacing.xl,
+                    ),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate([
                         if (state.isRefreshing) ...[
                           const LinearProgressIndicator(),
                           const SizedBox(height: HoomiSpacing.md),
                         ],
-                        DashboardHeader(
-                          firstName: firstName,
-                          onRefresh: controller.refresh,
-                          isRefreshing: state.isRefreshing,
-                        ),
+                        DashboardHeader(firstName: firstName),
                         const SizedBox(height: HoomiSpacing.lg),
                         HomePulseCard(
                           stats: state.stats.data,
@@ -114,28 +122,33 @@ class DashboardScreen extends ConsumerWidget {
                               state.maintenanceAlerts.data?.length ?? 0,
                         ),
                         const SizedBox(height: HoomiSpacing.lg),
+                        const SectionHeader(label: 'Inventory Snapshot'),
+                        const SizedBox(height: HoomiSpacing.sm),
                         DashboardStatsGrid(
                           statsSection: state.stats,
                           maintenanceCount:
                               state.maintenanceAlerts.data?.length ?? 0,
                           onRetry: controller.reloadStats,
                         ),
+                        SizedBox(height: density.gap),
+                        const GatedStatsSection(),
                         const SizedBox(height: HoomiSpacing.lg),
                         RecentItemsSection(
                           section: state.recentItems,
                           onRetry: controller.reloadRecentItems,
                           onOpenItem: (itemId) =>
                               context.go(AppRoutes.itemDetail(itemId)),
+                          onSeeAll: () => context.go(AppRoutes.items),
                         ),
                         const SizedBox(height: HoomiSpacing.lg),
                         MaintenanceAlertsSection(
                           section: state.maintenanceAlerts,
                           onRetry: controller.reloadMaintenanceAlerts,
                         ),
-                      ],
+                      ]),
                     ),
                   ),
-                ),
+                ],
               );
             },
           ),

@@ -7,13 +7,9 @@ class DashboardHeader extends StatelessWidget {
   const DashboardHeader({
     super.key,
     this.firstName,
-    required this.onRefresh,
-    required this.isRefreshing,
   });
 
   final String? firstName;
-  final Future<void> Function() onRefresh;
-  final bool isRefreshing;
 
   @override
   Widget build(BuildContext context) {
@@ -23,37 +19,23 @@ class DashboardHeader extends StatelessWidget {
         ? l10n.dashboardGreetingWithoutUser
         : l10n.dashboardGreetingWithUser(firstName!);
 
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.dashboardWelcomeBack,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(greeting, style: theme.textTheme.headlineMedium),
-              const SizedBox(height: HoomiSpacing.xs),
-              Text(
-                l10n.dashboardHomeInventory,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
+        Text(
+          l10n.dashboardWelcomeBack,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        IconButton(
-          tooltip: isRefreshing
-              ? l10n.dashboardRefreshing
-              : l10n.dashboardRefresh,
-          onPressed: isRefreshing ? null : onRefresh,
-          icon: const Icon(Icons.refresh),
+        const SizedBox(height: HoomiSpacing.xs),
+        Text(greeting, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: HoomiSpacing.xs),
+        Text(
+          l10n.dashboardHomeInventory,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );

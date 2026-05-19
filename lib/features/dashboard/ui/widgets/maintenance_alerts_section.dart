@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/dashboard_controller.dart';
 import '../../models/dashboard_models.dart';
@@ -28,11 +29,7 @@ class MaintenanceAlertsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.dashboardMaintenanceDue,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
+          const SectionHeader(label: 'Maintenance Alerts'),
           if (section.status == DashboardSectionStatus.empty)
             EmptyStateView(
               icon: Icons.event_available_outlined,
