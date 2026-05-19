@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_typography.dart';
 import '../../auth/auth_controller.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -17,57 +19,66 @@ class MoreMenuScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final typography = Theme.of(context).extension<HoomiTypography>()!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.more)),
+      appBar: AppBar(title: Text(l10n.more, style: typography.displayTitle)),
       body: ListView(
         children: [
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.person_outline,
             l10n.profile,
             () => context.push(AppRoutes.profile),
           ),
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.palette_outlined,
             l10n.appearance,
             () => context.push(AppRoutes.appearance),
           ),
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.home_work_outlined,
             l10n.homeSettings,
             () => context.push(AppRoutes.settingsCollection),
           ),
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.group_outlined,
             l10n.peopleAndRoles,
             () => context.push(AppRoutes.settingsMembers),
           ),
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.shield_outlined,
             l10n.securityTitle,
             () => context.push(AppRoutes.profileSecurity),
           ),
           _tile(
             context,
-            hoomiColors,
+            colors,
             Icons.info_outline,
             l10n.aboutTitle,
             () => context.push(AppRoutes.settingsAbout),
           ),
           ListTile(
-            leading: Icon(Icons.logout, color: hoomiColors.danger),
-            title: Text(l10n.signOut),
+            leading: Icon(Icons.logout, color: colors.danger),
+            title: Text(
+              l10n.signOut,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                height: 1.50,
+                color: colors.danger,
+              ),
+            ),
             onTap: () => ref.read(authControllerProvider.notifier).logout(),
           ),
         ],
@@ -77,15 +88,23 @@ class MoreMenuScreen extends ConsumerWidget {
 
   ListTile _tile(
     BuildContext context,
-    HoomiColors hoomiColors,
+    HoomiColors colors,
     IconData icon,
     String label,
     VoidCallback onTap,
   ) {
     return ListTile(
-      leading: Icon(icon, color: hoomiColors.inkSoft),
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: colors.accentSoft,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        ),
+        child: Icon(icon, color: colors.accent, size: 20),
+      ),
       title: Text(label),
-      trailing: Icon(Icons.chevron_right, color: hoomiColors.inkMuted),
+      trailing: Icon(Icons.chevron_right, color: colors.inkSoft, size: 20),
       onTap: onTap,
     );
   }
