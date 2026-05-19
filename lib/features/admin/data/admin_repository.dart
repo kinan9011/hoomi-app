@@ -21,7 +21,7 @@ class AdminRepository {
     String query = '',
   }) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<dynamic>(
         '/api/v1/admin/users',
         queryParameters: {
           'page': page,
@@ -30,7 +30,12 @@ class AdminRepository {
         },
       ),
     );
-    return PaginatedUsers.fromJson(r.data ?? {});
+    final data = r.data;
+    if (data is List) {
+      final items = data.whereType<Map<String, dynamic>>().map(AdminUser.fromJson).toList();
+      return PaginatedUsers(items: items, total: items.length, page: 1, pageSize: items.length);
+    }
+    return PaginatedUsers.fromJson(data ?? {});
   }
 
   /// Blocks a user via PUT /api/v1/admin/users/{id}/block (204 No Content).
@@ -244,12 +249,12 @@ class AdminRepository {
     return LandingPageContent.fromJson(r.data ?? {});
   }
 
-  /// Saves landing page HTML via PUT /api/v1/admin/landing-page.
+  /// Saves landing page content via PUT /api/v1/admin/landing-page.
   Future<void> saveLandingPage(String content) async {
     await _guard(
       () => _dio.put<void>(
         '/api/v1/admin/landing-page',
-        data: {'content': content},
+        data: {'mode': 'code', 'customHtml': content},
       ),
     );
   }
@@ -417,7 +422,7 @@ class AdminRepository {
     );
     final data = r.data;
     final items =
-        data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+        data is List ? data : (data as Map<String, dynamic>)['modules'] as List? ?? [];
     return items.cast<Map<String, dynamic>>().map(AppModule.fromJson).toList();
   }
 

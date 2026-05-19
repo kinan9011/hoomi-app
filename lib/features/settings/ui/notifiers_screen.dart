@@ -102,51 +102,128 @@ class NotifiersScreen extends ConsumerWidget {
     GroupNotifier? existing,
   }) {
     final l10n = AppLocalizations.of(context)!;
+
+    // Detect existing type from URL scheme.
+    final existingIsTelegram = existing?.url.startsWith('telegram://') ?? false;
+
+    // Parse existing Telegram URL: telegram://TOKEN@telegram/?chats=CHAT_ID
+    String existingToken = '';
+    String existingChatId = '';
+    if (existingIsTelegram && existing != null) {
+      final uri = Uri.tryParse(existing.url);
+      existingToken = uri?.userInfo ?? '';
+      existingChatId = uri?.queryParameters['chats'] ?? '';
+    }
+
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
-    final urlCtrl = TextEditingController(text: existing?.url ?? '');
+    final urlCtrl = TextEditingController(
+      text: existingIsTelegram ? '' : (existing?.url ?? ''),
+    );
+    final tokenCtrl = TextEditingController(text: existingToken);
+    final chatIdCtrl = TextEditingController(text: existingChatId);
     bool isActive = existing?.isActive ?? true;
+    bool isTelegram = existingIsTelegram;
 
     showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setStateLocal) {
-          // Listen for text changes to rebuild Consumer for submit-disabled state.
           nameCtrl.addListener(() => setStateLocal(() {}));
           urlCtrl.addListener(() => setStateLocal(() {}));
+          tokenCtrl.addListener(() => setStateLocal(() {}));
+          chatIdCtrl.addListener(() => setStateLocal(() {}));
+
+          final isEmpty = nameCtrl.text.trim().isEmpty ||
+              (isTelegram
+                  ? tokenCtrl.text.trim().isEmpty || chatIdCtrl.text.trim().isEmpty
+                  : urlCtrl.text.trim().isEmpty);
+
+          String buildUrl() {
+            if (isTelegram) {
+              final token = tokenCtrl.text.trim();
+              final chatId = chatIdCtrl.text.trim();
+              return 'telegram://$token@telegram/?chats=$chatId';
+            }
+            return urlCtrl.text.trim();
+          }
 
           return AlertDialog(
             title: Text(existing == null ? l10n.notifierCreateTitle : l10n.notifierEditTitle),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: nameCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.notifierName,
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: nameCtrl,
+                    decoration: InputDecoration(labelText: l10n.notifierName),
                   ),
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                TextField(
-                  controller: urlCtrl,
-                  decoration: InputDecoration(
-                    labelText: l10n.notifierUrl,
-                    helperText: l10n.notifierUrlHint,
-                    helperMaxLines: 2,
+                  const SizedBox(height: HoomiSpacing.sm),
+                  // Type selector
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SegmentedButton<bool>(
+                          segments: const [
+                            ButtonSegment(
+                              value: false,
+                              label: Text('Webhook'),
+                              icon: Icon(Icons.webhook_outlined),
+                            ),
+                            ButtonSegment(
+                              value: true,
+                              label: Text('Telegram'),
+                              icon: Icon(Icons.telegram),
+                            ),
+                          ],
+                          selected: {isTelegram},
+                          onSelectionChanged: (s) =>
+                              setStateLocal(() => isTelegram = s.first),
+                        ),
+                      ),
+                    ],
                   ),
-                  keyboardType: TextInputType.url,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(l10n.notifierIsActive),
-                    Switch(
-                      value: isActive,
-                      onChanged: (v) => setStateLocal(() => isActive = v),
+                  const SizedBox(height: HoomiSpacing.sm),
+                  if (!isTelegram)
+                    TextField(
+                      controller: urlCtrl,
+                      decoration: InputDecoration(
+                        labelText: l10n.notifierUrl,
+                        helperText: l10n.notifierUrlHint,
+                        helperMaxLines: 2,
+                      ),
+                      keyboardType: TextInputType.url,
+                    )
+                  else ...[
+                    TextField(
+                      controller: tokenCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Bot Token',
+                        helperText: 'From @BotFather',
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextField(
+                      controller: chatIdCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Chat ID',
+                        helperText: 'User, group, or @channel',
+                      ),
+                      keyboardType: TextInputType.number,
                     ),
                   ],
-                ),
-              ],
+                  const SizedBox(height: HoomiSpacing.sm),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(l10n.notifierIsActive),
+                      Switch(
+                        value: isActive,
+                        onChanged: (v) => setStateLocal(() => isActive = v),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
             actions: [
               TextButton(
@@ -157,18 +234,17 @@ class NotifiersScreen extends ConsumerWidget {
                 builder: (context, ref, _) {
                   final isSubmitting =
                       ref.watch(notifiersControllerProvider).isSubmitting;
-                  final isEmpty = nameCtrl.text.trim().isEmpty ||
-                      urlCtrl.text.trim().isEmpty;
                   return FilledButton(
                     onPressed: isSubmitting || isEmpty
                         ? null
                         : () async {
+                            final url = buildUrl();
                             if (existing == null) {
                               await ref
                                   .read(notifiersControllerProvider.notifier)
                                   .createNotifier(
                                     nameCtrl.text.trim(),
-                                    urlCtrl.text.trim(),
+                                    url,
                                     isActive,
                                   );
                             } else {
@@ -177,7 +253,7 @@ class NotifiersScreen extends ConsumerWidget {
                                   .updateNotifier(
                                     existing.id,
                                     name: nameCtrl.text.trim(),
-                                    url: urlCtrl.text.trim(),
+                                    url: url,
                                     isActive: isActive,
                                   );
                             }
@@ -205,6 +281,8 @@ class NotifiersScreen extends ConsumerWidget {
     ).then((_) {
       nameCtrl.dispose();
       urlCtrl.dispose();
+      tokenCtrl.dispose();
+      chatIdCtrl.dispose();
     });
   }
 }

@@ -201,12 +201,18 @@ class AdminShell extends ConsumerWidget {
       LayoutBreakpoint.compact => Scaffold(
         appBar: AppBar(
           title: Text(l10n.adminPanelTitle),
-          leading: Builder(
-            builder: (ctx) => IconButton(
-              icon: const Icon(Icons.menu),
-              onPressed: () => Scaffold.of(ctx).openDrawer(),
-            ),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppRoutes.dashboard),
           ),
+          actions: [
+            Builder(
+              builder: (ctx) => IconButton(
+                icon: const Icon(Icons.menu),
+                onPressed: () => Scaffold.of(ctx).openDrawer(),
+              ),
+            ),
+          ],
         ),
         drawer: Drawer(
           child: SafeArea(child: ListView(children: drawerItems)),
@@ -214,7 +220,13 @@ class AdminShell extends ConsumerWidget {
         body: child,
       ),
       _ => Scaffold(
-        appBar: AppBar(title: Text(l10n.adminPanelTitle)),
+        appBar: AppBar(
+          title: Text(l10n.adminPanelTitle),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppRoutes.dashboard),
+          ),
+        ),
         body: Row(
           children: [
             NavigationRail(

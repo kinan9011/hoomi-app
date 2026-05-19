@@ -26,12 +26,18 @@ class NotifierListTile extends ConsumerWidget {
     final isTesting = state.testingId == notifier.id;
     final isDeleting = state.deletingId == notifier.id;
 
-    final urlPreview = notifier.url.length > 30
-        ? '${notifier.url.substring(0, 30)}...'
-        : notifier.url;
+    final isTelegram = notifier.url.startsWith('telegram://');
+    final urlPreview = isTelegram
+        ? 'Telegram Bot'
+        : (notifier.url.length > 30
+            ? '${notifier.url.substring(0, 30)}...'
+            : notifier.url);
 
     return ListTile(
-      leading: Icon(Icons.webhook_outlined, color: colorScheme.secondary),
+      leading: Icon(
+        isTelegram ? Icons.telegram : Icons.webhook_outlined,
+        color: colorScheme.secondary,
+      ),
       title: Text(notifier.name, style: theme.textTheme.bodyMedium),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

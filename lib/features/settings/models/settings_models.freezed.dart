@@ -320,7 +320,7 @@ class _$GroupInfoImpl implements _GroupInfo {
     required this.id,
     required this.name,
     required this.currency,
-    required this.warrantyAlertDays,
+    this.warrantyAlertDays = 0,
   });
 
   factory _$GroupInfoImpl.fromJson(Map<String, dynamic> json) =>
@@ -333,6 +333,7 @@ class _$GroupInfoImpl implements _GroupInfo {
   @override
   final String currency;
   @override
+  @JsonKey()
   final int warrantyAlertDays;
 
   @override
@@ -377,7 +378,7 @@ abstract class _GroupInfo implements GroupInfo {
     required final String id,
     required final String name,
     required final String currency,
-    required final int warrantyAlertDays,
+    final int warrantyAlertDays,
   }) = _$GroupInfoImpl;
 
   factory _GroupInfo.fromJson(Map<String, dynamic> json) =

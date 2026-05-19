@@ -8,22 +8,22 @@ part of 'admin_models.dart';
 
 _$AdminUserImpl _$$AdminUserImplFromJson(Map<String, dynamic> json) =>
     _$AdminUserImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      email: json['email'] as String,
+      id: json['userId'] as String,
+      name: json['userName'] as String,
+      email: json['userEmail'] as String,
       isBlocked: json['isBlocked'] as bool,
       isSuperuser: json['isSuperuser'] as bool,
-      role: json['role'] as String,
+      role: json['roleName'] as String,
     );
 
 Map<String, dynamic> _$$AdminUserImplToJson(_$AdminUserImpl instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'email': instance.email,
+      'userId': instance.id,
+      'userName': instance.name,
+      'userEmail': instance.email,
       'isBlocked': instance.isBlocked,
       'isSuperuser': instance.isSuperuser,
-      'role': instance.role,
+      'roleName': instance.role,
     };
 
 _$PaginatedUsersImpl _$$PaginatedUsersImplFromJson(Map<String, dynamic> json) =>
@@ -165,8 +165,10 @@ _$AdminCollectionImpl _$$AdminCollectionImplFromJson(
 ) => _$AdminCollectionImpl(
   id: json['id'] as String,
   name: json['name'] as String,
-  ownerEmail: json['ownerEmail'] as String,
-  itemCount: (json['itemCount'] as num).toInt(),
+  owners:
+      (json['owners'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
+  memberCount: (json['memberCount'] as num?)?.toInt() ?? 0,
   createdAt: DateTime.parse(json['createdAt'] as String),
 );
 
@@ -175,8 +177,8 @@ Map<String, dynamic> _$$AdminCollectionImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'ownerEmail': instance.ownerEmail,
-  'itemCount': instance.itemCount,
+  'owners': instance.owners,
+  'memberCount': instance.memberCount,
   'createdAt': instance.createdAt.toIso8601String(),
 };
 
@@ -184,8 +186,8 @@ _$BrandingSettingsImpl _$$BrandingSettingsImplFromJson(
   Map<String, dynamic> json,
 ) => _$BrandingSettingsImpl(
   appName: json['appName'] as String,
-  supportUrl: json['supportUrl'] as String,
-  privacyUrl: json['privacyUrl'] as String,
+  supportUrl: json['supportUrl'] as String? ?? '',
+  privacyUrl: json['privacyUrl'] as String? ?? '',
   logoUrl: json['logoUrl'] as String?,
 );
 
@@ -214,11 +216,17 @@ Map<String, dynamic> _$$BrandingInputImplToJson(_$BrandingInputImpl instance) =>
 
 _$LandingPageContentImpl _$$LandingPageContentImplFromJson(
   Map<String, dynamic> json,
-) => _$LandingPageContentImpl(content: json['content'] as String);
+) => _$LandingPageContentImpl(
+  mode: json['mode'] as String? ?? 'visual',
+  customHtml: json['customHtml'] as String? ?? '',
+);
 
 Map<String, dynamic> _$$LandingPageContentImplToJson(
   _$LandingPageContentImpl instance,
-) => <String, dynamic>{'content': instance.content};
+) => <String, dynamic>{
+  'mode': instance.mode,
+  'customHtml': instance.customHtml,
+};
 
 _$AuthProviderImpl _$$AuthProviderImplFromJson(Map<String, dynamic> json) =>
     _$AuthProviderImpl(

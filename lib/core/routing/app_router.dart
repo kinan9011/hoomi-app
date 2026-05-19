@@ -125,6 +125,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           return AppRoutes.onboarding;
         }
 
+        // Onboarding just completed — send to login.
+        if (currentLocation == AppRoutes.onboarding) {
+          return AppRoutes.login;
+        }
+
         if (currentLocation == AppRoutes.loading && redirectTarget != null) {
           final from = Uri.encodeComponent(redirectTarget);
           return '${AppRoutes.login}?from=$from';

@@ -19,12 +19,16 @@ class TemplatesRepository {
     int pageSize = 25,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<List<dynamic>>(
         '/api/v1/templates',
-        queryParameters: {'page': page, 'pageSize': pageSize},
       ),
     );
-    return TemplatesPage.fromJson(response.data ?? const {});
+    final list = response.data ?? const [];
+    final items = list
+        .whereType<Map<String, dynamic>>()
+        .map(ItemTemplateSummary.fromJson)
+        .toList();
+    return TemplatesPage(items: items, total: items.length, page: 1, pageSize: items.length);
   }
 
   Future<ItemTemplateOut> createTemplate(TemplateCreateBody body) async {

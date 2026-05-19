@@ -21,9 +21,10 @@ class InvitationListTile extends ConsumerWidget {
     final notifier = ref.read(invitesControllerProvider.notifier);
     final isDeleting = state.deletingId == invitation.id;
 
-    final tokenLength = invitation.token.length;
-    final tokenPreview =
-        '${invitation.token.substring(0, tokenLength > 8 ? 8 : tokenLength)}...';
+    final hasToken = invitation.token.isNotEmpty;
+    final tokenPreview = hasToken
+        ? '${invitation.token.substring(0, invitation.token.length > 8 ? 8 : invitation.token.length)}...'
+        : 'Invitation link';
 
     return ListTile(
       leading: Icon(Icons.link, color: colorScheme.secondary),
@@ -32,12 +33,13 @@ class InvitationListTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            'Created ${DateFormat('MMM d, yyyy').format(invitation.createdAt)}',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+          if (hasToken)
+            Text(
+              'Created ${DateFormat('MMM d, yyyy').format(invitation.createdAt)}',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
           if (invitation.expiresAt != null)
             _buildExpiryText(theme, colorScheme, invitation.expiresAt!),
         ],
@@ -88,6 +90,7 @@ class InvitationListTile extends ConsumerWidget {
   }
 
   Future<void> _copyLink(BuildContext context, WidgetRef ref) async {
+    if (invitation.token.isEmpty) return;
     final baseUrl = ref.read(dioProvider).options.baseUrl;
     final link = '$baseUrl/invite/${invitation.token}';
     await Clipboard.setData(ClipboardData(text: link));

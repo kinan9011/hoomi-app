@@ -70,13 +70,17 @@ class WebSocketService {
 
     final httpUri = Uri.parse(baseUrl);
     final wsScheme = httpUri.scheme == 'https' ? 'wss' : 'ws';
-    final wsUri = httpUri.replace(scheme: wsScheme, path: '/ws');
+    final wsUri = httpUri.replace(
+      scheme: wsScheme,
+      path: '/api/v1/ws/events',
+      queryParameters: {'access_token': token},
+    );
 
     try {
       if (channelFactory != null) {
-        _channel = channelFactory!(wsUri, [token]);
+        _channel = channelFactory!(wsUri, null);
       } else {
-        _channel = WebSocketChannel.connect(wsUri, protocols: [token]);
+        _channel = WebSocketChannel.connect(wsUri);
       }
 
       connectionState.value = WsConnectionState.connected;

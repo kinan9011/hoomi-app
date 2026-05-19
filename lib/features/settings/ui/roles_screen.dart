@@ -40,6 +40,34 @@ class RolesScreen extends ConsumerWidget {
         children: [
           if (state.sectionError != null)
             AuthErrorBanner(message: state.sectionError!),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              HoomiSpacing.md,
+              HoomiSpacing.sm,
+              HoomiSpacing.md,
+              0,
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.info_outline,
+                  size: 14,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: HoomiSpacing.xs),
+                Expanded(
+                  child: Text(
+                    canManageRoles
+                        ? 'System roles are read-only. Tap + to create a custom role.'
+                        : 'Only administrators can manage roles.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async => notifier.load(),

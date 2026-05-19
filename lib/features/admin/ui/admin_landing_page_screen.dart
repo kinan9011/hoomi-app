@@ -43,7 +43,7 @@ class _AdminLandingPageScreenState
 
     ref.listen(landingPageControllerProvider, (prev, next) {
       next.content.whenData((c) {
-        if (_htmlCtrl.text.isEmpty) _htmlCtrl.text = c.content;
+        if (_htmlCtrl.text.isEmpty) _htmlCtrl.text = c.customHtml;
       });
     });
 
@@ -52,7 +52,7 @@ class _AdminLandingPageScreenState
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final isDirty = _htmlCtrl.text !=
-            (state.content.value?.content ?? '');
+            (state.content.value?.customHtml ?? '');
         if (!isDirty) {
           if (context.mounted) Navigator.pop(context);
           return;

@@ -20,12 +20,17 @@ class MaintenanceRepository {
     int pageSize = 25,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<List<dynamic>>(
         '/api/v1/maintenance',
-        queryParameters: {'status': status, 'page': page, 'pageSize': pageSize},
+        queryParameters: {'status': status},
       ),
     );
-    return MaintenancePage.fromJson(response.data ?? const {});
+    final list = response.data ?? const [];
+    final items = list
+        .whereType<Map<String, dynamic>>()
+        .map(MaintenanceEntrySummary.fromJson)
+        .toList();
+    return MaintenancePage(items: items, total: items.length, page: 1, pageSize: items.length);
   }
 
   Future<MaintenanceEntrySummary> markComplete(

@@ -54,7 +54,7 @@ class SubscriptionScreen extends ConsumerWidget {
     final paymentsValue = state.paymentsData.valueOrNull;
 
     if (subValue == null || usageValue == null || paymentsValue == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const SizedBox.shrink();
     }
 
     return ListView(
@@ -355,15 +355,21 @@ class _PaymentTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.receipt_long),
+      leading: Icon(
+        payment.status == 'success'
+            ? Icons.check_circle_outline
+            : Icons.error_outline,
+      ),
       title: Text(payment.description),
       subtitle: Text(_formatDate(payment.paidAt.toIso8601String())),
-      trailing: Text(
-        '${payment.currency.toUpperCase()} ${payment.amount.toStringAsFixed(2)}',
-        style: theme.textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+      trailing: payment.amount > 0
+          ? Text(
+              '${payment.currency.toUpperCase()} ${payment.amount.toStringAsFixed(2)}',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            )
+          : null,
     );
   }
 }

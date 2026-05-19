@@ -29,7 +29,7 @@ class CollectionListTile extends ConsumerWidget {
         children: [
           Flexible(
             child: Text(
-              collection.ownerEmail,
+              collection.owners.isNotEmpty ? collection.owners.first : '',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -37,7 +37,7 @@ class CollectionListTile extends ConsumerWidget {
             ),
           ),
           Text(
-            ' · ${collection.itemCount} items',
+            ' · ${collection.memberCount} members',
             style: theme.textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

@@ -22,7 +22,7 @@ _$GroupInfoImpl _$$GroupInfoImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       name: json['name'] as String,
       currency: json['currency'] as String,
-      warrantyAlertDays: (json['warrantyAlertDays'] as num).toInt(),
+      warrantyAlertDays: (json['warrantyAlertDays'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$GroupInfoImplToJson(_$GroupInfoImpl instance) =>
@@ -36,10 +36,12 @@ Map<String, dynamic> _$$GroupInfoImplToJson(_$GroupInfoImpl instance) =>
 _$GroupMemberImpl _$$GroupMemberImplFromJson(Map<String, dynamic> json) =>
     _$GroupMemberImpl(
       id: json['id'] as String,
-      name: json['name'] as String,
-      email: json['email'] as String,
-      role: json['role'] as String,
-      joinedAt: DateTime.parse(json['joinedAt'] as String),
+      name: (json['name'] as String?) ?? '',
+      email: (json['email'] as String?) ?? '',
+      role: (json['role'] as String?) ?? '',
+      joinedAt: json['joinedAt'] == null
+          ? DateTime.fromMillisecondsSinceEpoch(0)
+          : DateTime.parse(json['joinedAt'] as String),
     );
 
 Map<String, dynamic> _$$GroupMemberImplToJson(_$GroupMemberImpl instance) =>

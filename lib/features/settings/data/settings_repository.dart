@@ -64,6 +64,16 @@ class SettingsRepository {
     return GroupInfo.fromJson(r.data ?? {});
   }
 
+  /// Fetches all groups the user belongs to from GET /api/v1/groups/all.
+  Future<List<GroupInfo>> fetchAllGroups() async {
+    final r = await _guard(
+      () => _dio.get<dynamic>('/api/v1/groups/all'),
+    );
+    final data = r.data;
+    final items = data is List ? data : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items.cast<Map<String, dynamic>>().map(GroupInfo.fromJson).toList();
+  }
+
   /// Updates the group via PUT /api/v1/groups (204 No Content).
   /// Sends all three fields always (per RESEARCH.md A3).
   Future<void> updateGroup({
@@ -83,10 +93,10 @@ class SettingsRepository {
     );
   }
 
-  /// Fetches all group members from GET /api/v1/groups/members.
+  /// Fetches all group members from GET /api/v1/groups/members/details (includes role + joinedAt).
   Future<List<GroupMember>> fetchMembers() async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/groups/members'),
+      () => _dio.get<dynamic>('/api/v1/groups/members/details'),
     );
     final data = r.data;
     final items =

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hoomi · Web app · HeroUI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; background: #f4f4f5; color: #11181C; }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+  /* hide DC chrome ext scrollbars only on cards */
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="hu/design-canvas.jsx"></script>
+<script type="text/babel" src="hu/browser-window.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel" src="hu/hu-tokens.jsx"></script>
+<script type="text/babel" src="hu/hu-icons.jsx"></script>
+<script type="text/babel" src="hu/hu-ui.jsx"></script>
+<script type="text/babel" src="hu/hu-shell.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-auth.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-home.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-items.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-other.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-settings.jsx"></script>
+<script type="text/babel" src="hu/hu-screens-modals.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "mode": "light",
+  "accent": "blue",
+  "showBrowserChrome": true
+}/*EDITMODE-END*/;
+
+// Wrap a screen in browser chrome if enabled
+function PageArtboard({ chrome, url='hoomi.app', t, children, width=1280, height=820 }) {
+  if (chrome) {
+    return (
+      <ChromeWindow tabs={[{ title: 'Hoomi · Home Inventory' }]} url={url} width={width} height={height+40}>
+        {children}
+      </ChromeWindow>
+    );
+  }
+  return <div style={{width, height, background:t.bg, fontFamily:HU_FONT}}>{children}</div>;
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const t = React.useMemo(() => buildHU(tweaks.mode, tweaks.accent), [tweaks.mode, tweaks.accent]);
+
+  // helper: every artboard gets the chrome wrapper
+  const W = 1280, H = 820;
+  const wrap = (child, url='hoomi.app') => (
+    <PageArtboard chrome={tweaks.showBrowserChrome} url={url} t={t} width={W} height={H}>
+      {child}
+    </PageArtboard>
+  );
+  const adjH = tweaks.showBrowserChrome ? H+40 : H;
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="auth" title="Public & auth"
+          subtitle="Login, register, 2FA, blocked, pricing, no-collections">
+          <DCArtboard id="login"      label="Sign in"             width={W} height={adjH}>{wrap(<ScreenLogin t={t}/>, 'hoomi.app/login')}</DCArtboard>
+          <DCArtboard id="register"   label="Register"            width={W} height={adjH}>{wrap(<ScreenRegister t={t}/>, 'hoomi.app/login?mode=register')}</DCArtboard>
+          <DCArtboard id="2fa"        label="Two-factor"          width={W} height={adjH}>{wrap(<Screen2FA t={t}/>, 'hoomi.app/2fa')}</DCArtboard>
+          <DCArtboard id="forgot"     label="Forgot password"     width={W} height={adjH}>{wrap(<ScreenForgot t={t}/>, 'hoomi.app/forgot-password')}</DCArtboard>
+          <DCArtboard id="blocked"    label="Blocked"             width={W} height={adjH}>{wrap(<ScreenBlocked t={t}/>, 'hoomi.app/blocked')}</DCArtboard>
+          <DCArtboard id="subscribe"  label="Subscribe / pricing" width={W} height={adjH}>{wrap(<ScreenSubscribe t={t}/>, 'hoomi.app/subscribe')}</DCArtboard>
+          <DCArtboard id="noCol"      label="No collections"      width={W} height={adjH}>{wrap(<ScreenNoCollections t={t}/>, 'hoomi.app/no-collections')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="home" title="Home dashboard"
+          subtitle="Bento layout · stats · activity">
+          <DCArtboard id="dashboard"  label="Home" width={W} height={adjH}>{wrap(<ScreenHome t={t}/>, 'hoomi.app/home')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="items" title="Inventory · Items"
+          subtitle="Search, browse, drill into items, edit, activity & lending">
+          <DCArtboard id="items-cards" label="Items · Cards view" width={W} height={adjH}>{wrap(<ScreenItemsCards t={t}/>, 'hoomi.app/items')}</DCArtboard>
+          <DCArtboard id="items-table" label="Items · Table view + bulk" width={W} height={adjH}>{wrap(<ScreenItemsTable t={t}/>, 'hoomi.app/items?view=table')}</DCArtboard>
+          <DCArtboard id="item-detail" label="Item · Detail" width={W} height={adjH}>{wrap(<ScreenItemDetail t={t}/>, 'hoomi.app/item/a3')}</DCArtboard>
+          <DCArtboard id="item-edit"   label="Item · Edit"   width={W} height={adjH}>{wrap(<ScreenItemEdit t={t}/>, 'hoomi.app/item/a3/edit')}</DCArtboard>
+          <DCArtboard id="item-activity" label="Item · Activity log" width={W} height={adjH}>{wrap(<ScreenItemActivity t={t}/>, 'hoomi.app/item/a3/activity')}</DCArtboard>
+          <DCArtboard id="item-lending"  label="Item · Lending"      width={W} height={adjH}>{wrap(<ScreenItemLending t={t}/>, 'hoomi.app/item/a3/lending')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="organize" title="Organize"
+          subtitle="Locations, tags, templates">
+          <DCArtboard id="locations"  label="Locations tree"   width={W} height={adjH}>{wrap(<ScreenLocations t={t}/>, 'hoomi.app/locations')}</DCArtboard>
+          <DCArtboard id="loc-detail" label="Location detail"  width={W} height={adjH}>{wrap(<ScreenLocationDetail t={t}/>, 'hoomi.app/location/garage-shelf-2')}</DCArtboard>
+          <DCArtboard id="tag-detail" label="Tag detail"       width={W} height={adjH}>{wrap(<ScreenTagDetail t={t}/>, 'hoomi.app/tag/warranty')}</DCArtboard>
+          <DCArtboard id="templates"  label="Templates list"   width={W} height={adjH}>{wrap(<ScreenTemplates t={t}/>, 'hoomi.app/templates')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="work" title="Workflows"
+          subtitle="Calendar, maintenance, reports, shares">
+          <DCArtboard id="calendar"     label="Calendar · Month"      width={W} height={adjH}>{wrap(<ScreenCalendar t={t}/>, 'hoomi.app/calendar')}</DCArtboard>
+          <DCArtboard id="maintenance"  label="Maintenance"            width={W} height={adjH}>{wrap(<ScreenMaintenance t={t}/>, 'hoomi.app/maintenance')}</DCArtboard>
+          <DCArtboard id="reports"      label="Insurance report"       width={W} height={adjH}>{wrap(<ScreenReports t={t}/>, 'hoomi.app/reports')}</DCArtboard>
+          <DCArtboard id="labels"       label="Label generator"        width={W} height={adjH}>{wrap(<ScreenLabelGenerator t={t}/>, 'hoomi.app/reports/label-generator')}</DCArtboard>
+          <DCArtboard id="shares"       label="Shared links"           width={W} height={adjH}>{wrap(<ScreenShares t={t}/>, 'hoomi.app/settings/shares')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="settings" title="Collection settings"
+          subtitle="Per-home configuration · permissions · subscription">
+          <DCArtboard id="set-general" label="Home settings · General" width={W} height={adjH}>{wrap(<ScreenSettingsGeneral t={t}/>, 'hoomi.app/settings/general')}</DCArtboard>
+          <DCArtboard id="set-members" label="People"                  width={W} height={adjH}>{wrap(<ScreenSettingsMembers t={t}/>, 'hoomi.app/settings/members')}</DCArtboard>
+          <DCArtboard id="set-roles"   label="Roles & permissions"     width={W} height={adjH}>{wrap(<ScreenSettingsRoles t={t}/>, 'hoomi.app/settings/roles')}</DCArtboard>
+          <DCArtboard id="set-tools"   label="Reports & tools"         width={W} height={adjH}>{wrap(<ScreenSettingsTools t={t}/>, 'hoomi.app/settings/tools')}</DCArtboard>
+          <DCArtboard id="set-sub"     label="Subscription · plan"     width={W} height={adjH}>{wrap(<ScreenSettingsSubscription t={t}/>, 'hoomi.app/settings/subscription')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="account" title="Account"
+          subtitle="Personal preferences, security, API access">
+          <DCArtboard id="acc-profile"   label="Profile"     width={W} height={adjH}>{wrap(<ScreenAccountProfile t={t}/>, 'hoomi.app/account/profile')}</DCArtboard>
+          <DCArtboard id="acc-appear"    label="Appearance"  width={W} height={adjH}>{wrap(<ScreenAccountAppearance t={t}/>, 'hoomi.app/account/appearance')}</DCArtboard>
+          <DCArtboard id="acc-security"  label="Security · 2FA · passkeys" width={W} height={adjH}>{wrap(<ScreenAccountSecurity t={t}/>, 'hoomi.app/account/security')}</DCArtboard>
+          <DCArtboard id="acc-keys"      label="API keys"    width={W} height={adjH}>{wrap(<ScreenAccountApiKeys t={t}/>, 'hoomi.app/account/api-keys')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="admin" title="Admin"
+          subtitle="Instance-level operations">
+          <DCArtboard id="adm-users"   label="Users"               width={W} height={adjH}>{wrap(<ScreenAdminUsers t={t}/>,   'hoomi.app/admin/users')}</DCArtboard>
+          <DCArtboard id="adm-subs"    label="Subscriptions · tiers" width={W} height={adjH}>{wrap(<ScreenAdminSubs t={t}/>,    'hoomi.app/admin/subscriptions')}</DCArtboard>
+          <DCArtboard id="adm-modules" label="Modules"             width={W} height={adjH}>{wrap(<ScreenAdminModules t={t}/>, 'hoomi.app/admin/modules')}</DCArtboard>
+          <DCArtboard id="adm-backup"  label="Backup & restore"    width={W} height={adjH}>{wrap(<ScreenAdminBackup t={t}/>,  'hoomi.app/admin/backup')}</DCArtboard>
+          <DCArtboard id="adm-unblock" label="Unblock requests"    width={W} height={adjH}>{wrap(<ScreenAdminUnblock t={t}/>, 'hoomi.app/admin/unblock-requests')}</DCArtboard>
+          <DCArtboard id="adm-landing" label="Landing page editor" width={W} height={adjH}>{wrap(<ScreenAdminLanding t={t}/>, 'hoomi.app/admin/landing-page')}</DCArtboard>
+        </DCSection>
+
+        <DCSection id="modals" title="Global dialogs & modals"
+          subtitle="Item create · command menu · scanner · confirm · lend · barcode · invite">
+          <DCArtboard id="m-create"   label="New item modal"     width={W} height={adjH}>{wrap(<ScreenItemCreate t={t}/>, 'hoomi.app/items')}</DCArtboard>
+          <DCArtboard id="m-quick"    label="Quick menu / cmd-K" width={W} height={adjH}>{wrap(<ScreenQuickMenu t={t}/>, 'hoomi.app/home')}</DCArtboard>
+          <DCArtboard id="m-scan"     label="Scanner"            width={W} height={adjH}>{wrap(<ScreenScanner t={t}/>, 'hoomi.app/items')}</DCArtboard>
+          <DCArtboard id="m-lend"     label="Lend item dialog"   width={W} height={adjH}>{wrap(<ScreenLendDialog t={t}/>, 'hoomi.app/item/a3/lending')}</DCArtboard>
+          <DCArtboard id="m-confirm"  label="Confirm delete"     width={W} height={adjH}>{wrap(<ScreenConfirmDelete t={t}/>, 'hoomi.app/items')}</DCArtboard>
+          <DCArtboard id="m-barcode"  label="Barcode lookup"     width={W} height={adjH}>{wrap(<ScreenBarcodeLookup t={t}/>, 'hoomi.app/items')}</DCArtboard>
+          <DCArtboard id="m-invite"   label="Invite member"      width={W} height={adjH}>{wrap(<ScreenInviteMember t={t}/>, 'hoomi.app/settings/members')}</DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks" defaultOpen={false}>
+        <TweakSection title="Theme">
+          <TweakRadio
+            label="Mode"
+            value={tweaks.mode}
+            options={[{value:'light',label:'Light'},{value:'dark',label:'Dark'}]}
+            onChange={(v) => setTweak('mode', v)}
+          />
+          <TweakSelect
+            label="Accent"
+            value={tweaks.accent}
+            options={[
+              {value:'blue',   label:'Hoomi blue (default)'},
+              {value:'purple', label:'Royal purple'},
+              {value:'green',  label:'Sea green'},
+              {value:'yellow', label:'Sunrise'},
+              {value:'red',    label:'Coral red'},
+              {value:'pink',   label:'Bubblegum'},
+            ]}
+            onChange={(v) => setTweak('accent', v)}
+          />
+        </TweakSection>
+        <TweakSection title="Presentation">
+          <TweakToggle
+            label="Browser chrome"
+            value={tweaks.showBrowserChrome}
+            onChange={(v) => setTweak('showBrowserChrome', v)}
+          />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

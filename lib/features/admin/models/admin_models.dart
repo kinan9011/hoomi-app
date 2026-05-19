@@ -9,12 +9,12 @@ part 'admin_models.g.dart';
 @freezed
 class AdminUser with _$AdminUser {
   const factory AdminUser({
-    required String id,
-    required String name,
-    required String email,
+    @JsonKey(name: 'userId') required String id,
+    @JsonKey(name: 'userName') required String name,
+    @JsonKey(name: 'userEmail') required String email,
     required bool isBlocked,
     required bool isSuperuser,
-    required String role,
+    @JsonKey(name: 'roleName') required String role,
   }) = _AdminUser;
 
   factory AdminUser.fromJson(Map<String, dynamic> json) =>
@@ -130,8 +130,8 @@ class AdminCollection with _$AdminCollection {
   const factory AdminCollection({
     required String id,
     required String name,
-    required String ownerEmail,
-    required int itemCount,
+    @Default([]) List<String> owners,
+    @Default(0) int memberCount,
     required DateTime createdAt,
   }) = _AdminCollection;
 
@@ -149,8 +149,8 @@ typedef SubscriptionTierInput = AdminSubscriptionTierInput;
 class BrandingSettings with _$BrandingSettings {
   const factory BrandingSettings({
     required String appName,
-    required String supportUrl,
-    required String privacyUrl,
+    @Default('') String supportUrl,
+    @Default('') String privacyUrl,
     String? logoUrl,
   }) = _BrandingSettings;
 
@@ -173,11 +173,13 @@ class BrandingInput with _$BrandingInput {
 
 // --- Phase 28 @freezed models (Wave 1 codegen) ---
 
-/// Landing page HTML content returned by GET /api/v1/admin/landing-page.
+/// Landing page content returned by GET /api/v1/admin/landing-page.
 @freezed
 class LandingPageContent with _$LandingPageContent {
-  const factory LandingPageContent({required String content}) =
-      _LandingPageContent;
+  const factory LandingPageContent({
+    @Default('visual') String mode,
+    @Default('') String customHtml,
+  }) = _LandingPageContent;
   factory LandingPageContent.fromJson(Map<String, dynamic> json) =>
       _$LandingPageContentFromJson(json);
 }

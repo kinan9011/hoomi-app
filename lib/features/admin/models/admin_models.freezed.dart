@@ -21,11 +21,15 @@ AdminUser _$AdminUserFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AdminUser {
+  @JsonKey(name: 'userId')
   String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'userName')
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'userEmail')
   String get email => throw _privateConstructorUsedError;
   bool get isBlocked => throw _privateConstructorUsedError;
   bool get isSuperuser => throw _privateConstructorUsedError;
+  @JsonKey(name: 'roleName')
   String get role => throw _privateConstructorUsedError;
 
   /// Serializes this AdminUser to a JSON map.
@@ -44,12 +48,12 @@ abstract class $AdminUserCopyWith<$Res> {
       _$AdminUserCopyWithImpl<$Res, AdminUser>;
   @useResult
   $Res call({
-    String id,
-    String name,
-    String email,
+    @JsonKey(name: 'userId') String id,
+    @JsonKey(name: 'userName') String name,
+    @JsonKey(name: 'userEmail') String email,
     bool isBlocked,
     bool isSuperuser,
-    String role,
+    @JsonKey(name: 'roleName') String role,
   });
 }
 
@@ -117,12 +121,12 @@ abstract class _$$AdminUserImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String name,
-    String email,
+    @JsonKey(name: 'userId') String id,
+    @JsonKey(name: 'userName') String name,
+    @JsonKey(name: 'userEmail') String email,
     bool isBlocked,
     bool isSuperuser,
-    String role,
+    @JsonKey(name: 'roleName') String role,
   });
 }
 
@@ -182,28 +186,32 @@ class __$$AdminUserImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AdminUserImpl implements _AdminUser {
   const _$AdminUserImpl({
-    required this.id,
-    required this.name,
-    required this.email,
+    @JsonKey(name: 'userId') required this.id,
+    @JsonKey(name: 'userName') required this.name,
+    @JsonKey(name: 'userEmail') required this.email,
     required this.isBlocked,
     required this.isSuperuser,
-    required this.role,
+    @JsonKey(name: 'roleName') required this.role,
   });
 
   factory _$AdminUserImpl.fromJson(Map<String, dynamic> json) =>
       _$$AdminUserImplFromJson(json);
 
   @override
+  @JsonKey(name: 'userId')
   final String id;
   @override
+  @JsonKey(name: 'userName')
   final String name;
   @override
+  @JsonKey(name: 'userEmail')
   final String email;
   @override
   final bool isBlocked;
   @override
   final bool isSuperuser;
   @override
+  @JsonKey(name: 'roleName')
   final String role;
 
   @override
@@ -247,28 +255,32 @@ class _$AdminUserImpl implements _AdminUser {
 
 abstract class _AdminUser implements AdminUser {
   const factory _AdminUser({
-    required final String id,
-    required final String name,
-    required final String email,
+    @JsonKey(name: 'userId') required final String id,
+    @JsonKey(name: 'userName') required final String name,
+    @JsonKey(name: 'userEmail') required final String email,
     required final bool isBlocked,
     required final bool isSuperuser,
-    required final String role,
+    @JsonKey(name: 'roleName') required final String role,
   }) = _$AdminUserImpl;
 
   factory _AdminUser.fromJson(Map<String, dynamic> json) =
       _$AdminUserImpl.fromJson;
 
   @override
+  @JsonKey(name: 'userId')
   String get id;
   @override
+  @JsonKey(name: 'userName')
   String get name;
   @override
+  @JsonKey(name: 'userEmail')
   String get email;
   @override
   bool get isBlocked;
   @override
   bool get isSuperuser;
   @override
+  @JsonKey(name: 'roleName')
   String get role;
 
   /// Create a copy of AdminUser
@@ -2006,8 +2018,8 @@ AdminCollection _$AdminCollectionFromJson(Map<String, dynamic> json) {
 mixin _$AdminCollection {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get ownerEmail => throw _privateConstructorUsedError;
-  int get itemCount => throw _privateConstructorUsedError;
+  List<String> get owners => throw _privateConstructorUsedError;
+  int get memberCount => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this AdminCollection to a JSON map.
@@ -2030,8 +2042,8 @@ abstract class $AdminCollectionCopyWith<$Res> {
   $Res call({
     String id,
     String name,
-    String ownerEmail,
-    int itemCount,
+    List<String> owners,
+    int memberCount,
     DateTime createdAt,
   });
 }
@@ -2053,8 +2065,8 @@ class _$AdminCollectionCopyWithImpl<$Res, $Val extends AdminCollection>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? ownerEmail = null,
-    Object? itemCount = null,
+    Object? owners = null,
+    Object? memberCount = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -2067,13 +2079,13 @@ class _$AdminCollectionCopyWithImpl<$Res, $Val extends AdminCollection>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            ownerEmail: null == ownerEmail
-                ? _value.ownerEmail
-                : ownerEmail // ignore: cast_nullable_to_non_nullable
-                      as String,
-            itemCount: null == itemCount
-                ? _value.itemCount
-                : itemCount // ignore: cast_nullable_to_non_nullable
+            owners: null == owners
+                ? _value.owners
+                : owners // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            memberCount: null == memberCount
+                ? _value.memberCount
+                : memberCount // ignore: cast_nullable_to_non_nullable
                       as int,
             createdAt: null == createdAt
                 ? _value.createdAt
@@ -2097,8 +2109,8 @@ abstract class _$$AdminCollectionImplCopyWith<$Res>
   $Res call({
     String id,
     String name,
-    String ownerEmail,
-    int itemCount,
+    List<String> owners,
+    int memberCount,
     DateTime createdAt,
   });
 }
@@ -2119,8 +2131,8 @@ class __$$AdminCollectionImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? ownerEmail = null,
-    Object? itemCount = null,
+    Object? owners = null,
+    Object? memberCount = null,
     Object? createdAt = null,
   }) {
     return _then(
@@ -2133,13 +2145,13 @@ class __$$AdminCollectionImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        ownerEmail: null == ownerEmail
-            ? _value.ownerEmail
-            : ownerEmail // ignore: cast_nullable_to_non_nullable
-                  as String,
-        itemCount: null == itemCount
-            ? _value.itemCount
-            : itemCount // ignore: cast_nullable_to_non_nullable
+        owners: null == owners
+            ? _value._owners
+            : owners // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        memberCount: null == memberCount
+            ? _value.memberCount
+            : memberCount // ignore: cast_nullable_to_non_nullable
                   as int,
         createdAt: null == createdAt
             ? _value.createdAt
@@ -2156,10 +2168,10 @@ class _$AdminCollectionImpl implements _AdminCollection {
   const _$AdminCollectionImpl({
     required this.id,
     required this.name,
-    required this.ownerEmail,
-    required this.itemCount,
+    final List<String> owners = const [],
+    this.memberCount = 0,
     required this.createdAt,
-  });
+  }) : _owners = owners;
 
   factory _$AdminCollectionImpl.fromJson(Map<String, dynamic> json) =>
       _$$AdminCollectionImplFromJson(json);
@@ -2168,16 +2180,24 @@ class _$AdminCollectionImpl implements _AdminCollection {
   final String id;
   @override
   final String name;
+  final List<String> _owners;
   @override
-  final String ownerEmail;
+  @JsonKey()
+  List<String> get owners {
+    if (_owners is EqualUnmodifiableListView) return _owners;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_owners);
+  }
+
   @override
-  final int itemCount;
+  @JsonKey()
+  final int memberCount;
   @override
   final DateTime createdAt;
 
   @override
   String toString() {
-    return 'AdminCollection(id: $id, name: $name, ownerEmail: $ownerEmail, itemCount: $itemCount, createdAt: $createdAt)';
+    return 'AdminCollection(id: $id, name: $name, owners: $owners, memberCount: $memberCount, createdAt: $createdAt)';
   }
 
   @override
@@ -2187,18 +2207,23 @@ class _$AdminCollectionImpl implements _AdminCollection {
             other is _$AdminCollectionImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.ownerEmail, ownerEmail) ||
-                other.ownerEmail == ownerEmail) &&
-            (identical(other.itemCount, itemCount) ||
-                other.itemCount == itemCount) &&
+            const DeepCollectionEquality().equals(other._owners, _owners) &&
+            (identical(other.memberCount, memberCount) ||
+                other.memberCount == memberCount) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, ownerEmail, itemCount, createdAt);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    const DeepCollectionEquality().hash(_owners),
+    memberCount,
+    createdAt,
+  );
 
   /// Create a copy of AdminCollection
   /// with the given fields replaced by the non-null parameter values.
@@ -2221,8 +2246,8 @@ abstract class _AdminCollection implements AdminCollection {
   const factory _AdminCollection({
     required final String id,
     required final String name,
-    required final String ownerEmail,
-    required final int itemCount,
+    final List<String> owners,
+    final int memberCount,
     required final DateTime createdAt,
   }) = _$AdminCollectionImpl;
 
@@ -2234,9 +2259,9 @@ abstract class _AdminCollection implements AdminCollection {
   @override
   String get name;
   @override
-  String get ownerEmail;
+  List<String> get owners;
   @override
-  int get itemCount;
+  int get memberCount;
   @override
   DateTime get createdAt;
 
@@ -2392,8 +2417,8 @@ class __$$BrandingSettingsImplCopyWithImpl<$Res>
 class _$BrandingSettingsImpl implements _BrandingSettings {
   const _$BrandingSettingsImpl({
     required this.appName,
-    required this.supportUrl,
-    required this.privacyUrl,
+    this.supportUrl = '',
+    this.privacyUrl = '',
     this.logoUrl,
   });
 
@@ -2403,8 +2428,10 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
   @override
   final String appName;
   @override
+  @JsonKey()
   final String supportUrl;
   @override
+  @JsonKey()
   final String privacyUrl;
   @override
   final String? logoUrl;
@@ -2452,8 +2479,8 @@ class _$BrandingSettingsImpl implements _BrandingSettings {
 abstract class _BrandingSettings implements BrandingSettings {
   const factory _BrandingSettings({
     required final String appName,
-    required final String supportUrl,
-    required final String privacyUrl,
+    final String supportUrl,
+    final String privacyUrl,
     final String? logoUrl,
   }) = _$BrandingSettingsImpl;
 
@@ -2680,7 +2707,8 @@ LandingPageContent _$LandingPageContentFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$LandingPageContent {
-  String get content => throw _privateConstructorUsedError;
+  String get mode => throw _privateConstructorUsedError;
+  String get customHtml => throw _privateConstructorUsedError;
 
   /// Serializes this LandingPageContent to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2699,7 +2727,7 @@ abstract class $LandingPageContentCopyWith<$Res> {
     $Res Function(LandingPageContent) then,
   ) = _$LandingPageContentCopyWithImpl<$Res, LandingPageContent>;
   @useResult
-  $Res call({String content});
+  $Res call({String mode, String customHtml});
 }
 
 /// @nodoc
@@ -2716,12 +2744,16 @@ class _$LandingPageContentCopyWithImpl<$Res, $Val extends LandingPageContent>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? content = null}) {
+  $Res call({Object? mode = null, Object? customHtml = null}) {
     return _then(
       _value.copyWith(
-            content: null == content
-                ? _value.content
-                : content // ignore: cast_nullable_to_non_nullable
+            mode: null == mode
+                ? _value.mode
+                : mode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            customHtml: null == customHtml
+                ? _value.customHtml
+                : customHtml // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -2738,7 +2770,7 @@ abstract class _$$LandingPageContentImplCopyWith<$Res>
   ) = __$$LandingPageContentImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String content});
+  $Res call({String mode, String customHtml});
 }
 
 /// @nodoc
@@ -2754,12 +2786,16 @@ class __$$LandingPageContentImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? content = null}) {
+  $Res call({Object? mode = null, Object? customHtml = null}) {
     return _then(
       _$LandingPageContentImpl(
-        content: null == content
-            ? _value.content
-            : content // ignore: cast_nullable_to_non_nullable
+        mode: null == mode
+            ? _value.mode
+            : mode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        customHtml: null == customHtml
+            ? _value.customHtml
+            : customHtml // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -2769,17 +2805,21 @@ class __$$LandingPageContentImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$LandingPageContentImpl implements _LandingPageContent {
-  const _$LandingPageContentImpl({required this.content});
+  const _$LandingPageContentImpl({this.mode = 'visual', this.customHtml = ''});
 
   factory _$LandingPageContentImpl.fromJson(Map<String, dynamic> json) =>
       _$$LandingPageContentImplFromJson(json);
 
   @override
-  final String content;
+  @JsonKey()
+  final String mode;
+  @override
+  @JsonKey()
+  final String customHtml;
 
   @override
   String toString() {
-    return 'LandingPageContent(content: $content)';
+    return 'LandingPageContent(mode: $mode, customHtml: $customHtml)';
   }
 
   @override
@@ -2787,12 +2827,14 @@ class _$LandingPageContentImpl implements _LandingPageContent {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LandingPageContentImpl &&
-            (identical(other.content, content) || other.content == content));
+            (identical(other.mode, mode) || other.mode == mode) &&
+            (identical(other.customHtml, customHtml) ||
+                other.customHtml == customHtml));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, content);
+  int get hashCode => Object.hash(runtimeType, mode, customHtml);
 
   /// Create a copy of LandingPageContent
   /// with the given fields replaced by the non-null parameter values.
@@ -2812,14 +2854,18 @@ class _$LandingPageContentImpl implements _LandingPageContent {
 }
 
 abstract class _LandingPageContent implements LandingPageContent {
-  const factory _LandingPageContent({required final String content}) =
-      _$LandingPageContentImpl;
+  const factory _LandingPageContent({
+    final String mode,
+    final String customHtml,
+  }) = _$LandingPageContentImpl;
 
   factory _LandingPageContent.fromJson(Map<String, dynamic> json) =
       _$LandingPageContentImpl.fromJson;
 
   @override
-  String get content;
+  String get mode;
+  @override
+  String get customHtml;
 
   /// Create a copy of LandingPageContent
   /// with the given fields replaced by the non-null parameter values.

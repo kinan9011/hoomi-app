@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Complete Web Frontend Parity
 status: completed
-last_updated: "2026-05-19T22:38:04.259Z"
-last_activity: 2026-05-20 — v3.0 roadmap created
+last_updated: "2026-05-19T23:12:35.839Z"
+last_activity: 2026-05-20 — Phase 41 planned (discuss + UI-SPEC + 5 plans)
 progress:
   total_phases: 16
   completed_phases: 6
-  total_plans: 42
-  completed_plans: 40
+  total_plans: 47
+  completed_plans: 44
   percent: 38
 ---
 
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 41 (Auth & Public Flows) — planned, ready to execute
-Plan: 5 plans (41-01 through 41-05), 2 waves
-Status: Planning complete — execute next
-Last activity: 2026-05-20 — Phase 41 planned (discuss + UI-SPEC + 5 plans)
+Phase: Phase 42 (Item Detail Completeness) — not started
+Plan: —
+Status: Phase 41 complete — ready to plan Phase 42
+Last activity: 2026-05-20 — Phase 41 complete (AUTH-01–04 all satisfied)
 
 ## Milestone v2.0 — COMPLETE
 

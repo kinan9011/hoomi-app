@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
 const _activeGroupIdKey = 'active_group_id';
@@ -30,9 +31,8 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
   /// Set by the production provider; null in tests.
   Ref? _ref;
 
-  /// Loads the persisted group ID from [SharedPreferences] and syncs
-  /// [activeGroupIdProvider]. The full [GroupInfo] is loaded lazily when the
-  /// user opens the collection switcher.
+  /// Restores the persisted group ID for the Dio header, then fetches the
+  /// full [GroupInfo] to populate state (fixes empty AppBar title on cold start).
   Future<void> init() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -42,6 +42,19 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
       }
     } catch (_) {
       // SharedPreferences requires platform binding; silently skip in tests.
+    }
+    try {
+      final repo = _ref?.read(settingsRepositoryProvider);
+      if (repo != null && mounted) {
+        final group = await repo.fetchGroup();
+        if (mounted) {
+          state = group;
+          _ref?.read(activeGroupIdProvider.notifier).state = group.id;
+          await _persist(group.id);
+        }
+      }
+    } catch (_) {
+      // Network unavailable or not yet authenticated — skip silently.
     }
   }
 

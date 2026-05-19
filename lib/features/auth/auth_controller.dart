@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/app_exception.dart';
@@ -73,6 +75,7 @@ class AuthController extends StateNotifier<AuthState> {
   final AuthTokenStore _tokenStore;
 
   String? _pendingToken;
+  Timer? _userFetchRetryTimer;
 
   Future<void> checkSession() async {
     state = const AuthState(status: AuthStatus.checkingSession);
@@ -104,8 +107,10 @@ class AuthController extends StateNotifier<AuthState> {
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
     } catch (_) {
-      await _clearSession();
-      state = const AuthState(status: AuthStatus.unauthenticated);
+      // Network/server error — token still valid, stay authenticated with cached state.
+      read(activeAuthTokenProvider.notifier).state = storedToken;
+      state = const AuthState(status: AuthStatus.authenticated, keepSignedIn: true);
+      _scheduleUserFetchRetry(storedToken);
     }
   }
 
@@ -233,6 +238,25 @@ class AuthController extends StateNotifier<AuthState> {
 
   void clearError() {
     state = state.copyWith(clearError: true);
+  }
+
+  void _scheduleUserFetchRetry(String token) {
+    _userFetchRetryTimer?.cancel();
+    _userFetchRetryTimer = Timer(const Duration(seconds: 10), () async {
+      if (!mounted) return;
+      try {
+        final user = await _repository.currentUser();
+        if (mounted) state = state.copyWith(user: user);
+      } catch (_) {
+        // Still offline — leave state as-is.
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _userFetchRetryTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _completeAuthenticatedSession({

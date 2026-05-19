@@ -28,10 +28,10 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
   Future<void> _loadGroups() async {
     try {
       final repo = ref.read(settingsRepositoryProvider);
-      final currentGroup = await repo.fetchGroup();
+      final groups = await repo.fetchAllGroups();
       if (mounted) {
         setState(() {
-          _groups = [currentGroup];
+          _groups = groups;
           _loading = false;
         });
       }

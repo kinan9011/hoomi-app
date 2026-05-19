@@ -25,7 +25,7 @@ class GroupInfo with _$GroupInfo {
     required String id,
     required String name,
     required String currency,
-    required int warrantyAlertDays,
+    @Default(0) int warrantyAlertDays,
   }) = _GroupInfo;
 
   factory GroupInfo.fromJson(Map<String, dynamic> json) =>
