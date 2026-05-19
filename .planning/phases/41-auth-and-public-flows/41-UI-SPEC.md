@@ -65,11 +65,13 @@ All values match existing `_fieldDecoration` / label/field styles established in
 | Screen subtitle / body | 14sp | w400 | 1.5 | `AuthFormShell` subtitle text style |
 | Screen title / heading | 28sp | w700 | — | `AuthFormShell` title: `fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: -0.8` |
 
+**Declared weights: w400 (body/input/subtitle/paywall status) and w700 (labels, titles, info card titles, Terms of Service link span). No other weights permitted.**
+
 **Field-level error text:** Flutter's default `TextFormField` error text style (inherits `Theme.of(context).inputDecorationTheme.errorStyle`). Color override: `colors.danger`. No custom size — use Material default (12sp, `colors.danger`).
 
 **Info card body text** (BlockedScreen pending/denied states): `fontSize: 14, fontWeight: FontWeight.w400, color: colors.inkSoft, height: 1.5` — matches subtitle style.
 
-**Terms checkbox label:** `fontSize: 14, fontWeight: FontWeight.w400, color: colors.inkSoft` — inline with `TextSpan` for tappable link portion at `colors.accent, fontWeight: FontWeight.w500`.
+**Terms checkbox label:** `fontSize: 14, fontWeight: FontWeight.w400, color: colors.inkSoft` — inline with `TextSpan` for tappable link portion at `colors.accent, fontWeight: FontWeight.w700`.
 
 ---
 
@@ -148,7 +150,7 @@ Visual spec:
 - `contentPadding: EdgeInsets.zero` — aligns checkbox to field left edge
 - `title`: `RichText` with two spans:
   1. Plain text: `l10n.registerTermsPrefix` ("I agree to the ") — `TextStyle(fontSize: 14, color: colors.inkSoft)`
-  2. Tappable link: `l10n.termsOfServiceLabel` ("Terms of Service") — `TextStyle(fontSize: 14, color: colors.accent, fontWeight: FontWeight.w500)` + `TapGestureRecognizer` → `launchUrl(uri, mode: LaunchMode.externalApplication)`
+  2. Tappable link: `l10n.termsOfServiceLabel` ("Terms of Service") — `TextStyle(fontSize: 14, color: colors.accent, fontWeight: FontWeight.w700)` + `TapGestureRecognizer` → `launchUrl(uri, mode: LaunchMode.externalApplication)`
 - Checkbox active color: `colors.accent`
 - Error state: If unchecked on submit, show `Text(l10n.registerTermsRequired)` below the tile, style: `TextStyle(fontSize: 12, color: colors.danger)` — same visual weight as field error text. (Note: `CheckboxListTile` does not have a built-in validator slot; render error text manually below the tile when `_formKey` validates.)
 
@@ -173,7 +175,7 @@ Three distinct UI states replacing the current local `_submitted` bool:
 - Card padding: `EdgeInsets.all(HoomiSpacing.md)`
 - Contents (Column, crossAxisAlignment.start):
   1. `Icon(Icons.schedule_outlined, color: colors.info, size: 20)` + `SizedBox(width: HoomiSpacing.sm)` inline row
-  2. `Text(l10n.blockedPendingTitle)` — `fontSize: 14, fontWeight: FontWeight.w600, color: colors.ink`
+  2. `Text(l10n.blockedPendingTitle)` — `fontSize: 14, fontWeight: FontWeight.w700, color: colors.ink`
   3. `SizedBox(height: HoomiSpacing.xs)`
   4. `Text(l10n.blockedPendingBody)` — `fontSize: 14, fontWeight: FontWeight.w400, color: colors.inkSoft, height: 1.5`
 - No submit button in pending state (button hidden)
@@ -182,7 +184,7 @@ Three distinct UI states replacing the current local `_submitted` bool:
 - Show denial reason card + new-request form below it
 - Denial card spec: same Container pattern but with `colors.warning` instead of `colors.info`
 - Card icon: `Icons.warning_amber_outlined, color: colors.warning, size: 20`
-- Card title: `Text(l10n.blockedDeniedTitle)` — same style as pending title
+- Card title: `Text(l10n.blockedDeniedTitle)` — `fontSize: 14, fontWeight: FontWeight.w700, color: colors.ink`
 - Card body: `Text(l10n.blockedDeniedBody)` — ICU format with `{reason}` placeholder, `colors.inkSoft`
 - Gap: `SizedBox(height: HoomiSpacing.md)`
 - Form shown below card (same form as State 2)
