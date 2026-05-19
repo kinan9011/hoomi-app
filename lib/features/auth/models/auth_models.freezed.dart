@@ -1650,3 +1650,174 @@ abstract class _OidcProvider implements OidcProvider {
   _$$OidcProviderImplCopyWith<_$OidcProviderImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+UnblockRequest _$UnblockRequestFromJson(Map<String, dynamic> json) {
+  return _UnblockRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UnblockRequest {
+  UnblockStatus get status => throw _privateConstructorUsedError;
+  String? get reason => throw _privateConstructorUsedError;
+
+  /// Serializes this UnblockRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of UnblockRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $UnblockRequestCopyWith<UnblockRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UnblockRequestCopyWith<$Res> {
+  factory $UnblockRequestCopyWith(
+    UnblockRequest value,
+    $Res Function(UnblockRequest) then,
+  ) = _$UnblockRequestCopyWithImpl<$Res, UnblockRequest>;
+  @useResult
+  $Res call({UnblockStatus status, String? reason});
+}
+
+/// @nodoc
+class _$UnblockRequestCopyWithImpl<$Res, $Val extends UnblockRequest>
+    implements $UnblockRequestCopyWith<$Res> {
+  _$UnblockRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of UnblockRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? status = null, Object? reason = freezed}) {
+    return _then(
+      _value.copyWith(
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as UnblockStatus,
+            reason: freezed == reason
+                ? _value.reason
+                : reason // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$UnblockRequestImplCopyWith<$Res>
+    implements $UnblockRequestCopyWith<$Res> {
+  factory _$$UnblockRequestImplCopyWith(
+    _$UnblockRequestImpl value,
+    $Res Function(_$UnblockRequestImpl) then,
+  ) = __$$UnblockRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({UnblockStatus status, String? reason});
+}
+
+/// @nodoc
+class __$$UnblockRequestImplCopyWithImpl<$Res>
+    extends _$UnblockRequestCopyWithImpl<$Res, _$UnblockRequestImpl>
+    implements _$$UnblockRequestImplCopyWith<$Res> {
+  __$$UnblockRequestImplCopyWithImpl(
+    _$UnblockRequestImpl _value,
+    $Res Function(_$UnblockRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of UnblockRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? status = null, Object? reason = freezed}) {
+    return _then(
+      _$UnblockRequestImpl(
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as UnblockStatus,
+        reason: freezed == reason
+            ? _value.reason
+            : reason // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$UnblockRequestImpl implements _UnblockRequest {
+  const _$UnblockRequestImpl({required this.status, this.reason});
+
+  factory _$UnblockRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UnblockRequestImplFromJson(json);
+
+  @override
+  final UnblockStatus status;
+  @override
+  final String? reason;
+
+  @override
+  String toString() {
+    return 'UnblockRequest(status: $status, reason: $reason)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UnblockRequestImpl &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.reason, reason) || other.reason == reason));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, status, reason);
+
+  /// Create a copy of UnblockRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UnblockRequestImplCopyWith<_$UnblockRequestImpl> get copyWith =>
+      __$$UnblockRequestImplCopyWithImpl<_$UnblockRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$UnblockRequestImplToJson(this);
+  }
+}
+
+abstract class _UnblockRequest implements UnblockRequest {
+  const factory _UnblockRequest({
+    required final UnblockStatus status,
+    final String? reason,
+  }) = _$UnblockRequestImpl;
+
+  factory _UnblockRequest.fromJson(Map<String, dynamic> json) =
+      _$UnblockRequestImpl.fromJson;
+
+  @override
+  UnblockStatus get status;
+  @override
+  String? get reason;
+
+  /// Create a copy of UnblockRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UnblockRequestImplCopyWith<_$UnblockRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

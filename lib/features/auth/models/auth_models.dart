@@ -94,3 +94,21 @@ class OidcProvider with _$OidcProvider {
   factory OidcProvider.fromJson(Map<String, dynamic> json) =>
       _$OidcProviderFromJson(json);
 }
+
+enum UnblockStatus {
+  @JsonValue('pending')
+  pending,
+  @JsonValue('denied')
+  denied,
+}
+
+@freezed
+class UnblockRequest with _$UnblockRequest {
+  const factory UnblockRequest({
+    required UnblockStatus status,
+    String? reason,
+  }) = _UnblockRequest;
+
+  factory UnblockRequest.fromJson(Map<String, dynamic> json) =>
+      _$UnblockRequestFromJson(json);
+}
