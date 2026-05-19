@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/widgets/hoomi_card.dart';
+import '../../../core/widgets/hoomi_mark.dart';
 
 class AuthFormShell extends StatelessWidget {
   const AuthFormShell({
@@ -17,7 +18,7 @@ class AuthFormShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
       body: SafeArea(
@@ -25,45 +26,35 @@ class AuthFormShell extends StatelessWidget {
           builder: (context, constraints) {
             final useCard = constraints.maxWidth >= 720;
             final content = SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: useCard ? HoomiSpacing.xl : HoomiSpacing.lg,
-                vertical: HoomiSpacing.xl,
-              ),
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Center(
-                        child: Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(
-                              HoomiSpacing.radiusMd,
-                            ),
-                          ),
-                          child: Icon(
-                            Icons.home_rounded,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: HoomiSpacing.xl),
+                      const HoomiMark(size: 48),
+                      const SizedBox(height: 28),
                       Text(
                         title,
-                        style: theme.textTheme.displaySmall,
-                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.8,
+                          color: colors.ink,
+                        ),
                       ),
-                      const SizedBox(height: HoomiSpacing.sm),
+                      const SizedBox(height: 8),
                       Text(
                         subtitle,
-                        style: theme.textTheme.bodyLarge,
-                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: colors.inkSoft,
+                          height: 1.5,
+                        ),
                       ),
-                      const SizedBox(height: HoomiSpacing.xl),
+                      const SizedBox(height: 24),
                       child,
                     ],
                   ),
