@@ -15,15 +15,14 @@ class NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    final typeColor = _colorForType(notification.type, colors, colorScheme);
+    final typeColor = _colorForType(notification.type, colors);
     final typeIcon = _iconForType(notification.type);
 
     final card = Card(
-      color: colors.surfaceVariant,
+      color: colors.surfaceAlt,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -58,7 +57,7 @@ class NotificationTile extends StatelessWidget {
             Text(
               notification.message,
               style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
+                color: colors.inkSoft,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -67,7 +66,7 @@ class NotificationTile extends StatelessWidget {
             Text(
               _formatRelativeTime(notification.createdAt),
               style: textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
+                color: colors.inkSoft,
               ),
             ),
           ],
@@ -82,7 +81,7 @@ class NotificationTile extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(
           left: BorderSide(
-            color: colors.primary,
+            color: colors.accent,
             width: 4,
           ),
         ),
@@ -91,11 +90,7 @@ class NotificationTile extends StatelessWidget {
     );
   }
 
-  Color _colorForType(
-    String? type,
-    HoomiColors colors,
-    ColorScheme colorScheme,
-  ) {
+  Color _colorForType(String? type, HoomiColors colors) {
     switch (type) {
       case 'warning':
         return colors.warning;
