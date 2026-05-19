@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/permissions/auth_user_permissions.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/ui/auth_error_banner.dart';
@@ -15,6 +16,7 @@ class InvitesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final colors = theme.extension<HoomiColors>()!;
     final state = ref.watch(invitesControllerProvider);
     final notifier = ref.read(invitesControllerProvider.notifier);
     final user = ref.watch(authControllerProvider).user;
@@ -26,8 +28,8 @@ class InvitesScreen extends ConsumerWidget {
           ? FloatingActionButton(
               onPressed: () => _showCreateDialog(context, ref),
               tooltip: 'Create Invitation',
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
+              backgroundColor: colors.accent,
+              foregroundColor: Colors.white,
               child: const Icon(Icons.add),
             )
           : null,
@@ -120,14 +122,16 @@ class InvitesScreen extends ConsumerWidget {
           },
         ),
         actions: [
-          TextButton(
+          OutlinedButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Discard'),
           ),
           Consumer(
             builder: (context, ref, _) {
               final isCreating = ref.watch(invitesControllerProvider).isCreating;
+              final dialogColors = Theme.of(context).extension<HoomiColors>()!;
               return FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: dialogColors.accent, foregroundColor: Colors.white),
                 onPressed: isCreating
                     ? null
                     : () async {

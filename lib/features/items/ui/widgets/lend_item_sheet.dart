@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/lending_tab_controller.dart';
 import '../../models/item_models.dart';
@@ -43,6 +45,7 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final dateFormat = DateFormat.yMMMd(locale);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Padding(
       padding: EdgeInsets.only(
@@ -78,7 +81,9 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
                 decoration: InputDecoration(
                   labelText: l10n.lendingBorrowerNameLabel,
                   errorText: _borrowerError,
-                  border: const OutlineInputBorder(),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.hairlineSoft)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.accent, width: 2)),
                 ),
                 textCapitalization: TextCapitalization.words,
                 onChanged: (_) {
@@ -138,7 +143,9 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
                 controller: _notesController,
                 decoration: InputDecoration(
                   labelText: l10n.lendingNotesLabel,
-                  border: const OutlineInputBorder(),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.hairlineSoft)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd), borderSide: BorderSide(color: colors.accent, width: 2)),
                 ),
                 maxLines: 3,
               ),
@@ -146,6 +153,7 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
 
               // Save button — T-11-03-01: disabled when submitting
               FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: colors.accent, foregroundColor: Colors.white),
                 onPressed: _isSubmitting ? null : () => _submit(context),
                 icon: _isSubmitting
                     ? const SizedBox(
