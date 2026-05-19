@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -57,6 +58,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(itemsControllerProvider);
     final taxonomyState = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(itemsControllerProvider.notifier);
@@ -91,32 +93,6 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
 
     return Scaffold(
       floatingActionButton: const QuickCreateFab(),
-      appBar: AppBar(
-        title: Text(l10n.itemsInventoryTitle),
-        actions: [
-          PopupMenuButton<_AppBarAction>(
-            icon: const Icon(Icons.more_vert),
-            onSelected: (action) {
-              switch (action) {
-                case _AppBarAction.importCsv:
-                  _onImportCsv(context);
-                case _AppBarAction.exportCsv:
-                  _onExportCsv(context);
-              }
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: _AppBarAction.importCsv,
-                child: Text(l10n.itemsImportCsv),
-              ),
-              PopupMenuItem(
-                value: _AppBarAction.exportCsv,
-                child: Text(l10n.itemsExportCsv),
-              ),
-            ],
-          ),
-        ],
-      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
@@ -124,47 +100,59 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final breakpoint = constraints.breakpoint;
-              final horizontalPadding = switch (breakpoint) {
+              final hPad = switch (breakpoint) {
                 LayoutBreakpoint.compact => HoomiSpacing.md,
                 LayoutBreakpoint.medium => HoomiSpacing.lg,
                 LayoutBreakpoint.expanded => HoomiSpacing.xl,
               };
 
-              return SingleChildScrollView(
+              return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPadding,
-                  HoomiSpacing.lg,
-                  horizontalPadding,
-                  HoomiSpacing.xl,
-                ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1120),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (state.isRefreshing) ...[
-                          const LinearProgressIndicator(),
-                          const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        if (state.isSelectionMode)
-                          BulkSelectionBar(
-                            selectedCount: state.selectedItemIds.length,
-                            onClearSelection: controller.clearSelection,
-                            onChooseAction: () => _showBulkActionSheet(context),
-                          )
-                        else
-                          _ItemsHeader(
-                            resultCountLabel: l10n.itemsShownCount(
-                              state.shownCount,
-                              state.total,
-                            ),
-                            viewMode: state.viewMode,
-                            onViewModeChanged: controller.setViewMode,
+                slivers: [
+                  SliverAppBar(
+                    pinned: true,
+                    backgroundColor: colors.bgRaised,
+                    title: Text(
+                      l10n.itemsInventoryTitle,
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                        color: colors.ink,
+                      ),
+                    ),
+                    actions: [
+                      PopupMenuButton<_AppBarAction>(
+                        icon: const Icon(Icons.more_vert),
+                        onSelected: (action) {
+                          switch (action) {
+                            case _AppBarAction.importCsv:
+                              _onImportCsv(context);
+                            case _AppBarAction.exportCsv:
+                              _onExportCsv(context);
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: _AppBarAction.importCsv,
+                            child: Text(l10n.itemsImportCsv),
                           ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        ItemsSearchField(
+                          PopupMenuItem(
+                            value: _AppBarAction.exportCsv,
+                            child: Text(l10n.itemsExportCsv),
+                          ),
+                        ],
+                      ),
+                    ],
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(56),
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          hPad,
+                          0,
+                          hPad,
+                          HoomiSpacing.sm,
+                        ),
+                        child: ItemsSearchField(
                           controller: _searchController,
                           hintText: l10n.itemsSearchHint,
                           filterTooltip: l10n.itemsFilterTooltip,
@@ -176,6 +164,36 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                           onInfoTap: () => _showSearchTipsSheet(context),
                           onSubmitted: _onSearchSubmitted,
                         ),
+                      ),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(
+                      hPad,
+                      HoomiSpacing.sm,
+                      hPad,
+                      HoomiSpacing.xl,
+                    ),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate([
+                        if (state.isRefreshing)
+                          const LinearProgressIndicator(),
+                        if (state.isSelectionMode)
+                          BulkSelectionBar(
+                            selectedCount: state.selectedItemIds.length,
+                            onClearSelection: controller.clearSelection,
+                            onChooseAction: () =>
+                                _showBulkActionSheet(context),
+                          )
+                        else
+                          _ItemsHeader(
+                            resultCountLabel: l10n.itemsShownCount(
+                              state.shownCount,
+                              state.total,
+                            ),
+                            viewMode: state.viewMode,
+                            onViewModeChanged: controller.setViewMode,
+                          ),
                         const SizedBox(height: HoomiSpacing.sm),
                         ActiveFilterChips(
                           query: state.query,
@@ -240,10 +258,10 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                           onLoadMore: controller.loadMore,
                           onRetryLoadMore: controller.retryLoadMore,
                         ),
-                      ],
+                      ]),
                     ),
                   ),
-                ),
+                ],
               );
             },
           ),
