@@ -62,11 +62,13 @@ Progress: [███████████████████████
 | 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Complete ✅ 2026-05-19 |
 | 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Complete ✅ 2026-05-19 |
 | 38 | Organize & Workflows Restyling | ORG-01 – ORG-03, WORK-01 – WORK-03 | Complete ✅ 2026-05-19 |
-| 39 | Settings & Profile Restyling | SET-01 – SET-05 | Not started |
+| 39 | Settings & Profile Restyling | SET-01 – SET-05 | In progress (1/5 plans done) |
 | 40 | Sheets, Modals & Polish | MOD-01 – MOD-05 | Not started |
 
 ## Decisions
 
+- HoomiTypography accessed via ThemeExtension instance (no static tokens) — use Theme.of(context).extension<HoomiTypography>()!.displayTitle for largeTitle (28/w700)
+- HoomiSpacing.radiusMd (8dp) is the correct constant for icon container radius — radiusSm does not exist
 - Partial items counted as 0.5 in coverage scoring (Phase 32 audit)
 - 3-tier severity: Critical (route/screen missing), Major (feature missing), Minor (UI detail missing)
 - Platform adaptations (route renames, UX pattern changes) are NOT counted as gaps
