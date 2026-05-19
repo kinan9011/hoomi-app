@@ -6,6 +6,7 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/auth_repository.dart';
+import '../models/auth_models.dart';
 import 'auth_error_banner.dart';
 import 'auth_form_shell.dart';
 
@@ -20,9 +21,34 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
   bool _isSubmitting = false;
   bool _submitted = false;
   String? _error;
+  UnblockRequest? _unblockRequest;
+  bool _isLoadingRequest = true;
 
   final _reasonController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUnblockRequest();
+  }
+
+  Future<void> _loadUnblockRequest() async {
+    try {
+      final request =
+          await ref.read(authRepositoryProvider).fetchUnblockRequest();
+      if (mounted) {
+        setState(() {
+          _unblockRequest = request;
+          _isLoadingRequest = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _isLoadingRequest = false);
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -93,7 +119,87 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
     );
   }
 
-  Widget _buildContent(AppLocalizations l10n, HoomiColors colors) {
+  Widget _buildPendingCard(AppLocalizations l10n, HoomiColors colors) {
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.info.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        border: Border.all(color: colors.info.withValues(alpha: 0.40)),
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.schedule_outlined, color: colors.info, size: 20),
+              const SizedBox(width: HoomiSpacing.sm),
+              Text(
+                l10n.blockedPendingTitle,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            l10n.blockedPendingBody,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: colors.inkSoft,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDeniedCard(AppLocalizations l10n, HoomiColors colors) {
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.warning.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        border: Border.all(color: colors.warning.withValues(alpha: 0.40)),
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.warning_amber_outlined, color: colors.warning, size: 20),
+              const SizedBox(width: HoomiSpacing.sm),
+              Text(
+                l10n.blockedDeniedTitle,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            l10n.blockedDeniedBody(_unblockRequest?.reason ?? ''),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: colors.inkSoft,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildForm(AppLocalizations l10n, HoomiColors colors) {
     final labelStyle = TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w700,
@@ -113,55 +219,68 @@ class _BlockedScreenState extends ConsumerState<BlockedScreen> {
           AuthErrorBanner(message: _error!),
           const SizedBox(height: HoomiSpacing.md),
         ],
-        if (_submitted) ...[
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            l10n.blockedSuccessTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center,
+        const SizedBox(height: HoomiSpacing.sm),
+        Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.blockedReasonLabel.toUpperCase(), style: labelStyle),
+              const SizedBox(height: 4),
+              TextFormField(
+                controller: _reasonController,
+                minLines: 3,
+                maxLines: 6,
+                textInputAction: TextInputAction.newline,
+                style: fieldStyle,
+                decoration: _fieldDecoration(colors),
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty)
+                        ? l10n.blockedReasonRequired
+                        : null,
+              ),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.sm),
-          Text(
-            l10n.blockedSuccessBody,
-            style: Theme.of(context).textTheme.bodyMedium,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-        ],
-        if (!_submitted) ...[
-          const SizedBox(height: HoomiSpacing.sm),
-          Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.blockedReasonLabel.toUpperCase(), style: labelStyle),
-                const SizedBox(height: 4),
-                TextFormField(
-                  controller: _reasonController,
-                  minLines: 3,
-                  maxLines: 6,
-                  textInputAction: TextInputAction.newline,
-                  style: fieldStyle,
-                  decoration: _fieldDecoration(colors),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty)
-                          ? l10n.blockedReasonRequired
-                          : null,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-        ],
+        ),
+        const SizedBox(height: HoomiSpacing.md),
         FilledButton(
-          onPressed: (_isSubmitting || _submitted) ? null : _submit,
+          onPressed: _isSubmitting ? null : _submit,
           child: Text(
             _isSubmitting ? l10n.blockedSubmitting : l10n.blockedSubmit,
           ),
         ),
       ],
     );
+  }
+
+  Widget _buildContent(AppLocalizations l10n, HoomiColors colors) {
+    if (_isLoadingRequest) {
+      // State 1: Loading
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: HoomiSpacing.lg),
+        child: Center(child: CircularProgressIndicator.adaptive()),
+      );
+    }
+
+    if (_submitted || _unblockRequest?.status == UnblockStatus.pending) {
+      // State 3: Pending — server-reported or optimistic post-submit
+      return _buildPendingCard(l10n, colors);
+    }
+
+    if (_unblockRequest?.status == UnblockStatus.denied) {
+      // State 4: Denied — show denial card above re-submit form
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildDeniedCard(l10n, colors),
+          const SizedBox(height: HoomiSpacing.md),
+          _buildForm(l10n, colors),
+        ],
+      );
+    }
+
+    // State 2: No request (null) or fetch error — show form (existing behavior)
+    return _buildForm(l10n, colors);
   }
 
   @override
