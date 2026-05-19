@@ -128,3 +128,21 @@ Map<String, dynamic> _$$OidcProviderImplToJson(_$OidcProviderImpl instance) =>
       'name': instance.name,
       'redirect_url': instance.redirectUrl,
     };
+
+_$UnblockRequestImpl _$$UnblockRequestImplFromJson(Map<String, dynamic> json) =>
+    _$UnblockRequestImpl(
+      status: $enumDecode(_$UnblockStatusEnumMap, json['status']),
+      reason: json['reason'] as String?,
+    );
+
+Map<String, dynamic> _$$UnblockRequestImplToJson(
+  _$UnblockRequestImpl instance,
+) => <String, dynamic>{
+  'status': _$UnblockStatusEnumMap[instance.status]!,
+  'reason': instance.reason,
+};
+
+const _$UnblockStatusEnumMap = {
+  UnblockStatus.pending: 'pending',
+  UnblockStatus.denied: 'denied',
+};

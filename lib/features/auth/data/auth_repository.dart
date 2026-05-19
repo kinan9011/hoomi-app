@@ -111,6 +111,19 @@ class AuthRepository {
     );
   }
 
+  Future<UnblockRequest?> fetchUnblockRequest() async {
+    try {
+      final r = await _guard(
+        () => _dio.get<Map<String, dynamic>>(
+          '/api/v1/users/self/unblock-request',
+        ),
+      );
+      return UnblockRequest.fromJson(r.data ?? const {});
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();

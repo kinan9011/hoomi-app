@@ -1457,6 +1457,32 @@
   "blockedSuccessTitle": "Request submitted",
   "blockedSuccessBody": "Your unblock request has been sent. The administrator will review it.",
   "blockedError": "Hoomi could not submit your request. Check your connection and try again.",
+  "blockedPendingTitle": "Request submitted",
+  "blockedPendingBody": "Your unblock request is under review. We'll notify you once a decision has been made.",
+  "blockedDeniedTitle": "Request denied",
+  "blockedDeniedBody": "Your request was denied: {reason}\n\nYou may submit a new request below.",
+  "@blockedDeniedBody": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "loginEmailRequired": "Email is required",
+  "loginEmailInvalid": "Enter a valid email address",
+  "loginPasswordRequired": "Password is required",
+  "registerNameRequired": "Name is required",
+  "registerEmailRequired": "Email is required",
+  "registerEmailInvalid": "Enter a valid email address",
+  "registerPasswordRequired": "Password is required",
+  "registerConfirmPasswordRequired": "Please confirm your password",
+  "confirmPasswordLabel": "Confirm Password",
+  "registerPasswordMismatch": "Passwords do not match",
+  "registerTermsRequired": "You must accept the Terms of Service to continue",
+  "registerTermsPrefix": "I agree to the ",
+  "termsOfServiceLabel": "Terms of Service",
+  "forgotPasswordEmailRequired": "Email is required",
+  "forgotPasswordEmailInvalid": "Enter a valid email address",
+  "twoFactorCodeRequired": "Please enter your verification code",
+  "payActivating": "Activating your subscription…",
   "orContinueWith": "Or continue with",
 
   "notifBell": "Notifications",
