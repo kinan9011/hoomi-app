@@ -30,6 +30,7 @@ import '../../features/items/data/item_form_controller.dart';
 import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
+import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
 import '../../features/calendar/ui/calendar_screen.dart';
@@ -366,8 +367,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: ':id',
-                    // TODO(35-06): replace with LocationDetailScreen(locationId: state.pathParameters['id']!) once created
-                    builder: (context, state) => const SizedBox.shrink(),
+                    builder: (context, state) => LocationDetailScreen(
+                      locationId: state.pathParameters['id']!,
+                    ),
                   ),
                 ],
               ),
