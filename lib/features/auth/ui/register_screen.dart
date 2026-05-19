@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
@@ -24,6 +25,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _passwordController = TextEditingController();
   final _groupTokenController = TextEditingController();
 
+  bool _obscurePassword = true;
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -33,14 +36,59 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     super.dispose();
   }
 
+  InputDecoration _fieldDecoration(
+    HoomiColors colors, {
+    Widget? suffixIcon,
+  }) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: colors.hairlineSoft),
+    );
+    return InputDecoration(
+      filled: true,
+      fillColor: colors.surfaceAlt,
+      floatingLabelBehavior: FloatingLabelBehavior.never,
+      labelText: null,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      border: border,
+      enabledBorder: border,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.accent, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger, width: 1.5),
+      ),
+      suffixIcon: suffixIcon,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final authState = ref.watch(authControllerProvider);
     final showBackendError =
         authState.status == AuthStatus.failure &&
         authState.errorMessage == 'register';
     final isSubmitting = authState.status == AuthStatus.authenticating;
+
+    final labelStyle = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.6,
+      color: colors.inkMuted,
+    );
+    final fieldStyle = TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: colors.ink,
+    );
 
     return AuthFormShell(
       title: l10n.registerHeading,
@@ -54,40 +102,92 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AuthErrorBanner(message: l10n.registerBackendError),
               const SizedBox(height: HoomiSpacing.md),
             ],
-            TextFormField(
-              controller: _nameController,
-              decoration: InputDecoration(labelText: l10n.nameLabel),
-              validator: (value) => (value == null || value.trim().isEmpty)
-                  ? l10n.nameLabel
-                  : null,
+            // Name field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.nameLabel.toUpperCase(), style: labelStyle),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _nameController,
+                  style: fieldStyle,
+                  decoration: _fieldDecoration(colors),
+                  validator: (value) =>
+                      (value == null || value.trim().isEmpty)
+                          ? l10n.nameLabel
+                          : null,
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _emailController,
-              decoration: InputDecoration(labelText: l10n.email),
-              keyboardType: TextInputType.emailAddress,
-              validator: (value) {
-                final trimmed = value?.trim() ?? '';
-                return trimmed.isEmpty || !trimmed.contains('@')
-                    ? l10n.email
-                    : null;
-              },
+            const SizedBox(height: 8),
+            // Email field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.email.toUpperCase(), style: labelStyle),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _emailController,
+                  style: fieldStyle,
+                  decoration: _fieldDecoration(colors),
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (value) {
+                    final trimmed = value?.trim() ?? '';
+                    return trimmed.isEmpty || !trimmed.contains('@')
+                        ? l10n.email
+                        : null;
+                  },
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _passwordController,
-              decoration: InputDecoration(labelText: l10n.password),
-              obscureText: true,
-              validator: (value) =>
-                  (value == null || value.isEmpty) ? l10n.password : null,
+            const SizedBox(height: 8),
+            // Password field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.password.toUpperCase(), style: labelStyle),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _passwordController,
+                  style: fieldStyle,
+                  obscureText: _obscurePassword,
+                  decoration: _fieldDecoration(
+                    colors,
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: colors.inkMuted,
+                      ),
+                      tooltip: _obscurePassword
+                          ? l10n.showPassword
+                          : l10n.hidePassword,
+                      onPressed: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                    ),
+                  ),
+                  validator: (value) =>
+                      (value == null || value.isEmpty) ? l10n.password : null,
+                ),
+              ],
             ),
-            const SizedBox(height: HoomiSpacing.md),
-            TextFormField(
-              controller: _groupTokenController,
-              decoration: InputDecoration(
-                labelText: l10n.groupTokenLabel,
-                helperText: l10n.groupTokenHelper,
-              ),
+            const SizedBox(height: 8),
+            // Group token field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.groupTokenLabel.toUpperCase(), style: labelStyle),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _groupTokenController,
+                  style: fieldStyle,
+                  decoration: _fieldDecoration(colors),
+                ),
+              ],
             ),
             const SizedBox(height: HoomiSpacing.md),
             FilledButton(

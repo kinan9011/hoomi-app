@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/auth_repository.dart';
@@ -64,6 +65,35 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     }
   }
 
+  InputDecoration _fieldDecoration(HoomiColors colors, {Widget? suffixIcon}) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: colors.hairlineSoft),
+    );
+    return InputDecoration(
+      filled: true,
+      fillColor: colors.surfaceAlt,
+      floatingLabelBehavior: FloatingLabelBehavior.never,
+      labelText: null,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      border: border,
+      enabledBorder: border,
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.accent, width: 1.5),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: colors.danger, width: 1.5),
+      ),
+      suffixIcon: suffixIcon,
+    );
+  }
+
   Widget _buildSuccess(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,7 +120,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     );
   }
 
-  Widget _buildForm(AppLocalizations l10n) {
+  Widget _buildForm(AppLocalizations l10n, HoomiColors colors) {
+    final labelStyle = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.6,
+      color: colors.inkMuted,
+    );
+    final fieldStyle = TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: colors.ink,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -100,20 +142,28 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         ],
         Form(
           key: _formKey,
-          child: TextFormField(
-            controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.done,
-            autocorrect: false,
-            decoration: InputDecoration(labelText: l10n.email),
-            validator: (v) {
-              final trimmed = v?.trim() ?? '';
-              if (trimmed.isEmpty || !trimmed.contains('@')) {
-                return l10n.email;
-              }
-              return null;
-            },
-            onFieldSubmitted: (_) => _submit(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.email.toUpperCase(), style: labelStyle),
+              const SizedBox(height: 4),
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                autocorrect: false,
+                style: fieldStyle,
+                decoration: _fieldDecoration(colors),
+                validator: (v) {
+                  final trimmed = v?.trim() ?? '';
+                  if (trimmed.isEmpty || !trimmed.contains('@')) {
+                    return l10n.email;
+                  }
+                  return null;
+                },
+                onFieldSubmitted: (_) => _submit(),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: HoomiSpacing.lg),
@@ -132,11 +182,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return AuthFormShell(
       title: l10n.forgotPasswordHeading,
       subtitle: l10n.forgotPasswordBody,
-      child: _success ? _buildSuccess(l10n) : _buildForm(l10n),
+      child: _success ? _buildSuccess(l10n) : _buildForm(l10n, colors),
     );
   }
 }
