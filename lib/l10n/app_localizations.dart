@@ -6524,6 +6524,126 @@ abstract class AppLocalizations {
   /// **'Hoomi could not submit your request. Check your connection and try again.'**
   String get blockedError;
 
+  /// No description provided for @blockedPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request submitted'**
+  String get blockedPendingTitle;
+
+  /// No description provided for @blockedPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unblock request is under review. We\'ll notify you once a decision has been made.'**
+  String get blockedPendingBody;
+
+  /// No description provided for @blockedDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request denied'**
+  String get blockedDeniedTitle;
+
+  /// No description provided for @blockedDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was denied: {reason}\n\nYou may submit a new request below.'**
+  String blockedDeniedBody(String reason);
+
+  /// No description provided for @loginEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get loginEmailRequired;
+
+  /// No description provided for @loginEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get loginEmailInvalid;
+
+  /// No description provided for @loginPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get loginPasswordRequired;
+
+  /// No description provided for @registerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get registerNameRequired;
+
+  /// No description provided for @registerEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get registerEmailRequired;
+
+  /// No description provided for @registerEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get registerEmailInvalid;
+
+  /// No description provided for @registerPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get registerPasswordRequired;
+
+  /// No description provided for @registerConfirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get registerConfirmPasswordRequired;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @registerPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get registerPasswordMismatch;
+
+  /// No description provided for @registerTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept the Terms of Service to continue'**
+  String get registerTermsRequired;
+
+  /// No description provided for @registerTermsPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the '**
+  String get registerTermsPrefix;
+
+  /// No description provided for @forgotPasswordEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get forgotPasswordEmailRequired;
+
+  /// No description provided for @forgotPasswordEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get forgotPasswordEmailInvalid;
+
+  /// No description provided for @twoFactorCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your verification code'**
+  String get twoFactorCodeRequired;
+
+  /// No description provided for @payActivating.
+  ///
+  /// In en, this message translates to:
+  /// **'Activating your subscription…'**
+  String get payActivating;
+
   /// No description provided for @orContinueWith.
   ///
   /// In en, this message translates to:

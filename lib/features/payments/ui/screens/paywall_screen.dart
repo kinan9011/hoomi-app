@@ -28,6 +28,7 @@ class PaywallScreen extends ConsumerStatefulWidget {
 class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   final Map<SubscriptionTier, bool> _isLoading = <SubscriptionTier, bool>{};
   bool _isRestoring = false;
+  bool _isPurchasing = false;
   String? _purchaseError;
 
   @override
@@ -35,6 +36,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final statusAsync = ref.watch(subscriptionStatusNotifierProvider);
+
+    ref.listen(subscriptionStatusNotifierProvider, (prev, next) {
+      next.whenData((status) {
+        if (status.tier == SubscriptionTier.premium && _isPurchasing) {
+          if (mounted) setState(() => _isPurchasing = false);
+        }
+      });
+    });
 
     return statusAsync.when(
       loading: () => Scaffold(
@@ -54,11 +63,34 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       data: (status) => Scaffold(
         appBar: AppBar(title: const SizedBox.shrink()),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(HoomiSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+          child: Column(
+            children: [
+              if (_isPurchasing) ...[
+                LinearProgressIndicator(
+                  backgroundColor: colors.accentSoft,
+                  valueColor: AlwaysStoppedAnimation<Color>(colors.accent),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: Text(
+                    l10n.payActivating,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: colors.inkSoft,
+                    ),
+                  ),
+                ),
+              ],
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(HoomiSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                 Row(
                   children: [
                     const HoomiMark(size: 40),
@@ -155,8 +187,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                     textAlign: TextAlign.center,
                   ),
                 ],
-              ],
-            ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -240,6 +275,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         final product = _firstProduct(response, kPremiumProductId);
         await repository.purchasePremium(product);
       }
+      if (mounted) setState(() => _isPurchasing = true);
     } catch (_) {
       if (mounted) {
         setState(() => _purchaseError = l10n.payPurchaseError);

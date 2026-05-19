@@ -3489,6 +3489,70 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.';
 
   @override
+  String get blockedPendingTitle => 'Request submitted';
+
+  @override
+  String get blockedPendingBody =>
+      'Your unblock request is under review. We\'ll notify you once a decision has been made.';
+
+  @override
+  String get blockedDeniedTitle => 'Request denied';
+
+  @override
+  String blockedDeniedBody(String reason) {
+    return 'Your request was denied: $reason\n\nYou may submit a new request below.';
+  }
+
+  @override
+  String get loginEmailRequired => 'Email is required';
+
+  @override
+  String get loginEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get loginPasswordRequired => 'Password is required';
+
+  @override
+  String get registerNameRequired => 'Name is required';
+
+  @override
+  String get registerEmailRequired => 'Email is required';
+
+  @override
+  String get registerEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get registerPasswordRequired => 'Password is required';
+
+  @override
+  String get registerConfirmPasswordRequired => 'Please confirm your password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm Password';
+
+  @override
+  String get registerPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get registerTermsRequired =>
+      'You must accept the Terms of Service to continue';
+
+  @override
+  String get registerTermsPrefix => 'I agree to the ';
+
+  @override
+  String get forgotPasswordEmailRequired => 'Email is required';
+
+  @override
+  String get forgotPasswordEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get twoFactorCodeRequired => 'Please enter your verification code';
+
+  @override
+  String get payActivating => 'Activating your subscription…';
+
+  @override
   String get orContinueWith => 'أو تابع بـ';
 
   @override
