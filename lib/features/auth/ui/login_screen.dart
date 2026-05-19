@@ -156,9 +156,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               textInputAction: TextInputAction.next,
               validator: (value) {
                 final trimmed = value?.trim() ?? '';
-                if (trimmed.isEmpty || !trimmed.contains('@')) {
-                  return l10n.email;
-                }
+                if (trimmed.isEmpty) return l10n.loginEmailRequired;
+                if (!trimmed.contains('@')) return l10n.loginEmailInvalid;
                 return null;
               },
             ),
@@ -185,9 +184,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               obscureText: _obscurePassword,
               validator: (value) {
-                if ((value ?? '').isEmpty) {
-                  return l10n.password;
-                }
+                if (value == null || value.isEmpty) return l10n.loginPasswordRequired;
                 return null;
               },
             ),
