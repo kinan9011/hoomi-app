@@ -225,7 +225,13 @@ Plans:
   3. Lend item sheet and Invite member sheet form fields, spacing, and button styling match prototype
   4. Notifications screen shows card-based items (icon + title + body + timestamp) with swipe-to-dismiss
   5. Global search overlay shows a recent-search chips row and result tiles with 48dp image, title at 16/w700, and location in 13/regular inkSoft
-**Plans:** TBD (created during plan-phase)
+**Plans:** 5 plans
+Plans:
+- [ ] 40-01-PLAN.md — Scan frame accent stroke + radiusLg corners (MOD-01)
+- [ ] 40-02-PLAN.md — Quick-create 3-column Row grid (MOD-02)
+- [ ] 40-03-PLAN.md — Lend sheet + Invite dialog FilledButton accent migration (MOD-03)
+- [ ] 40-04-PLAN.md — NotificationTile Card wrap + type-specific icon containers (MOD-04)
+- [ ] 40-05-PLAN.md — SearchResultTile 48dp accentSoft circle + surfaceAlt chips (MOD-05)
 **UI hint**: yes
 
 ---
