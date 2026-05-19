@@ -6,7 +6,8 @@
 ## Milestones
 
 - [x] **v1.0 MVP** — Phases 1-31 (shipped 2026-05-17)
-- [ ] **v2.0 UI Redesign** — Phases 33-40 (in progress)
+- [x] **v2.0 UI Redesign** — Phases 33-40 (shipped 2026-05-20)
+- [ ] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (in progress)
 
 ## Phases
 
@@ -66,16 +67,30 @@
 
 </details>
 
-### v2.0 UI Redesign (Phases 33-40)
+<details>
+<summary>✅ v2.0 UI Redesign (Phases 33-40) — SHIPPED 2026-05-20</summary>
 
 - [x] **Phase 33: Design System v2** — Token architecture, multi-accent palettes, typography, density, shadows, card style — completed 2026-05-18
-- [ ] **Phase 34: Shell & Navigation** — More menu screen, raised-FAB scan tab, Home rename, bgRaised bottom bar, Appearance screen
-- [ ] **Phase 35: New & Missing Screens** — Splash, Onboarding (3-step), NoCollections, LocationDetail, TagDetail, ConfirmDeleteSheet
-- [ ] **Phase 36: Auth UI Restyling** — AuthFormShell v2, Login, Register, 2FA/ForgotPassword/Blocked, PaywallScreen
+- [x] **Phase 34: Shell & Navigation** — More menu screen, raised-FAB scan tab, Home rename, bgRaised bottom bar, Appearance screen — completed 2026-05-20
+- [x] **Phase 35: New & Missing Screens** — Splash, Onboarding (3-step), NoCollections, LocationDetail, TagDetail, ConfirmDeleteSheet — completed 2026-05-19
+- [x] **Phase 36: Auth UI Restyling** — AuthFormShell v2, Login, Register, 2FA/ForgotPassword/Blocked, PaywallScreen — completed 2026-05-19
 - [x] **Phase 37: Dashboard & Items Restyling** — Bento-grid dashboard, Items list/card/detail/edit, Activity and Lending standalone screens — completed 2026-05-19
 - [x] **Phase 38: Organize & Workflows Restyling** — Locations tree, Templates grid, Calendar, Maintenance, Reports — completed 2026-05-19
-- [ ] **Phase 39: Settings & Profile Restyling** — More menu tiles, Home Settings hub, People & Roles tabs, Profile, Security
-- [ ] **Phase 40: Sheets, Modals & Polish** — Scanner overlay, Quick-create sheet, Lend/Invite sheets, Notifications, Global search
+- [x] **Phase 39: Settings & Profile Restyling** — More menu tiles, Home Settings hub, People & Roles tabs, Profile, Security — completed 2026-05-20
+- [x] **Phase 40: Sheets, Modals & Polish** — Scanner overlay, Quick-create sheet, Lend/Invite sheets, Notifications, Global search — completed 2026-05-20
+
+</details>
+
+### v3.0 Complete Web Frontend Parity (Phases 41-48)
+
+- [ ] **Phase 41: Auth & Public Flows** — Audit and fix all auth form validations, blocked screen, subscribe flow
+- [ ] **Phase 42: Item Detail Completeness** — Move History tab, subitems, attachment grouping, purchase/warranty/insurance/sold sections, QR card, quantity inline edit, duplicate with options, save-as-template, create sub-item, show/hide empty fields
+- [ ] **Phase 43: Items List Completeness** — #assetId search, custom-field filters, negate tags, photo filter, sort options, reset filter, CSV/JSON export, save-as-template/duplicate from list, query syntax tips
+- [ ] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
+- [ ] **Phase 45: Reports, Tools & Shared Links** — Label generator all options, BOM report, insurance report, all data-action tools, public shared item viewer, shares management
+- [ ] **Phase 46: Settings & Account** — Notification log screen, full notifier types, subscription management, profile fields, security (sessions), API keys
+- [ ] **Phase 47: Admin & Notifications** — Support-links admin screen, verify all admin screens complete, notification list actions, notification preferences
+- [ ] **Phase 48: Calendar, Maintenance & Analytics** — Calendar month/list views + event click-through, maintenance create/edit/filter/snooze, analytics all chart types + filter/drill-down
 
 ---
 
@@ -112,10 +127,10 @@ Plans:
   5. Appearance screen is reachable from the More menu and provides theme mode toggle, accent palette picker (5 options with live preview), card style selector, density selector, and language picker
 **Plans:** 4 plans
 Plans:
-- [ ] 34-01-PLAN.md — L10n keys, AppRoutes constants, 4-branch GoRouter restructuring
-- [ ] 34-02-PLAN.md — AdaptiveShell: Scan FAB + bgRaised NavigationBar
-- [ ] 34-03-PLAN.md — MoreMenuScreen (7 tiles)
-- [ ] 34-04-PLAN.md — AppearanceScreen (theme, accent, card style, density, language)
+- [x] 34-01-PLAN.md — L10n keys, AppRoutes constants, 4-branch GoRouter restructuring
+- [x] 34-02-PLAN.md — AdaptiveShell: Scan FAB + bgRaised NavigationBar
+- [x] 34-03-PLAN.md — MoreMenuScreen (7 tiles)
+- [x] 34-04-PLAN.md — AppearanceScreen (theme, accent, card style, density, language)
 **UI hint**: yes
 
 ### Phase 35: New & Missing Screens
@@ -131,13 +146,13 @@ Plans:
   6. Destructive actions throughout the app use ConfirmDeleteSheet (icon + title + description + destructive action callback) instead of ad-hoc AlertDialogs
 **Plans:** 7 plans
 Plans:
-- [ ] 35-01-PLAN.md — ConfirmDeleteSheet widget + migrate 3 delete dialogs (SCR-06)
-- [ ] 35-02-PLAN.md — Router scaffolding: AppRoutes constants, /onboarding, /locations/:id, /tags/:id, getLocation repo method
-- [ ] 35-03-PLAN.md — OnboardingNotifier (firstRunProvider), SplashScreen, router firstRun redirect
-- [ ] 35-04-PLAN.md — OnboardingScreen 3-step carousel with art placeholders (SCR-02)
-- [ ] 35-05-PLAN.md — NoCollectionsScreen + DashboardScreen guard (SCR-03)
-- [ ] 35-06-PLAN.md — LocationDetailController + LocationDetailScreen (SCR-04)
-- [ ] 35-07-PLAN.md — TagDetailController + TagDetailScreen (SCR-05)
+- [x] 35-01-PLAN.md — ConfirmDeleteSheet widget + migrate 3 delete dialogs (SCR-06)
+- [x] 35-02-PLAN.md — Router scaffolding: AppRoutes constants, /onboarding, /locations/:id, /tags/:id, getLocation repo method
+- [x] 35-03-PLAN.md — OnboardingNotifier (firstRunProvider), SplashScreen, router firstRun redirect
+- [x] 35-04-PLAN.md — OnboardingScreen 3-step carousel with art placeholders (SCR-02)
+- [x] 35-05-PLAN.md — NoCollectionsScreen + DashboardScreen guard (SCR-03)
+- [x] 35-06-PLAN.md — LocationDetailController + LocationDetailScreen (SCR-04)
+- [x] 35-07-PLAN.md — TagDetailController + TagDetailScreen (SCR-05)
 **UI hint**: yes
 
 ### Phase 36: Auth UI Restyling
@@ -151,11 +166,11 @@ Plans:
   4. PaywallScreen tier cards display a rounded card, feature list, and per-tier CTA button matching prototype visual style
 **Plans:** 5 plans
 Plans:
-- [ ] 36-01-PLAN.md — HoomiMark widget + AuthFormShell v2 restyle
-- [ ] 36-02-PLAN.md — LoginScreen v2 FieldGroup inputs + OIDC grid
-- [ ] 36-03-PLAN.md — RegisterScreen + TwoFactor + ForgotPassword + Blocked v2 inputs
-- [ ] 36-04-PLAN.md — PaywallScreen TierCard HoomiColors migration + inline header
-- [ ] 36-05-PLAN.md — Phase integration check + human verification
+- [x] 36-01-PLAN.md — HoomiMark widget + AuthFormShell v2 restyle
+- [x] 36-02-PLAN.md — LoginScreen v2 FieldGroup inputs + OIDC grid
+- [x] 36-03-PLAN.md — RegisterScreen + TwoFactor + ForgotPassword + Blocked v2 inputs
+- [x] 36-04-PLAN.md — PaywallScreen TierCard HoomiColors migration + inline header
+- [x] 36-05-PLAN.md — Phase integration check + human verification
 **UI hint**: yes
 
 ### Phase 37: Dashboard & Items Restyling
@@ -174,11 +189,11 @@ Plans:
   9. Item Lending is a standalone screen reachable from Item Detail, showing active and history lending cards with borrower name, date range, and return action
 **Plans:** 5 plans
 Plans:
-- [ ] 37-01-PLAN.md — SectionHeader widget + dashboard bento grid + StatCard restyle (DASH-01, DASH-02, DASH-03)
-- [ ] 37-02-PLAN.md — Items list SliverAppBar + embedded search + ItemCard restyle (INV-01, INV-02)
-- [ ] 37-03-PLAN.md — Item detail hero + sections restyle + form fields + View Activity/Lending links (INV-03, INV-04)
-- [ ] 37-04-PLAN.md — ItemActivityScreen + ItemLendingScreen + GoRouter registration (INV-05, INV-06)
-- [ ] 37-05-PLAN.md — Full analyze sweep + human visual verification (all requirements)
+- [x] 37-01-PLAN.md — SectionHeader widget + dashboard bento grid + StatCard restyle (DASH-01, DASH-02, DASH-03)
+- [x] 37-02-PLAN.md — Items list SliverAppBar + embedded search + ItemCard restyle (INV-01, INV-02)
+- [x] 37-03-PLAN.md — Item detail hero + sections restyle + form fields + View Activity/Lending links (INV-03, INV-04)
+- [x] 37-04-PLAN.md — ItemActivityScreen + ItemLendingScreen + GoRouter registration (INV-05, INV-06)
+- [x] 37-05-PLAN.md — Full analyze sweep + human visual verification (all requirements)
 **UI hint**: yes
 
 ### Phase 38: Organize & Workflows Restyling
@@ -227,11 +242,113 @@ Plans:
   5. Global search overlay shows a recent-search chips row and result tiles with 48dp image, title at 16/w700, and location in 13/regular inkSoft
 **Plans:** 5 plans
 Plans:
-- [ ] 40-01-PLAN.md — Scan frame accent stroke + radiusLg corners (MOD-01)
-- [ ] 40-02-PLAN.md — Quick-create 3-column Row grid (MOD-02)
-- [ ] 40-03-PLAN.md — Lend sheet + Invite dialog FilledButton accent migration (MOD-03)
-- [ ] 40-04-PLAN.md — NotificationTile Card wrap + type-specific icon containers (MOD-04)
-- [ ] 40-05-PLAN.md — SearchResultTile 48dp accentSoft circle + surfaceAlt chips (MOD-05)
+- [x] 40-01-PLAN.md — Scan frame accent stroke + radiusLg corners (MOD-01)
+- [x] 40-02-PLAN.md — Quick-create 3-column Row grid (MOD-02)
+- [x] 40-03-PLAN.md — Lend sheet + Invite dialog FilledButton accent migration (MOD-03)
+- [x] 40-04-PLAN.md — NotificationTile Card wrap + type-specific icon containers (MOD-04)
+- [x] 40-05-PLAN.md — SearchResultTile 48dp accentSoft circle + surfaceAlt chips (MOD-05)
+**UI hint**: yes
+
+---
+
+### Phase 41: Auth & Public Flows
+**Goal:** All authentication and public screens match the web frontend's functional behavior — field-level validation feedback, complete registration fields, blocked-account UX, and subscribe/paywall flow all parity web.
+**Depends on:** Phase 40 (v2.0 complete)
+**Requirements:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
+**Success Criteria** (what must be TRUE):
+  1. Login, register, forgot-password, and 2FA forms show field-level validation error messages matching web rules (e.g. required, invalid email, password mismatch, invalid 2FA code)
+  2. Registration form includes all web fields: name, email, password, confirm-password, and terms-acceptance checkbox; submitting with any field invalid shows the correct inline error
+  3. Blocked-account screen shows unblock-request form (message input + submit) when no request is pending, and shows pending/denied states with reason when applicable, matching web `/blocked`
+  4. Subscribe screen shows pricing tiers and Stripe checkout path; `/subscribe/success` shows a polling/redirect card that resolves after subscription activation
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 42: Item Detail Completeness
+**Goal:** Item detail matches all web `/item/:id` tabs and actions — Move History tab is present, all Details-tab sections are visible (purchase, warranty, insurance, sold, subitems, QR card, attachment groups), and all header actions work (duplicate with options, save-as-template, create sub-item, inline quantity, show/hide empty fields).
+**Depends on:** Phase 41
+**Requirements:** ITEM-01, ITEM-02, ITEM-03, ITEM-04, ITEM-05, ITEM-06, ITEM-07, ITEM-08, ITEM-09, ITEM-10, ITEM-11, ITEM-12, ITEM-13
+**Success Criteria** (what must be TRUE):
+  1. Item detail has a Move History tab showing location-change events (old location → new location + timestamp) with load-more pagination, matching web `/item/:id/moves`
+  2. Details tab shows subitems list, attachments grouped into manuals/attachments/warranty files/receipts, purchase details section, warranty section, insurance section (when insured), and sold/disposed section (when sold)
+  3. Items with an assigned asset ID show a QR card with print action; tapping +/- inline buttons increments or decrements quantity without opening the edit form
+  4. The item detail actions menu offers "Duplicate" (with options dialog: copy maintenance, attachments, custom fields, child items, name suffix, quantity behavior) and "Save as template"
+  5. A "Create sub-item" action in the header creates a new item pre-populated with this item as parent; a show/hide-empty-fields toggle controls whether blank detail rows are visible
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 43: Items List Completeness
+**Goal:** The items list matches all web `/items` filter, sort, and action capabilities — #assetId search syntax, custom-field filters, negate tags, photo presence filters, sort options, reset, per-item export and save-as-template, and query syntax tips.
+**Depends on:** Phase 41
+**Requirements:** ITEMS-01, ITEMS-02, ITEMS-03, ITEMS-04, ITEMS-05, ITEMS-06, ITEMS-07, ITEMS-08, ITEMS-09, ITEMS-10
+**Success Criteria** (what must be TRUE):
+  1. Typing `#ABC123` in the search bar parses as asset-ID lookup and shows appropriate feedback in the search bar, matching web behavior
+  2. The filter panel supports adding one or more custom-field filter rows (select field + select value + add/remove row) and a "negate tags" toggle that excludes items with the selected tags
+  3. Filter options include "only with photo" and "only without photo" toggles, and a sort-by selector (name, created date, updated date)
+  4. A single reset action clears all active search, filter, and sort state back to defaults
+  5. Per-item action dropdown includes "Export CSV" and "Export JSON" for the selected row, "Save as template", and "Duplicate" (with options); a tips popover explains query syntax
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 44: Locations, Tags & Templates
+**Goal:** Location detail, tag detail, and floor plan are fully functional per web spec; template detail screen exists as a navigable route where users can view, create items from, and edit individual templates.
+**Depends on:** Phase 41
+**Requirements:** LOC-01, LOC-02, LOC-03, TMPL-01, TMPL-02, TMPL-03
+**Success Criteria** (what must be TRUE):
+  1. Location detail screen shows all metadata, a paginated list of items at that location, child sub-locations as cards, and all CRUD actions (create item here, edit location, delete location), matching web `/location/:id`
+  2. Tag detail screen shows tag color, name, description, a paginated item list, and edit/delete actions, matching web `/tag/:id`
+  3. Floor plan is accessible from location detail: user can view the floor plan image, upload or replace the plan, and pin items to positions on the plan
+  4. Tapping a template from the templates list opens a template detail screen (`/template/:id`) showing all template fields and metadata
+  5. Template detail screen has "Create item from template" and "Edit template" actions that work end-to-end
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 45: Reports, Tools & Shared Links
+**Goal:** Label generator has all web configuration options; BOM and insurance reports download correctly; all data-action tools run from Settings → Tools; and the public shared-item viewer (`/shared/:token`) works without authentication.
+**Depends on:** Phase 41
+**Requirements:** RPT-01, RPT-02, RPT-03, RPT-04, SHARE-01, SHARE-02
+**Success Criteria** (what must be TRUE):
+  1. Label generator screen exposes all web options: sheet dimensions, rows/columns/margins, QR code sizing, start position/count, replace-Hoomi behavior (5 modes), and custom replacement text; generated output is printable
+  2. Settings → Tools provides "Download Bill of Materials" and "Download Insurance Report" actions that produce a downloadable file
+  3. Settings → Tools data-action buttons work: ensure asset IDs, ensure import references, zero/repair datetime fields, set primary photo, create missing thumbnails — each shows confirmation and result feedback
+  4. Navigating to a `/shared/:token` URL opens a public item viewer (no login required) showing the shared collection/item cards; invalid or expired tokens show an appropriate error state
+  5. Settings → Shares lists existing share links with scope, expiry, and copy-link action; user can create a new share with optional expiry and location/tag scope, and can delete (revoke) existing shares
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 46: Settings & Account
+**Goal:** Collection settings and account screens are feature-complete per web — notification log exists, all notifier types are supported, subscription management is complete, and profile/security/API-keys screens match web `/account/*` in full.
+**Depends on:** Phase 41
+**Requirements:** SET-01, SET-02, SET-03, ACCT-01, ACCT-02, ACCT-03
+**Success Criteria** (what must be TRUE):
+  1. Settings → Notifications Log shows a filterable (by topic and status) list of past notification delivery events with type, target, timestamp, and status; user can clear history
+  2. Settings → Notifiers supports create/edit/delete/test for Discord, Slack, Telegram, Gotify, Generic Webhook, and other web-supported notifier types
+  3. Settings → Subscription shows current plan, usage meters, upgrade/downgrade actions, billing cycle, billing history table, and manage-billing-portal link
+  4. Account → Profile screen covers display name, email, avatar upload/remove, language, currency, date/time format preferences — all fields save correctly
+  5. Account → Security lists active sessions with revoke-individual and revoke-all actions; Account → API Keys lists keys with name/created/last-used/scopes and supports create (with one-time reveal) and revoke
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 47: Admin & Notifications
+**Goal:** The admin panel has a working Support Links screen; all other existing admin screens are verified complete against web; the notification list supports all web actions; and notification preferences cover all event types.
+**Depends on:** Phase 41
+**Requirements:** ADMIN-01, ADMIN-02, NOTIF-01, NOTIF-02
+**Success Criteria** (what must be TRUE):
+  1. Admin → Support Links screen lets superusers create, edit, delete, and reorder support links (docs URL, bug report URL, feature request URL, plus additional labeled links with icon and URL), matching web `/admin/support-links`
+  2. All existing admin screens (users, subscriptions, collections, branding, auth providers, AI access, backup, unblock requests, modules, landing-page editor) are verified against web and any functional gaps are closed
+  3. Notification list supports: mark single notification as read, mark all as read, delete a notification, and filter/group by notification type
+  4. Account → Notifications screen lets user configure preferences for all notification event types that web `/account/notifications` exposes
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 48: Calendar, Maintenance & Analytics
+**Goal:** Calendar has month and list/agenda views with maintenance event click-through; maintenance list has full create/edit/filter/snooze capability; analytics displays all seven chart types with their filter and drill-down options.
+**Depends on:** Phase 41
+**Requirements:** CAL-01, MAINT-01, ANA-01
+**Success Criteria** (what must be TRUE):
+  1. Calendar supports month view and list/agenda view; maintenance events are color-coded by type; tapping an event navigates to the linked item detail; date-range navigation (prev/next month, today) works
+  2. Maintenance list supports: create new task, edit existing task, mark complete, snooze, and filter by status (scheduled/overdue/completed) and due-date range; tapping the linked item navigates to item detail
+  3. Analytics screen displays all seven chart types: location breakdown, tag breakdown, value over time, maintenance cost, condition distribution, label stats, and purchase date histogram — each with its applicable filter and drill-down interactions matching web behavior
+**Plans:** TBD
 **UI hint**: yes
 
 ---
@@ -239,17 +356,18 @@ Plans:
 ## Dependency Graph
 
 ```
-Phase 33 (Design System v2)
-  └── Phase 34 (Shell & Navigation)
-        ├── Phase 35 (New & Missing Screens)
-        ├── Phase 36 (Auth UI Restyling)
-        ├── Phase 37 (Dashboard & Items Restyling) ───┐
-        ├── Phase 38 (Organize & Workflows Restyling) ─┤
-        └── Phase 39 (Settings & Profile Restyling) ───┤
-                                                       └── Phase 40 (Sheets, Modals & Polish)
+v2.0 Phases 33-40 (all complete)
+  └── Phase 41: Auth & Public Flows (foundational for v3.0)
+        ├── Phase 42: Item Detail Completeness
+        ├── Phase 43: Items List Completeness
+        ├── Phase 44: Locations, Tags & Templates
+        ├── Phase 45: Reports, Tools & Shared Links
+        ├── Phase 46: Settings & Account
+        ├── Phase 47: Admin & Notifications
+        └── Phase 48: Calendar, Maintenance & Analytics
 ```
 
-Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is the convergence phase and depends on 37, 38, and 39.
+Phases 42-48 are mostly independent and can execute in parallel after Phase 41 completes. Phase 41 is foundational because auth forms and flows underpin all other screens.
 
 ---
 
@@ -259,18 +377,34 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 |-----------|--------|-------|--------|---------|
 | v1.0 MVP | 31 | 186 | Complete | 2026-05-17 |
 | Post-v1.0 QA | 1 | 9 | Complete | 2026-05-18 |
-| v2.0 UI Redesign | 8 | In progress | - |
+| v2.0 UI Redesign | 8 | 42 | Complete | 2026-05-20 |
+| v3.0 Web Frontend Parity | 8 | TBD | In progress | - |
+
+### v2.0 Progress (complete)
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 33. Design System v2 | 5/5 | Complete | 2026-05-18 |
-| 34. Shell & Navigation | ?/? | Code complete, UAT pending | - |
+| 34. Shell & Navigation | 4/4 | Complete | 2026-05-20 |
 | 35. New & Missing Screens | 7/7 | Complete | 2026-05-19 |
 | 36. Auth UI Restyling | 5/5 | Complete | 2026-05-19 |
 | 37. Dashboard & Items Restyling | 5/5 | Complete | 2026-05-19 |
 | 38. Organize & Workflows Restyling | 6/6 | Complete | 2026-05-19 |
-| 39. Settings & Profile Restyling | 0/? | Not started | - |
-| 40. Sheets, Modals & Polish | 0/? | Not started | - |
+| 39. Settings & Profile Restyling | TBD | Complete | 2026-05-20 |
+| 40. Sheets, Modals & Polish | 5/5 | Complete | 2026-05-20 |
+
+### v3.0 Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 41. Auth & Public Flows | 0/TBD | Not started | - |
+| 42. Item Detail Completeness | 0/TBD | Not started | - |
+| 43. Items List Completeness | 0/TBD | Not started | - |
+| 44. Locations, Tags & Templates | 0/TBD | Not started | - |
+| 45. Reports, Tools & Shared Links | 0/TBD | Not started | - |
+| 46. Settings & Account | 0/TBD | Not started | - |
+| 47. Admin & Notifications | 0/TBD | Not started | - |
+| 48. Calendar, Maintenance & Analytics | 0/TBD | Not started | - |
 
 ---
 
@@ -289,7 +423,22 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 | 39 | SET-01, SET-02, SET-03, SET-04, SET-05 | 5 |
 | 40 | MOD-01, MOD-02, MOD-03, MOD-04, MOD-05 | 5 |
 
+## Coverage: v3.0 Requirements
+
+**Total:** 52 requirements mapped to 8 phases — 0 unmapped
+
+| Phase | Requirements | Count |
+|-------|-------------|-------|
+| 41 | AUTH-01, AUTH-02, AUTH-03, AUTH-04 | 4 |
+| 42 | ITEM-01, ITEM-02, ITEM-03, ITEM-04, ITEM-05, ITEM-06, ITEM-07, ITEM-08, ITEM-09, ITEM-10, ITEM-11, ITEM-12, ITEM-13 | 13 |
+| 43 | ITEMS-01, ITEMS-02, ITEMS-03, ITEMS-04, ITEMS-05, ITEMS-06, ITEMS-07, ITEMS-08, ITEMS-09, ITEMS-10 | 10 |
+| 44 | LOC-01, LOC-02, LOC-03, TMPL-01, TMPL-02, TMPL-03 | 6 |
+| 45 | RPT-01, RPT-02, RPT-03, RPT-04, SHARE-01, SHARE-02 | 6 |
+| 46 | SET-01, SET-02, SET-03, ACCT-01, ACCT-02, ACCT-03 | 6 |
+| 47 | ADMIN-01, ADMIN-02, NOTIF-01, NOTIF-02 | 4 |
+| 48 | CAL-01, MAINT-01, ANA-01 | 3 |
+
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-19 — Phase 38 complete; advancing to Phase 39 Settings & Profile Restyling*
+*Last updated: 2026-05-20 — v3.0 roadmap added (Phases 41-48)*

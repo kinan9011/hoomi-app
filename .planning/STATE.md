@@ -1,37 +1,39 @@
 ---
 gsd_state_version: 1.0
-milestone: v2.0
-milestone_name: UI Redesign
-status: completed
-last_updated: "2026-05-19T18:45:00.000Z"
-last_activity: 2026-05-19 — Phase 40 complete; all 5 MOD requirements verified (MOD-01/02/03/04/05)
+milestone: v3.0
+milestone_name: Complete Web Frontend Parity
+status: planning
+last_updated: "2026-05-20T00:26:00.000Z"
+last_activity: 2026-05-20 — v3.0 roadmap created (Phases 41-48)
 progress:
   total_phases: 8
-  completed_phases: 8
-  total_plans: 47
-  completed_plans: 47
-  percent: 100
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-05-18)
+See: .planning/PROJECT.md (updated 2026-05-20)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Milestone v2.0 — UI Redesign (Phases 33–40)
+**Current focus:** Milestone v3.0 — Complete Web Frontend Parity (Phases 41-48)
 
 ## Current Position
 
-Phase: 40 (FINAL)
-Plan: 40-05 (complete)
-Status: **MILESTONE COMPLETE** — Phase 40 all 5 plans done (MOD-01/02/03/04/05), verification 5/5 PASS
-Last activity: 2026-05-19 — Phase 40 complete; all overlay surfaces reach v2.0 pixel parity
+Phase: Phase 41 (Auth & Public Flows) — not started
+Plan: —
+Status: Roadmap defined, ready to plan Phase 41
+Last activity: 2026-05-20 — v3.0 roadmap created
 
-```
-Progress: [████████████████████████████████] 8/8 phases complete ✅
-```
+## Milestone v2.0 — COMPLETE
+
+- **Shipped:** 2026-05-20
+- **Phases:** 8 (Phases 33–40, all complete)
+- **Plans:** 42 (all complete)
 
 ## Milestone v1.0 — SHIPPED
 
@@ -50,20 +52,26 @@ Progress: [███████████████████████
 - **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
 - **Report:** `.planning/phases/32-ui-completeness-audit/32-AUDIT-REPORT.md`
 
-## Milestone v2.0 — IN PROGRESS
+## Milestone v3.0 — IN PROGRESS
 
 ### Phase Structure
 
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
-| 33 | Design System v2 | DSYS-01 – DSYS-07 | Complete ✅ 2026-05-18 |
-| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Human UAT pending (all code verified ✅) |
-| 35 | New & Missing Screens | SCR-01 – SCR-06 | Complete ✅ 2026-05-19 |
-| 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Complete ✅ 2026-05-19 |
-| 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Complete ✅ 2026-05-19 |
-| 38 | Organize & Workflows Restyling | ORG-01 – ORG-03, WORK-01 – WORK-03 | Complete ✅ 2026-05-19 |
-| 39 | Settings & Profile Restyling | SET-01 – SET-05 | Complete ✅ 2026-05-19 |
-| 40 | Sheets, Modals & Polish | MOD-01 – MOD-05 | Complete ✅ 2026-05-19 |
+| 41 | Auth & Public Flows | AUTH-01–AUTH-04 (4) | Not started |
+| 42 | Item Detail Completeness | ITEM-01–ITEM-13 (13) | Not started |
+| 43 | Items List Completeness | ITEMS-01–ITEMS-10 (10) | Not started |
+| 44 | Locations, Tags & Templates | LOC-01–LOC-03, TMPL-01–TMPL-03 (6) | Not started |
+| 45 | Reports, Tools & Shared Links | RPT-01–RPT-04, SHARE-01–SHARE-02 (6) | Not started |
+| 46 | Settings & Account | SET-01–SET-03, ACCT-01–ACCT-03 (6) | Not started |
+| 47 | Admin & Notifications | ADMIN-01–ADMIN-02, NOTIF-01–NOTIF-02 (4) | Not started |
+| 48 | Calendar, Maintenance & Analytics | CAL-01, MAINT-01, ANA-01 (3) | Not started |
+
+**Total v3.0:** 52 requirements, 8 phases, 0% complete
+
+### Dependency Order
+
+Phase 41 must complete first (auth is foundational). Phases 42-48 are independent and can execute in parallel.
 
 ## Decisions
 
@@ -77,10 +85,10 @@ Progress: [███████████████████████
 - Multi-accent palette switching: full 5-palette implementation (terracotta/forest/indigo/graphite/tan)
 - Navigation: 4-tab structure (home/items/analytics/more), /scan top-level GoRoute, Profile tab removed (routes in dashboard branch)
 - Dashboard tab label: l10n.home (not dashboard); icon: Icons.home_outlined
-- Phase numbering: continues from Phase 32 → starts at Phase 33
-- Phase 33 is the foundational gate — all other v2.0 phases depend on its token architecture
+- Phase numbering: v3.0 starts at Phase 41 (continuing from Phase 40)
+- v3.0 is a parity milestone — each phase = audit domain against web frontend + implement all gaps found
+- Web source: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend` (Nuxt/Vue app)
 
 ## Next Command
 
-**Milestone v2.0 COMPLETE.** All 8 phases (Phases 33–40) delivered.
-No further phases remain. Optional: `/gsd:milestone-complete v2.0` to archive and close.
+`/gsd:plan-phase 41` — plan Auth & Public Flows phase.
