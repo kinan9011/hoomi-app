@@ -73,7 +73,7 @@
 - [ ] **Phase 35: New & Missing Screens** — Splash, Onboarding (3-step), NoCollections, LocationDetail, TagDetail, ConfirmDeleteSheet
 - [ ] **Phase 36: Auth UI Restyling** — AuthFormShell v2, Login, Register, 2FA/ForgotPassword/Blocked, PaywallScreen
 - [x] **Phase 37: Dashboard & Items Restyling** — Bento-grid dashboard, Items list/card/detail/edit, Activity and Lending standalone screens — completed 2026-05-19
-- [ ] **Phase 38: Organize & Workflows Restyling** — Locations tree, Templates grid, Calendar, Maintenance, Reports
+- [x] **Phase 38: Organize & Workflows Restyling** — Locations tree, Templates grid, Calendar, Maintenance, Reports — completed 2026-05-19
 - [ ] **Phase 39: Settings & Profile Restyling** — More menu tiles, Home Settings hub, People & Roles tabs, Profile, Security
 - [ ] **Phase 40: Sheets, Modals & Polish** — Scanner overlay, Quick-create sheet, Lend/Invite sheets, Notifications, Global search
 
@@ -194,12 +194,12 @@ Plans:
   6. Reports screen cards show an icon in accent-soft circle, title at 16/w700, description at 13/regular, and a primary action button
 **Plans:** 6 plans
 Plans:
-- [ ] 38-01-PLAN.md — Locations tree SliverAppBar + LocationTreeRow HoomiColors restyle (ORG-01)
-- [ ] 38-02-PLAN.md — Templates SliverAppBar + SliverGrid + TemplateCard icon circle restyle (ORG-02)
-- [ ] 38-03-PLAN.md — TagChip onTap + TagBoardSection → TagDetail navigation (ORG-03)
-- [ ] 38-04-PLAN.md — CalendarScreen SliverAppBar + CalendarEventCard dot status pattern (WORK-01)
-- [ ] 38-05-PLAN.md — MaintenanceScreen SliverAppBar+TabBar + MaintenanceEntryCard 3-state badge (WORK-02)
-- [ ] 38-06-PLAN.md — ReportsScreen SliverAppBar + all 3 report cards icon circle restyle (WORK-03)
+- [x] 38-01-PLAN.md — Locations tree SliverAppBar + LocationTreeRow HoomiColors restyle (ORG-01)
+- [x] 38-02-PLAN.md — Templates SliverAppBar + SliverGrid + TemplateCard icon circle restyle (ORG-02)
+- [x] 38-03-PLAN.md — TagChip onTap + TagBoardSection → TagDetail navigation (ORG-03)
+- [x] 38-04-PLAN.md — CalendarScreen SliverAppBar + CalendarEventCard dot status pattern (WORK-01)
+- [x] 38-05-PLAN.md — MaintenanceScreen SliverAppBar+TabBar + MaintenanceEntryCard 3-state badge (WORK-02)
+- [x] 38-06-PLAN.md — ReportsScreen SliverAppBar + all 3 report cards icon circle restyle (WORK-03)
 **UI hint**: yes
 
 ### Phase 39: Settings & Profile Restyling
@@ -262,7 +262,7 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 | 35. New & Missing Screens | 7/7 | Complete | 2026-05-19 |
 | 36. Auth UI Restyling | 5/5 | Complete | 2026-05-19 |
 | 37. Dashboard & Items Restyling | 5/5 | Complete | 2026-05-19 |
-| 38. Organize & Workflows Restyling | 0/? | Not started | - |
+| 38. Organize & Workflows Restyling | 6/6 | Complete | 2026-05-19 |
 | 39. Settings & Profile Restyling | 0/? | Not started | - |
 | 40. Sheets, Modals & Polish | 0/? | Not started | - |
 
@@ -286,4 +286,4 @@ Phases 37 and 38 can execute in parallel after Phase 34 completes. Phase 40 is t
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-19 — Phase 37 complete; advancing to Phase 38 Organize & Workflows Restyling*
+*Last updated: 2026-05-19 — Phase 38 complete; advancing to Phase 39 Settings & Profile Restyling*
