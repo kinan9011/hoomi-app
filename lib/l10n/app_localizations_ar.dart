@@ -216,6 +216,63 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile => 'الملف الشخصي';
 
   @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get more => 'المزيد';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get homeSettings => 'إعدادات المنزل';
+
+  @override
+  String get peopleAndRoles => 'الأشخاص والأدوار';
+
+  @override
+  String get appearanceAccentPalette => 'لون التمييز';
+
+  @override
+  String get appearanceCardStyle => 'نمط البطاقة';
+
+  @override
+  String get appearanceDensity => 'الكثافة';
+
+  @override
+  String get appearancePaletteTerracotta => 'تراكوتا';
+
+  @override
+  String get appearancePaletteForest => 'غابة';
+
+  @override
+  String get appearancePaletteIndigo => 'نيلي';
+
+  @override
+  String get appearancePaletteGraphite => 'جرافيت';
+
+  @override
+  String get appearancePaletteTan => 'بيج';
+
+  @override
+  String get appearanceCardFlat => 'مسطح';
+
+  @override
+  String get appearanceCardOutlined => 'محدد';
+
+  @override
+  String get appearanceCardElevated => 'مرتفع';
+
+  @override
+  String get appearanceDensityCompact => 'مضغوط';
+
+  @override
+  String get appearanceDensityComfortable => 'مريح';
+
+  @override
+  String get appearanceDensityCozy => 'دافئ';
+
+  @override
   String get settings => 'الإعدادات';
 
   @override

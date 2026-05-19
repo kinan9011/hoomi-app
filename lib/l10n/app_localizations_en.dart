@@ -217,6 +217,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
+  String get home => 'Home';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get homeSettings => 'Home Settings';
+
+  @override
+  String get peopleAndRoles => 'People & Roles';
+
+  @override
+  String get appearanceAccentPalette => 'Accent Color';
+
+  @override
+  String get appearanceCardStyle => 'Card Style';
+
+  @override
+  String get appearanceDensity => 'Density';
+
+  @override
+  String get appearancePaletteTerracotta => 'Terracotta';
+
+  @override
+  String get appearancePaletteForest => 'Forest';
+
+  @override
+  String get appearancePaletteIndigo => 'Indigo';
+
+  @override
+  String get appearancePaletteGraphite => 'Graphite';
+
+  @override
+  String get appearancePaletteTan => 'Tan';
+
+  @override
+  String get appearanceCardFlat => 'Flat';
+
+  @override
+  String get appearanceCardOutlined => 'Outlined';
+
+  @override
+  String get appearanceCardElevated => 'Elevated';
+
+  @override
+  String get appearanceDensityCompact => 'Compact';
+
+  @override
+  String get appearanceDensityComfortable => 'Comfortable';
+
+  @override
+  String get appearanceDensityCozy => 'Cozy';
+
+  @override
   String get settings => 'Settings';
 
   @override

@@ -488,6 +488,120 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @homeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Settings'**
+  String get homeSettings;
+
+  /// No description provided for @peopleAndRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'People & Roles'**
+  String get peopleAndRoles;
+
+  /// No description provided for @appearanceAccentPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent Color'**
+  String get appearanceAccentPalette;
+
+  /// No description provided for @appearanceCardStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Style'**
+  String get appearanceCardStyle;
+
+  /// No description provided for @appearanceDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get appearanceDensity;
+
+  /// No description provided for @appearancePaletteTerracotta.
+  ///
+  /// In en, this message translates to:
+  /// **'Terracotta'**
+  String get appearancePaletteTerracotta;
+
+  /// No description provided for @appearancePaletteForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get appearancePaletteForest;
+
+  /// No description provided for @appearancePaletteIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get appearancePaletteIndigo;
+
+  /// No description provided for @appearancePaletteGraphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get appearancePaletteGraphite;
+
+  /// No description provided for @appearancePaletteTan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tan'**
+  String get appearancePaletteTan;
+
+  /// No description provided for @appearanceCardFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get appearanceCardFlat;
+
+  /// No description provided for @appearanceCardOutlined.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlined'**
+  String get appearanceCardOutlined;
+
+  /// No description provided for @appearanceCardElevated.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevated'**
+  String get appearanceCardElevated;
+
+  /// No description provided for @appearanceDensityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get appearanceDensityCompact;
+
+  /// No description provided for @appearanceDensityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get appearanceDensityComfortable;
+
+  /// No description provided for @appearanceDensityCozy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy'**
+  String get appearanceDensityCozy;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
