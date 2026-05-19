@@ -1,29 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
+import 'item_attachment_row.dart';
 import 'photo_card_with_star.dart';
 
-class ItemDetailSections extends StatelessWidget {
+class ItemDetailSections extends ConsumerWidget {
   const ItemDetailSections({
     super.key,
     required this.item,
     required this.path,
     required this.showAll,
     this.onSetPrimary,
+    this.onPreviewAttachment,
+    this.onDownloadAttachment,
+    this.onDeleteAttachment,
   });
 
   final ItemDetail item;
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
+  final void Function(ItemAttachment)? onPreviewAttachment;
+  final void Function(ItemAttachment)? onDownloadAttachment;
+  final void Function(ItemAttachment)? onDeleteAttachment;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currency = NumberFormat.simpleCurrency(locale: locale);
 
@@ -52,40 +63,13 @@ class ItemDetailSections extends StatelessWidget {
       }
     }
 
-    IconData iconForType(String type) {
-      switch (type) {
-        case 'warranty':
-          return Icons.verified_user;
-        case 'manual':
-          return Icons.menu_book;
-        case 'receipt':
-          return Icons.receipt_long;
-        default:
-          return Icons.attach_file;
-      }
-    }
-
-    Widget sectionHeader(String title) => Padding(
-          padding: const EdgeInsets.only(
-            left: HoomiSpacing.md,
-            right: HoomiSpacing.md,
-            top: HoomiSpacing.md,
-            bottom: HoomiSpacing.sm,
-          ),
-          child: Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-            ),
-          ),
-        );
+    Widget detailRow(IconData icon, String label, String value) =>
+        _DetailRow(icon: icon, label: label, value: value, colors: colors);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // ── Location section ───────────────────────────────────────────────
         HoomiCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,6 +90,8 @@ class ItemDetailSections extends StatelessWidget {
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
+
+        // ── Information section ────────────────────────────────────────────
         HoomiCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,17 +101,50 @@ class ItemDetailSections extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              if ((item.description ?? '').isNotEmpty) Text(item.description!),
-              if ((item.serialNumber ?? '').isNotEmpty)
-                Text(l10n.itemSerialLabel(item.serialNumber!)),
-              if ((item.modelNumber ?? '').isNotEmpty)
-                Text(l10n.itemModelLabel(item.modelNumber!)),
-              if ((item.manufacturer ?? '').isNotEmpty)
-                Text(l10n.itemManufacturerLabel(item.manufacturer!)),
+              if ((item.description ?? '').isNotEmpty) ...[
+                detailRow(
+                  Icons.notes_outlined,
+                  l10n.itemFormDescriptionLabel,
+                  item.description!,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
+              if ((item.serialNumber ?? '').isNotEmpty) ...[
+                detailRow(
+                  Icons.fingerprint_outlined,
+                  l10n.itemFormSerialNumberLabel,
+                  item.serialNumber!,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
+              if ((item.modelNumber ?? '').isNotEmpty) ...[
+                detailRow(
+                  Icons.info_outline,
+                  l10n.itemFormModelNumberLabel,
+                  item.modelNumber!,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
+              if ((item.manufacturer ?? '').isNotEmpty) ...[
+                detailRow(
+                  Icons.factory_outlined,
+                  l10n.itemFormManufacturerLabel,
+                  item.manufacturer!,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+              ],
+              if ((item.condition ?? '').isNotEmpty)
+                detailRow(
+                  Icons.star_outline,
+                  l10n.itemFormConditionLabel,
+                  item.condition!,
+                ),
             ],
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
+
+        // ── Purchase section ───────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.purchaseSection),
           children: [
@@ -149,6 +168,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Warranty section ───────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.warrantySection),
           children: [
@@ -160,6 +181,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Insurance section ──────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.insuranceSection),
           children: [
@@ -191,6 +214,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Sold section ───────────────────────────────────────────────────
         if (item.soldTime != null)
           ExpansionTile(
             title: Text(l10n.soldDetailsSection),
@@ -220,6 +245,8 @@ class ItemDetailSections extends StatelessWidget {
               ),
             ],
           ),
+
+        // ── Custom fields section ──────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.customFieldsSection),
           children: [
@@ -239,6 +266,8 @@ class ItemDetailSections extends StatelessWidget {
                 ),
           ],
         ),
+
+        // ── Photos section ─────────────────────────────────────────────────
         if (item.photos.isNotEmpty)
           ExpansionTile(
             title: Text(l10n.primaryPhoto),
@@ -263,22 +292,93 @@ class ItemDetailSections extends StatelessWidget {
               ),
             ],
           ),
-        // Notes
+
+        // ── Notes ──────────────────────────────────────────────────────────
         _SectionText(
           showAll: showAll,
           value: item.notes?.isEmpty ?? true ? null : item.notes,
         ),
-        // Categorized non-photo attachment sections
+
+        // ── Categorized non-photo attachment sections ───────────────────────
         for (final type in attachmentOrder)
           if ((grouped[type] ?? []).isNotEmpty) ...[
-            sectionHeader(labelForType(type)),
+            const SizedBox(height: HoomiSpacing.md),
+            SectionHeader(label: labelForType(type)),
             for (final attachment in grouped[type]!)
-              ListTile(
-                leading: Icon(iconForType(type)),
-                title: Text(attachment.title),
-                subtitle: Text(attachment.mimeType ?? attachment.type),
+              ItemAttachmentRow(
+                key: ValueKey(attachment.id),
+                attachment: attachment,
+                onPreview: onPreviewAttachment != null
+                    ? () => onPreviewAttachment!(attachment)
+                    : null,
+                onDownload: onDownloadAttachment != null
+                    ? () => onDownloadAttachment!(attachment)
+                    : null,
+                onDelete: onDeleteAttachment != null
+                    ? () => onDeleteAttachment!(attachment)
+                    : null,
               ),
           ],
+      ],
+    );
+  }
+}
+
+/// Detail row with 28dp squared icon container, 13/w400/muted label, 13/w800/ink value.
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.colors,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final HoomiColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            color: colors.surfaceVariant,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: Center(
+            child: Icon(icon, size: 16, color: colors.onSurfaceVariant),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: colors.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

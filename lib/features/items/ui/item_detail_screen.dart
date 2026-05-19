@@ -176,6 +176,18 @@ class ItemDetailScreen extends ConsumerWidget {
             ],
           ),
         ),
+        persistentFooterButtons: [
+          TextButton.icon(
+            icon: const Icon(Icons.history_outlined),
+            label: const Text('View Activity'),
+            onPressed: () => context.push('/items/$itemId/activity'),
+          ),
+          TextButton.icon(
+            icon: const Icon(Icons.handshake_outlined),
+            label: const Text('View Lending'),
+            onPressed: () => context.push('/items/$itemId/lending'),
+          ),
+        ],
         body: TabBarView(
           children: [
             DetailsTabView(

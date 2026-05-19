@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
@@ -46,8 +48,46 @@ class ItemFormFields extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final taxonomyState = ref.watch(taxonomyControllerProvider);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+
+    // Phase 36 AuthFormShell input decoration pattern (mapped to worktree tokens)
+    InputDecoration fieldDecoration({
+      required String label,
+      String? hint,
+      String? errorText,
+    }) {
+      return InputDecoration(
+        labelText: label,
+        hintText: hint,
+        errorText: errorText,
+        filled: true,
+        fillColor: colors.surfaceVariant,
+        constraints: const BoxConstraints(minHeight: 48),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderSide: BorderSide(color: colors.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderSide: BorderSide(color: colors.outlineVariant, width: 1),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
+        ),
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w400,
+          color: colors.onSurfaceVariant,
+        ),
+      );
+    }
 
     // Locked parent: args.parentId is pre-filled — show banner, hide picker row.
     final isParentLocked = state.args.parentId != null;
@@ -61,7 +101,7 @@ class ItemFormFields extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ── Locked parent banner (top of form) ──────────────────────────────
+        // Locked parent banner (top of form)
         if (isParentLocked) ...[
           Semantics(
             label: l10n.itemFormLockedParentBanner(
@@ -98,49 +138,32 @@ class ItemFormFields extends ConsumerWidget {
           const SizedBox(height: HoomiSpacing.sm),
         ],
 
-        // ── Name ─────────────────────────────────────────────────────────────
+        // Section: Basic Info
+        const SectionHeader(label: 'Basic Info'),
+
+        // Name
         TextFormField(
           initialValue: state.name,
-          decoration: InputDecoration(
-            labelText: l10n.itemNameLabel,
+          decoration: fieldDecoration(
+            label: l10n.itemNameLabel,
             errorText: _errorText(l10n, state.validationErrors.name),
           ),
           onChanged: (value) => onChanged(name: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Asset ID ─────────────────────────────────────────────────────────
+        // Asset ID
         TextFormField(
           initialValue: state.assetId,
-          decoration: InputDecoration(
-            labelText: l10n.itemFormAssetIdLabel,
-            hintText: l10n.itemFormAssetIdHint,
+          decoration: fieldDecoration(
+            label: l10n.itemFormAssetIdLabel,
+            hint: l10n.itemFormAssetIdHint,
           ),
           onChanged: (value) => onChanged(assetId: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Location picker ───────────────────────────────────────────────────
-        TaxonomyPickerField(
-          label: l10n.itemFormLocationLabel,
-          emptyLabel: l10n.itemFormNoLocationSelected,
-          selectedItems: _selectedLocations(
-            taxonomyState.locationTree,
-            state.locationId,
-          ),
-          onOpenPicker: () => _showLocationPicker(context),
-          onRemove: (_) => onChanged(locationId: ''),
-        ),
-        if (state.validationErrors.locationId != null) ...[
-          const SizedBox(height: HoomiSpacing.xs),
-          Text(
-            _errorText(l10n, state.validationErrors.locationId)!,
-            style: TextStyle(color: theme.colorScheme.error),
-          ),
-        ],
-        const SizedBox(height: HoomiSpacing.md),
-
-        // ── Quantity + Value row ──────────────────────────────────────────────
+        // Quantity + Value row
         Row(
           children: [
             Expanded(
@@ -149,12 +172,9 @@ class ItemFormFields extends ConsumerWidget {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: false,
                 ),
-                decoration: InputDecoration(
-                  labelText: l10n.itemFormQuantityLabel,
-                  errorText: _errorText(
-                    l10n,
-                    state.validationErrors.quantity,
-                  ),
+                decoration: fieldDecoration(
+                  label: l10n.itemFormQuantityLabel,
+                  errorText: _errorText(l10n, state.validationErrors.quantity),
                 ),
                 onChanged: (value) => onChanged(quantityText: value),
               ),
@@ -166,8 +186,8 @@ class ItemFormFields extends ConsumerWidget {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: InputDecoration(
-                  labelText: l10n.itemFormValueLabel,
+                decoration: fieldDecoration(
+                  label: l10n.itemFormValueLabel,
                   errorText: _errorText(l10n, state.validationErrors.value),
                 ),
                 onChanged: (value) => onChanged(valueText: value),
@@ -177,21 +197,7 @@ class ItemFormFields extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Tags picker ───────────────────────────────────────────────────────
-        TaxonomyPickerField(
-          label: l10n.itemFormTagsLabel,
-          emptyLabel: l10n.itemFormNoTagsSelected,
-          selectedItems: _selectedTags(taxonomyState.tags, state.tagIds),
-          onOpenPicker: () => _showTagPicker(context),
-          onRemove: (id) => onChanged(
-            tagIds: state.tagIds
-                .where((value) => value != id)
-                .toList(growable: false),
-          ),
-        ),
-        const SizedBox(height: HoomiSpacing.md),
-
-        // ── Condition SegmentedButton ─────────────────────────────────────────
+        // Condition SegmentedButton
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -240,76 +246,105 @@ class ItemFormFields extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Description ───────────────────────────────────────────────────────
+        // Description
         TextFormField(
           initialValue: state.description,
-          decoration: InputDecoration(
-            labelText: l10n.itemFormDescriptionLabel,
-          ),
+          decoration: fieldDecoration(label: l10n.itemFormDescriptionLabel),
           maxLines: 3,
           onChanged: (value) => onChanged(description: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Barcode ───────────────────────────────────────────────────────────
+        // Barcode
         TextFormField(
           initialValue: state.barcode,
-          decoration: InputDecoration(labelText: l10n.itemFormBarcodeLabel),
+          decoration: fieldDecoration(label: l10n.itemFormBarcodeLabel),
           onChanged: (value) => onChanged(barcode: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Serial Number ─────────────────────────────────────────────────────
+        // Serial Number
         TextFormField(
           initialValue: state.serialNumber,
-          decoration: InputDecoration(
-            labelText: l10n.itemFormSerialNumberLabel,
-          ),
+          decoration: fieldDecoration(label: l10n.itemFormSerialNumberLabel),
           onChanged: (value) => onChanged(serialNumber: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Model Number ──────────────────────────────────────────────────────
+        // Model Number
         TextFormField(
           initialValue: state.modelNumber,
-          decoration: InputDecoration(
-            labelText: l10n.itemFormModelNumberLabel,
-          ),
+          decoration: fieldDecoration(label: l10n.itemFormModelNumberLabel),
           onChanged: (value) => onChanged(modelNumber: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Manufacturer ──────────────────────────────────────────────────────
+        // Manufacturer
         TextFormField(
           initialValue: state.manufacturer,
-          decoration: InputDecoration(
-            labelText: l10n.itemFormManufacturerLabel,
-          ),
+          decoration: fieldDecoration(label: l10n.itemFormManufacturerLabel),
           onChanged: (value) => onChanged(manufacturer: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Item Type ─────────────────────────────────────────────────────────
+        // Item Type
         TextFormField(
           initialValue: state.itemType,
-          decoration: InputDecoration(labelText: l10n.itemFormTypeLabel),
+          decoration: fieldDecoration(label: l10n.itemFormTypeLabel),
           onChanged: (value) => onChanged(itemType: value),
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // ── Low-Stock Threshold ───────────────────────────────────────────────
+        // Low-Stock Threshold
         TextFormField(
           initialValue: state.lowStockThresholdText,
           keyboardType: const TextInputType.numberWithOptions(decimal: false),
-          decoration: InputDecoration(
-            labelText: l10n.itemFormLowStockThresholdLabel,
+          decoration: fieldDecoration(
+            label: l10n.itemFormLowStockThresholdLabel,
           ),
           onChanged: (value) => onChanged(lowStockThresholdText: value),
         ),
 
-        // ── Parent item picker row (editable mode only) ───────────────────────
+        // Section: Location & Category
+        const SizedBox(height: HoomiSpacing.lg),
+        const SectionHeader(label: 'Location & Category'),
+
+        // Location picker
+        TaxonomyPickerField(
+          label: l10n.itemFormLocationLabel,
+          emptyLabel: l10n.itemFormNoLocationSelected,
+          selectedItems: _selectedLocations(
+            taxonomyState.locationTree,
+            state.locationId,
+          ),
+          onOpenPicker: () => _showLocationPicker(context),
+          onRemove: (_) => onChanged(locationId: ''),
+        ),
+        if (state.validationErrors.locationId != null) ...[
+          const SizedBox(height: HoomiSpacing.xs),
+          Text(
+            _errorText(l10n, state.validationErrors.locationId)!,
+            style: TextStyle(color: theme.colorScheme.error),
+          ),
+        ],
+        const SizedBox(height: HoomiSpacing.md),
+
+        // Tags picker
+        TaxonomyPickerField(
+          label: l10n.itemFormTagsLabel,
+          emptyLabel: l10n.itemFormNoTagsSelected,
+          selectedItems: _selectedTags(taxonomyState.tags, state.tagIds),
+          onOpenPicker: () => _showTagPicker(context),
+          onRemove: (id) => onChanged(
+            tagIds: state.tagIds
+                .where((value) => value != id)
+                .toList(growable: false),
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+
+        // Parent item picker row (editable mode only)
         if (!isParentLocked) ...[
-          const SizedBox(height: HoomiSpacing.md),
           Semantics(
             label:
                 '${l10n.itemFormParentItemLabel}, '
@@ -370,7 +405,7 @@ class ItemFormFields extends ConsumerWidget {
           ),
         ],
 
-        // ── Sync child items locations toggle ─────────────────────────────────
+        // Sync child items locations toggle
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: hasEditableParent
