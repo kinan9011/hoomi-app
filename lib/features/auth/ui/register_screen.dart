@@ -23,15 +23,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   final _groupTokenController = TextEditingController();
 
   bool _obscurePassword = true;
+  bool _termsAccepted = false;
 
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _groupTokenController.dispose();
     super.dispose();
   }
@@ -114,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   decoration: _fieldDecoration(colors),
                   validator: (value) =>
                       (value == null || value.trim().isEmpty)
-                          ? l10n.nameLabel
+                          ? l10n.registerNameRequired
                           : null,
                 ),
               ],
@@ -133,9 +136,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     final trimmed = value?.trim() ?? '';
-                    return trimmed.isEmpty || !trimmed.contains('@')
-                        ? l10n.email
-                        : null;
+                    return trimmed.isEmpty ? l10n.registerEmailRequired : (!trimmed.contains('@') ? l10n.registerEmailInvalid : null);
                   },
                 ),
               ],
@@ -171,7 +172,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                   ),
                   validator: (value) =>
-                      (value == null || value.isEmpty) ? l10n.password : null,
+                      (value == null || value.isEmpty) ? l10n.registerPasswordRequired : null,
                 ),
               ],
             ),
@@ -188,6 +189,53 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   decoration: _fieldDecoration(colors),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            // Confirm password field
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.confirmPasswordLabel.toUpperCase(), style: labelStyle),
+                const SizedBox(height: 4),
+                TextFormField(
+                  controller: _confirmPasswordController,
+                  style: fieldStyle,
+                  obscureText: true,
+                  decoration: _fieldDecoration(colors),
+                  validator: (v) => (v == null || v.isEmpty)
+                      ? l10n.registerConfirmPasswordRequired
+                      : (v != _passwordController.text ? l10n.registerPasswordMismatch : null),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            // Terms checkbox
+            FormField<bool>(
+              initialValue: _termsAccepted,
+              validator: (v) => (v != true) ? l10n.registerTermsRequired : null,
+              builder: (field) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CheckboxListTile(
+                    value: _termsAccepted,
+                    onChanged: (v) {
+                      setState(() => _termsAccepted = v ?? false);
+                      field.didChange(v ?? false);
+                    },
+                    title: Text(l10n.registerTermsLabel),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  if (field.hasError)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12),
+                      child: Text(
+                        field.errorText!,
+                        style: TextStyle(color: colors.danger, fontSize: 12),
+                      ),
+                    ),
+                ],
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
             FilledButton(
