@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/subscription_models.dart';
 import 'feature_row.dart';
-import 'purchase_loading_button.dart';
 
 typedef TierFeature = ({String label, bool included});
 
@@ -34,6 +33,7 @@ class TierCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
 
     final label = switch (tier) {
@@ -44,16 +44,16 @@ class TierCard extends StatelessWidget {
 
     final decoration = switch (tier) {
       SubscriptionTier.free => BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        color: colors.surface,
+        border: Border.all(color: colors.hairlineSoft),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
       SubscriptionTier.premium => BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
+        color: colors.accentSoft,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
       SubscriptionTier.selfHost => BoxDecoration(
-        color: theme.colorScheme.secondaryContainer,
+        color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
     };
@@ -68,8 +68,8 @@ class TierCard extends StatelessWidget {
       label: '$label, $price',
       child: DecoratedBox(
         decoration: decoration,
-        child: HoomiCard(
-          style: HoomiCardStyle.flat,
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -82,9 +82,9 @@ class TierCard extends StatelessWidget {
                   if (recommendedLabel != null)
                     Chip(
                       label: Text(recommendedLabel!),
-                      backgroundColor: theme.colorScheme.primary,
+                      backgroundColor: colors.accent,
                       labelStyle: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onPrimary,
+                        color: colors.accentInk,
                       ),
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -103,10 +103,30 @@ class TierCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: HoomiSpacing.md),
-              PurchaseLoadingButton(
-                label: ctaLabel,
-                isLoading: isLoading,
-                onPressed: isCurrent ? null : onTap,
+              SizedBox(
+                height: 44,
+                width: double.infinity,
+                child: isLoading
+                    ? FilledButton(
+                        onPressed: null,
+                        child: SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colors.accentInk,
+                          ),
+                        ),
+                      )
+                    : (recommendedLabel != null
+                          ? FilledButton(
+                              onPressed: isCurrent ? null : onTap,
+                              child: Text(ctaLabel),
+                            )
+                          : OutlinedButton(
+                              onPressed: isCurrent ? null : onTap,
+                              child: Text(ctaLabel),
+                            )),
               ),
             ],
           ),

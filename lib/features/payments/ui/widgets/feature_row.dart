@@ -14,7 +14,7 @@ class FeatureRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final colors = theme.extension<HoomiColors>();
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,9 +27,7 @@ class FeatureRow extends StatelessWidget {
           child: Icon(
             included ? Icons.check_circle_outline : Icons.remove,
             size: 16,
-            color: included
-                ? colors?.success ?? theme.colorScheme.primary
-                : theme.colorScheme.outlineVariant,
+            color: included ? colors.accent : colors.hairline,
           ),
         ),
         const SizedBox(width: HoomiSpacing.xs),
