@@ -15,13 +15,29 @@ class CalendarEventCard extends StatelessWidget {
   final MaintenanceEntrySummary entry;
   final VoidCallback? onTap;
 
-  bool get _isScheduled => entry.completedDate == null;
+  Color _dotColor(HoomiColors colors) {
+    if (entry.completedDate != null) {
+      return colors.inkMuted;
+    } else if (entry.scheduledDate != null &&
+        entry.scheduledDate!.isBefore(DateTime.now())) {
+      return colors.danger;
+    }
+    return colors.accent;
+  }
+
+  String _statusLabel() {
+    if (entry.completedDate != null) {
+      return 'Completed';
+    } else if (entry.scheduledDate != null &&
+        entry.scheduledDate!.isBefore(DateTime.now())) {
+      return 'Overdue';
+    }
+    return 'Scheduled';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     // Determine display date: prefer completedDate, fall back to scheduledDate.
     final displayDate = entry.completedDate ?? entry.scheduledDate;
@@ -29,12 +45,9 @@ class CalendarEventCard extends StatelessWidget {
         ? DateFormat('MMM d, y').format(displayDate)
         : '';
 
-    return Card(
-      color: colors.surfaceVariant,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
+    return Material(
+      color: colors.surfaceAlt,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       child: InkWell(
         onTap: () => onTap?.call(),
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -43,20 +56,38 @@ class CalendarEventCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Row 1: name + status badge
+              // Row 1: title + dot + status label
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Text(
                       entry.name,
-                      style: textTheme.titleMedium?.copyWith(
-                        color: colors.onSurface,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: colors.ink,
                       ),
                     ),
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
-                  _StatusBadge(isScheduled: _isScheduled),
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _dotColor(colors),
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.xs),
+                  Text(
+                    _statusLabel(),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: colors.inkMuted,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: HoomiSpacing.xs),
@@ -66,14 +97,16 @@ class CalendarEventCard extends StatelessWidget {
                   Icon(
                     Icons.inventory_2_outlined,
                     size: 16,
-                    color: colors.onSurfaceVariant,
+                    color: colors.inkMuted,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Flexible(
                     child: Text(
                       entry.itemName ?? entry.itemId,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: colors.inkMuted,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -82,13 +115,15 @@ class CalendarEventCard extends StatelessWidget {
                   Icon(
                     Icons.calendar_today_outlined,
                     size: 16,
-                    color: colors.onSurfaceVariant,
+                    color: colors.inkMuted,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Text(
                     dateText,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: colors.inkMuted,
                     ),
                   ),
                 ],
@@ -96,35 +131,6 @@ class CalendarEventCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.isScheduled});
-
-  final bool isScheduled;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Chip(
-      label: Text(
-        isScheduled ? 'Scheduled' : 'Completed',
-        style: textTheme.labelSmall?.copyWith(
-          color: isScheduled ? colors.warning : colors.success,
-        ),
-      ),
-      backgroundColor:
-          isScheduled ? colors.warningContainer : colors.successContainer,
-      visualDensity: VisualDensity.compact,
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.xs,
-        vertical: 0,
       ),
     );
   }
