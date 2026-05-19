@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pinput/pinput.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
@@ -30,7 +31,6 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final state = ref.watch(securityControllerProvider);
 
     // Show recovery codes dialog when codes appear after verifyTotp/regenerate
@@ -47,25 +47,16 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
       _codesShown = false;
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l10n.securityTotpSection,
-          style: theme.textTheme.titleMedium,
-        ),
-        const SizedBox(height: HoomiSpacing.sm),
-        _buildContent(context, l10n, theme, state),
-      ],
-    );
+    return _buildContent(context, l10n, state);
   }
 
   Widget _buildContent(
     BuildContext context,
     AppLocalizations l10n,
-    ThemeData theme,
     SecurityState state,
   ) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
     switch (state.totpStep) {
       case TotpStep.idle:
         return state.status.when(
@@ -82,15 +73,15 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
             ],
           ),
           data: (status) => status.totpEnabled
-              ? _buildEnabledCard(context, l10n, theme, status)
-              : _buildDisabledCard(l10n),
+              ? _buildEnabledCard(context, l10n, colors, status)
+              : _buildDisabledCard(context, l10n, colors),
         );
 
       case TotpStep.setup:
         if (_showPinInput) {
-          return _buildPinInputView(l10n, theme);
+          return _buildPinInputView(context, l10n);
         }
-        return _buildQrView(l10n, theme, state);
+        return _buildQrView(context, l10n, state);
 
       case TotpStep.verify:
         return const Center(child: CircularProgressIndicator());
@@ -99,24 +90,78 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
         return state.status.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Text(l10n.securityLoadError),
-          data: (status) => _buildEnabledCard(context, l10n, theme, status),
+          data: (status) => _buildEnabledCard(context, l10n, colors, status),
         );
     }
   }
 
-  Widget _buildDisabledCard(AppLocalizations l10n) {
+  Widget _buildDisabledCard(
+    BuildContext context,
+    AppLocalizations l10n,
+    HoomiColors colors,
+  ) {
     return Card(
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.securityTotpDisabledBody),
+            // Pattern E: 48dp accentSoft icon header
+            Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: colors.accentSoft,
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  child: Icon(
+                    Icons.phone_iphone_outlined,
+                    color: colors.accent,
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.md),
+                Text(
+                  'Authenticator App',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: colors.ink,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              l10n.securityTotpDisabledBody,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: colors.inkMuted,
+              ),
+            ),
             const SizedBox(height: HoomiSpacing.md),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(securityControllerProvider.notifier).setupTotp(),
-              child: Text(l10n.securityTotpSetup),
+            // Pattern F: FilledButton for setup (accent)
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () =>
+                    ref.read(securityControllerProvider.notifier).setupTotp(),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.accent,
+                ),
+                child: Text(
+                  l10n.securityTotpSetup,
+                  style: TextStyle(color: colors.accentInk),
+                ),
+              ),
             ),
           ],
         ),
@@ -127,50 +172,100 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
   Widget _buildEnabledCard(
     BuildContext context,
     AppLocalizations l10n,
-    ThemeData theme,
+    HoomiColors colors,
     dynamic status,
   ) {
     return Card(
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Pattern E: 48dp accentSoft icon header
             Row(
               children: [
-                Icon(Icons.check_circle, color: theme.colorScheme.primary),
-                const SizedBox(width: HoomiSpacing.sm),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: colors.accentSoft,
+                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  ),
+                  child: Icon(
+                    Icons.phone_iphone_outlined,
+                    color: colors.accent,
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.md),
                 Text(
-                  l10n.securityTotpEnabled,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.primary,
+                  'Authenticator App',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: colors.ink,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: HoomiSpacing.sm),
+            // TOTP enabled status row
+            Row(
+              children: [
+                Icon(Icons.check_circle, color: colors.accent, size: 18),
+                const SizedBox(width: HoomiSpacing.xs),
+                Text(
+                  l10n.securityTotpEnabled,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: colors.inkMuted,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.xs),
             Text(
               l10n.securityTotpRecoveryCodesRemaining(
                 status.recoveryCodesRemaining,
               ),
-              style: theme.textTheme.bodySmall,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: colors.inkMuted,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            OutlinedButton(
-              onPressed: () => ref
-                  .read(securityControllerProvider.notifier)
-                  .regenerateRecoveryCodes(),
-              child: Text(l10n.securityTotpRegenerate),
+            // Regenerate codes button (OutlinedButton — secondary action)
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: () => ref
+                    .read(securityControllerProvider.notifier)
+                    .regenerateRecoveryCodes(),
+                child: Text(l10n.securityTotpRegenerate),
+              ),
             ),
             const SizedBox(height: HoomiSpacing.sm),
-            OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: theme.colorScheme.error,
-                side: BorderSide(color: theme.colorScheme.error),
+            // Pattern F: FilledButton for remove (danger style)
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () =>
+                    ref.read(securityControllerProvider.notifier).disableTotp(),
+                style: FilledButton.styleFrom(
+                  backgroundColor: colors.danger,
+                ),
+                child: Text(
+                  'Remove Authenticator',
+                  style: TextStyle(color: colors.accentInk),
+                ),
               ),
-              onPressed: () =>
-                  ref.read(securityControllerProvider.notifier).disableTotp(),
-              child: Text(l10n.securityTotpDisable),
             ),
           ],
         ),
@@ -179,15 +274,22 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
   }
 
   Widget _buildQrView(
+    BuildContext context,
     AppLocalizations l10n,
-    ThemeData theme,
     SecurityState state,
   ) {
+    final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final pendingSetup = state.pendingSetup;
     if (pendingSetup == null) {
       return const Center(child: CircularProgressIndicator());
     }
     return Card(
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
@@ -213,7 +315,11 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
             const SizedBox(height: HoomiSpacing.md),
             FilledButton(
               onPressed: () => setState(() => _showPinInput = true),
-              child: Text(l10n.securityTotpEnable),
+              style: FilledButton.styleFrom(backgroundColor: colors.accent),
+              child: Text(
+                l10n.securityTotpEnable,
+                style: TextStyle(color: colors.accentInk),
+              ),
             ),
           ],
         ),
@@ -221,14 +327,24 @@ class _SecurityTotpSectionState extends ConsumerState<SecurityTotpSection> {
     );
   }
 
-  Widget _buildPinInputView(AppLocalizations l10n, ThemeData theme) {
+  Widget _buildPinInputView(BuildContext context, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Card(
+      color: colors.surfaceAlt,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.securityTotpEnterCode, style: theme.textTheme.bodyMedium),
+            Text(
+              l10n.securityTotpEnterCode,
+              style: theme.textTheme.bodyMedium,
+            ),
             const SizedBox(height: HoomiSpacing.md),
             Pinput(
               controller: _totpCodeController,
