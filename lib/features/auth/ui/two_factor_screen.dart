@@ -16,6 +16,7 @@ class TwoFactorScreen extends ConsumerStatefulWidget {
 }
 
 class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
+  final _formKey = GlobalKey<FormState>();
   final _totpController = TextEditingController();
   final _recoveryController = TextEditingController();
   bool _useRecoveryCode = false;
@@ -37,7 +38,9 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
     return AuthFormShell(
       title: l10n.twoFactorTitle,
       subtitle: l10n.twoFactorSubtitle,
-      child: Column(
+      child: Form(
+        key: _formKey,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (showBackendError) ...[
@@ -66,9 +69,13 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
           ),
           const SizedBox(height: HoomiSpacing.lg),
           if (_useRecoveryCode)
-            TextField(
+            TextFormField(
               controller: _recoveryController,
               decoration: InputDecoration(labelText: l10n.recoveryCodeLabel),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) return l10n.twoFactorCodeRequired;
+                return null;
+              },
             )
           else
             Column(
@@ -90,14 +97,17 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
             ),
           ),
         ],
+        ),
       ),
     );
   }
 
   Future<void> _submit() {
+    if (!_formKey.currentState!.validate()) return Future.value();
     final code = _useRecoveryCode
         ? _recoveryController.text.trim()
         : _totpController.text.trim();
+    if (code.isEmpty) return Future.value();
 
     return ref
         .read(authControllerProvider.notifier)
