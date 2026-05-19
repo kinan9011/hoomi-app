@@ -1,12 +1,24 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/api/dio_provider.dart';
+import '../../../../core/api/server_config_provider.dart';
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
-class ItemCard extends StatelessWidget {
+/// Returns the thumbnail URL for an [ItemSummary] given the server base URL and
+/// auth token, or null when no image is available.
+String? _thumbUrl(ItemSummary item, String baseUrl, String? authToken) {
+  final id = item.thumbnailId ?? item.imageId;
+  if (id == null) return null;
+  return '$baseUrl/api/v1/items/${item.id}/attachments/$id';
+}
+
+class ItemCard extends ConsumerWidget {
   const ItemCard({
     super.key,
     required this.item,
@@ -23,12 +35,19 @@ class ItemCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currencyFormat = NumberFormat.simpleCurrency(locale: locale);
     final value = item.insuranceValue ?? item.purchasePrice;
+
+    final baseUrl = ref.watch(currentBaseUrlProvider);
+    final authToken = ref.watch(activeAuthTokenProvider);
+    final imageUrl = _thumbUrl(item, baseUrl, authToken);
+    final Map<String, String> headers = authToken != null
+        ? {'Authorization': 'Bearer $authToken'}
+        : const {};
 
     return Semantics(
       selected: isSelected,
@@ -46,98 +65,126 @@ class ItemCard extends StatelessWidget {
             ),
           ),
           child: HoomiCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _ItemThumbnail(
-                      hasImage:
-                          item.thumbnailId != null || item.imageId != null,
-                    ),
-                    const SizedBox(width: HoomiSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item.name,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: HoomiSpacing.xs),
-                          Text(
-                            item.location?.name ?? l10n.itemsNoLocation,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                // 60dp thumbnail
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                  child: imageUrl != null
+                      ? CachedNetworkImage(
+                          imageUrl: imageUrl,
+                          httpHeaders: headers,
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          placeholder: (_, url) => Container(
+                            width: 60,
+                            height: 60,
+                            color: colors.surfaceAlt,
+                            child: Icon(
+                              Icons.image_outlined,
+                              color: colors.inkMuted,
+                              size: 24,
                             ),
                           ),
+                          errorWidget: (_, url, err) => Container(
+                            width: 60,
+                            height: 60,
+                            color: colors.surfaceAlt,
+                            child: Icon(
+                              Icons.inventory_2_outlined,
+                              color: colors.inkMuted,
+                              size: 24,
+                            ),
+                          ),
+                        )
+                      : Container(
+                          width: 60,
+                          height: 60,
+                          color: colors.surfaceAlt,
+                          child: Icon(
+                            Icons.inventory_2_outlined,
+                            color: colors.inkMuted,
+                            size: 24,
+                          ),
+                        ),
+                ),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: colors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xs),
+                      Row(
+                        children: [
+                          if (item.location != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: HoomiSpacing.sm,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.surfaceAlt,
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.radiusXs,
+                                ),
+                              ),
+                              child: Text(
+                                item.location!.name,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w400,
+                                  color: colors.inkSoft,
+                                ),
+                              ),
+                            ),
+                          const Spacer(),
+                          if (value != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: HoomiSpacing.sm,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.accentSoft,
+                                borderRadius: BorderRadius.circular(
+                                  HoomiSpacing.radiusXs,
+                                ),
+                              ),
+                              child: Text(
+                                currencyFormat.format(value),
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w800,
+                                  color: colors.ink,
+                                ),
+                              ),
+                            ),
                         ],
                       ),
-                    ),
-                    if (isSelected)
-                      Icon(
-                        Icons.check_circle,
-                        color: theme.colorScheme.primary,
-                      ),
-                  ],
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                Text(
-                  l10n.itemsQuantityValue(item.quantity),
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: HoomiSpacing.xs),
-                Text(
-                  value == null
-                      ? l10n.itemsNoValue
-                      : l10n.totalValue(currencyFormat.format(value)),
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: HoomiSpacing.sm),
-                Wrap(
-                  spacing: HoomiSpacing.xs,
-                  runSpacing: HoomiSpacing.xs,
-                  children: item.tags
-                      .take(2)
-                      .map((tag) => Chip(label: Text(tag.name)))
-                      .toList(growable: false),
-                ),
-                if (item.tags.isEmpty)
-                  Text(
-                    l10n.itemsNoTags,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    ],
                   ),
+                ),
+                if (isSelected) ...[
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Icon(Icons.check_circle, color: colors.accent),
+                ],
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class _ItemThumbnail extends StatelessWidget {
-  const _ItemThumbnail({required this.hasImage});
-
-  final bool hasImage;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      width: 56,
-      height: 56,
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: Icon(hasImage ? Icons.photo_outlined : Icons.inventory_2_outlined),
     );
   }
 }

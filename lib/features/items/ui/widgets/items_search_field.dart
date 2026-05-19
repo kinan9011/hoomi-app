@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
-class ItemsSearchField extends StatelessWidget {
+class ItemsSearchField extends ConsumerWidget {
   const ItemsSearchField({
     super.key,
     required this.controller,
@@ -31,8 +33,9 @@ class ItemsSearchField extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +47,31 @@ class ItemsSearchField extends StatelessWidget {
             onSubmitted: onSubmitted,
             decoration: InputDecoration(
               hintText: hintText,
+              hintStyle: TextStyle(color: colors.inkMuted),
               prefixIcon: const Icon(Icons.search),
+              filled: true,
+              fillColor: colors.surfaceAlt,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderSide: BorderSide(
+                  color: colors.hairlineSoft,
+                  width: 1,
+                ),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderSide: BorderSide(
+                  color: colors.hairlineSoft,
+                  width: 1,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                borderSide: BorderSide(
+                  color: colors.accent,
+                  width: 1.5,
+                ),
+              ),
               suffixIcon: controller.text.isNotEmpty
                   ? IconButton(
                       tooltip: l10n.itemsClearSearch,
