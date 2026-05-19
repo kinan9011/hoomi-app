@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../features/locations/data/locations_repository.dart';
 import '../../../../features/locations/models/location_models.dart';
 import '../../../../features/tags/data/tags_repository.dart';
@@ -28,6 +28,7 @@ class InsuranceReportCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -49,23 +50,60 @@ class InsuranceReportCard extends ConsumerWidget {
       orElse: () => <({String id, String name})>[],
     );
 
-    return HoomiCard(
-      style: HoomiCardStyle.elevated,
+    return Container(
+      padding: const EdgeInsets.all(HoomiSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Title
-          Text(
-            l10n.reportsInsuranceTitle,
-            style: theme.textTheme.headlineLarge,
+          // Header row: icon circle + title/description + button
+          Row(
+            children: [
+              // Icon circle
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.accentSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.shield_outlined,
+                  color: colors.accent,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: HoomiSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.reportsInsuranceTitle,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: colors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Text(
+                      l10n.reportsInsuranceDescription,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: colors.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: HoomiSpacing.xs),
-          // Description
-          Text(
-            l10n.reportsInsuranceDescription,
-            style: theme.textTheme.bodyLarge,
-          ),
-          const SizedBox(height: HoomiSpacing.sm),
+          const SizedBox(height: HoomiSpacing.md),
 
           // Locations label
           Text(
@@ -161,11 +199,18 @@ class InsuranceReportCard extends ConsumerWidget {
             width: double.infinity,
             child: FilledButton(
               onPressed: state.isLoading ? null : notifier.generate,
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.accent,
+                foregroundColor: colors.accentInk,
+              ),
               child: state.isLoading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                  ? SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.accentInk,
+                      ),
                     )
                   : Text(l10n.reportsInsuranceGenerate),
             ),
@@ -187,7 +232,6 @@ class InsuranceReportCard extends ConsumerWidget {
 }
 
 /// Reusable inline error row: icon + message + retry button.
-/// Must not rely on color alone — includes an icon (accessibility requirement).
 class _InlineErrorRow extends StatelessWidget {
   const _InlineErrorRow({
     required this.message,
@@ -202,7 +246,6 @@ class _InlineErrorRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Use colorScheme.error as the danger color.
     final dangerColor = theme.colorScheme.error;
 
     return Row(

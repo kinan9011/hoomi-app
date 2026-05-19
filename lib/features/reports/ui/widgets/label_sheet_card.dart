@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../controllers/label_sheet_controller.dart';
 
@@ -94,6 +94,7 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -107,21 +108,58 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
 
     return Column(
       children: [
-        HoomiCard(
-          style: HoomiCardStyle.elevated,
+        Container(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          decoration: BoxDecoration(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Title
-              Text(
-                l10n.reportsLabelTitle,
-                style: theme.textTheme.headlineLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.xs),
-              // Description
-              Text(
-                l10n.reportsLabelDescription,
-                style: theme.textTheme.bodyLarge,
+              // Header row: icon circle + title/description
+              Row(
+                children: [
+                  // Icon circle
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: colors.accentSoft,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.label_outline,
+                      color: colors.accent,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.reportsLabelTitle,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: colors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: HoomiSpacing.xs),
+                        Text(
+                          l10n.reportsLabelDescription,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w400,
+                            color: colors.inkSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: HoomiSpacing.md),
 
@@ -197,11 +235,18 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                   onPressed: state.isLoading
                       ? null
                       : () => _onGenerate(notifier),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.accent,
+                    foregroundColor: colors.accentInk,
+                  ),
                   child: state.isLoading
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colors.accentInk,
+                          ),
                         )
                       : Text(l10n.reportsLabelGenerate),
                 ),
