@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -21,64 +22,119 @@ class QuickCreateSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SizedBox(height: HoomiSpacing.sm),
-          Container(
-            width: 32,
-            height: 4,
-            decoration: BoxDecoration(
-              color: colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-          Text(
-            l10n.quickCreateTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          if (canItems)
-            ListTile(
-              leading: Icon(
-                Icons.inventory_2_outlined,
-                color: colorScheme.primary,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: HoomiSpacing.sm),
+            Container(
+              width: 32,
+              height: 4,
+              decoration: BoxDecoration(
+                color: colors.hairlineSoft,
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
               ),
-              title: Text(l10n.quickCreateItem),
-              onTap: () {
-                Navigator.of(context).pop();
-                context.go(AppRoutes.itemsNew);
-              },
             ),
-          if (canLocations)
-            ListTile(
-              leading: Icon(
-                Icons.location_on_outlined,
-                color: colorScheme.primary,
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              l10n.quickCreateTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Row(
+              children: [
+                if (canItems)
+                  Expanded(
+                    child: _QuickCell(
+                      icon: Icons.inventory_2_outlined,
+                      label: l10n.quickCreateItem,
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        context.go(AppRoutes.itemsNew);
+                      },
+                    ),
+                  ),
+                if (canLocations)
+                  Expanded(
+                    child: _QuickCell(
+                      icon: Icons.location_on_outlined,
+                      label: l10n.quickCreateLocation,
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        context.go(AppRoutes.locations);
+                      },
+                    ),
+                  ),
+                if (canTags)
+                  Expanded(
+                    child: _QuickCell(
+                      icon: Icons.label_outlined,
+                      label: l10n.quickCreateTag,
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        context.go(AppRoutes.locations);
+                      },
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickCell extends StatelessWidget {
+  const _QuickCell({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusFull),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: colors.accentSoft,
+                shape: BoxShape.circle,
               ),
-              title: Text(l10n.quickCreateLocation),
-              onTap: () {
-                Navigator.of(context).pop();
-                context.go(AppRoutes.locations);
-              },
+              child: Icon(icon, color: colors.accent, size: 24),
             ),
-          if (canTags)
-            ListTile(
-              leading: Icon(
-                Icons.label_outlined,
-                color: colorScheme.primary,
+            const SizedBox(height: HoomiSpacing.xs),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
               ),
-              title: Text(l10n.quickCreateTag),
-              onTap: () {
-                Navigator.of(context).pop();
-                context.go(AppRoutes.locations);
-              },
+              textAlign: TextAlign.center,
             ),
-          const SizedBox(height: HoomiSpacing.sm),
-        ],
+          ],
+        ),
       ),
     );
   }
