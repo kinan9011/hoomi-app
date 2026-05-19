@@ -31,6 +31,13 @@ class LocationsRepository {
     return normalizeLocationTree(nodes);
   }
 
+  Future<LocationSummary> getLocation(String id) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/locations/$id'),
+    );
+    return LocationSummary.fromJson(response.data ?? const {});
+  }
+
   Future<List<LocationSummary>> fetchLocations({
     bool filterChildren = false,
   }) async {

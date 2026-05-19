@@ -1,36 +1,40 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 
-class ItemDeleteDialog extends StatelessWidget {
-  const ItemDeleteDialog({
-    super.key,
-    required this.itemName,
-    required this.onConfirm,
-  });
+/// Thin callsite helper for item deletion confirmation.
+///
+/// Replaces the old AlertDialog-based StatelessWidget with a Material 3
+/// bottom sheet using [ConfirmDeleteSheet].
+class ItemDeleteDialog {
+  const ItemDeleteDialog._();
 
-  final String itemName;
-  final VoidCallback onConfirm;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return AlertDialog(
-      title: Text(l10n.deleteItemTitle(itemName)),
-      content: Text(l10n.deleteItemBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
+  static Future<void> show(
+    BuildContext context, {
+    required String itemName,
+    required VoidCallback onConfirm,
+  }) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      backgroundColor: colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
         ),
-        FilledButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-            onConfirm();
-          },
-          child: Text(l10n.deleteItemAction),
-        ),
-      ],
+      ),
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: 'Delete item?',
+        description:
+            'This will permanently remove the item and all its data.',
+        onConfirm: onConfirm,
+        destructiveLabel: 'Delete',
+        keepLabel: 'Keep item',
+      ),
     );
   }
 }

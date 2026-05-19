@@ -1,37 +1,41 @@
 import 'package:flutter/material.dart';
 
-class TagDeleteDialog extends StatelessWidget {
-  const TagDeleteDialog({
-    super.key,
-    required this.tagName,
-    this.itemCount,
-    this.onConfirm,
-  });
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/confirm_delete_sheet.dart';
 
-  final String tagName;
-  final int? itemCount;
-  final VoidCallback? onConfirm;
+/// Thin callsite helper for tag deletion confirmation.
+///
+/// Replaces the old AlertDialog-based StatelessWidget with a Material 3
+/// bottom sheet using [ConfirmDeleteSheet].
+class TagDeleteDialog {
+  const TagDeleteDialog._();
 
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Delete Tag'),
-      content: Text(
-        'Delete $tagName? It is used by ${itemCount ?? 0} inventory items.',
+  static Future<void> show(
+    BuildContext context, {
+    required String tagName,
+    int? itemCount,
+    required VoidCallback onConfirm,
+  }) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      backgroundColor: colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () {
-            onConfirm?.call();
-            Navigator.of(context).pop();
-          },
-          child: const Text('Delete Tag'),
-        ),
-      ],
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: 'Delete tag?',
+        description:
+            'This will remove the tag from all items it has been applied to.',
+        onConfirm: onConfirm,
+        destructiveLabel: 'Delete',
+        keepLabel: 'Keep tag',
+      ),
     );
   }
 }

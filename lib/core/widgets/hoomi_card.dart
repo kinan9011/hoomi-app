@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_shadows.dart';
 import '../theme/hoomi_spacing.dart';
+import '../../features/settings/data/appearance_notifier.dart';
 
-enum HoomiCardStyle { flat, outlined, elevated }
+export '../theme/hoomi_spacing.dart' show HoomiCardStyle;
 
-class HoomiCard extends StatelessWidget {
+class HoomiCard extends ConsumerWidget {
   const HoomiCard({
     super.key,
     required this.child,
@@ -20,30 +23,34 @@ class HoomiCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final brightness = Theme.of(context).brightness;
+    final appearance = ref.watch(appearanceNotifierProvider);
+    final defaultPadding = EdgeInsets.all(appearance.density.cardPad);
+
     final radius = BorderRadius.circular(HoomiSpacing.radiusMd);
 
     final decoration = switch (style) {
       HoomiCardStyle.flat => BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+        color: colors.surfaceAlt,
         borderRadius: radius,
       ),
       HoomiCardStyle.outlined => BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        color: colors.surface,
+        border: Border.all(color: colors.hairline, width: 1),
         borderRadius: radius,
       ),
       HoomiCardStyle.elevated => BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        color: colors.surface,
+        border: Border.all(color: colors.hairlineSoft, width: 1),
         borderRadius: radius,
-        boxShadow: HoomiShadows.md,
+        boxShadow: HoomiShadows.md(brightness),
       ),
     };
 
     final content = Padding(
-      padding: padding ?? const EdgeInsets.all(HoomiSpacing.md),
+      padding: padding ?? defaultPadding,
       child: child,
     );
 

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/taxonomy_controller.dart';
 import '../../models/location_models.dart';
 import 'location_delete_dialog.dart';
 import 'location_form_sheet.dart';
 
-class LocationTreeRow extends StatelessWidget {
+class LocationTreeRow extends ConsumerWidget {
   const LocationTreeRow({
     super.key,
     required this.node,
@@ -23,7 +25,7 @@ class LocationTreeRow extends StatelessWidget {
   final int level;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final expanded = expandedIds.contains(node.id);
     final hasChildren = node.children.isNotEmpty;
     final indent = (level * HoomiSpacing.sm).clamp(0, HoomiSpacing.lg).toDouble();
@@ -93,13 +95,14 @@ class LocationTreeRow extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: 'Delete Location',
-                  onPressed: () => showDialog<void>(
-                    context: context,
-                    builder: (context) => LocationDeleteDialog(
-                      locationName: node.name,
-                      childCount: node.children.length,
-                      itemCount: node.recursiveItemCount,
-                    ),
+                  onPressed: () => LocationDeleteDialog.show(
+                    context,
+                    locationName: node.name,
+                    childCount: node.children.length,
+                    itemCount: node.recursiveItemCount,
+                    onConfirm: () => ref
+                        .read(taxonomyControllerProvider.notifier)
+                        .deleteLocation(node.id),
                   ),
                   icon: const Icon(Icons.delete_outline),
                 ),

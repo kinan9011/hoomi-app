@@ -1,0 +1,307 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hoomi_app/core/api/auth_token_store.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/api/server_url.dart';
+import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/core/routing/app_router.dart';
+import 'package:hoomi_app/core/websocket/websocket_provider.dart';
+import 'package:hoomi_app/core/websocket/websocket_service.dart';
+import 'package:hoomi_app/features/auth/auth_controller.dart';
+import 'package:hoomi_app/features/auth/data/auth_repository.dart';
+import 'package:hoomi_app/features/auth/models/auth_models.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
+import 'package:hoomi_app/features/items/data/items_controller.dart';
+import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/payments/data/payment_repository.dart';
+import 'package:hoomi_app/features/payments/models/subscription_models.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+
+// --- Fakes (mirror adaptive_shell_test.dart patterns) ---
+
+class _FakeTokenStore extends AuthTokenStore {
+  _FakeTokenStore() : super(FlutterSecureStorage());
+}
+
+class _FakeRepository extends AuthRepository {
+  _FakeRepository() : super(Dio());
+}
+
+class _FakeDashboardRepository extends DashboardRepository {
+  _FakeDashboardRepository() : super(Dio());
+}
+
+class _FakeItemsRepository extends ItemsRepository {
+  _FakeItemsRepository() : super(Dio());
+}
+
+class _FakePaymentRepository extends PaymentRepository {
+  _FakePaymentRepository() : super(Dio());
+
+  @override
+  void initIAP(dynamic notifier) {}
+
+  @override
+  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+    return const SubscriptionStatus(
+      tier: SubscriptionTier.premium,
+      isActive: true,
+    );
+  }
+
+  @override
+  void dispose() {}
+}
+
+class _FakeSettingsRepository extends SettingsRepository {
+  _FakeSettingsRepository() : super(Dio());
+
+  @override
+  Future<AuthUser> fetchProfile() async => _authenticatedUser;
+
+  @override
+  Future<AuthUser> updateProfile(UserUpdateRequest request) async {
+    return _authenticatedUser;
+  }
+}
+
+class _FakeServerPreferencesStore implements ServerPreferencesStore {
+  final Map<String, String> _values = {};
+
+  @override
+  Future<String?> getString(String key) async => _values[key];
+
+  @override
+  Future<void> remove(String key) async {
+    _values.remove(key);
+  }
+
+  @override
+  Future<void> setString(String key, String value) async {
+    _values[key] = value;
+  }
+}
+
+class _TestServerConfigController extends ServerConfigController {
+  _TestServerConfigController(String url)
+    : super(_FakeServerPreferencesStore()) {
+    state = AsyncData(
+      ServerConfigState(
+        currentBaseUrl: url,
+        validation: validateServerUrl(url),
+        usesCustomUrl: false,
+      ),
+    );
+  }
+}
+
+class _ShellTestController extends AuthController {
+  _ShellTestController({
+    required super.read,
+    required super.repository,
+    required super.tokenStore,
+  }) {
+    state = const AuthState(
+      status: AuthStatus.authenticated,
+      user: _authenticatedUser,
+    );
+  }
+
+  @override
+  Future<void> checkSession() async {}
+}
+
+class _ShellDashboardController extends DashboardController {
+  _ShellDashboardController()
+    : super(repository: _FakeDashboardRepository()) {
+    state = DashboardState(
+      stats: DashboardSection<GroupStatistics>.loaded(
+        GroupStatistics(
+          totalUsers: 2,
+          totalItems: 48,
+          totalLocations: 6,
+          totalTags: 10,
+          totalItemPrice: 13499,
+          totalWithWarranty: 12,
+        ),
+      ),
+      recentItems: DashboardSection<List<RecentDashboardItem>>.loaded([
+        RecentDashboardItem(
+          id: 'item-1',
+          assetId: 'A-100',
+          name: 'Test Item',
+          quantity: 1,
+          purchasePrice: 100,
+          insuranceValue: 100,
+          createdAt: DateTime.parse('2026-05-01T00:00:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-01T00:00:00.000Z'),
+        ),
+      ]),
+      maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.loaded(
+        const [],
+      ),
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+class _ShellItemsController extends ItemsController {
+  _ShellItemsController() : super(repository: _FakeItemsRepository()) {
+    state = ItemsState(
+      query: const ItemsQuery(),
+      items: const <ItemSummary>[],
+      total: 0,
+      status: ItemsStatus.empty,
+      isRefreshing: false,
+      isLoadingMore: false,
+      selectedItemIds: const <String>{},
+      bulkEditStatus: BulkEditStatus.idle,
+      viewMode: ItemsViewMode.grid,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
+}
+
+/// A fake WebSocket service that does nothing but exposes a connectionState.
+class _FakeWebSocketService extends WebSocketService {
+  _FakeWebSocketService() : super(baseUrl: 'http://localhost', token: 'fake') {
+    connectionState.value = WsConnectionState.connected;
+  }
+
+  @override
+  void connect() {}
+}
+
+const _authenticatedUser = AuthUser(
+  id: 'user-1',
+  name: 'Test User',
+  email: 'user@example.com',
+  isSuperuser: false,
+  isBlocked: false,
+  defaultGroupId: null,
+  groupIds: <String>[],
+  isOwner: false,
+  oidcIssuer: null,
+  oidcSubject: null,
+  permissions: <String>[],
+  groupRole: '',
+);
+
+void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  Future<void> pumpShellApp(
+    WidgetTester tester, {
+    required double width,
+    String initialLocation = AppRoutes.dashboard,
+  }) async {
+    tester.view.physicalSize = Size(width, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _ShellTestController(
+      read: container.read,
+      repository: _FakeRepository(),
+      tokenStore: _FakeTokenStore(),
+    );
+    final dashboardController = _ShellDashboardController();
+    final itemsController = _ShellItemsController();
+    final fakeWsService = _FakeWebSocketService();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          dashboardControllerProvider.overrideWith(
+            (ref) => dashboardController,
+          ),
+          itemsControllerProvider.overrideWith((ref) => itemsController),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
+          ),
+          settingsRepositoryProvider.overrideWith(
+            (ref) => _FakeSettingsRepository(),
+          ),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          appRouterInitialLocationProvider.overrideWith(
+            (ref) => initialLocation,
+          ),
+          webSocketServiceProvider.overrideWithValue(fakeWsService),
+          wsEventListenerProvider.overrideWithValue(null),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  group('AdaptiveShell search icon', () {
+    testWidgets('KB-01: search icon is rendered in compact app bar', (
+      tester,
+    ) async {
+      await pumpShellApp(tester, width: 390);
+
+      expect(find.byIcon(Icons.search), findsOneWidget);
+    });
+
+    testWidgets('KB-01: search icon is rendered in medium app bar', (
+      tester,
+    ) async {
+      await pumpShellApp(tester, width: 700);
+
+      expect(find.byIcon(Icons.search), findsOneWidget);
+    });
+
+    testWidgets('KB-01: search icon is rendered in expanded sidebar', (
+      tester,
+    ) async {
+      await pumpShellApp(tester, width: 1200);
+
+      expect(find.byIcon(Icons.search), findsOneWidget);
+    });
+  });
+
+  group('AdaptiveShell keyboard shortcut tooltips', () {
+    testWidgets('KB-03: tooltip includes Ctrl+F hint on Linux desktop', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+
+      await pumpShellApp(tester, width: 1200);
+
+      // On Linux desktop, tooltip should include "Ctrl+F"
+      expect(find.byTooltip('Search (Ctrl+F)'), findsOneWidget);
+
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+}

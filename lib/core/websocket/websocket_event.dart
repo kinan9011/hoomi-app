@@ -1,0 +1,41 @@
+// ignore_for_file: invalid_annotation_target
+
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'websocket_event.freezed.dart';
+part 'websocket_event.g.dart';
+
+/// Typed WebSocket event union received from the Hoomi backend.
+///
+/// Each variant maps to a distinct server-pushed event. The [fromJson]
+/// factory uses the freezed-generated discriminator to pick the right
+/// constructor automatically.
+@freezed
+class WsEvent with _$WsEvent {
+  /// An item was created in the current collection.
+  const factory WsEvent.itemCreated({required String itemId}) =
+      WsEventItemCreated;
+
+  /// An existing item was updated.
+  const factory WsEvent.itemUpdated({required String itemId}) =
+      WsEventItemUpdated;
+
+  /// An item was deleted.
+  const factory WsEvent.itemDeleted({required String itemId}) =
+      WsEventItemDeleted;
+
+  /// A location was created, updated, or deleted.
+  const factory WsEvent.locationMutated() = WsEventLocationMutated;
+
+  /// A tag was created, updated, or deleted.
+  const factory WsEvent.tagMutated() = WsEventTagMutated;
+
+  /// A maintenance record was created, updated, or deleted.
+  const factory WsEvent.maintenanceMutated() = WsEventMaintenanceMutated;
+
+  /// A new notification was received.
+  const factory WsEvent.notificationReceived() = WsEventNotificationReceived;
+
+  factory WsEvent.fromJson(Map<String, dynamic> json) =>
+      _$WsEventFromJson(json);
+}

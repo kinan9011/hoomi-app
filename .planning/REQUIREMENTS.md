@@ -1,156 +1,164 @@
-# Requirements: Hoomi Flutter App MVP
+# Requirements: Hoomi Flutter App — v2.0 UI Redesign
 
-**Defined:** 2026-05-08
+**Defined:** 2026-05-18
 **Core Value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
 
-## v1 Requirements
+## v2.0 Requirements
 
-### Project Foundation
+Requirements derived from `docs/design/project/Hoomi Mobile App.html` (37-screen Claude Design prototype) and Phase 32 UI audit findings (146 gaps: 34 critical, 54 major, 58 minor).
 
-- [x] **FOUND-01**: The app uses the new `lib/core/` and `lib/features/` feature-first structure.
-- [x] **FOUND-02**: Old generated API client, stale features, stale routing, conductor, tools, configs, and prior planning artifacts are removed during Phase 1 execution.
-- [x] **FOUND-03**: Dependencies match the MVP stack, including Riverpod codegen, GoRouter, Dio, Drift, freezed/json_serializable, payments, scanner, charts, image handling, QR generation, fonts, and localization.
-- [x] **FOUND-04**: Existing theme, env, secure storage, l10n, platform directories, and assets are preserved and moved/refined as needed.
-- [x] **FOUND-05**: Foundation widgets exist for loading, error, empty-state, and Hoomi card UI patterns.
+### Design System (DSYS)
 
-### Design System
+- [ ] **DSYS-01**: User can switch between 5 accent palettes (terracotta, forest, indigo, graphite, tan) from Appearance settings
+- [ ] **DSYS-02**: App surfaces correct background layers (bg/bgRaised/surface/surfaceAlt) in all screens — page bg, sticky headers, cards, and alt surfaces are visually distinct
+- [ ] **DSYS-03**: App applies updated typography — 28/w700 display titles, 16/w700 section titles, 13/w700 values, 12.5/regular labels, 11/w700 small labels (Plus Jakarta Sans)
+- [ ] **DSYS-04**: App applies density-aware spacing via separate rowPad and cardPad tokens across all list items and cards for compact/comfortable/cozy presets
+- [ ] **DSYS-05**: Cards render in flat/outlined/elevated style matching user's selected card style preference
+- [ ] **DSYS-06**: Shadow tokens adapt to light/dark mode (darker alphas in light, near-invisible in dark)
+- [ ] **DSYS-07**: inkMuted token renders at correct color for placeholder, disabled, and timestamp text (tertiary text tier)
 
-- [x] **DSGN-01**: Theme tokens include semantic success, warning, danger, and info colors.
-- [x] **DSGN-02**: Density presets support compact, comfortable, and cozy layouts.
-- [x] **DSGN-03**: Shadow/card tokens support flat, outlined, and elevated card styles.
-- [x] **DSGN-04**: UI implementation follows the provided Hoomi design references.
+### Navigation (NAV)
 
-### Localization
+- [ ] **NAV-01**: Profile tab opens More menu screen listing profile, appearance, home settings, people & roles, security, about, and sign out
+- [ ] **NAV-02**: Scan tab renders as a raised 56dp accent-colored FAB positioned above the bottom bar center, not as a flat tab item
+- [ ] **NAV-03**: Dashboard tab is labeled "Home" with home icon
+- [ ] **NAV-04**: Bottom bar container uses bgRaised token as background with hairlineSoft top border
 
-- [x] **L10N-01**: English and Arabic ARB files include auth, navigation, settings, common actions, item count, and total value strings.
-- [x] **L10N-02**: Flutter localization generation succeeds without errors.
+### New Screens (SCR)
 
-### Networking and Auth
+- [ ] **SCR-01**: Splash screen displays centered Hoomi logo on accent-colored background and auto-navigates to onboarding or login after 1.5s
+- [ ] **SCR-02**: Onboarding carousel presents 3 steps (illustration, title, body, page indicator), with Skip and Next/Done actions; state persists so it does not replay after first completion
+- [ ] **SCR-03**: No Collections screen shows an empty state with create-collection and join-collection CTAs when the authenticated user belongs to zero collections
+- [ ] **SCR-04**: Location Detail screen displays location name, breadcrumb path, item count, child locations list, and floor plan link
+- [ ] **SCR-05**: Tag Detail screen displays tag name, color swatch, item count, and a paginated list of items with that tag
+- [ ] **SCR-06**: ConfirmDeleteSheet is a reusable bottom sheet widget accepting icon, title, description, and destructive action callback; replaces ad-hoc AlertDialogs throughout the app
+- [ ] **SCR-07**: Appearance screen is a standalone screen (accessible from More menu) providing theme mode toggle, accent palette picker (5 options with preview), card style selector, density selector, and language picker
 
-- [ ] **AUTH-01**: Dio client is configured with base URL, timeouts, JSON headers, auth interception, error mapping, and logging for debug.
-- [ ] **AUTH-02**: API errors map to typed app exceptions for network, server, auth, session expiry, validation, forbidden, and not found cases.
-- [ ] **AUTH-03**: Auth models cover login request, token response, user output, and user registration.
-- [ ] **AUTH-04**: Auth repository supports login, register, logout, and current-user retrieval through backend endpoints.
-- [ ] **AUTH-05**: Auth controller supports session check, login, registration, logout, authenticated state, unauthenticated state, and 2FA-required state.
-- [ ] **AUTH-06**: Login UI supports server field, connected state, email, password visibility toggle, keep-signed-in, forgot link, error handling, and register navigation.
-- [ ] **AUTH-07**: Register UI supports name, email, password, optional group token, loading, and error handling.
-- [ ] **AUTH-08**: 2FA verification UI supports 6-digit code entry with `pinput`.
+### Auth UI Restyling (AUTHU)
 
-### Navigation
+- [ ] **AUTHU-01**: Login screen uses new AuthFormShell v2 layout — HoomiMark logo, "Welcome back" heading at 28/w800, subtitle line, server URL + email + password fields with updated visual style, OIDC provider buttons
+- [ ] **AUTHU-02**: Register screen matches prototype layout with updated field styling and HoomiMark header
+- [ ] **AUTHU-03**: 2FA, Forgot Password, and Blocked screens are restyled with new AuthFormShell v2 (logo, heading, updated inputs)
+- [ ] **AUTHU-04**: Plans/Pricing (PaywallScreen) tier cards match prototype visual style (rounded card, feature list, CTA button per tier)
 
-- [ ] **NAV-01**: GoRouter defines auth routes and authenticated shell routes.
-- [ ] **NAV-02**: Auth redirects unauthenticated users to login.
-- [ ] **NAV-03**: Adaptive navigation switches between bottom navigation, navigation rail, and desktop sidebar based on width.
-- [ ] **NAV-04**: The five primary tabs are Dashboard, Items, Scan, Analytics, and Profile.
-- [ ] **NAV-05**: Module drawer shows pinned modules, all modules, settings, and sign out.
-- [ ] **NAV-06**: Placeholder screens exist for all five tab targets before full feature phases replace them.
+### Dashboard (DASH)
 
-### Dashboard
+- [ ] **DASH-01**: Home dashboard renders subscription-gated stat widgets in a bento grid layout (Value by Category, Value by Location, Maintenance Costs, Top Value Assets, Warranty Pulse, Upcoming Maintenance, Lent Items)
+- [ ] **DASH-02**: Dashboard section headers use new SectionHeader component style (12.5/regular uppercase label + optional action link aligned right)
+- [ ] **DASH-03**: Dashboard stat cards use large value (22/w800) + hint text (11/regular) layout matching the Stat component from prototype
 
-- [ ] **DASH-01**: Dashboard models represent group statistics and recent items.
-- [ ] **DASH-02**: Dashboard repository calls group statistics, recent items, and maintenance endpoints.
-- [ ] **DASH-03**: Dashboard controller loads stats, recent items, and alerts in parallel.
-- [ ] **DASH-04**: Dashboard UI shows greeting, responsive stats cards, recent items, and maintenance alerts.
-- [ ] **DASH-05**: Dashboard supports pull-to-refresh and responsive card grids.
+### Inventory UI (INV)
 
-### Items
+- [ ] **INV-01**: Items list screen uses TopBar with large title variant (28/w800 "Items") and search field embedded in the top bar area below the title row
+- [ ] **INV-02**: Item list cards match prototype — 60dp image thumbnail, title (16/w700), location chip, value badge aligned right
+- [ ] **INV-03**: Item Detail screen uses image hero (full-width, ~220dp), detail rows with 30dp rounded icon container + 12.5/regular label + 13/w700 value, and attachment file cards
+- [ ] **INV-04**: Item Edit screen form fields (input height, label style, section header) and section dividers match prototype styling
+- [ ] **INV-05**: Item Activity is a standalone screen (not just a tab) reachable from Item Detail, showing a chronological event timeline with avatar, action description, and timestamp
+- [ ] **INV-06**: Item Lending is a standalone screen (not just a tab) reachable from Item Detail, showing active and history lending cards with borrower name, date range, and return action
 
-- [ ] **ITEM-01**: Item models represent item, item summary, item filters, and paginated results.
-- [ ] **ITEM-02**: Items repository calls the backend item listing endpoint with search, locations, labels, order, page, and page size query parameters.
-- [ ] **ITEM-03**: Items controller manages list state, search query, active filters, sort order, and pagination.
-- [ ] **ITEM-04**: Items screen shows searchable/filterable/sortable grid or list item cards matching the design reference.
-- [ ] **ITEM-05**: Items screen supports long-press bulk selection and bulk actions.
+### Organize UI (ORG)
 
-### Locations and Tags
+- [ ] **ORG-01**: Locations tree screen uses large-title TopBar and tree node cards showing location name, item count, and expand/collapse chevron with the new card style
+- [ ] **ORG-02**: Templates grid cards match prototype — icon, template name (16/w700), field count, last-used timestamp
+- [ ] **ORG-03**: Tag Detail screen (SCR-05) is reachable by tapping a tag in the locations/tags section
 
-- [ ] **LOCT-01**: Location and tag models represent backend location tree and label data.
-- [ ] **LOCT-02**: Repositories support location tree CRUD and label CRUD endpoints.
-- [ ] **LOCT-03**: Location tree UI supports expansion, item counts, edit/delete actions, and creation.
-- [ ] **LOCT-04**: Tag management UI supports color chips, create/edit, delete confirmation, and item filtering integration.
+### Workflows UI (WORK)
 
-### Item Detail and CRUD
+- [ ] **WORK-01**: Calendar event cards match prototype — colored status dot, event title (16/w700), date/time meta, tappable to item detail
+- [ ] **WORK-02**: Maintenance entry cards match prototype — status badge (scheduled/overdue/completed), item name, due date, quick-complete action button
+- [ ] **WORK-03**: Reports screen cards match prototype — icon in accent-soft circle, title (16/w700), description (13/regular), primary action button
 
-- [ ] **CRUD-01**: Full item model covers custom fields, warranty, purchase info, insurance info, condition, notes, photos, and attachments.
-- [ ] **CRUD-02**: Item detail screen shows hero image carousel, item information, location breadcrumb, value/purchase info, custom fields, attachments, maintenance history, and action buttons.
-- [ ] **CRUD-03**: Create/edit item form supports item fields, location picker, tag selector, photo capture/gallery, and attachment upload.
-- [ ] **CRUD-04**: Item repository supports get, create, update, patch, delete, attachment upload/delete, and full-path endpoints.
+### Settings UI (SET)
 
-### Settings and Profile
+- [ ] **SET-01**: More menu screen shows icon tiles for: Profile, Appearance, Home Settings, People & Roles, Security, About, Sign Out
+- [ ] **SET-02**: Settings hub (Home Settings) screen uses section cards with SectionHeader separators and updated ListTile icon+label+chevron style
+- [ ] **SET-03**: People & Roles screen unifies members list, roles management, and invitations into a single tabbed screen (3 tabs)
+- [ ] **SET-04**: Profile screen matches prototype — circular avatar (80dp), name (20/w700), email (14/regular), tier badge chip, action tiles (Edit Profile, Change Password)
+- [ ] **SET-05**: Security screen TOTP and WebAuthn sections use card layout matching prototype (icon header, description, action button)
 
-- [ ] **SETT-01**: Settings repository supports profile retrieval/update and password change.
-- [ ] **SETT-02**: Profile screen replaces placeholder and follows the profile design reference.
-- [ ] **SETT-03**: Settings screen supports theme, language, notification preferences, and gated server URL field.
-- [ ] **SETT-04**: About screen shows app version, licenses, and links.
+### Modals & Overlays (MOD)
 
-### Payments and Subscriptions
+- [ ] **MOD-01**: Scanner overlay matches prototype — rounded accent-colored scan frame (200dp), torch toggle button, back button, dark semi-transparent background
+- [ ] **MOD-02**: Quick create sheet matches prototype icon grid layout (3 columns: Item, Location, Tag) with accent icons and 13/w700 labels
+- [ ] **MOD-03**: Lend item sheet and Invite member sheet form fields, spacing, and button styling match prototype
+- [ ] **MOD-04**: Notifications screen uses card-based notification items (icon + title + body + timestamp) with swipe-to-dismiss
+- [ ] **MOD-05**: Global search overlay matches prototype — recent search chips row, result tiles with 48dp image, title (16/w700), location (13/regular inkSoft)
 
-- [ ] **PAY-01**: Subscription models represent tier, status, and purchase state.
-- [ ] **PAY-02**: Payment repository uses native in-app purchases on mobile and Stripe checkout URL launch on desktop.
-- [ ] **PAY-03**: SubscriptionGuard renders gated content or upgrade prompt.
-- [ ] **PAY-04**: Paywall screen shows tier comparison, pricing, feature lists, and subscribe actions.
-- [ ] **PAY-05**: Self-hosting purchase unlocks server URL settings and health-check validation.
-- [ ] **PAY-06**: Restore purchases works through mobile store restoration or desktop subscription status check.
+## Future Requirements (v3.0+)
 
-### Scanner and Barcode
-
-- [ ] **SCAN-01**: Scanner screen uses `mobile_scanner` with camera preview and scan overlay.
-- [ ] **SCAN-02**: Scan-to-find searches existing items and opens matching item details.
-- [ ] **SCAN-03**: Scan-to-add offers creation when no matching item is found.
-- [ ] **SCAN-04**: QR labels are generated with `qr_flutter` and can be saved/shared.
-- [ ] **SCAN-05**: Scanner placeholder tab is replaced by full scanner implementation.
-
-### Cross-Phase Integration
-
-- [ ] **INTG-01**: Dashboard recent items link to item detail after Phase 7.
-- [ ] **INTG-02**: Item filters consume locations and tags after Phase 6.
-- [ ] **INTG-03**: Location screens display item counts from items data.
-- [ ] **INTG-04**: Settings server URL, module drawer entries, and profile subscription status integrate with SubscriptionGuard.
-- [ ] **INTG-05**: Each phase runs code generation, Flutter analysis, and a Linux smoke run when feasible.
-
-## v2 Requirements
-
-### Deferred
-
-- **DEFR-01**: Real-time collaboration or live inventory sync.
-- **DEFR-02**: Advanced analytics beyond the MVP dashboard.
-- **DEFR-03**: Backend API changes or new backend services.
-- **DEFR-04**: Web-specific product support.
+- Animated onboarding illustrations (lottie or Rive)
+- Custom accent color picker (beyond the 5 presets)
+- Per-screen density override
+- Dark mode scheduled switching
+- Floor plan visual redesign
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Backend implementation | The MVP consumes the existing Hoomi Go backend. |
-| Generated `hoomi_api` package | The plan removes it and replaces it with hand-crafted repositories. |
-| Real-time collaboration | Not included in the MVP plan. |
-| Web-first release | Target platforms are Android, iOS, Linux, Windows, and macOS. |
-| Advanced analytics suite | The MVP includes dashboard stats/charts only. |
+| Backend API changes | v2.0 is UI-only; backend is unchanged |
+| New feature development | v2.0 redesigns existing features; no new product capabilities |
+| Web platform UI | Scope is mobile/desktop; web not in stated target |
+| Admin panel restyling | Admin panel is low-use internal tooling; deferred to v3.0 |
+| Animated illustrations | High complexity; onboarding uses static placeholders for v2.0 |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01, FOUND-02, FOUND-03, FOUND-04, FOUND-05 | Phase 1 | Completed |
-| DSGN-01, DSGN-02, DSGN-03, DSGN-04 | Phase 1 | Completed |
-| L10N-01, L10N-02 | Phase 1 | Completed |
-| AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-06, AUTH-07, AUTH-08 | Phase 2 | Pending |
-| NAV-01, NAV-02, NAV-03, NAV-04, NAV-05, NAV-06 | Phase 3 | Pending |
-| DASH-01, DASH-02, DASH-03, DASH-04, DASH-05 | Phase 4 | Pending |
-| ITEM-01, ITEM-02, ITEM-03, ITEM-04, ITEM-05 | Phase 5 | Pending |
-| LOCT-01, LOCT-02, LOCT-03, LOCT-04 | Phase 6 | Pending |
-| CRUD-01, CRUD-02, CRUD-03, CRUD-04 | Phase 7 | Pending |
-| SETT-01, SETT-02, SETT-03, SETT-04 | Phase 8 | Pending |
-| PAY-01, PAY-02, PAY-03, PAY-04, PAY-05, PAY-06 | Phase 9 | Pending |
-| SCAN-01, SCAN-02, SCAN-03, SCAN-04, SCAN-05 | Phase 10 | Pending |
-| INTG-01, INTG-02, INTG-03 | Phase 7 | Pending |
-| INTG-04 | Phase 9 | Pending |
-| INTG-05 | Phases 1-10 | Pending |
+| DSYS-01 | Phase 33 | Pending |
+| DSYS-02 | Phase 33 | Pending |
+| DSYS-03 | Phase 33 | Pending |
+| DSYS-04 | Phase 33 | Pending |
+| DSYS-05 | Phase 33 | Pending |
+| DSYS-06 | Phase 33 | Pending |
+| DSYS-07 | Phase 33 | Pending |
+| NAV-01 | Phase 34 | Pending |
+| NAV-02 | Phase 34 | Pending |
+| NAV-03 | Phase 34 | Pending |
+| NAV-04 | Phase 34 | Pending |
+| SCR-01 | Phase 35 | Pending |
+| SCR-02 | Phase 35 | Pending |
+| SCR-03 | Phase 35 | Pending |
+| SCR-04 | Phase 35 | Pending |
+| SCR-05 | Phase 35 | Pending |
+| SCR-06 | Phase 35 | Pending |
+| SCR-07 | Phase 34 | Pending |
+| AUTHU-01 | Phase 36 | Pending |
+| AUTHU-02 | Phase 36 | Pending |
+| AUTHU-03 | Phase 36 | Pending |
+| AUTHU-04 | Phase 36 | Pending |
+| DASH-01 | Phase 37 | Pending |
+| DASH-02 | Phase 37 | Pending |
+| DASH-03 | Phase 37 | Pending |
+| INV-01 | Phase 37 | Pending |
+| INV-02 | Phase 37 | Pending |
+| INV-03 | Phase 37 | Pending |
+| INV-04 | Phase 37 | Pending |
+| INV-05 | Phase 37 | Pending |
+| INV-06 | Phase 37 | Pending |
+| ORG-01 | Phase 38 | Pending |
+| ORG-02 | Phase 38 | Pending |
+| ORG-03 | Phase 38 | Pending |
+| WORK-01 | Phase 38 | Pending |
+| WORK-02 | Phase 38 | Pending |
+| WORK-03 | Phase 38 | Pending |
+| SET-01 | Phase 39 | Pending |
+| SET-02 | Phase 39 | Pending |
+| SET-03 | Phase 39 | Pending |
+| SET-04 | Phase 39 | Pending |
+| SET-05 | Phase 39 | Pending |
+| MOD-01 | Phase 40 | Pending |
+| MOD-02 | Phase 40 | Pending |
+| MOD-03 | Phase 40 | Pending |
+| MOD-04 | Phase 40 | Pending |
+| MOD-05 | Phase 40 | Pending |
 
 **Coverage:**
-- v1 requirements: 65 total
-- Mapped to phases: 65
-- Unmapped: 0
+- v2.0 requirements: 47 total
+- Mapped to phases: 47
+- Unmapped: 0 ✓
 
 ---
-*Requirements defined: 2026-05-08*
-*Last updated: 2026-05-08 after reinitialization from MVP implementation plan*
+*Requirements defined: 2026-05-18*
+*Last updated: 2026-05-18 after initial definition*
