@@ -40,8 +40,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final calState = ref.watch(calendarControllerProvider);
-    final colors =
-        Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
     final isInitialLoad = calState.status == CalendarLoadStatus.loading &&
@@ -51,17 +50,70 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        title: const Text('Calendar'),
-        actions: [_buildFormatToggle(context, colors)],
-      ),
-      body: _buildBody(
-        context,
-        calState,
-        isInitialLoad,
-        isMonthLoading,
-        colors,
-        textTheme,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            backgroundColor: colors.surface,
+            surfaceTintColor: Colors.transparent,
+            elevation: 0,
+            title: Text(
+              'Calendar',
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                color: colors.ink,
+              ),
+            ),
+            actions: [_buildFormatToggle(context, colors)],
+          ),
+          if (isInitialLoad)
+            const SliverFillRemaining(
+              child: LoadingView(semanticsLabel: 'Loading events'),
+            )
+          else if (calState.status == CalendarLoadStatus.failure &&
+              calState.eventsByDay.isEmpty)
+            SliverFillRemaining(
+              child: ErrorView(
+                message: "Couldn't load calendar events",
+                retryLabel: 'Try again',
+                onRetry: () => ref
+                    .read(calendarControllerProvider.notifier)
+                    .loadMonth(_focusedDay),
+              ),
+            )
+          else ...[
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (isMonthLoading)
+                    LinearProgressIndicator(
+                      minHeight: 2,
+                      color: colors.primary,
+                    ),
+                  _buildCalendar(context, calState, colors, textTheme),
+                  Divider(
+                    indent: HoomiSpacing.md,
+                    endIndent: HoomiSpacing.md,
+                    color: colors.outlineVariant,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HoomiSpacing.md,
+                      vertical: HoomiSpacing.sm,
+                    ),
+                    child: Text(
+                      'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
+                      style: textTheme.labelLarge,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _buildDayEventList(context, calState, colors, textTheme),
+          ],
+        ],
       ),
     );
   }
@@ -84,62 +136,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               : CalendarFormat.month;
         });
       },
-    );
-  }
-
-  Widget _buildBody(
-    BuildContext context,
-    CalendarState calState,
-    bool isInitialLoad,
-    bool isMonthLoading,
-    HoomiColors colors,
-    TextTheme textTheme,
-  ) {
-    // Initial load: full-body loading view.
-    if (isInitialLoad) {
-      return const LoadingView(semanticsLabel: 'Loading events');
-    }
-
-    // Error with no cached data: full-body error view.
-    if (calState.status == CalendarLoadStatus.failure &&
-        calState.eventsByDay.isEmpty) {
-      return ErrorView(
-        message: "Couldn't load calendar events",
-        retryLabel: 'Try again',
-        onRetry: () =>
-            ref.read(calendarControllerProvider.notifier).loadMonth(_focusedDay),
-      );
-    }
-
-    // Loaded (or secondary loading with cached data): calendar + day list.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (isMonthLoading)
-          LinearProgressIndicator(
-            minHeight: 2,
-            color: colors.primary,
-          ),
-        _buildCalendar(context, calState, colors, textTheme),
-        Divider(
-          indent: HoomiSpacing.md,
-          endIndent: HoomiSpacing.md,
-          color: colors.outlineVariant,
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Text(
-            'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
-            style: textTheme.labelLarge,
-          ),
-        ),
-        Expanded(
-          child: _buildDayEventList(context, calState, colors, textTheme),
-        ),
-      ],
     );
   }
 
@@ -244,48 +240,56 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     // Whole month empty (loaded, no events anywhere).
     if (events.isEmpty && calState.eventsByDay.isEmpty) {
-      return const EmptyStateView(
-        icon: Icons.calendar_today_outlined,
-        title: 'Nothing scheduled',
-        subtitle: 'No maintenance events are scheduled for this month',
+      return const SliverFillRemaining(
+        child: EmptyStateView(
+          icon: Icons.calendar_today_outlined,
+          title: 'Nothing scheduled',
+          subtitle: 'No maintenance events are scheduled for this month',
+        ),
       );
     }
 
     // Day empty, but month has events on other days — inline text.
     if (events.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: HoomiSpacing.md,
-          vertical: HoomiSpacing.lg,
-        ),
-        child: Center(
-          child: Text(
-            'No maintenance on ${DateFormat('MMMM d, y').format(_selectedDay)}',
-            style:
-                textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-            textAlign: TextAlign.center,
+      return SliverFillRemaining(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.lg,
+          ),
+          child: Center(
+            child: Text(
+              'No maintenance on ${DateFormat('MMMM d, y').format(_selectedDay)}',
+              style:
+                  textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       );
     }
 
     // Events available — show list.
-    return ListView.builder(
+    return SliverPadding(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.md,
         vertical: HoomiSpacing.sm,
       ),
-      itemCount: events.length,
-      itemBuilder: (context, index) {
-        final entry = events[index];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
-          child: CalendarEventCard(
-            entry: entry,
-            onTap: () => context.go('/items/${entry.itemId}'),
-          ),
-        );
-      },
+      sliver: SliverList(
+        delegate: SliverChildBuilderDelegate(
+          (context, index) {
+            final entry = events[index];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+              child: CalendarEventCard(
+                entry: entry,
+                onTap: () => context.go('/items/${entry.itemId}'),
+              ),
+            );
+          },
+          childCount: events.length,
+        ),
+      ),
     );
   }
 }
