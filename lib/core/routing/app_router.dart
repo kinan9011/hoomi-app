@@ -19,6 +19,7 @@ import '../../features/admin/ui/admin_users_screen.dart';
 import '../../features/analytics/ui/analytics_screen.dart';
 import '../../features/auth/auth_controller.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
+import '../../features/onboarding/ui/onboarding_screen.dart';
 import '../../features/onboarding/ui/splash_screen.dart';
 import '../../features/auth/ui/blocked_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
@@ -56,6 +57,7 @@ import '../../features/settings/ui/shares_screen.dart';
 import '../../features/settings/ui/subscription_screen.dart';
 import '../../features/settings/ui/tools_screen.dart';
 import '../../features/settings/ui/trash_screen.dart';
+import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'adaptive_shell.dart';
@@ -171,8 +173,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.onboarding,
-        // TODO(35-04): replace SizedBox.shrink() with OnboardingScreen once created
-        builder: (context, state) => const SizedBox.shrink(),
+        builder: (context, state) => const OnboardingScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -380,8 +381,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: ':id',
-                    // TODO(35-07): replace with TagDetailScreen(tagId: state.pathParameters['id']!) once created
-                    builder: (context, state) => const SizedBox.shrink(),
+                    builder: (context, state) => TagDetailScreen(
+                      tagId: state.pathParameters['id']!,
+                    ),
                   ),
                 ],
               ),
