@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+
 class ScanOverlay extends StatelessWidget {
   const ScanOverlay({
     super.key,
@@ -13,6 +16,7 @@ class ScanOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     return LayoutBuilder(
       builder: (context, constraints) {
         final shortestSide = constraints.biggest.shortestSide;
@@ -40,7 +44,10 @@ class ScanOverlay extends StatelessWidget {
                 }
 
                 return CustomPaint(
-                  painter: _ScannerOverlayPainter(scanWindow: scanWindow),
+                  painter: _ScannerOverlayPainter(
+                    scanWindow: scanWindow,
+                    accentColor: colors.accent,
+                  ),
                 );
               },
             ),
@@ -52,16 +59,20 @@ class ScanOverlay extends StatelessWidget {
 }
 
 class _ScannerOverlayPainter extends CustomPainter {
-  const _ScannerOverlayPainter({required this.scanWindow});
+  const _ScannerOverlayPainter({
+    required this.scanWindow,
+    required this.accentColor,
+  });
 
   final Rect scanWindow;
+  final Color accentColor;
 
   @override
   void paint(Canvas canvas, Size size) {
     final backgroundPath = Path()..addRect(Offset.zero & size);
     final cutout = RRect.fromRectAndRadius(
       scanWindow,
-      const Radius.circular(8),
+      const Radius.circular(HoomiSpacing.radiusLg),
     );
     final cutoutPath = Path()..addRRect(cutout);
     final overlay = Path.combine(
@@ -74,7 +85,7 @@ class _ScannerOverlayPainter extends CustomPainter {
     canvas.drawRRect(
       cutout,
       Paint()
-        ..color = Colors.white
+        ..color = accentColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
@@ -82,6 +93,7 @@ class _ScannerOverlayPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ScannerOverlayPainter oldDelegate) {
-    return oldDelegate.scanWindow != scanWindow;
+    return oldDelegate.scanWindow != scanWindow ||
+        accentColor != oldDelegate.accentColor;
   }
 }
