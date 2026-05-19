@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../items/models/item_models.dart';
 
 /// A [ListTile] that displays a single search result for an [ItemSummary].
@@ -22,30 +23,29 @@ class SearchResultTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 64),
       child: ListTile(
         leading: Container(
-          width: 40,
-          height: 40,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(8),
+            color: colors.accentSoft,
+            shape: BoxShape.circle,
           ),
           child: Icon(
             Icons.inventory_2_outlined,
-            color: colorScheme.onSurfaceVariant,
-            size: 20,
+            color: colors.accent,
+            size: 24,
           ),
         ),
-        title: _buildHighlightedName(theme),
+        title: _buildHighlightedName(colors),
         subtitle: item.location != null
             ? Text(
                 item.location!.name,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
+                style: TextStyle(fontSize: 13, color: colors.inkSoft),
               )
             : null,
         trailing: Icon(
@@ -58,14 +58,15 @@ class SearchResultTile extends StatelessWidget {
     );
   }
 
-  Widget _buildHighlightedName(ThemeData theme) {
+  Widget _buildHighlightedName(HoomiColors colors) {
     final name = item.name;
     final lowerName = name.toLowerCase();
     final lowerQuery = query.toLowerCase();
     final matchIndex = lowerName.indexOf(lowerQuery);
+    const baseStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
 
     if (matchIndex < 0 || query.isEmpty) {
-      return Text(name, style: theme.textTheme.bodyLarge);
+      return Text(name, style: baseStyle.copyWith(color: colors.ink));
     }
 
     final before = name.substring(0, matchIndex);
@@ -74,14 +75,14 @@ class SearchResultTile extends StatelessWidget {
 
     return RichText(
       text: TextSpan(
-        style: theme.textTheme.bodyLarge,
+        style: baseStyle.copyWith(color: colors.ink),
         children: [
           if (before.isNotEmpty) TextSpan(text: before),
           TextSpan(
             text: match,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: theme.colorScheme.primary,
+              fontWeight: FontWeight.w700,
+              color: colors.accent,
             ),
           ),
           if (after.isNotEmpty) TextSpan(text: after),

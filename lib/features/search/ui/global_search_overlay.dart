@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/env.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -239,6 +240,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   }
 
   Widget _buildRecentSearches(AppLocalizations l10n, ThemeData theme) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Padding(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       child: Column(
@@ -267,6 +269,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
             children: _recentSearches.map((query) {
               return ActionChip(
                 label: Text(query),
+                backgroundColor: colors.surfaceAlt,
                 onPressed: () => _onRecentTap(query),
               );
             }).toList(),
