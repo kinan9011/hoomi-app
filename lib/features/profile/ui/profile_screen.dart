@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -47,64 +48,119 @@ class _ProfileBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.profileTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            tooltip: l10n.editProfileAction,
-            onPressed: () => context.push('/settings/edit-profile'),
+        title: Text(
+          l10n.profileTitle,
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+            color: colors.ink,
           ),
-        ],
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: HoomiSpacing.lg),
-              Center(child: ProfileAvatar(user: user, size: 80)),
+              // Profile header
+              ProfileAvatar(user: user, size: 80),
               const SizedBox(height: HoomiSpacing.md),
-              Center(
-                child: Text(
-                  user.name,
-                  style: theme.textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
+              Text(
+                user.name,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
                 ),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: HoomiSpacing.xs),
-              Center(
-                child: Text(
-                  user.email,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  textAlign: TextAlign.center,
+              Text(
+                user.email,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: colors.inkMuted,
                 ),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: HoomiSpacing.sm),
-              const Center(child: TierBadge()),
-              const SizedBox(height: HoomiSpacing.xl),
-              ListTile(
-                leading: const Icon(Icons.person_outline),
-                title: Text(l10n.displayNameLabel),
-                subtitle: Text(user.name),
-              ),
-              ListTile(
-                leading: const Icon(Icons.email_outlined),
-                title: Text(l10n.emailAddressLabel),
-                subtitle: Text(user.email),
-              ),
-              const Divider(),
-              ListTile(
-                leading: const Icon(Icons.security_outlined),
-                title: Text(l10n.securityTitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.profileSecurity),
+              const TierBadge(),
+              const SizedBox(height: HoomiSpacing.lg),
+              // Action tiles card
+              Card(
+                color: colors.surfaceAlt,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                ),
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: colors.accentSoft,
+                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                        ),
+                        child: Icon(
+                          Icons.person_outline,
+                          color: colors.accent,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(
+                        l10n.editProfileAction,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: colors.inkSoft,
+                        size: 20,
+                      ),
+                      onTap: () => context.push('/settings/edit-profile'),
+                    ),
+                    Divider(height: 1, color: colors.hairlineSoft),
+                    ListTile(
+                      leading: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: colors.accentSoft,
+                          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                        ),
+                        child: Icon(
+                          Icons.lock_outline,
+                          color: colors.accent,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(
+                        l10n.securityTitle,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_right,
+                        color: colors.inkSoft,
+                        size: 20,
+                      ),
+                      onTap: () => context.push(AppRoutes.profileSecurity),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
