@@ -7,8 +7,10 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/breakpoints.dart';
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../../core/widgets/hoomi_mark.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/payment_repository.dart';
@@ -31,6 +33,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final statusAsync = ref.watch(subscriptionStatusNotifierProvider);
 
     return statusAsync.when(
@@ -49,18 +52,42 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         ),
       ),
       data: (status) => Scaffold(
-        appBar: AppBar(title: Text(l10n.payChoosePlan)),
+        appBar: AppBar(title: const SizedBox.shrink()),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(HoomiSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.payPaywallSubheading,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                Row(
+                  children: [
+                    const HoomiMark(size: 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.payChoosePlan,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: -0.5,
+                              color: colors.ink,
+                            ),
+                          ),
+                          Text(
+                            l10n.payPaywallSubheading,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: colors.inkSoft,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 LayoutBuilder(
@@ -124,9 +151,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   const SizedBox(height: HoomiSpacing.sm),
                   Text(
                     _purchaseError!,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    style: TextStyle(color: colors.danger),
                     textAlign: TextAlign.center,
                   ),
                 ],
