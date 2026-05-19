@@ -53,6 +53,13 @@ class TagsRepository {
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
+  Future<InventoryTag> getTag(String id) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/tags/$id'),
+    );
+    return InventoryTag.fromJson(response.data ?? const {});
+  }
+
   Future<void> deleteTag(String id) async {
     await _guard(() => _dio.delete<void>('/api/v1/tags/$id'));
   }
