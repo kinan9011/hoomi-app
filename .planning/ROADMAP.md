@@ -192,7 +192,14 @@ Plans:
   4. Calendar event cards show a colored status dot, event title at 16/w700, and date/time meta; tapping navigates to item detail
   5. Maintenance entry cards show a status badge (scheduled/overdue/completed), item name, due date, and a quick-complete action button
   6. Reports screen cards show an icon in accent-soft circle, title at 16/w700, description at 13/regular, and a primary action button
-**Plans:** TBD (created during plan-phase)
+**Plans:** 6 plans
+Plans:
+- [ ] 38-01-PLAN.md — Locations tree SliverAppBar + LocationTreeRow HoomiColors restyle (ORG-01)
+- [ ] 38-02-PLAN.md — Templates SliverAppBar + SliverGrid + TemplateCard icon circle restyle (ORG-02)
+- [ ] 38-03-PLAN.md — TagChip onTap + TagBoardSection → TagDetail navigation (ORG-03)
+- [ ] 38-04-PLAN.md — CalendarScreen SliverAppBar + CalendarEventCard dot status pattern (WORK-01)
+- [ ] 38-05-PLAN.md — MaintenanceScreen SliverAppBar+TabBar + MaintenanceEntryCard 3-state badge (WORK-02)
+- [ ] 38-06-PLAN.md — ReportsScreen SliverAppBar + all 3 report cards icon circle restyle (WORK-03)
 **UI hint**: yes
 
 ### Phase 39: Settings & Profile Restyling
