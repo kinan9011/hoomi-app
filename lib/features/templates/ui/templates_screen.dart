@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -63,12 +64,10 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(templatesControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.templatesModule),
-      ),
       body: NotificationListener<ScrollNotification>(
         onNotification: (notification) {
           if (notification is ScrollEndNotification &&
@@ -81,7 +80,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
         child: RefreshIndicator(
           onRefresh: () async =>
               ref.read(templatesControllerProvider.notifier).refresh(),
-          child: _buildBody(context, state, l10n),
+          child: _buildBody(context, state, l10n, colors),
         ),
       ),
       floatingActionButton:
@@ -99,6 +98,7 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     BuildContext context,
     TemplatesState state,
     AppLocalizations l10n,
+    HoomiColors colors,
   ) {
     // Loading state — initial or loading with no templates yet.
     if ((state.status == TemplatesLoadStatus.initial ||
@@ -131,31 +131,49 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
       );
     }
 
-    // Loaded state — grid of template cards + pagination footer.
-    return ListView(
-      children: [
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(HoomiSpacing.md),
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 200,
-            crossAxisSpacing: HoomiSpacing.sm,
-            mainAxisSpacing: HoomiSpacing.sm,
-            childAspectRatio: 0.85,
+    // Loaded state — SliverAppBar + 2-column SliverGrid + pagination footer.
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          pinned: true,
+          backgroundColor: colors.surface,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          title: Text(
+            l10n.templatesModule,
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              color: colors.ink,
+            ),
           ),
-          itemCount: state.templates.length,
-          itemBuilder: (context, index) =>
-              TemplateCard(template: state.templates[index]),
         ),
-        ItemsPaginationFooter(
-          hasMore: state.hasMore,
-          isLoadingMore: state.isLoadingMore,
-          appendError: state.appendError,
-          onLoadMore: () =>
-              ref.read(templatesControllerProvider.notifier).loadMore(),
-          onRetryLoadMore: () =>
-              ref.read(templatesControllerProvider.notifier).loadMore(),
+        SliverPadding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          sliver: SliverGrid(
+            delegate: SliverChildBuilderDelegate(
+              (context, index) =>
+                  TemplateCard(template: state.templates[index]),
+              childCount: state.templates.length,
+            ),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: HoomiSpacing.sm,
+              mainAxisSpacing: HoomiSpacing.sm,
+              childAspectRatio: 0.85,
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: ItemsPaginationFooter(
+            hasMore: state.hasMore,
+            isLoadingMore: state.isLoadingMore,
+            appendError: state.appendError,
+            onLoadMore: () =>
+                ref.read(templatesControllerProvider.notifier).loadMore(),
+            onRetryLoadMore: () =>
+                ref.read(templatesControllerProvider.notifier).loadMore(),
+          ),
         ),
       ],
     );
