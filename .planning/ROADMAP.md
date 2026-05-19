@@ -260,8 +260,14 @@ Plans:
   2. Registration form includes all web fields: name, email, password, confirm-password, and terms-acceptance checkbox; submitting with any field invalid shows the correct inline error
   3. Blocked-account screen shows unblock-request form (message input + submit) when no request is pending, and shows pending/denied states with reason when applicable, matching web `/blocked`
   4. Subscribe screen shows pricing tiers and Stripe checkout path; `/subscribe/success` shows a polling/redirect card that resolves after subscription activation
-**Plans:** TBD
+**Plans:** 5 plans
 **UI hint**: yes
+Plans:
+- [ ] 41-01-PLAN.md — Add l10n keys, UnblockRequest Freezed model, AuthRepository.fetchUnblockRequest()
+- [ ] 41-02-PLAN.md — Fix validators on LoginScreen, ForgotPasswordScreen, TwoFactorScreen (AUTH-01)
+- [ ] 41-03-PLAN.md — Add confirm-password + terms checkbox to RegisterScreen (AUTH-01, AUTH-02)
+- [ ] 41-04-PLAN.md — BlockedScreen server-driven states: loading / pending / denied (AUTH-03)
+- [ ] 41-05-PLAN.md — PaywallScreen _isPurchasing inline progress indicator (AUTH-04)
 
 ### Phase 42: Item Detail Completeness
 **Goal:** Item detail matches all web `/item/:id` tabs and actions — Move History tab is present, all Details-tab sections are visible (purchase, warranty, insurance, sold, subitems, QR card, attachment groups), and all header actions work (duplicate with options, save-as-template, create sub-item, inline quantity, show/hide empty fields).
