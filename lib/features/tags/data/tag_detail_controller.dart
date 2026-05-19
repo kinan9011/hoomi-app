@@ -27,9 +27,8 @@ class TagDetailState {
     this.error,
   });
 
-  const TagDetailState.initial(String tagId)
-    : tagId = tagId,
-      status = TagDetailStatus.initial,
+  const TagDetailState.initial(this.tagId)
+    : status = TagDetailStatus.initial,
       tag = null,
       items = const [],
       total = 0,
