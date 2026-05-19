@@ -156,10 +156,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 decoration: _fieldDecoration(colors),
                 validator: (v) {
                   final trimmed = v?.trim() ?? '';
-                  if (trimmed.isEmpty || !trimmed.contains('@')) {
-                    return l10n.email;
-                  }
-                  return null;
+                  return trimmed.isEmpty ? l10n.forgotPasswordEmailRequired : (!trimmed.contains('@') ? l10n.forgotPasswordEmailInvalid : null);
                 },
                 onFieldSubmitted: (_) => _submit(),
               ),
