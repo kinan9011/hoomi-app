@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pinput/pinput.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../auth_controller.dart';
@@ -30,9 +31,40 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final authState = ref.watch(authControllerProvider);
     final isSubmitting = authState.status == AuthStatus.authenticating;
     final showBackendError = authState.errorMessage == 'twoFactor';
+
+    final defaultPinTheme = PinTheme(
+      width: 48,
+      height: 52,
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.hairlineSoft),
+      ),
+      textStyle: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: colors.ink,
+      ),
+    );
+
+    final focusedPinTheme = PinTheme(
+      width: 48,
+      height: 52,
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.accent, width: 1.5),
+      ),
+      textStyle: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: colors.ink,
+      ),
+    );
 
     return AuthFormShell(
       title: l10n.twoFactorTitle,
@@ -79,7 +111,12 @@ class _TwoFactorScreenState extends ConsumerState<TwoFactorScreen> {
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
-                Pinput(controller: _totpController, length: 6),
+                Pinput(
+                  controller: _totpController,
+                  length: 6,
+                  defaultPinTheme: defaultPinTheme,
+                  focusedPinTheme: focusedPinTheme,
+                ),
               ],
             ),
           const SizedBox(height: HoomiSpacing.lg),
