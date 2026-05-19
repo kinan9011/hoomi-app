@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: UI Redesign
-status: in_progress
-last_updated: "2026-05-18T23:00:00.000Z"
-last_activity: 2026-05-18 — Phase 34 Plan 01 complete (routing/l10n foundation)
+status: completed
+last_updated: "2026-05-19T12:00:00.000Z"
+last_activity: 2026-05-19 — Phase 36 all 5 plans executed; auth screens restyled to v2
 progress:
   total_phases: 8
-  completed_phases: 1
-  total_plans: 9
-  completed_plans: 6
-  percent: 15
+  completed_phases: 4
+  total_plans: 21
+  completed_plans: 14
+  percent: 50
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,13 +24,13 @@ See: .planning/PROJECT.md (updated 2026-05-18)
 
 ## Current Position
 
-Phase: 34
-Plan: 34-02 (Wave 2 — next)
-Status: In progress — 1/4 plans complete (Wave 1 done)
-Last activity: 2026-05-18 — Phase 34-01 complete (routing/l10n foundation)
+Phase: 36
+Plan: All 5 plans complete
+Status: Complete (verification skipped by user) — visual UAT pending
+Last activity: 2026-05-19 — Phase 36 all plans executed; AuthFormShell v2 + all auth screens restyled
 
 ```
-Progress: [████░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 1/8 phases (13%)
+Progress: [████████████████░░░░░░░░░░░░░░░░] 4/8 phases complete
 ```
 
 ## Milestone v1.0 — SHIPPED
@@ -57,9 +57,9 @@ Progress: [████░░░░░░░░░░░░░░░░░░░
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
 | 33 | Design System v2 | DSYS-01 – DSYS-07 | Complete ✅ 2026-05-18 |
-| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Planned (4 plans, 2 waves) |
-| 35 | New & Missing Screens | SCR-01 – SCR-06 | Not started |
-| 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Not started |
+| 34 | Shell & Navigation | NAV-01 – NAV-04, SCR-07 | Human UAT pending (all code verified ✅) |
+| 35 | New & Missing Screens | SCR-01 – SCR-06 | Complete ✅ 2026-05-19 |
+| 36 | Auth UI Restyling | AUTHU-01 – AUTHU-04 | Complete ✅ 2026-05-19 |
 | 37 | Dashboard & Items Restyling | DASH-01 – DASH-03, INV-01 – INV-06 | Not started |
 | 38 | Organize & Workflows Restyling | ORG-01 – ORG-03, WORK-01 – WORK-03 | Not started |
 | 39 | Settings & Profile Restyling | SET-01 – SET-05 | Not started |
@@ -80,4 +80,5 @@ Progress: [████░░░░░░░░░░░░░░░░░░░
 
 ## Next Command
 
-Execute Wave 2 plans (34-02, 34-03, 34-04) in parallel — AdaptiveShell, MoreMenuScreen, AppearanceScreen
+Resume autonomous execution from Phase 37: `/gsd-autonomous --from 37`
+Phase 37: Dashboard & Items Restyling (DASH-01–DASH-03, INV-01–INV-06)
