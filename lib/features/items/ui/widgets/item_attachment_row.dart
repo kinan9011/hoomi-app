@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
-class ItemAttachmentRow extends StatelessWidget {
+class ItemAttachmentRow extends ConsumerWidget {
   const ItemAttachmentRow({
     super.key,
     required this.attachment,
@@ -19,13 +21,20 @@ class ItemAttachmentRow extends StatelessWidget {
   final VoidCallback? onDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    return SizedBox(
-      height: 72,
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+      ),
+      padding: const EdgeInsets.all(HoomiSpacing.sm),
       child: Row(
         children: [
-          const Icon(Icons.attach_file),
+          Icon(Icons.attach_file, color: colors.onSurfaceVariant),
           const SizedBox(width: HoomiSpacing.sm),
           Expanded(
             child: Column(
@@ -36,10 +45,19 @@ class ItemAttachmentRow extends StatelessWidget {
                   attachment.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: colors.onSurface,
+                  ),
                 ),
                 Text(
                   attachment.mimeType ?? attachment.type,
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: colors.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -47,17 +65,17 @@ class ItemAttachmentRow extends StatelessWidget {
           IconButton(
             tooltip: l10n.previewAttachment,
             onPressed: onPreview,
-            icon: const Icon(Icons.visibility_outlined),
+            icon: Icon(Icons.visibility_outlined, color: colors.onSurfaceVariant),
           ),
           IconButton(
             tooltip: l10n.downloadAttachment,
             onPressed: onDownload,
-            icon: const Icon(Icons.download_outlined),
+            icon: Icon(Icons.download_outlined, color: colors.onSurfaceVariant),
           ),
           IconButton(
             tooltip: l10n.deleteAttachment,
             onPressed: onDelete,
-            icon: const Icon(Icons.delete_outline),
+            icon: Icon(Icons.delete_outline, color: colors.onSurfaceVariant),
           ),
         ],
       ),

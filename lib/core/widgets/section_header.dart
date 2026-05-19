@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+
+import '../theme/hoomi_colors.dart';
+import '../theme/hoomi_spacing.dart';
+
+/// Shared section header used across dashboard and item screens.
+///
+/// Displays an uppercase muted label on the left and an optional
+/// accent-colored action link on the right.
+class SectionHeader extends StatelessWidget {
+  const SectionHeader({
+    super.key,
+    required this.label,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String label;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: Row(
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+              color: colors.onSurfaceVariant,
+              letterSpacing: 0.5,
+            ),
+          ),
+          const Spacer(),
+          if (actionLabel != null)
+            GestureDetector(
+              onTap: onAction,
+              child: Text(
+                actionLabel!,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: colors.primary,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

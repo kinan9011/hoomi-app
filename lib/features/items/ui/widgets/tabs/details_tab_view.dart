@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../../core/routing/app_router.dart';
 import '../../../../../core/theme/breakpoints.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
-import '../../../../dashboard/data/dashboard_controller.dart';
-import '../../../../locations/data/taxonomy_controller.dart';
 import '../../../data/item_detail_controller.dart';
-import '../../../data/items_controller.dart';
 import '../../../models/item_models.dart';
-import '../item_delete_dialog.dart';
 import '../item_detail_header.dart';
 import '../item_detail_sections.dart';
 import '../item_photo_gallery.dart';
@@ -32,6 +26,7 @@ class DetailsTabView extends StatelessWidget {
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
+  // canWrite retained for API compatibility; edit/delete actions live in AppBar.
   final bool canWrite;
 
   @override
@@ -54,22 +49,7 @@ class DetailsTabView extends StatelessWidget {
                       children: [
                         ItemPhotoGallery(photos: detail.photos),
                         const SizedBox(height: HoomiSpacing.md),
-                        ItemDetailHeader(
-                          item: detail,
-                          onBack: () => Navigator.of(context).maybePop(),
-                          onShare: () {},
-                          onEdit: canWrite
-                              ? () => context.go(AppRoutes.itemEdit(itemId))
-                              : null,
-                          onDelete: canWrite
-                              ? () => _showDeleteDialog(
-                                    context,
-                                    ref,
-                                    detail.name,
-                                    controller,
-                                  )
-                              : null,
-                        ),
+                        ItemDetailHeader(item: detail),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailSections(
                           item: detail,
@@ -96,23 +76,7 @@ class DetailsTabView extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ItemDetailHeader(
-                                item: detail,
-                                onBack: () => Navigator.of(context).maybePop(),
-                                onShare: () {},
-                                onEdit: canWrite
-                                    ? () =>
-                                        context.go(AppRoutes.itemEdit(itemId))
-                                    : null,
-                                onDelete: canWrite
-                                    ? () => _showDeleteDialog(
-                                          context,
-                                          ref,
-                                          detail.name,
-                                          controller,
-                                        )
-                                    : null,
-                              ),
+                              ItemDetailHeader(item: detail),
                               const SizedBox(height: HoomiSpacing.md),
                               ItemDetailSections(
                                 item: detail,
@@ -181,35 +145,4 @@ class DetailsTabView extends StatelessWidget {
     );
   }
 
-  Future<void> _showDeleteDialog(
-    BuildContext context,
-    WidgetRef ref,
-    String itemName,
-    ItemDetailController controller,
-  ) {
-    return showDialog<void>(
-      context: context,
-      builder: (context) => ItemDeleteDialog(
-        itemName: itemName,
-        onConfirm: () async {
-          await controller.deleteItem();
-          final deleteStatus = ref
-              .read(itemDetailControllerProvider(itemId))
-              .deleteStatus;
-          if (!context.mounted || deleteStatus != ItemDeleteStatus.success) {
-            return;
-          }
-
-          await ref
-              .read(itemsControllerProvider.notifier)
-              .refreshAfterItemMutation();
-          await ref.read(dashboardControllerProvider.notifier).refresh();
-          await ref.read(taxonomyControllerProvider.notifier).refresh();
-          if (context.mounted) {
-            context.go(AppRoutes.items);
-          }
-        },
-      ),
-    );
-  }
 }
