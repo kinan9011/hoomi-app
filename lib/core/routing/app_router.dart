@@ -28,8 +28,10 @@ import '../../features/auth/ui/register_screen.dart';
 import '../../features/auth/ui/two_factor_screen.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
 import '../../features/items/data/item_form_controller.dart';
+import '../../features/items/ui/item_activity_screen.dart';
 import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
+import '../../features/items/ui/item_lending_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
 import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
@@ -358,6 +360,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                           args: ItemFormArgs.edit(state.pathParameters['id']!),
                         ),
                       ),
+                      GoRoute(
+                        path: 'activity',
+                        builder: (context, state) => ItemActivityScreen(
+                          itemId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'lending',
+                        builder: (context, state) => ItemLendingScreen(
+                          itemId: state.pathParameters['id']!,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -536,6 +550,10 @@ abstract final class AppRoutes {
   static String itemDetail(String id) => '/items/$id';
 
   static String itemEdit(String id) => '/items/$id/edit';
+
+  static String itemActivity(String id) => '/items/$id/activity';
+
+  static String itemLending(String id) => '/items/$id/lending';
 
   static String locationDetail(String id) => '/locations/$id';
 

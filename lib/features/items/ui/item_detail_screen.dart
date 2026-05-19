@@ -180,12 +180,12 @@ class ItemDetailScreen extends ConsumerWidget {
           TextButton.icon(
             icon: const Icon(Icons.history_outlined),
             label: const Text('View Activity'),
-            onPressed: () => context.push('/items/$itemId/activity'),
+            onPressed: () => context.push(AppRoutes.itemActivity(itemId)),
           ),
           TextButton.icon(
             icon: const Icon(Icons.handshake_outlined),
             label: const Text('View Lending'),
-            onPressed: () => context.push('/items/$itemId/lending'),
+            onPressed: () => context.push(AppRoutes.itemLending(itemId)),
           ),
         ],
         body: TabBarView(
