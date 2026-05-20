@@ -418,7 +418,10 @@ Plans:
   3. WebSocket `WsEvent` has variants for `foodMutated`, `suppliesMutated`, `shoppingMutated`, `recipeMutated`
   4. GoRouter sub-route constants registered for all pantry detail/create/category screens
   5. Base l10n keys for all 4 domains added to both `app_en.arb` and `app_ar.arb`
-**Plans:** TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 49-01-PLAN.md — Create pantry_enums.dart and pantry_api_paths.dart
+- [ ] 49-02-PLAN.md — Extend WsEvent, add pantry GoRoutes, add l10n keys
 **UI hint**: no
 
 ### Phase 50: Food Models
