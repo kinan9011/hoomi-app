@@ -16,6 +16,7 @@ class EditProfileScreen extends ConsumerStatefulWidget {
 class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
+  late final TextEditingController _emailController;
   bool _isSubmitting = false;
   bool _didSeedForm = false;
 
@@ -23,11 +24,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   void initState() {
     super.initState();
     _nameController = TextEditingController();
+    _emailController = TextEditingController();
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _emailController.dispose();
     super.dispose();
   }
 
@@ -39,7 +42,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     try {
       await ref
           .read(profileControllerProvider.notifier)
-          .save(name: _nameController.text.trim());
+          .save(
+            name: _nameController.text.trim(),
+            email: _emailController.text.trim(),
+          );
 
       if (!mounted) return;
 
@@ -68,12 +74,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       next.whenData((user) {
         if (!_didSeedForm) {
           _nameController.text = user.name;
+          _emailController.text = user.email;
           _didSeedForm = true;
         }
       });
     });
-
-    final userEmail = ref.watch(profileControllerProvider).valueOrNull?.email ?? '';
 
     return Scaffold(
       appBar: AppBar(
@@ -118,13 +123,18 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
-                  initialValue: userEmail,
+                  controller: _emailController,
                   decoration: InputDecoration(
                     labelText: l10n.emailAddressLabel,
-                    helperText: l10n.emailReadOnlyCaption,
                   ),
-                  enabled: false,
-                  readOnly: true,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.done,
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) {
+                      return 'Email is required';
+                    }
+                    return null;
+                  },
                 ),
               ],
             ),
