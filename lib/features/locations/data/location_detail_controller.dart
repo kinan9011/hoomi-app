@@ -1,6 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../items/data/items_repository.dart';
+import '../../items/models/item_models.dart';
 import '../models/location_models.dart';
 import 'locations_repository.dart';
 
@@ -14,6 +17,10 @@ class LocationDetailState {
     this.floorPlan,
     this.error,
     this.isRefreshing = false,
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.isLoadingMore,
   });
 
   const LocationDetailState.initial(String locationId)
@@ -22,7 +29,11 @@ class LocationDetailState {
       location = null,
       floorPlan = null,
       error = null,
-      isRefreshing = false;
+      isRefreshing = false,
+      items = const [],
+      total = 0,
+      page = 0,
+      isLoadingMore = false;
 
   final String locationId;
   final LocationDetailStatus status;
@@ -30,6 +41,12 @@ class LocationDetailState {
   final FloorPlan? floorPlan;
   final Object? error;
   final bool isRefreshing;
+  final List<ItemSummary> items;
+  final int total;
+  final int page;
+  final bool isLoadingMore;
+
+  bool get hasMore => items.length < total;
 
   LocationDetailState copyWith({
     LocationDetailStatus? status,
@@ -37,14 +54,23 @@ class LocationDetailState {
     FloorPlan? floorPlan,
     Object? error,
     bool? isRefreshing,
+    List<ItemSummary>? items,
+    int? total,
+    int? page,
+    bool? isLoadingMore,
+    bool clearError = false,
   }) {
     return LocationDetailState(
       locationId: locationId,
       status: status ?? this.status,
       location: location ?? this.location,
       floorPlan: floorPlan ?? this.floorPlan,
-      error: error ?? this.error,
+      error: clearError ? null : (error ?? this.error),
       isRefreshing: isRefreshing ?? this.isRefreshing,
+      items: items ?? this.items,
+      total: total ?? this.total,
+      page: page ?? this.page,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     );
   }
 }
@@ -54,6 +80,7 @@ final locationDetailControllerProvider = StateNotifierProvider.family<
   return LocationDetailController(
     locationId: locationId,
     repository: ref.read(locationsRepositoryProvider),
+    itemsRepository: ref.read(itemsRepositoryProvider),
   )..load();
 });
 
@@ -61,13 +88,16 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   LocationDetailController({
     required String locationId,
     required LocationsRepository repository,
+    required ItemsRepository itemsRepository,
   })  : _repository = repository,
+        _itemsRepo = itemsRepository,
         super(LocationDetailState.initial(locationId));
 
   final LocationsRepository _repository;
+  final ItemsRepository _itemsRepo;
 
   Future<void> load() async {
-    state = state.copyWith(status: LocationDetailStatus.loading);
+    state = state.copyWith(status: LocationDetailStatus.loading, clearError: true);
     try {
       final location = await _repository.getLocation(state.locationId);
       FloorPlan? floorPlan;
@@ -78,11 +108,17 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         // but any other error also results in no floor plan (non-blocking).
         floorPlan = null;
       }
+      final itemsPage = await _itemsRepo.fetchItems(
+        ItemsQuery(locationIds: [state.locationId], page: 1, pageSize: 25),
+      );
       if (mounted) {
         state = state.copyWith(
           status: LocationDetailStatus.loaded,
           location: location,
           floorPlan: floorPlan,
+          items: itemsPage.items,
+          total: itemsPage.total,
+          page: 1,
         );
       }
     } on NotFoundException {
@@ -95,5 +131,45 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         );
       }
     }
+  }
+
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) return;
+    state = state.copyWith(isLoadingMore: true);
+    try {
+      final nextPage = state.page + 1;
+      final itemsPage = await _itemsRepo.fetchItems(
+        ItemsQuery(locationIds: [state.locationId], page: nextPage, pageSize: 25),
+      );
+      if (mounted) {
+        state = state.copyWith(
+          items: [...state.items, ...itemsPage.items],
+          total: itemsPage.total,
+          page: nextPage,
+          isLoadingMore: false,
+        );
+      }
+    } catch (error) {
+      if (mounted) state = state.copyWith(isLoadingMore: false, error: error);
+    }
+  }
+
+  Future<void> deleteLocation(BuildContext context) async {
+    try {
+      await _repository.deleteLocation(state.locationId);
+      if (mounted) Navigator.of(context).maybePop();
+    } catch (error) {
+      if (mounted) {
+        state = state.copyWith(
+          status: LocationDetailStatus.failure,
+          error: error,
+        );
+      }
+    }
+  }
+
+  Future<void> reload() async {
+    state = LocationDetailState.initial(state.locationId);
+    await load();
   }
 }
