@@ -32,6 +32,7 @@ import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
 import '../../features/calendar/ui/calendar_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
+import '../../features/shared/ui/shared_item_viewer_screen.dart';
 import '../../features/templates/ui/templates_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
@@ -71,8 +72,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         ref.watch(appRouterInitialLocationProvider) ?? AppRoutes.dashboard,
     refreshListenable: refresh,
     redirect: (context, state) {
-      final auth = ref.read(authControllerProvider);
       final currentLocation = state.uri.path;
+      // Public routes — no auth required; bypass all redirect logic
+      if (currentLocation.startsWith('/shared')) return null;
+
+      final auth = ref.read(authControllerProvider);
       final isProtected = _isProtectedPath(currentLocation);
       final redirectTarget = _sanitizeRestoreTarget(
         state.uri.queryParameters['from'],
@@ -427,6 +431,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      // Public shared-item viewer — outside auth shell, no login required
+      GoRoute(
+        path: '${AppRoutes.sharedView}/:token',
+        builder: (context, state) => SharedItemViewerScreen(
+          token: state.pathParameters['token']!,
+        ),
+      ),
     ],
   );
   ref.onDispose(router.dispose);
@@ -478,6 +489,7 @@ abstract final class AppRoutes {
   static const templates = '/templates';
   static const calendar = '/calendar';
   static const reports = '/reports';
+  static const sharedView = '/shared';
 
   static const admin = '/admin';
   static const adminUsers = '/admin/users';
