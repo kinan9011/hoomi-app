@@ -11,7 +11,9 @@ import '../../data/items_controller.dart';
 import '../../models/item_models.dart';
 
 class BulkActionSheet extends ConsumerStatefulWidget {
-  const BulkActionSheet({super.key});
+  const BulkActionSheet({super.key, this.onExport});
+
+  final VoidCallback? onExport;
 
   @override
   ConsumerState<BulkActionSheet> createState() => _BulkActionSheetState();
@@ -173,6 +175,20 @@ class _BulkActionSheetState extends ConsumerState<BulkActionSheet> {
                 ),
               ),
             ),
+            if (widget.onExport != null) ...[
+              const SizedBox(height: HoomiSpacing.sm),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.download_outlined),
+                  label: Text(l10n.itemsBulkExportSelected),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    widget.onExport?.call();
+                  },
+                ),
+              ),
+            ],
           ],
         ),
       ),
