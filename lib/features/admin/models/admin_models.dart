@@ -152,10 +152,38 @@ class BrandingSettings with _$BrandingSettings {
     @Default('') String supportUrl,
     @Default('') String privacyUrl,
     String? logoUrl,
+    @Default([]) List<SupportLink> supportLinks,
+    HelpLinks? helpLinks,
   }) = _BrandingSettings;
 
   factory BrandingSettings.fromJson(Map<String, dynamic> json) =>
       _$BrandingSettingsFromJson(json);
+}
+
+/// A support link entry in BrandingSettings (D-03).
+@freezed
+class SupportLink with _$SupportLink {
+  const factory SupportLink({
+    required String label,
+    required String url,
+    @Default('link') String icon,
+  }) = _SupportLink;
+
+  factory SupportLink.fromJson(Map<String, dynamic> json) =>
+      _$SupportLinkFromJson(json);
+}
+
+/// Help links configuration in BrandingSettings (D-03).
+@freezed
+class HelpLinks with _$HelpLinks {
+  const factory HelpLinks({
+    @Default('') String documentation,
+    @Default('') String reportBug,
+    @Default('') String requestFeature,
+  }) = _HelpLinks;
+
+  factory HelpLinks.fromJson(Map<String, dynamic> json) =>
+      _$HelpLinksFromJson(json);
 }
 
 /// Request body for PUT /api/v1/admin/branding.
