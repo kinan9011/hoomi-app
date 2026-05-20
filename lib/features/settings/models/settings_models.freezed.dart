@@ -2035,6 +2035,488 @@ abstract class _GroupShare implements GroupShare {
       throw _privateConstructorUsedError;
 }
 
+NotificationLogEntry _$NotificationLogEntryFromJson(Map<String, dynamic> json) {
+  return _NotificationLogEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NotificationLogEntry {
+  String get id => throw _privateConstructorUsedError;
+  String get eventTopic => throw _privateConstructorUsedError;
+  String get moduleId => throw _privateConstructorUsedError;
+  String get notifierId => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  String? get errorMessage => throw _privateConstructorUsedError;
+  String get sentAt => throw _privateConstructorUsedError;
+
+  /// Serializes this NotificationLogEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationLogEntryCopyWith<NotificationLogEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationLogEntryCopyWith<$Res> {
+  factory $NotificationLogEntryCopyWith(
+    NotificationLogEntry value,
+    $Res Function(NotificationLogEntry) then,
+  ) = _$NotificationLogEntryCopyWithImpl<$Res, NotificationLogEntry>;
+  @useResult
+  $Res call({
+    String id,
+    String eventTopic,
+    String moduleId,
+    String notifierId,
+    String status,
+    String? errorMessage,
+    String sentAt,
+  });
+}
+
+/// @nodoc
+class _$NotificationLogEntryCopyWithImpl<
+  $Res,
+  $Val extends NotificationLogEntry
+>
+    implements $NotificationLogEntryCopyWith<$Res> {
+  _$NotificationLogEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? eventTopic = null,
+    Object? moduleId = null,
+    Object? notifierId = null,
+    Object? status = null,
+    Object? errorMessage = freezed,
+    Object? sentAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            eventTopic: null == eventTopic
+                ? _value.eventTopic
+                : eventTopic // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moduleId: null == moduleId
+                ? _value.moduleId
+                : moduleId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notifierId: null == notifierId
+                ? _value.notifierId
+                : notifierId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            errorMessage: freezed == errorMessage
+                ? _value.errorMessage
+                : errorMessage // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            sentAt: null == sentAt
+                ? _value.sentAt
+                : sentAt // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationLogEntryImplCopyWith<$Res>
+    implements $NotificationLogEntryCopyWith<$Res> {
+  factory _$$NotificationLogEntryImplCopyWith(
+    _$NotificationLogEntryImpl value,
+    $Res Function(_$NotificationLogEntryImpl) then,
+  ) = __$$NotificationLogEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String eventTopic,
+    String moduleId,
+    String notifierId,
+    String status,
+    String? errorMessage,
+    String sentAt,
+  });
+}
+
+/// @nodoc
+class __$$NotificationLogEntryImplCopyWithImpl<$Res>
+    extends _$NotificationLogEntryCopyWithImpl<$Res, _$NotificationLogEntryImpl>
+    implements _$$NotificationLogEntryImplCopyWith<$Res> {
+  __$$NotificationLogEntryImplCopyWithImpl(
+    _$NotificationLogEntryImpl _value,
+    $Res Function(_$NotificationLogEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NotificationLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? eventTopic = null,
+    Object? moduleId = null,
+    Object? notifierId = null,
+    Object? status = null,
+    Object? errorMessage = freezed,
+    Object? sentAt = null,
+  }) {
+    return _then(
+      _$NotificationLogEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        eventTopic: null == eventTopic
+            ? _value.eventTopic
+            : eventTopic // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moduleId: null == moduleId
+            ? _value.moduleId
+            : moduleId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notifierId: null == notifierId
+            ? _value.notifierId
+            : notifierId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        errorMessage: freezed == errorMessage
+            ? _value.errorMessage
+            : errorMessage // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        sentAt: null == sentAt
+            ? _value.sentAt
+            : sentAt // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$NotificationLogEntryImpl implements _NotificationLogEntry {
+  const _$NotificationLogEntryImpl({
+    required this.id,
+    required this.eventTopic,
+    required this.moduleId,
+    required this.notifierId,
+    required this.status,
+    this.errorMessage,
+    required this.sentAt,
+  });
+
+  factory _$NotificationLogEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$NotificationLogEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String eventTopic;
+  @override
+  final String moduleId;
+  @override
+  final String notifierId;
+  @override
+  final String status;
+  @override
+  final String? errorMessage;
+  @override
+  final String sentAt;
+
+  @override
+  String toString() {
+    return 'NotificationLogEntry(id: $id, eventTopic: $eventTopic, moduleId: $moduleId, notifierId: $notifierId, status: $status, errorMessage: $errorMessage, sentAt: $sentAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationLogEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.eventTopic, eventTopic) ||
+                other.eventTopic == eventTopic) &&
+            (identical(other.moduleId, moduleId) ||
+                other.moduleId == moduleId) &&
+            (identical(other.notifierId, notifierId) ||
+                other.notifierId == notifierId) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.errorMessage, errorMessage) ||
+                other.errorMessage == errorMessage) &&
+            (identical(other.sentAt, sentAt) || other.sentAt == sentAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    eventTopic,
+    moduleId,
+    notifierId,
+    status,
+    errorMessage,
+    sentAt,
+  );
+
+  /// Create a copy of NotificationLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationLogEntryImplCopyWith<_$NotificationLogEntryImpl>
+  get copyWith =>
+      __$$NotificationLogEntryImplCopyWithImpl<_$NotificationLogEntryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$NotificationLogEntryImplToJson(this);
+  }
+}
+
+abstract class _NotificationLogEntry implements NotificationLogEntry {
+  const factory _NotificationLogEntry({
+    required final String id,
+    required final String eventTopic,
+    required final String moduleId,
+    required final String notifierId,
+    required final String status,
+    final String? errorMessage,
+    required final String sentAt,
+  }) = _$NotificationLogEntryImpl;
+
+  factory _NotificationLogEntry.fromJson(Map<String, dynamic> json) =
+      _$NotificationLogEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get eventTopic;
+  @override
+  String get moduleId;
+  @override
+  String get notifierId;
+  @override
+  String get status;
+  @override
+  String? get errorMessage;
+  @override
+  String get sentAt;
+
+  /// Create a copy of NotificationLogEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationLogEntryImplCopyWith<_$NotificationLogEntryImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+mixin _$NotificationLogQuery {
+  String? get topic => throw _privateConstructorUsedError;
+  String? get status => throw _privateConstructorUsedError;
+  int? get limit => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationLogQueryCopyWith<NotificationLogQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationLogQueryCopyWith<$Res> {
+  factory $NotificationLogQueryCopyWith(
+    NotificationLogQuery value,
+    $Res Function(NotificationLogQuery) then,
+  ) = _$NotificationLogQueryCopyWithImpl<$Res, NotificationLogQuery>;
+  @useResult
+  $Res call({String? topic, String? status, int? limit});
+}
+
+/// @nodoc
+class _$NotificationLogQueryCopyWithImpl<
+  $Res,
+  $Val extends NotificationLogQuery
+>
+    implements $NotificationLogQueryCopyWith<$Res> {
+  _$NotificationLogQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? topic = freezed,
+    Object? status = freezed,
+    Object? limit = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            topic: freezed == topic
+                ? _value.topic
+                : topic // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            limit: freezed == limit
+                ? _value.limit
+                : limit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationLogQueryImplCopyWith<$Res>
+    implements $NotificationLogQueryCopyWith<$Res> {
+  factory _$$NotificationLogQueryImplCopyWith(
+    _$NotificationLogQueryImpl value,
+    $Res Function(_$NotificationLogQueryImpl) then,
+  ) = __$$NotificationLogQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String? topic, String? status, int? limit});
+}
+
+/// @nodoc
+class __$$NotificationLogQueryImplCopyWithImpl<$Res>
+    extends _$NotificationLogQueryCopyWithImpl<$Res, _$NotificationLogQueryImpl>
+    implements _$$NotificationLogQueryImplCopyWith<$Res> {
+  __$$NotificationLogQueryImplCopyWithImpl(
+    _$NotificationLogQueryImpl _value,
+    $Res Function(_$NotificationLogQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NotificationLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? topic = freezed,
+    Object? status = freezed,
+    Object? limit = freezed,
+  }) {
+    return _then(
+      _$NotificationLogQueryImpl(
+        topic: freezed == topic
+            ? _value.topic
+            : topic // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        limit: freezed == limit
+            ? _value.limit
+            : limit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$NotificationLogQueryImpl implements _NotificationLogQuery {
+  const _$NotificationLogQueryImpl({this.topic, this.status, this.limit});
+
+  @override
+  final String? topic;
+  @override
+  final String? status;
+  @override
+  final int? limit;
+
+  @override
+  String toString() {
+    return 'NotificationLogQuery(topic: $topic, status: $status, limit: $limit)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationLogQueryImpl &&
+            (identical(other.topic, topic) || other.topic == topic) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.limit, limit) || other.limit == limit));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, topic, status, limit);
+
+  /// Create a copy of NotificationLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationLogQueryImplCopyWith<_$NotificationLogQueryImpl>
+  get copyWith =>
+      __$$NotificationLogQueryImplCopyWithImpl<_$NotificationLogQueryImpl>(
+        this,
+        _$identity,
+      );
+}
+
+abstract class _NotificationLogQuery implements NotificationLogQuery {
+  const factory _NotificationLogQuery({
+    final String? topic,
+    final String? status,
+    final int? limit,
+  }) = _$NotificationLogQueryImpl;
+
+  @override
+  String? get topic;
+  @override
+  String? get status;
+  @override
+  int? get limit;
+
+  /// Create a copy of NotificationLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationLogQueryImplCopyWith<_$NotificationLogQueryImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 UserSubscriptionDetail _$UserSubscriptionDetailFromJson(
   Map<String, dynamic> json,
 ) {

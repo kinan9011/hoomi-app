@@ -168,6 +168,30 @@ Map<String, dynamic> _$$GroupShareImplToJson(_$GroupShareImpl instance) =>
       'itemIds': instance.itemIds,
     };
 
+_$NotificationLogEntryImpl _$$NotificationLogEntryImplFromJson(
+  Map<String, dynamic> json,
+) => _$NotificationLogEntryImpl(
+  id: json['id'] as String,
+  eventTopic: json['eventTopic'] as String,
+  moduleId: json['moduleId'] as String,
+  notifierId: json['notifierId'] as String,
+  status: json['status'] as String,
+  errorMessage: json['errorMessage'] as String?,
+  sentAt: json['sentAt'] as String,
+);
+
+Map<String, dynamic> _$$NotificationLogEntryImplToJson(
+  _$NotificationLogEntryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'eventTopic': instance.eventTopic,
+  'moduleId': instance.moduleId,
+  'notifierId': instance.notifierId,
+  'status': instance.status,
+  'errorMessage': instance.errorMessage,
+  'sentAt': instance.sentAt,
+};
+
 _$UserSubscriptionDetailImpl _$$UserSubscriptionDetailImplFromJson(
   Map<String, dynamic> json,
 ) => _$UserSubscriptionDetailImpl(
