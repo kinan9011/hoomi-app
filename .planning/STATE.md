@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v3.0
-milestone_name: Complete Web Frontend Parity
-status: completed
-last_updated: "2026-05-20T15:03:45Z"
-last_activity: 2026-05-20 — Phase 48 plan 04 complete (ANA-01 analytics 7-section verification)
+milestone: v4.0
+milestone_name: Pantry Module
+status: in_progress
+last_updated: "2026-05-21T00:00:00.000Z"
+last_activity: 2026-05-21 — v3.0 milestone archived, v4.0 Pantry Module starting
 progress:
   total_phases: 16
-  completed_phases: 12
-  total_plans: 75
-  completed_plans: 73
-  percent: 76
+  completed_phases: 13
+  total_plans: 79
+  completed_plans: 76
+  percent: 81
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,10 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 48 (Calendar, Maintenance & Analytics) — in progress
-Plan: 04 complete, advancing to Plan 05 (or phase complete if 04 is last)
-Status: Phase 48 plan 04 done (ANA-01 analytics 7-section verification)
-Last activity: 2026-05-20 — Phase 48 plan 04 complete (ANA-01 analytics verification)
+Phase: Phase 49 (Shared Pantry Infrastructure) — not started
+Status: v3.0 lifecycle complete, beginning v4.0
+Last activity: 2026-05-21 — v3.0 milestone archived
 
 ## Milestone v2.0 — COMPLETE
 
@@ -52,7 +51,7 @@ Last activity: 2026-05-20 — Phase 48 plan 04 complete (ANA-01 analytics verifi
 - **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
 - **Report:** `.planning/phases/32-ui-completeness-audit/32-AUDIT-REPORT.md`
 
-## Milestone v3.0 — IN PROGRESS
+## Milestone v3.0 — COMPLETE
 
 ### Phase Structure
 
@@ -65,13 +64,29 @@ Last activity: 2026-05-20 — Phase 48 plan 04 complete (ANA-01 analytics verifi
 | 45 | Reports, Tools & Shared Links | RPT-01–RPT-04, SHARE-01–SHARE-02 (6) | Complete |
 | 46 | Settings & Account | SET-01–SET-03, ACCT-01–ACCT-03 (6) | Complete |
 | 47 | Admin & Notifications | ADMIN-01–ADMIN-02, NOTIF-01–NOTIF-02 (4) | Complete |
-| 48 | Calendar, Maintenance & Analytics | CAL-01, MAINT-01, ANA-01 (3) | In progress (4/4 plans done) |
+| 48 | Calendar, Maintenance & Analytics | CAL-01, MAINT-01, ANA-01 (3) | Complete |
 
-**Total v3.0:** 52 requirements, 8 phases, 87% complete (7/8 phases done)
+**Total v3.0:** 52 requirements, 8 phases, 100% complete (8/8 phases done, 51/52 reqs satisfied)
 
 ### Dependency Order
 
 Phase 41 must complete first (auth is foundational). Phases 42-48 are independent and can execute in parallel.
+
+## Deferred Items
+
+Items acknowledged and deferred at milestone close on 2026-05-21:
+
+| Category | Item | Status |
+|----------|------|--------|
+| verification | Phase 33: 33-VERIFICATION.md | human_needed (v2.0 phase — does not block v3.0) |
+| verification | Phase 34: 34-VERIFICATION.md | human_needed (v2.0 phase — does not block v3.0) |
+| verification | Phase 38: 38-VERIFICATION.md | human_needed (v2.0 phase — does not block v3.0) |
+| verification | Phase 41: 41-VERIFICATION.md | gaps_found (stale — AUTH-01/02 code fixed post-verification; current HEAD passes) |
+| verification | Phase 43: 43-VERIFICATION.md | human_needed (device/emulator tests only; all code requirements satisfied) |
+| verification | Phase 45: 45-VERIFICATION.md | human_needed (device tests for label PDF + public viewer; all code reqs satisfied) |
+| uat | Phase 43: 43-HUMAN-UAT.md | partial — 9 pending device test scenarios |
+
+Known deferred items at close: 7 (see above)
 
 ## Decisions
 
@@ -94,4 +109,26 @@ Phase 41 must complete first (auth is foundational). Phases 42-48 are independen
 
 ## Next Command
 
-`/gsd:autonomous --from 48` — continue autonomous execution from Phase 48.
+`/gsd:autonomous --from 49` — begin v4.0 Pantry Module
+
+## Milestone v4.0 — IN PROGRESS
+
+### Phase Structure
+
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 49 | Shared Pantry Infrastructure | PINF-01–02 | Not started |
+| 50 | Food Models | (supports FOOD-01–10) | Not started |
+| 51 | Food Repository + Controllers | (supports FOOD-01–10) | Not started |
+| 52 | Food UI Screens | FOOD-01–10 | Not started |
+| 53 | Supplies Models + Data | (supports SUPP-01–04) | Not started |
+| 54 | Supplies UI Screens | SUPP-01–04 | Not started |
+| 55 | Shopping Models | (supports SHOP-01–09) | Not started |
+| 56 | Shopping Data + SSE | (supports SHOP-01–09) | Not started |
+| 57 | Shopping UI Screens | SHOP-01–09 | Not started |
+| 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Not started |
+| 59 | Recipe Data + Controllers | (supports RECP-01–09, MEAL-01–02) | Not started |
+| 60 | Recipe UI Screens | RECP-01–09, MEAL-01–02 | Not started |
+| 61 | Cross-Domain Integration | PINT-01–03 | Not started |
+
+**Total v4.0:** 38 requirements, 13 phases, 0% complete (0/13 phases done)

@@ -12,27 +12,17 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ## Current State
 
-**Shipped:** v1.0 MVP (2026-05-17)
-**Codebase:** 89,086 LOC Dart (312 files) + 16,364 LOC tests
-**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar
-**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 14 product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search)
+**Shipped:** v3.0 Complete Web Frontend Parity (2026-05-21)  
+**Codebase:** ~184,000 LOC Dart (estimated post-v3.0, ~440 files) + design system + l10n  
+**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar  
+**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 20+ product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search, shared-links, templates, subscriptions)
 
-## Current Milestone: v3.0 Complete Web Frontend Parity
+## Next Milestone: v4.0 Pantry Module
 
-**Goal:** Systematically compare every web frontend page, component, behavior, and option against the Flutter app — then implement every gap found — achieving 100% functional parity with the Nuxt/Vue web frontend.
+**Goal:** Implement the full Pantry module — Food inventory, Supplies, Shopping Lists with real-time SSE, and Recipes/Meal Planning — backed by 78 REST endpoints across 4 domains.
 
-**Target features:**
-- Auth & Public — verify all auth flows, field validations, error states, edge cases
-- Item Detail — add missing Move History tab, verify all field sections (attachments grouping, purchase/warranty/insurance/sold, subitems, QR card) and header actions (duplicate-with-options, save-as-template, label maker)
-- Items List — verify all filter/sort options (#assetId search, custom fields, negate tags, archived, only-with/without-photo, order-by), bulk actions, per-item actions (export CSV/JSON, save-as-template)
-- Locations & Tags — verify location detail and tag detail completeness, floor plan feature
-- Templates — verify list completeness + implement missing template detail screen (/template/:id)
-- Reports & Tools — verify label generator, bill of materials, insurance report, all data-action tools
-- Shared Links — implement missing shared item viewer (/shared/:token), verify shares management
-- Settings — verify all settings screens, implement missing notification log screen
-- Account & Profile — verify all options match web (profile, security, appearance, notifications, API keys)
-- Admin — verify all admin screens, implement missing support-links screen
-- Notifications, Calendar, Maintenance, Analytics — verify each feature's completeness vs web
+**Phases:** 49–61 (13 phases)  
+**Requirements:** 38 (PINF-01–02, FOOD-01–10, SUPP-01–04, SHOP-01–09, RECP-01–09, MEAL-01–02, PINT-01–03)
 
 ## Requirements
 

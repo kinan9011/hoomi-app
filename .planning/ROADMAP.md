@@ -7,7 +7,8 @@
 
 - [x] **v1.0 MVP** — Phases 1-31 (shipped 2026-05-17)
 - [x] **v2.0 UI Redesign** — Phases 33-40 (shipped 2026-05-20)
-- [ ] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (in progress)
+- [x] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (shipped 2026-05-21) — [archive](.planning/milestones/v3.0-ROADMAP.md)
+- [ ] **v4.0 Pantry Module** — Phases 49-61 (planned)
 
 ## Phases
 
@@ -83,14 +84,23 @@
 
 ### v3.0 Complete Web Frontend Parity (Phases 41-48)
 
-- [ ] **Phase 41: Auth & Public Flows** — Audit and fix all auth form validations, blocked screen, subscribe flow
-- [ ] **Phase 42: Item Detail Completeness** — Move History tab, subitems, attachment grouping, purchase/warranty/insurance/sold sections, QR card, quantity inline edit, duplicate with options, save-as-template, create sub-item, show/hide empty fields
-- [x] **Phase 43: Items List Completeness** — #assetId search, custom-field filters, negate tags, photo filter, sort options, reset filter, CSV/JSON export, save-as-template/duplicate from list, query syntax tips
-- [x] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
-- [x] **Phase 45: Reports, Tools & Shared Links** — Label generator all options, BOM report, insurance report, all data-action tools, public shared item viewer, shares management
-- [x] **Phase 46: Settings & Account** — Notification log screen, full notifier types, subscription management, profile fields, security (sessions), API keys — completed 2026-05-20
-- [x] **Phase 47: Admin & Notifications** — Support-links admin screen, verify all admin screens complete, notification list actions, notification preferences
-- [ ] **Phase 48: Calendar, Maintenance & Analytics** — Calendar month/list views + event click-through, maintenance create/edit/filter/snooze, analytics all chart types + filter/drill-down
+> ✅ **v3.0 Complete** (2026-05-21) — 8 phases, 37 plans, 51/52 requirements satisfied. [Full archive](.planning/milestones/v3.0-ROADMAP.md)
+
+### v4.0 Pantry Module (Phases 49-61)
+
+- [ ] **Phase 49: Shared Pantry Infrastructure** — Enums, API paths, WsEvent extensions, route constants, base l10n keys
+- [ ] **Phase 50: Food Models** — All Freezed data models for Food domain (categories, items, batches, audit, barcode, warnings, stats)
+- [ ] **Phase 51: Food Repository + Controllers** — FoodRepository (17 API calls), list/detail/categories controllers
+- [ ] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
+- [ ] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
+- [ ] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
+- [ ] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events
+- [ ] **Phase 56: Shopping Data + SSE** — ShoppingRepository (22 endpoints), analytics, first SSE integration in app
+- [ ] **Phase 57: Shopping UI Screens** — Lists, detail with real-time, trip mode, analytics, stores
+- [ ] **Phase 58: Recipe Models** — Freezed models for recipes, ingredients, steps, photos, tags, meal plans
+- [ ] **Phase 59: Recipe Data + Controllers** — RecipesRepository (27 endpoints), MealPlanRepository, all controllers
+- [ ] **Phase 60: Recipe UI Screens** — Recipes list, detail, create/import, tags, meal plan calendar
+- [ ] **Phase 61: Cross-Domain Integration** — Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, premium gate
 
 ---
 
@@ -398,6 +408,167 @@ Plans:
 
 ---
 
+### Phase 49: Shared Pantry Infrastructure
+**Goal:** Common enums, API path constants, WebSocket event variants, route constants, and base localization keys are defined and shared across all 4 pantry domains.
+**Depends on:** v3.0 complete (Phase 48)
+**Requirements:** PINF-01, PINF-02
+**Success Criteria:**
+  1. `PantryUnit` enum covers all 21 unit types from backend; `MealSlot`, `ShoppingListStatus`, `RecipeReadinessStatus` enums match backend values
+  2. API path constants for all 78 pantry endpoints are defined and grouped by domain
+  3. WebSocket `WsEvent` has variants for `foodMutated`, `suppliesMutated`, `shoppingMutated`, `recipeMutated`
+  4. GoRouter sub-route constants registered for all pantry detail/create/category screens
+  5. Base l10n keys for all 4 domains added to both `app_en.arb` and `app_ar.arb`
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 50: Food Models
+**Goal:** All Freezed data models for the Food domain are defined, generated, and match backend DTO shapes.
+**Depends on:** Phase 49
+**Requirements:** (supports FOOD-01–FOOD-10)
+**Success Criteria:**
+  1. `FoodItemOut` model has computed `quantity`/`expiryDate`/`price` fields matching batch-aggregated backend shape
+  2. All `*Create`, `*Update`, `*Out`, `*Query` models for categories, items, batches, audit log, barcode, warnings, stats, price history are defined
+  3. `build_runner` generates `.freezed.dart` and `.g.dart` without errors
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 51: Food Repository + Controllers
+**Goal:** Full data layer for Food domain — repository wrapping 17 API endpoints, list/detail/categories controllers with pagination and filters.
+**Depends on:** Phase 50
+**Requirements:** (supports FOOD-01–FOOD-10)
+**Success Criteria:**
+  1. `FoodRepository` implements all 17 Food API calls using `_guard()` pattern
+  2. `FoodController` supports paginated list with category/location/status filters, pull-to-refresh, and infinite scroll
+  3. `FoodDetailController` manages single-item detail state including batch CRUD and consume actions
+  4. `FoodCategoriesController` handles category list with CRUD
+  5. All providers are wired and flutter analyze passes
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 52: Food UI Screens
+**Goal:** All 5 Food pages (dashboard, items list, create, detail, categories) and ~12 widgets are implemented; `/pantry` placeholder replaced with real Food dashboard.
+**Depends on:** Phase 51
+**Requirements:** FOOD-01, FOOD-02, FOOD-03, FOOD-04, FOOD-05, FOOD-06, FOOD-07, FOOD-08, FOOD-09, FOOD-10
+**Success Criteria:**
+  1. Food dashboard shows stats grid (total, expiring, value, health), expiry alerts, and recent items
+  2. Food items screen paginates with filters; infinite scroll and pull-to-refresh work
+  3. Create form handles all fields including first batch, category picker, barcode scanner
+  4. Detail screen shows aggregated data, batch list, consume/mark-consumed actions, warnings, price history
+  5. Categories screen supports inline CRUD; `/pantry` route loads FoodDashboardScreen
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 53: Supplies Models + Data
+**Goal:** Supplies domain models, repository (12 endpoints), and controllers — mirrors Food structure, simpler (no consume/audit/warnings/barcode).
+**Depends on:** Phase 49
+**Requirements:** (supports SUPP-01–SUPP-04)
+**Success Criteria:**
+  1. Freezed models for supplies categories, items, batches, and queries are defined and generated
+  2. `SuppliesRepository` implements all 12 API calls including restock
+  3. Controllers for list, detail, and categories are wired with providers
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 54: Supplies UI Screens
+**Goal:** All 3 Supplies pages (list, detail, categories) implemented; shared batch widgets extracted from Food for reuse.
+**Depends on:** Phase 53, Phase 52
+**Requirements:** SUPP-01, SUPP-02, SUPP-03, SUPP-04
+**Success Criteria:**
+  1. Supplies list paginates with category filters and restock action
+  2. Supplies detail shows batches with restock and edit
+  3. `PantryBatchCard` / `PantryBatchFormSheet` shared between Food and Supplies
+  4. Categories screen supports CRUD
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 55: Shopping Models
+**Goal:** All Freezed models for Shopping domain including stores, lists, items, analytics, and SSE event types.
+**Depends on:** Phase 49
+**Requirements:** (supports SHOP-01–SHOP-09)
+**Success Criteria:**
+  1. Models for stores, lists (with status/budget/template), items (with food/supplies linking), and queries are defined
+  2. Analytics models cover spending, frequency, and seasonal data shapes
+  3. SSE event model defined for real-time list updates
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 56: Shopping Data + SSE
+**Goal:** Full data layer for Shopping (22 endpoints) plus first SSE real-time integration in the Flutter app.
+**Depends on:** Phase 55
+**Requirements:** (supports SHOP-01–SHOP-09)
+**Success Criteria:**
+  1. `ShoppingRepository` implements all 22 API calls including templates and item photos
+  2. `ShoppingAnalyticsRepository` implements spending, frequency, seasonal endpoints
+  3. `ShoppingSSEService` provides `Stream<ShoppingSSEEvent>` per list with auto-reconnect
+  4. Controllers for lists, detail (with SSE), and stores are wired
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 57: Shopping UI Screens
+**Goal:** All 5 Shopping pages (lists, detail, trip, analytics, stores) and ~16 widgets with real-time SSE updates.
+**Depends on:** Phase 56, Phase 52, Phase 54
+**Requirements:** SHOP-01, SHOP-02, SHOP-03, SHOP-04, SHOP-05, SHOP-06, SHOP-07, SHOP-08, SHOP-09
+**Success Criteria:**
+  1. Lists screen shows active/completed/archived tabs with template section
+  2. Detail screen renders items checklist with SSE real-time updates; toggle, add, complete flow work
+  3. Trip screen groups items by aisle for store-optimized shopping
+  4. Analytics screen shows spending charts, frequency table, seasonal suggestions
+  5. Stores screen supports CRUD with aisle management; `/shopping` route loads ShoppingListsScreen
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 58: Recipe Models
+**Goal:** All Freezed models for Recipes and Meal Plans.
+**Depends on:** Phase 49
+**Requirements:** (supports RECP-01–RECP-09, MEAL-01–MEAL-02)
+**Success Criteria:**
+  1. `RecipeOut` includes full nested structure (ingredients, steps, photos, tags, readiness, related recipes)
+  2. Ingredient models include availability status and food/supplies item links
+  3. Meal plan models with date, slot, and recipe reference are defined
+  4. Import/scrape request/response models match backend shapes
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 59: Recipe Data + Controllers
+**Goal:** Full data layer for Recipes (27 endpoints) and Meal Plans (3 endpoints).
+**Depends on:** Phase 58
+**Requirements:** (supports RECP-01–RECP-09, MEAL-01–MEAL-02)
+**Success Criteria:**
+  1. `RecipesRepository` implements all 27 API calls (CRUD, import, scrape, ingredients, steps, photos, tags, links, favorite, add-to-list)
+  2. `MealPlanRepository` implements CRUD endpoints
+  3. Controllers for recipe list, detail, tags, and meal plan calendar are wired
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 60: Recipe UI Screens
+**Goal:** All 5 Recipe pages (list, detail, create/import, tags, meal plan) and ~12 widgets.
+**Depends on:** Phase 59, Phase 52, Phase 54, Phase 57
+**Requirements:** RECP-01, RECP-02, RECP-03, RECP-04, RECP-05, RECP-06, RECP-07, RECP-08, RECP-09, MEAL-01, MEAL-02
+**Success Criteria:**
+  1. Recipes screen shows grid/list with search, filters, and readiness badges
+  2. Detail screen shows cover, metadata, ingredients with availability, steps, gallery, tags, related
+  3. Create screen supports manual entry and URL import with scrape preview
+  4. Tags screen has CRUD; meal plan shows calendar with slot assignment
+  5. `/recipes` route loads RecipesScreen
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 61: Cross-Domain Integration
+**Goal:** Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, and premium gate all verified working end-to-end.
+**Depends on:** Phases 52, 54, 57, 60
+**Requirements:** PINT-01, PINT-02, PINT-03
+**Success Criteria:**
+  1. Dashboard food expiry widget shows expiring-soon count with item previews
+  2. Dashboard shopping list widget shows active list progress
+  3. Cross-domain search returns unified results from food, supplies, recipes, shopping
+  4. WebSocket events invalidate correct controllers (food mutation refreshes recipe readiness)
+  5. All pantry deep links work (/pantry, /shopping, /recipes, and sub-routes)
+  6. Premium gate blocks free users from pantry modules
+**Plans:** TBD
+**UI hint**: yes
+
+---
+
 ## Dependency Graph
 
 ```
@@ -410,6 +581,14 @@ v2.0 Phases 33-40 (all complete)
         ├── Phase 46: Settings & Account
         ├── Phase 47: Admin & Notifications
         └── Phase 48: Calendar, Maintenance & Analytics
+
+v3.0 Complete (Phase 48)
+  └── Phase 49: Shared Pantry Infrastructure
+        ├── Phase 50 → 51 → 52: Food (Models → Data → UI)
+        ├── Phase 53 → 54: Supplies (Data → UI)
+        ├── Phase 55 → 56 → 57: Shopping (Models → Data+SSE → UI)
+        ├── Phase 58 → 59 → 60: Recipes (Models → Data → UI)
+        └── All → Phase 61: Cross-Domain Integration
 ```
 
 Phases 42-48 are mostly independent and can execute in parallel after Phase 41 completes. Phase 41 is foundational because auth forms and flows underpin all other screens.
@@ -438,20 +617,29 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 | 39. Settings & Profile Restyling | TBD | Complete | 2026-05-20 |
 | 40. Sheets, Modals & Polish | 5/5 | Complete | 2026-05-20 |
 
-### v3.0 Progress
+### v3.0 Progress (Complete — shipped 2026-05-21)
+
+All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milestones/v3.0-ROADMAP.md`
+
+---
+
+### v4.0 Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 41. Auth & Public Flows | 0/TBD | Not started | - |
-| 42. Item Detail Completeness | 0/5 | Not started | - |
-| 43. Items List Completeness | 4/4 | Complete | 2026-05-20 |
-| 44. Locations, Tags & Templates | 0/TBD | Not started | - |
-| 45. Reports, Tools & Shared Links | 0/4 | Not started | - |
-| 46. Settings & Account | 0/TBD | Not started | - |
-| 47. Admin & Notifications | 6/6 | Complete | 2026-05-20 |
-| 48. Calendar, Maintenance & Analytics | 0/4 | Not started | - |
-
----
+| 49. Shared Pantry Infrastructure | 0/TBD | Not started | - |
+| 50. Food Models | 0/TBD | Not started | - |
+| 51. Food Repository + Controllers | 0/TBD | Not started | - |
+| 52. Food UI Screens | 0/TBD | Not started | - |
+| 53. Supplies Models + Data | 0/TBD | Not started | - |
+| 54. Supplies UI Screens | 0/TBD | Not started | - |
+| 55. Shopping Models | 0/TBD | Not started | - |
+| 56. Shopping Data + SSE | 0/TBD | Not started | - |
+| 57. Shopping UI Screens | 0/TBD | Not started | - |
+| 58. Recipe Models | 0/TBD | Not started | - |
+| 59. Recipe Data + Controllers | 0/TBD | Not started | - |
+| 60. Recipe UI Screens | 0/TBD | Not started | - |
+| 61. Cross-Domain Integration | 0/TBD | Not started | - |
 
 ## Coverage: v2.0 Requirements
 
@@ -485,5 +673,20 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 
 ---
 
+## Coverage: v4.0 Requirements
+
+**Total:** 38 requirements mapped to 13 phases — 0 unmapped
+
+| Phase | Requirements | Count |
+|-------|-------------|-------|
+| 49 | PINF-01, PINF-02 | 2 |
+| 50-52 | FOOD-01, FOOD-02, FOOD-03, FOOD-04, FOOD-05, FOOD-06, FOOD-07, FOOD-08, FOOD-09, FOOD-10 | 10 |
+| 53-54 | SUPP-01, SUPP-02, SUPP-03, SUPP-04 | 4 |
+| 55-57 | SHOP-01, SHOP-02, SHOP-03, SHOP-04, SHOP-05, SHOP-06, SHOP-07, SHOP-08, SHOP-09 | 9 |
+| 58-60 | RECP-01, RECP-02, RECP-03, RECP-04, RECP-05, RECP-06, RECP-07, RECP-08, RECP-09, MEAL-01, MEAL-02 | 11 |
+| 61 | PINT-01, PINT-02, PINT-03 | 3 |
+
+---
+
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-20 — v3.0 roadmap added (Phases 41-48)*
+*Last updated: 2026-05-20 — v4.0 pantry module milestone added (Phases 49-61)*
