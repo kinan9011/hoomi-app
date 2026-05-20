@@ -79,5 +79,5 @@ void printError(dynamic err, [dynamic trace, dynamic message]) {
     return;
   }
 
-  logger.e(err, error: message ?? 'Stack trace:', stackTrace: trace as StackTrace?);
+  logger.e(err, error: message ?? 'Stack trace:', stackTrace: trace is StackTrace ? trace : null);
 }
