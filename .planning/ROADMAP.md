@@ -279,8 +279,14 @@ Plans:
   3. Items with an assigned asset ID show a QR card with print action; tapping +/- inline buttons increments or decrements quantity without opening the edit form
   4. The item detail actions menu offers "Duplicate" (with options dialog: copy maintenance, attachments, custom fields, child items, name suffix, quantity behavior) and "Save as template"
   5. A "Create sub-item" action in the header creates a new item pre-populated with this item as parent; a show/hide-empty-fields toggle controls whether blank detail rows are visible
-**Plans:** TBD
+**Plans:** 5 plans
 **UI hint**: yes
+Plans:
+- [ ] 42-01-PLAN.md — ARB keys, pubspec printing/pdf, item_models new models + ItemDuplicateRequest/ItemsQuery extensions + build_runner (ITEM-01, 02, 04, 05, 08, 09, 10)
+- [ ] 42-02-PLAN.md — ItemsRepository.fetchMoveHistory, move_history_tab_controller, item_detail_controller.patchQuantity (ITEM-01, 09)
+- [ ] 42-03-PLAN.md — MoveHistoryTabView widget + 6th tab in ItemDetailScreen (ITEM-01)
+- [ ] 42-04-PLAN.md — ItemQrCard widget, itemSubItemsProvider, subitems section + QR card + quantity control in item_detail_sections (ITEM-02, 08, 09)
+- [ ] 42-05-PLAN.md — Section fixes (lifetimeWarranty, warrantyExpires, insurance guard), DuplicateItemDialog 6 fields, verify ITEM-07/11/12/13 (ITEM-03–07, 10–13)
 
 ### Phase 43: Items List Completeness
 **Goal:** The items list matches all web `/items` filter, sort, and action capabilities — #assetId search syntax, custom-field filters, negate tags, photo presence filters, sort options, reset, per-item export and save-as-template, and query syntax tips.
@@ -404,7 +410,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 41. Auth & Public Flows | 0/TBD | Not started | - |
-| 42. Item Detail Completeness | 0/TBD | Not started | - |
+| 42. Item Detail Completeness | 0/5 | Not started | - |
 | 43. Items List Completeness | 0/TBD | Not started | - |
 | 44. Locations, Tags & Templates | 0/TBD | Not started | - |
 | 45. Reports, Tools & Shared Links | 0/TBD | Not started | - |
