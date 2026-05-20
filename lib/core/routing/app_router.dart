@@ -33,6 +33,7 @@ import '../../features/items/ui/item_detail_screen.dart';
 import '../../features/items/ui/item_form_screen.dart';
 import '../../features/items/ui/item_lending_screen.dart';
 import '../../features/items/ui/items_list_screen.dart';
+import '../../features/locations/ui/floor_plan_screen.dart';
 import '../../features/locations/ui/location_detail_screen.dart';
 import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
@@ -390,6 +391,15 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => LocationDetailScreen(
                       locationId: state.pathParameters['id']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'floor-plan',
+                        builder: (context, state) => FloorPlanScreen(
+                          locationId: state.pathParameters['id']!,
+                          locationName: state.extra as String?,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -561,6 +571,8 @@ abstract final class AppRoutes {
   static String itemLending(String id) => '/items/$id/lending';
 
   static String locationDetail(String id) => '/locations/$id';
+
+  static String floorPlan(String locationId) => '/locations/$locationId/floor-plan';
 
   static String tagDetail(String id) => '/tags/$id';
 }
