@@ -1,28 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/item_detail_controller.dart';
+import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
+import 'item_qr_card.dart';
 import 'photo_card_with_star.dart';
 
-class ItemDetailSections extends StatelessWidget {
+final itemSubItemsProvider = FutureProvider.autoDispose
+    .family<List<ItemSummary>, String>((ref, itemId) async {
+  final repo = ref.read(itemsRepositoryProvider);
+  final page = await repo.fetchItems(
+    const ItemsQuery().copyWith(parentId: itemId, pageSize: 25),
+  );
+  return page.items;
+});
+
+class ItemDetailSections extends ConsumerWidget {
   const ItemDetailSections({
     super.key,
     required this.item,
     required this.path,
     required this.showAll,
     this.onSetPrimary,
+    this.onPreviewAttachment,
+    this.onDownloadAttachment,
+    this.onDeleteAttachment,
   });
 
   final ItemDetail item;
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
+  final void Function(ItemAttachment)? onPreviewAttachment;
+  final void Function(ItemAttachment)? onDownloadAttachment;
+  final void Function(ItemAttachment)? onDeleteAttachment;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currency = NumberFormat.simpleCurrency(locale: locale);
@@ -86,6 +107,7 @@ class ItemDetailSections extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // ── Location section ───────────────────────────────────────────────
         HoomiCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,6 +128,14 @@ class ItemDetailSections extends StatelessWidget {
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
+
+        // ── QR card (shown when item has an assetId) ───────────────────────
+        if (item.assetId.isNotEmpty) ...[
+          ItemQrCard(assetId: item.assetId, itemName: item.name),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
+
+        // ── Information section ────────────────────────────────────────────
         HoomiCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,10 +152,52 @@ class ItemDetailSections extends StatelessWidget {
                 Text(l10n.itemModelLabel(item.modelNumber!)),
               if ((item.manufacturer ?? '').isNotEmpty)
                 Text(l10n.itemManufacturerLabel(item.manufacturer!)),
+              // ── Inline quantity control (ITEM-09) ──────────────────────
+              const SizedBox(height: HoomiSpacing.sm),
+              Consumer(
+                builder: (context, ref, _) {
+                  final controller = ref.read(
+                    itemDetailControllerProvider(item.id).notifier,
+                  );
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: IconButton(
+                          icon: const Icon(Icons.remove_outlined),
+                          tooltip: l10n.decreaseQuantityTooltip,
+                          onPressed: item.quantity <= 1
+                              ? null
+                              : () => controller.patchQuantity(-1),
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Text(
+                        '${item.quantity}',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: IconButton(
+                          icon: const Icon(Icons.add_outlined),
+                          tooltip: l10n.increaseQuantityTooltip,
+                          onPressed: () => controller.patchQuantity(1),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ],
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
+
+        // ── Purchase section ───────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.purchaseSection),
           children: [
@@ -149,6 +221,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Warranty section ───────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.warrantySection),
           children: [
@@ -160,6 +234,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Insurance section ──────────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.insuranceSection),
           children: [
@@ -191,6 +267,8 @@ class ItemDetailSections extends StatelessWidget {
             ),
           ],
         ),
+
+        // ── Sold section ───────────────────────────────────────────────────
         if (item.soldTime != null)
           ExpansionTile(
             title: Text(l10n.soldDetailsSection),
@@ -220,6 +298,8 @@ class ItemDetailSections extends StatelessWidget {
               ),
             ],
           ),
+
+        // ── Custom fields section ──────────────────────────────────────────
         ExpansionTile(
           title: Text(l10n.customFieldsSection),
           children: [
@@ -239,6 +319,49 @@ class ItemDetailSections extends StatelessWidget {
                 ),
           ],
         ),
+
+        // ── Sub-items section (top-level items only) (ITEM-02) ─────────────
+        if (item.parent == null)
+          Consumer(
+            builder: (context, ref, _) {
+              final subItemsAsync = ref.watch(itemSubItemsProvider(item.id));
+              return ExpansionTile(
+                initiallyExpanded: true,
+                title: Text(l10n.subItemsSectionLabel),
+                children: subItemsAsync.when(
+                  loading: () => [
+                    const SizedBox(
+                      height: 20,
+                      child: Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    ),
+                  ],
+                  error: (e, _) => [const SizedBox.shrink()],
+                  data: (subItems) => subItems.isEmpty
+                      ? [
+                          ListTile(
+                            title: Text(
+                              l10n.noSubItems,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ]
+                      : [
+                          for (final sub in subItems)
+                            ListTile(
+                              title: Text(sub.name),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () =>
+                                  context.push(AppRoutes.itemDetail(sub.id)),
+                            ),
+                        ],
+                ),
+              );
+            },
+          ),
+
+        // ── Photos section ─────────────────────────────────────────────────
         if (item.photos.isNotEmpty)
           ExpansionTile(
             title: Text(l10n.primaryPhoto),
@@ -263,14 +386,17 @@ class ItemDetailSections extends StatelessWidget {
               ),
             ],
           ),
-        // Notes
+
+        // ── Notes ──────────────────────────────────────────────────────────
         _SectionText(
           showAll: showAll,
           value: item.notes?.isEmpty ?? true ? null : item.notes,
         ),
-        // Categorized non-photo attachment sections
+
+        // ── Categorized non-photo attachment sections ───────────────────────
         for (final type in attachmentOrder)
           if ((grouped[type] ?? []).isNotEmpty) ...[
+            const SizedBox(height: HoomiSpacing.md),
             sectionHeader(labelForType(type)),
             for (final attachment in grouped[type]!)
               ListTile(

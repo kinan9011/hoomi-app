@@ -240,6 +240,7 @@ class ItemsQuery with _$ItemsQuery {
     @Default(ItemsSort.newest) ItemsSort sort,
     @Default(1) int page,
     @Default(25) int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   }) = _ItemsQuery;
 
   Map<String, dynamic> toQueryParameters() {
@@ -272,6 +273,8 @@ class ItemsQuery with _$ItemsQuery {
     if (orderBy != null) {
       query['orderBy'] = orderBy;
     }
+
+    if (parentId != null) query['parentId'] = parentId!;
 
     return query;
   }

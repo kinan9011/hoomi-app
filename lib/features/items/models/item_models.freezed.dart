@@ -3278,6 +3278,8 @@ mixin _$ItemsQuery {
   ItemsSort get sort => throw _privateConstructorUsedError;
   int get page => throw _privateConstructorUsedError;
   int get pageSize => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get parentId => throw _privateConstructorUsedError;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3302,6 +3304,7 @@ abstract class $ItemsQueryCopyWith<$Res> {
     ItemsSort sort,
     int page,
     int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   });
 }
 
@@ -3328,6 +3331,7 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
     Object? sort = null,
     Object? page = null,
     Object? pageSize = null,
+    Object? parentId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3363,6 +3367,10 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
                 ? _value.pageSize
                 : pageSize // ignore: cast_nullable_to_non_nullable
                       as int,
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3387,6 +3395,7 @@ abstract class _$$ItemsQueryImplCopyWith<$Res>
     ItemsSort sort,
     int page,
     int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   });
 }
 
@@ -3412,6 +3421,7 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
     Object? sort = null,
     Object? page = null,
     Object? pageSize = null,
+    Object? parentId = freezed,
   }) {
     return _then(
       _$ItemsQueryImpl(
@@ -3447,6 +3457,10 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
             ? _value.pageSize
             : pageSize // ignore: cast_nullable_to_non_nullable
                   as int,
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3464,6 +3478,7 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     this.sort = ItemsSort.newest,
     this.page = 1,
     this.pageSize = 25,
+    @JsonKey(includeIfNull: false) this.parentId,
   }) : _locationIds = locationIds,
        _tagIds = tagIds,
        super._();
@@ -3504,10 +3519,13 @@ class _$ItemsQueryImpl extends _ItemsQuery {
   @override
   @JsonKey()
   final int pageSize;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? parentId;
 
   @override
   String toString() {
-    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize)';
+    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId)';
   }
 
   @override
@@ -3528,7 +3546,9 @@ class _$ItemsQueryImpl extends _ItemsQuery {
             (identical(other.sort, sort) || other.sort == sort) &&
             (identical(other.page, page) || other.page == page) &&
             (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+                other.pageSize == pageSize) &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId));
   }
 
   @override
@@ -3542,6 +3562,7 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     sort,
     page,
     pageSize,
+    parentId,
   );
 
   /// Create a copy of ItemsQuery
@@ -3563,6 +3584,7 @@ abstract class _ItemsQuery extends ItemsQuery {
     final ItemsSort sort,
     final int page,
     final int pageSize,
+    @JsonKey(includeIfNull: false) final String? parentId,
   }) = _$ItemsQueryImpl;
   const _ItemsQuery._() : super._();
 
@@ -3582,6 +3604,9 @@ abstract class _ItemsQuery extends ItemsQuery {
   int get page;
   @override
   int get pageSize;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get parentId;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
