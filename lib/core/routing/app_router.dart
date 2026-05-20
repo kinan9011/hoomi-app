@@ -58,6 +58,7 @@ import '../../features/settings/ui/members_screen.dart';
 import '../../features/settings/ui/notifiers_screen.dart';
 import '../../features/settings/ui/roles_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
+import '../../features/settings/ui/notification_log_screen.dart';
 import '../../features/settings/ui/shares_screen.dart';
 import '../../features/settings/ui/subscription_screen.dart';
 import '../../features/settings/ui/tools_screen.dart';
@@ -250,6 +251,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'trash',
                     builder: (context, state) => const TrashScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notification-log',
+                    builder: (context, state) =>
+                        const NotificationLogScreen(),
                   ),
                 ],
               ),
@@ -549,6 +555,7 @@ abstract final class AppRoutes {
   static const settingsTools = '/settings/tools';
   static const settingsSubscription = '/settings/subscription';
   static const settingsTrash = '/settings/trash';
+  static const settingsNotificationLog = '/settings/notification-log';
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';

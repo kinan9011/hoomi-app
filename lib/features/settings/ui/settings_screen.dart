@@ -192,8 +192,14 @@ class SettingsScreen extends ConsumerWidget {
 
           // ── Notifications ────────────────────────────────────────────
           sectionHeader(l10n.settingsSectionNotifications),
-          sectionCard(const [
-            NotificationToggleTile(),
+          sectionCard([
+            const NotificationToggleTile(),
+            ListTile(
+              leading: iconContainer(Icons.history_outlined),
+              title: Text('Notification Log', style: theme.textTheme.bodyMedium),
+              trailing: chevron(),
+              onTap: () => context.push(AppRoutes.settingsNotificationLog),
+            ),
           ]),
 
           const SizedBox(height: HoomiSpacing.md),
