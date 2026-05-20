@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Complete Web Frontend Parity
 status: completed
-last_updated: "2026-05-20T14:15:00.000Z"
-last_activity: 2026-05-20 — Phase 47 complete (all 6 plans done)
+last_updated: "2026-05-20T15:00:44Z"
+last_activity: 2026-05-20 — Phase 48 plan 01 complete (CAL-01 list mode)
 progress:
   total_phases: 16
   completed_phases: 12
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 48 (Calendar, Maintenance & Analytics) — next
-Plan: TBD (discuss → plan → execute)
-Status: Phase 47 complete, advancing to Phase 48
-Last activity: 2026-05-20 — Phase 47 complete (all 6 plans done)
+Phase: Phase 48 (Calendar, Maintenance & Analytics) — in progress
+Plan: 01 complete, advancing to Plan 02
+Status: Phase 48 plan 01 done (CAL-01 calendar list mode)
+Last activity: 2026-05-20 — Phase 48 plan 01 complete (CAL-01 list mode)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -88,6 +88,7 @@ Phase 41 must complete first (auth is foundational). Phases 42-48 are independen
 - Phase numbering: v3.0 starts at Phase 41 (continuing from Phase 40)
 - v3.0 is a parity milestone — each phase = audit domain against web frontend + implement all gaps found
 - Web source: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend` (Nuxt/Vue app)
+- CalendarScreen list mode: bool _isListMode (not CalendarFormat enum); TableCalendar locked to CalendarFormat.month
 
 ## Next Command
 
