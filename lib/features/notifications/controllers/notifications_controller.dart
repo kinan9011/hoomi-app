@@ -10,6 +10,7 @@ class NotificationsState {
     required this.hasMore,
     required this.isLoadingMore,
     required this.unreadCount,
+    this.typeFilter,
     this.sectionError,
   });
 
@@ -19,6 +20,7 @@ class NotificationsState {
       hasMore = true,
       isLoadingMore = false,
       unreadCount = 0,
+      typeFilter = null,
       sectionError = null;
 
   final AsyncValue<List<AppNotification>> notifications;
@@ -26,6 +28,7 @@ class NotificationsState {
   final bool hasMore;
   final bool isLoadingMore;
   final int unreadCount;
+  final String? typeFilter;
   final String? sectionError;
 
   NotificationsState copyWith({
@@ -34,6 +37,8 @@ class NotificationsState {
     bool? hasMore,
     bool? isLoadingMore,
     int? unreadCount,
+    String? typeFilter,
+    bool clearTypeFilter = false,
     String? sectionError,
     bool clearSectionError = false,
   }) {
@@ -43,6 +48,7 @@ class NotificationsState {
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       unreadCount: unreadCount ?? this.unreadCount,
+      typeFilter: clearTypeFilter ? null : (typeFilter ?? this.typeFilter),
       sectionError:
           clearSectionError ? null : (sectionError ?? this.sectionError),
     );
@@ -135,6 +141,13 @@ class NotificationsController extends StateNotifier<NotificationsState> {
     } catch (e) {
       rethrow;
     }
+  }
+
+  void setTypeFilter(String? type) {
+    state = state.copyWith(
+      typeFilter: type,
+      clearTypeFilter: type == null,
+    );
   }
 
   Future<void> fetchUnreadCount() async {
