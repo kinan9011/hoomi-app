@@ -9638,6 +9638,9 @@ mixin _$ItemDuplicateRequest {
   bool get copyMaintenance => throw _privateConstructorUsedError;
   bool get copyAttachments => throw _privateConstructorUsedError;
   bool get copyCustomFields => throw _privateConstructorUsedError;
+  bool get copyChildren => throw _privateConstructorUsedError;
+  String? get nameSuffix => throw _privateConstructorUsedError;
+  String get quantityBehavior => throw _privateConstructorUsedError;
 
   /// Serializes this ItemDuplicateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -9660,6 +9663,9 @@ abstract class $ItemDuplicateRequestCopyWith<$Res> {
     bool copyMaintenance,
     bool copyAttachments,
     bool copyCustomFields,
+    bool copyChildren,
+    String? nameSuffix,
+    String quantityBehavior,
   });
 }
 
@@ -9684,6 +9690,9 @@ class _$ItemDuplicateRequestCopyWithImpl<
     Object? copyMaintenance = null,
     Object? copyAttachments = null,
     Object? copyCustomFields = null,
+    Object? copyChildren = null,
+    Object? nameSuffix = freezed,
+    Object? quantityBehavior = null,
   }) {
     return _then(
       _value.copyWith(
@@ -9699,6 +9708,18 @@ class _$ItemDuplicateRequestCopyWithImpl<
                 ? _value.copyCustomFields
                 : copyCustomFields // ignore: cast_nullable_to_non_nullable
                       as bool,
+            copyChildren: null == copyChildren
+                ? _value.copyChildren
+                : copyChildren // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            nameSuffix: freezed == nameSuffix
+                ? _value.nameSuffix
+                : nameSuffix // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quantityBehavior: null == quantityBehavior
+                ? _value.quantityBehavior
+                : quantityBehavior // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -9718,6 +9739,9 @@ abstract class _$$ItemDuplicateRequestImplCopyWith<$Res>
     bool copyMaintenance,
     bool copyAttachments,
     bool copyCustomFields,
+    bool copyChildren,
+    String? nameSuffix,
+    String quantityBehavior,
   });
 }
 
@@ -9738,6 +9762,9 @@ class __$$ItemDuplicateRequestImplCopyWithImpl<$Res>
     Object? copyMaintenance = null,
     Object? copyAttachments = null,
     Object? copyCustomFields = null,
+    Object? copyChildren = null,
+    Object? nameSuffix = freezed,
+    Object? quantityBehavior = null,
   }) {
     return _then(
       _$ItemDuplicateRequestImpl(
@@ -9753,6 +9780,18 @@ class __$$ItemDuplicateRequestImplCopyWithImpl<$Res>
             ? _value.copyCustomFields
             : copyCustomFields // ignore: cast_nullable_to_non_nullable
                   as bool,
+        copyChildren: null == copyChildren
+            ? _value.copyChildren
+            : copyChildren // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        nameSuffix: freezed == nameSuffix
+            ? _value.nameSuffix
+            : nameSuffix // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quantityBehavior: null == quantityBehavior
+            ? _value.quantityBehavior
+            : quantityBehavior // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -9765,6 +9804,9 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
     this.copyMaintenance = true,
     this.copyAttachments = true,
     this.copyCustomFields = true,
+    this.copyChildren = false,
+    this.nameSuffix,
+    this.quantityBehavior = 'keep',
   });
 
   factory _$ItemDuplicateRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -9779,10 +9821,18 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
   @override
   @JsonKey()
   final bool copyCustomFields;
+  @override
+  @JsonKey()
+  final bool copyChildren;
+  @override
+  final String? nameSuffix;
+  @override
+  @JsonKey()
+  final String quantityBehavior;
 
   @override
   String toString() {
-    return 'ItemDuplicateRequest(copyMaintenance: $copyMaintenance, copyAttachments: $copyAttachments, copyCustomFields: $copyCustomFields)';
+    return 'ItemDuplicateRequest(copyMaintenance: $copyMaintenance, copyAttachments: $copyAttachments, copyCustomFields: $copyCustomFields, copyChildren: $copyChildren, nameSuffix: $nameSuffix, quantityBehavior: $quantityBehavior)';
   }
 
   @override
@@ -9795,7 +9845,13 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
             (identical(other.copyAttachments, copyAttachments) ||
                 other.copyAttachments == copyAttachments) &&
             (identical(other.copyCustomFields, copyCustomFields) ||
-                other.copyCustomFields == copyCustomFields));
+                other.copyCustomFields == copyCustomFields) &&
+            (identical(other.copyChildren, copyChildren) ||
+                other.copyChildren == copyChildren) &&
+            (identical(other.nameSuffix, nameSuffix) ||
+                other.nameSuffix == nameSuffix) &&
+            (identical(other.quantityBehavior, quantityBehavior) ||
+                other.quantityBehavior == quantityBehavior));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9805,6 +9861,9 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
     copyMaintenance,
     copyAttachments,
     copyCustomFields,
+    copyChildren,
+    nameSuffix,
+    quantityBehavior,
   );
 
   /// Create a copy of ItemDuplicateRequest
@@ -9830,6 +9889,9 @@ abstract class _ItemDuplicateRequest implements ItemDuplicateRequest {
     final bool copyMaintenance,
     final bool copyAttachments,
     final bool copyCustomFields,
+    final bool copyChildren,
+    final String? nameSuffix,
+    final String quantityBehavior,
   }) = _$ItemDuplicateRequestImpl;
 
   factory _ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =
@@ -9841,6 +9903,12 @@ abstract class _ItemDuplicateRequest implements ItemDuplicateRequest {
   bool get copyAttachments;
   @override
   bool get copyCustomFields;
+  @override
+  bool get copyChildren;
+  @override
+  String? get nameSuffix;
+  @override
+  String get quantityBehavior;
 
   /// Create a copy of ItemDuplicateRequest
   /// with the given fields replaced by the non-null parameter values.

@@ -724,6 +724,9 @@ class ItemDuplicateRequest with _$ItemDuplicateRequest {
     @Default(true) bool copyMaintenance,
     @Default(true) bool copyAttachments,
     @Default(true) bool copyCustomFields,
+    @Default(false) bool copyChildren,
+    String? nameSuffix,
+    @Default('keep') String quantityBehavior,
   }) = _ItemDuplicateRequest;
 
   factory ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =>

@@ -738,6 +738,9 @@ _$ItemDuplicateRequestImpl _$$ItemDuplicateRequestImplFromJson(
   copyMaintenance: json['copyMaintenance'] as bool? ?? true,
   copyAttachments: json['copyAttachments'] as bool? ?? true,
   copyCustomFields: json['copyCustomFields'] as bool? ?? true,
+  copyChildren: json['copyChildren'] as bool? ?? false,
+  nameSuffix: json['nameSuffix'] as String?,
+  quantityBehavior: json['quantityBehavior'] as String? ?? 'keep',
 );
 
 Map<String, dynamic> _$$ItemDuplicateRequestImplToJson(
@@ -746,6 +749,9 @@ Map<String, dynamic> _$$ItemDuplicateRequestImplToJson(
   'copyMaintenance': instance.copyMaintenance,
   'copyAttachments': instance.copyAttachments,
   'copyCustomFields': instance.copyCustomFields,
+  'copyChildren': instance.copyChildren,
+  'nameSuffix': instance.nameSuffix,
+  'quantityBehavior': instance.quantityBehavior,
 };
 
 _$TemplateCreateRequestImpl _$$TemplateCreateRequestImplFromJson(

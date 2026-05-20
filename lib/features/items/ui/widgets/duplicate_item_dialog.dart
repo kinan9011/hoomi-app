@@ -22,6 +22,9 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
   bool _copyMaintenance = true;
   bool _copyAttachments = true;
   bool _copyCustomFields = true;
+  bool _copyChildren = false;
+  String _nameSuffix = ' (Copy)';
+  String _quantityBehavior = 'keep';
   bool _isSubmitting = false;
 
   Future<void> _onConfirm() async {
@@ -31,6 +34,9 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
       copyMaintenance: _copyMaintenance,
       copyAttachments: _copyAttachments,
       copyCustomFields: _copyCustomFields,
+      copyChildren: _copyChildren,
+      nameSuffix: _nameSuffix.trim().isEmpty ? null : _nameSuffix,
+      quantityBehavior: _quantityBehavior,
     );
 
     final newItem = await ref
@@ -84,6 +90,37 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
                 : (v) => setState(
                       () => _copyCustomFields = v ?? _copyCustomFields,
                     ),
+          ),
+          CheckboxListTile(
+            key: const Key('copyChildren'),
+            title: Text(l10n.duplicateItemCopyChildren),
+            value: _copyChildren,
+            onChanged: _isSubmitting
+                ? null
+                : (v) => setState(() => _copyChildren = v ?? _copyChildren),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: TextFormField(
+              initialValue: _nameSuffix,
+              enabled: !_isSubmitting,
+              decoration: InputDecoration(labelText: l10n.duplicateItemNameSuffix),
+              onChanged: (v) => setState(() => _nameSuffix = v),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+            child: DropdownButtonFormField<String>(
+              value: _quantityBehavior,
+              decoration: InputDecoration(labelText: l10n.duplicateItemQuantityBehavior),
+              items: [
+                DropdownMenuItem(value: 'keep', child: Text(l10n.duplicateItemQuantityKeep)),
+                DropdownMenuItem(value: 'reset', child: Text(l10n.duplicateItemQuantityReset)),
+              ],
+              onChanged: _isSubmitting
+                  ? null
+                  : (v) => setState(() => _quantityBehavior = v ?? _quantityBehavior),
+            ),
           ),
         ],
       ),
