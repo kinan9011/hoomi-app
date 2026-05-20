@@ -61,14 +61,12 @@ All styles from `HoomiTypography` / `buildTextTheme()`. Font: Plus Jakarta Sans.
 
 | Role | TextTheme Slot | Size | Weight | Line Height | Usage |
 |------|---------------|------|--------|-------------|-------|
-| Display / Section heading | `displayLarge` / `displayMedium` | 28sp | w700 | 1.20 | Analytics section titles (fixed, exempt from fontShift) |
+| Display / Section heading | `displayLarge` / `displayMedium` | 28sp | w600 | 1.20 | Analytics section titles (fixed, exempt from fontShift) |
 | Headline | `headlineLarge` / `headlineMedium` | 20sp | w600 | 1.30 | Screen AppBar titles, calendar month heading in list mode |
 | Body | `bodyLarge` | 16sp + fontShift | w400 | 1.50 | Event card primary text, maintenance entry name |
-| Label / Metadata | `labelLarge` / `labelMedium` | 14sp | w600 | 1.43 | Filter chip labels, snooze option labels, item picker row labels |
-| Body secondary | `bodyMedium` | 13sp + fontShift | w400 | 1.50 | Card secondary info (date, cost, status) |
-| Muted / Timestamp | `HoomiTypography.mutedText` | 11sp | w400 | 1.40 | Date group headers in calendar list mode, empty state hints (fixed, exempt from fontShift) |
+| Label / Metadata / Secondary | `labelLarge` / `labelMedium` / `bodyMedium` | 14sp | w400–w600 | 1.43 | Filter chip labels (w600), snooze option labels (w600), item picker rows (w600), card secondary info (w400), date group headers (w400 inkMuted), empty state hints (w400 inkMuted) |
 
-Active font sizes: 11, 13, 14, 16, 20, 28 sp. Active weights: w400 (regular) and w600/w700 (semibold/bold).
+Active font sizes: 14, 16, 20, 28 sp. Active weights: w400 (regular) and w600 (semibold).
 
 ---
 
@@ -121,7 +119,9 @@ Toggle icon contract:
 - Tooltip: "Switch to list view" / "Switch to month view"
 - Icon button uses `colors.accent` tint when that mode is currently inactive (i.e., the icon represents the target mode)
 
-Date group header style: `HoomiTypography.mutedText` (11sp w400), `colors.inkMuted`, left-aligned, `HoomiSpacing.md` horizontal padding, `HoomiSpacing.sm` vertical padding. Divider above each group: `colors.hairline` height 1dp.
+Date group header style: `labelMedium` (14sp w400), `colors.inkMuted`, left-aligned, `HoomiSpacing.md` horizontal padding, `HoomiSpacing.sm` vertical padding. Divider above each group: `colors.hairline` height 1dp.
+
+**Primary visual anchor (calendar list mode):** The month heading row (date + prev/next chevrons) is the top-level visual anchor; date group headers (`inkMuted`) create sub-hierarchy beneath it. The toggle `IconButton` in the AppBar is the mode-switching affordance.
 
 List mode empty state: centered column, `Icons.event_busy_outlined` in `colors.inkMuted`, heading "No events this month" (`bodyLarge` `colors.ink`), body "There are no events scheduled for [Month Year]." (`bodyMedium` `colors.inkSoft`).
 
@@ -142,7 +142,9 @@ Snooze sheet layout:
   - Tap: dismisses sheet, calls `controller.snooze(entry, duration)`
 - Bottom padding: `HoomiSpacing.lg`
 - Sheet background: `colors.surface`, border radius top `HoomiSpacing.radiusLg`
-- Snooze button placement in card footer: between mark-complete and edit buttons; icon `Icons.snooze`; only shown when `_isScheduled == true` (same guard as mark-complete)
+- Snooze button placement in card footer: between mark-complete and edit buttons; icon `Icons.snooze`; only shown when `_isScheduled == true` (same guard as mark-complete); tooltip: "Snooze task"
+
+**Primary visual anchor (maintenance screen):** The FAB (`colors.accent`) is the primary visual anchor — sole accent-colored element at screen level. Filter chip row provides secondary navigation hierarchy.
 
 ### MAINT-01: Item Picker Dialog
 
@@ -151,13 +153,14 @@ Snooze sheet layout:
 | `_ItemPickerDialog` | New private `ConsumerStatefulWidget` | `maintenance_screen.dart` |
 
 Dialog layout:
-- `AlertDialog` with `title: Text('Select Item')` using `titleLarge` (16sp w700)
+- `AlertDialog` with `title: Text('Select Item')` using `titleLarge` (16sp w600)
 - Content: `SizedBox(width: 320, height: 400)` containing:
   - `TextField` search bar — `InputDecoration(hintText: 'Search items…', prefixIcon: Icon(Icons.search))`, outlined style, `colors.surface` fill
   - `Divider` height 1dp, `colors.hairline`
   - `ListView.builder` — filtered item list; each row is `ListTile(title: Text(item.name), onTap: () => Navigator.pop(context, item.id))`
   - Loading state: `CircularProgressIndicator()` centered, `colors.accent`
-  - Empty state: `Text('No items found')` centered, `bodyMedium` `colors.inkMuted`
+  - Empty state (search active): `Text('No items match your search.\nTry a different name.')` centered, `bodyMedium` `colors.inkMuted`
+  - Empty state (no search, list empty): `Text('No items yet.\nAdd an item first to create a maintenance task.')` centered, `bodyMedium` `colors.inkMuted`
 - Actions: `TextButton('Cancel')` only — selection via tap closes dialog
 - Dialog background: `colors.surface`
 
@@ -223,7 +226,8 @@ Layout:
 | FAB tooltip | "Add maintenance task" |
 | Item picker dialog title | "Select Item" |
 | Item picker search hint | "Search items…" |
-| Item picker empty state | "No items found" |
+| Item picker empty state (search) | "No items match your search. Try a different name." |
+| Item picker empty state (no items) | "No items yet. Add an item first to create a maintenance task." |
 | Snooze sheet title | "Snooze until…" |
 | Snooze option 1 | "1 week" |
 | Snooze option 2 | "2 weeks" |
@@ -238,7 +242,7 @@ Layout:
 
 | Action | Trigger | Confirmation approach |
 |--------|---------|----------------------|
-| Delete maintenance entry | Delete icon in card footer | Existing `_confirmDelete` dialog — "Delete task?" + "This action cannot be undone." + "Cancel" / "Delete" (danger color) |
+| Delete maintenance entry | Delete icon in card footer | Existing `_confirmDelete` dialog — "Delete task?" + "This action cannot be undone." + "Cancel" / "Delete Task" (danger color) |
 
 No new destructive actions introduced in Phase 48. Existing delete confirm pattern unchanged.
 
@@ -272,11 +276,11 @@ Flutter project. No shadcn/registry system. All components are Flutter Material 
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** APPROVED — 2026-05-20
