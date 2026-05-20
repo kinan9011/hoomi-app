@@ -127,6 +127,37 @@ class GroupShare with _$GroupShare {
       _$GroupShareFromJson(json);
 }
 
+/// One entry returned by GET /api/v1/notifications/log.
+@freezed
+class NotificationLogEntry with _$NotificationLogEntry {
+  const factory NotificationLogEntry({
+    required String id,
+    required String eventTopic,
+    required String moduleId,
+    required String notifierId,
+    required String status,
+    String? errorMessage,
+    required String sentAt,
+  }) = _NotificationLogEntry;
+
+  factory NotificationLogEntry.fromJson(Map<String, dynamic> json) =>
+      _$NotificationLogEntryFromJson(json);
+}
+
+/// Query parameters for GET /api/v1/notifications/log (UI-only, no JSON needed).
+@freezed
+class NotificationLogQuery with _$NotificationLogQuery {
+  const factory NotificationLogQuery({
+    String? topic,
+    String? status,
+    int? limit,
+  }) = _NotificationLogQuery;
+}
+
+/// Notifier type — plain enum used only in the UI dialog.
+/// NOT used inside any @freezed model.
+enum NotifierType { generic, discord, slack, telegram, gotify }
+
 /// Subscription detail returned by GET /api/v1/users/self/subscription.
 @freezed
 class UserSubscriptionDetail with _$UserSubscriptionDetail {
