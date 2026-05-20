@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -91,7 +92,8 @@ class ItemMoveHistoryNotifier extends StateNotifier<MoveHistoryTabState> {
         nextCursor: page.nextCursor,
         clearNextCursor: page.nextCursor == null,
       );
-    } catch (error) {
+    } catch (error, stack) {
+      printError(error, stack, '[MoveHistoryTabController] load failed');
       state = state.copyWith(
         status: MoveHistoryTabStatus.failure,
         error: error,
@@ -114,7 +116,8 @@ class ItemMoveHistoryNotifier extends StateNotifier<MoveHistoryTabState> {
         clearNextCursor: page.nextCursor == null,
         isLoadingMore: false,
       );
-    } catch (error) {
+    } catch (error, stack) {
+      printError(error, stack, '[MoveHistoryTabController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
         error: error,

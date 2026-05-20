@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/items_repository.dart';
@@ -66,6 +67,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
         });
       }
     } catch (e) {
+      printLog('[ItemParentPicker] _load failed: $e');
       if (mounted) {
         setState(() {
           _error = e.toString();
