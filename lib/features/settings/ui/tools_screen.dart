@@ -104,6 +104,18 @@ class ToolsScreen extends ConsumerWidget {
                     ? null
                     : () => _onRunUtility(context, ref, 'zero-datetimes'),
           ),
+          ListTile(
+            leading: const Icon(Icons.numbers_outlined),
+            title: const Text('Ensure Import References'),
+            subtitle: const Text('Backfill missing import source IDs'),
+            trailing:
+                state.isSubmitting ? const CircularProgressIndicator() : null,
+            onTap:
+                state.isSubmitting
+                    ? null
+                    : () =>
+                        _onRunUtility(context, ref, 'ensure-import-refs'),
+          ),
           const Divider(),
           // Section: Danger Zone
           const _SectionHeader(title: 'Danger Zone'),
