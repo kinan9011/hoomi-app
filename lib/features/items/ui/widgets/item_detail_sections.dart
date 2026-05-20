@@ -1,15 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/item_detail_controller.dart';
+import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 import 'item_attachment_row.dart';
+import 'item_qr_card.dart';
 import 'photo_card_with_star.dart';
+
+final itemSubItemsProvider = FutureProvider.autoDispose
+    .family<List<ItemSummary>, String>((ref, itemId) async {
+  final repo = ref.read(itemsRepositoryProvider);
+  final page = await repo.fetchItems(
+    const ItemsQuery().copyWith(parentId: itemId, pageSize: 25),
+  );
+  return page.items;
+});
+
 
 class ItemDetailSections extends ConsumerWidget {
   const ItemDetailSections({
@@ -91,6 +106,13 @@ class ItemDetailSections extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.md),
 
+        // ── QR card (shown when item has an assetId) ───────────────────────
+        if (item.assetId.isNotEmpty) ...[
+          ItemQrCard(assetId: item.assetId, itemName: item.name),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
+
+
         // ── Information section ────────────────────────────────────────────
         HoomiCard(
           child: Column(
@@ -139,6 +161,46 @@ class ItemDetailSections extends ConsumerWidget {
                   l10n.itemFormConditionLabel,
                   item.condition!,
                 ),
+              // ── Inline quantity control (ITEM-09) ──────────────────────
+              const SizedBox(height: HoomiSpacing.sm),
+              Consumer(
+                builder: (context, ref, _) {
+                  final controller = ref.read(
+                    itemDetailControllerProvider(item.id).notifier,
+                  );
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: IconButton(
+                          icon: const Icon(Icons.remove_outlined),
+                          tooltip: l10n.decreaseQuantityTooltip,
+                          onPressed: item.quantity <= 1
+                              ? null
+                              : () => controller.patchQuantity(-1),
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Text(
+                        '${item.quantity}',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: IconButton(
+                          icon: const Icon(Icons.add_outlined),
+                          tooltip: l10n.increaseQuantityTooltip,
+                          onPressed: () => controller.patchQuantity(1),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ],
           ),
         ),
@@ -266,6 +328,48 @@ class ItemDetailSections extends ConsumerWidget {
                 ),
           ],
         ),
+
+        // ── Sub-items section (top-level items only) (ITEM-02) ─────────────
+        if (item.parent == null)
+          Consumer(
+            builder: (context, ref, _) {
+              final subItemsAsync = ref.watch(itemSubItemsProvider(item.id));
+              return ExpansionTile(
+                initiallyExpanded: true,
+                title: Text(l10n.subItemsSectionLabel),
+                children: subItemsAsync.when(
+                  loading: () => [
+                    const SizedBox(
+                      height: 20,
+                      child: Center(
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    ),
+                  ],
+                  error: (e, _) => [const SizedBox.shrink()],
+                  data: (subItems) => subItems.isEmpty
+                      ? [
+                          ListTile(
+                            title: Text(
+                              l10n.noSubItems,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ]
+                      : [
+                          for (final sub in subItems)
+                            ListTile(
+                              title: Text(sub.name),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () =>
+                                  context.push(AppRoutes.itemDetail(sub.id)),
+                            ),
+                        ],
+                ),
+              );
+            },
+          ),
+
 
         // ── Photos section ─────────────────────────────────────────────────
         if (item.photos.isNotEmpty)
