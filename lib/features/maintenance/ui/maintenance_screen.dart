@@ -207,7 +207,9 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
       final d = isCompletedTab ? e.completedDate : e.scheduledDate;
       if (d == null) return false;
       if (filter == MaintenanceDateFilter.thisWeek) {
-        return d.isAfter(now.subtract(const Duration(days: 7)));
+        final weekStart = now.subtract(const Duration(days: 7));
+        final weekEnd = now.add(const Duration(days: 7));
+        return d.isAfter(weekStart) && d.isBefore(weekEnd);
       }
       // thisMonth
       return d.year == now.year && d.month == now.month;
