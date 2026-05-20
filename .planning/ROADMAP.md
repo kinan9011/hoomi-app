@@ -86,7 +86,7 @@
 - [ ] **Phase 41: Auth & Public Flows** — Audit and fix all auth form validations, blocked screen, subscribe flow
 - [ ] **Phase 42: Item Detail Completeness** — Move History tab, subitems, attachment grouping, purchase/warranty/insurance/sold sections, QR card, quantity inline edit, duplicate with options, save-as-template, create sub-item, show/hide empty fields
 - [x] **Phase 43: Items List Completeness** — #assetId search, custom-field filters, negate tags, photo filter, sort options, reset filter, CSV/JSON export, save-as-template/duplicate from list, query syntax tips
-- [ ] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
+- [x] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
 - [ ] **Phase 45: Reports, Tools & Shared Links** — Label generator all options, BOM report, insurance report, all data-action tools, public shared item viewer, shares management
 - [ ] **Phase 46: Settings & Account** — Notification log screen, full notifier types, subscription management, profile fields, security (sessions), API keys
 - [ ] **Phase 47: Admin & Notifications** — Support-links admin screen, verify all admin screens complete, notification list actions, notification preferences
@@ -323,7 +323,7 @@ Plans:
 - [x] 44-02-PLAN.md — TagDetailController deleteTag/reload + TagDetailScreen description/edit/delete/token-migration
 - [x] 44-03-PLAN.md — LocationDetailController items pagination + deleteLocation + reload
 - [x] 44-04-PLAN.md — LocationDetailScreen items list/FAB/PopupMenu/floor-plan + app_router floor-plan route
-- [ ] 44-05-PLAN.md — TemplateDetailScreen (new) + app_router template route + TemplateCard tap wiring
+- [x] 44-05-PLAN.md — TemplateDetailScreen (new) + app_router template route + TemplateCard tap wiring
 
 ### Phase 45: Reports, Tools & Shared Links
 **Goal:** Label generator has all web configuration options; BOM and insurance reports download correctly; all data-action tools run from Settings → Tools; and the public shared-item viewer (`/shared/:token`) works without authentication.
