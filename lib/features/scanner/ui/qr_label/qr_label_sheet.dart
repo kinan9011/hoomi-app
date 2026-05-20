@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'qr_label_exporter.dart';
@@ -129,7 +130,8 @@ class _QrLabelSheetState extends State<QrLabelSheet> {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(l10n.qrLabelSaveSuccess)));
-    } catch (_) {
+    } catch (e) {
+      printLog('[QrLabelSheet] _saveToGallery failed: $e');
       if (!mounted) {
         return;
       }
@@ -148,7 +150,8 @@ class _QrLabelSheetState extends State<QrLabelSheet> {
     setState(() => _sharing = true);
     try {
       await _exporter.share(_boundaryKey, widget.itemName);
-    } catch (_) {
+    } catch (e) {
+      printLog('[QrLabelSheet] _share failed: $e');
       if (!mounted) {
         return;
       }

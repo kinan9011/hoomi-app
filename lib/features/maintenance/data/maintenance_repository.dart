@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
 final maintenanceRepositoryProvider = Provider<MaintenanceRepository>((ref) {
@@ -32,7 +33,8 @@ class MaintenanceRepository {
     try {
       return MaintenancePage.fromJson(
           response.data ?? const <String, dynamic>{});
-    } catch (_) {
+    } catch (e) {
+      printLog('[MaintenanceRepository] parse failed: $e');
       throw Exception('Failed to parse maintenance response');
     }
   }

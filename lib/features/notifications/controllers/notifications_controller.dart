@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/notifications_repository.dart';
 import '../models/notification_models.dart';
 
@@ -87,6 +88,7 @@ class NotificationsController extends StateNotifier<NotificationsState> {
         currentPage: 1,
       );
     } catch (e, st) {
+      printError(e, st, '[NotificationsController] load failed');
       state = state.copyWith(notifications: AsyncError(e, st));
     }
   }
@@ -110,6 +112,7 @@ class NotificationsController extends StateNotifier<NotificationsState> {
         isLoadingMore: false,
       );
     } catch (e) {
+      printError(e, null, '[NotificationsController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
         sectionError: e.toString(),
@@ -128,6 +131,7 @@ class NotificationsController extends StateNotifier<NotificationsState> {
     try {
       await _repository.deleteNotification(id);
     } catch (e) {
+      printError(e, null, '[NotificationsController] deleteNotification failed');
       // Restore original list on failure
       await load();
       rethrow;
@@ -161,8 +165,8 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       if (mounted) {
         state = state.copyWith(unreadCount: count);
       }
-    } catch (_) {
-      // Silent failure — badge shows stale count
+    } catch (e) {
+      printLog('[NotificationsController] fetchUnreadCount failed: $e');
     }
   }
 }

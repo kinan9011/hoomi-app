@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/breakpoints.dart';
 import '../../../../core/theme/hoomi_colors.dart';
@@ -276,7 +277,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         await repository.purchasePremium(product);
       }
       if (mounted) setState(() => _isPurchasing = true);
-    } catch (_) {
+    } catch (e) {
+      printLog('[PaywallScreen] _purchasePremium failed: $e');
       if (mounted) {
         setState(() => _purchaseError = l10n.payPurchaseError);
       }
@@ -299,7 +301,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.payRestoreSuccess)));
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[PaywallScreen] _restorePurchases failed: $e');
       if (mounted) {
         ScaffoldMessenger.of(
           context,

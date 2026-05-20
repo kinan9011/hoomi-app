@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../items/data/items_repository.dart';
@@ -50,7 +51,8 @@ class _ItemSearchSheetContentState
           _loading = false;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemSearchSheet] _search failed: $e');
       if (mounted) {
         setState(() => _loading = false);
       }

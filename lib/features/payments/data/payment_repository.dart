@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/subscription_models.dart';
 import 'subscription_status_notifier.dart';
 
@@ -90,7 +91,7 @@ class PaymentRepository {
   Future<String> fetchStripeCheckoutUrl(String tier) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/subscription/checkout',
+        '/api/v1/subscription/checkout',
         data: {'tier': tier},
       ),
     );
@@ -105,7 +106,7 @@ class PaymentRepository {
 
   Future<SubscriptionStatus> fetchSubscriptionStatus() async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/subscription/status'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/subscription/status'),
     );
     return SubscriptionStatus.fromJson(response.data ?? const {});
   }
@@ -149,7 +150,8 @@ class PaymentRepository {
       return response.statusCode != null &&
           response.statusCode! >= 200 &&
           response.statusCode! < 300;
-    } catch (_) {
+    } catch (e) {
+      printLog('[PaymentRepository] checkServerHealth failed: $e');
       return false;
     } finally {
       bareDio.close();

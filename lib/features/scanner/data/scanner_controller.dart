@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../models/scan_result.dart';
@@ -28,7 +29,8 @@ class ScannerController {
       try {
         final item = await _repository.fetchItem(itemId);
         return ScanResult.hoomiMatch(item.id);
-      } catch (_) {
+      } catch (e) {
+        printLog('[ScannerController] fetchItem failed: $e');
         return ScanResult.notFound(trimmed);
       }
     }

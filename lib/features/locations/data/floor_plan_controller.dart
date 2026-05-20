@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/location_models.dart';
 import 'locations_repository.dart';
 
@@ -76,6 +77,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         state = state.copyWith(loadStatus: FloorPlanLoadStatus.loaded, floorPlan: plan);
       }
     } catch (error) {
+      printError(error, null, '[FloorPlanController] load failed');
       state = state.copyWith(loadStatus: FloorPlanLoadStatus.failure, error: error);
     }
   }
@@ -90,6 +92,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         loadStatus: FloorPlanLoadStatus.loaded,
       );
     } catch (error) {
+      printError(error, null, '[FloorPlanController] uploadFloorPlan failed');
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.failure,
         mutationError: error,
@@ -119,6 +122,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         floorPlan: result,
       );
     } catch (error) {
+      printError(error, null, '[FloorPlanController] addMarker failed');
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.failure,
         mutationError: error,
@@ -137,6 +141,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         floorPlan: result,
       );
     } catch (error) {
+      printError(error, null, '[FloorPlanController] deleteMarker failed');
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.failure,
         mutationError: error,
@@ -154,6 +159,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
         loadStatus: FloorPlanLoadStatus.empty,
       );
     } catch (error) {
+      printError(error, null, '[FloorPlanController] deleteFloorPlan failed');
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.failure,
         mutationError: error,

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../auth/auth_controller.dart';
 import '../models/security_models.dart';
 import 'security_repository.dart';
@@ -111,6 +112,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       final data = await _repository.fetch2FAStatus();
       state = state.copyWith(status: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[SecurityController] _loadStatus failed');
       state = state.copyWith(status: AsyncError(error, stack));
     }
   }
@@ -120,6 +122,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       final data = await _repository.fetchAuthLinks();
       state = state.copyWith(authLinks: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[SecurityController] _loadAuthLinks failed');
       state = state.copyWith(authLinks: AsyncError(error, stack));
     }
   }
@@ -132,6 +135,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       final result = await _repository.setupTotp();
       state = state.copyWith(totpStep: TotpStep.setup, pendingSetup: result);
     } catch (error) {
+      printError(error, null, '[SecurityController] setupTotp failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -147,6 +151,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       );
       await _loadStatus();
     } catch (error) {
+      printError(error, null, '[SecurityController] verifyTotp failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -162,6 +167,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       );
       await _loadStatus();
     } catch (error) {
+      printError(error, null, '[SecurityController] disableTotp failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -174,6 +180,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       final codes = await _repository.regenerateRecoveryCodes();
       state = state.copyWith(recoveryCodes: codes);
     } catch (error) {
+      printError(error, null, '[SecurityController] regenerateRecoveryCodes failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -191,6 +198,7 @@ class SecurityController extends StateNotifier<SecurityState> {
         state = state.copyWith(authLinks: AsyncData(updated));
       }
     } catch (error) {
+      printError(error, null, '[SecurityController] deleteAuthLink failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -200,6 +208,7 @@ class SecurityController extends StateNotifier<SecurityState> {
     try {
       return await _repository.initiateAuthLink(slug);
     } catch (error) {
+      printError(error, null, '[SecurityController] initiateAuthLink failed');
       state = state.copyWith(sectionError: error.toString());
       return null;
     }
@@ -215,6 +224,7 @@ class SecurityController extends StateNotifier<SecurityState> {
       await _repository.deleteSelf();
       await _authController.logout();
     } catch (error) {
+      printError(error, null, '[SecurityController] deleteAccount failed');
       state = state.copyWith(isDeleting: false, sectionError: error.toString());
     }
   }

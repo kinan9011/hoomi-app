@@ -26,7 +26,7 @@ class ReportsRepository {
 
     final resp = await _guard(
       () => _dio.get<List<int>>(
-        '/v1/reporting/insurance',
+        '/api/v1/reporting/insurance',
         queryParameters: queryParameters,
         options: Options(responseType: ResponseType.bytes),
       ),
@@ -37,7 +37,7 @@ class ReportsRepository {
   Future<Uint8List> getBomCsv() async {
     final resp = await _guard(
       () => _dio.get<List<int>>(
-        '/v1/reporting/bill-of-materials',
+        '/api/v1/reporting/bill-of-materials',
         options: Options(responseType: ResponseType.bytes),
       ),
     );

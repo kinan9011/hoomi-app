@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../models/location_models.dart';
@@ -103,9 +104,10 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
       FloorPlan? floorPlan;
       try {
         floorPlan = await _repository.fetchFloorPlan(state.locationId);
-      } catch (_) {
+      } catch (e) {
         // fetchFloorPlan already returns null on 404 via its own try/catch,
         // but any other error also results in no floor plan (non-blocking).
+        printLog('[LocationDetailController] fetchFloorPlan non-blocking error: $e');
         floorPlan = null;
       }
       final itemsPage = await _itemsRepo.fetchItems(
@@ -124,6 +126,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     } on NotFoundException {
       if (mounted) state = state.copyWith(status: LocationDetailStatus.notFound);
     } catch (error) {
+      printError(error, null, '[LocationDetailController] load failed');
       if (mounted) {
         state = state.copyWith(
           status: LocationDetailStatus.failure,
@@ -150,6 +153,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
         );
       }
     } catch (error) {
+      printError(error, null, '[LocationDetailController] loadMore failed');
       if (mounted) state = state.copyWith(isLoadingMore: false, error: error);
     }
   }
@@ -159,6 +163,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
       await _repository.deleteLocation(state.locationId);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (error) {
+      printError(error, null, '[LocationDetailController] deleteLocation failed');
       if (mounted) {
         state = state.copyWith(
           status: LocationDetailStatus.failure,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/controllers/active_group_notifier.dart';
@@ -36,6 +37,7 @@ class _GroupSwitcherSheetState extends ConsumerState<GroupSwitcherSheet> {
         });
       }
     } catch (e) {
+      printError(e, null, '[GroupSwitcherSheet] _loadGroups failed');
       if (mounted) {
         setState(() {
           _error = e.toString();

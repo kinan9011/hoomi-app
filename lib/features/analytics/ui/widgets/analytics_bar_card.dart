@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../models/analytics_models.dart';
 
@@ -62,8 +63,8 @@ class AnalyticsBarCard extends StatelessWidget {
                           try {
                             label = DateFormat('MMM')
                                 .format(DateFormat('yyyy-MM').parse(period));
-                          } catch (_) {
-                            // keep raw period string if parse fails
+                          } catch (e) {
+                            printLog('[AnalyticsBarCard] date parse failed: $e');
                           }
                           return SideTitleWidget(
                             meta: meta,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/notifications_controller.dart';
@@ -43,7 +44,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   Future<void> _markAllRead() async {
     try {
       await ref.read(notificationsControllerProvider.notifier).markAllRead();
-    } catch (_) {
+    } catch (e) {
+      printLog('[NotificationsScreen] markAllRead failed: $e');
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -171,7 +173,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       await ref
                           .read(notificationsControllerProvider.notifier)
                           .deleteNotification(notification.id);
-                    } catch (_) {
+                    } catch (e) {
+                      printLog('[NotificationsScreen] deleteNotification failed: $e');
                       if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(l10n.notifDeleteError)),

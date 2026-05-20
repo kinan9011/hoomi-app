@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 import 'templates_repository.dart';
 
@@ -87,6 +88,7 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
     } on NotFoundException {
       if (mounted) state = state.copyWith(status: TemplateDetailStatus.notFound);
     } catch (error) {
+      printError(error, null, '[TemplateDetailController] load failed');
       if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: error);
     }
   }
@@ -96,6 +98,7 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
       await _repository.deleteTemplate(state.templateId);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (error) {
+      printError(error, null, '[TemplateDetailController] deleteTemplate failed');
       if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: error);
     }
   }

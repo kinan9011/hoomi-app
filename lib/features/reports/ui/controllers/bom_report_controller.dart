@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../data/reports_repository.dart';
 
 // Sentinel used so copyWith(error: null) actually clears the error field.
@@ -51,6 +52,7 @@ class BomReportController extends StateNotifier<BomReportState> {
       await _shareBytes(bytes, 'bill_of_materials.csv');
       state = state.copyWith(isLoading: false);
     } catch (error) {
+      printError(error, null, '[BomReportController] download failed');
       state = state.copyWith(isLoading: false, error: error);
     }
   }

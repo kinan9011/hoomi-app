@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import '../../tags/data/tags_repository.dart';
 import '../../tags/models/tag_models.dart';
 import '../models/location_models.dart';
@@ -299,7 +300,9 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     try {
       final stored = await _prefs.getBool(Env.showItemsKey) ?? false;
       state = state.copyWith(showItems: stored);
-    } catch (_) {}
+    } catch (e) {
+      printLog('[TaxonomyController] _loadShowItems failed: $e');
+    }
   }
 
   Future<void> _reloadData() async {
@@ -312,12 +315,14 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     try {
       nextLocationTree = await _locationsRepository.fetchLocationTree(withItems: state.showItems);
     } catch (error) {
+      printError(error, null, '[TaxonomyController] fetchLocationTree failed');
       locationsError = error;
     }
 
     try {
       nextTags = await _tagsRepository.fetchTags();
     } catch (error) {
+      printError(error, null, '[TaxonomyController] fetchTags failed');
       tagsError = error;
     }
 
@@ -380,6 +385,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
         ),
       );
     } catch (error) {
+      printError(error, null, '[TaxonomyController] _runMutation failed');
       state = state.copyWith(
         mutationStatus: TaxonomyMutationStatus.failure,
         mutationError: error,

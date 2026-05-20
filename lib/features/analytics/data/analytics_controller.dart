@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../dashboard/data/dashboard_controller.dart'
     show DashboardSection;
 import '../../items/models/item_models.dart' show ItemSummary;
@@ -257,6 +258,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<List<TagStat>>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadTagStats failed');
       state = state.copyWith(
         tagStats: DashboardSection<List<TagStat>>.failure(
           error,
@@ -275,6 +277,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<List<LocationStat>>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadLocationStats failed');
       state = state.copyWith(
         locationStats: DashboardSection<List<LocationStat>>.failure(
           error,
@@ -293,6 +296,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<List<ItemSummary>>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadMostExpensive failed');
       state = state.copyWith(
         mostExpensive: DashboardSection<List<ItemSummary>>.failure(
           error,
@@ -311,6 +315,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<List<ItemSummary>>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadWarrantyExpiring failed');
       state = state.copyWith(
         warrantyExpiring: DashboardSection<List<ItemSummary>>.failure(
           error,
@@ -329,6 +334,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<ActiveLendingResponse>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadActiveLending failed');
       state = state.copyWith(
         activeLending: DashboardSection<ActiveLendingResponse>.failure(
           error,
@@ -347,6 +353,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<List<MaintenanceCostByPeriod>>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadMaintenanceCosts failed');
       state = state.copyWith(
         maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.failure(
           error,
@@ -366,6 +373,7 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
             : DashboardSection<ValueOverTime>.loaded(data),
       );
     } catch (error) {
+      printError(error, null, '[AnalyticsController] _loadValueOverTime failed');
       state = state.copyWith(
         valueOverTime: DashboardSection<ValueOverTime>.failure(
           error,

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../settings/data/settings_repository.dart';
 import '../../settings/models/settings_models.dart';
 import '../data/notifications_repository.dart';
@@ -98,6 +99,7 @@ class NotificationPreferencesController
         triggers: triggerMap,
       );
     } catch (e, st) {
+      printError(e, st, '[NotificationPreferencesController] load failed');
       state = state.copyWith(preferences: AsyncError(e, st));
     }
   }
@@ -156,6 +158,7 @@ class NotificationPreferencesController
       state = state.copyWith(isSubmitting: false);
     } catch (e) {
       // Store error in state so the UI can surface it via ref.listen.
+      printError(e, null, '[NotificationPreferencesController] save failed');
       state = state.copyWith(isSubmitting: false, saveError: e.toString());
     }
   }

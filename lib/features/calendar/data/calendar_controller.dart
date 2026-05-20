@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 import 'calendar_repository.dart';
 
@@ -98,6 +99,7 @@ class CalendarController extends StateNotifier<CalendarState> {
         loadedMonths: {...state.loadedMonths, key},
       );
     } catch (e) {
+      printError(e, null, '[CalendarController] loadMonth failed');
       state = state.copyWith(
         status: CalendarLoadStatus.failure,
         error: e,

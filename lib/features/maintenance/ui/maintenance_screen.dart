@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -342,7 +343,8 @@ class _ItemPickerDialogState extends ConsumerState<_ItemPickerDialog> {
           _loading = false;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemPickerDialog] _loadItems failed: $e');
       if (mounted) setState(() => _loading = false);
     }
   }

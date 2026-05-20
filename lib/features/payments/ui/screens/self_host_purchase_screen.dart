@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../../core/api/server_config_provider.dart';
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/payment_repository.dart';
@@ -179,7 +180,8 @@ class _SelfHostPurchaseScreenState
         await repository.purchaseSelfHost(product);
       }
       await controller.advanceToPurchaseComplete();
-    } catch (_) {
+    } catch (e) {
+      printLog('[SelfHostPurchaseScreen] _initiatePurchase failed: $e');
       controller.setError('purchase');
     }
   }

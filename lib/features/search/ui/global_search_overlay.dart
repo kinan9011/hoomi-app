@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -118,7 +119,8 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       // Persist the successful query to recent searches.
       await ref.read(recentSearchesStoreProvider).add(query);
       await _loadRecent();
-    } catch (_) {
+    } catch (e) {
+      printLog('[GlobalSearchOverlay] _executeSearch failed: $e');
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       setState(() {

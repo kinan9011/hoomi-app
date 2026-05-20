@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../models/tag_models.dart';
@@ -106,6 +107,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
         );
       }
     } catch (error) {
+      printError(error, null, '[TagDetailController] load failed');
       if (mounted) {
         state = state.copyWith(status: TagDetailStatus.failure, error: error);
       }
@@ -129,6 +131,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
         );
       }
     } catch (error) {
+      printError(error, null, '[TagDetailController] loadMore failed');
       if (mounted) {
         state = state.copyWith(isLoadingMore: false, error: error);
       }
@@ -140,6 +143,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
       await _tagsRepo.deleteTag(state.tagId);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (error) {
+      printError(error, null, '[TagDetailController] deleteTag failed');
       if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: error);
     }
   }

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 import 'templates_repository.dart';
 
@@ -114,6 +115,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
         hasMore: page.total > page.items.length,
       );
     } catch (error) {
+      printError(error, null, '[TemplatesController] load failed');
       state = state.copyWith(
         status: TemplatesLoadStatus.failure,
         error: error,
@@ -144,6 +146,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
         isLoadingMore: false,
       );
     } catch (error) {
+      printError(error, null, '[TemplatesController] loadMore failed');
       // Pagination failures go to appendError, not mutationError.
       state = state.copyWith(isLoadingMore: false, appendError: error);
     }
@@ -170,6 +173,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
+      printError(error, null, '[TemplatesController] createTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
       return false;
     }
@@ -185,6 +189,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
+      printError(error, null, '[TemplatesController] updateTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
       return false;
     }
@@ -198,6 +203,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[TemplatesController] deleteTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -210,6 +216,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[TemplatesController] duplicateTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -230,6 +237,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       state = state.copyWith(isSubmitting: false);
       return item;
     } catch (error) {
+      printError(error, null, '[TemplatesController] createItemFromTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
       return null;
     }

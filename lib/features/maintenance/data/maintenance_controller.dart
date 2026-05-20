@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 import 'maintenance_repository.dart';
 
@@ -113,6 +114,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         isLoadingMore: false, // defensive reset in case load() is called while loadMore is in-flight
       );
     } catch (error) {
+      printError(error, null, '[MaintenanceController] load failed');
       state = state.copyWith(
         status: MaintenanceLoadStatus.failure,
         error: error,
@@ -144,6 +146,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         isLoadingMore: false,
       );
     } catch (error) {
+      printError(error, null, '[MaintenanceController] loadMore failed');
       state = state.copyWith(isLoadingMore: false, mutationError: error);
     }
   }
@@ -168,6 +171,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceController] markComplete failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -189,6 +193,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceController] snooze failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -211,6 +216,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceController] snoozeToDate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -223,6 +229,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceController] deleteEntry failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }

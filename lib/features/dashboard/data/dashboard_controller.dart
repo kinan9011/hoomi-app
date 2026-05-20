@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/dashboard_models.dart';
 import 'dashboard_repository.dart';
 
@@ -195,6 +196,7 @@ class DashboardController extends StateNotifier<DashboardState> {
         stats: DashboardSection<GroupStatistics>.loaded(stats),
       );
     } catch (error) {
+      printError(error, null, '[DashboardController] _loadStats failed');
       state = state.copyWith(
         stats: DashboardSection<GroupStatistics>.failure(
           error,
@@ -214,6 +216,7 @@ class DashboardController extends StateNotifier<DashboardState> {
             : DashboardSection<List<RecentDashboardItem>>.loaded(items),
       );
     } catch (error) {
+      printError(error, null, '[DashboardController] _loadRecentItems failed');
       state = state.copyWith(
         recentItems: DashboardSection<List<RecentDashboardItem>>.failure(
           error,
@@ -232,6 +235,7 @@ class DashboardController extends StateNotifier<DashboardState> {
             : DashboardSection<List<MaintenanceAlert>>.loaded(alerts),
       );
     } catch (error) {
+      printError(error, null, '[DashboardController] _loadMaintenanceAlerts failed');
       state = state.copyWith(
         maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.failure(
           error,

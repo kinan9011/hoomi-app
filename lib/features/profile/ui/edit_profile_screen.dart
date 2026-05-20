@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/auth_models.dart';
@@ -53,7 +54,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         SnackBar(content: Text(AppLocalizations.of(context)!.profileSavedNote)),
       );
       Navigator.of(context).pop();
-    } catch (_) {
+    } catch (e) {
+      printLog('[EditProfileScreen] _submit failed: $e');
       if (!mounted) return;
       setState(() => _isSubmitting = false);
       ScaffoldMessenger.of(context).showSnackBar(

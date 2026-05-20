@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../auth/auth_controller.dart';
 import '../../auth/models/auth_models.dart';
 import '../../settings/data/settings_repository.dart';
@@ -32,6 +33,7 @@ class ProfileController extends StateNotifier<AsyncValue<AuthUser>> {
       final user = await _repository.fetchProfile();
       state = AsyncData(user);
     } catch (error, stack) {
+      printError(error, stack, '[ProfileController] load failed');
       state = AsyncError(error, stack);
     }
   }
@@ -51,6 +53,7 @@ class ProfileController extends StateNotifier<AsyncValue<AuthUser>> {
       _authController.updateUser(updated);
       state = AsyncData(updated);
     } catch (error, stack) {
+      printError(error, stack, '[ProfileController] save failed');
       state = AsyncError(error, stack);
       rethrow; // allow callers (_submit in EditProfileScreen) to surface the failure
     }

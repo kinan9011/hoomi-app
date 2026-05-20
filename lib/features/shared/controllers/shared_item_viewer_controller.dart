@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/shared_view_repository.dart';
 import '../models/shared_item.dart';
 
@@ -27,8 +28,10 @@ class SharedItemViewerController
           .fetchSharedItems(_token);
       if (mounted) state = AsyncData(items);
     } on DioException catch (e, st) {
+      printError(e, st, '[SharedItemViewerController] load DioException');
       if (mounted) state = AsyncError(e, st);
     } catch (e, st) {
+      printError(e, st, '[SharedItemViewerController] load failed');
       if (mounted) state = AsyncError(e, st);
     }
   }
