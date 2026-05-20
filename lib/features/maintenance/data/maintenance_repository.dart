@@ -73,10 +73,6 @@ class MaintenanceRepository {
     try {
       return await request();
     } on DioException catch (error) {
-      final mapped = error.error;
-      if (mapped is Exception) {
-        throw mapped;
-      }
       throw ApiErrorMapper.map(error);
     }
   }
