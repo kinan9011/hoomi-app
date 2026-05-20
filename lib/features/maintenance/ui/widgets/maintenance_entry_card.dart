@@ -230,7 +230,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
               padding: const EdgeInsets.all(HoomiSpacing.md),
               child: Text(
                 'Snooze until...',
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(ctx).textTheme.titleMedium,
               ),
             ),
             ListTile(

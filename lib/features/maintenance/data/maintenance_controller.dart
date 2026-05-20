@@ -116,6 +116,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       state = state.copyWith(
         status: MaintenanceLoadStatus.failure,
         error: error,
+        isLoadingMore: false,
       );
     }
   }

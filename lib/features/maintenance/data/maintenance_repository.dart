@@ -29,7 +29,12 @@ class MaintenanceRepository {
         },
       ),
     );
-    return MaintenancePage.fromJson(response.data ?? const <String, dynamic>{});
+    try {
+      return MaintenancePage.fromJson(
+          response.data ?? const <String, dynamic>{});
+    } catch (_) {
+      throw Exception('Failed to parse maintenance response');
+    }
   }
 
   Future<MaintenanceEntrySummary> markComplete(
