@@ -49,6 +49,23 @@ class MaintenanceRepository {
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
   }
 
+  Future<MaintenanceEntrySummary> snoozeEntry(
+    String entryId, {
+    required String name,
+    required DateTime newScheduledDate,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/maintenance/$entryId',
+        data: {
+          'name': name,
+          'scheduledDate': newScheduledDate.toUtc().toIso8601String(),
+        },
+      ),
+    );
+    return MaintenanceEntrySummary.fromJson(response.data ?? const {});
+  }
+
   Future<void> deleteEntry(String entryId) async {
     await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId'));
   }
