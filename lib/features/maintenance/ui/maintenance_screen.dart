@@ -246,7 +246,12 @@ class _MaintenanceTabBodyState extends ConsumerState<_MaintenanceTabBody>
             right: HoomiSpacing.md,
             bottom: HoomiSpacing.sm,
           ),
-          itemCount: displayEntries.length + (state.hasMore ? 1 : 0) + 1,
+          // Only show load-more spinner when filtered list is non-empty; avoids
+          // a stuck spinner when client-side filter reduces visible count to 0
+          // but state.hasMore is still true (more unfiltered pages exist).
+          itemCount: displayEntries.length +
+              (state.hasMore && displayEntries.isNotEmpty ? 1 : 0) +
+              1,
           itemBuilder: (context, index) {
             // index 0: filter chip row
             if (index == 0) {
