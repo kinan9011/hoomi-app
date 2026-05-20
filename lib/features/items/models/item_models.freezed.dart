@@ -3280,6 +3280,8 @@ mixin _$ItemsQuery {
   int get pageSize => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   String? get parentId => throw _privateConstructorUsedError;
+  bool get negateTags => throw _privateConstructorUsedError;
+  List<String> get customFieldFilters => throw _privateConstructorUsedError;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3305,6 +3307,8 @@ abstract class $ItemsQueryCopyWith<$Res> {
     int page,
     int pageSize,
     @JsonKey(includeIfNull: false) String? parentId,
+    bool negateTags,
+    List<String> customFieldFilters,
   });
 }
 
@@ -3332,6 +3336,8 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
     Object? page = null,
     Object? pageSize = null,
     Object? parentId = freezed,
+    Object? negateTags = null,
+    Object? customFieldFilters = null,
   }) {
     return _then(
       _value.copyWith(
@@ -3371,6 +3377,14 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
                 ? _value.parentId
                 : parentId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            negateTags: null == negateTags
+                ? _value.negateTags
+                : negateTags // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            customFieldFilters: null == customFieldFilters
+                ? _value.customFieldFilters
+                : customFieldFilters // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
           )
           as $Val,
     );
@@ -3396,6 +3410,8 @@ abstract class _$$ItemsQueryImplCopyWith<$Res>
     int page,
     int pageSize,
     @JsonKey(includeIfNull: false) String? parentId,
+    bool negateTags,
+    List<String> customFieldFilters,
   });
 }
 
@@ -3422,6 +3438,8 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
     Object? page = null,
     Object? pageSize = null,
     Object? parentId = freezed,
+    Object? negateTags = null,
+    Object? customFieldFilters = null,
   }) {
     return _then(
       _$ItemsQueryImpl(
@@ -3461,6 +3479,14 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
             ? _value.parentId
             : parentId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        negateTags: null == negateTags
+            ? _value.negateTags
+            : negateTags // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        customFieldFilters: null == customFieldFilters
+            ? _value._customFieldFilters
+            : customFieldFilters // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
       ),
     );
   }
@@ -3479,8 +3505,11 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     this.page = 1,
     this.pageSize = 25,
     @JsonKey(includeIfNull: false) this.parentId,
+    this.negateTags = false,
+    final List<String> customFieldFilters = const <String>[],
   }) : _locationIds = locationIds,
        _tagIds = tagIds,
+       _customFieldFilters = customFieldFilters,
        super._();
 
   @override
@@ -3522,10 +3551,22 @@ class _$ItemsQueryImpl extends _ItemsQuery {
   @override
   @JsonKey(includeIfNull: false)
   final String? parentId;
+  @override
+  @JsonKey()
+  final bool negateTags;
+  final List<String> _customFieldFilters;
+  @override
+  @JsonKey()
+  List<String> get customFieldFilters {
+    if (_customFieldFilters is EqualUnmodifiableListView)
+      return _customFieldFilters;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_customFieldFilters);
+  }
 
   @override
   String toString() {
-    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId)';
+    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId, negateTags: $negateTags, customFieldFilters: $customFieldFilters)';
   }
 
   @override
@@ -3548,7 +3589,13 @@ class _$ItemsQueryImpl extends _ItemsQuery {
             (identical(other.pageSize, pageSize) ||
                 other.pageSize == pageSize) &&
             (identical(other.parentId, parentId) ||
-                other.parentId == parentId));
+                other.parentId == parentId) &&
+            (identical(other.negateTags, negateTags) ||
+                other.negateTags == negateTags) &&
+            const DeepCollectionEquality().equals(
+              other._customFieldFilters,
+              _customFieldFilters,
+            ));
   }
 
   @override
@@ -3563,6 +3610,8 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     page,
     pageSize,
     parentId,
+    negateTags,
+    const DeepCollectionEquality().hash(_customFieldFilters),
   );
 
   /// Create a copy of ItemsQuery
@@ -3585,6 +3634,8 @@ abstract class _ItemsQuery extends ItemsQuery {
     final int page,
     final int pageSize,
     @JsonKey(includeIfNull: false) final String? parentId,
+    final bool negateTags,
+    final List<String> customFieldFilters,
   }) = _$ItemsQueryImpl;
   const _ItemsQuery._() : super._();
 
@@ -3607,6 +3658,10 @@ abstract class _ItemsQuery extends ItemsQuery {
   @override
   @JsonKey(includeIfNull: false)
   String? get parentId;
+  @override
+  bool get negateTags;
+  @override
+  List<String> get customFieldFilters;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.

@@ -9,9 +9,14 @@ import '../../data/item_detail_controller.dart';
 import '../../models/item_models.dart';
 
 class DuplicateItemDialog extends ConsumerStatefulWidget {
-  const DuplicateItemDialog({super.key, required this.itemId});
+  const DuplicateItemDialog({
+    super.key,
+    required this.itemId,
+    this.onSuccess,
+  });
 
   final String itemId;
+  final VoidCallback? onSuccess;
 
   @override
   ConsumerState<DuplicateItemDialog> createState() =>
@@ -49,7 +54,11 @@ class _DuplicateItemDialogState extends ConsumerState<DuplicateItemDialog> {
 
     if (newItem != null) {
       Navigator.of(context).pop();
-      context.go(AppRoutes.itemDetail(newItem.id));
+      if (widget.onSuccess != null) {
+        widget.onSuccess!();
+      } else {
+        context.go(AppRoutes.itemDetail(newItem.id));
+      }
     }
   }
 
