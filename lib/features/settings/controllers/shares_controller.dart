@@ -64,10 +64,12 @@ class SharesController extends StateNotifier<SharesState> {
     }
   }
 
-  Future<void> createShare() async {
+  Future<void> createShare({DateTime? expiresAt}) async {
     state = state.copyWith(isCreating: true, clearSectionError: true);
     try {
-      final newShare = await _repository.createShare();
+      final newShare = await _repository.createShare(
+        CreateShareRequest(expiresAt: expiresAt),
+      );
       final current = state.shares.valueOrNull ?? [];
       state = state.copyWith(
         shares: AsyncData([newShare, ...current]),

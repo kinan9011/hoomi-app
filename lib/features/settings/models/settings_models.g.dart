@@ -246,6 +246,24 @@ Map<String, dynamic> _$$TrashItemImplToJson(_$TrashItemImpl instance) =>
       'locationName': instance.locationName,
     };
 
+_$CreateShareRequestImpl _$$CreateShareRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$CreateShareRequestImpl(
+  expiresAt: json['expiresAt'] == null
+      ? null
+      : DateTime.parse(json['expiresAt'] as String),
+  locationId: json['locationId'] as String?,
+  tagIds: (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+);
+
+Map<String, dynamic> _$$CreateShareRequestImplToJson(
+  _$CreateShareRequestImpl instance,
+) => <String, dynamic>{
+  'expiresAt': instance.expiresAt?.toIso8601String(),
+  'locationId': instance.locationId,
+  'tagIds': instance.tagIds,
+};
+
 _$ApiKeyImpl _$$ApiKeyImplFromJson(Map<String, dynamic> json) => _$ApiKeyImpl(
   id: json['id'] as String,
   name: json['name'] as String,

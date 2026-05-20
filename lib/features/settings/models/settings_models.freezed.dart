@@ -3091,6 +3091,235 @@ abstract class _TrashItem implements TrashItem {
       throw _privateConstructorUsedError;
 }
 
+CreateShareRequest _$CreateShareRequestFromJson(Map<String, dynamic> json) {
+  return _CreateShareRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CreateShareRequest {
+  @JsonKey(name: 'expiresAt')
+  DateTime? get expiresAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationId')
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds => throw _privateConstructorUsedError;
+
+  /// Serializes this CreateShareRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CreateShareRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CreateShareRequestCopyWith<CreateShareRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CreateShareRequestCopyWith<$Res> {
+  factory $CreateShareRequestCopyWith(
+    CreateShareRequest value,
+    $Res Function(CreateShareRequest) then,
+  ) = _$CreateShareRequestCopyWithImpl<$Res, CreateShareRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
+    @JsonKey(name: 'locationId') String? locationId,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+  });
+}
+
+/// @nodoc
+class _$CreateShareRequestCopyWithImpl<$Res, $Val extends CreateShareRequest>
+    implements $CreateShareRequestCopyWith<$Res> {
+  _$CreateShareRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CreateShareRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? expiresAt = freezed,
+    Object? locationId = freezed,
+    Object? tagIds = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            expiresAt: freezed == expiresAt
+                ? _value.expiresAt
+                : expiresAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tagIds: freezed == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CreateShareRequestImplCopyWith<$Res>
+    implements $CreateShareRequestCopyWith<$Res> {
+  factory _$$CreateShareRequestImplCopyWith(
+    _$CreateShareRequestImpl value,
+    $Res Function(_$CreateShareRequestImpl) then,
+  ) = __$$CreateShareRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
+    @JsonKey(name: 'locationId') String? locationId,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+  });
+}
+
+/// @nodoc
+class __$$CreateShareRequestImplCopyWithImpl<$Res>
+    extends _$CreateShareRequestCopyWithImpl<$Res, _$CreateShareRequestImpl>
+    implements _$$CreateShareRequestImplCopyWith<$Res> {
+  __$$CreateShareRequestImplCopyWithImpl(
+    _$CreateShareRequestImpl _value,
+    $Res Function(_$CreateShareRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CreateShareRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? expiresAt = freezed,
+    Object? locationId = freezed,
+    Object? tagIds = freezed,
+  }) {
+    return _then(
+      _$CreateShareRequestImpl(
+        expiresAt: freezed == expiresAt
+            ? _value.expiresAt
+            : expiresAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tagIds: freezed == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CreateShareRequestImpl implements _CreateShareRequest {
+  const _$CreateShareRequestImpl({
+    @JsonKey(name: 'expiresAt') this.expiresAt,
+    @JsonKey(name: 'locationId') this.locationId,
+    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+  }) : _tagIds = tagIds;
+
+  factory _$CreateShareRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CreateShareRequestImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'expiresAt')
+  final DateTime? expiresAt;
+  @override
+  @JsonKey(name: 'locationId')
+  final String? locationId;
+  final List<String>? _tagIds;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds {
+    final value = _tagIds;
+    if (value == null) return null;
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  String toString() {
+    return 'CreateShareRequest(expiresAt: $expiresAt, locationId: $locationId, tagIds: $tagIds)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CreateShareRequestImpl &&
+            (identical(other.expiresAt, expiresAt) ||
+                other.expiresAt == expiresAt) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    expiresAt,
+    locationId,
+    const DeepCollectionEquality().hash(_tagIds),
+  );
+
+  /// Create a copy of CreateShareRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CreateShareRequestImplCopyWith<_$CreateShareRequestImpl> get copyWith =>
+      __$$CreateShareRequestImplCopyWithImpl<_$CreateShareRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CreateShareRequestImplToJson(this);
+  }
+}
+
+abstract class _CreateShareRequest implements CreateShareRequest {
+  const factory _CreateShareRequest({
+    @JsonKey(name: 'expiresAt') final DateTime? expiresAt,
+    @JsonKey(name: 'locationId') final String? locationId,
+    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+  }) = _$CreateShareRequestImpl;
+
+  factory _CreateShareRequest.fromJson(Map<String, dynamic> json) =
+      _$CreateShareRequestImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'expiresAt')
+  DateTime? get expiresAt;
+  @override
+  @JsonKey(name: 'locationId')
+  String? get locationId;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds;
+
+  /// Create a copy of CreateShareRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CreateShareRequestImplCopyWith<_$CreateShareRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 ApiKey _$ApiKeyFromJson(Map<String, dynamic> json) {
   return _ApiKey.fromJson(json);
 }
