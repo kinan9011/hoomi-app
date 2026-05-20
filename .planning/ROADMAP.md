@@ -89,7 +89,7 @@
 - [x] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
 - [x] **Phase 45: Reports, Tools & Shared Links** — Label generator all options, BOM report, insurance report, all data-action tools, public shared item viewer, shares management
 - [x] **Phase 46: Settings & Account** — Notification log screen, full notifier types, subscription management, profile fields, security (sessions), API keys — completed 2026-05-20
-- [ ] **Phase 47: Admin & Notifications** — Support-links admin screen, verify all admin screens complete, notification list actions, notification preferences
+- [x] **Phase 47: Admin & Notifications** — Support-links admin screen, verify all admin screens complete, notification list actions, notification preferences
 - [ ] **Phase 48: Calendar, Maintenance & Analytics** — Calendar month/list views + event click-through, maintenance create/edit/filter/snooze, analytics all chart types + filter/drill-down
 
 ---
@@ -372,12 +372,12 @@ Plans:
   4. Account → Notifications screen lets user configure preferences for all notification event types that web `/account/notifications` exposes
 **Plans:** 6 plans
 Plans:
-- [ ] 47-01-PLAN.md — Models: SupportLink, HelpLinks, NotificationPreference, NotificationTrigger; fix AppNotification.type; build_runner (ADMIN-01, NOTIF-01, NOTIF-02)
-- [ ] 47-02-PLAN.md — NotificationsRepository: fix markAllRead bug; add prefs/trigger methods; remove old pref methods from both repos (NOTIF-01, NOTIF-02)
-- [ ] 47-03-PLAN.md — AdminRepository: updateSupportLinks + updateHelpLinks + instance settings methods; route constants (ADMIN-01, ADMIN-02)
-- [ ] 47-04-PLAN.md — Controllers: AdminSupportLinksController; NotificationsController typeFilter; rebuild NotificationPreferencesController (ADMIN-01, NOTIF-01, NOTIF-02)
-- [ ] 47-05-PLAN.md — UI: AdminSupportLinksScreen; AdminShell index 10; NotificationsScreen filter; NotificationPreferencesScreen rebuild (ADMIN-01, NOTIF-01, NOTIF-02)
-- [ ] 47-06-PLAN.md — ADMIN-02: AdminInstanceSettingsScreen; AdminShell index 11; spot-check 10 existing screens (ADMIN-02)
+- [x] 47-01-PLAN.md — Models: SupportLink, HelpLinks, NotificationPreference, NotificationTrigger; fix AppNotification.type; build_runner (ADMIN-01, NOTIF-01, NOTIF-02)
+- [x] 47-02-PLAN.md — NotificationsRepository: fix markAllRead bug; add prefs/trigger methods; remove old pref methods from both repos (NOTIF-01, NOTIF-02)
+- [x] 47-03-PLAN.md — AdminRepository: updateSupportLinks + updateHelpLinks + instance settings methods; route constants (ADMIN-01, ADMIN-02)
+- [x] 47-04-PLAN.md — Controllers: AdminSupportLinksController; NotificationsController typeFilter; rebuild NotificationPreferencesController (ADMIN-01, NOTIF-01, NOTIF-02)
+- [x] 47-05-PLAN.md — UI: AdminSupportLinksScreen; AdminShell index 10; NotificationsScreen filter; NotificationPreferencesScreen rebuild (ADMIN-01, NOTIF-01, NOTIF-02)
+- [x] 47-06-PLAN.md — ADMIN-02: AdminInstanceSettingsScreen; AdminShell index 11; spot-check 10 existing screens (ADMIN-02)
 **UI hint**: yes
 
 ### Phase 48: Calendar, Maintenance & Analytics
@@ -443,7 +443,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 | 44. Locations, Tags & Templates | 0/TBD | Not started | - |
 | 45. Reports, Tools & Shared Links | 0/4 | Not started | - |
 | 46. Settings & Account | 0/TBD | Not started | - |
-| 47. Admin & Notifications | 0/TBD | Not started | - |
+| 47. Admin & Notifications | 6/6 | Complete | 2026-05-20 |
 | 48. Calendar, Maintenance & Analytics | 0/TBD | Not started | - |
 
 ---
