@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../../core/logging/logs.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/error_view.dart';
@@ -123,7 +124,8 @@ class _MaintenanceTabViewState extends ConsumerState<MaintenanceTabView>
       onDismissed: (_) async {
         try {
           await controller.deleteEntry(entry.id);
-        } catch (_) {
+        } catch (e) {
+          printLog('[MaintenanceTabView] deleteEntry: $e');
           await controller.load();
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(

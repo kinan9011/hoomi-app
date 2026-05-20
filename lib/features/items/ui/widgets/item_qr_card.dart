@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -69,7 +70,8 @@ class ItemQrCard extends StatelessWidget {
           return doc.save();
         },
       );
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemQrCard] _printQr: $e');
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.qrPrintError)),

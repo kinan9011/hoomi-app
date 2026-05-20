@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../../core/logging/logs.dart';
 import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../core/widgets/empty_state_view.dart';
 import '../../../../../core/widgets/error_view.dart';
@@ -136,7 +137,8 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
         onDismissed: (_) async {
           try {
             await controller.deleteRecord(record.id);
-          } catch (_) {
+          } catch (e) {
+            printLog('[LendingTabView] deleteRecord: $e');
             await controller.load();
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -191,7 +193,8 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
           } else {
             await controller.deleteRecord(record.id);
           }
-        } catch (_) {
+        } catch (e) {
+          printLog('[LendingTabView] onDismissed action: $e');
           await controller.load();
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -248,7 +249,8 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
         onDismissed: (_) async {
           try {
             await controller.deleteRecord(record.id);
-          } catch (_) {
+          } catch (e) {
+            printLog('[ItemLendingScreen] deleteRecord: $e');
             await controller.load();
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -300,7 +302,8 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           } else {
             await controller.deleteRecord(record.id);
           }
-        } catch (_) {
+        } catch (e) {
+          printLog('[ItemLendingScreen] onDismissed action: $e');
           await controller.load();
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(

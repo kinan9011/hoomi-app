@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/maintenance_tab_controller.dart';
 import '../../models/item_models.dart';
@@ -243,7 +244,8 @@ class _MaintenanceFormSheetState extends ConsumerState<MaintenanceFormSheet> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-    } catch (_) {
+    } catch (e) {
+      printLog('[MaintenanceFormSheet] _submit: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context)!.maintenanceSaveError)),

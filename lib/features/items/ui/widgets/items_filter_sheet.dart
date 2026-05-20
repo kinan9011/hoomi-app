@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 import '../../../locations/models/location_models.dart';
@@ -86,7 +87,8 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
           _fieldsLoading = false;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsFilterSheet] _loadFieldNames: $e');
       if (mounted) setState(() => _fieldsLoading = false);
     }
   }

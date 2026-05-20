@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -190,6 +191,7 @@ class ItemsController extends StateNotifier<ItemsState> {
         isLoadingMore: false,
       );
     } catch (error) {
+      printError(error, null, '[ItemsController] loadMore failed');
       state = state.copyWith(isLoadingMore: false, appendError: error);
     }
   }
@@ -304,6 +306,7 @@ class ItemsController extends StateNotifier<ItemsState> {
         return;
       }
 
+      printError(error, null, '[ItemsController] refreshAfterItemMutation failed');
       state = state.copyWith(
         query: query,
         status: previousItems.isEmpty ? ItemsStatus.failure : state.status,
@@ -361,6 +364,7 @@ class ItemsController extends StateNotifier<ItemsState> {
         refreshing: true,
       );
     } catch (error) {
+      printError(error, null, '[ItemsController] applyBulkEdit failed');
       state = state.copyWith(
         bulkEditStatus: BulkEditStatus.failure,
         bulkEditError: error,
@@ -384,7 +388,8 @@ class ItemsController extends StateNotifier<ItemsState> {
       if (stored == 'table') {
         state = state.copyWith(viewMode: ItemsViewMode.table);
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsController] _loadViewMode: $e');
       // Keep default ItemsViewMode.grid on error.
     }
   }
@@ -409,7 +414,8 @@ class ItemsController extends StateNotifier<ItemsState> {
     try {
       await _repository.saveAsTemplate(itemId);
       return true;
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsController] saveAsTemplate: $e');
       return false;
     }
   }
@@ -466,6 +472,7 @@ class ItemsController extends StateNotifier<ItemsState> {
         return;
       }
 
+      printError(error, null, '[ItemsController] _loadPage failed');
       state = state.copyWith(
         query: query,
         status: previousItems.isEmpty ? ItemsStatus.failure : state.status,

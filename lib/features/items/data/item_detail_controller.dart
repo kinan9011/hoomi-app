@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -152,6 +153,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       await _repository.deleteItem(state.itemId);
       state = state.copyWith(deleteStatus: ItemDeleteStatus.success);
     } catch (error) {
+      printError(error, null, '[ItemDetailController] deleteItem failed');
       state = state.copyWith(
         deleteStatus: ItemDeleteStatus.failure,
         deleteError: error,
@@ -214,6 +216,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       state = state.copyWith(actionStatus: ItemActionStatus.success);
       return newItem;
     } catch (error) {
+      printError(error, null, '[ItemDetailController] duplicateItem failed');
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
         actionError: error,
@@ -233,6 +236,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       state = state.copyWith(actionStatus: ItemActionStatus.success);
       return true;
     } catch (error) {
+      printError(error, null, '[ItemDetailController] saveAsTemplate failed');
       state = state.copyWith(
         actionStatus: ItemActionStatus.failure,
         actionError: error,
@@ -268,6 +272,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       );
       state = state.copyWith(primaryPhotoStatus: ItemPrimaryPhotoStatus.idle);
     } catch (error) {
+      printError(error, null, '[ItemDetailController] setPrimaryPhoto failed');
       state = state.copyWith(
         detail: state.detail!.copyWith(attachments: previousAttachments),
         primaryPhotoStatus: ItemPrimaryPhotoStatus.failure,
@@ -285,7 +290,8 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     state = state.copyWith(detail: state.detail!.copyWith(quantity: newQty));
     try {
       await _repository.patchItem(state.itemId, ItemPatchRequest(quantity: newQty));
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemDetailController] patchQuantity: $e');
       state = state.copyWith(detail: state.detail!.copyWith(quantity: current));
     }
   }
@@ -317,6 +323,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         clearError: true,
       );
     } catch (error) {
+      printError(error, null, '[ItemDetailController] _loadDetail failed');
       if (error is NotFoundException) {
         state = state.copyWith(
           status: ItemDetailStatus.notFound,
@@ -351,6 +358,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         mediaMutationStatus: ItemMediaMutationStatus.success,
       );
     } catch (error) {
+      printError(error, null, '[ItemDetailController] _runMediaMutation failed');
       state = state.copyWith(
         mediaMutationStatus: ItemMediaMutationStatus.failure,
         mediaMutationError: error,

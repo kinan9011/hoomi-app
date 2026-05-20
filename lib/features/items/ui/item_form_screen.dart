@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
@@ -239,7 +240,8 @@ class ItemFormScreen extends ConsumerWidget {
                         await ref
                             .read(itemFormControllerProvider(args).notifier)
                             .deleteSavedAttachment(attachmentId);
-                      } catch (_) {
+                      } catch (e) {
+                        printLog('[ItemFormScreen] deleteSavedAttachment: $e');
                         if (context.mounted) {
                           ScaffoldMessenger.of(context)
                             ..clearSnackBars()

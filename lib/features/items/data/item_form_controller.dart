@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -465,6 +466,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       final detail = await _repository.fetchItem(state.args.itemId!);
       state = _stateFromDetail(detail);
     } catch (error) {
+      printError(error, null, '[ItemFormController] load failed');
       state = state.copyWith(status: ItemFormStatus.failure, error: error);
     }
   }
@@ -732,7 +734,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         ocrSuccessResult: result,
         ocrChangedPurchaseDate: changedDate,
       );
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemFormController] _ocrReceiptSilent: $e');
       // Signal failure — UI listens for ocrFailed to show a toast.
       state = state.copyWith(clearOcrSuccessResult: true, ocrFailed: true);
     }
@@ -816,6 +819,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         savedItemId: savedItemId,
       );
     } catch (error) {
+      printError(error, null, '[ItemFormController] save failed');
       String? conflictId;
       if (error is DioException && error.response?.statusCode == 409) {
         final data = error.response?.data;
@@ -946,7 +950,8 @@ class ItemFormController extends StateNotifier<ItemFormState> {
             await _ocrReceiptSilent(itemId, uploadedAtt.id);
           }
         }
-      } catch (_) {
+      } catch (e) {
+        printLog('[ItemFormController] _uploadQueuedMedia: $e');
         failed.add(draft);
       } finally {
         if (draft.draftId != null) {

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -464,7 +465,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
         SnackBar(content: Text(l10n.itemsImportSuccess(count))),
       );
       ref.read(itemsControllerProvider.notifier).refresh();
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsListScreen] _onImportCsv: $e');
       if (!mounted) return;
       Navigator.of(context).pop(); // dismiss dialog
       ScaffoldMessenger.of(context).showSnackBar(
@@ -484,7 +486,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       exportFile = File('${dir.path}/hoomi-selected-export.csv');
       await exportFile.writeAsBytes(bytes, flush: true);
       await Share.shareXFiles([XFile(exportFile.path)]);
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsListScreen] _onExportSelected: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.itemsExportError)),
@@ -492,7 +495,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
     } finally {
       try {
         await exportFile?.delete();
-      } catch (_) {}
+      } catch (e) {
+        printLog('[ItemsListScreen] _onExportSelected cleanup: $e');
+      }
     }
   }
 
@@ -507,13 +512,16 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       exportFile = File('${dir.path}/hoomi-export.csv');
       await exportFile.writeAsBytes(bytes, flush: true);
       await Share.shareXFiles([XFile(exportFile.path)]);
-    } catch (_) {
+    } catch (e) {
+      printLog('[ItemsListScreen] _onExportCsv: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.itemsExportError)),
       );
     } finally {
-      try { await exportFile?.delete(); } catch (_) {}
+      try { await exportFile?.delete(); } catch (e) {
+        printLog('[ItemsListScreen] _onExportCsv cleanup: $e');
+      }
     }
   }
 }
