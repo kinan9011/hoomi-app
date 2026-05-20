@@ -204,14 +204,26 @@ class ItemsRepository {
     return (response.data?['count'] as int?) ?? 0;
   }
 
-  Future<Uint8List> exportItems() async {
+  Future<Uint8List> exportItems({List<String>? itemIds}) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         '/api/v1/items/export',
+        queryParameters: (itemIds != null && itemIds.isNotEmpty)
+            ? {'itemIds': itemIds.join(',')}
+            : null,
         options: Options(responseType: ResponseType.bytes),
       ),
     );
     return Uint8List.fromList(response.data ?? const []);
+  }
+
+  Future<List<String>> fetchCustomFieldNames() async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>('/api/v1/items/fields'),
+    );
+    return (response.data ?? const <dynamic>[])
+        .whereType<String>()
+        .toList(growable: false);
   }
 
   Future<ItemSummary?> getItemByAssetId(String assetId) async {
