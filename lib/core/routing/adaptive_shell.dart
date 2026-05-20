@@ -88,29 +88,11 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
               Expanded(child: widget.navigationShell),
             ],
           ),
-          floatingActionButton: FloatingActionButton(
-            heroTag: 'scan-fab',
-            backgroundColor: hoomiColors.accent,
-            foregroundColor: hoomiColors.accentInk,
-            elevation: 4,
-            tooltip: 'Scan Item',
-            onPressed: () => context.go(AppRoutes.scan),
-            child: const Icon(Icons.qr_code_scanner_outlined, size: 26),
-          ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-          bottomNavigationBar: DecoratedBox(
-            decoration: BoxDecoration(
-              color: hoomiColors.bgRaised,
-              border: Border(
-                top: BorderSide(color: hoomiColors.hairlineSoft, width: 0.5),
-              ),
-            ),
-            child: NavigationBar(
-              backgroundColor: Colors.transparent,
-              selectedIndex: widget.navigationShell.currentIndex,
-              destinations: _primaryNavigationDestinations(l10n),
-              onDestinationSelected: _goToBranch,
-            ),
+          bottomNavigationBar: _NotchedBottomBar(
+            selectedIndex: widget.navigationShell.currentIndex,
+            onBranchSelected: _goToBranch,
+            hoomiColors: hoomiColors,
+            l10n: l10n,
           ),
         ),
         LayoutBreakpoint.medium => Scaffold(
@@ -236,19 +218,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   void _navigateFromDrawer(BuildContext context, String route) {
     Navigator.of(context).pop();
     context.go(route);
-  }
-
-  List<NavigationDestination> _primaryNavigationDestinations(
-    AppLocalizations l10n,
-  ) {
-    return primaryDestinations
-        .map(
-          (destination) => NavigationDestination(
-            icon: Icon(destination.icon),
-            label: destination.labelBuilder(l10n),
-          ),
-        )
-        .toList(growable: false);
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(
@@ -464,4 +433,186 @@ class _OpenSearchIntent extends Intent {
 
 class _ShowShortcutsIntent extends Intent {
   const _ShowShortcutsIntent();
+}
+
+class _NotchedBottomBar extends StatelessWidget {
+  const _NotchedBottomBar({
+    required this.selectedIndex,
+    required this.onBranchSelected,
+    required this.hoomiColors,
+    required this.l10n,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onBranchSelected;
+  final HoomiColors hoomiColors;
+  final AppLocalizations l10n;
+
+  static const double _barHeight = 68.0;
+  static const double _buttonSize = 50.0;
+  static const double _archWidth = 80.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return SizedBox(
+      height: _barHeight + bottomPadding,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _NotchedBarPainter(
+                barColor: hoomiColors.bgRaised,
+                borderColor: hoomiColors.hairlineSoft,
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: bottomPadding,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildTab(0, colorScheme),
+                _buildTab(1, colorScheme),
+                _buildArchSpacer(),
+                _buildTab(2, colorScheme),
+                _buildTab(3, colorScheme),
+              ],
+            ),
+          ),
+          Positioned(
+            top: -2,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: GestureDetector(
+                onTap: () => context.go(AppRoutes.scan),
+                child: Container(
+                  width: _buttonSize,
+                  height: _buttonSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [hoomiColors.accent, hoomiColors.accentDeep],
+                    ),
+                    border: Border.all(color: hoomiColors.bg, width: 3),
+                    boxShadow: [
+                      BoxShadow(
+                        color: hoomiColors.accent.withValues(alpha: 0.5),
+                        blurRadius: 18,
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.qr_code_scanner_outlined,
+                    color: hoomiColors.accentInk,
+                    size: 24,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTab(int index, ColorScheme colorScheme) {
+    final dest = primaryDestinations[index];
+    final isSelected = selectedIndex == index;
+    final color = isSelected ? hoomiColors.accent : colorScheme.onSurfaceVariant;
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onBranchSelected(index),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(dest.icon, color: color, size: 24),
+            const SizedBox(height: 2),
+            Text(
+              dest.labelBuilder(l10n),
+              style: TextStyle(fontSize: 11, color: color),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildArchSpacer() {
+    return SizedBox(
+      width: _archWidth,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(
+            'Scan',
+            style: TextStyle(fontSize: 9, color: hoomiColors.accent),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotchedBarPainter extends CustomPainter {
+  const _NotchedBarPainter({
+    required this.barColor,
+    required this.borderColor,
+  });
+
+  final Color barColor;
+  final Color borderColor;
+
+  static const double _archHalfWidth = 40.0;
+  static const double _archDepth = 30.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    const hw = _archHalfWidth;
+    const depth = _archDepth;
+
+    final fillPath = Path()
+      ..moveTo(0, 0)
+      ..lineTo(cx - hw, 0)
+      ..cubicTo(cx - hw + 16, 0, cx - 4, depth, cx, depth)
+      ..cubicTo(cx + 4, depth, cx + hw - 16, 0, cx + hw, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+
+    canvas.drawPath(fillPath, Paint()..color = barColor);
+
+    final borderPath = Path()
+      ..moveTo(0, 0)
+      ..lineTo(cx - hw, 0)
+      ..cubicTo(cx - hw + 16, 0, cx - 4, depth, cx, depth)
+      ..cubicTo(cx + 4, depth, cx + hw - 16, 0, cx + hw, 0)
+      ..lineTo(size.width, 0);
+
+    canvas.drawPath(
+      borderPath,
+      Paint()
+        ..color = borderColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_NotchedBarPainter old) =>
+      old.barColor != barColor || old.borderColor != borderColor;
 }
