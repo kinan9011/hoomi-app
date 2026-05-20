@@ -211,6 +211,8 @@ class ItemsController extends StateNotifier<ItemsState> {
     bool? includeArchived,
     PhotoFilter? photoFilter,
     int? pageSize,
+    bool? negateTags,
+    List<String>? customFieldFilters,
   }) {
     return _applyQuery(
       state.query.copyWith(
@@ -219,6 +221,8 @@ class ItemsController extends StateNotifier<ItemsState> {
         includeArchived: includeArchived ?? state.query.includeArchived,
         photoFilter: photoFilter ?? state.query.photoFilter,
         pageSize: pageSize ?? state.query.pageSize,
+        negateTags: negateTags ?? state.query.negateTags,
+        customFieldFilters: customFieldFilters ?? state.query.customFieldFilters,
         page: 1,
       ),
     );
@@ -395,6 +399,20 @@ class ItemsController extends StateNotifier<ItemsState> {
   Future<int> importItems(File csvFile) => _repository.importItems(csvFile);
 
   Future<Uint8List> exportItems() => _repository.exportItems();
+
+  Future<Uint8List> exportSelected() {
+    final ids = state.selectedItemIds.toList(growable: false);
+    return _repository.exportItems(itemIds: ids);
+  }
+
+  Future<bool> saveAsTemplate(String itemId) async {
+    try {
+      await _repository.saveAsTemplate(itemId);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<ItemSummary?> lookupByAssetId(String assetId) =>
       _repository.getItemByAssetId(assetId);
