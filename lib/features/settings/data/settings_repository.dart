@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../auth/models/auth_models.dart';
-import '../../notifications/models/notification_models.dart';
 import '../models/settings_models.dart';
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
@@ -410,28 +409,6 @@ class SettingsRepository {
   Future<void> wipeInventory() async {
     await _guard(
       () => _dio.delete<void>('/api/v1/items', data: {'confirm': 'DELETE'}),
-    );
-  }
-
-  // ─── Notification Preferences ───────────────────────────────────────────────
-
-  /// Fetches notification preferences from GET /api/v1/notifications/preferences.
-  Future<NotificationPreferences> fetchNotificationPreferences() async {
-    final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/notifications/preferences'),
-    );
-    return NotificationPreferences.fromJson(r.data ?? {});
-  }
-
-  /// Updates notification preferences via PUT /api/v1/notifications/preferences.
-  Future<void> updateNotificationPreferences(
-    NotificationPreferences prefs,
-  ) async {
-    await _guard(
-      () => _dio.put<void>(
-        '/api/v1/notifications/preferences',
-        data: prefs.toJson(),
-      ),
     );
   }
 
