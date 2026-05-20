@@ -674,12 +674,6 @@ abstract class AppLocalizations {
   /// **'Email Address'**
   String get emailAddressLabel;
 
-  /// No description provided for @emailReadOnlyCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Email address cannot be changed here.'**
-  String get emailReadOnlyCaption;
-
   /// No description provided for @editProfileError.
   ///
   /// In en, this message translates to:
@@ -7201,6 +7195,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open print dialog. Try again.'**
   String get qrPrintError;
+
+  /// No description provided for @foodModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get foodModule;
+
+  /// No description provided for @foodModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your food inventory, expiry dates, and consumption'**
+  String get foodModuleDescription;
+
+  /// No description provided for @foodItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Items'**
+  String get foodItemsTitle;
+
+  /// No description provided for @foodCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Categories'**
+  String get foodCategoriesTitle;
+
+  /// No description provided for @foodBatchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batches'**
+  String get foodBatchesTitle;
+
+  /// No description provided for @foodAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Food Item'**
+  String get foodAddItem;
+
+  /// No description provided for @foodAddBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Batch'**
+  String get foodAddBatch;
+
+  /// No description provided for @foodConsumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume'**
+  String get foodConsumeAction;
+
+  /// No description provided for @foodExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get foodExpiryLabel;
+
+  /// No description provided for @foodLowStockWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get foodLowStockWarning;
+
+  /// No description provided for @foodExpiredWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get foodExpiredWarning;
+
+  /// No description provided for @foodExpiringWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get foodExpiringWarning;
+
+  /// No description provided for @suppliesModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get suppliesModule;
+
+  /// No description provided for @suppliesModuleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage non-food consumables and household supplies'**
+  String get suppliesModuleDescription;
+
+  /// No description provided for @suppliesItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies Items'**
+  String get suppliesItemsTitle;
+
+  /// No description provided for @suppliesCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies Categories'**
+  String get suppliesCategoriesTitle;
+
+  /// No description provided for @suppliesAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplies Item'**
+  String get suppliesAddItem;
+
+  /// No description provided for @suppliesRestockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restock'**
+  String get suppliesRestockAction;
+
+  /// No description provided for @shoppingListsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping Lists'**
+  String get shoppingListsTitle;
+
+  /// No description provided for @shoppingListNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New List'**
+  String get shoppingListNew;
+
+  /// No description provided for @shoppingListComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Shopping'**
+  String get shoppingListComplete;
+
+  /// No description provided for @shoppingListItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List Items'**
+  String get shoppingListItemsTitle;
+
+  /// No description provided for @shoppingAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get shoppingAddItem;
+
+  /// No description provided for @shoppingStoresTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores'**
+  String get shoppingStoresTitle;
+
+  /// No description provided for @shoppingStoreNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Store'**
+  String get shoppingStoreNew;
+
+  /// No description provided for @shoppingTemplatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List Templates'**
+  String get shoppingTemplatesTitle;
+
+  /// No description provided for @shoppingAnalyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping Analytics'**
+  String get shoppingAnalyticsTitle;
+
+  /// No description provided for @shoppingBudgetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get shoppingBudgetLabel;
+
+  /// No description provided for @shoppingTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping Trip'**
+  String get shoppingTripTitle;
+
+  /// No description provided for @recipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesTitle;
+
+  /// No description provided for @recipesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Recipe'**
+  String get recipesNew;
+
+  /// No description provided for @recipesCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe Categories'**
+  String get recipesCategoriesTitle;
+
+  /// No description provided for @recipesTagsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe Tags'**
+  String get recipesTagsTitle;
+
+  /// No description provided for @recipeIngredientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get recipeIngredientsTitle;
+
+  /// No description provided for @recipeStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get recipeStepsTitle;
+
+  /// No description provided for @recipePhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get recipePhotosTitle;
+
+  /// No description provided for @recipeFavoriteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get recipeFavoriteAction;
+
+  /// No description provided for @recipeReadinessReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to cook'**
+  String get recipeReadinessReady;
+
+  /// No description provided for @recipeReadinessPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially ready'**
+  String get recipeReadinessPartial;
+
+  /// No description provided for @recipeReadinessMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients missing'**
+  String get recipeReadinessMissing;
+
+  /// No description provided for @recipeReadinessNeedsLinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs linking'**
+  String get recipeReadinessNeedsLinking;
+
+  /// No description provided for @recipeAddToShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Shopping List'**
+  String get recipeAddToShoppingList;
+
+  /// No description provided for @mealPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Plan'**
+  String get mealPlanTitle;
+
+  /// No description provided for @mealSlotBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get mealSlotBreakfast;
+
+  /// No description provided for @mealSlotLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get mealSlotLunch;
+
+  /// No description provided for @mealSlotDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get mealSlotDinner;
+
+  /// No description provided for @mealSlotSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack'**
+  String get mealSlotSnack;
 }
 
 class _AppLocalizationsDelegate

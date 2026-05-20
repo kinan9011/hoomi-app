@@ -310,9 +310,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailAddressLabel => 'البريد الإلكتروني';
 
   @override
-  String get emailReadOnlyCaption => 'لا يمكن تغيير البريد الإلكتروني من هنا.';
-
-  @override
   String get editProfileError =>
       'تعذّر على هومي تحديث ملفك الشخصي. تحقق من الاتصال وحاول مرة أخرى.';
 
@@ -3841,4 +3838,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qrPrintError => 'Could not open print dialog. Try again.';
+
+  @override
+  String get foodModule => 'الطعام';
+
+  @override
+  String get foodModuleDescription =>
+      'تتبع مخزون الطعام وتواريخ الانتهاء والاستهلاك';
+
+  @override
+  String get foodItemsTitle => 'عناصر الطعام';
+
+  @override
+  String get foodCategoriesTitle => 'فئات الطعام';
+
+  @override
+  String get foodBatchesTitle => 'الدفعات';
+
+  @override
+  String get foodAddItem => 'إضافة عنصر طعام';
+
+  @override
+  String get foodAddBatch => 'إضافة دفعة';
+
+  @override
+  String get foodConsumeAction => 'استهلاك';
+
+  @override
+  String get foodExpiryLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get foodLowStockWarning => 'مخزون منخفض';
+
+  @override
+  String get foodExpiredWarning => 'منتهي الصلاحية';
+
+  @override
+  String get foodExpiringWarning => 'ينتهي قريباً';
+
+  @override
+  String get suppliesModule => 'المستلزمات';
+
+  @override
+  String get suppliesModuleDescription =>
+      'إدارة المستهلكات غير الغذائية ومستلزمات المنزل';
+
+  @override
+  String get suppliesItemsTitle => 'عناصر المستلزمات';
+
+  @override
+  String get suppliesCategoriesTitle => 'فئات المستلزمات';
+
+  @override
+  String get suppliesAddItem => 'إضافة عنصر مستلزمات';
+
+  @override
+  String get suppliesRestockAction => 'إعادة التخزين';
+
+  @override
+  String get shoppingListsTitle => 'قوائم التسوق';
+
+  @override
+  String get shoppingListNew => 'قائمة جديدة';
+
+  @override
+  String get shoppingListComplete => 'إتمام التسوق';
+
+  @override
+  String get shoppingListItemsTitle => 'عناصر القائمة';
+
+  @override
+  String get shoppingAddItem => 'إضافة عنصر';
+
+  @override
+  String get shoppingStoresTitle => 'المتاجر';
+
+  @override
+  String get shoppingStoreNew => 'متجر جديد';
+
+  @override
+  String get shoppingTemplatesTitle => 'قوالب القوائم';
+
+  @override
+  String get shoppingAnalyticsTitle => 'تحليلات التسوق';
+
+  @override
+  String get shoppingBudgetLabel => 'الميزانية';
+
+  @override
+  String get shoppingTripTitle => 'رحلة التسوق';
+
+  @override
+  String get recipesTitle => 'الوصفات';
+
+  @override
+  String get recipesNew => 'وصفة جديدة';
+
+  @override
+  String get recipesCategoriesTitle => 'فئات الوصفات';
+
+  @override
+  String get recipesTagsTitle => 'وسوم الوصفات';
+
+  @override
+  String get recipeIngredientsTitle => 'المكونات';
+
+  @override
+  String get recipeStepsTitle => 'الخطوات';
+
+  @override
+  String get recipePhotosTitle => 'الصور';
+
+  @override
+  String get recipeFavoriteAction => 'المفضلة';
+
+  @override
+  String get recipeReadinessReady => 'جاهز للطهي';
+
+  @override
+  String get recipeReadinessPartial => 'جاهز جزئياً';
+
+  @override
+  String get recipeReadinessMissing => 'مكونات مفقودة';
+
+  @override
+  String get recipeReadinessNeedsLinking => 'يحتاج ربطاً';
+
+  @override
+  String get recipeAddToShoppingList => 'إضافة إلى قائمة التسوق';
+
+  @override
+  String get mealPlanTitle => 'خطة الوجبات';
+
+  @override
+  String get mealSlotBreakfast => 'الإفطار';
+
+  @override
+  String get mealSlotLunch => 'الغداء';
+
+  @override
+  String get mealSlotDinner => 'العشاء';
+
+  @override
+  String get mealSlotSnack => 'وجبة خفيفة';
 }

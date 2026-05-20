@@ -311,9 +311,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailAddressLabel => 'Email Address';
 
   @override
-  String get emailReadOnlyCaption => 'Email address cannot be changed here.';
-
-  @override
   String get editProfileError =>
       'Hoomi could not update your profile. Check the connection and try again.';
 
@@ -3843,4 +3840,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qrPrintError => 'Could not open print dialog. Try again.';
+
+  @override
+  String get foodModule => 'Food';
+
+  @override
+  String get foodModuleDescription =>
+      'Track your food inventory, expiry dates, and consumption';
+
+  @override
+  String get foodItemsTitle => 'Food Items';
+
+  @override
+  String get foodCategoriesTitle => 'Food Categories';
+
+  @override
+  String get foodBatchesTitle => 'Batches';
+
+  @override
+  String get foodAddItem => 'Add Food Item';
+
+  @override
+  String get foodAddBatch => 'Add Batch';
+
+  @override
+  String get foodConsumeAction => 'Consume';
+
+  @override
+  String get foodExpiryLabel => 'Expiry date';
+
+  @override
+  String get foodLowStockWarning => 'Low stock';
+
+  @override
+  String get foodExpiredWarning => 'Expired';
+
+  @override
+  String get foodExpiringWarning => 'Expiring soon';
+
+  @override
+  String get suppliesModule => 'Supplies';
+
+  @override
+  String get suppliesModuleDescription =>
+      'Manage non-food consumables and household supplies';
+
+  @override
+  String get suppliesItemsTitle => 'Supplies Items';
+
+  @override
+  String get suppliesCategoriesTitle => 'Supplies Categories';
+
+  @override
+  String get suppliesAddItem => 'Add Supplies Item';
+
+  @override
+  String get suppliesRestockAction => 'Restock';
+
+  @override
+  String get shoppingListsTitle => 'Shopping Lists';
+
+  @override
+  String get shoppingListNew => 'New List';
+
+  @override
+  String get shoppingListComplete => 'Complete Shopping';
+
+  @override
+  String get shoppingListItemsTitle => 'List Items';
+
+  @override
+  String get shoppingAddItem => 'Add Item';
+
+  @override
+  String get shoppingStoresTitle => 'Stores';
+
+  @override
+  String get shoppingStoreNew => 'New Store';
+
+  @override
+  String get shoppingTemplatesTitle => 'List Templates';
+
+  @override
+  String get shoppingAnalyticsTitle => 'Shopping Analytics';
+
+  @override
+  String get shoppingBudgetLabel => 'Budget';
+
+  @override
+  String get shoppingTripTitle => 'Shopping Trip';
+
+  @override
+  String get recipesTitle => 'Recipes';
+
+  @override
+  String get recipesNew => 'New Recipe';
+
+  @override
+  String get recipesCategoriesTitle => 'Recipe Categories';
+
+  @override
+  String get recipesTagsTitle => 'Recipe Tags';
+
+  @override
+  String get recipeIngredientsTitle => 'Ingredients';
+
+  @override
+  String get recipeStepsTitle => 'Steps';
+
+  @override
+  String get recipePhotosTitle => 'Photos';
+
+  @override
+  String get recipeFavoriteAction => 'Favourite';
+
+  @override
+  String get recipeReadinessReady => 'Ready to cook';
+
+  @override
+  String get recipeReadinessPartial => 'Partially ready';
+
+  @override
+  String get recipeReadinessMissing => 'Ingredients missing';
+
+  @override
+  String get recipeReadinessNeedsLinking => 'Needs linking';
+
+  @override
+  String get recipeAddToShoppingList => 'Add to Shopping List';
+
+  @override
+  String get mealPlanTitle => 'Meal Plan';
+
+  @override
+  String get mealSlotBreakfast => 'Breakfast';
+
+  @override
+  String get mealSlotLunch => 'Lunch';
+
+  @override
+  String get mealSlotDinner => 'Dinner';
+
+  @override
+  String get mealSlotSnack => 'Snack';
 }
