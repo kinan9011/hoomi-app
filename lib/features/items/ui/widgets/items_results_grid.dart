@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/breakpoints.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/items_controller.dart';
 import '../../models/item_models.dart';
+import 'duplicate_item_dialog.dart';
 import 'item_card.dart';
 
-class ItemsResultsGrid extends StatelessWidget {
+class ItemsResultsGrid extends ConsumerWidget {
   const ItemsResultsGrid({
     super.key,
     required this.items,
@@ -24,7 +28,7 @@ class ItemsResultsGrid extends StatelessWidget {
   final ValueChanged<String> onOpenItem;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final breakpoint = constraints.breakpoint;
@@ -33,15 +37,7 @@ class ItemsResultsGrid extends StatelessWidget {
             children: [
               for (var i = 0; i < items.length; i++) ...[
                 if (i > 0) const SizedBox(height: HoomiSpacing.md),
-                ItemCard(
-                  item: items[i],
-                  isSelected: selectedItemIds.contains(items[i].id),
-                  isSelectionMode: isSelectionMode,
-                  onLongPress: () => onLongPressItem(items[i].id),
-                  onTap: isSelectionMode
-                      ? () => onTapSelectedItem(items[i].id)
-                      : () => onOpenItem(items[i].id),
-                ),
+                _buildCard(context, ref, items[i]),
               ],
             ],
           );
@@ -57,18 +53,54 @@ class ItemsResultsGrid extends StatelessWidget {
             crossAxisSpacing: HoomiSpacing.md,
             childAspectRatio: 1.08,
           ),
-          itemBuilder: (context, index) {
-            final item = items[index];
-            return ItemCard(
-              item: item,
-              isSelected: selectedItemIds.contains(item.id),
-              isSelectionMode: isSelectionMode,
-              onLongPress: () => onLongPressItem(item.id),
-              onTap: isSelectionMode
-                  ? () => onTapSelectedItem(item.id)
-                  : () => onOpenItem(item.id),
-            );
-          },
+          itemBuilder: (context, index) => _buildCard(context, ref, items[index]),
+        );
+      },
+    );
+  }
+
+  Widget _buildCard(BuildContext context, WidgetRef ref, ItemSummary item) {
+    return ItemCard(
+      item: item,
+      isSelected: selectedItemIds.contains(item.id),
+      isSelectionMode: isSelectionMode,
+      onLongPress: () => onLongPressItem(item.id),
+      onTap: isSelectionMode
+          ? () => onTapSelectedItem(item.id)
+          : () => onOpenItem(item.id),
+      onSaveAsTemplate: () async {
+        final controller = ref.read(itemsControllerProvider.notifier);
+        final success = await controller.saveAsTemplate(item.id);
+        if (context.mounted) {
+          final l10n = AppLocalizations.of(context)!;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
+              ),
+            ),
+          );
+        }
+      },
+      onDuplicate: () {
+        final controller = ref.read(itemsControllerProvider.notifier);
+        showDialog<void>(
+          context: context,
+          builder: (_) => DuplicateItemDialog(
+            itemId: item.id,
+            onSuccess: () {
+              controller.refresh();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      AppLocalizations.of(context)!.duplicateItemConfirm,
+                    ),
+                  ),
+                );
+              }
+            },
+          ),
         );
       },
     );
