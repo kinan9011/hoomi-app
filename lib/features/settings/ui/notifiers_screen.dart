@@ -103,26 +103,48 @@ class NotifiersScreen extends ConsumerWidget {
   }) {
     final l10n = AppLocalizations.of(context)!;
 
-    // Detect existing type from URL scheme.
-    final existingIsTelegram = existing?.url.startsWith('telegram://') ?? false;
+    // Infer type from existing URL.
+    final existingType =
+        existing != null ? _inferType(existing.url) : NotifierType.generic;
 
-    // Parse existing Telegram URL: telegram://TOKEN@telegram/?chats=CHAT_ID
+    // Seed controllers based on inferred type.
     String existingToken = '';
     String existingChatId = '';
-    if (existingIsTelegram && existing != null) {
-      final uri = Uri.tryParse(existing.url);
-      existingToken = uri?.userInfo ?? '';
-      existingChatId = uri?.queryParameters['chats'] ?? '';
+    String existingChannel = '';
+    String existingHost = '';
+    String existingUrl = '';
+
+    if (existing != null) {
+      switch (existingType) {
+        case NotifierType.telegram:
+          // telegram://TOKEN@telegram/?chats=CHAT_ID
+          final uri = Uri.tryParse(existing.url);
+          existingToken = uri?.userInfo ?? '';
+          existingChatId = uri?.queryParameters['chats'] ?? '';
+        case NotifierType.discord:
+          // discord://TOKEN@CHANNEL_ID
+          final uri = Uri.tryParse(existing.url);
+          existingToken = uri?.userInfo ?? '';
+          existingChannel = uri?.host ?? '';
+        case NotifierType.gotify:
+          // gotify://TOKEN@HOST
+          final uri = Uri.tryParse(existing.url);
+          existingToken = uri?.userInfo ?? '';
+          existingHost = uri?.host ?? '';
+        case NotifierType.generic:
+        case NotifierType.slack:
+          existingUrl = existing.url;
+      }
     }
 
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
-    final urlCtrl = TextEditingController(
-      text: existingIsTelegram ? '' : (existing?.url ?? ''),
-    );
+    final urlCtrl = TextEditingController(text: existingUrl);
     final tokenCtrl = TextEditingController(text: existingToken);
     final chatIdCtrl = TextEditingController(text: existingChatId);
+    final channelCtrl = TextEditingController(text: existingChannel);
+    final hostCtrl = TextEditingController(text: existingHost);
     bool isActive = existing?.isActive ?? true;
-    bool isTelegram = existingIsTelegram;
+    var selectedType = existingType;
 
     showDialog<void>(
       context: context,
@@ -132,23 +154,43 @@ class NotifiersScreen extends ConsumerWidget {
           urlCtrl.addListener(() => setStateLocal(() {}));
           tokenCtrl.addListener(() => setStateLocal(() {}));
           chatIdCtrl.addListener(() => setStateLocal(() {}));
+          channelCtrl.addListener(() => setStateLocal(() {}));
+          hostCtrl.addListener(() => setStateLocal(() {}));
 
-          final isEmpty = nameCtrl.text.trim().isEmpty ||
-              (isTelegram
-                  ? tokenCtrl.text.trim().isEmpty || chatIdCtrl.text.trim().isEmpty
-                  : urlCtrl.text.trim().isEmpty);
+          bool isEmpty() {
+            if (nameCtrl.text.trim().isEmpty) return true;
+            return switch (selectedType) {
+              NotifierType.generic => urlCtrl.text.trim().isEmpty,
+              NotifierType.discord =>
+                tokenCtrl.text.trim().isEmpty ||
+                    channelCtrl.text.trim().isEmpty,
+              NotifierType.slack => urlCtrl.text.trim().isEmpty,
+              NotifierType.telegram =>
+                tokenCtrl.text.trim().isEmpty ||
+                    chatIdCtrl.text.trim().isEmpty,
+              NotifierType.gotify =>
+                hostCtrl.text.trim().isEmpty ||
+                    tokenCtrl.text.trim().isEmpty,
+            };
+          }
 
           String buildUrl() {
-            if (isTelegram) {
-              final token = tokenCtrl.text.trim();
-              final chatId = chatIdCtrl.text.trim();
-              return 'telegram://$token@telegram/?chats=$chatId';
-            }
-            return urlCtrl.text.trim();
+            return switch (selectedType) {
+              NotifierType.generic => urlCtrl.text.trim(),
+              NotifierType.discord =>
+                'discord://${tokenCtrl.text.trim()}@${channelCtrl.text.trim()}',
+              NotifierType.slack => urlCtrl.text.trim(),
+              NotifierType.telegram =>
+                'telegram://${tokenCtrl.text.trim()}@telegram/?chats=${chatIdCtrl.text.trim()}',
+              NotifierType.gotify =>
+                'gotify://${tokenCtrl.text.trim()}@${hostCtrl.text.trim()}',
+            };
           }
 
           return AlertDialog(
-            title: Text(existing == null ? l10n.notifierCreateTitle : l10n.notifierEditTitle),
+            title: Text(existing == null
+                ? l10n.notifierCreateTitle
+                : l10n.notifierEditTitle),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -159,41 +201,87 @@ class NotifiersScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
                   // Type selector
-                  Row(
-                    children: [
-                      Expanded(
-                        child: SegmentedButton<bool>(
-                          segments: const [
-                            ButtonSegment(
-                              value: false,
-                              label: Text('Webhook'),
-                              icon: Icon(Icons.webhook_outlined),
-                            ),
-                            ButtonSegment(
-                              value: true,
-                              label: Text('Telegram'),
-                              icon: Icon(Icons.telegram),
-                            ),
-                          ],
-                          selected: {isTelegram},
-                          onSelectionChanged: (s) =>
-                              setStateLocal(() => isTelegram = s.first),
+                  DropdownButtonFormField<NotifierType>(
+                    initialValue: selectedType,
+                    decoration: const InputDecoration(labelText: 'Type'),
+                    items: const [
+                      DropdownMenuItem(
+                        value: NotifierType.generic,
+                        child: _TypeLabel(Icons.webhook_outlined, 'Generic'),
+                      ),
+                      DropdownMenuItem(
+                        value: NotifierType.discord,
+                        child: _TypeLabel(Icons.forum_outlined, 'Discord'),
+                      ),
+                      DropdownMenuItem(
+                        value: NotifierType.slack,
+                        child: _TypeLabel(Icons.tag_outlined, 'Slack'),
+                      ),
+                      DropdownMenuItem(
+                        value: NotifierType.telegram,
+                        child: _TypeLabel(Icons.telegram, 'Telegram'),
+                      ),
+                      DropdownMenuItem(
+                        value: NotifierType.gotify,
+                        child: _TypeLabel(
+                          Icons.notifications_active_outlined,
+                          'Gotify',
                         ),
                       ),
                     ],
+                    onChanged: (t) {
+                      if (t == null) return;
+                      setStateLocal(() {
+                        selectedType = t;
+                        // Clear type-specific fields on type switch.
+                        urlCtrl.clear();
+                        tokenCtrl.clear();
+                        chatIdCtrl.clear();
+                        channelCtrl.clear();
+                        hostCtrl.clear();
+                      });
+                    },
                   ),
                   const SizedBox(height: HoomiSpacing.sm),
-                  if (!isTelegram)
+                  // Per-type fields
+                  if (selectedType == NotifierType.generic) ...[
                     TextField(
                       controller: urlCtrl,
-                      decoration: InputDecoration(
-                        labelText: l10n.notifierUrl,
-                        helperText: l10n.notifierUrlHint,
+                      decoration: const InputDecoration(
+                        labelText: 'Shoutrrr URL',
+                        helperText:
+                            'Format: generic://https://your-endpoint?template=...',
                         helperMaxLines: 2,
                       ),
                       keyboardType: TextInputType.url,
-                    )
-                  else ...[
+                    ),
+                  ] else if (selectedType == NotifierType.discord) ...[
+                    TextField(
+                      controller: tokenCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Webhook Token',
+                        helperText: 'From Discord webhook URL',
+                      ),
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextField(
+                      controller: channelCtrl,
+                      decoration:
+                          const InputDecoration(labelText: 'Channel ID'),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ] else if (selectedType == NotifierType.slack) ...[
+                    TextField(
+                      controller: urlCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Slack Webhook URL',
+                        helperText:
+                            'Paste the full https://hooks.slack.com/... URL',
+                        helperMaxLines: 2,
+                      ),
+                      keyboardType: TextInputType.url,
+                    ),
+                  ] else if (selectedType == NotifierType.telegram) ...[
                     TextField(
                       controller: tokenCtrl,
                       decoration: const InputDecoration(
@@ -209,6 +297,21 @@ class NotifiersScreen extends ConsumerWidget {
                         helperText: 'User, group, or @channel',
                       ),
                       keyboardType: TextInputType.number,
+                    ),
+                  ] else if (selectedType == NotifierType.gotify) ...[
+                    TextField(
+                      controller: hostCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Host',
+                        helperText: 'e.g. gotify.example.com',
+                      ),
+                      keyboardType: TextInputType.url,
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextField(
+                      controller: tokenCtrl,
+                      decoration:
+                          const InputDecoration(labelText: 'App Token'),
                     ),
                   ],
                   const SizedBox(height: HoomiSpacing.sm),
@@ -235,7 +338,7 @@ class NotifiersScreen extends ConsumerWidget {
                   final isSubmitting =
                       ref.watch(notifiersControllerProvider).isSubmitting;
                   return FilledButton(
-                    onPressed: isSubmitting || isEmpty
+                    onPressed: isSubmitting || isEmpty()
                         ? null
                         : () async {
                             final url = buildUrl();
@@ -269,7 +372,9 @@ class NotifiersScreen extends ConsumerWidget {
                             ),
                           )
                         : Text(
-                            existing == null ? l10n.notifierCreate : l10n.notifierSave,
+                            existing == null
+                                ? l10n.notifierCreate
+                                : l10n.notifierSave,
                           ),
                   );
                 },
@@ -283,6 +388,35 @@ class NotifiersScreen extends ConsumerWidget {
       urlCtrl.dispose();
       tokenCtrl.dispose();
       chatIdCtrl.dispose();
+      channelCtrl.dispose();
+      hostCtrl.dispose();
     });
+  }
+}
+
+/// Infer [NotifierType] from a shoutrrr URL scheme prefix.
+NotifierType _inferType(String url) {
+  if (url.startsWith('telegram://')) return NotifierType.telegram;
+  if (url.startsWith('discord://')) return NotifierType.discord;
+  if (url.startsWith('slack://')) return NotifierType.slack;
+  if (url.startsWith('gotify://')) return NotifierType.gotify;
+  return NotifierType.generic;
+}
+
+/// Small icon + label row used inside [DropdownMenuItem] for type selection.
+class _TypeLabel extends StatelessWidget {
+  const _TypeLabel(this.icon, this.label);
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 16),
+        const SizedBox(width: 4),
+        Text(label),
+      ],
+    );
   }
 }

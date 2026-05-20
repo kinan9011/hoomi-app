@@ -26,16 +26,11 @@ class NotifierListTile extends ConsumerWidget {
     final isTesting = state.testingId == notifier.id;
     final isDeleting = state.deletingId == notifier.id;
 
-    final isTelegram = notifier.url.startsWith('telegram://');
-    final urlPreview = isTelegram
-        ? 'Telegram Bot'
-        : (notifier.url.length > 30
-            ? '${notifier.url.substring(0, 30)}...'
-            : notifier.url);
+    final urlPreview = _labelForUrl(notifier.url);
 
     return ListTile(
       leading: Icon(
-        isTelegram ? Icons.telegram : Icons.webhook_outlined,
+        _iconForUrl(notifier.url),
         color: colorScheme.secondary,
       ),
       title: Text(notifier.name, style: theme.textTheme.bodyMedium),
@@ -128,4 +123,22 @@ class NotifierListTile extends ConsumerWidget {
       );
     }
   }
+}
+
+/// Icon lookup from URL scheme prefix.
+IconData _iconForUrl(String url) {
+  if (url.startsWith('telegram://')) return Icons.telegram;
+  if (url.startsWith('discord://')) return Icons.forum_outlined;
+  if (url.startsWith('slack://')) return Icons.tag_outlined;
+  if (url.startsWith('gotify://')) return Icons.notifications_active_outlined;
+  return Icons.webhook_outlined; // generic
+}
+
+/// Display label from URL scheme prefix.
+String _labelForUrl(String url) {
+  if (url.startsWith('telegram://')) return 'Telegram Bot';
+  if (url.startsWith('discord://')) return 'Discord';
+  if (url.startsWith('slack://')) return 'Slack';
+  if (url.startsWith('gotify://')) return 'Gotify';
+  return url.length > 40 ? '${url.substring(0, 40)}...' : url;
 }
