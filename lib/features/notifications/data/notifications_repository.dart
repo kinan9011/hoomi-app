@@ -47,28 +47,67 @@ class NotificationsRepository {
   /// Marks all notifications as read.
   Future<void> markAllRead() async {
     await _guard(
-      () => _dio.put<void>('/api/v1/notifications/read-all', data: {}),
+      () => _dio.post<void>('/api/v1/notifications/mark-all-read', data: {}),
     );
   }
 
-  /// Fetches notification preferences for the current user.
-  Future<NotificationPreferences> fetchNotificationPreferences() async {
+  /// Fetches the list of per-topic notification preferences.
+  /// GET /api/v1/notifications/preferences → JSON array of NotificationPreference.
+  Future<List<NotificationPreference>> fetchPreferencesList() async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        '/api/v1/notifications/preferences',
-      ),
+      () => _dio.get<dynamic>('/api/v1/notifications/preferences'),
     );
-    return NotificationPreferences.fromJson(response.data ?? const {});
+    return (response.data as List)
+        .map((e) => NotificationPreference.fromJson(e as Map<String, dynamic>))
+        .toList();
   }
 
-  /// Updates notification preferences for the current user.
-  Future<void> updateNotificationPreferences(
-    NotificationPreferences prefs,
-  ) async {
+  /// Updates the list of per-topic notification preferences.
+  /// PUT /api/v1/notifications/preferences with body {"preferences": [...]}.
+  Future<void> updatePreferencesList(List<NotificationPreference> prefs) async {
     await _guard(
       () => _dio.put<void>(
         '/api/v1/notifications/preferences',
-        data: prefs.toJson(),
+        data: {
+          'preferences': prefs
+              .map((p) => {
+                    'eventTopic': p.eventTopic,
+                    'enabled': p.enabled,
+                    'externalEnabled': p.externalEnabled,
+                    'inAppEnabled': p.inAppEnabled,
+                  })
+              .toList(),
+        },
+      ),
+    );
+  }
+
+  /// Fetches the list of per-notifier notification triggers.
+  /// GET /api/v1/notifications/triggers → JSON array of NotificationTrigger.
+  Future<List<NotificationTrigger>> fetchTriggers() async {
+    final response = await _guard(
+      () => _dio.get<dynamic>('/api/v1/notifications/triggers'),
+    );
+    return (response.data as List)
+        .map((e) => NotificationTrigger.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// Updates the list of per-notifier notification triggers.
+  /// PUT /api/v1/notifications/triggers with body {"triggers": [...]}.
+  Future<void> updateTriggers(List<NotificationTrigger> triggers) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/notifications/triggers',
+        data: {
+          'triggers': triggers
+              .map((t) => {
+                    'eventTopic': t.eventTopic,
+                    'notifierId': t.notifierId,
+                    'enabled': t.enabled,
+                  })
+              .toList(),
+        },
       ),
     );
   }
