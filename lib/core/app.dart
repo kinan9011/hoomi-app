@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../features/payments/data/payment_repository.dart';
 import '../features/payments/data/subscription_status_notifier.dart';
 import '../features/payments/models/subscription_models.dart';
+import 'logging/logs.dart';
 import 'routing/app_router.dart';
 import '../features/settings/data/locale_notifier.dart';
 import '../features/settings/data/appearance_notifier.dart';
@@ -52,12 +53,13 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
       });
     } on MissingPluginException {
       // Widget tests and unsupported shells do not register app_links.
-    } catch (_) {
-      // Keep app startup resilient when deep linking is unavailable.
+    } catch (e) {
+      printLog('[App] deep linking init error: $e');
     }
   }
 
   Future<void> _handleDeepLink(Uri uri) async {
+    printLog('[App] deep link: $uri');
     if (!mounted ||
         uri.scheme != 'hoomi' ||
         uri.host != 'subscription' ||

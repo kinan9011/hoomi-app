@@ -4,7 +4,10 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logger/logger.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+
+import '../logging/logs.dart';
 
 import '../api/dio_provider.dart';
 import '../api/server_config_provider.dart';
@@ -76,6 +79,7 @@ class WebSocketService {
       queryParameters: {'access_token': token},
     );
 
+    printLog('[WebSocket] connecting to $wsUri');
     try {
       if (channelFactory != null) {
         _channel = channelFactory!(wsUri, null);
@@ -85,6 +89,7 @@ class WebSocketService {
 
       connectionState.value = WsConnectionState.connected;
       _reconnectAttempts = 0;
+      printLog('[WebSocket] connected');
 
       _streamSubscription = (_channel.stream as Stream<dynamic>).listen(
         _onData,
@@ -92,7 +97,7 @@ class WebSocketService {
         onDone: _onDone,
       );
     } catch (e) {
-      debugPrint('WebSocketService: connection error: $e');
+      printError(e, null, '[WebSocket] connection error');
       _scheduleReconnect();
     }
   }
@@ -104,12 +109,12 @@ class WebSocketService {
       _eventController.add(event);
     } catch (e) {
       // T-31-02-02: Malformed messages caught and skipped (threat mitigation).
-      debugPrint('WebSocketService: failed to parse WS message: $e');
+      printLog('[WebSocket] failed to parse message: $e');
     }
   }
 
   void _onError(Object error) {
-    debugPrint('WebSocketService: stream error: $error');
+    printError(error, null, '[WebSocket] stream error');
     if (!_intentionalDisconnect) {
       _scheduleReconnect();
     }
@@ -134,6 +139,7 @@ class WebSocketService {
     final delaySec =
         min(pow(2, _reconnectAttempts).toInt(), Env.wsMaxBackoffSeconds);
     _reconnectAttempts++;
+    printLog('[WebSocket] reconnect in ${delaySec}s (attempt $_reconnectAttempts)');
 
     _reconnectTimer = Timer(Duration(seconds: delaySec), connect);
   }
@@ -147,8 +153,8 @@ class WebSocketService {
 
     try {
       _channel?.sink?.close();
-    } catch (_) {
-      // Channel may already be closed.
+    } catch (e) {
+      printLog('[WebSocket] channel already closed: $e', null, Level.trace);
     }
     _channel = null;
     _reconnectAttempts = 0;

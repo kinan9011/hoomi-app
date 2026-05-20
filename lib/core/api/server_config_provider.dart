@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../env.dart';
+import '../logging/logs.dart';
 import 'server_url.dart';
 
 abstract class ServerPreferencesStore {
@@ -46,7 +47,8 @@ class InMemoryServerStore implements ServerPreferencesStore {
 ServerPreferencesStore createServerPreferencesStore() {
   try {
     return SharedPreferencesServerStore(SharedPreferencesAsync());
-  } catch (_) {
+  } catch (e) {
+    printLog('[ServerConfig] SharedPreferences unavailable: $e');
     return InMemoryServerStore();
   }
 }
@@ -118,6 +120,7 @@ class ServerConfigController
         ),
       );
     } catch (error, stackTrace) {
+      printError(error, stackTrace, '[ServerConfig] config load failed');
       state = AsyncError(error, stackTrace);
     }
   }
