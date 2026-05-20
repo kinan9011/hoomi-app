@@ -85,7 +85,7 @@
 
 - [ ] **Phase 41: Auth & Public Flows** — Audit and fix all auth form validations, blocked screen, subscribe flow
 - [ ] **Phase 42: Item Detail Completeness** — Move History tab, subitems, attachment grouping, purchase/warranty/insurance/sold sections, QR card, quantity inline edit, duplicate with options, save-as-template, create sub-item, show/hide empty fields
-- [ ] **Phase 43: Items List Completeness** — #assetId search, custom-field filters, negate tags, photo filter, sort options, reset filter, CSV/JSON export, save-as-template/duplicate from list, query syntax tips
+- [x] **Phase 43: Items List Completeness** — #assetId search, custom-field filters, negate tags, photo filter, sort options, reset filter, CSV/JSON export, save-as-template/duplicate from list, query syntax tips
 - [ ] **Phase 44: Locations, Tags & Templates** — Location detail completeness, tag detail completeness, floor plan interactions, template detail screen, create from template, edit template
 - [ ] **Phase 45: Reports, Tools & Shared Links** — Label generator all options, BOM report, insurance report, all data-action tools, public shared item viewer, shares management
 - [ ] **Phase 46: Settings & Account** — Notification log screen, full notifier types, subscription management, profile fields, security (sessions), API keys
@@ -416,7 +416,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 |-------|----------------|--------|-----------|
 | 41. Auth & Public Flows | 0/TBD | Not started | - |
 | 42. Item Detail Completeness | 0/5 | Not started | - |
-| 43. Items List Completeness | 0/4 | Not started | - |
+| 43. Items List Completeness | 4/4 | Complete | 2026-05-20 |
 | 44. Locations, Tags & Templates | 0/TBD | Not started | - |
 | 45. Reports, Tools & Shared Links | 0/TBD | Not started | - |
 | 46. Settings & Account | 0/TBD | Not started | - |
