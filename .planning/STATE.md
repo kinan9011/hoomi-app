@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Complete Web Frontend Parity
 status: in_progress
-last_updated: "2026-05-20T14:00:00.000Z"
-last_activity: 2026-05-20 — Phase 44 planned (5 plans, 3 waves, LOC-01–03 + TMPL-01–03)
+last_updated: "2026-05-20T16:00:00.000Z"
+last_activity: 2026-05-20 — Phase 44 wave 1 complete (plans 44-01/02/03 done — template data layer, tag detail screen, location controller)
 progress:
   total_phases: 16
   completed_phases: 9
   total_plans: 57
-  completed_plans: 48
-  percent: 56
+  completed_plans: 51
+  percent: 58
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 44 (Locations, Tags & Templates) — executing
-Plan: 44-01 through 44-05 (wave 1 ready)
-Status: Phase 44 planned — ready to execute
-Last activity: 2026-05-20 — Phase 44 planned (5 plans, 3 waves, LOC-01–03 + TMPL-01–03)
+Phase: Phase 44 (Locations, Tags & Templates) — executing wave 2
+Plan: 44-04 (wave 2), 44-05 (wave 3) remaining
+Status: Wave 1 complete (44-01/02/03), advancing to wave 2
+Last activity: 2026-05-20 — Phase 44 wave 1 complete (plans 44-01/02/03 done)
 
 ## Milestone v2.0 — COMPLETE
 
