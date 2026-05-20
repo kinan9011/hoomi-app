@@ -11,13 +11,15 @@ class NotificationPreferencesState {
     required this.notifiers,
     required this.triggers,
     required this.isSubmitting,
+    this.saveError,
   });
 
   const NotificationPreferencesState.initial()
     : preferences = const AsyncLoading(),
       notifiers = const [],
       triggers = const {},
-      isSubmitting = false;
+      isSubmitting = false,
+      saveError = null;
 
   /// Per-topic preferences loaded from GET /api/v1/notifications/preferences.
   final AsyncValue<List<NotificationPreference>> preferences;
@@ -30,17 +32,23 @@ class NotificationPreferencesState {
 
   final bool isSubmitting;
 
+  /// Non-null when a save attempt failed; cleared on next save attempt.
+  final String? saveError;
+
   NotificationPreferencesState copyWith({
     AsyncValue<List<NotificationPreference>>? preferences,
     List<GroupNotifier>? notifiers,
     Map<String, Map<String, bool>>? triggers,
     bool? isSubmitting,
+    String? saveError,
+    bool clearSaveError = false,
   }) {
     return NotificationPreferencesState(
       preferences: preferences ?? this.preferences,
       notifiers: notifiers ?? this.notifiers,
       triggers: triggers ?? this.triggers,
       isSubmitting: isSubmitting ?? this.isSubmitting,
+      saveError: clearSaveError ? null : (saveError ?? this.saveError),
     );
   }
 }
@@ -126,7 +134,7 @@ class NotificationPreferencesController
 
   Future<void> save() async {
     if (state.isSubmitting) return;
-    state = state.copyWith(isSubmitting: true);
+    state = state.copyWith(isSubmitting: true, clearSaveError: true);
     try {
       // Build trigger list from the map
       final triggerList = <NotificationTrigger>[];
@@ -147,9 +155,8 @@ class NotificationPreferencesController
       ]);
       state = state.copyWith(isSubmitting: false);
     } catch (e) {
-      // Preserve existing preferences data; only clear isSubmitting
-      state = state.copyWith(isSubmitting: false);
-      rethrow;
+      // Store error in state so the UI can surface it via ref.listen.
+      state = state.copyWith(isSubmitting: false, saveError: e.toString());
     }
   }
 }

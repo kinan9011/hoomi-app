@@ -110,7 +110,32 @@ class AdminSupportLinksController
     state = state.copyWith(supportLinks: updated);
   }
 
+  /// Returns true only for URLs with an http or https scheme and a non-empty
+  /// host. Rejects javascript:, file://, data:, and bare paths.
+  bool _isValidSupportUrl(String url) {
+    final uri = Uri.tryParse(url);
+    return uri != null &&
+        (uri.scheme == 'https' || uri.scheme == 'http') &&
+        uri.host.isNotEmpty;
+  }
+
   Future<void> save() async {
+    // Validate URLs before saving to prevent javascript:/file:// injection.
+    final invalidLinks = state.supportLinks.where(
+      (l) =>
+          l.label.trim().isNotEmpty &&
+          l.url.trim().isNotEmpty &&
+          !_isValidSupportUrl(l.url.trim()),
+    );
+    if (invalidLinks.isNotEmpty) {
+      state = state.copyWith(
+        sectionError:
+            'Invalid URL(s): URLs must start with https:// or http://. '
+            'Rejected: ${invalidLinks.map((l) => l.url).join(', ')}',
+      );
+      return;
+    }
+
     state = state.copyWith(isSaving: true, clearSectionError: true);
     try {
       final helpLinks = HelpLinks(
@@ -120,7 +145,10 @@ class AdminSupportLinksController
       );
       final filteredLinks = state.supportLinks
           .where(
-            (l) => l.label.trim().isNotEmpty && l.url.trim().isNotEmpty,
+            (l) =>
+                l.label.trim().isNotEmpty &&
+                l.url.trim().isNotEmpty &&
+                _isValidSupportUrl(l.url.trim()),
           )
           .toList();
       await Future.wait([

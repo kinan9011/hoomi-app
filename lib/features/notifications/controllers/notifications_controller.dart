@@ -135,11 +135,16 @@ class NotificationsController extends StateNotifier<NotificationsState> {
   }
 
   Future<void> markAllRead() async {
-    try {
-      await _repository.markAllRead();
-      await fetchUnreadCount();
-    } catch (e) {
-      rethrow;
+    await _repository.markAllRead();
+    await fetchUnreadCount();
+    // Update in-memory list so tiles reflect read state immediately.
+    final current = state.notifications.value;
+    if (current != null) {
+      state = state.copyWith(
+        notifications: AsyncData(
+          current.map((n) => n.copyWith(isRead: true)).toList(),
+        ),
+      );
     }
   }
 

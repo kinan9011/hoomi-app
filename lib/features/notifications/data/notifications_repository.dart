@@ -57,7 +57,11 @@ class NotificationsRepository {
     final response = await _guard(
       () => _dio.get<dynamic>('/api/v1/notifications/preferences'),
     );
-    return (response.data as List)
+    final data = response.data;
+    final items = data is List
+        ? data
+        : (data is Map<String, dynamic> ? data['items'] as List? : null) ?? [];
+    return items
         .map((e) => NotificationPreference.fromJson(e as Map<String, dynamic>))
         .toList();
   }
@@ -88,7 +92,11 @@ class NotificationsRepository {
     final response = await _guard(
       () => _dio.get<dynamic>('/api/v1/notifications/triggers'),
     );
-    return (response.data as List)
+    final data = response.data;
+    final items = data is List
+        ? data
+        : (data is Map<String, dynamic> ? data['items'] as List? : null) ?? [];
+    return items
         .map((e) => NotificationTrigger.fromJson(e as Map<String, dynamic>))
         .toList();
   }

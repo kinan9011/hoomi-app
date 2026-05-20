@@ -25,6 +25,18 @@ class NotificationPreferencesScreen extends ConsumerWidget {
     final controller =
         ref.read(notificationPreferencesControllerProvider.notifier);
 
+    // Show a snackbar whenever a save error is stored in state.
+    ref.listen<NotificationPreferencesState>(
+      notificationPreferencesControllerProvider,
+      (prev, next) {
+        if (next.saveError != null && next.saveError != prev?.saveError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(next.saveError!)),
+          );
+        }
+      },
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.notifPreferencesTitle)),
       body: state.preferences.when(
