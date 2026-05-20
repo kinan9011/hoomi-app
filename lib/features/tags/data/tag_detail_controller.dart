@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../items/data/items_repository.dart';
@@ -132,6 +133,20 @@ class TagDetailController extends StateNotifier<TagDetailState> {
         state = state.copyWith(isLoadingMore: false, error: error);
       }
     }
+  }
+
+  Future<void> deleteTag(BuildContext context) async {
+    try {
+      await _tagsRepo.deleteTag(state.tagId);
+      if (mounted) Navigator.of(context).maybePop();
+    } catch (error) {
+      if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: error);
+    }
+  }
+
+  Future<void> reload() async {
+    state = TagDetailState.initial(state.tagId);
+    await load();
   }
 }
 
