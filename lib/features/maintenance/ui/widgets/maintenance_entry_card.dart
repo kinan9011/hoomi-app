@@ -238,7 +238,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
               title: const Text('1 week'),
               onTap: () {
                 Navigator.pop(ctx);
-                _snooze(const Duration(days: 7));
+                if (mounted) _snooze(const Duration(days: 7));
               },
             ),
             ListTile(
@@ -246,7 +246,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
               title: const Text('2 weeks'),
               onTap: () {
                 Navigator.pop(ctx);
-                _snooze(const Duration(days: 14));
+                if (mounted) _snooze(const Duration(days: 14));
               },
             ),
             ListTile(
@@ -254,7 +254,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
               title: const Text('1 month'),
               onTap: () {
                 Navigator.pop(ctx);
-                _snoozeOneMonth();
+                if (mounted) _snoozeOneMonth();
               },
             ),
           ],
