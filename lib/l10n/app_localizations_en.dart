@@ -1801,10 +1801,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get duplicateItemCopyCustomFields => 'Copy custom fields';
 
   @override
+  String get duplicateItemCopyChildren => 'Copy sub-items';
+
+  @override
+  String get duplicateItemNameSuffix => 'Name suffix';
+
+  @override
+  String get duplicateItemQuantityBehavior => 'Quantity';
+
+  @override
+  String get duplicateItemQuantityKeep => 'Keep original quantity';
+
+  @override
+  String get duplicateItemQuantityReset => 'Reset to 1';
+
+  @override
   String get duplicateItemKeepOriginal => 'Keep original';
 
   @override
   String get duplicateItemConfirm => 'Duplicate';
+
+  @override
+  String get lifetimeWarrantyLabel => 'Lifetime Warranty';
+
+  @override
+  String get warrantyExpiresLabel => 'Warranty Expires';
+
+  @override
+  String get insurancePolicyNumberLabel => 'Policy Number';
+
+  @override
+  String get insuranceNotesLabel => 'Insurance Notes';
 
   @override
   String get hideEmptyFieldsTooltip => 'Hide empty fields';

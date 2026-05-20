@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -129,6 +130,21 @@ class ItemDetailSections extends StatelessWidget {
         ExpansionTile(
           title: Text(l10n.purchaseSection),
           children: [
+            if (item.lifetimeWarranty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.xs,
+                ),
+                child: Chip(
+                  label: Text(l10n.lifetimeWarrantyLabel),
+                  backgroundColor:
+                      Theme.of(context).extension<HoomiColors>()!.primaryContainer,
+                  labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: Theme.of(context).extension<HoomiColors>()!.primary,
+                      ),
+                ),
+              ),
             _SectionText(
               showAll: showAll,
               value: item.purchasePrice == null
@@ -158,39 +174,58 @@ class ItemDetailSections extends StatelessWidget {
                   ? null
                   : item.warrantyDetails,
             ),
-          ],
-        ),
-        ExpansionTile(
-          title: Text(l10n.insuranceSection),
-          children: [
             _SectionText(
               showAll: showAll,
-              value: item.insuranceProvider?.isEmpty ?? true
+              value: item.warrantyExpires == null
                   ? null
-                  : l10n.itemInsuranceProviderLabel(item.insuranceProvider!),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceValue == null
-                  ? null
-                  : l10n.itemInsuranceCoverageLabel(
-                      currency.format(item.insuranceValue),
-                    ),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceStartDate == null
-                  ? null
-                  : '${l10n.insuranceCoverageStartLabel}: ${DateFormat.yMd(locale).format(item.insuranceStartDate!)}',
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceEndDate == null
-                  ? null
-                  : '${l10n.insuranceCoverageEndLabel}: ${DateFormat.yMd(locale).format(item.insuranceEndDate!)}',
+                  : '${l10n.warrantyExpiresLabel}: ${DateFormat.yMd(locale).format(item.warrantyExpires!)}',
             ),
           ],
         ),
+        if (item.insured)
+          ExpansionTile(
+            title: Text(l10n.insuranceSection),
+            children: [
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceProvider?.isEmpty ?? true
+                    ? null
+                    : l10n.itemInsuranceProviderLabel(item.insuranceProvider!),
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceValue == null
+                    ? null
+                    : l10n.itemInsuranceCoverageLabel(
+                        currency.format(item.insuranceValue),
+                      ),
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceStartDate == null
+                    ? null
+                    : '${l10n.insuranceCoverageStartLabel}: ${DateFormat.yMd(locale).format(item.insuranceStartDate!)}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceEndDate == null
+                    ? null
+                    : '${l10n.insuranceCoverageEndLabel}: ${DateFormat.yMd(locale).format(item.insuranceEndDate!)}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: (item.insurancePolicyNumber ?? '').isEmpty
+                    ? null
+                    : '${l10n.insurancePolicyNumberLabel}: ${item.insurancePolicyNumber}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: (item.insuranceNotes ?? '').isEmpty
+                    ? null
+                    : '${l10n.insuranceNotesLabel}: ${item.insuranceNotes}',
+              ),
+            ],
+          ),
         if (item.soldTime != null)
           ExpansionTile(
             title: Text(l10n.soldDetailsSection),

@@ -3350,6 +3350,36 @@ abstract class AppLocalizations {
   /// **'Copy custom fields'**
   String get duplicateItemCopyCustomFields;
 
+  /// No description provided for @duplicateItemCopyChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy sub-items'**
+  String get duplicateItemCopyChildren;
+
+  /// No description provided for @duplicateItemNameSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'Name suffix'**
+  String get duplicateItemNameSuffix;
+
+  /// No description provided for @duplicateItemQuantityBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get duplicateItemQuantityBehavior;
+
+  /// No description provided for @duplicateItemQuantityKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep original quantity'**
+  String get duplicateItemQuantityKeep;
+
+  /// No description provided for @duplicateItemQuantityReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to 1'**
+  String get duplicateItemQuantityReset;
+
   /// No description provided for @duplicateItemKeepOriginal.
   ///
   /// In en, this message translates to:
@@ -3361,6 +3391,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duplicate'**
   String get duplicateItemConfirm;
+
+  /// No description provided for @lifetimeWarrantyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Warranty'**
+  String get lifetimeWarrantyLabel;
+
+  /// No description provided for @warrantyExpiresLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty Expires'**
+  String get warrantyExpiresLabel;
+
+  /// No description provided for @insurancePolicyNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Number'**
+  String get insurancePolicyNumberLabel;
+
+  /// No description provided for @insuranceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Notes'**
+  String get insuranceNotesLabel;
 
   /// No description provided for @hideEmptyFieldsTooltip.
   ///

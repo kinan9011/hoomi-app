@@ -1805,10 +1805,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
 
   @override
+  String get duplicateItemCopyChildren => 'نسخ العناصر الفرعية';
+
+  @override
+  String get duplicateItemNameSuffix => 'لاحقة الاسم';
+
+  @override
+  String get duplicateItemQuantityBehavior => 'الكمية';
+
+  @override
+  String get duplicateItemQuantityKeep => 'الاحتفاظ بالكمية الأصلية';
+
+  @override
+  String get duplicateItemQuantityReset => 'إعادة الضبط إلى 1';
+
+  @override
   String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
 
   @override
   String get duplicateItemConfirm => 'تكرار';
+
+  @override
+  String get lifetimeWarrantyLabel => 'ضمان مدى الحياة';
+
+  @override
+  String get warrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get insurancePolicyNumberLabel => 'رقم الوثيقة';
+
+  @override
+  String get insuranceNotesLabel => 'ملاحظات التأمين';
 
   @override
   String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
