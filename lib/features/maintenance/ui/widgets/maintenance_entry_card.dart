@@ -24,6 +24,13 @@ class MaintenanceEntryCard extends ConsumerStatefulWidget {
 class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
   bool get _isScheduled => widget.entry.completedDate == null;
 
+  bool get _isOverdue =>
+      widget.entry.scheduledDate != null &&
+      widget.entry.scheduledDate!.isBefore(DateTime.now()) &&
+      widget.entry.completedDate == null;
+
+  bool get _isCompleted => widget.entry.completedDate != null;
+
   @override
   void initState() {
     super.initState();
@@ -51,8 +58,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(maintenanceControllerProvider);
     final entry = widget.entry;
 
@@ -61,12 +67,11 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         : '—';
     final costText = entry.cost > 0 ? entry.cost.toStringAsFixed(2) : '—';
 
-    return Card(
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
-      elevation: 0,
-      color: colors.surfaceVariant,
       child: InkWell(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
         onTap: () => context.push(AppRoutes.itemDetail(entry.itemId)),
@@ -82,13 +87,18 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                   Expanded(
                     child: Text(
                       entry.name,
-                      style: textTheme.titleMedium?.copyWith(
-                        color: colors.onSurface,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: colors.ink,
                       ),
                     ),
                   ),
                   const SizedBox(width: HoomiSpacing.sm),
-                  _StatusBadge(isScheduled: _isScheduled),
+                  _EntryStatusBadge(
+                    isOverdue: _isOverdue,
+                    isCompleted: _isCompleted,
+                  ),
                 ],
               ),
               const SizedBox(height: HoomiSpacing.xs),
@@ -98,26 +108,30 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                   Icon(
                     Icons.calendar_today_outlined,
                     size: 16.0,
-                    color: colors.onSurfaceVariant,
+                    color: colors.inkMuted,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Text(
                     scheduledDateText,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: colors.inkMuted,
                     ),
                   ),
                   const SizedBox(width: HoomiSpacing.md),
                   Icon(
                     Icons.payments_outlined,
                     size: 16.0,
-                    color: colors.onSurfaceVariant,
+                    color: colors.inkMuted,
                   ),
                   const SizedBox(width: HoomiSpacing.xs),
                   Text(
                     costText,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: colors.inkMuted,
                     ),
                   ),
                 ],
@@ -130,9 +144,13 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                     avatar: const Icon(Icons.inventory_2_outlined, size: 14),
                     label: Text(
                       entry.itemName ?? entry.itemId,
-                      style: textTheme.bodySmall,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: colors.inkMuted,
+                      ),
                     ),
-                    backgroundColor: colors.primaryContainer,
+                    backgroundColor: colors.accentSoft,
                     onPressed: () =>
                         context.push(AppRoutes.itemDetail(entry.itemId)),
                     visualDensity: VisualDensity.compact,
@@ -146,21 +164,28 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                             height: 16,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : IconButton(
-                            icon: Icon(
-                              Icons.check_circle_outline,
-                              color: colors.primary,
+                        : OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: colors.accent,
+                              side: BorderSide(color: colors.accent),
                             ),
-                            tooltip: l10n.maintenanceMarkCompleteAction,
                             onPressed: () => ref
                                 .read(maintenanceControllerProvider.notifier)
                                 .markComplete(entry),
+                            child: Text(l10n.maintenanceMarkCompleteAction),
                           ),
+                  // Snooze (scheduled only)
+                  if (_isScheduled)
+                    IconButton(
+                      icon: const Icon(Icons.snooze),
+                      tooltip: 'Snooze',
+                      onPressed: () => _showSnoozeSheet(context),
+                    ),
                   // Edit
                   IconButton(
                     icon: Icon(
                       Icons.edit_outlined,
-                      color: colors.onSurfaceVariant,
+                      color: colors.inkMuted,
                     ),
                     tooltip: l10n.maintenanceEditAction,
                     onPressed: () async {
@@ -192,6 +217,65 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         ),
       ),
     );
+  }
+
+  Future<void> _showSnoozeSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Text(
+                'Snooze until...',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_today),
+              title: const Text('1 week'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snooze(const Duration(days: 7));
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_month),
+              title: const Text('2 weeks'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snooze(const Duration(days: 14));
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.event),
+              title: const Text('1 month'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snoozeOneMonth();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _snooze(Duration duration) {
+    ref
+        .read(maintenanceControllerProvider.notifier)
+        .snooze(widget.entry, duration);
+  }
+
+  void _snoozeOneMonth() {
+    final base = widget.entry.scheduledDate ?? DateTime.now();
+    final newDate = DateTime(base.year, base.month + 1, base.day);
+    final duration = newDate.difference(base);
+    ref
+        .read(maintenanceControllerProvider.notifier)
+        .snooze(widget.entry, duration);
   }
 
   Future<void> _confirmDelete(
@@ -235,30 +319,52 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
   }
 }
 
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.isScheduled});
+class _EntryStatusBadge extends StatelessWidget {
+  const _EntryStatusBadge({
+    required this.isOverdue,
+    required this.isCompleted,
+  });
 
-  final bool isScheduled;
+  final bool isOverdue;
+  final bool isCompleted;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>() ?? HoomiColors.light;
-    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return Chip(
-      label: Text(
-        isScheduled ? l10n.maintenanceStatusScheduled : l10n.maintenanceStatusCompleted,
-        style: textTheme.labelSmall?.copyWith(
-          color: isScheduled ? colors.warning : colors.success,
-        ),
+    final Color badgeBackground;
+    final Color badgeTextColor;
+    final String statusLabel;
+
+    if (isCompleted) {
+      badgeBackground = Colors.transparent;
+      badgeTextColor = colors.inkMuted;
+      statusLabel = l10n.maintenanceStatusCompleted;
+    } else if (isOverdue) {
+      badgeBackground = colors.danger.withValues(alpha: 0.12);
+      badgeTextColor = colors.danger;
+      statusLabel = 'Overdue';
+    } else {
+      // scheduled
+      badgeBackground = colors.accentSoft;
+      badgeTextColor = colors.accent;
+      statusLabel = l10n.maintenanceStatusScheduled;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.xs, vertical: 2),
+      decoration: BoxDecoration(
+        color: badgeBackground,
+        borderRadius: BorderRadius.circular(6),
       ),
-      backgroundColor:
-          isScheduled ? colors.warningContainer : colors.successContainer,
-      visualDensity: VisualDensity.compact,
-      padding: const EdgeInsets.symmetric(
-        horizontal: HoomiSpacing.xs,
-        vertical: 0,
+      child: Text(
+        statusLabel,
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w400,
+          color: badgeTextColor,
+        ),
       ),
     );
   }
