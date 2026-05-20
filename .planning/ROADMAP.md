@@ -388,7 +388,12 @@ Plans:
   1. Calendar supports month view and list/agenda view; maintenance events are color-coded by type; tapping an event navigates to the linked item detail; date-range navigation (prev/next month, today) works
   2. Maintenance list supports: create new task, edit existing task, mark complete, snooze, and filter by status (scheduled/overdue/completed) and due-date range; tapping the linked item navigates to item detail
   3. Analytics screen displays all seven chart types: location breakdown, tag breakdown, value over time, maintenance cost, condition distribution, label stats, and purchase date histogram — each with its applicable filter and drill-down interactions matching web behavior
-**Plans:** TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 48-01-PLAN.md — Calendar list/agenda mode toggle and _buildMonthEventList
+- [ ] 48-02-PLAN.md — Maintenance snoozeEntry (repository) + snooze/setDateFilter/MaintenanceDateFilter (controller)
+- [ ] 48-03-PLAN.md — Maintenance screen UI: FAB, item picker, date filter chips, snooze sheet on card
+- [ ] 48-04-PLAN.md — Analytics 7-section verification (read-only, human checkpoint)
 **UI hint**: yes
 
 ---
@@ -444,7 +449,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 | 45. Reports, Tools & Shared Links | 0/4 | Not started | - |
 | 46. Settings & Account | 0/TBD | Not started | - |
 | 47. Admin & Notifications | 6/6 | Complete | 2026-05-20 |
-| 48. Calendar, Maintenance & Analytics | 0/TBD | Not started | - |
+| 48. Calendar, Maintenance & Analytics | 0/4 | Not started | - |
 
 ---
 
