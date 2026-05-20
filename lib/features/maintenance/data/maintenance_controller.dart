@@ -110,6 +110,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         entries: page.items,
         currentPage: 1,
         hasMore: page.total > page.items.length,
+        isLoadingMore: false, // defensive reset in case load() is called while loadMore is in-flight
       );
     } catch (error) {
       state = state.copyWith(
