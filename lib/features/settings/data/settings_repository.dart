@@ -283,10 +283,16 @@ class SettingsRepository {
         .toList();
   }
 
-  /// Creates a share link via POST /api/v1/shares (open share, no filters).
-  Future<GroupShare> createShare() async {
+  /// Creates a share link via POST /api/v1/shares with optional expiry and scope.
+  Future<GroupShare> createShare(CreateShareRequest request) async {
     final r = await _guard(
-      () => _dio.post<Map<String, dynamic>>('/api/v1/shares', data: {}),
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/v1/shares',
+        data: {
+          for (final e in request.toJson().entries)
+            if (e.value != null) e.key: e.value,
+        },
+      ),
     );
     return GroupShare.fromJson(r.data ?? {});
   }

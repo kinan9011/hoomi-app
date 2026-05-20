@@ -190,6 +190,21 @@ class TrashItem with _$TrashItem {
       _$TrashItemFromJson(json);
 }
 
+/// Request body for POST /api/v1/shares.
+/// [locationId] and [tagIds] are included for future use but not exposed in UI (per D-12).
+// Run: flutter pub run build_runner build --delete-conflicting-outputs
+@freezed
+class CreateShareRequest with _$CreateShareRequest {
+  const factory CreateShareRequest({
+    @JsonKey(name: 'expiresAt') DateTime? expiresAt,
+    @JsonKey(name: 'locationId') String? locationId,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+  }) = _CreateShareRequest;
+
+  factory CreateShareRequest.fromJson(Map<String, dynamic> json) =>
+      _$CreateShareRequestFromJson(json);
+}
+
 /// An API key returned by GET /api/v1/api-keys.
 /// The [value] field is only populated in the POST create response;
 /// it is null in all subsequent GET list responses.
