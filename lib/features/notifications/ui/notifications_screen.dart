@@ -64,6 +64,27 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       appBar: AppBar(
         title: Text(l10n.notifScreenTitle),
         actions: [
+          DropdownButton<String?>(
+            value: state.typeFilter,
+            icon: const Icon(Icons.filter_list_outlined),
+            underline: const SizedBox(),
+            onChanged: (value) => ref
+                .read(notificationsControllerProvider.notifier)
+                .setTypeFilter(value),
+            items: const [
+              DropdownMenuItem(value: null, child: Text('All')),
+              DropdownMenuItem(
+                value: 'maintenance',
+                child: Text('Maintenance'),
+              ),
+              DropdownMenuItem(
+                value: 'warranty',
+                child: Text('Warranty'),
+              ),
+              DropdownMenuItem(value: 'lending', child: Text('Lending')),
+              DropdownMenuItem(value: 'label', child: Text('Label')),
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.done_all),
             tooltip: l10n.notifMarkAllRead,
@@ -104,7 +125,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             ),
           ),
           data: (notifications) {
-            if (notifications.isEmpty) {
+            // Apply client-side type filter (D-13).
+            final filtered = state.typeFilter == null
+                ? notifications
+                : notifications
+                    .where((n) => n.type == state.typeFilter)
+                    .toList();
+            if (filtered.isEmpty) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -124,13 +151,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             }
             return ListView.builder(
               controller: _scrollController,
-              itemCount:
-                  notifications.length + (state.isLoadingMore ? 1 : 0),
+              itemCount: filtered.length + (state.isLoadingMore ? 1 : 0),
               itemBuilder: (context, i) {
-                if (i == notifications.length) {
+                if (i == filtered.length) {
                   return const LinearProgressIndicator();
                 }
-                final notification = notifications[i];
+                final notification = filtered[i];
                 return Dismissible(
                   key: ValueKey(notification.id),
                   direction: DismissDirection.endToStart,
