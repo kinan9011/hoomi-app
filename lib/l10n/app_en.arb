@@ -80,7 +80,6 @@
   "profileSavedNote": "Profile updated successfully.",
   "displayNameLabel": "Display Name",
   "emailAddressLabel": "Email Address",
-  "emailReadOnlyCaption": "Email address cannot be changed here.",
   "editProfileError": "Hoomi could not update your profile. Check the connection and try again.",
   "openModuleDrawer": "Open Module Drawer",
   "pinnedModules": "Pinned Modules",

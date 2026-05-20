@@ -36,14 +36,14 @@ class ProfileController extends StateNotifier<AsyncValue<AuthUser>> {
     }
   }
 
-  Future<void> save({required String name}) async {
+  Future<void> save({required String name, required String email}) async {
     final current = state.valueOrNull;
     if (current == null) return;
 
     state = const AsyncLoading();
     try {
       await _repository.updateProfile(
-        UserUpdateRequest(name: name, email: current.email),
+        UserUpdateRequest(name: name, email: email),
       );
       // Re-fetch to get full AuthUser (PUT returns partial shape — Pitfall 1).
       final updated = await _repository.fetchProfile();
