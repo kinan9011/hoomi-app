@@ -3538,6 +3538,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'You must accept the Terms of Service to continue';
 
   @override
+  String get registerTermsLabel => 'I agree to the Terms of Service';
+
+  @override
   String get registerTermsPrefix => 'I agree to the ';
 
   @override

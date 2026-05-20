@@ -6614,6 +6614,12 @@ abstract class AppLocalizations {
   /// **'You must accept the Terms of Service to continue'**
   String get registerTermsRequired;
 
+  /// No description provided for @registerTermsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Service'**
+  String get registerTermsLabel;
+
   /// No description provided for @registerTermsPrefix.
   ///
   /// In en, this message translates to:

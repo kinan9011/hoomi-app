@@ -1477,6 +1477,7 @@
   "confirmPasswordLabel": "Confirm Password",
   "registerPasswordMismatch": "Passwords do not match",
   "registerTermsRequired": "You must accept the Terms of Service to continue",
+  "registerTermsLabel": "I agree to the Terms of Service",
   "registerTermsPrefix": "I agree to the ",
   "termsOfServiceLabel": "Terms of Service",
   "forgotPasswordEmailRequired": "Email is required",
