@@ -23,7 +23,7 @@ class CalendarScreen extends ConsumerStatefulWidget {
 class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   late DateTime _focusedDay;
   late DateTime _selectedDay;
-  CalendarFormat _calendarFormat = CalendarFormat.month;
+  bool _isListMode = false;
 
   @override
   void initState() {
@@ -121,23 +121,92 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   Widget _buildFormatToggle(BuildContext context, HoomiColors colors) {
     return IconButton(
       icon: Icon(
-        _calendarFormat == CalendarFormat.month
-            ? Icons.view_week_outlined
-            : Icons.calendar_month_outlined,
+        _isListMode
+            ? Icons.calendar_month_outlined
+            : Icons.view_list_outlined,
         color: colors.primary,
       ),
-      tooltip: _calendarFormat == CalendarFormat.month
-          ? 'Switch to week view'
-          : 'Switch to month view',
+      tooltip: _isListMode ? 'Switch to month view' : 'Switch to list view',
       onPressed: () {
         setState(() {
-          _calendarFormat = _calendarFormat == CalendarFormat.month
-              ? CalendarFormat.week
-              : CalendarFormat.month;
+          _isListMode = !_isListMode;
         });
       },
     );
   }
+
+
+  Widget _buildBody(
+    BuildContext context,
+    CalendarState calState,
+    bool isInitialLoad,
+    bool isMonthLoading,
+    HoomiColors colors,
+    TextTheme textTheme,
+  ) {
+    // Initial load: full-body loading view.
+    if (isInitialLoad) {
+      return const LoadingView(semanticsLabel: 'Loading events');
+    }
+
+    // Error with no cached data: full-body error view.
+    if (calState.status == CalendarLoadStatus.failure &&
+        calState.eventsByDay.isEmpty) {
+      return ErrorView(
+        message: "Couldn't load calendar events",
+        retryLabel: 'Try again',
+        onRetry: () =>
+            ref.read(calendarControllerProvider.notifier).loadMonth(_focusedDay),
+      );
+    }
+
+    // Loaded (or secondary loading with cached data).
+    if (_isListMode) {
+      // List/agenda mode: date-grouped flat list for focused month.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (isMonthLoading)
+            LinearProgressIndicator(minHeight: 2, color: colors.primary),
+          Expanded(
+            child: _buildMonthEventList(context, calState, colors, textTheme),
+          ),
+        ],
+      );
+    }
+
+    // Month mode: calendar + day-events list.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (isMonthLoading)
+          LinearProgressIndicator(
+            minHeight: 2,
+            color: colors.primary,
+          ),
+        _buildCalendar(context, calState, colors, textTheme),
+        Divider(
+          indent: HoomiSpacing.md,
+          endIndent: HoomiSpacing.md,
+          color: colors.outlineVariant,
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.md,
+            vertical: HoomiSpacing.sm,
+          ),
+          child: Text(
+            'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
+            style: textTheme.labelLarge,
+          ),
+        ),
+        Expanded(
+          child: _buildDayEventList(context, calState, colors, textTheme),
+        ),
+      ],
+    );
+  }
+
 
   Widget _buildCalendar(
     BuildContext context,
@@ -149,7 +218,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       firstDay: DateTime.utc(2020, 1, 1),
       lastDay: DateTime.utc(2030, 12, 31),
       focusedDay: _focusedDay,
-      calendarFormat: _calendarFormat,
+      calendarFormat: CalendarFormat.month,
       selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
       onDaySelected: _onDaySelected,
       onFormatChanged: null,
@@ -290,6 +359,82 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           childCount: events.length,
         ),
       ),
+    );
+  }
+
+  Widget _buildMonthEventList(
+    BuildContext context,
+    CalendarState calState,
+    HoomiColors colors,
+    TextTheme textTheme,
+  ) {
+    // Filter to only the focused month, sorted by day ascending.
+    final monthEntries = calState.eventsByDay.entries
+        .where(
+          (e) =>
+              e.key.year == _focusedDay.year &&
+              e.key.month == _focusedDay.month,
+        )
+        .toList()
+      ..sort((a, b) => a.key.compareTo(b.key));
+
+    if (monthEntries.isEmpty) {
+      return const EmptyStateView(
+        icon: Icons.calendar_today_outlined,
+        title: 'No events this month',
+        subtitle: 'No maintenance events are scheduled for this month',
+      );
+    }
+
+    // Build flat list: date header + event cards per day.
+    final items = <Widget>[];
+    for (final dayEntry in monthEntries) {
+      if (dayEntry.value.isEmpty) continue;
+      // Date group header.
+      items.add(
+        Padding(
+          padding: const EdgeInsets.only(
+            left: HoomiSpacing.md,
+            right: HoomiSpacing.md,
+            top: HoomiSpacing.md,
+            bottom: HoomiSpacing.xs,
+          ),
+          child: Text(
+            DateFormat('EEEE, d MMMM').format(dayEntry.key),
+            style: textTheme.titleSmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ),
+      );
+      // Event cards for this day.
+      for (final entry in dayEntry.value) {
+        items.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.xs,
+            ),
+            child: CalendarEventCard(
+              entry: entry,
+              onTap: () => context.go('/items/${entry.itemId}'),
+            ),
+          ),
+        );
+      }
+    }
+
+    if (items.isEmpty) {
+      return const EmptyStateView(
+        icon: Icons.calendar_today_outlined,
+        title: 'No events this month',
+        subtitle: 'No maintenance events are scheduled for this month',
+      );
+    }
+
+    return ListView.builder(
+      itemCount: items.length,
+      itemBuilder: (context, index) => items[index],
     );
   }
 }
