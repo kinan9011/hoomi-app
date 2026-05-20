@@ -18,6 +18,17 @@ class LabelSheetState {
     this.fromId,
     this.toId,
     this.columns = 2,
+    // Advanced config fields — A4 defaults
+    this.sheetWidth = 210.0,
+    this.sheetHeight = 297.0,
+    this.rows = 4,
+    this.cols = 2,
+    this.topMarginMm = 10.0,
+    this.leftMarginMm = 10.0,
+    this.qrSizePx = 80.0,
+    this.startPosition = 1,
+    this.replaceMode = 'none',
+    this.customReplaceText = '',
   });
 
   final bool isLoading;
@@ -26,12 +37,35 @@ class LabelSheetState {
   final int? toId;
   final int columns;
 
+  // Advanced label config
+  final double sheetWidth;
+  final double sheetHeight;
+  final int rows;
+  final int cols;
+  final double topMarginMm;
+  final double leftMarginMm;
+  final double qrSizePx;
+  final int startPosition;
+  /// One of: none / all / hoomi-only / custom / regex
+  final String replaceMode;
+  final String customReplaceText;
+
   LabelSheetState copyWith({
     bool? isLoading,
     Object? error = _sentinel,
     Object? fromId = _sentinel,
     Object? toId = _sentinel,
     int? columns,
+    double? sheetWidth,
+    double? sheetHeight,
+    int? rows,
+    int? cols,
+    double? topMarginMm,
+    double? leftMarginMm,
+    double? qrSizePx,
+    int? startPosition,
+    String? replaceMode,
+    String? customReplaceText,
   }) {
     return LabelSheetState(
       isLoading: isLoading ?? this.isLoading,
@@ -39,6 +73,16 @@ class LabelSheetState {
       fromId: identical(fromId, _sentinel) ? this.fromId : fromId as int?,
       toId: identical(toId, _sentinel) ? this.toId : toId as int?,
       columns: columns ?? this.columns,
+      sheetWidth: sheetWidth ?? this.sheetWidth,
+      sheetHeight: sheetHeight ?? this.sheetHeight,
+      rows: rows ?? this.rows,
+      cols: cols ?? this.cols,
+      topMarginMm: topMarginMm ?? this.topMarginMm,
+      leftMarginMm: leftMarginMm ?? this.leftMarginMm,
+      qrSizePx: qrSizePx ?? this.qrSizePx,
+      startPosition: startPosition ?? this.startPosition,
+      replaceMode: replaceMode ?? this.replaceMode,
+      customReplaceText: customReplaceText ?? this.customReplaceText,
     );
   }
 }
@@ -97,6 +141,35 @@ class LabelSheetController extends StateNotifier<LabelSheetState> {
   void setToId(int? v) => state = state.copyWith(toId: v);
 
   void setColumns(int v) => state = state.copyWith(columns: v);
+
+  // Advanced config setters
+  void setSheetWidth(double v) => state = state.copyWith(sheetWidth: v);
+
+  void setSheetHeight(double v) => state = state.copyWith(sheetHeight: v);
+
+  void setRows(int v) => state = state.copyWith(rows: v);
+
+  void setCols(int v) => state = state.copyWith(cols: v);
+
+  void setTopMarginMm(double v) => state = state.copyWith(topMarginMm: v);
+
+  void setLeftMarginMm(double v) => state = state.copyWith(leftMarginMm: v);
+
+  void setQrSizePx(double v) => state = state.copyWith(qrSizePx: v);
+
+  void setStartPosition(int v) => state = state.copyWith(startPosition: v);
+
+  /// When switching to a non-custom/regex mode, clear customReplaceText.
+  void setReplaceMode(String v) {
+    final clearCustom = v != 'custom' && v != 'regex';
+    state = state.copyWith(
+      replaceMode: v,
+      customReplaceText: clearCustom ? '' : state.customReplaceText,
+    );
+  }
+
+  void setCustomReplaceText(String v) =>
+      state = state.copyWith(customReplaceText: v);
 
   Future<void> _shareBytes(Uint8List bytes, String filename) async {
     final dir = await getTemporaryDirectory();
