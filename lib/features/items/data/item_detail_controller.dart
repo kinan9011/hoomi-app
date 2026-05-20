@@ -276,6 +276,20 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     }
   }
 
+  // Phase 42: Inline quantity control
+
+  Future<void> patchQuantity(int delta) async {
+    if (state.detail == null) return;
+    final current = state.detail!.quantity;
+    final newQty = (current + delta).clamp(1, 9999);
+    state = state.copyWith(detail: state.detail!.copyWith(quantity: newQty));
+    try {
+      await _repository.patchItem(state.itemId, ItemPatchRequest(quantity: newQty));
+    } catch (_) {
+      state = state.copyWith(detail: state.detail!.copyWith(quantity: current));
+    }
+  }
+
   void clearActionFeedback() {
     state = state.copyWith(
       actionStatus: ItemActionStatus.idle,
