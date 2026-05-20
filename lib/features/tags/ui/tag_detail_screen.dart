@@ -147,10 +147,10 @@ class TagDetailScreen extends ConsumerWidget {
                               color: colors.ink,
                             ),
                           ),
-                          if (state.tag?.description?.isNotEmpty == true) ...[
+                          if ((state.tag?.description ?? '').isNotEmpty) ...[
                             SizedBox(height: HoomiSpacing.xs),
                             Text(
-                              state.tag!.description!,
+                              state.tag!.description,
                               style: textTheme.bodyMedium?.copyWith(
                                 color: colors.inkSoft,
                               ),
