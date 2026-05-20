@@ -370,7 +370,14 @@ Plans:
   2. All existing admin screens (users, subscriptions, collections, branding, auth providers, AI access, backup, unblock requests, modules, landing-page editor) are verified against web and any functional gaps are closed
   3. Notification list supports: mark single notification as read, mark all as read, delete a notification, and filter/group by notification type
   4. Account → Notifications screen lets user configure preferences for all notification event types that web `/account/notifications` exposes
-**Plans:** TBD
+**Plans:** 6 plans
+Plans:
+- [ ] 47-01-PLAN.md — Models: SupportLink, HelpLinks, NotificationPreference, NotificationTrigger; fix AppNotification.type; build_runner (ADMIN-01, NOTIF-01, NOTIF-02)
+- [ ] 47-02-PLAN.md — NotificationsRepository: fix markAllRead bug; add prefs/trigger methods; remove old pref methods from both repos (NOTIF-01, NOTIF-02)
+- [ ] 47-03-PLAN.md — AdminRepository: updateSupportLinks + updateHelpLinks + instance settings methods; route constants (ADMIN-01, ADMIN-02)
+- [ ] 47-04-PLAN.md — Controllers: AdminSupportLinksController; NotificationsController typeFilter; rebuild NotificationPreferencesController (ADMIN-01, NOTIF-01, NOTIF-02)
+- [ ] 47-05-PLAN.md — UI: AdminSupportLinksScreen; AdminShell index 10; NotificationsScreen filter; NotificationPreferencesScreen rebuild (ADMIN-01, NOTIF-01, NOTIF-02)
+- [ ] 47-06-PLAN.md — ADMIN-02: AdminInstanceSettingsScreen; AdminShell index 11; spot-check 10 existing screens (ADMIN-02)
 **UI hint**: yes
 
 ### Phase 48: Calendar, Maintenance & Analytics
