@@ -16,6 +16,7 @@ import 'widgets/tabs/condition_history_tab_view.dart';
 import 'widgets/tabs/details_tab_view.dart';
 import 'widgets/tabs/lending_tab_view.dart';
 import 'widgets/tabs/maintenance_tab_view.dart';
+import 'widgets/tabs/move_history_tab_view.dart';
 
 final showAllFieldsProvider = StateProvider.autoDispose<bool>((ref) => true);
 
@@ -77,7 +78,7 @@ class ItemDetailScreen extends ConsumerWidget {
         state.actionStatus == ItemActionStatus.submitting;
 
     return DefaultTabController(
-      length: 5,
+      length: 6,
       // D-04: no initialIndex — always starts at 0 (Details)
       child: Scaffold(
         appBar: AppBar(
@@ -173,6 +174,7 @@ class ItemDetailScreen extends ConsumerWidget {
               Tab(text: l10n.tabLending),
               Tab(text: l10n.tabActivity),
               Tab(text: l10n.tabConditionHistory),
+              Tab(text: l10n.tabMoveHistory),
             ],
           ),
         ),
@@ -202,6 +204,7 @@ class ItemDetailScreen extends ConsumerWidget {
             LendingTabView(itemId: itemId),
             ActivityTabView(itemId: itemId),
             ConditionHistoryTabView(itemId: itemId),
+            MoveHistoryTabView(itemId: itemId),
           ],
         ),
       ),
