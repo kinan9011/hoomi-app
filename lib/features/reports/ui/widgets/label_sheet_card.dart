@@ -9,7 +9,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../controllers/label_sheet_controller.dart';
 
 /// Label sheet card: asset ID range fields, columns selector,
-/// Generate Labels button, and a hidden RepaintBoundary for PNG capture.
+/// Advanced Options ExpansionTile, Generate Labels button, and a hidden
+/// RepaintBoundary for PNG capture.
 ///
 /// Uses [ConsumerStatefulWidget] because it owns a [GlobalKey] for the
 /// [RepaintBoundary] and [TextEditingController]s for the ID fields.
@@ -91,6 +92,54 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
     await notifier.generate(_repaintKey);
   }
 
+  /// Numeric (decimal) text field helper — T-45-01-01 parse guard applied at onChanged.
+  Widget _numericField(
+    String label,
+    String initial,
+    void Function(String) onChanged,
+  ) {
+    return TextFormField(
+      initialValue: initial,
+      decoration: InputDecoration(
+        labelText: label,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: HoomiSpacing.md,
+        ),
+        border: const OutlineInputBorder(),
+      ),
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+      ],
+      onChanged: onChanged,
+    );
+  }
+
+  /// Integer-only text field helper — T-45-01-01 parse guard applied at onChanged.
+  Widget _intField(
+    String label,
+    String initial,
+    void Function(String) onChanged,
+  ) {
+    return TextFormField(
+      initialValue: initial,
+      decoration: InputDecoration(
+        labelText: label,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: HoomiSpacing.md,
+        ),
+        border: const OutlineInputBorder(),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      onChanged: onChanged,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -103,7 +152,8 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
     // Current values for the hidden QR grid.
     final fromId = state.fromId ?? 1;
     final toId = state.toId ?? 1;
-    final columns = state.columns;
+    // cols drives the grid column count (advanced option mirrors columns segmented btn)
+    final gridColumns = state.cols;
 
     return Column(
       children: [
@@ -175,7 +225,7 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
               ),
               const SizedBox(height: HoomiSpacing.xs),
 
-              // Columns segmented button (1-4)
+              // Columns segmented button (1-4) — controls state.columns AND syncs cols
               SegmentedButton<int>(
                 segments: const [
                   ButtonSegment(value: 1, label: Text('1')),
@@ -186,7 +236,196 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                 selected: {state.columns},
                 onSelectionChanged: (selection) {
                   notifier.setColumns(selection.first);
+                  notifier.setCols(selection.first);
                 },
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+
+              // ── Advanced Options ─────────────────────────────────────────
+              ExpansionTile(
+                title: Text(
+                  'Advanced Options',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.sm,
+                ),
+                children: [
+                  // Sheet dimensions row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _numericField(
+                          'Sheet width (mm)',
+                          state.sheetWidth.toString(),
+                          (v) {
+                            final parsed = double.tryParse(v);
+                            if (parsed != null) notifier.setSheetWidth(parsed);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Expanded(
+                        child: _numericField(
+                          'Sheet height (mm)',
+                          state.sheetHeight.toString(),
+                          (v) {
+                            final parsed = double.tryParse(v);
+                            if (parsed != null) notifier.setSheetHeight(parsed);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+
+                  // Rows + Cols row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _intField(
+                          'Rows',
+                          state.rows.toString(),
+                          (v) {
+                            final parsed = int.tryParse(v);
+                            if (parsed != null) notifier.setRows(parsed);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Expanded(
+                        child: _intField(
+                          'Cols',
+                          state.cols.toString(),
+                          (v) {
+                            final parsed = int.tryParse(v);
+                            if (parsed != null) notifier.setCols(parsed);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+
+                  // Margins row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _numericField(
+                          'Top margin (mm)',
+                          state.topMarginMm.toString(),
+                          (v) {
+                            final parsed = double.tryParse(v);
+                            if (parsed != null) notifier.setTopMarginMm(parsed);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Expanded(
+                        child: _numericField(
+                          'Left margin (mm)',
+                          state.leftMarginMm.toString(),
+                          (v) {
+                            final parsed = double.tryParse(v);
+                            if (parsed != null) notifier.setLeftMarginMm(parsed);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+
+                  // QR size + start position row
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _numericField(
+                          'QR size (px)',
+                          state.qrSizePx.toString(),
+                          (v) {
+                            final parsed = double.tryParse(v);
+                            if (parsed != null) notifier.setQrSizePx(parsed);
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: HoomiSpacing.sm),
+                      Expanded(
+                        child: _intField(
+                          'Start position',
+                          state.startPosition.toString(),
+                          (v) {
+                            final parsed = int.tryParse(v);
+                            if (parsed != null) notifier.setStartPosition(parsed);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: HoomiSpacing.sm),
+
+                  // Replace-Hoomi mode dropdown (D-02)
+                  DropdownButtonFormField<String>(
+                    initialValue: state.replaceMode,
+                    decoration: const InputDecoration(
+                      labelText: 'Replace-Hoomi mode',
+                      isDense: true,
+                      contentPadding: EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: HoomiSpacing.md,
+                      ),
+                      border: OutlineInputBorder(),
+                    ),
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'none',
+                        child: Text('No replacement'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'all',
+                        child: Text('Replace all text'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'hoomi-only',
+                        child: Text("Replace only 'Hoomi'"),
+                      ),
+                      DropdownMenuItem(
+                        value: 'custom',
+                        child: Text('Custom text replacement'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'regex',
+                        child: Text('Regex replacement'),
+                      ),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) notifier.setReplaceMode(v);
+                    },
+                  ),
+
+                  // Conditional custom/regex text field (D-02)
+                  if (state.replaceMode == 'custom' ||
+                      state.replaceMode == 'regex') ...[
+                    const SizedBox(height: HoomiSpacing.sm),
+                    TextFormField(
+                      initialValue: state.customReplaceText,
+                      decoration: InputDecoration(
+                        labelText: state.replaceMode == 'regex'
+                            ? 'Regex pattern'
+                            : 'Replacement text',
+                        isDense: true,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: HoomiSpacing.md,
+                        ),
+                        border: const OutlineInputBorder(),
+                      ),
+                      onChanged: notifier.setCustomReplaceText,
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: HoomiSpacing.md),
 
@@ -230,7 +469,10 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
             child: _QrLabelGrid(
               fromId: fromId,
               toId: toId,
-              columns: columns,
+              columns: gridColumns,
+              qrSizePx: state.qrSizePx,
+              sheetWidth: state.sheetWidth,
+              sheetHeight: state.sheetHeight,
             ),
           ),
         ),
@@ -271,16 +513,27 @@ class _InlineErrorRow extends StatelessWidget {
 /// This widget is always inside an Offstage RepaintBoundary and is never
 /// directly visible to the user. The PNG bytes are captured via
 /// [RenderRepaintBoundary.toImage] and shared externally.
+///
+/// [qrSizePx] controls QR code widget size. [sheetWidth]/[sheetHeight] define
+/// the overall container proportions (mm values scaled to pixels at 72 dpi).
 class _QrLabelGrid extends StatelessWidget {
   const _QrLabelGrid({
     required this.fromId,
     required this.toId,
     required this.columns,
+    required this.qrSizePx,
+    required this.sheetWidth,
+    required this.sheetHeight,
   });
 
   final int fromId;
   final int toId;
   final int columns;
+  final double qrSizePx;
+  /// Sheet width in mm — used for preview container aspect ratio.
+  final double sheetWidth;
+  /// Sheet height in mm — used for preview container aspect ratio.
+  final double sheetHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +544,14 @@ class _QrLabelGrid extends StatelessWidget {
       (i) => fromId + i,
     );
 
+    // Scale mm → px at 72 dpi (1mm ≈ 2.835px) for preview container size.
+    const mmToPx = 2.835;
+    final containerWidth = sheetWidth * mmToPx;
+    final containerHeight = sheetHeight * mmToPx;
+
     return Container(
+      width: containerWidth,
+      height: containerHeight,
       color: Colors.white,
       child: GridView.count(
         crossAxisCount: columns,
@@ -304,7 +564,7 @@ class _QrLabelGrid extends StatelessWidget {
               QrImageView(
                 data: assetId.toString(),
                 version: QrVersions.auto,
-                size: 80,
+                size: qrSizePx,
               ),
               const SizedBox(height: HoomiSpacing.xs),
               Text(
