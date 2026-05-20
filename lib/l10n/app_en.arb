@@ -762,8 +762,18 @@
   "duplicateItemCopyMaintenance": "Copy maintenance records",
   "duplicateItemCopyAttachments": "Copy attachments",
   "duplicateItemCopyCustomFields": "Copy custom fields",
+  "duplicateItemCopyChildren": "Copy sub-items",
+  "duplicateItemNameSuffix": "Name suffix",
+  "duplicateItemQuantityBehavior": "Quantity",
+  "duplicateItemQuantityKeep": "Keep original quantity",
+  "duplicateItemQuantityReset": "Reset to 1",
   "duplicateItemKeepOriginal": "Keep original",
   "duplicateItemConfirm": "Duplicate",
+
+  "lifetimeWarrantyLabel": "Lifetime Warranty",
+  "warrantyExpiresLabel": "Warranty Expires",
+  "insurancePolicyNumberLabel": "Policy Number",
+  "insuranceNotesLabel": "Insurance Notes",
 
   "hideEmptyFieldsTooltip": "Hide empty fields",
   "showAllFieldsTooltip": "Show all fields",

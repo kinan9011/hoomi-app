@@ -759,8 +759,18 @@
   "duplicateItemCopyMaintenance": "نسخ سجلات الصيانة",
   "duplicateItemCopyAttachments": "نسخ المرفقات",
   "duplicateItemCopyCustomFields": "نسخ الحقول المخصصة",
+  "duplicateItemCopyChildren": "نسخ العناصر الفرعية",
+  "duplicateItemNameSuffix": "لاحقة الاسم",
+  "duplicateItemQuantityBehavior": "الكمية",
+  "duplicateItemQuantityKeep": "الاحتفاظ بالكمية الأصلية",
+  "duplicateItemQuantityReset": "إعادة الضبط إلى 1",
   "duplicateItemKeepOriginal": "الاحتفاظ بالأصل",
   "duplicateItemConfirm": "تكرار",
+
+  "lifetimeWarrantyLabel": "ضمان مدى الحياة",
+  "warrantyExpiresLabel": "انتهاء الضمان",
+  "insurancePolicyNumberLabel": "رقم الوثيقة",
+  "insuranceNotesLabel": "ملاحظات التأمين",
 
   "hideEmptyFieldsTooltip": "إخفاء الحقول الفارغة",
   "showAllFieldsTooltip": "عرض جميع الحقول",

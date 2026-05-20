@@ -210,6 +210,21 @@ class ItemDetailSections extends ConsumerWidget {
         ExpansionTile(
           title: Text(l10n.purchaseSection),
           children: [
+            if (item.lifetimeWarranty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.xs,
+                ),
+                child: Chip(
+                  label: Text(l10n.lifetimeWarrantyLabel),
+                  backgroundColor:
+                      Theme.of(context).extension<HoomiColors>()!.primaryContainer,
+                  labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: Theme.of(context).extension<HoomiColors>()!.primary,
+                      ),
+                ),
+              ),
             _SectionText(
               showAll: showAll,
               value: item.purchasePrice == null
@@ -241,41 +256,59 @@ class ItemDetailSections extends ConsumerWidget {
                   ? null
                   : item.warrantyDetails,
             ),
+            _SectionText(
+              showAll: showAll,
+              value: item.warrantyExpires == null
+                  ? null
+                  : '${l10n.warrantyExpiresLabel}: ${DateFormat.yMd(locale).format(item.warrantyExpires!)}',
+            ),
           ],
         ),
 
-        // ── Insurance section ──────────────────────────────────────────────
-        ExpansionTile(
-          title: Text(l10n.insuranceSection),
-          children: [
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceProvider?.isEmpty ?? true
-                  ? null
-                  : l10n.itemInsuranceProviderLabel(item.insuranceProvider!),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceValue == null
-                  ? null
-                  : l10n.itemInsuranceCoverageLabel(
-                      currency.format(item.insuranceValue),
-                    ),
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceStartDate == null
-                  ? null
-                  : '${l10n.insuranceCoverageStartLabel}: ${DateFormat.yMd(locale).format(item.insuranceStartDate!)}',
-            ),
-            _SectionText(
-              showAll: showAll,
-              value: item.insuranceEndDate == null
-                  ? null
-                  : '${l10n.insuranceCoverageEndLabel}: ${DateFormat.yMd(locale).format(item.insuranceEndDate!)}',
-            ),
-          ],
-        ),
+        if (item.insured)
+          ExpansionTile(
+            title: Text(l10n.insuranceSection),
+            children: [
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceProvider?.isEmpty ?? true
+                    ? null
+                    : l10n.itemInsuranceProviderLabel(item.insuranceProvider!),
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceValue == null
+                    ? null
+                    : l10n.itemInsuranceCoverageLabel(
+                        currency.format(item.insuranceValue),
+                      ),
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceStartDate == null
+                    ? null
+                    : '${l10n.insuranceCoverageStartLabel}: ${DateFormat.yMd(locale).format(item.insuranceStartDate!)}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: item.insuranceEndDate == null
+                    ? null
+                    : '${l10n.insuranceCoverageEndLabel}: ${DateFormat.yMd(locale).format(item.insuranceEndDate!)}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: (item.insurancePolicyNumber ?? '').isEmpty
+                    ? null
+                    : '${l10n.insurancePolicyNumberLabel}: ${item.insurancePolicyNumber}',
+              ),
+              _SectionText(
+                showAll: showAll,
+                value: (item.insuranceNotes ?? '').isEmpty
+                    ? null
+                    : '${l10n.insuranceNotesLabel}: ${item.insuranceNotes}',
+              ),
+            ],
+          ),
 
         // ── Sold section ───────────────────────────────────────────────────
         if (item.soldTime != null)

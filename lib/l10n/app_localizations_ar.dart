@@ -1862,10 +1862,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get duplicateItemCopyCustomFields => 'نسخ الحقول المخصصة';
 
   @override
+  String get duplicateItemCopyChildren => 'نسخ العناصر الفرعية';
+
+  @override
+  String get duplicateItemNameSuffix => 'لاحقة الاسم';
+
+  @override
+  String get duplicateItemQuantityBehavior => 'الكمية';
+
+  @override
+  String get duplicateItemQuantityKeep => 'الاحتفاظ بالكمية الأصلية';
+
+  @override
+  String get duplicateItemQuantityReset => 'إعادة الضبط إلى 1';
+
+  @override
   String get duplicateItemKeepOriginal => 'الاحتفاظ بالأصل';
 
   @override
   String get duplicateItemConfirm => 'تكرار';
+
+  @override
+  String get lifetimeWarrantyLabel => 'ضمان مدى الحياة';
+
+  @override
+  String get warrantyExpiresLabel => 'انتهاء الضمان';
+
+  @override
+  String get insurancePolicyNumberLabel => 'رقم الوثيقة';
+
+  @override
+  String get insuranceNotesLabel => 'ملاحظات التأمين';
 
   @override
   String get hideEmptyFieldsTooltip => 'إخفاء الحقول الفارغة';
@@ -3776,12 +3803,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moveHistoryUnknownLocation => 'Unknown location';
 
   @override
-  String get lifetimeWarrantyLabel => 'Lifetime Warranty ✓';
-
-  @override
-  String get warrantyExpiresLabel => 'Expires';
-
-  @override
   String get noSubItems => 'No sub-items';
 
   @override
@@ -3792,27 +3813,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printQrTooltip => 'Print QR label';
-
-  @override
-  String get duplicateItemCopyChildren => 'Copy sub-items';
-
-  @override
-  String get duplicateItemNameSuffix => 'Name suffix';
-
-  @override
-  String get duplicateItemQuantityBehavior => 'Quantity behavior';
-
-  @override
-  String get duplicateItemQuantityKeep => 'Keep original quantity';
-
-  @override
-  String get duplicateItemQuantityReset => 'Set to 1';
-
-  @override
-  String get insurancePolicyNumberLabel => 'Policy number';
-
-  @override
-  String get insuranceNotesLabel => 'Insurance notes';
 
   @override
   String get decreaseQuantityTooltip => 'Decrease quantity';
