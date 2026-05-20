@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../data/tag_detail_controller.dart';
 import '../models/tag_models.dart';
+import 'widgets/tag_delete_dialog.dart';
+import 'widgets/tag_inline_editor.dart';
 
 class TagDetailScreen extends ConsumerWidget {
   const TagDetailScreen({super.key, required this.tagId});
@@ -16,17 +19,20 @@ class TagDetailScreen extends ConsumerWidget {
     final state = ref.watch(tagDetailControllerProvider(tagId));
     final controller = ref.read(tagDetailControllerProvider(tagId).notifier);
     final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final textTheme = theme.textTheme;
 
     // Full-screen loading (initial load, no items yet)
     if (state.status == TagDetailStatus.loading && state.items.isEmpty) {
       return Scaffold(
+        backgroundColor: colors.bg,
         appBar: AppBar(title: const Text('')),
         body: CustomScrollView(
           slivers: [
             SliverFillRemaining(
               child: Center(
                 child: CircularProgressIndicator(
-                  color: theme.colorScheme.primary,
+                  color: colors.accent,
                 ),
               ),
             ),
@@ -38,10 +44,11 @@ class TagDetailScreen extends ConsumerWidget {
     // Full-screen failure (no items loaded at all)
     if (state.status == TagDetailStatus.failure && state.items.isEmpty) {
       return Scaffold(
+        backgroundColor: colors.bg,
         appBar: AppBar(
           title: Text(
             state.tag?.name ?? '',
-            style: theme.textTheme.titleLarge,
+            style: textTheme.titleLarge,
           ),
         ),
         body: CustomScrollView(
@@ -62,12 +69,39 @@ class TagDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      backgroundColor: colors.bg,
       appBar: AppBar(
         title: Text(
           state.tag?.name ?? '',
-          style: theme.textTheme.titleLarge,
+          style: textTheme.titleLarge,
         ),
-        backgroundColor: theme.colorScheme.surface,
+        backgroundColor: colors.surface,
+        actions: [
+          IconButton(
+            tooltip: 'Edit tag',
+            icon: const Icon(Icons.edit_outlined),
+            color: colors.inkSoft,
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) => TagInlineEditor(
+                initialTag: state.tag,
+                onDone: controller.reload,
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Delete tag',
+            icon: const Icon(Icons.delete_outline),
+            color: colors.danger,
+            onPressed: () => TagDeleteDialog.show(
+              context,
+              tagName: state.tag?.name ?? '',
+              itemCount: state.tag?.itemCount ?? state.total,
+              onConfirm: () => controller.deleteTag(context),
+            ),
+          ),
+        ],
       ),
       body: CustomScrollView(
         slivers: [
@@ -80,7 +114,7 @@ class TagDetailScreen extends ConsumerWidget {
                 HoomiSpacing.md,
                 0,
               ),
-              color: theme.colorScheme.surfaceContainerLow,
+              color: colors.surfaceAlt,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -95,7 +129,7 @@ class TagDetailScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: _parseTagColor(
                           state.tag?.color ?? '',
-                          theme,
+                          colors,
                         ),
                         borderRadius: BorderRadius.circular(
                           HoomiSpacing.radiusMd,
@@ -109,15 +143,24 @@ class TagDetailScreen extends ConsumerWidget {
                         children: [
                           Text(
                             state.tag?.name ?? '',
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              color: theme.colorScheme.onSurface,
+                            style: textTheme.headlineMedium?.copyWith(
+                              color: colors.ink,
                             ),
                           ),
+                          if (state.tag?.description?.isNotEmpty == true) ...[
+                            SizedBox(height: HoomiSpacing.xs),
+                            Text(
+                              state.tag!.description!,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colors.inkSoft,
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: HoomiSpacing.xs),
                           Text(
                             '${state.tag?.itemCount ?? state.total} items tagged',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colors.inkSoft,
                             ),
                           ),
                         ],
@@ -140,8 +183,8 @@ class TagDetailScreen extends ConsumerWidget {
               ),
               child: Text(
                 'ITEMS',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                style: textTheme.bodySmall?.copyWith(
+                  color: colors.inkSoft,
                   letterSpacing: 0.8,
                 ),
               ),
@@ -176,37 +219,37 @@ class TagDetailScreen extends ConsumerWidget {
                               child: Icon(
                                 Icons.image_outlined,
                                 size: 32,
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: colors.inkSoft,
                               ),
                             )
                           : Container(
                               width: 60,
                               height: 60,
-                              color: theme.colorScheme.surfaceContainerHighest,
+                              color: colors.surfaceAlt,
                               child: Icon(
                                 Icons.inventory_2_outlined,
                                 size: 32,
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: colors.inkSoft,
                               ),
                             ),
                     ),
                     title: Text(
                       item.name,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: theme.colorScheme.onSurface,
+                      style: textTheme.titleMedium?.copyWith(
+                        color: colors.ink,
                       ),
                     ),
                     subtitle: Text(
                       item.location?.name ?? '',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colors.inkSoft,
                       ),
                     ),
                     trailing: value != null
                         ? Text(
                             value.toString(),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                            style: textTheme.bodyMedium?.copyWith(
+                              color: colors.inkSoft,
                             ),
                           )
                         : null,
@@ -225,12 +268,12 @@ class TagDetailScreen extends ConsumerWidget {
                   ),
                   child: state.isLoadingMore
                       ? LinearProgressIndicator(
-                          color: theme.colorScheme.primary,
+                          color: colors.accent,
                         )
                       : Center(
                           child: TextButton(
                             style: TextButton.styleFrom(
-                              foregroundColor: theme.colorScheme.primary,
+                              foregroundColor: colors.accent,
                             ),
                             onPressed: controller.loadMore,
                             child: const Text('Load more items'),
@@ -244,12 +287,12 @@ class TagDetailScreen extends ConsumerWidget {
     );
   }
 
-  Color _parseTagColor(String hex, ThemeData theme) {
+  Color _parseTagColor(String hex, HoomiColors colors) {
     if (hex.isEmpty || !isValidTagHexColor(hex)) {
-      return theme.colorScheme.primaryContainer;
+      return colors.accentSoft;
     }
     final value = int.tryParse(hex.replaceAll('#', ''), radix: 16);
-    if (value == null) return theme.colorScheme.primaryContainer;
+    if (value == null) return colors.accentSoft;
     return Color(value | 0xFF000000);
   }
 }
