@@ -191,6 +191,28 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
     }
   }
 
+  /// Snooze to an absolute date. The controller owns the arithmetic so the
+  /// card does not need to pre-compute a Duration from a potentially stale
+  /// DateTime.now() call.
+  Future<void> snoozeToDate(
+    MaintenanceEntrySummary entry,
+    DateTime newScheduledDate,
+  ) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      await _repository.snoozeEntry(
+        entry.id,
+        name: entry.name,
+        newScheduledDate: newScheduledDate,
+      );
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
   Future<void> deleteEntry(String entryId) async {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 

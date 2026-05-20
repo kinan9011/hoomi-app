@@ -272,10 +272,9 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
   void _snoozeOneMonth() {
     final base = widget.entry.scheduledDate ?? DateTime.now();
     final newDate = DateTime(base.year, base.month + 1, base.day);
-    final duration = newDate.difference(base);
     ref
         .read(maintenanceControllerProvider.notifier)
-        .snooze(widget.entry, duration);
+        .snoozeToDate(widget.entry, newDate);
   }
 
   Future<void> _confirmDelete(
