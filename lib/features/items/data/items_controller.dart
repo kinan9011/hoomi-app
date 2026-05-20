@@ -68,7 +68,9 @@ class ItemsState {
       query.includeArchived ||
       query.photoFilter != PhotoFilter.any ||
       query.sort != ItemsSort.newest ||
-      query.pageSize != 25;
+      query.pageSize != 25 ||
+      query.negateTags ||
+      query.customFieldFilters.isNotEmpty;
 
   bool get hasMore => items.length < total;
   bool get isSelectionMode => selectedItemIds.isNotEmpty;
@@ -237,6 +239,8 @@ class ItemsController extends StateNotifier<ItemsState> {
         sort: ItemsSort.newest,
         page: 1,
         pageSize: 25,
+        negateTags: false,
+        customFieldFilters: const <String>[],
       ),
     );
   }

@@ -240,6 +240,8 @@ class ItemsQuery with _$ItemsQuery {
     @Default(ItemsSort.newest) ItemsSort sort,
     @Default(1) int page,
     @Default(25) int pageSize,
+    @Default(false) bool negateTags,
+    @Default(<String>[]) List<String> customFieldFilters,
   }) = _ItemsQuery;
 
   Map<String, dynamic> toQueryParameters() {
@@ -254,6 +256,12 @@ class ItemsQuery with _$ItemsQuery {
     }
     if (tagIds.isNotEmpty) {
       query['tags'] = tagIds;
+      if (negateTags) {
+        query['negateTags'] = true;
+      }
+    }
+    if (customFieldFilters.isNotEmpty) {
+      query['fields'] = customFieldFilters;
     }
     if (includeArchived) {
       query['includeArchived'] = true;
