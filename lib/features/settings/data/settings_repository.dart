@@ -466,6 +466,40 @@ class SettingsRepository {
     );
   }
 
+  // ─── Notification Log ────────────────────────────────────────────────────────
+
+  /// Fetches notification log entries from GET /api/v1/notifications/log.
+  /// All parameters are optional query filters.
+  Future<List<NotificationLogEntry>> fetchNotificationLog({
+    String? topic,
+    String? status,
+    int? limit,
+  }) async {
+    final r = await _guard(
+      () => _dio.get<dynamic>(
+        '/api/v1/notifications/log',
+        queryParameters: {
+          if (topic != null) 'topic': topic,
+          if (status != null) 'status': status,
+          if (limit != null) 'limit': limit,
+        },
+      ),
+    );
+    final data = r.data;
+    final items = data is List
+        ? data
+        : (data as Map<String, dynamic>)['items'] as List? ?? [];
+    return items
+        .cast<Map<String, dynamic>>()
+        .map(NotificationLogEntry.fromJson)
+        .toList();
+  }
+
+  /// Clears all notification log entries via DELETE /api/v1/notifications/log.
+  Future<void> clearNotificationLog() async {
+    await _guard(() => _dio.delete<void>('/api/v1/notifications/log'));
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
