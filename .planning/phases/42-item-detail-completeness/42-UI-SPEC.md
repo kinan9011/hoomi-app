@@ -1,7 +1,8 @@
 ---
 phase: 42
 slug: item-detail-completeness
-status: draft
+status: approved
+reviewed_at: 2026-05-20
 shadcn_initialized: false
 preset: none
 created: 2026-05-20
@@ -204,11 +205,11 @@ Components used in this phase — all exist in codebase, no new installs require
 - Widget: `_QuantityControl` — `StatefulWidget` within `ItemDetailSections`
 - Placement: Information card, directly below `itemType`/`condition` rows
 - Layout: `Row(mainAxisAlignment: MainAxisAlignment.center)` containing:
-  - `IconButton(icon: Icon(Icons.remove_outlined), onPressed: ...)` — disabled when `item.quantity <= 1` (icon color `inkMuted` when disabled)
+  - `IconButton(icon: Icon(Icons.remove_outlined), tooltip: l10n.decreaseQuantityTooltip, onPressed: ...)` — disabled when `item.quantity <= 1` (icon color `inkMuted` when disabled)
   - `SizedBox(width: sm)` gap
   - `Text('${item.quantity}', style: titleLarge)` — `ink` color — min width 32dp via `SizedBox`
   - `SizedBox(width: sm)` gap
-  - `IconButton(icon: Icon(Icons.add_outlined), onPressed: ...)`
+  - `IconButton(icon: Icon(Icons.add_outlined), tooltip: l10n.increaseQuantityTooltip, onPressed: ...)`
 - Touch targets: wrap each `IconButton` in `SizedBox(width: 44, height: 44)`
 - Optimistic update: update local state immediately, then call `patchQuantity(delta)`
 - No loading indicator on tap — optimistic only
@@ -249,7 +250,7 @@ Components used in this phase — all exist in codebase, no new installs require
 | Move history empty body | "Location changes will appear here when this item is moved." |
 | Move history error | "Could not load move history. Pull to refresh." |
 | "Unknown location" (null fromLocation) | "Unknown location" |
-| Load more button | "Load more" |
+| Load more button | "Load more moves" |
 | Sub-items section title | "Sub-items" |
 | Sub-items empty | "No sub-items" |
 | Lifetime warranty badge | "Lifetime Warranty ✓" |
@@ -262,6 +263,8 @@ Components used in this phase — all exist in codebase, no new installs require
 | Print QR tooltip | "Print QR label" |
 | QR card print error | "Could not open print dialog. Try again." |
 | Quantity patch error (snackbar) | "Could not update quantity. Changes reverted." |
+| Decrease quantity tooltip | "Decrease quantity" |
+| Increase quantity tooltip | "Increase quantity" |
 
 Destructive actions in this phase: none. No deletion flows introduced. No confirmation dialogs required.
 
