@@ -39,6 +39,7 @@ import '../../features/locations/ui/locations_screen.dart';
 import '../../features/maintenance/ui/maintenance_screen.dart';
 import '../../features/calendar/ui/calendar_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
+import '../../features/templates/ui/template_detail_screen.dart';
 import '../../features/templates/ui/templates_screen.dart';
 import '../../features/payments/ui/screens/paywall_screen.dart';
 import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
@@ -316,6 +317,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.templates,
                 builder: (context, state) => const TemplatesScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => TemplateDetailScreen(
+                      templateId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.calendar,
@@ -575,6 +584,8 @@ abstract final class AppRoutes {
   static String floorPlan(String locationId) => '/locations/$locationId/floor-plan';
 
   static String tagDetail(String id) => '/tags/$id';
+
+  static String templateDetail(String id) => '/templates/$id';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {

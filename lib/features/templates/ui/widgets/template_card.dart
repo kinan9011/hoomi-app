@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -71,7 +73,7 @@ class TemplateCard extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     return GestureDetector(
-      onTap: () => _showEditSheet(context, ref),
+      onTap: () => context.push(AppRoutes.templateDetail(template.id)),
       child: Container(
         decoration: BoxDecoration(
           color: colors.surfaceAlt,
