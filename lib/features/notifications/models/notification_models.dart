@@ -15,24 +15,11 @@ class AppNotification with _$AppNotification {
     required bool isRead,
     required DateTime createdAt,
     String? actionUrl,
-    String? type,
+    @JsonKey(name: 'eventTopic') String? type,
   }) = _AppNotification;
 
   factory AppNotification.fromJson(Map<String, dynamic> json) =>
       _$AppNotificationFromJson(json);
-}
-
-/// Notification preferences returned by GET /api/v1/notifications/preferences.
-@freezed
-class NotificationPreferences with _$NotificationPreferences {
-  const factory NotificationPreferences({
-    @Default(true) bool emailEnabled,
-    @Default(true) bool pushEnabled,
-    @Default(true) bool inAppEnabled,
-  }) = _NotificationPreferences;
-
-  factory NotificationPreferences.fromJson(Map<String, dynamic> json) =>
-      _$NotificationPreferencesFromJson(json);
 }
 
 /// Paginated list of notifications returned by GET /api/v1/notifications.
@@ -47,4 +34,33 @@ class PaginatedNotifications with _$PaginatedNotifications {
 
   factory PaginatedNotifications.fromJson(Map<String, dynamic> json) =>
       _$PaginatedNotificationsFromJson(json);
+}
+
+/// Per-topic notification preference returned by GET /api/v1/notifications/preferences (D-16).
+@freezed
+class NotificationPreference with _$NotificationPreference {
+  const factory NotificationPreference({
+    String? id,
+    required String eventTopic,
+    @Default(true) bool enabled,
+    @Default(true) bool externalEnabled,
+    @Default(true) bool inAppEnabled,
+  }) = _NotificationPreference;
+
+  factory NotificationPreference.fromJson(Map<String, dynamic> json) =>
+      _$NotificationPreferenceFromJson(json);
+}
+
+/// Per-notifier trigger returned by GET /api/v1/notifications/triggers (D-16).
+@freezed
+class NotificationTrigger with _$NotificationTrigger {
+  const factory NotificationTrigger({
+    String? id,
+    required String eventTopic,
+    required String notifierId,
+    @Default(false) bool enabled,
+  }) = _NotificationTrigger;
+
+  factory NotificationTrigger.fromJson(Map<String, dynamic> json) =>
+      _$NotificationTriggerFromJson(json);
 }
