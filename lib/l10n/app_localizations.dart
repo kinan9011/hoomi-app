@@ -6643,6 +6643,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage API keys for external integrations'**
   String get apiKeySettingsTileSubtitle;
+
+  /// No description provided for @tabMoveHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get tabMoveHistory;
+
+  /// No description provided for @moveHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves yet'**
+  String get moveHistoryEmpty;
+
+  /// No description provided for @moveHistoryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location changes will appear here when this item is moved.'**
+  String get moveHistoryEmptyBody;
+
+  /// No description provided for @moveHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load move history. Pull to refresh.'**
+  String get moveHistoryLoadError;
+
+  /// No description provided for @moveHistoryReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get moveHistoryReloadAction;
+
+  /// No description provided for @moveHistoryLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more moves'**
+  String get moveHistoryLoadMore;
+
+  /// No description provided for @moveHistoryUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get moveHistoryUnknownLocation;
+
+  /// No description provided for @lifetimeWarrantyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Warranty ✓'**
+  String get lifetimeWarrantyLabel;
+
+  /// No description provided for @warrantyExpiresLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get warrantyExpiresLabel;
+
+  /// No description provided for @noSubItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No sub-items'**
+  String get noSubItems;
+
+  /// No description provided for @subItemsSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-items'**
+  String get subItemsSectionLabel;
+
+  /// No description provided for @itemQrCardPrintButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get itemQrCardPrintButton;
+
+  /// No description provided for @printQrTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Print QR label'**
+  String get printQrTooltip;
+
+  /// No description provided for @duplicateItemCopyChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy sub-items'**
+  String get duplicateItemCopyChildren;
+
+  /// No description provided for @duplicateItemNameSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'Name suffix'**
+  String get duplicateItemNameSuffix;
+
+  /// No description provided for @duplicateItemQuantityBehavior.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity behavior'**
+  String get duplicateItemQuantityBehavior;
+
+  /// No description provided for @duplicateItemQuantityKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep original quantity'**
+  String get duplicateItemQuantityKeep;
+
+  /// No description provided for @duplicateItemQuantityReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Set to 1'**
+  String get duplicateItemQuantityReset;
+
+  /// No description provided for @insurancePolicyNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy number'**
+  String get insurancePolicyNumberLabel;
+
+  /// No description provided for @insuranceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance notes'**
+  String get insuranceNotesLabel;
+
+  /// No description provided for @decreaseQuantityTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQuantityTooltip;
+
+  /// No description provided for @increaseQuantityTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQuantityTooltip;
+
+  /// No description provided for @quantityPatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update quantity. Changes reverted.'**
+  String get quantityPatchError;
+
+  /// No description provided for @qrPrintError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open print dialog. Try again.'**
+  String get qrPrintError;
 }
 
 class _AppLocalizationsDelegate
