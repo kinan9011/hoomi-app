@@ -15,7 +15,7 @@ _$AppNotificationImpl _$$AppNotificationImplFromJson(
   isRead: json['isRead'] as bool,
   createdAt: DateTime.parse(json['createdAt'] as String),
   actionUrl: json['actionUrl'] as String?,
-  type: json['type'] as String?,
+  type: json['eventTopic'] as String?,
 );
 
 Map<String, dynamic> _$$AppNotificationImplToJson(
@@ -27,23 +27,7 @@ Map<String, dynamic> _$$AppNotificationImplToJson(
   'isRead': instance.isRead,
   'createdAt': instance.createdAt.toIso8601String(),
   'actionUrl': instance.actionUrl,
-  'type': instance.type,
-};
-
-_$NotificationPreferencesImpl _$$NotificationPreferencesImplFromJson(
-  Map<String, dynamic> json,
-) => _$NotificationPreferencesImpl(
-  emailEnabled: json['emailEnabled'] as bool? ?? true,
-  pushEnabled: json['pushEnabled'] as bool? ?? true,
-  inAppEnabled: json['inAppEnabled'] as bool? ?? true,
-);
-
-Map<String, dynamic> _$$NotificationPreferencesImplToJson(
-  _$NotificationPreferencesImpl instance,
-) => <String, dynamic>{
-  'emailEnabled': instance.emailEnabled,
-  'pushEnabled': instance.pushEnabled,
-  'inAppEnabled': instance.inAppEnabled,
+  'eventTopic': instance.type,
 };
 
 _$PaginatedNotificationsImpl _$$PaginatedNotificationsImplFromJson(
@@ -64,4 +48,42 @@ Map<String, dynamic> _$$PaginatedNotificationsImplToJson(
   'total': instance.total,
   'page': instance.page,
   'pageSize': instance.pageSize,
+};
+
+_$NotificationPreferenceImpl _$$NotificationPreferenceImplFromJson(
+  Map<String, dynamic> json,
+) => _$NotificationPreferenceImpl(
+  id: json['id'] as String?,
+  eventTopic: json['eventTopic'] as String,
+  enabled: json['enabled'] as bool? ?? true,
+  externalEnabled: json['externalEnabled'] as bool? ?? true,
+  inAppEnabled: json['inAppEnabled'] as bool? ?? true,
+);
+
+Map<String, dynamic> _$$NotificationPreferenceImplToJson(
+  _$NotificationPreferenceImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'eventTopic': instance.eventTopic,
+  'enabled': instance.enabled,
+  'externalEnabled': instance.externalEnabled,
+  'inAppEnabled': instance.inAppEnabled,
+};
+
+_$NotificationTriggerImpl _$$NotificationTriggerImplFromJson(
+  Map<String, dynamic> json,
+) => _$NotificationTriggerImpl(
+  id: json['id'] as String?,
+  eventTopic: json['eventTopic'] as String,
+  notifierId: json['notifierId'] as String,
+  enabled: json['enabled'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$NotificationTriggerImplToJson(
+  _$NotificationTriggerImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'eventTopic': instance.eventTopic,
+  'notifierId': instance.notifierId,
+  'enabled': instance.enabled,
 };

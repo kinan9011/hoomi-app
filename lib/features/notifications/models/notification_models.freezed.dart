@@ -27,6 +27,7 @@ mixin _$AppNotification {
   bool get isRead => throw _privateConstructorUsedError;
   DateTime get createdAt => throw _privateConstructorUsedError;
   String? get actionUrl => throw _privateConstructorUsedError;
+  @JsonKey(name: 'eventTopic')
   String? get type => throw _privateConstructorUsedError;
 
   /// Serializes this AppNotification to a JSON map.
@@ -53,7 +54,7 @@ abstract class $AppNotificationCopyWith<$Res> {
     bool isRead,
     DateTime createdAt,
     String? actionUrl,
-    String? type,
+    @JsonKey(name: 'eventTopic') String? type,
   });
 }
 
@@ -132,7 +133,7 @@ abstract class _$$AppNotificationImplCopyWith<$Res>
     bool isRead,
     DateTime createdAt,
     String? actionUrl,
-    String? type,
+    @JsonKey(name: 'eventTopic') String? type,
   });
 }
 
@@ -203,7 +204,7 @@ class _$AppNotificationImpl implements _AppNotification {
     required this.isRead,
     required this.createdAt,
     this.actionUrl,
-    this.type,
+    @JsonKey(name: 'eventTopic') this.type,
   });
 
   factory _$AppNotificationImpl.fromJson(Map<String, dynamic> json) =>
@@ -222,6 +223,7 @@ class _$AppNotificationImpl implements _AppNotification {
   @override
   final String? actionUrl;
   @override
+  @JsonKey(name: 'eventTopic')
   final String? type;
 
   @override
@@ -283,7 +285,7 @@ abstract class _AppNotification implements AppNotification {
     required final bool isRead,
     required final DateTime createdAt,
     final String? actionUrl,
-    final String? type,
+    @JsonKey(name: 'eventTopic') final String? type,
   }) = _$AppNotificationImpl;
 
   factory _AppNotification.fromJson(Map<String, dynamic> json) =
@@ -302,6 +304,7 @@ abstract class _AppNotification implements AppNotification {
   @override
   String? get actionUrl;
   @override
+  @JsonKey(name: 'eventTopic')
   String? get type;
 
   /// Create a copy of AppNotification
@@ -310,220 +313,6 @@ abstract class _AppNotification implements AppNotification {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AppNotificationImplCopyWith<_$AppNotificationImpl> get copyWith =>
       throw _privateConstructorUsedError;
-}
-
-NotificationPreferences _$NotificationPreferencesFromJson(
-  Map<String, dynamic> json,
-) {
-  return _NotificationPreferences.fromJson(json);
-}
-
-/// @nodoc
-mixin _$NotificationPreferences {
-  bool get emailEnabled => throw _privateConstructorUsedError;
-  bool get pushEnabled => throw _privateConstructorUsedError;
-  bool get inAppEnabled => throw _privateConstructorUsedError;
-
-  /// Serializes this NotificationPreferences to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of NotificationPreferences
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $NotificationPreferencesCopyWith<NotificationPreferences> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $NotificationPreferencesCopyWith<$Res> {
-  factory $NotificationPreferencesCopyWith(
-    NotificationPreferences value,
-    $Res Function(NotificationPreferences) then,
-  ) = _$NotificationPreferencesCopyWithImpl<$Res, NotificationPreferences>;
-  @useResult
-  $Res call({bool emailEnabled, bool pushEnabled, bool inAppEnabled});
-}
-
-/// @nodoc
-class _$NotificationPreferencesCopyWithImpl<
-  $Res,
-  $Val extends NotificationPreferences
->
-    implements $NotificationPreferencesCopyWith<$Res> {
-  _$NotificationPreferencesCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of NotificationPreferences
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? emailEnabled = null,
-    Object? pushEnabled = null,
-    Object? inAppEnabled = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            emailEnabled: null == emailEnabled
-                ? _value.emailEnabled
-                : emailEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            pushEnabled: null == pushEnabled
-                ? _value.pushEnabled
-                : pushEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            inAppEnabled: null == inAppEnabled
-                ? _value.inAppEnabled
-                : inAppEnabled // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$NotificationPreferencesImplCopyWith<$Res>
-    implements $NotificationPreferencesCopyWith<$Res> {
-  factory _$$NotificationPreferencesImplCopyWith(
-    _$NotificationPreferencesImpl value,
-    $Res Function(_$NotificationPreferencesImpl) then,
-  ) = __$$NotificationPreferencesImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool emailEnabled, bool pushEnabled, bool inAppEnabled});
-}
-
-/// @nodoc
-class __$$NotificationPreferencesImplCopyWithImpl<$Res>
-    extends
-        _$NotificationPreferencesCopyWithImpl<
-          $Res,
-          _$NotificationPreferencesImpl
-        >
-    implements _$$NotificationPreferencesImplCopyWith<$Res> {
-  __$$NotificationPreferencesImplCopyWithImpl(
-    _$NotificationPreferencesImpl _value,
-    $Res Function(_$NotificationPreferencesImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of NotificationPreferences
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? emailEnabled = null,
-    Object? pushEnabled = null,
-    Object? inAppEnabled = null,
-  }) {
-    return _then(
-      _$NotificationPreferencesImpl(
-        emailEnabled: null == emailEnabled
-            ? _value.emailEnabled
-            : emailEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        pushEnabled: null == pushEnabled
-            ? _value.pushEnabled
-            : pushEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        inAppEnabled: null == inAppEnabled
-            ? _value.inAppEnabled
-            : inAppEnabled // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$NotificationPreferencesImpl implements _NotificationPreferences {
-  const _$NotificationPreferencesImpl({
-    this.emailEnabled = true,
-    this.pushEnabled = true,
-    this.inAppEnabled = true,
-  });
-
-  factory _$NotificationPreferencesImpl.fromJson(Map<String, dynamic> json) =>
-      _$$NotificationPreferencesImplFromJson(json);
-
-  @override
-  @JsonKey()
-  final bool emailEnabled;
-  @override
-  @JsonKey()
-  final bool pushEnabled;
-  @override
-  @JsonKey()
-  final bool inAppEnabled;
-
-  @override
-  String toString() {
-    return 'NotificationPreferences(emailEnabled: $emailEnabled, pushEnabled: $pushEnabled, inAppEnabled: $inAppEnabled)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NotificationPreferencesImpl &&
-            (identical(other.emailEnabled, emailEnabled) ||
-                other.emailEnabled == emailEnabled) &&
-            (identical(other.pushEnabled, pushEnabled) ||
-                other.pushEnabled == pushEnabled) &&
-            (identical(other.inAppEnabled, inAppEnabled) ||
-                other.inAppEnabled == inAppEnabled));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, emailEnabled, pushEnabled, inAppEnabled);
-
-  /// Create a copy of NotificationPreferences
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl>
-  get copyWith =>
-      __$$NotificationPreferencesImplCopyWithImpl<
-        _$NotificationPreferencesImpl
-      >(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$NotificationPreferencesImplToJson(this);
-  }
-}
-
-abstract class _NotificationPreferences implements NotificationPreferences {
-  const factory _NotificationPreferences({
-    final bool emailEnabled,
-    final bool pushEnabled,
-    final bool inAppEnabled,
-  }) = _$NotificationPreferencesImpl;
-
-  factory _NotificationPreferences.fromJson(Map<String, dynamic> json) =
-      _$NotificationPreferencesImpl.fromJson;
-
-  @override
-  bool get emailEnabled;
-  @override
-  bool get pushEnabled;
-  @override
-  bool get inAppEnabled;
-
-  /// Create a copy of NotificationPreferences
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
 PaginatedNotifications _$PaginatedNotificationsFromJson(
@@ -762,4 +551,490 @@ abstract class _PaginatedNotifications implements PaginatedNotifications {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$PaginatedNotificationsImplCopyWith<_$PaginatedNotificationsImpl>
   get copyWith => throw _privateConstructorUsedError;
+}
+
+NotificationPreference _$NotificationPreferenceFromJson(
+  Map<String, dynamic> json,
+) {
+  return _NotificationPreference.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NotificationPreference {
+  String? get id => throw _privateConstructorUsedError;
+  String get eventTopic => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  bool get externalEnabled => throw _privateConstructorUsedError;
+  bool get inAppEnabled => throw _privateConstructorUsedError;
+
+  /// Serializes this NotificationPreference to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationPreference
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationPreferenceCopyWith<NotificationPreference> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationPreferenceCopyWith<$Res> {
+  factory $NotificationPreferenceCopyWith(
+    NotificationPreference value,
+    $Res Function(NotificationPreference) then,
+  ) = _$NotificationPreferenceCopyWithImpl<$Res, NotificationPreference>;
+  @useResult
+  $Res call({
+    String? id,
+    String eventTopic,
+    bool enabled,
+    bool externalEnabled,
+    bool inAppEnabled,
+  });
+}
+
+/// @nodoc
+class _$NotificationPreferenceCopyWithImpl<
+  $Res,
+  $Val extends NotificationPreference
+>
+    implements $NotificationPreferenceCopyWith<$Res> {
+  _$NotificationPreferenceCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationPreference
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventTopic = null,
+    Object? enabled = null,
+    Object? externalEnabled = null,
+    Object? inAppEnabled = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            eventTopic: null == eventTopic
+                ? _value.eventTopic
+                : eventTopic // ignore: cast_nullable_to_non_nullable
+                      as String,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            externalEnabled: null == externalEnabled
+                ? _value.externalEnabled
+                : externalEnabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            inAppEnabled: null == inAppEnabled
+                ? _value.inAppEnabled
+                : inAppEnabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationPreferenceImplCopyWith<$Res>
+    implements $NotificationPreferenceCopyWith<$Res> {
+  factory _$$NotificationPreferenceImplCopyWith(
+    _$NotificationPreferenceImpl value,
+    $Res Function(_$NotificationPreferenceImpl) then,
+  ) = __$$NotificationPreferenceImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? id,
+    String eventTopic,
+    bool enabled,
+    bool externalEnabled,
+    bool inAppEnabled,
+  });
+}
+
+/// @nodoc
+class __$$NotificationPreferenceImplCopyWithImpl<$Res>
+    extends
+        _$NotificationPreferenceCopyWithImpl<$Res, _$NotificationPreferenceImpl>
+    implements _$$NotificationPreferenceImplCopyWith<$Res> {
+  __$$NotificationPreferenceImplCopyWithImpl(
+    _$NotificationPreferenceImpl _value,
+    $Res Function(_$NotificationPreferenceImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NotificationPreference
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventTopic = null,
+    Object? enabled = null,
+    Object? externalEnabled = null,
+    Object? inAppEnabled = null,
+  }) {
+    return _then(
+      _$NotificationPreferenceImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        eventTopic: null == eventTopic
+            ? _value.eventTopic
+            : eventTopic // ignore: cast_nullable_to_non_nullable
+                  as String,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        externalEnabled: null == externalEnabled
+            ? _value.externalEnabled
+            : externalEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        inAppEnabled: null == inAppEnabled
+            ? _value.inAppEnabled
+            : inAppEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$NotificationPreferenceImpl implements _NotificationPreference {
+  const _$NotificationPreferenceImpl({
+    this.id,
+    required this.eventTopic,
+    this.enabled = true,
+    this.externalEnabled = true,
+    this.inAppEnabled = true,
+  });
+
+  factory _$NotificationPreferenceImpl.fromJson(Map<String, dynamic> json) =>
+      _$$NotificationPreferenceImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String eventTopic;
+  @override
+  @JsonKey()
+  final bool enabled;
+  @override
+  @JsonKey()
+  final bool externalEnabled;
+  @override
+  @JsonKey()
+  final bool inAppEnabled;
+
+  @override
+  String toString() {
+    return 'NotificationPreference(id: $id, eventTopic: $eventTopic, enabled: $enabled, externalEnabled: $externalEnabled, inAppEnabled: $inAppEnabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationPreferenceImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.eventTopic, eventTopic) ||
+                other.eventTopic == eventTopic) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.externalEnabled, externalEnabled) ||
+                other.externalEnabled == externalEnabled) &&
+            (identical(other.inAppEnabled, inAppEnabled) ||
+                other.inAppEnabled == inAppEnabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    eventTopic,
+    enabled,
+    externalEnabled,
+    inAppEnabled,
+  );
+
+  /// Create a copy of NotificationPreference
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationPreferenceImplCopyWith<_$NotificationPreferenceImpl>
+  get copyWith =>
+      __$$NotificationPreferenceImplCopyWithImpl<_$NotificationPreferenceImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$NotificationPreferenceImplToJson(this);
+  }
+}
+
+abstract class _NotificationPreference implements NotificationPreference {
+  const factory _NotificationPreference({
+    final String? id,
+    required final String eventTopic,
+    final bool enabled,
+    final bool externalEnabled,
+    final bool inAppEnabled,
+  }) = _$NotificationPreferenceImpl;
+
+  factory _NotificationPreference.fromJson(Map<String, dynamic> json) =
+      _$NotificationPreferenceImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String get eventTopic;
+  @override
+  bool get enabled;
+  @override
+  bool get externalEnabled;
+  @override
+  bool get inAppEnabled;
+
+  /// Create a copy of NotificationPreference
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationPreferenceImplCopyWith<_$NotificationPreferenceImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+NotificationTrigger _$NotificationTriggerFromJson(Map<String, dynamic> json) {
+  return _NotificationTrigger.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NotificationTrigger {
+  String? get id => throw _privateConstructorUsedError;
+  String get eventTopic => throw _privateConstructorUsedError;
+  String get notifierId => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this NotificationTrigger to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationTrigger
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationTriggerCopyWith<NotificationTrigger> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationTriggerCopyWith<$Res> {
+  factory $NotificationTriggerCopyWith(
+    NotificationTrigger value,
+    $Res Function(NotificationTrigger) then,
+  ) = _$NotificationTriggerCopyWithImpl<$Res, NotificationTrigger>;
+  @useResult
+  $Res call({String? id, String eventTopic, String notifierId, bool enabled});
+}
+
+/// @nodoc
+class _$NotificationTriggerCopyWithImpl<$Res, $Val extends NotificationTrigger>
+    implements $NotificationTriggerCopyWith<$Res> {
+  _$NotificationTriggerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationTrigger
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventTopic = null,
+    Object? notifierId = null,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            eventTopic: null == eventTopic
+                ? _value.eventTopic
+                : eventTopic // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notifierId: null == notifierId
+                ? _value.notifierId
+                : notifierId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationTriggerImplCopyWith<$Res>
+    implements $NotificationTriggerCopyWith<$Res> {
+  factory _$$NotificationTriggerImplCopyWith(
+    _$NotificationTriggerImpl value,
+    $Res Function(_$NotificationTriggerImpl) then,
+  ) = __$$NotificationTriggerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String? id, String eventTopic, String notifierId, bool enabled});
+}
+
+/// @nodoc
+class __$$NotificationTriggerImplCopyWithImpl<$Res>
+    extends _$NotificationTriggerCopyWithImpl<$Res, _$NotificationTriggerImpl>
+    implements _$$NotificationTriggerImplCopyWith<$Res> {
+  __$$NotificationTriggerImplCopyWithImpl(
+    _$NotificationTriggerImpl _value,
+    $Res Function(_$NotificationTriggerImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NotificationTrigger
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? eventTopic = null,
+    Object? notifierId = null,
+    Object? enabled = null,
+  }) {
+    return _then(
+      _$NotificationTriggerImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        eventTopic: null == eventTopic
+            ? _value.eventTopic
+            : eventTopic // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notifierId: null == notifierId
+            ? _value.notifierId
+            : notifierId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$NotificationTriggerImpl implements _NotificationTrigger {
+  const _$NotificationTriggerImpl({
+    this.id,
+    required this.eventTopic,
+    required this.notifierId,
+    this.enabled = false,
+  });
+
+  factory _$NotificationTriggerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$NotificationTriggerImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String eventTopic;
+  @override
+  final String notifierId;
+  @override
+  @JsonKey()
+  final bool enabled;
+
+  @override
+  String toString() {
+    return 'NotificationTrigger(id: $id, eventTopic: $eventTopic, notifierId: $notifierId, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationTriggerImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.eventTopic, eventTopic) ||
+                other.eventTopic == eventTopic) &&
+            (identical(other.notifierId, notifierId) ||
+                other.notifierId == notifierId) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, eventTopic, notifierId, enabled);
+
+  /// Create a copy of NotificationTrigger
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationTriggerImplCopyWith<_$NotificationTriggerImpl> get copyWith =>
+      __$$NotificationTriggerImplCopyWithImpl<_$NotificationTriggerImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$NotificationTriggerImplToJson(this);
+  }
+}
+
+abstract class _NotificationTrigger implements NotificationTrigger {
+  const factory _NotificationTrigger({
+    final String? id,
+    required final String eventTopic,
+    required final String notifierId,
+    final bool enabled,
+  }) = _$NotificationTriggerImpl;
+
+  factory _NotificationTrigger.fromJson(Map<String, dynamic> json) =
+      _$NotificationTriggerImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String get eventTopic;
+  @override
+  String get notifierId;
+  @override
+  bool get enabled;
+
+  /// Create a copy of NotificationTrigger
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationTriggerImplCopyWith<_$NotificationTriggerImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
