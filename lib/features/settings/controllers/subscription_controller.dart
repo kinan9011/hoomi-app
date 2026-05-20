@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -78,6 +79,7 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
         paymentsData: AsyncData(results[2] as List<PaymentEntry>),
       );
     } catch (error, stack) {
+      printError(error, stack, '[SubscriptionController] load failed');
       state = state.copyWith(
         subscriptionData: AsyncError(error, stack),
         usageData: AsyncError(error, stack),
@@ -94,6 +96,7 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
       state = state.copyWith(isSubmitting: false);
       await load();
     } catch (error) {
+      printError(error, null, '[SubscriptionController] cancelSubscription failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

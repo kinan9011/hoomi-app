@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../auth/auth_controller.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
@@ -84,6 +85,7 @@ class MembersController extends StateNotifier<MembersState> {
       final data = await _repository.fetchMembers();
       state = state.copyWith(members: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[MembersController] load failed');
       state = state.copyWith(members: AsyncError(error, stack));
     }
   }
@@ -104,6 +106,7 @@ class MembersController extends StateNotifier<MembersState> {
       }
       state = state.copyWith(isRemoving: false, clearRemovingId: true);
     } catch (error) {
+      printError(error, null, '[MembersController] removeMember failed');
       state = state.copyWith(
         isRemoving: false,
         clearRemovingId: true,
@@ -118,6 +121,7 @@ class MembersController extends StateNotifier<MembersState> {
       await _repository.updateMemberRole(memberId, role);
       await load();
     } catch (error) {
+      printError(error, null, '[MembersController] updateMemberRole failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }

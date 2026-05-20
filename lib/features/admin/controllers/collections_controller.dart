@@ -2,6 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -57,6 +58,7 @@ class CollectionsController extends StateNotifier<CollectionsState> {
       final data = await _repository.fetchCollections();
       state = state.copyWith(collections: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[CollectionsController] load failed');
       state = state.copyWith(collections: AsyncError(error, stack));
     }
   }
@@ -67,6 +69,7 @@ class CollectionsController extends StateNotifier<CollectionsState> {
       await _repository.deleteCollection(collectionId);
       await load();
     } catch (error) {
+      printError(error, null, '[CollectionsController] deleteCollection failed');
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),

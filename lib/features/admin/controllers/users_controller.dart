@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -88,6 +89,7 @@ class UsersController extends StateNotifier<UsersState> {
         currentPage: 1,
       );
     } catch (e, st) {
+      printError(e, st, '[UsersController] load failed');
       state = state.copyWith(users: AsyncError(e, st));
     }
   }
@@ -111,6 +113,7 @@ class UsersController extends StateNotifier<UsersState> {
         isLoadingMore: false,
       );
     } catch (e) {
+      printError(e, null, '[UsersController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
         sectionError: e.toString(),
@@ -129,6 +132,7 @@ class UsersController extends StateNotifier<UsersState> {
       await _repository.blockUser(userId);
       await load();
     } catch (e) {
+      printError(e, null, '[UsersController] blockUser failed');
       state = state.copyWith(sectionError: e.toString());
     }
   }
@@ -139,6 +143,7 @@ class UsersController extends StateNotifier<UsersState> {
       await _repository.unblockUser(userId);
       await load();
     } catch (e) {
+      printError(e, null, '[UsersController] unblockUser failed');
       state = state.copyWith(sectionError: e.toString());
     }
   }
@@ -149,6 +154,7 @@ class UsersController extends StateNotifier<UsersState> {
       await _repository.deleteUser(userId);
       await load();
     } catch (e) {
+      printError(e, null, '[UsersController] deleteUser failed');
       state = state.copyWith(sectionError: e.toString());
     }
   }
@@ -159,6 +165,7 @@ class UsersController extends StateNotifier<UsersState> {
       await _repository.assignRole(userId, role);
       await load();
     } catch (e) {
+      printError(e, null, '[UsersController] assignRole failed');
       state = state.copyWith(sectionError: e.toString());
     }
   }

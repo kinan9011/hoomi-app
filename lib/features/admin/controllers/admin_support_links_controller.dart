@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -79,6 +80,7 @@ class AdminSupportLinksController
         supportLinks: settings.supportLinks,
       );
     } catch (e) {
+      printError(e, null, '[AdminSupportLinksController] load failed');
       state = state.copyWith(
         isLoading: false,
         sectionError: e.toString(),
@@ -157,6 +159,7 @@ class AdminSupportLinksController
       ]);
       state = state.copyWith(isSaving: false);
     } catch (e) {
+      printError(e, null, '[AdminSupportLinksController] save failed');
       state = state.copyWith(
         isSaving: false,
         sectionError: e.toString(),

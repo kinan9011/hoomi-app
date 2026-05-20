@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/tools_controller.dart';
 
@@ -160,7 +161,8 @@ class ToolsScreen extends ConsumerWidget {
       await tempFile.writeAsBytes(bytes);
       if (!context.mounted) return;
       await Share.shareXFiles([XFile(tempFile.path)]);
-    } catch (_) {
+    } catch (e) {
+      printLog('[ToolsScreen] _onExportCsv: $e');
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Export failed.')),
@@ -234,7 +236,8 @@ class ToolsScreen extends ConsumerWidget {
       await tempFile.writeAsBytes(bytes);
       if (!context.mounted) return;
       await Share.shareXFiles([XFile(tempFile.path)]);
-    } catch (_) {
+    } catch (e) {
+      printLog('[ToolsScreen] _onExportBackup: $e');
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Backup export failed.')),

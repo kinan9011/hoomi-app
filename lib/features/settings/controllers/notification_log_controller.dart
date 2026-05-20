@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -64,6 +65,7 @@ class NotificationLogController
       );
       state = state.copyWith(entries: AsyncData(result));
     } catch (e, st) {
+      printError(e, st, '[NotificationLogController] load failed');
       state = state.copyWith(entries: AsyncError(e, st));
     }
   }
@@ -87,6 +89,7 @@ class NotificationLogController
         entries: const AsyncData([]),
       );
     } catch (e, st) {
+      printError(e, st, '[NotificationLogController] clearLog failed');
       state = state.copyWith(isClearing: false, entries: AsyncError(e, st));
     }
   }

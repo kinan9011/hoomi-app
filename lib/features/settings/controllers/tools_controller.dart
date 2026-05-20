@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 
 class ToolsState {
@@ -59,6 +60,7 @@ class ToolsController extends StateNotifier<ToolsState> {
       state = state.copyWith(isSubmitting: false);
       return bytes;
     } catch (error) {
+      printError(error, null, '[ToolsController] exportBackup failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -75,6 +77,7 @@ class ToolsController extends StateNotifier<ToolsState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
+      printError(error, null, '[ToolsController] importBackup failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -91,6 +94,7 @@ class ToolsController extends StateNotifier<ToolsState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
+      printError(error, null, '[ToolsController] runUtility failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -109,6 +113,7 @@ class ToolsController extends StateNotifier<ToolsState> {
       state = state.copyWith(isSubmitting: false);
       return true;
     } catch (error) {
+      printError(error, null, '[ToolsController] wipeInventory failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

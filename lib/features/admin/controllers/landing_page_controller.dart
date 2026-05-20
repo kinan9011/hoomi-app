@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -49,6 +50,7 @@ class LandingPageController extends StateNotifier<LandingPageState> {
       final data = await _repository.fetchLandingPage();
       state = state.copyWith(content: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[LandingPageController] load failed');
       state = state.copyWith(content: AsyncError(error, stack));
     }
   }
@@ -59,6 +61,7 @@ class LandingPageController extends StateNotifier<LandingPageState> {
       await _repository.saveLandingPage(content);
       await load();
     } catch (error) {
+      printError(error, null, '[LandingPageController] save failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

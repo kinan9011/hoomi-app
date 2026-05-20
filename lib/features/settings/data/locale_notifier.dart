@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import 'theme_mode_notifier.dart';
 
 /// Riverpod provider for the current app locale.
@@ -25,8 +26,8 @@ class LocaleNotifier extends StateNotifier<Locale?> {
     try {
       final stored = await _prefs.getString(Env.appLocaleKey);
       state = stored != null ? Locale(stored) : null;
-    } catch (_) {
-      // Keep null (device default) on error — do NOT crash.
+    } catch (e) {
+      printLog('[LocaleNotifier] load: $e');
     }
   }
 

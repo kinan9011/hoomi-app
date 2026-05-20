@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -66,6 +67,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
       final data = await _repository.fetchNotifiers();
       state = state.copyWith(notifiers: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[NotifiersController] load failed');
       state = state.copyWith(notifiers: AsyncError(error, stack));
     }
   }
@@ -85,6 +87,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         isSubmitting: false,
       );
     } catch (error) {
+      printError(error, null, '[NotifiersController] createNotifier failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
     }
@@ -110,6 +113,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
       state =
           state.copyWith(notifiers: AsyncData(updated), isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[NotifiersController] updateNotifier failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
     }
@@ -133,6 +137,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         isActive: isActive,
       );
     } catch (error) {
+      printError(error, null, '[NotifiersController] toggleActive failed');
       // Roll back
       state = state.copyWith(
         notifiers: AsyncData(current),
@@ -151,6 +156,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
         clearDeletingId: true,
       );
     } catch (error) {
+      printError(error, null, '[NotifiersController] deleteNotifier failed');
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),
@@ -164,6 +170,7 @@ class NotifiersController extends StateNotifier<NotifiersState> {
       await _repository.testNotifier(id);
       state = state.copyWith(clearTestingId: true);
     } catch (error) {
+      printError(error, null, '[NotifiersController] testNotifier failed');
       state = state.copyWith(
         clearTestingId: true,
         sectionError: error.toString(),

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -60,6 +61,7 @@ class SharesController extends StateNotifier<SharesState> {
       final data = await _repository.fetchShares();
       state = state.copyWith(shares: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[SharesController] load failed');
       state = state.copyWith(shares: AsyncError(error, stack));
     }
   }
@@ -76,6 +78,7 @@ class SharesController extends StateNotifier<SharesState> {
         isCreating: false,
       );
     } catch (error) {
+      printError(error, null, '[SharesController] createShare failed');
       state =
           state.copyWith(isCreating: false, sectionError: error.toString());
     }
@@ -91,6 +94,7 @@ class SharesController extends StateNotifier<SharesState> {
       await _repository.deleteShare(id);
       state = state.copyWith(clearDeletingId: true);
     } catch (error) {
+      printError(error, null, '[SharesController] revokeShare failed');
       // Re-add on failure
       state = state.copyWith(
         shares: AsyncData([...current]),

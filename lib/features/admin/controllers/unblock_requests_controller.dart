@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -57,6 +58,7 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       final data = await _repository.fetchUnblockRequests();
       state = state.copyWith(requests: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[UnblockRequestsController] load failed');
       state = state.copyWith(requests: AsyncError(error, stack));
     }
   }
@@ -70,6 +72,7 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       await _repository.approveUnblockRequest(requestId);
       await load();
     } catch (error) {
+      printError(error, null, '[UnblockRequestsController] approveRequest failed');
       state = state.copyWith(
         clearActionRequestId: true,
         sectionError: error.toString(),
@@ -88,6 +91,7 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       await _repository.denyUnblockRequest(requestId, reason);
       await load();
     } catch (error) {
+      printError(error, null, '[UnblockRequestsController] denyRequest failed');
       state = state.copyWith(
         clearActionRequestId: true,
         sectionError: error.toString(),

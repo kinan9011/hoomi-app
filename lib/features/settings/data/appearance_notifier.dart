@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/env.dart';
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 
@@ -66,8 +67,8 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
         cardStyle: _parseCardStyle(cardStyle),
         themeMode: _parseThemeMode(themeMode),
       );
-    } catch (_) {
-      // Keep defaults on any error — do NOT crash.
+    } catch (e) {
+      printLog('[AppearanceNotifier] load: $e');
     }
   }
 

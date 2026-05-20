@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -60,6 +61,7 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
       final keys = await _repository.fetchApiKeys();
       state = state.copyWith(apiKeys: AsyncData(keys));
     } catch (e, st) {
+      printError(e, st, '[ApiKeysController] load failed');
       state = state.copyWith(apiKeys: AsyncError(e, st));
     }
   }
@@ -89,6 +91,7 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
       );
       return newKey; // Return WITH value — caller (UI) shows it once in dialog
     } catch (e) {
+      printError(e, null, '[ApiKeysController] createKey failed');
       state = state.copyWith(isSubmitting: false, sectionError: e.toString());
       return null;
     }
@@ -107,6 +110,7 @@ class ApiKeysController extends StateNotifier<ApiKeysState> {
         );
       }
     } catch (e) {
+      printError(e, null, '[ApiKeysController] deleteKey failed');
       state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
       rethrow;
     }

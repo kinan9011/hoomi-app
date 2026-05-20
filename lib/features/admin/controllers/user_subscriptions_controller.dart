@@ -2,6 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -92,6 +93,7 @@ class UserSubscriptionsController
         currentPage: 1,
       );
     } catch (e, st) {
+      printError(e, st, '[UserSubscriptionsController] load failed');
       state = state.copyWith(users: AsyncError(e, st));
     }
   }
@@ -115,6 +117,7 @@ class UserSubscriptionsController
         isLoadingMore: false,
       );
     } catch (e) {
+      printError(e, null, '[UserSubscriptionsController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
         sectionError: e.toString(),
@@ -128,6 +131,7 @@ class UserSubscriptionsController
       await _repository.assignUserTier(userId, tierId);
       await load();
     } catch (error) {
+      printError(error, null, '[UserSubscriptionsController] assignTier failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }
@@ -139,6 +143,7 @@ class UserSubscriptionsController
       state = state.copyWith(selectedUserIds: {});
       await load();
     } catch (error) {
+      printError(error, null, '[UserSubscriptionsController] bulkAssign failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }

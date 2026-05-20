@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/env.dart';
+import '../../../../core/logging/logs.dart';
 import '../../../../features/settings/data/theme_mode_notifier.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -38,7 +39,8 @@ class _NotificationToggleTileState
           _loaded = true;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[NotificationToggleTile] _loadPreference: $e');
       if (mounted) {
         setState(() {
           _enabled = true;
@@ -53,8 +55,8 @@ class _NotificationToggleTileState
     try {
       final store = ref.read(appPreferencesStoreProvider);
       await store.setString(Env.notificationsEnabledKey, value.toString());
-    } catch (_) {
-      // Best-effort persistence; keep local state updated
+    } catch (e) {
+      printLog('[NotificationToggleTile] _toggle: $e');
     }
   }
 

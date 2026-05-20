@@ -2,6 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -64,6 +65,7 @@ class BrandingController extends StateNotifier<BrandingState> {
       final data = await _repository.fetchBranding();
       state = state.copyWith(branding: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[BrandingController] load failed');
       state = state.copyWith(branding: AsyncError(error, stack));
     }
   }
@@ -77,6 +79,7 @@ class BrandingController extends StateNotifier<BrandingState> {
           await _repository.uploadLogo(state.pendingLogoPath!);
           state = state.copyWith(clearPendingLogoPath: true);
         } catch (error) {
+          printError(error, null, '[BrandingController] uploadLogo failed');
           state = state.copyWith(
             isSubmitting: false,
             sectionError: 'Logo upload failed: ${error.toString()}',
@@ -86,6 +89,7 @@ class BrandingController extends StateNotifier<BrandingState> {
       }
       await load();
     } catch (error) {
+      printError(error, null, '[BrandingController] save failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -105,6 +109,7 @@ class BrandingController extends StateNotifier<BrandingState> {
       await _repository.deleteLogo();
       await load();
     } catch (error) {
+      printError(error, null, '[BrandingController] deleteLogo failed');
       state = state.copyWith(sectionError: error.toString());
     }
   }

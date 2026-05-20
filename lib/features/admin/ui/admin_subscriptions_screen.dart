@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -337,7 +338,8 @@ class _TierDialogState extends ConsumerState<_TierDialog> {
           setState(() => _limitsError = 'Must be a JSON object.');
           return;
         }
-      } catch (_) {
+      } catch (e) {
+        printLog('[AdminSubscriptionsScreen] _save limits JSON: $e');
         setState(() => _limitsError = 'Invalid JSON. Check your input.');
         return;
       }

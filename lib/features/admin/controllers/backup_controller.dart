@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -93,6 +94,7 @@ class BackupController extends StateNotifier<BackupState> {
       final data = await _repository.fetchBackups();
       state = state.copyWith(backups: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[BackupController] loadBackups failed');
       state = state.copyWith(backups: AsyncError(error, stack));
     }
   }
@@ -103,6 +105,7 @@ class BackupController extends StateNotifier<BackupState> {
       final data = await _repository.fetchSchedules();
       state = state.copyWith(schedules: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[BackupController] loadSchedules failed');
       state = state.copyWith(schedules: AsyncError(error, stack));
     }
   }
@@ -123,6 +126,7 @@ class BackupController extends StateNotifier<BackupState> {
       _pollTimer =
           Timer.periodic(const Duration(seconds: 3), (_) => _pollJob(job.id));
     } catch (e) {
+      printError(e, null, '[BackupController] startExport failed');
       state = state.copyWith(isExporting: false, sectionError: e.toString());
     }
   }
@@ -137,8 +141,8 @@ class BackupController extends StateNotifier<BackupState> {
         state = state.copyWith(isExporting: false, clearJobId: true);
         if (job.status == 'completed') await loadBackups();
       }
-    } catch (_) {
-      // Silent — keep polling
+    } catch (e) {
+      printLog('[BackupController] _pollJob: $e');
     }
   }
 
@@ -152,6 +156,7 @@ class BackupController extends StateNotifier<BackupState> {
       await _repository.importBackup(filePath, strategy);
       await loadBackups();
     } catch (e) {
+      printError(e, null, '[BackupController] importBackup failed');
       state = state.copyWith(isImporting: false, sectionError: e.toString());
       return;
     }
@@ -169,6 +174,7 @@ class BackupController extends StateNotifier<BackupState> {
       await _repository.deleteBackup(id);
       await loadBackups();
     } catch (e) {
+      printError(e, null, '[BackupController] deleteBackup failed');
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: e.toString(),
@@ -188,6 +194,7 @@ class BackupController extends StateNotifier<BackupState> {
       await _repository.createSchedule(input);
       await loadSchedules();
     } catch (e) {
+      printError(e, null, '[BackupController] createSchedule failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: e.toString(),
@@ -203,6 +210,7 @@ class BackupController extends StateNotifier<BackupState> {
       await _repository.updateSchedule(id, input);
       await loadSchedules();
     } catch (e) {
+      printError(e, null, '[BackupController] updateSchedule failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: e.toString(),
@@ -218,6 +226,7 @@ class BackupController extends StateNotifier<BackupState> {
       await _repository.deleteSchedule(id);
       await loadSchedules();
     } catch (e) {
+      printError(e, null, '[BackupController] deleteSchedule failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: e.toString(),

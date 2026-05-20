@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -50,6 +51,7 @@ class ModulesController extends StateNotifier<ModulesState> {
       final data = await _repository.fetchModules();
       state = state.copyWith(modules: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[ModulesController] load failed');
       state = state.copyWith(modules: AsyncError(error, stack));
     }
   }
@@ -61,6 +63,7 @@ class ModulesController extends StateNotifier<ModulesState> {
       await _repository.toggleModule(id, enabled);
       await load();
     } catch (error) {
+      printError(error, null, '[ModulesController] toggleModule failed');
       state = state.copyWith(clearActionId: true, sectionError: error.toString());
       return;
     }

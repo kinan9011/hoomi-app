@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -54,6 +55,7 @@ class TrashController extends StateNotifier<TrashState> {
       final items = await _repository.fetchTrash();
       state = state.copyWith(data: AsyncData(items));
     } catch (error, stack) {
+      printError(error, stack, '[TrashController] load failed');
       state = state.copyWith(
         data: AsyncError(error, stack),
         sectionError: error.toString(),
@@ -71,6 +73,7 @@ class TrashController extends StateNotifier<TrashState> {
         data: AsyncData(current.where((i) => i.id != id).toList()),
       );
     } catch (error) {
+      printError(error, null, '[TrashController] restoreItem failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

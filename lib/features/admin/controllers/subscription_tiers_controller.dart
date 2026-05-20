@@ -2,6 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -63,6 +64,7 @@ class SubscriptionTiersController
       final data = await _repository.fetchTiers();
       state = state.copyWith(tiers: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[SubscriptionTiersController] load failed');
       state = state.copyWith(tiers: AsyncError(error, stack));
     }
   }
@@ -73,6 +75,7 @@ class SubscriptionTiersController
       await _repository.createTier(input);
       await load();
     } catch (error) {
+      printError(error, null, '[SubscriptionTiersController] createTier failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -88,6 +91,7 @@ class SubscriptionTiersController
       await _repository.updateTier(id, input);
       await load();
     } catch (error) {
+      printError(error, null, '[SubscriptionTiersController] updateTier failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),
@@ -104,6 +108,7 @@ class SubscriptionTiersController
       await _repository.deleteTier(id);
       await load();
     } catch (error) {
+      printError(error, null, '[SubscriptionTiersController] deleteTier failed');
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),

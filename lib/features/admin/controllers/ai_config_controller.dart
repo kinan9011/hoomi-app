@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -49,6 +50,7 @@ class AiConfigController extends StateNotifier<AiConfigState> {
       final data = await _repository.fetchMcpConfig();
       state = state.copyWith(config: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[AiConfigController] load failed');
       state = state.copyWith(config: AsyncError(error, stack));
     }
   }
@@ -59,6 +61,7 @@ class AiConfigController extends StateNotifier<AiConfigState> {
       await _repository.saveMcpConfig(config);
       await load();
     } catch (error) {
+      printError(error, null, '[AiConfigController] save failed');
       state = state.copyWith(
         isSubmitting: false,
         sectionError: error.toString(),

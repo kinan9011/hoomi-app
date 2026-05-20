@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../auth/ui/auth_error_banner.dart';
 import '../data/admin_repository.dart';
@@ -90,6 +91,7 @@ class _AdminInstanceSettingsScreenState
         _isLoading = false;
       });
     } catch (e) {
+      printLog('[AdminInstanceSettingsScreen] _load: $e');
       if (!mounted) return;
       setState(() {
         _error = e.toString();
@@ -125,6 +127,7 @@ class _AdminInstanceSettingsScreenState
         const SnackBar(content: Text('Instance settings saved')),
       );
     } catch (e) {
+      printLog('[AdminInstanceSettingsScreen] _save: $e');
       if (!mounted) return;
       setState(() => _error = e.toString());
     } finally {

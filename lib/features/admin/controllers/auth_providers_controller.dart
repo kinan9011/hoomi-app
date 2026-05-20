@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/admin_repository.dart';
 import '../models/admin_models.dart';
 
@@ -59,6 +60,7 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       final data = await _repository.fetchAuthProviders();
       state = state.copyWith(providers: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[AuthProvidersController] load failed');
       state = state.copyWith(providers: AsyncError(error, stack));
     }
   }
@@ -69,6 +71,7 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       await _repository.createAuthProvider(input);
       await load();
     } catch (error) {
+      printError(error, null, '[AuthProvidersController] createProvider failed');
       state = state.copyWith(isSubmitting: false, sectionError: error.toString());
       return;
     }
@@ -81,6 +84,7 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       await _repository.updateAuthProvider(id, input);
       await load();
     } catch (error) {
+      printError(error, null, '[AuthProvidersController] updateProvider failed');
       state = state.copyWith(isSubmitting: false, sectionError: error.toString());
       return;
     }
@@ -94,6 +98,7 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
       await _repository.deleteAuthProvider(id);
       await load();
     } catch (error) {
+      printError(error, null, '[AuthProvidersController] deleteProvider failed');
       state = state.copyWith(clearDeletingId: true, sectionError: error.toString());
       return;
     }

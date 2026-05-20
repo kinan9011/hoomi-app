@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -71,6 +72,7 @@ class RolesController extends StateNotifier<RolesState> {
         permissions: results[1] as List<RolePermissionCategory>,
       );
     } catch (error, stack) {
+      printError(error, stack, '[RolesController] load failed');
       state = state.copyWith(roles: AsyncError(error, stack));
     }
   }
@@ -90,6 +92,7 @@ class RolesController extends StateNotifier<RolesState> {
         isSubmitting: false,
       );
     } catch (error) {
+      printError(error, null, '[RolesController] createRole failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
     }
@@ -118,6 +121,7 @@ class RolesController extends StateNotifier<RolesState> {
           .toList();
       state = state.copyWith(roles: AsyncData(updated), isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[RolesController] updateRole failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
     }
@@ -133,6 +137,7 @@ class RolesController extends StateNotifier<RolesState> {
         clearDeletingId: true,
       );
     } catch (error) {
+      printError(error, null, '[RolesController] deleteRole failed');
       state = state.copyWith(
         clearDeletingId: true,
         sectionError: error.toString(),

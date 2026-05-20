@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -54,6 +55,7 @@ class CollectionController extends StateNotifier<CollectionState> {
       final data = await _repository.fetchGroup();
       state = state.copyWith(groupInfo: AsyncData(data));
     } catch (error, stack) {
+      printError(error, stack, '[CollectionController] load failed');
       state = state.copyWith(groupInfo: AsyncError(error, stack));
     }
   }
@@ -73,6 +75,7 @@ class CollectionController extends StateNotifier<CollectionState> {
       await load();
       state = state.copyWith(isSaving: false);
     } catch (error) {
+      printError(error, null, '[CollectionController] save failed');
       state = state.copyWith(isSaving: false, sectionError: error.toString());
     }
   }

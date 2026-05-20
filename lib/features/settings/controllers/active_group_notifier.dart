@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/logging/logs.dart';
 import '../data/settings_repository.dart';
 import '../models/settings_models.dart';
 
@@ -40,8 +41,8 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
       if (storedId != null && mounted) {
         _ref?.read(activeGroupIdProvider.notifier).state = storedId;
       }
-    } catch (_) {
-      // SharedPreferences requires platform binding; silently skip in tests.
+    } catch (e) {
+      printLog('[ActiveGroupNotifier] init prefs: $e');
     }
     try {
       final repo = _ref?.read(settingsRepositoryProvider);
@@ -53,8 +54,8 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
           await _persist(group.id);
         }
       }
-    } catch (_) {
-      // Network unavailable or not yet authenticated — skip silently.
+    } catch (e) {
+      printLog('[ActiveGroupNotifier] init fetchGroup: $e');
     }
   }
 
@@ -70,9 +71,8 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_activeGroupIdKey, groupId);
-    } catch (_) {
-      // SharedPreferences requires platform binding; silently skip in tests
-      // or environments where the binding is not initialized.
+    } catch (e) {
+      printLog('[ActiveGroupNotifier] _persist: $e');
     }
   }
 }

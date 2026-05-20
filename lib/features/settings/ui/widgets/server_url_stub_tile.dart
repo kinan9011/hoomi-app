@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/env.dart';
+import '../../../../core/logging/logs.dart';
 import '../../../payments/models/subscription_models.dart';
 import '../../../payments/ui/widgets/subscription_guard.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -36,7 +37,8 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
           _controller.text = resolved;
         });
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ServerUrlStubTile] _loadServerUrl: $e');
       if (mounted) {
         setState(() {
           _controller.text = Env.defaultBaseUrl;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
@@ -215,7 +216,8 @@ class _ApiKeysScreenState extends ConsumerState<ApiKeysScreen> {
     if (confirmed != true || !mounted) return;
     try {
       await ref.read(apiKeysControllerProvider.notifier).deleteKey(key.id);
-    } catch (_) {
+    } catch (e) {
+      printLog('[ApiKeysScreen] _confirmDelete: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.apiKeyDeleteError)),

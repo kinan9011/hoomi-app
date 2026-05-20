@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/settings_repository.dart';
@@ -53,7 +54,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
           SnackBar(content: Text(l10n.passwordUpdatedNote)),
         );
       }
-    } catch (_) {
+    } catch (e) {
+      printLog('[ChangePasswordScreen] _submit: $e');
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         // Clear the current password field — it is wrong/compromised and should
