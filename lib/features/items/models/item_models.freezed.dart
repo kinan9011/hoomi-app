@@ -3278,6 +3278,8 @@ mixin _$ItemsQuery {
   ItemsSort get sort => throw _privateConstructorUsedError;
   int get page => throw _privateConstructorUsedError;
   int get pageSize => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get parentId => throw _privateConstructorUsedError;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -3302,6 +3304,7 @@ abstract class $ItemsQueryCopyWith<$Res> {
     ItemsSort sort,
     int page,
     int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   });
 }
 
@@ -3328,6 +3331,7 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
     Object? sort = null,
     Object? page = null,
     Object? pageSize = null,
+    Object? parentId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3363,6 +3367,10 @@ class _$ItemsQueryCopyWithImpl<$Res, $Val extends ItemsQuery>
                 ? _value.pageSize
                 : pageSize // ignore: cast_nullable_to_non_nullable
                       as int,
+            parentId: freezed == parentId
+                ? _value.parentId
+                : parentId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3387,6 +3395,7 @@ abstract class _$$ItemsQueryImplCopyWith<$Res>
     ItemsSort sort,
     int page,
     int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   });
 }
 
@@ -3412,6 +3421,7 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
     Object? sort = null,
     Object? page = null,
     Object? pageSize = null,
+    Object? parentId = freezed,
   }) {
     return _then(
       _$ItemsQueryImpl(
@@ -3447,6 +3457,10 @@ class __$$ItemsQueryImplCopyWithImpl<$Res>
             ? _value.pageSize
             : pageSize // ignore: cast_nullable_to_non_nullable
                   as int,
+        parentId: freezed == parentId
+            ? _value.parentId
+            : parentId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3464,6 +3478,7 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     this.sort = ItemsSort.newest,
     this.page = 1,
     this.pageSize = 25,
+    @JsonKey(includeIfNull: false) this.parentId,
   }) : _locationIds = locationIds,
        _tagIds = tagIds,
        super._();
@@ -3504,10 +3519,13 @@ class _$ItemsQueryImpl extends _ItemsQuery {
   @override
   @JsonKey()
   final int pageSize;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? parentId;
 
   @override
   String toString() {
-    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize)';
+    return 'ItemsQuery(search: $search, locationIds: $locationIds, tagIds: $tagIds, includeArchived: $includeArchived, photoFilter: $photoFilter, sort: $sort, page: $page, pageSize: $pageSize, parentId: $parentId)';
   }
 
   @override
@@ -3528,7 +3546,9 @@ class _$ItemsQueryImpl extends _ItemsQuery {
             (identical(other.sort, sort) || other.sort == sort) &&
             (identical(other.page, page) || other.page == page) &&
             (identical(other.pageSize, pageSize) ||
-                other.pageSize == pageSize));
+                other.pageSize == pageSize) &&
+            (identical(other.parentId, parentId) ||
+                other.parentId == parentId));
   }
 
   @override
@@ -3542,6 +3562,7 @@ class _$ItemsQueryImpl extends _ItemsQuery {
     sort,
     page,
     pageSize,
+    parentId,
   );
 
   /// Create a copy of ItemsQuery
@@ -3563,6 +3584,7 @@ abstract class _ItemsQuery extends ItemsQuery {
     final ItemsSort sort,
     final int page,
     final int pageSize,
+    @JsonKey(includeIfNull: false) final String? parentId,
   }) = _$ItemsQueryImpl;
   const _ItemsQuery._() : super._();
 
@@ -3582,6 +3604,9 @@ abstract class _ItemsQuery extends ItemsQuery {
   int get page;
   @override
   int get pageSize;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get parentId;
 
   /// Create a copy of ItemsQuery
   /// with the given fields replaced by the non-null parameter values.
@@ -9638,6 +9663,12 @@ mixin _$ItemDuplicateRequest {
   bool get copyMaintenance => throw _privateConstructorUsedError;
   bool get copyAttachments => throw _privateConstructorUsedError;
   bool get copyCustomFields => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  bool? get copyChildren => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get nameSuffix => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get quantityBehavior => throw _privateConstructorUsedError;
 
   /// Serializes this ItemDuplicateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -9660,6 +9691,9 @@ abstract class $ItemDuplicateRequestCopyWith<$Res> {
     bool copyMaintenance,
     bool copyAttachments,
     bool copyCustomFields,
+    @JsonKey(includeIfNull: false) bool? copyChildren,
+    @JsonKey(includeIfNull: false) String? nameSuffix,
+    @JsonKey(includeIfNull: false) String? quantityBehavior,
   });
 }
 
@@ -9684,6 +9718,9 @@ class _$ItemDuplicateRequestCopyWithImpl<
     Object? copyMaintenance = null,
     Object? copyAttachments = null,
     Object? copyCustomFields = null,
+    Object? copyChildren = freezed,
+    Object? nameSuffix = freezed,
+    Object? quantityBehavior = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -9699,6 +9736,18 @@ class _$ItemDuplicateRequestCopyWithImpl<
                 ? _value.copyCustomFields
                 : copyCustomFields // ignore: cast_nullable_to_non_nullable
                       as bool,
+            copyChildren: freezed == copyChildren
+                ? _value.copyChildren
+                : copyChildren // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            nameSuffix: freezed == nameSuffix
+                ? _value.nameSuffix
+                : nameSuffix // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            quantityBehavior: freezed == quantityBehavior
+                ? _value.quantityBehavior
+                : quantityBehavior // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -9718,6 +9767,9 @@ abstract class _$$ItemDuplicateRequestImplCopyWith<$Res>
     bool copyMaintenance,
     bool copyAttachments,
     bool copyCustomFields,
+    @JsonKey(includeIfNull: false) bool? copyChildren,
+    @JsonKey(includeIfNull: false) String? nameSuffix,
+    @JsonKey(includeIfNull: false) String? quantityBehavior,
   });
 }
 
@@ -9738,6 +9790,9 @@ class __$$ItemDuplicateRequestImplCopyWithImpl<$Res>
     Object? copyMaintenance = null,
     Object? copyAttachments = null,
     Object? copyCustomFields = null,
+    Object? copyChildren = freezed,
+    Object? nameSuffix = freezed,
+    Object? quantityBehavior = freezed,
   }) {
     return _then(
       _$ItemDuplicateRequestImpl(
@@ -9753,6 +9808,18 @@ class __$$ItemDuplicateRequestImplCopyWithImpl<$Res>
             ? _value.copyCustomFields
             : copyCustomFields // ignore: cast_nullable_to_non_nullable
                   as bool,
+        copyChildren: freezed == copyChildren
+            ? _value.copyChildren
+            : copyChildren // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        nameSuffix: freezed == nameSuffix
+            ? _value.nameSuffix
+            : nameSuffix // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        quantityBehavior: freezed == quantityBehavior
+            ? _value.quantityBehavior
+            : quantityBehavior // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -9765,6 +9832,9 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
     this.copyMaintenance = true,
     this.copyAttachments = true,
     this.copyCustomFields = true,
+    @JsonKey(includeIfNull: false) this.copyChildren,
+    @JsonKey(includeIfNull: false) this.nameSuffix,
+    @JsonKey(includeIfNull: false) this.quantityBehavior,
   });
 
   factory _$ItemDuplicateRequestImpl.fromJson(Map<String, dynamic> json) =>
@@ -9779,10 +9849,19 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
   @override
   @JsonKey()
   final bool copyCustomFields;
+  @override
+  @JsonKey(includeIfNull: false)
+  final bool? copyChildren;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? nameSuffix;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? quantityBehavior;
 
   @override
   String toString() {
-    return 'ItemDuplicateRequest(copyMaintenance: $copyMaintenance, copyAttachments: $copyAttachments, copyCustomFields: $copyCustomFields)';
+    return 'ItemDuplicateRequest(copyMaintenance: $copyMaintenance, copyAttachments: $copyAttachments, copyCustomFields: $copyCustomFields, copyChildren: $copyChildren, nameSuffix: $nameSuffix, quantityBehavior: $quantityBehavior)';
   }
 
   @override
@@ -9795,7 +9874,13 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
             (identical(other.copyAttachments, copyAttachments) ||
                 other.copyAttachments == copyAttachments) &&
             (identical(other.copyCustomFields, copyCustomFields) ||
-                other.copyCustomFields == copyCustomFields));
+                other.copyCustomFields == copyCustomFields) &&
+            (identical(other.copyChildren, copyChildren) ||
+                other.copyChildren == copyChildren) &&
+            (identical(other.nameSuffix, nameSuffix) ||
+                other.nameSuffix == nameSuffix) &&
+            (identical(other.quantityBehavior, quantityBehavior) ||
+                other.quantityBehavior == quantityBehavior));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9805,6 +9890,9 @@ class _$ItemDuplicateRequestImpl implements _ItemDuplicateRequest {
     copyMaintenance,
     copyAttachments,
     copyCustomFields,
+    copyChildren,
+    nameSuffix,
+    quantityBehavior,
   );
 
   /// Create a copy of ItemDuplicateRequest
@@ -9830,6 +9918,9 @@ abstract class _ItemDuplicateRequest implements ItemDuplicateRequest {
     final bool copyMaintenance,
     final bool copyAttachments,
     final bool copyCustomFields,
+    @JsonKey(includeIfNull: false) final bool? copyChildren,
+    @JsonKey(includeIfNull: false) final String? nameSuffix,
+    @JsonKey(includeIfNull: false) final String? quantityBehavior,
   }) = _$ItemDuplicateRequestImpl;
 
   factory _ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =
@@ -9841,6 +9932,15 @@ abstract class _ItemDuplicateRequest implements ItemDuplicateRequest {
   bool get copyAttachments;
   @override
   bool get copyCustomFields;
+  @override
+  @JsonKey(includeIfNull: false)
+  bool? get copyChildren;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get nameSuffix;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get quantityBehavior;
 
   /// Create a copy of ItemDuplicateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -11389,5 +11489,445 @@ abstract class _OcrReceiptResult implements OcrReceiptResult {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$OcrReceiptResultImplCopyWith<_$OcrReceiptResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemMoveEvent _$ItemMoveEventFromJson(Map<String, dynamic> json) {
+  return _ItemMoveEvent.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemMoveEvent {
+  String get id => throw _privateConstructorUsedError;
+  ItemLocationSummary? get fromLocation => throw _privateConstructorUsedError;
+  ItemLocationSummary get toLocation => throw _privateConstructorUsedError;
+  DateTime get movedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemMoveEvent to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemMoveEventCopyWith<ItemMoveEvent> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemMoveEventCopyWith<$Res> {
+  factory $ItemMoveEventCopyWith(
+    ItemMoveEvent value,
+    $Res Function(ItemMoveEvent) then,
+  ) = _$ItemMoveEventCopyWithImpl<$Res, ItemMoveEvent>;
+  @useResult
+  $Res call({
+    String id,
+    ItemLocationSummary? fromLocation,
+    ItemLocationSummary toLocation,
+    DateTime movedAt,
+  });
+
+  $ItemLocationSummaryCopyWith<$Res>? get fromLocation;
+  $ItemLocationSummaryCopyWith<$Res> get toLocation;
+}
+
+/// @nodoc
+class _$ItemMoveEventCopyWithImpl<$Res, $Val extends ItemMoveEvent>
+    implements $ItemMoveEventCopyWith<$Res> {
+  _$ItemMoveEventCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? fromLocation = freezed,
+    Object? toLocation = null,
+    Object? movedAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fromLocation: freezed == fromLocation
+                ? _value.fromLocation
+                : fromLocation // ignore: cast_nullable_to_non_nullable
+                      as ItemLocationSummary?,
+            toLocation: null == toLocation
+                ? _value.toLocation
+                : toLocation // ignore: cast_nullable_to_non_nullable
+                      as ItemLocationSummary,
+            movedAt: null == movedAt
+                ? _value.movedAt
+                : movedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemLocationSummaryCopyWith<$Res>? get fromLocation {
+    if (_value.fromLocation == null) {
+      return null;
+    }
+
+    return $ItemLocationSummaryCopyWith<$Res>(_value.fromLocation!, (value) {
+      return _then(_value.copyWith(fromLocation: value) as $Val);
+    });
+  }
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ItemLocationSummaryCopyWith<$Res> get toLocation {
+    return $ItemLocationSummaryCopyWith<$Res>(_value.toLocation, (value) {
+      return _then(_value.copyWith(toLocation: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemMoveEventImplCopyWith<$Res>
+    implements $ItemMoveEventCopyWith<$Res> {
+  factory _$$ItemMoveEventImplCopyWith(
+    _$ItemMoveEventImpl value,
+    $Res Function(_$ItemMoveEventImpl) then,
+  ) = __$$ItemMoveEventImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    ItemLocationSummary? fromLocation,
+    ItemLocationSummary toLocation,
+    DateTime movedAt,
+  });
+
+  @override
+  $ItemLocationSummaryCopyWith<$Res>? get fromLocation;
+  @override
+  $ItemLocationSummaryCopyWith<$Res> get toLocation;
+}
+
+/// @nodoc
+class __$$ItemMoveEventImplCopyWithImpl<$Res>
+    extends _$ItemMoveEventCopyWithImpl<$Res, _$ItemMoveEventImpl>
+    implements _$$ItemMoveEventImplCopyWith<$Res> {
+  __$$ItemMoveEventImplCopyWithImpl(
+    _$ItemMoveEventImpl _value,
+    $Res Function(_$ItemMoveEventImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? fromLocation = freezed,
+    Object? toLocation = null,
+    Object? movedAt = null,
+  }) {
+    return _then(
+      _$ItemMoveEventImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fromLocation: freezed == fromLocation
+            ? _value.fromLocation
+            : fromLocation // ignore: cast_nullable_to_non_nullable
+                  as ItemLocationSummary?,
+        toLocation: null == toLocation
+            ? _value.toLocation
+            : toLocation // ignore: cast_nullable_to_non_nullable
+                  as ItemLocationSummary,
+        movedAt: null == movedAt
+            ? _value.movedAt
+            : movedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemMoveEventImpl implements _ItemMoveEvent {
+  const _$ItemMoveEventImpl({
+    required this.id,
+    this.fromLocation,
+    required this.toLocation,
+    required this.movedAt,
+  });
+
+  factory _$ItemMoveEventImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemMoveEventImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final ItemLocationSummary? fromLocation;
+  @override
+  final ItemLocationSummary toLocation;
+  @override
+  final DateTime movedAt;
+
+  @override
+  String toString() {
+    return 'ItemMoveEvent(id: $id, fromLocation: $fromLocation, toLocation: $toLocation, movedAt: $movedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemMoveEventImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.fromLocation, fromLocation) ||
+                other.fromLocation == fromLocation) &&
+            (identical(other.toLocation, toLocation) ||
+                other.toLocation == toLocation) &&
+            (identical(other.movedAt, movedAt) || other.movedAt == movedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, fromLocation, toLocation, movedAt);
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemMoveEventImplCopyWith<_$ItemMoveEventImpl> get copyWith =>
+      __$$ItemMoveEventImplCopyWithImpl<_$ItemMoveEventImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemMoveEventImplToJson(this);
+  }
+}
+
+abstract class _ItemMoveEvent implements ItemMoveEvent {
+  const factory _ItemMoveEvent({
+    required final String id,
+    final ItemLocationSummary? fromLocation,
+    required final ItemLocationSummary toLocation,
+    required final DateTime movedAt,
+  }) = _$ItemMoveEventImpl;
+
+  factory _ItemMoveEvent.fromJson(Map<String, dynamic> json) =
+      _$ItemMoveEventImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  ItemLocationSummary? get fromLocation;
+  @override
+  ItemLocationSummary get toLocation;
+  @override
+  DateTime get movedAt;
+
+  /// Create a copy of ItemMoveEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemMoveEventImplCopyWith<_$ItemMoveEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ItemMovesPage _$ItemMovesPageFromJson(Map<String, dynamic> json) {
+  return _ItemMovesPage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ItemMovesPage {
+  List<ItemMoveEvent> get items => throw _privateConstructorUsedError;
+  String? get nextCursor => throw _privateConstructorUsedError;
+
+  /// Serializes this ItemMovesPage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ItemMovesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ItemMovesPageCopyWith<ItemMovesPage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ItemMovesPageCopyWith<$Res> {
+  factory $ItemMovesPageCopyWith(
+    ItemMovesPage value,
+    $Res Function(ItemMovesPage) then,
+  ) = _$ItemMovesPageCopyWithImpl<$Res, ItemMovesPage>;
+  @useResult
+  $Res call({List<ItemMoveEvent> items, String? nextCursor});
+}
+
+/// @nodoc
+class _$ItemMovesPageCopyWithImpl<$Res, $Val extends ItemMovesPage>
+    implements $ItemMovesPageCopyWith<$Res> {
+  _$ItemMovesPageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ItemMovesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ItemMoveEvent>,
+            nextCursor: freezed == nextCursor
+                ? _value.nextCursor
+                : nextCursor // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ItemMovesPageImplCopyWith<$Res>
+    implements $ItemMovesPageCopyWith<$Res> {
+  factory _$$ItemMovesPageImplCopyWith(
+    _$ItemMovesPageImpl value,
+    $Res Function(_$ItemMovesPageImpl) then,
+  ) = __$$ItemMovesPageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<ItemMoveEvent> items, String? nextCursor});
+}
+
+/// @nodoc
+class __$$ItemMovesPageImplCopyWithImpl<$Res>
+    extends _$ItemMovesPageCopyWithImpl<$Res, _$ItemMovesPageImpl>
+    implements _$$ItemMovesPageImplCopyWith<$Res> {
+  __$$ItemMovesPageImplCopyWithImpl(
+    _$ItemMovesPageImpl _value,
+    $Res Function(_$ItemMovesPageImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ItemMovesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? nextCursor = freezed}) {
+    return _then(
+      _$ItemMovesPageImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ItemMoveEvent>,
+        nextCursor: freezed == nextCursor
+            ? _value.nextCursor
+            : nextCursor // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ItemMovesPageImpl implements _ItemMovesPage {
+  const _$ItemMovesPageImpl({
+    required final List<ItemMoveEvent> items,
+    this.nextCursor,
+  }) : _items = items;
+
+  factory _$ItemMovesPageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ItemMovesPageImplFromJson(json);
+
+  final List<ItemMoveEvent> _items;
+  @override
+  List<ItemMoveEvent> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  final String? nextCursor;
+
+  @override
+  String toString() {
+    return 'ItemMovesPage(items: $items, nextCursor: $nextCursor)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ItemMovesPageImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.nextCursor, nextCursor) ||
+                other.nextCursor == nextCursor));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    nextCursor,
+  );
+
+  /// Create a copy of ItemMovesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ItemMovesPageImplCopyWith<_$ItemMovesPageImpl> get copyWith =>
+      __$$ItemMovesPageImplCopyWithImpl<_$ItemMovesPageImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ItemMovesPageImplToJson(this);
+  }
+}
+
+abstract class _ItemMovesPage implements ItemMovesPage {
+  const factory _ItemMovesPage({
+    required final List<ItemMoveEvent> items,
+    final String? nextCursor,
+  }) = _$ItemMovesPageImpl;
+
+  factory _ItemMovesPage.fromJson(Map<String, dynamic> json) =
+      _$ItemMovesPageImpl.fromJson;
+
+  @override
+  List<ItemMoveEvent> get items;
+  @override
+  String? get nextCursor;
+
+  /// Create a copy of ItemMovesPage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ItemMovesPageImplCopyWith<_$ItemMovesPageImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
