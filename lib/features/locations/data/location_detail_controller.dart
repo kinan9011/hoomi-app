@@ -32,7 +32,7 @@ class LocationDetailState {
       isRefreshing = false,
       items = const [],
       total = 0,
-      page = 0,
+      page = 1,
       isLoadingMore = false;
 
   final String locationId;
@@ -157,7 +157,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   Future<void> deleteLocation(BuildContext context) async {
     try {
       await _repository.deleteLocation(state.locationId);
-      if (mounted) Navigator.of(context).maybePop();
+      if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (error) {
       if (mounted) {
         state = state.copyWith(

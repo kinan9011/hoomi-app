@@ -138,7 +138,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
   Future<void> deleteTag(BuildContext context) async {
     try {
       await _tagsRepo.deleteTag(state.tagId);
-      if (mounted) Navigator.of(context).maybePop();
+      if (mounted && context.mounted) Navigator.of(context).maybePop();
     } catch (error) {
       if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: error);
     }
