@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/notification_models.dart';
 
 final notificationsRepositoryProvider =
@@ -124,6 +125,7 @@ class NotificationsRepository {
     try {
       return await request();
     } on DioException catch (de) {
+      printError(de, de.stackTrace, '[NotificationsRepository] request failed');
       // If an interceptor already mapped the error to a typed exception, re-throw it.
       final inner = de.error;
       if (inner is Exception) throw inner;

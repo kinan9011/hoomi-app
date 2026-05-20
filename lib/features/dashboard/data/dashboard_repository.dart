@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/dashboard_models.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
@@ -60,6 +61,7 @@ class DashboardRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      printError(error, error.stackTrace, '[DashboardRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

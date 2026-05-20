@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
@@ -91,6 +92,7 @@ class TemplatesRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      printError(error, error.stackTrace, '[TemplatesRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

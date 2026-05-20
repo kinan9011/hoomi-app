@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../core/logging/logs.dart';
+
 // Sentinels used so copyWith(field: null) actually clears nullable fields.
 const Object _sentinel = Object();
 
@@ -130,6 +132,7 @@ class LabelSheetController extends StateNotifier<LabelSheetState> {
       final pngBytes = byteData!.buffer.asUint8List();
       await _shareBytes(pngBytes, 'label_sheet.png');
     } catch (error) {
+      printError(error, null, '[LabelSheetController] generate failed');
       state = state.copyWith(isLoading: false, error: error);
       return;
     }

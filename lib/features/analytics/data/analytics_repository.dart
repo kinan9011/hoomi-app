@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
 
@@ -103,6 +104,7 @@ class AnalyticsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      printError(error, error.stackTrace, '[AnalyticsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) throw mapped;
       throw ApiErrorMapper.map(error);

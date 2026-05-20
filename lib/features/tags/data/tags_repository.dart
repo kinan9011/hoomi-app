@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/tag_models.dart';
 
 final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
@@ -68,6 +69,7 @@ class TagsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      printError(error, error.stackTrace, '[TagsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

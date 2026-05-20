@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/location_models.dart';
 
 final locationsRepositoryProvider = Provider<LocationsRepository>((ref) {
@@ -141,6 +142,7 @@ class LocationsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      printError(error, error.stackTrace, '[LocationsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;
