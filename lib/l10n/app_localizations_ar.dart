@@ -676,6 +676,21 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get itemsExcludeSelectedTags => 'Exclude selected tags';
+
+  @override
+  String get itemsCustomFieldName => 'Custom field';
+
+  @override
+  String get itemsCustomFieldValue => 'Value';
+
+  @override
+  String get itemsAddCustomFieldFilter => 'Add field filter';
+
+  @override
+  String get itemsBulkExportSelected => 'Export selected';
+
+  @override
   String itemsPerPageValue(int count) {
     return '$count لكل صفحة';
   }

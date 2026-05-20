@@ -7,6 +7,7 @@ import '../../../locations/models/location_models.dart';
 import '../../../locations/ui/widgets/taxonomy_picker.dart';
 import '../../../locations/ui/widgets/taxonomy_picker_field.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 
 class ItemsFilterSheet extends ConsumerStatefulWidget {
@@ -23,6 +24,8 @@ class ItemsFilterSheet extends ConsumerStatefulWidget {
     required bool includeArchived,
     required PhotoFilter photoFilter,
     required int pageSize,
+    required bool negateTags,
+    required List<String> customFieldFilters,
   })
   onApply;
 
@@ -36,6 +39,11 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
   late bool _includeArchived;
   late PhotoFilter _photoFilter;
   late int _pageSize;
+  late bool _negateTags;
+  List<({String fieldName, String value})> _customFieldFilters = [];
+  List<String> _availableFieldNames = [];
+  bool _fieldsLoading = false;
+  final List<TextEditingController> _valueControllers = [];
 
   @override
   void initState() {
@@ -45,6 +53,42 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
     _includeArchived = widget.initialQuery.includeArchived;
     _photoFilter = widget.initialQuery.photoFilter;
     _pageSize = widget.initialQuery.pageSize;
+    _negateTags = widget.initialQuery.negateTags;
+    _customFieldFilters = widget.initialQuery.customFieldFilters
+        .map((s) {
+          final idx = s.indexOf('=');
+          if (idx < 0) return (fieldName: s, value: '');
+          return (fieldName: s.substring(0, idx), value: s.substring(idx + 1));
+        })
+        .toList();
+    for (final f in _customFieldFilters) {
+      _valueControllers.add(TextEditingController(text: f.value));
+    }
+    _loadFieldNames();
+  }
+
+  @override
+  void dispose() {
+    for (final c in _valueControllers) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _loadFieldNames() async {
+    setState(() => _fieldsLoading = true);
+    try {
+      final names =
+          await ref.read(itemsRepositoryProvider).fetchCustomFieldNames();
+      if (mounted) {
+        setState(() {
+          _availableFieldNames = names;
+          _fieldsLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _fieldsLoading = false);
+    }
   }
 
   @override
@@ -91,6 +135,23 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                 _tagIds = _tagIds
                     .where((value) => value != id)
                     .toList(growable: false);
+              }),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.itemsExcludeSelectedTags),
+              value: _negateTags,
+              onChanged: (v) => setState(() => _negateTags = v),
+            ),
+            // Custom field filter rows
+            for (var i = 0; i < _customFieldFilters.length; i++)
+              _buildCustomFieldRow(context, l10n, i),
+            TextButton.icon(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.itemsAddCustomFieldFilter),
+              onPressed: () => setState(() {
+                _customFieldFilters.add((fieldName: '', value: ''));
+                _valueControllers.add(TextEditingController());
               }),
             ),
             const SizedBox(height: HoomiSpacing.md),
@@ -153,6 +214,11 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
                     includeArchived: _includeArchived,
                     photoFilter: _photoFilter,
                     pageSize: _pageSize,
+                    negateTags: _negateTags,
+                    customFieldFilters: _customFieldFilters
+                        .where((f) => f.fieldName.isNotEmpty)
+                        .map((f) => '${f.fieldName}=${f.value}')
+                        .toList(growable: false),
                   );
                   if (context.mounted) {
                     Navigator.of(context).pop();
@@ -164,6 +230,71 @@ class _ItemsFilterSheetState extends ConsumerState<ItemsFilterSheet> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildCustomFieldRow(
+    BuildContext context,
+    AppLocalizations l10n,
+    int index,
+  ) {
+    final filter = _customFieldFilters[index];
+    final valueCtrl = _valueControllers[index];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: HoomiSpacing.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: _fieldsLoading
+                ? const Center(child: CircularProgressIndicator())
+                : DropdownButtonFormField<String>(
+                    initialValue: filter.fieldName.isNotEmpty ? filter.fieldName : null,
+                    decoration: InputDecoration(
+                      labelText: l10n.itemsCustomFieldName,
+                    ),
+                    items: _availableFieldNames
+                        .map(
+                          (name) => DropdownMenuItem(
+                            value: name,
+                            child: Text(name),
+                          ),
+                        )
+                        .toList(growable: false),
+                    onChanged: (val) {
+                      if (val != null) {
+                        setState(() {
+                          _customFieldFilters[index] = (
+                            fieldName: val,
+                            value: filter.value,
+                          );
+                        });
+                      }
+                    },
+                  ),
+          ),
+          const SizedBox(width: HoomiSpacing.sm),
+          Expanded(
+            child: TextField(
+              controller: valueCtrl,
+              decoration: InputDecoration(labelText: l10n.itemsCustomFieldValue),
+              onChanged: (val) {
+                _customFieldFilters[index] = (
+                  fieldName: filter.fieldName,
+                  value: val,
+                );
+              },
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () => setState(() {
+              _customFieldFilters.removeAt(index);
+              _valueControllers.removeAt(index).dispose();
+            }),
+          ),
+        ],
       ),
     );
   }
