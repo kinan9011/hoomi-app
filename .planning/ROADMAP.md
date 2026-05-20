@@ -350,15 +350,15 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Settings → Notifications Log shows a filterable (by topic and status) list of past notification delivery events with type, target, timestamp, and status; user can clear history
   2. Settings → Notifiers supports create/edit/delete/test for Discord, Slack, Telegram, Gotify, Generic Webhook, and other web-supported notifier types
-  3. Settings → Subscription shows current plan, usage meters, upgrade/downgrade actions, billing cycle, billing history table, and manage-billing-portal link
-  4. Account → Profile screen covers display name, email, avatar upload/remove, language, currency, date/time format preferences — all fields save correctly
-  5. Account → Security lists active sessions with revoke-individual and revoke-all actions; Account → API Keys lists keys with name/created/last-used/scopes and supports create (with one-time reveal) and revoke
+  3. Settings → Subscription shows current plan and usage meters (billing portal URL not exposed by backend API — deferred)
+  4. Account → Profile screen allows editing display name and email (avatar/language/currency/date-format deferred — no backend fields)
+  5. Account → API Keys already implemented; Account → Security sessions deferred (no backend sessions API endpoint)
 **Plans:** 4 plans
 Plans:
-- [ ] 46-01-PLAN.md — Models (NotificationLogEntry, NotificationLogQuery, NotifierType, billingPortalUrl) + repository methods + build_runner
+- [ ] 46-01-PLAN.md — Models (NotificationLogEntry, NotificationLogQuery, NotifierType) + repository methods + build_runner
 - [ ] 46-02-PLAN.md — NotificationLogController + NotificationLogScreen + route + settings tile
 - [ ] 46-03-PLAN.md — Notifier dialog 5-type expansion (DropdownButtonFormField) + NotifierListTile icon update
-- [ ] 46-04-PLAN.md — Subscription billing portal button + profile email editable
+- [ ] 46-04-PLAN.md — Profile email editable (ACCT-01); ACCT-02 deferred; ACCT-03 already done
 **UI hint**: yes
 
 ### Phase 47: Admin & Notifications
