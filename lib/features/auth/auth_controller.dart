@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
 import '../../core/api/dio_provider.dart';
+import '../../core/logging/logs.dart';
 import 'data/auth_repository.dart';
 import 'models/auth_models.dart';
 
@@ -106,8 +107,9 @@ class AuthController extends StateNotifier<AuthState> {
     } on SessionExpiredException {
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
-    } catch (_) {
+    } catch (e) {
       // Network/server error — token still valid, stay authenticated with cached state.
+      printLog('[AuthController] checkSession network/server error: $e');
       read(activeAuthTokenProvider.notifier).state = storedToken;
       state = const AuthState(status: AuthStatus.authenticated, keepSignedIn: true);
       _scheduleUserFetchRetry(storedToken);
@@ -148,7 +150,8 @@ class AuthController extends StateNotifier<AuthState> {
         keepSignedIn: keepSignedIn,
         pendingEmail: email,
       );
-    } on AppException catch (_) {
+    } on AppException catch (e) {
+      printError(e, null, '[AuthController] login failed');
       state = AuthState(
         status: AuthStatus.failure,
         errorMessage: 'login',
@@ -172,7 +175,8 @@ class AuthController extends StateNotifier<AuthState> {
         status: AuthStatus.unauthenticated,
         pendingEmail: request.email,
       );
-    } on AppException {
+    } on AppException catch (e) {
+      printError(e, null, '[AuthController] register failed');
       state = state.copyWith(
         status: AuthStatus.failure,
         errorMessage: 'register',
@@ -208,7 +212,8 @@ class AuthController extends StateNotifier<AuthState> {
         keepSignedIn: state.keepSignedIn,
         pendingEmail: state.pendingEmail,
       );
-    } on AppException {
+    } on AppException catch (e) {
+      printError(e, null, '[AuthController] verifyTwoFactor failed');
       state = AuthState(
         status: AuthStatus.twoFactorRequired,
         keepSignedIn: state.keepSignedIn,
@@ -221,8 +226,9 @@ class AuthController extends StateNotifier<AuthState> {
   Future<void> logout() async {
     try {
       await _repository.logout();
-    } catch (_) {
+    } catch (e) {
       // Local logout still wins even if the backend call fails.
+      printLog('[AuthController] logout backend call failed: $e');
     } finally {
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
@@ -247,8 +253,9 @@ class AuthController extends StateNotifier<AuthState> {
       try {
         final user = await _repository.currentUser();
         if (mounted) state = state.copyWith(user: user);
-      } catch (_) {
+      } catch (e) {
         // Still offline — leave state as-is.
+        printLog('[AuthController] _scheduleUserFetchRetry still offline: $e');
       }
     });
   }
@@ -286,10 +293,12 @@ class AuthController extends StateNotifier<AuthState> {
         keepSignedIn: keepSignedIn,
         pendingEmail: pendingEmail,
       );
-    } on SessionExpiredException {
+    } on SessionExpiredException catch (e) {
+      printError(e, null, '[AuthController] _completeAuthenticatedSession session expired');
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
-    } on AppException {
+    } on AppException catch (e) {
+      printError(e, null, '[AuthController] _completeAuthenticatedSession failed');
       await _clearSession();
       state = AuthState(
         status: AuthStatus.failure,

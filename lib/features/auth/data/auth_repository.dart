@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/logging/logs.dart';
 import '../models/auth_models.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
@@ -87,8 +88,9 @@ class AuthRepository {
           .cast<Map<String, dynamic>>()
           .map(OidcProvider.fromJson)
           .toList();
-    } catch (_) {
+    } catch (e) {
       // Public endpoint; never block login form on provider fetch failure
+      printLog('[AuthRepository] fetchOidcProviders failed: $e');
       return [];
     }
   }
@@ -119,7 +121,8 @@ class AuthRepository {
         ),
       );
       return UnblockRequest.fromJson(r.data ?? const {});
-    } catch (_) {
+    } catch (e) {
+      printLog('[AuthRepository] fetchUnblockRequest failed: $e');
       return null;
     }
   }

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/server_config_provider.dart';
 import '../../../core/api/server_url.dart';
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
@@ -54,8 +55,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       final providers =
           await ref.read(authRepositoryProvider).fetchOidcProviders();
       if (mounted) setState(() => _oidcProviders = providers);
-    } catch (_) {
+    } catch (e) {
       // Silent failure — OIDC section simply won't appear
+      printLog('[LoginScreen] OIDC providers load failed: $e');
     }
   }
 
