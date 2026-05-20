@@ -1292,6 +1292,36 @@ abstract class AppLocalizations {
   /// **'{updatedCount, plural, =0 {Bulk edit completed with errors} =1 {1 item updated with some errors} other {{updatedCount} items updated with some errors}}'**
   String itemsBulkPartialSuccess(int updatedCount);
 
+  /// No description provided for @itemsExcludeSelectedTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude selected tags'**
+  String get itemsExcludeSelectedTags;
+
+  /// No description provided for @itemsCustomFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom field'**
+  String get itemsCustomFieldName;
+
+  /// No description provided for @itemsCustomFieldValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get itemsCustomFieldValue;
+
+  /// No description provided for @itemsAddCustomFieldFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add field filter'**
+  String get itemsAddCustomFieldFilter;
+
+  /// No description provided for @itemsBulkExportSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Export selected'**
+  String get itemsBulkExportSelected;
+
   /// No description provided for @itemsPerPageValue.
   ///
   /// In en, this message translates to:

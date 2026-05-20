@@ -212,6 +212,18 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                             );
                           },
                           onClearAll: controller.clearFilters,
+                          onRemoveCustomFieldFilter: (filter) {
+                            controller.applyFilters(
+                              customFieldFilters: state.query.customFieldFilters
+                                  .where((f) => f != filter)
+                                  .toList(growable: false),
+                            );
+                          },
+                          onToggleNegateTags: () {
+                            controller.applyFilters(
+                              negateTags: !state.query.negateTags,
+                            );
+                          },
                         ),
                         if (state.error != null && state.items.isNotEmpty) ...[
                           const SizedBox(height: HoomiSpacing.md),
@@ -348,6 +360,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                 required bool includeArchived,
                 required PhotoFilter photoFilter,
                 required int pageSize,
+                required bool negateTags,
+                required List<String> customFieldFilters,
               }) async {
                 await controller.applyFilters(
                   locationIds: locationIds,
@@ -355,6 +369,8 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
                   includeArchived: includeArchived,
                   photoFilter: photoFilter,
                   pageSize: pageSize,
+                  negateTags: negateTags,
+                  customFieldFilters: customFieldFilters,
                 );
               },
         );

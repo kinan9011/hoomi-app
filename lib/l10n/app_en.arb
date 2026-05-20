@@ -247,6 +247,11 @@
       }
     }
   },
+  "itemsExcludeSelectedTags": "Exclude selected tags",
+  "itemsCustomFieldName": "Custom field",
+  "itemsCustomFieldValue": "Value",
+  "itemsAddCustomFieldFilter": "Add field filter",
+  "itemsBulkExportSelected": "Export selected",
   "itemsPerPageValue": "{count} per page",
   "@itemsPerPageValue": {
     "placeholders": {
