@@ -31,6 +31,13 @@ class TemplatesRepository {
     return TemplatesPage(items: items, total: items.length, page: 1, pageSize: items.length);
   }
 
+  Future<ItemTemplateOut> fetchTemplate(String id) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/templates/$id'),
+    );
+    return ItemTemplateOut.fromJson(response.data ?? const {});
+  }
+
   Future<ItemTemplateOut> createTemplate(TemplateCreateBody body) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
