@@ -90,6 +90,7 @@ Phase 41 must complete first (auth is foundational). Phases 42-48 are independen
 - Web source: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/frontend` (Nuxt/Vue app)
 - CalendarScreen list mode: bool _isListMode (not CalendarFormat enum); TableCalendar locked to CalendarFormat.month
 - ANA-01 verified: all 7 analytics sections confirmed present in analytics_screen.dart (DonutCard x2, LineCard, BarCard, ListCard x2, LentCard); AnalyticsItemRow drill-down via context.push('/items/${item.id}')
+- MAINT-01 UI complete: FAB + item picker (_ItemPickerDialog with itemsRepositoryProvider) + _DateFilterChipRow (All/This week/This month) + snooze IconButton + snooze bottom sheet on MaintenanceEntryCard
 
 ## Next Command
 

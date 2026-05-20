@@ -174,6 +174,13 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
                                 .markComplete(entry),
                             child: Text(l10n.maintenanceMarkCompleteAction),
                           ),
+                  // Snooze (scheduled only)
+                  if (_isScheduled)
+                    IconButton(
+                      icon: const Icon(Icons.snooze),
+                      tooltip: 'Snooze',
+                      onPressed: () => _showSnoozeSheet(context),
+                    ),
                   // Edit
                   IconButton(
                     icon: Icon(
@@ -210,6 +217,65 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         ),
       ),
     );
+  }
+
+  Future<void> _showSnoozeSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(HoomiSpacing.md),
+              child: Text(
+                'Snooze until...',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_today),
+              title: const Text('1 week'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snooze(const Duration(days: 7));
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_month),
+              title: const Text('2 weeks'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snooze(const Duration(days: 14));
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.event),
+              title: const Text('1 month'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _snoozeOneMonth();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _snooze(Duration duration) {
+    ref
+        .read(maintenanceControllerProvider.notifier)
+        .snooze(widget.entry, duration);
+  }
+
+  void _snoozeOneMonth() {
+    final base = widget.entry.scheduledDate ?? DateTime.now();
+    final newDate = DateTime(base.year, base.month + 1, base.day);
+    final duration = newDate.difference(base);
+    ref
+        .read(maintenanceControllerProvider.notifier)
+        .snooze(widget.entry, duration);
   }
 
   Future<void> _confirmDelete(
