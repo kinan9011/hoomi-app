@@ -322,7 +322,7 @@ Plans:
 - [x] 44-01-PLAN.md — TemplatesRepository.fetchTemplate + TemplateDetailController (new file)
 - [x] 44-02-PLAN.md — TagDetailController deleteTag/reload + TagDetailScreen description/edit/delete/token-migration
 - [x] 44-03-PLAN.md — LocationDetailController items pagination + deleteLocation + reload
-- [ ] 44-04-PLAN.md — LocationDetailScreen items list/FAB/PopupMenu/floor-plan + app_router floor-plan route
+- [x] 44-04-PLAN.md — LocationDetailScreen items list/FAB/PopupMenu/floor-plan + app_router floor-plan route
 - [ ] 44-05-PLAN.md — TemplateDetailScreen (new) + app_router template route + TemplateCard tap wiring
 
 ### Phase 45: Reports, Tools & Shared Links

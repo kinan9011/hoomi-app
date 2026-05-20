@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Complete Web Frontend Parity
 status: in_progress
-last_updated: "2026-05-20T16:00:00.000Z"
-last_activity: 2026-05-20 — Phase 44 wave 1 complete (plans 44-01/02/03 done — template data layer, tag detail screen, location controller)
+last_updated: "2026-05-20T16:30:00.000Z"
+last_activity: 2026-05-20 — Phase 44 wave 2 complete (plan 44-04 done — LocationDetailScreen + floor plan route)
 progress:
   total_phases: 16
   completed_phases: 9
   total_plans: 57
-  completed_plans: 51
+  completed_plans: 52
   percent: 58
 ---
 
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 44 (Locations, Tags & Templates) — executing wave 2
-Plan: 44-04 (wave 2), 44-05 (wave 3) remaining
-Status: Wave 1 complete (44-01/02/03), advancing to wave 2
-Last activity: 2026-05-20 — Phase 44 wave 1 complete (plans 44-01/02/03 done)
+Phase: Phase 44 (Locations, Tags & Templates) — executing wave 3
+Plan: 44-05 (wave 3) remaining
+Status: Wave 2 complete (44-04), advancing to wave 3
+Last activity: 2026-05-20 — Phase 44 wave 2 complete (plan 44-04 done)
 
 ## Milestone v2.0 — COMPLETE
 
