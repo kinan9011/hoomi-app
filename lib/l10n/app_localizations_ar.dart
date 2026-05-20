@@ -3554,4 +3554,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get apiKeySettingsTileSubtitle =>
       'إدارة مفاتيح API للتكاملات الخارجية';
+
+  @override
+  String get noSubItems => 'No sub-items';
+
+  @override
+  String get subItemsSectionLabel => 'Sub-items';
+
+  @override
+  String get printQrTooltip => 'Print QR label';
+
+  @override
+  String get decreaseQuantityTooltip => 'Decrease quantity';
+
+  @override
+  String get increaseQuantityTooltip => 'Increase quantity';
+
+  @override
+  String get qrPrintError => 'Could not open print dialog. Try again.';
 }

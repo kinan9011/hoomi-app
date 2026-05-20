@@ -1560,5 +1560,23 @@
   "@apiKeySettingsTile": {},
 
   "apiKeySettingsTileSubtitle": "Manage API keys for external integrations",
-  "@apiKeySettingsTileSubtitle": {}
+  "@apiKeySettingsTileSubtitle": {},
+
+  "noSubItems": "No sub-items",
+  "@noSubItems": {},
+
+  "subItemsSectionLabel": "Sub-items",
+  "@subItemsSectionLabel": {},
+
+  "printQrTooltip": "Print QR label",
+  "@printQrTooltip": {},
+
+  "decreaseQuantityTooltip": "Decrease quantity",
+  "@decreaseQuantityTooltip": {},
+
+  "increaseQuantityTooltip": "Increase quantity",
+  "@increaseQuantityTooltip": {},
+
+  "qrPrintError": "Could not open print dialog. Try again.",
+  "@qrPrintError": {}
 }

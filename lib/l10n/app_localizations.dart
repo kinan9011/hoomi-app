@@ -6643,6 +6643,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage API keys for external integrations'**
   String get apiKeySettingsTileSubtitle;
+
+  /// No description provided for @noSubItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No sub-items'**
+  String get noSubItems;
+
+  /// No description provided for @subItemsSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-items'**
+  String get subItemsSectionLabel;
+
+  /// No description provided for @printQrTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Print QR label'**
+  String get printQrTooltip;
+
+  /// No description provided for @decreaseQuantityTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQuantityTooltip;
+
+  /// No description provided for @increaseQuantityTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQuantityTooltip;
+
+  /// No description provided for @qrPrintError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open print dialog. Try again.'**
+  String get qrPrintError;
 }
 
 class _AppLocalizationsDelegate
