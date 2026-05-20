@@ -240,6 +240,7 @@ class ItemsQuery with _$ItemsQuery {
     @Default(ItemsSort.newest) ItemsSort sort,
     @Default(1) int page,
     @Default(25) int pageSize,
+    @JsonKey(includeIfNull: false) String? parentId,
   }) = _ItemsQuery;
 
   Map<String, dynamic> toQueryParameters() {
@@ -272,6 +273,8 @@ class ItemsQuery with _$ItemsQuery {
     if (orderBy != null) {
       query['orderBy'] = orderBy;
     }
+
+    if (parentId != null) query['parentId'] = parentId!;
 
     return query;
   }
@@ -724,6 +727,9 @@ class ItemDuplicateRequest with _$ItemDuplicateRequest {
     @Default(true) bool copyMaintenance,
     @Default(true) bool copyAttachments,
     @Default(true) bool copyCustomFields,
+    @JsonKey(includeIfNull: false) bool? copyChildren,
+    @JsonKey(includeIfNull: false) String? nameSuffix,
+    @JsonKey(includeIfNull: false) String? quantityBehavior,
   }) = _ItemDuplicateRequest;
 
   factory ItemDuplicateRequest.fromJson(Map<String, dynamic> json) =>
@@ -823,4 +829,28 @@ class OcrReceiptResult with _$OcrReceiptResult {
 
   factory OcrReceiptResult.fromJson(Map<String, dynamic> json) =>
       _$OcrReceiptResultFromJson(json);
+}
+
+@freezed
+class ItemMoveEvent with _$ItemMoveEvent {
+  const factory ItemMoveEvent({
+    required String id,
+    ItemLocationSummary? fromLocation,
+    required ItemLocationSummary toLocation,
+    required DateTime movedAt,
+  }) = _ItemMoveEvent;
+
+  factory ItemMoveEvent.fromJson(Map<String, dynamic> json) =>
+      _$ItemMoveEventFromJson(json);
+}
+
+@freezed
+class ItemMovesPage with _$ItemMovesPage {
+  const factory ItemMovesPage({
+    required List<ItemMoveEvent> items,
+    String? nextCursor,
+  }) = _ItemMovesPage;
+
+  factory ItemMovesPage.fromJson(Map<String, dynamic> json) =>
+      _$ItemMovesPageFromJson(json);
 }

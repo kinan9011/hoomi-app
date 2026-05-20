@@ -3748,4 +3748,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
+
+  @override
+  String get tabMoveHistory => 'Moves';
+
+  @override
+  String get moveHistoryEmpty => 'No moves yet';
+
+  @override
+  String get moveHistoryEmptyBody =>
+      'Location changes will appear here when this item is moved.';
+
+  @override
+  String get moveHistoryLoadError =>
+      'Could not load move history. Pull to refresh.';
+
+  @override
+  String get moveHistoryReloadAction => 'Retry';
+
+  @override
+  String get moveHistoryLoadMore => 'Load more moves';
+
+  @override
+  String get moveHistoryUnknownLocation => 'Unknown location';
+
+  @override
+  String get lifetimeWarrantyLabel => 'Lifetime Warranty ✓';
+
+  @override
+  String get warrantyExpiresLabel => 'Expires';
+
+  @override
+  String get noSubItems => 'No sub-items';
+
+  @override
+  String get subItemsSectionLabel => 'Sub-items';
+
+  @override
+  String get itemQrCardPrintButton => 'Print';
+
+  @override
+  String get printQrTooltip => 'Print QR label';
+
+  @override
+  String get duplicateItemCopyChildren => 'Copy sub-items';
+
+  @override
+  String get duplicateItemNameSuffix => 'Name suffix';
+
+  @override
+  String get duplicateItemQuantityBehavior => 'Quantity behavior';
+
+  @override
+  String get duplicateItemQuantityKeep => 'Keep original quantity';
+
+  @override
+  String get duplicateItemQuantityReset => 'Set to 1';
+
+  @override
+  String get insurancePolicyNumberLabel => 'Policy number';
+
+  @override
+  String get insuranceNotesLabel => 'Insurance notes';
+
+  @override
+  String get decreaseQuantityTooltip => 'Decrease quantity';
+
+  @override
+  String get increaseQuantityTooltip => 'Increase quantity';
+
+  @override
+  String get quantityPatchError =>
+      'Could not update quantity. Changes reverted.';
+
+  @override
+  String get qrPrintError => 'Could not open print dialog. Try again.';
 }
