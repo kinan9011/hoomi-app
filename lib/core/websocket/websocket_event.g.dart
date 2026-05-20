@@ -79,3 +79,35 @@ _$WsEventNotificationReceivedImpl _$$WsEventNotificationReceivedImplFromJson(
 Map<String, dynamic> _$$WsEventNotificationReceivedImplToJson(
   _$WsEventNotificationReceivedImpl instance,
 ) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventFoodMutatedImpl _$$WsEventFoodMutatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventFoodMutatedImpl($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$$WsEventFoodMutatedImplToJson(
+  _$WsEventFoodMutatedImpl instance,
+) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventSuppliesMutatedImpl _$$WsEventSuppliesMutatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventSuppliesMutatedImpl($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$$WsEventSuppliesMutatedImplToJson(
+  _$WsEventSuppliesMutatedImpl instance,
+) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventShoppingMutatedImpl _$$WsEventShoppingMutatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventShoppingMutatedImpl($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$$WsEventShoppingMutatedImplToJson(
+  _$WsEventShoppingMutatedImpl instance,
+) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventRecipeMutatedImpl _$$WsEventRecipeMutatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventRecipeMutatedImpl($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$$WsEventRecipeMutatedImplToJson(
+  _$WsEventRecipeMutatedImpl instance,
+) => <String, dynamic>{'runtimeType': instance.$type};

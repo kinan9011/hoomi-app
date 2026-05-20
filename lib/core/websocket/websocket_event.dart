@@ -36,6 +36,18 @@ class WsEvent with _$WsEvent {
   /// A new notification was received.
   const factory WsEvent.notificationReceived() = WsEventNotificationReceived;
 
+  /// A food item or batch was created, updated, or deleted.
+  const factory WsEvent.foodMutated() = WsEventFoodMutated;
+
+  /// A supplies item or batch was created, updated, or deleted.
+  const factory WsEvent.suppliesMutated() = WsEventSuppliesMutated;
+
+  /// A shopping list or its items were created, updated, deleted, or completed.
+  const factory WsEvent.shoppingMutated() = WsEventShoppingMutated;
+
+  /// A recipe, ingredient, step, or meal plan entry was created, updated, or deleted.
+  const factory WsEvent.recipeMutated() = WsEventRecipeMutated;
+
   factory WsEvent.fromJson(Map<String, dynamic> json) =>
       _$WsEventFromJson(json);
 }

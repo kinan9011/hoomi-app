@@ -31,6 +31,14 @@ WsEvent _$WsEventFromJson(Map<String, dynamic> json) {
       return WsEventMaintenanceMutated.fromJson(json);
     case 'notificationReceived':
       return WsEventNotificationReceived.fromJson(json);
+    case 'foodMutated':
+      return WsEventFoodMutated.fromJson(json);
+    case 'suppliesMutated':
+      return WsEventSuppliesMutated.fromJson(json);
+    case 'shoppingMutated':
+      return WsEventShoppingMutated.fromJson(json);
+    case 'recipeMutated':
+      return WsEventRecipeMutated.fromJson(json);
 
     default:
       throw CheckedFromJsonException(
@@ -53,6 +61,10 @@ mixin _$WsEvent {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
@@ -63,6 +75,10 @@ mixin _$WsEvent {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
@@ -73,6 +89,10 @@ mixin _$WsEvent {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -86,6 +106,10 @@ mixin _$WsEvent {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
@@ -96,6 +120,10 @@ mixin _$WsEvent {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
@@ -106,6 +134,10 @@ mixin _$WsEvent {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 
@@ -221,6 +253,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return itemCreated(itemId);
   }
@@ -235,6 +271,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return itemCreated?.call(itemId);
   }
@@ -249,6 +289,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemCreated != null) {
@@ -269,6 +313,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return itemCreated(this);
   }
@@ -283,6 +331,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return itemCreated?.call(this);
   }
@@ -297,6 +349,10 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemCreated != null) {
@@ -415,6 +471,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return itemUpdated(itemId);
   }
@@ -429,6 +489,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return itemUpdated?.call(itemId);
   }
@@ -443,6 +507,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemUpdated != null) {
@@ -463,6 +531,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return itemUpdated(this);
   }
@@ -477,6 +549,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return itemUpdated?.call(this);
   }
@@ -491,6 +567,10 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemUpdated != null) {
@@ -609,6 +689,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return itemDeleted(itemId);
   }
@@ -623,6 +707,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return itemDeleted?.call(itemId);
   }
@@ -637,6 +725,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemDeleted != null) {
@@ -657,6 +749,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return itemDeleted(this);
   }
@@ -671,6 +767,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return itemDeleted?.call(this);
   }
@@ -685,6 +785,10 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (itemDeleted != null) {
@@ -774,6 +878,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return locationMutated();
   }
@@ -788,6 +896,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return locationMutated?.call();
   }
@@ -802,6 +914,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (locationMutated != null) {
@@ -822,6 +938,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return locationMutated(this);
   }
@@ -836,6 +956,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return locationMutated?.call(this);
   }
@@ -850,6 +974,10 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (locationMutated != null) {
@@ -929,6 +1057,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return tagMutated();
   }
@@ -943,6 +1075,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return tagMutated?.call();
   }
@@ -957,6 +1093,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (tagMutated != null) {
@@ -977,6 +1117,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return tagMutated(this);
   }
@@ -991,6 +1135,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return tagMutated?.call(this);
   }
@@ -1005,6 +1153,10 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (tagMutated != null) {
@@ -1085,6 +1237,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return maintenanceMutated();
   }
@@ -1099,6 +1255,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return maintenanceMutated?.call();
   }
@@ -1113,6 +1273,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (maintenanceMutated != null) {
@@ -1133,6 +1297,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return maintenanceMutated(this);
   }
@@ -1147,6 +1315,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return maintenanceMutated?.call(this);
   }
@@ -1161,6 +1333,10 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (maintenanceMutated != null) {
@@ -1242,6 +1418,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     required TResult Function() tagMutated,
     required TResult Function() maintenanceMutated,
     required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
   }) {
     return notificationReceived();
   }
@@ -1256,6 +1436,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function()? tagMutated,
     TResult? Function()? maintenanceMutated,
     TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
   }) {
     return notificationReceived?.call();
   }
@@ -1270,6 +1454,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function()? tagMutated,
     TResult Function()? maintenanceMutated,
     TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
     required TResult orElse(),
   }) {
     if (notificationReceived != null) {
@@ -1290,6 +1478,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     maintenanceMutated,
     required TResult Function(WsEventNotificationReceived value)
     notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
   }) {
     return notificationReceived(this);
   }
@@ -1304,6 +1496,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function(WsEventTagMutated value)? tagMutated,
     TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
   }) {
     return notificationReceived?.call(this);
   }
@@ -1318,6 +1514,10 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function(WsEventTagMutated value)? tagMutated,
     TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
     TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
     required TResult orElse(),
   }) {
     if (notificationReceived != null) {
@@ -1338,4 +1538,723 @@ abstract class WsEventNotificationReceived implements WsEvent {
 
   factory WsEventNotificationReceived.fromJson(Map<String, dynamic> json) =
       _$WsEventNotificationReceivedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventFoodMutatedImplCopyWith<$Res> {
+  factory _$$WsEventFoodMutatedImplCopyWith(
+    _$WsEventFoodMutatedImpl value,
+    $Res Function(_$WsEventFoodMutatedImpl) then,
+  ) = __$$WsEventFoodMutatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$WsEventFoodMutatedImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventFoodMutatedImpl>
+    implements _$$WsEventFoodMutatedImplCopyWith<$Res> {
+  __$$WsEventFoodMutatedImplCopyWithImpl(
+    _$WsEventFoodMutatedImpl _value,
+    $Res Function(_$WsEventFoodMutatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
+  const _$WsEventFoodMutatedImpl({final String? $type})
+    : $type = $type ?? 'foodMutated';
+
+  factory _$WsEventFoodMutatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventFoodMutatedImplFromJson(json);
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.foodMutated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$WsEventFoodMutatedImpl);
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+  }) {
+    return foodMutated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+  }) {
+    return foodMutated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (foodMutated != null) {
+      return foodMutated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+  }) {
+    return foodMutated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+  }) {
+    return foodMutated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (foodMutated != null) {
+      return foodMutated(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventFoodMutatedImplToJson(this);
+  }
+}
+
+abstract class WsEventFoodMutated implements WsEvent {
+  const factory WsEventFoodMutated() = _$WsEventFoodMutatedImpl;
+
+  factory WsEventFoodMutated.fromJson(Map<String, dynamic> json) =
+      _$WsEventFoodMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventSuppliesMutatedImplCopyWith<$Res> {
+  factory _$$WsEventSuppliesMutatedImplCopyWith(
+    _$WsEventSuppliesMutatedImpl value,
+    $Res Function(_$WsEventSuppliesMutatedImpl) then,
+  ) = __$$WsEventSuppliesMutatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$WsEventSuppliesMutatedImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventSuppliesMutatedImpl>
+    implements _$$WsEventSuppliesMutatedImplCopyWith<$Res> {
+  __$$WsEventSuppliesMutatedImplCopyWithImpl(
+    _$WsEventSuppliesMutatedImpl _value,
+    $Res Function(_$WsEventSuppliesMutatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
+  const _$WsEventSuppliesMutatedImpl({final String? $type})
+    : $type = $type ?? 'suppliesMutated';
+
+  factory _$WsEventSuppliesMutatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventSuppliesMutatedImplFromJson(json);
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.suppliesMutated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventSuppliesMutatedImpl);
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+  }) {
+    return suppliesMutated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+  }) {
+    return suppliesMutated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (suppliesMutated != null) {
+      return suppliesMutated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+  }) {
+    return suppliesMutated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+  }) {
+    return suppliesMutated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (suppliesMutated != null) {
+      return suppliesMutated(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventSuppliesMutatedImplToJson(this);
+  }
+}
+
+abstract class WsEventSuppliesMutated implements WsEvent {
+  const factory WsEventSuppliesMutated() = _$WsEventSuppliesMutatedImpl;
+
+  factory WsEventSuppliesMutated.fromJson(Map<String, dynamic> json) =
+      _$WsEventSuppliesMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventShoppingMutatedImplCopyWith<$Res> {
+  factory _$$WsEventShoppingMutatedImplCopyWith(
+    _$WsEventShoppingMutatedImpl value,
+    $Res Function(_$WsEventShoppingMutatedImpl) then,
+  ) = __$$WsEventShoppingMutatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$WsEventShoppingMutatedImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventShoppingMutatedImpl>
+    implements _$$WsEventShoppingMutatedImplCopyWith<$Res> {
+  __$$WsEventShoppingMutatedImplCopyWithImpl(
+    _$WsEventShoppingMutatedImpl _value,
+    $Res Function(_$WsEventShoppingMutatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
+  const _$WsEventShoppingMutatedImpl({final String? $type})
+    : $type = $type ?? 'shoppingMutated';
+
+  factory _$WsEventShoppingMutatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventShoppingMutatedImplFromJson(json);
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.shoppingMutated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventShoppingMutatedImpl);
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+  }) {
+    return shoppingMutated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+  }) {
+    return shoppingMutated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (shoppingMutated != null) {
+      return shoppingMutated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+  }) {
+    return shoppingMutated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+  }) {
+    return shoppingMutated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (shoppingMutated != null) {
+      return shoppingMutated(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventShoppingMutatedImplToJson(this);
+  }
+}
+
+abstract class WsEventShoppingMutated implements WsEvent {
+  const factory WsEventShoppingMutated() = _$WsEventShoppingMutatedImpl;
+
+  factory WsEventShoppingMutated.fromJson(Map<String, dynamic> json) =
+      _$WsEventShoppingMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventRecipeMutatedImplCopyWith<$Res> {
+  factory _$$WsEventRecipeMutatedImplCopyWith(
+    _$WsEventRecipeMutatedImpl value,
+    $Res Function(_$WsEventRecipeMutatedImpl) then,
+  ) = __$$WsEventRecipeMutatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$WsEventRecipeMutatedImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventRecipeMutatedImpl>
+    implements _$$WsEventRecipeMutatedImplCopyWith<$Res> {
+  __$$WsEventRecipeMutatedImplCopyWithImpl(
+    _$WsEventRecipeMutatedImpl _value,
+    $Res Function(_$WsEventRecipeMutatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
+  const _$WsEventRecipeMutatedImpl({final String? $type})
+    : $type = $type ?? 'recipeMutated';
+
+  factory _$WsEventRecipeMutatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventRecipeMutatedImplFromJson(json);
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.recipeMutated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventRecipeMutatedImpl);
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+  }) {
+    return recipeMutated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+  }) {
+    return recipeMutated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (recipeMutated != null) {
+      return recipeMutated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+  }) {
+    return recipeMutated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+  }) {
+    return recipeMutated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    required TResult orElse(),
+  }) {
+    if (recipeMutated != null) {
+      return recipeMutated(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventRecipeMutatedImplToJson(this);
+  }
+}
+
+abstract class WsEventRecipeMutated implements WsEvent {
+  const factory WsEventRecipeMutated() = _$WsEventRecipeMutatedImpl;
+
+  factory WsEventRecipeMutated.fromJson(Map<String, dynamic> json) =
+      _$WsEventRecipeMutatedImpl.fromJson;
 }
