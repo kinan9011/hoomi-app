@@ -316,8 +316,14 @@ Plans:
   3. Floor plan is accessible from location detail: user can view the floor plan image, upload or replace the plan, and pin items to positions on the plan
   4. Tapping a template from the templates list opens a template detail screen (`/template/:id`) showing all template fields and metadata
   5. Template detail screen has "Create item from template" and "Edit template" actions that work end-to-end
-**Plans:** TBD
+**Plans:** 5 plans
 **UI hint**: yes
+Plans:
+- [ ] 44-01-PLAN.md — TemplatesRepository.fetchTemplate + TemplateDetailController (new file)
+- [ ] 44-02-PLAN.md — TagDetailController deleteTag/reload + TagDetailScreen description/edit/delete/token-migration
+- [ ] 44-03-PLAN.md — LocationDetailController items pagination + deleteLocation + reload
+- [ ] 44-04-PLAN.md — LocationDetailScreen items list/FAB/PopupMenu/floor-plan + app_router floor-plan route
+- [ ] 44-05-PLAN.md — TemplateDetailScreen (new) + app_router template route + TemplateCard tap wiring
 
 ### Phase 45: Reports, Tools & Shared Links
 **Goal:** Label generator has all web configuration options; BOM and insurance reports download correctly; all data-action tools run from Settings → Tools; and the public shared-item viewer (`/shared/:token`) works without authentication.
