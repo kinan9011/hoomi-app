@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Complete Web Frontend Parity
 status: in_progress
-last_updated: "2026-05-20T17:00:00.000Z"
-last_activity: 2026-05-20 — Phase 44 complete (all 5 plans done — LOC-01–03, TMPL-01–03)
+last_updated: "2026-05-20T13:30:00.000Z"
+last_activity: 2026-05-20 — Phase 45 complete (all 4 plans done — RPT-01, RPT-04, SHARE-01, SHARE-02)
 progress:
   total_phases: 16
-  completed_phases: 10
-  total_plans: 57
-  completed_plans: 53
-  percent: 61
+  completed_phases: 11
+  total_plans: 61
+  completed_plans: 57
+  percent: 69
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 45 (Reports, Tools & Shared Links) — next
+Phase: Phase 46 (Settings & Account) — next
 Plan: TBD (discuss → plan → execute)
-Status: Phase 44 complete, advancing to Phase 45
-Last activity: 2026-05-20 — Phase 44 complete (all 5 plans done)
+Status: Phase 45 complete, advancing to Phase 46
+Last activity: 2026-05-20 — Phase 45 complete (all 4 plans done)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -61,13 +61,13 @@ Last activity: 2026-05-20 — Phase 44 complete (all 5 plans done)
 | 41 | Auth & Public Flows | AUTH-01–AUTH-04 (4) | Complete |
 | 42 | Item Detail Completeness | ITEM-01–ITEM-13 (13) | Complete |
 | 43 | Items List Completeness | ITEMS-01–ITEMS-10 (10) | Complete |
-| 44 | Locations, Tags & Templates | LOC-01–LOC-03, TMPL-01–TMPL-03 (6) | Planned (5 plans) |
-| 45 | Reports, Tools & Shared Links | RPT-01–RPT-04, SHARE-01–SHARE-02 (6) | Not started |
+| 44 | Locations, Tags & Templates | LOC-01–LOC-03, TMPL-01–TMPL-03 (6) | Complete |
+| 45 | Reports, Tools & Shared Links | RPT-01–RPT-04, SHARE-01–SHARE-02 (6) | Complete |
 | 46 | Settings & Account | SET-01–SET-03, ACCT-01–ACCT-03 (6) | Not started |
 | 47 | Admin & Notifications | ADMIN-01–ADMIN-02, NOTIF-01–NOTIF-02 (4) | Not started |
 | 48 | Calendar, Maintenance & Analytics | CAL-01, MAINT-01, ANA-01 (3) | Not started |
 
-**Total v3.0:** 52 requirements, 8 phases, 38% complete (3/8 phases done)
+**Total v3.0:** 52 requirements, 8 phases, 63% complete (5/8 phases done)
 
 ### Dependency Order
 
@@ -91,4 +91,4 @@ Phase 41 must complete first (auth is foundational). Phases 42-48 are independen
 
 ## Next Command
 
-`/gsd:autonomous --from 44` — continue autonomous execution from Phase 44.
+`/gsd:autonomous --from 46` — continue autonomous execution from Phase 46.
