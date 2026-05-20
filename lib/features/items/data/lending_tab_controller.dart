@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -85,6 +86,7 @@ class LendingTabController extends StateNotifier<LendingTabState> {
         records: records,
       );
     } catch (error) {
+      printError(error, null, '[LendingTabController] load failed');
       state = state.copyWith(
         status: LendingTabStatus.failure,
         error: error,
@@ -101,6 +103,7 @@ class LendingTabController extends StateNotifier<LendingTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[LendingTabController] createRecord failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -114,6 +117,7 @@ class LendingTabController extends StateNotifier<LendingTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[LendingTabController] markReturned failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -127,6 +131,7 @@ class LendingTabController extends StateNotifier<LendingTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[LendingTabController] deleteRecord failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }

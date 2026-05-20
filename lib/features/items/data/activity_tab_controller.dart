@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -114,6 +115,7 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         totalCount: page.total,
       );
     } catch (error) {
+      printError(error, null, '[ActivityTabController] load failed');
       state = state.copyWith(
         status: ActivityTabStatus.failure,
         error: error,
@@ -160,6 +162,7 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         isLoadingMore: false,
       );
     } catch (error) {
+      printError(error, null, '[ActivityTabController] loadMore failed');
       state = state.copyWith(
         isLoadingMore: false,
         isLoadingMoreError: true,

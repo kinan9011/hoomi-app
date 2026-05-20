@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -86,6 +87,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
         entries: entries,
       );
     } catch (error) {
+      printError(error, null, '[MaintenanceTabController] load failed');
       state = state.copyWith(
         status: MaintenanceTabStatus.failure,
         error: error,
@@ -101,6 +103,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceTabController] createEntry failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -113,6 +116,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceTabController] updateEntry failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }
@@ -125,6 +129,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
+      printError(error, null, '[MaintenanceTabController] deleteEntry failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
     }
   }

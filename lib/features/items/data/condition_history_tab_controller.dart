@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -73,6 +74,7 @@ class ConditionHistoryTabController extends StateNotifier<ConditionHistoryTabSta
         entries: entries,
       );
     } catch (error) {
+      printError(error, null, '[ConditionHistoryTabController] load failed');
       state = state.copyWith(
         status: ConditionHistoryTabStatus.failure,
         error: error,
