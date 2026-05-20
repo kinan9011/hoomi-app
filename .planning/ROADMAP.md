@@ -335,8 +335,13 @@ Plans:
   3. Settings → Tools data-action buttons work: ensure asset IDs, ensure import references, zero/repair datetime fields, set primary photo, create missing thumbnails — each shows confirmation and result feedback
   4. Navigating to a `/shared/:token` URL opens a public item viewer (no login required) showing the shared collection/item cards; invalid or expired tokens show an appropriate error state
   5. Settings → Shares lists existing share links with scope, expiry, and copy-link action; user can create a new share with optional expiry and location/tag scope, and can delete (revoke) existing shares
-**Plans:** TBD
+**Plans:** 4 plans
 **UI hint**: yes
+Plans:
+- [ ] 45-01-PLAN.md — LabelSheetCard advanced options (RPT-01)
+- [ ] 45-02-PLAN.md — Ensure Import References utility action (RPT-04)
+- [ ] 45-03-PLAN.md — Create Share with Expiry bottom sheet (SHARE-02)
+- [ ] 45-04-PLAN.md — Public Shared Item Viewer /shared/:token (SHARE-01)
 
 ### Phase 46: Settings & Account
 **Goal:** Collection settings and account screens are feature-complete per web — notification log exists, all notifier types are supported, subscription management is complete, and profile/security/API-keys screens match web `/account/*` in full.
@@ -424,7 +429,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 | 42. Item Detail Completeness | 0/5 | Not started | - |
 | 43. Items List Completeness | 4/4 | Complete | 2026-05-20 |
 | 44. Locations, Tags & Templates | 0/TBD | Not started | - |
-| 45. Reports, Tools & Shared Links | 0/TBD | Not started | - |
+| 45. Reports, Tools & Shared Links | 0/4 | Not started | - |
 | 46. Settings & Account | 0/TBD | Not started | - |
 | 47. Admin & Notifications | 0/TBD | Not started | - |
 | 48. Calendar, Maintenance & Analytics | 0/TBD | Not started | - |
