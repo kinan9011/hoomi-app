@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 49 (Shared Pantry Infrastructure) — planned (2 plans, 1 wave)
+Phase: Phase 50 (Food Models) — not started
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 49 planned
+Last activity: 2026-05-21 — Phase 49 complete
 
 ## Milestone v2.0 — COMPLETE
 
@@ -117,7 +117,7 @@ Known deferred items at close: 7 (see above)
 
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
-| 49 | Shared Pantry Infrastructure | PINF-01–02 | Planned (2 plans) |
+| 49 | Shared Pantry Infrastructure | PINF-01–02 | Complete ✓ |
 | 50 | Food Models | (supports FOOD-01–10) | Not started |
 | 51 | Food Repository + Controllers | (supports FOOD-01–10) | Not started |
 | 52 | Food UI Screens | FOOD-01–10 | Not started |

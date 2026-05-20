@@ -88,7 +88,7 @@
 
 ### v4.0 Pantry Module (Phases 49-61)
 
-- [ ] **Phase 49: Shared Pantry Infrastructure** — Enums, API paths, WsEvent extensions, route constants, base l10n keys
+- [x] **Phase 49: Shared Pantry Infrastructure** — Enums, API paths, WsEvent extensions, route constants, base l10n keys
 - [ ] **Phase 50: Food Models** — All Freezed data models for Food domain (categories, items, batches, audit, barcode, warnings, stats)
 - [ ] **Phase 51: Food Repository + Controllers** — FoodRepository (17 API calls), list/detail/categories controllers
 - [ ] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
@@ -420,8 +420,8 @@ Plans:
   5. Base l10n keys for all 4 domains added to both `app_en.arb` and `app_ar.arb`
 **Plans:** 2 plans
 Plans:
-- [ ] 49-01-PLAN.md — Create pantry_enums.dart and pantry_api_paths.dart
-- [ ] 49-02-PLAN.md — Extend WsEvent, add pantry GoRoutes, add l10n keys
+- [x] 49-01-PLAN.md — Create pantry_enums.dart and pantry_api_paths.dart
+- [x] 49-02-PLAN.md — Extend WsEvent, add pantry GoRoutes, add l10n keys
 **UI hint**: no
 
 ### Phase 50: Food Models
@@ -630,7 +630,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 49. Shared Pantry Infrastructure | 0/TBD | Not started | - |
+| 49. Shared Pantry Infrastructure | 2/2 | Complete | 2026-05-21 |
 | 50. Food Models | 0/TBD | Not started | - |
 | 51. Food Repository + Controllers | 0/TBD | Not started | - |
 | 52. Food UI Screens | 0/TBD | Not started | - |
