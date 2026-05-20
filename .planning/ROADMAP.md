@@ -353,7 +353,12 @@ Plans:
   3. Settings → Subscription shows current plan, usage meters, upgrade/downgrade actions, billing cycle, billing history table, and manage-billing-portal link
   4. Account → Profile screen covers display name, email, avatar upload/remove, language, currency, date/time format preferences — all fields save correctly
   5. Account → Security lists active sessions with revoke-individual and revoke-all actions; Account → API Keys lists keys with name/created/last-used/scopes and supports create (with one-time reveal) and revoke
-**Plans:** TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 46-01-PLAN.md — Models (NotificationLogEntry, NotificationLogQuery, NotifierType, billingPortalUrl) + repository methods + build_runner
+- [ ] 46-02-PLAN.md — NotificationLogController + NotificationLogScreen + route + settings tile
+- [ ] 46-03-PLAN.md — Notifier dialog 5-type expansion (DropdownButtonFormField) + NotifierListTile icon update
+- [ ] 46-04-PLAN.md — Subscription billing portal button + profile email editable
 **UI hint**: yes
 
 ### Phase 47: Admin & Notifications
