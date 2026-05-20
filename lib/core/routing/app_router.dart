@@ -265,16 +265,75 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.pantry,
                 builder: (context, state) =>
                     _buildPlaceholderScreen(context, AppRoutes.pantry),
+                routes: [
+                  GoRoute(
+                    path: 'food',
+                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFood),
+                    routes: [
+                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFoodNew)),
+                      GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFoodCategories)),
+                      GoRoute(
+                        path: ':id',
+                        builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id'),
+                        routes: [
+                          GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id/batches')),
+                        ],
+                      ),
+                    ],
+                  ),
+                  GoRoute(
+                    path: 'supplies',
+                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySupplies),
+                    routes: [
+                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySuppliesNew)),
+                      GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySuppliesCategories)),
+                      GoRoute(
+                        path: ':id',
+                        builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/supplies/:id'),
+                        routes: [
+                          GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/supplies/:id/batches')),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.shopping,
                 builder: (context, state) =>
                     _buildPlaceholderScreen(context, AppRoutes.shopping),
+                routes: [
+                  GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingNew)),
+                  GoRoute(
+                    path: 'stores',
+                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingStores),
+                    routes: [
+                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingStoreNew)),
+                      GoRoute(path: ':id', builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/stores/:id')),
+                    ],
+                  ),
+                  GoRoute(path: 'templates', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingTemplates)),
+                  GoRoute(path: 'analytics', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingAnalytics)),
+                  GoRoute(
+                    path: ':id',
+                    builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/:id'),
+                    routes: [
+                      GoRoute(path: 'trip', builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/:id/trip')),
+                    ],
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.recipes,
                 builder: (context, state) =>
                     _buildPlaceholderScreen(context, AppRoutes.recipes),
+                routes: [
+                  GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesNew)),
+                  GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesCategories)),
+                  GoRoute(path: 'tags', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesTags)),
+                  GoRoute(path: 'meal-plan', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.mealPlan)),
+                  GoRoute(path: ':id', builder: (c, s) => _buildPlaceholderScreen(c, '/recipes/:id')),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.threeDPrinting,
@@ -569,6 +628,33 @@ abstract final class AppRoutes {
   static const pantry = '/pantry';
   static const shopping = '/shopping';
   static const recipes = '/recipes';
+
+  // Pantry sub-routes
+  static const String pantryFood = '/pantry/food';
+  static const String pantryFoodNew = '/pantry/food/new';
+  static const String pantryFoodCategories = '/pantry/food/categories';
+  static const String pantrySupplies = '/pantry/supplies';
+  static const String pantrySuppliesNew = '/pantry/supplies/new';
+  static const String pantrySuppliesCategories = '/pantry/supplies/categories';
+  static const String shoppingNew = '/shopping/new';
+  static const String shoppingStores = '/shopping/stores';
+  static const String shoppingStoreNew = '/shopping/stores/new';
+  static const String shoppingTemplates = '/shopping/templates';
+  static const String shoppingAnalytics = '/shopping/analytics';
+  static const String recipesNew = '/recipes/new';
+  static const String recipesCategories = '/recipes/categories';
+  static const String recipesTags = '/recipes/tags';
+  static const String mealPlan = '/recipes/meal-plan';
+
+  // Pantry helper methods
+  static String pantryFoodDetail(String id) => '/pantry/food/$id';
+  static String pantryFoodBatches(String id) => '/pantry/food/$id/batches';
+  static String pantrySuppliesDetail(String id) => '/pantry/supplies/$id';
+  static String pantrySuppliesBatches(String id) => '/pantry/supplies/$id/batches';
+  static String shoppingListDetail(String id) => '/shopping/$id';
+  static String shoppingListTrip(String id) => '/shopping/$id/trip';
+  static String shoppingStoreDetail(String id) => '/shopping/stores/$id';
+  static String recipeDetail(String id) => '/recipes/$id';
   static const threeDPrinting = '/3d-printing';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
@@ -649,8 +735,23 @@ const _protectedPaths = <String>{
   AppRoutes.settingsMembers,
   AppRoutes.settingsInvites,
   AppRoutes.pantry,
+  AppRoutes.pantryFood,
+  AppRoutes.pantryFoodNew,
+  AppRoutes.pantryFoodCategories,
+  AppRoutes.pantrySupplies,
+  AppRoutes.pantrySuppliesNew,
+  AppRoutes.pantrySuppliesCategories,
   AppRoutes.shopping,
+  AppRoutes.shoppingNew,
+  AppRoutes.shoppingStores,
+  AppRoutes.shoppingStoreNew,
+  AppRoutes.shoppingTemplates,
+  AppRoutes.shoppingAnalytics,
   AppRoutes.recipes,
+  AppRoutes.recipesNew,
+  AppRoutes.recipesCategories,
+  AppRoutes.recipesTags,
+  AppRoutes.mealPlan,
   AppRoutes.threeDPrinting,
   AppRoutes.subscriptions,
   AppRoutes.chores,
@@ -702,7 +803,10 @@ bool _isProtectedPath(String path) {
       path.startsWith('${AppRoutes.settings}/') ||
       path.startsWith('${AppRoutes.templates}/') ||
       path.startsWith('${AppRoutes.profile}/') ||
-      path.startsWith('${AppRoutes.admin}/');
+      path.startsWith('${AppRoutes.admin}/') ||
+      path.startsWith('${AppRoutes.pantry}/') ||
+      path.startsWith('${AppRoutes.shopping}/') ||
+      path.startsWith('${AppRoutes.recipes}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {
