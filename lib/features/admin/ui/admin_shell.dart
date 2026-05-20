@@ -41,7 +41,11 @@ class AdminShell extends ConsumerWidget {
                                               AppRoutes.adminSupportLinks,
                                             )
                                             ? 10
-                                            : 0;
+                                            : currentRoute.startsWith(
+                                                  AppRoutes.adminInstanceSettings,
+                                                )
+                                                ? 11
+                                                : 0;
 
     void onDestinationSelected(int i) => context.go(switch (i) {
       1 => AppRoutes.adminUnblockRequests,
@@ -54,6 +58,7 @@ class AdminShell extends ConsumerWidget {
       8 => AppRoutes.adminBackup,
       9 => AppRoutes.adminModules,
       10 => AppRoutes.adminSupportLinks,
+      11 => AppRoutes.adminInstanceSettings,
       _ => AppRoutes.adminUsers,
     });
 
@@ -112,6 +117,11 @@ class AdminShell extends ConsumerWidget {
         icon: Icon(Icons.link_outlined),
         selectedIcon: Icon(Icons.link),
         label: Text('Support Links'), // TODO: add l10n key adminSupportLinksTitle
+      ),
+      const NavigationRailDestination(
+        icon: Icon(Icons.settings_outlined),
+        selectedIcon: Icon(Icons.settings),
+        label: Text('Instance Settings'),
       ),
     ];
 
@@ -212,6 +222,14 @@ class AdminShell extends ConsumerWidget {
         title: const Text('Support Links'), // TODO: add l10n key adminSupportLinksTitle
         selected: selectedIndex == 10,
         onTap: () => context.go(AppRoutes.adminSupportLinks),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 11 ? Icons.settings : Icons.settings_outlined,
+        ),
+        title: const Text('Instance Settings'),
+        selected: selectedIndex == 11,
+        onTap: () => context.go(AppRoutes.adminInstanceSettings),
       ),
     ];
 
