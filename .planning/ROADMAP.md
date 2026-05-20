@@ -298,8 +298,13 @@ Plans:
   3. Filter options include "only with photo" and "only without photo" toggles, and a sort-by selector (name, created date, updated date)
   4. A single reset action clears all active search, filter, and sort state back to defaults
   5. Per-item action dropdown includes "Export CSV" and "Export JSON" for the selected row, "Save as template", and "Duplicate" (with options); a tips popover explains query syntax
-**Plans:** TBD
+**Plans:** 4 plans
 **UI hint**: yes
+Plans:
+- [ ] 43-01-PLAN.md — ItemsQuery model (negateTags + customFieldFilters) + build_runner + DuplicateItemDialog onSuccess patch
+- [ ] 43-02-PLAN.md — Repository (fetchCustomFieldNames, exportItems itemIds) + Controller (applyFilters, saveAsTemplate, exportSelected)
+- [ ] 43-03-PLAN.md — ItemsFilterSheet negate toggle + custom-field rows + ActiveFilterChips NOT prefix + l10n keys
+- [ ] 43-04-PLAN.md — ItemCard PopupMenuButton (save-as-template, duplicate) + BulkActionSheet export button
 
 ### Phase 44: Locations, Tags & Templates
 **Goal:** Location detail, tag detail, and floor plan are fully functional per web spec; template detail screen exists as a navigable route where users can view, create items from, and edit individual templates.
@@ -411,7 +416,7 @@ Phases 42-48 are mostly independent and can execute in parallel after Phase 41 c
 |-------|----------------|--------|-----------|
 | 41. Auth & Public Flows | 0/TBD | Not started | - |
 | 42. Item Detail Completeness | 0/5 | Not started | - |
-| 43. Items List Completeness | 0/TBD | Not started | - |
+| 43. Items List Completeness | 0/4 | Not started | - |
 | 44. Locations, Tags & Templates | 0/TBD | Not started | - |
 | 45. Reports, Tools & Shared Links | 0/TBD | Not started | - |
 | 46. Settings & Account | 0/TBD | Not started | - |
