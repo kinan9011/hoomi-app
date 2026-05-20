@@ -7,6 +7,8 @@ enum MaintenanceFilterStatus { scheduled, completed }
 
 enum MaintenanceLoadStatus { initial, loading, loaded, failure }
 
+enum MaintenanceDateFilter { all, thisWeek, thisMonth }
+
 class MaintenanceState {
   const MaintenanceState({
     required this.activeTab,
@@ -16,6 +18,7 @@ class MaintenanceState {
     required this.isLoadingMore,
     required this.currentPage,
     required this.hasMore,
+    this.dateFilter = MaintenanceDateFilter.all,
     this.error,
     this.mutationError,
   });
@@ -28,6 +31,7 @@ class MaintenanceState {
         isLoadingMore = false,
         currentPage = 1,
         hasMore = true,
+        dateFilter = MaintenanceDateFilter.all,
         error = null,
         mutationError = null;
 
@@ -38,6 +42,7 @@ class MaintenanceState {
   final bool isLoadingMore;
   final int currentPage;
   final bool hasMore;
+  final MaintenanceDateFilter dateFilter;
   final Object? error;
   final Object? mutationError;
 
@@ -49,6 +54,7 @@ class MaintenanceState {
     bool? isLoadingMore,
     int? currentPage,
     bool? hasMore,
+    MaintenanceDateFilter? dateFilter,
     Object? error,
     bool clearError = false,
     Object? mutationError,
@@ -62,6 +68,7 @@ class MaintenanceState {
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       currentPage: currentPage ?? this.currentPage,
       hasMore: hasMore ?? this.hasMore,
+      dateFilter: dateFilter ?? this.dateFilter,
       error: clearError ? null : (error ?? this.error),
       mutationError:
           clearMutationError ? null : (mutationError ?? this.mutationError),
@@ -145,6 +152,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
       entries: const [],
       currentPage: 1,
       hasMore: true,
+      dateFilter: MaintenanceDateFilter.all,
       clearError: true,
     );
     load();
@@ -155,6 +163,27 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
 
     try {
       await _repository.markComplete(entry.id, name: entry.name);
+      await load();
+      state = state.copyWith(isSubmitting: false);
+    } catch (error) {
+      state = state.copyWith(isSubmitting: false, mutationError: error);
+    }
+  }
+
+  void setDateFilter(MaintenanceDateFilter filter) =>
+      state = state.copyWith(dateFilter: filter);
+
+  Future<void> snooze(MaintenanceEntrySummary entry, Duration duration) async {
+    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+
+    try {
+      final base = entry.scheduledDate ?? DateTime.now();
+      final newDate = base.add(duration);
+      await _repository.snoozeEntry(
+        entry.id,
+        name: entry.name,
+        newScheduledDate: newDate,
+      );
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
