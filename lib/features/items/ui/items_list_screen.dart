@@ -387,7 +387,9 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      builder: (context) => const BulkActionSheet(),
+      builder: (context) => BulkActionSheet(
+        onExport: () => _onExportSelected(context),
+      ),
     );
   }
 
@@ -468,6 +470,29 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.itemsImportError)),
       );
+    }
+  }
+
+  Future<void> _onExportSelected(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    File? exportFile;
+    try {
+      final bytes =
+          await ref.read(itemsControllerProvider.notifier).exportSelected();
+      if (!mounted) return;
+      final dir = await getTemporaryDirectory();
+      exportFile = File('${dir.path}/hoomi-selected-export.csv');
+      await exportFile.writeAsBytes(bytes, flush: true);
+      await Share.shareXFiles([XFile(exportFile.path)]);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.itemsExportError)),
+      );
+    } finally {
+      try {
+        await exportFile?.delete();
+      } catch (_) {}
     }
   }
 

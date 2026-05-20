@@ -8,7 +8,10 @@ import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
+
+enum _ItemCardAction { saveAsTemplate, duplicate }
 
 /// Returns the thumbnail URL for an [ItemSummary] given the server base URL and
 /// auth token, or null when no image is available.
@@ -26,6 +29,8 @@ class ItemCard extends ConsumerWidget {
     required this.isSelectionMode,
     this.onLongPress,
     this.onTap,
+    this.onSaveAsTemplate,
+    this.onDuplicate,
   });
 
   final ItemSummary item;
@@ -33,6 +38,8 @@ class ItemCard extends ConsumerWidget {
   final bool isSelectionMode;
   final VoidCallback? onLongPress;
   final VoidCallback? onTap;
+  final VoidCallback? onSaveAsTemplate;
+  final VoidCallback? onDuplicate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -180,6 +187,35 @@ class ItemCard extends ConsumerWidget {
                   const SizedBox(width: HoomiSpacing.sm),
                   Icon(Icons.check_circle, color: colors.accent),
                 ],
+                if (!isSelectionMode &&
+                    (onSaveAsTemplate != null || onDuplicate != null))
+                  PopupMenuButton<_ItemCardAction>(
+                    icon: const Icon(Icons.more_vert, size: 20),
+                    onSelected: (action) {
+                      switch (action) {
+                        case _ItemCardAction.saveAsTemplate:
+                          onSaveAsTemplate?.call();
+                        case _ItemCardAction.duplicate:
+                          onDuplicate?.call();
+                      }
+                    },
+                    itemBuilder: (ctx) => [
+                      if (onSaveAsTemplate != null)
+                        PopupMenuItem(
+                          value: _ItemCardAction.saveAsTemplate,
+                          child: Text(
+                            AppLocalizations.of(ctx)!.saveAsTemplateMenuLabel,
+                          ),
+                        ),
+                      if (onDuplicate != null)
+                        PopupMenuItem(
+                          value: _ItemCardAction.duplicate,
+                          child: Text(
+                            AppLocalizations.of(ctx)!.duplicateItemMenuLabel,
+                          ),
+                        ),
+                    ],
+                  ),
               ],
             ),
           ),
