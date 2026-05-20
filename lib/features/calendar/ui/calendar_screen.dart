@@ -82,7 +82,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     .loadMonth(_focusedDay),
               ),
             )
-          else ...[
+          else if (_isListMode) ...[
+            if (isMonthLoading)
+              const SliverToBoxAdapter(
+                child: LinearProgressIndicator(minHeight: 2),
+              ),
+            SliverFillRemaining(
+              child: _buildMonthEventList(context, calState, colors, textTheme),
+            ),
+          ] else ...[
             SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -135,77 +143,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     );
   }
 
-
-  Widget _buildBody(
-    BuildContext context,
-    CalendarState calState,
-    bool isInitialLoad,
-    bool isMonthLoading,
-    HoomiColors colors,
-    TextTheme textTheme,
-  ) {
-    // Initial load: full-body loading view.
-    if (isInitialLoad) {
-      return const LoadingView(semanticsLabel: 'Loading events');
-    }
-
-    // Error with no cached data: full-body error view.
-    if (calState.status == CalendarLoadStatus.failure &&
-        calState.eventsByDay.isEmpty) {
-      return ErrorView(
-        message: "Couldn't load calendar events",
-        retryLabel: 'Try again',
-        onRetry: () =>
-            ref.read(calendarControllerProvider.notifier).loadMonth(_focusedDay),
-      );
-    }
-
-    // Loaded (or secondary loading with cached data).
-    if (_isListMode) {
-      // List/agenda mode: date-grouped flat list for focused month.
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (isMonthLoading)
-            LinearProgressIndicator(minHeight: 2, color: colors.primary),
-          Expanded(
-            child: _buildMonthEventList(context, calState, colors, textTheme),
-          ),
-        ],
-      );
-    }
-
-    // Month mode: calendar + day-events list.
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (isMonthLoading)
-          LinearProgressIndicator(
-            minHeight: 2,
-            color: colors.primary,
-          ),
-        _buildCalendar(context, calState, colors, textTheme),
-        Divider(
-          indent: HoomiSpacing.md,
-          endIndent: HoomiSpacing.md,
-          color: colors.outlineVariant,
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          child: Text(
-            'Events for ${DateFormat('MMMM d, y').format(_selectedDay)}',
-            style: textTheme.labelLarge,
-          ),
-        ),
-        Expanded(
-          child: _buildDayEventList(context, calState, colors, textTheme),
-        ),
-      ],
-    );
-  }
 
 
   Widget _buildCalendar(
