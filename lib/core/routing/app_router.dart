@@ -7,6 +7,8 @@ import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/settings/ui/api_keys_screen.dart';
 import '../../features/admin/ui/admin_ai_screen.dart';
 import '../../features/admin/ui/admin_auth_screen.dart';
+import '../../features/admin/ui/admin_instance_settings_screen.dart';
+import '../../features/admin/ui/admin_support_links_screen.dart';
 import '../../features/admin/ui/admin_backup_screen.dart';
 import '../../features/admin/ui/admin_branding_screen.dart';
 import '../../features/admin/ui/admin_collections_screen.dart';
@@ -510,6 +512,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             path: AppRoutes.adminModules,
             builder: (context, state) => const AdminModulesScreen(),
           ),
+          GoRoute(
+            path: AppRoutes.adminSupportLinks,
+            builder: (_, __) => const AdminSupportLinksScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.adminInstanceSettings,
+            builder: (_, __) => const AdminInstanceSettingsScreen(),
+          ),
         ],
       ),
       // Public shared-item viewer — outside auth shell, no login required
@@ -586,6 +596,8 @@ abstract final class AppRoutes {
   static const adminAi             = '/admin/ai';
   static const adminBackup         = '/admin/backup';
   static const adminModules        = '/admin/modules';
+  static const adminSupportLinks   = '/admin/support-links';
+  static const adminInstanceSettings = '/admin/settings';
 
   static const onboarding = '/onboarding';
   static const tags = '/tags';

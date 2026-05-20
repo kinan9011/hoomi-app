@@ -436,6 +436,58 @@ class AdminRepository {
     );
   }
 
+  // --- Support Links & Help Links ---
+
+  /// Updates support links via PUT /api/v1/branding/support-links.
+  /// Filters out entries with empty label or url before sending.
+  Future<void> updateSupportLinks(List<SupportLink> links) async {
+    final filtered = links
+        .where((l) => l.label.trim().isNotEmpty && l.url.trim().isNotEmpty)
+        .toList();
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/branding/support-links',
+        data: {
+          'links': filtered
+              .map((l) => {'label': l.label, 'url': l.url, 'icon': l.icon})
+              .toList(),
+        },
+      ),
+    );
+  }
+
+  /// Updates help links via PUT /api/v1/branding/help-links.
+  Future<void> updateHelpLinks(HelpLinks links) async {
+    await _guard(
+      () => _dio.put<void>(
+        '/api/v1/branding/help-links',
+        data: {
+          'documentation': links.documentation,
+          'reportBug': links.reportBug,
+          'requestFeature': links.requestFeature,
+        },
+      ),
+    );
+  }
+
+  // --- Instance Settings ---
+
+  /// Fetches instance settings from GET /api/v1/admin/settings.
+  /// Returns raw map — fields are read directly by the controller.
+  Future<Map<String, dynamic>> fetchInstanceSettings() async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/admin/settings'),
+    );
+    return r.data ?? {};
+  }
+
+  /// Updates instance settings via PUT /api/v1/admin/settings.
+  Future<void> updateInstanceSettings(Map<String, dynamic> settings) async {
+    await _guard(
+      () => _dio.put<void>('/api/v1/admin/settings', data: settings),
+    );
+  }
+
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
