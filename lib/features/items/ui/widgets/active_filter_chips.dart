@@ -14,12 +14,16 @@ class ActiveFilterChips extends ConsumerWidget {
     required this.onRemoveLocation,
     required this.onRemoveTag,
     required this.onClearAll,
+    this.onRemoveCustomFieldFilter,
+    this.onToggleNegateTags,
   });
 
   final ItemsQuery query;
   final ValueChanged<String> onRemoveLocation;
   final ValueChanged<String> onRemoveTag;
   final VoidCallback onClearAll;
+  final ValueChanged<String>? onRemoveCustomFieldFilter;
+  final VoidCallback? onToggleNegateTags;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,9 +44,20 @@ class ActiveFilterChips extends ConsumerWidget {
         ),
       for (final tagId in query.tagIds)
         InputChip(
-          label: Text('${l10n.itemsTagChipPrefix}: ${tagNames[tagId] ?? tagId}'),
+          label: Text(
+            query.negateTags
+                ? 'NOT: ${tagNames[tagId] ?? tagId}'
+                : '${l10n.itemsTagChipPrefix}: ${tagNames[tagId] ?? tagId}',
+          ),
           tooltip: tagNames.containsKey(tagId) ? tagId : null,
           onDeleted: () => onRemoveTag(tagId),
+        ),
+      for (final filter in query.customFieldFilters)
+        InputChip(
+          label: Text(filter),
+          onDeleted: onRemoveCustomFieldFilter != null
+              ? () => onRemoveCustomFieldFilter!(filter)
+              : null,
         ),
       if (query.includeArchived)
         const InputChip(label: Text('Archived'), onDeleted: null),
