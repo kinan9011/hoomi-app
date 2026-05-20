@@ -562,16 +562,11 @@ Step 2.6: SKIPPED — this phase is pure code/model changes using existing Flutt
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Instance Settings screen scope for ADMIN-02**
-   - What we know: Backend has full GET/PUT `/api/v1/admin/settings` for 12-field instance config; web has a complete `/admin/settings` page; Flutter has nothing
-   - What's unclear: Is this in scope for ADMIN-02 D-08/D-10? The current D-09 list does not include it
-   - Recommendation: Add `AdminInstanceSettingsScreen` to ADMIN-02 scope; it is a clear functional gap that fits the "critical" bar from D-08
+1. **Instance Settings screen scope for ADMIN-02** — RESOLVED: Added to ADMIN-02 scope in Plan 47-06. AdminInstanceSettingsScreen is a confirmed critical gap; backend + web both fully support it. Plan 47-06 Task 1 creates the screen.
 
-2. **Type filter static list mismatch**
-   - What we know: D-13 specifies `['maintenance','warranty','lending','label']` but actual eventTopics are `low_stock`, `warranty_expiration`, `maintenance_due`
-   - What's unclear: Whether the locked list is intentional (future topics) or a drafting oversight
+2. **Type filter static list mismatch** — RESOLVED: Implementing D-13 as locked (static list `['maintenance','warranty','lending','label']`). A code comment noting the eventTopic mismatch is added in Plan 47-05 Task 2. Filter works structurally; users will see empty results for non-All options until D-13 is revised.
    - Recommendation: Implement as locked per D-13 (do not revise CONTEXT.md); add a note in code that the list should be updated when eventTopics are confirmed
 
 ---
