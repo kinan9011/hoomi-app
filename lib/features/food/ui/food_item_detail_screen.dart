@@ -367,8 +367,15 @@ class _AddBatchSheetState extends ConsumerState<_AddBatchSheet> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
+    final qty = num.tryParse(_qtyCtrl.text);
+    if (qty == null || qty <= 0) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.foodConsumeValidationError(0))));
+      return;
+    }
     final batch = FoodItemBatchCreate(
-      quantity: num.tryParse(_qtyCtrl.text) ?? 0,
+      quantity: qty,
       expiryDate: _expiryDate,
       price: num.tryParse(_priceCtrl.text),
       batchNumber: _batchNumberCtrl.text,
