@@ -58,6 +58,7 @@ class FoodDetailState {
   FoodDetailState copyWith({
     FoodDetailStatus? status,
     FoodItemOut? detail,
+    bool clearDetail = false,
     bool? isRefreshing,
     Object? error,
     bool clearError = false,
@@ -74,7 +75,7 @@ class FoodDetailState {
     return FoodDetailState(
       itemId: itemId,
       status: status ?? this.status,
-      detail: detail ?? this.detail,
+      detail: clearDetail ? null : (detail ?? this.detail),
       isRefreshing: isRefreshing ?? this.isRefreshing,
       error: clearError ? null : (error ?? this.error),
       deleteStatus: deleteStatus ?? this.deleteStatus,
@@ -145,7 +146,10 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
     try {
       await _repository.deleteFoodItem(state.itemId);
-      state = state.copyWith(deleteStatus: FoodMutationStatus.success);
+      state = state.copyWith(
+        deleteStatus: FoodMutationStatus.success,
+        clearDetail: true,
+      );
     } catch (error) {
       printError(error, null, '[FoodDetailController] deleteItem failed');
       state = state.copyWith(
@@ -172,9 +176,11 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
     try {
       await _repository.consumeFoodItem(state.itemId, request);
-      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
       await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodDetailController] consumeItem failed');
       state = state.copyWith(
         consumeStatus: FoodMutationStatus.failure,
@@ -217,6 +223,7 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
       final detail = await _repository.fetchFoodItem(state.itemId);
+      if (!mounted) return;
       state = state.copyWith(
         status: FoodDetailStatus.loaded,
         detail: detail,
@@ -224,6 +231,7 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
         clearError: true,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodDetailController] _loadDetail failed');
       if (error is NotFoundException) {
         state = state.copyWith(
@@ -250,9 +258,11 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
 
     try {
       await action();
-      state = state.copyWith(batchStatus: FoodMutationStatus.success);
       await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(batchStatus: FoodMutationStatus.success);
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodDetailController] _runBatchMutation failed');
       state = state.copyWith(
         batchStatus: FoodMutationStatus.failure,
