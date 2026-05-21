@@ -92,7 +92,7 @@
 - [x] **Phase 50: Food Models** — All Freezed data models for Food domain (categories, items, batches, audit, barcode, warnings, stats)
 - [x] **Phase 51: Food Repository + Controllers** — FoodRepository (17 API calls), list/detail/categories controllers
 - [x] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
-- [ ] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
+- [x] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
 - [ ] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
 - [ ] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events
 - [ ] **Phase 56: Shopping Data + SSE** — ShoppingRepository (22 endpoints), analytics, first SSE integration in app
@@ -648,8 +648,8 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 49. Shared Pantry Infrastructure | 2/2 | Complete | 2026-05-21 |
 | 50. Food Models | 2/2 | Complete | 2026-05-21 |
 | 51. Food Repository + Controllers | 4/4 | Complete | 2026-05-21 |
-| 52. Food UI Screens | 0/TBD | Not started | - |
-| 53. Supplies Models + Data | 0/TBD | Not started | - |
+| 52. Food UI Screens | 6/6 | Complete | 2026-05-21 |
+| 53. Supplies Models + Data | 2/2 | Complete | 2026-05-21 |
 | 54. Supplies UI Screens | 0/TBD | Not started | - |
 | 55. Shopping Models | 0/TBD | Not started | - |
 | 56. Shopping Data + SSE | 0/TBD | Not started | - |
