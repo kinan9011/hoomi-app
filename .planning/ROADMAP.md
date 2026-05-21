@@ -93,7 +93,7 @@
 - [x] **Phase 51: Food Repository + Controllers** — FoodRepository (17 API calls), list/detail/categories controllers
 - [x] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
 - [x] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
-- [ ] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
+- [x] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
 - [ ] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events
 - [ ] **Phase 56: Shopping Data + SSE** — ShoppingRepository (22 endpoints), analytics, first SSE integration in app
 - [ ] **Phase 57: Shopping UI Screens** — Lists, detail with real-time, trip mode, analytics, stores
@@ -498,10 +498,10 @@ Plans:
   4. Categories screen supports CRUD
 **Plans:** 4 plans
 Plans:
-- [ ] 54-01-PLAN.md — Shared pantry batch widgets + l10n keys
-- [ ] 54-02-PLAN.md — Supplies list screen + list widgets
-- [ ] 54-03-PLAN.md — Supplies detail + create screens
-- [ ] 54-04-PLAN.md — Categories screen + router wiring
+- [x] 54-01-PLAN.md — Shared pantry batch widgets + l10n keys
+- [x] 54-02-PLAN.md — Supplies list screen + list widgets
+- [x] 54-03-PLAN.md — Supplies detail + create screens
+- [x] 54-04-PLAN.md — Categories screen + router wiring
 **UI hint**: yes
 
 ### Phase 55: Shopping Models
@@ -655,7 +655,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 51. Food Repository + Controllers | 4/4 | Complete | 2026-05-21 |
 | 52. Food UI Screens | 6/6 | Complete | 2026-05-21 |
 | 53. Supplies Models + Data | 2/2 | Complete | 2026-05-21 |
-| 54. Supplies UI Screens | 0/TBD | Not started | - |
+| 54. Supplies UI Screens | 4/4 | Complete | 2026-05-21 |
 | 55. Shopping Models | 0/TBD | Not started | - |
 | 56. Shopping Data + SSE | 0/TBD | Not started | - |
 | 57. Shopping UI Screens | 0/TBD | Not started | - |

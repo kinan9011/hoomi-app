@@ -16,22 +16,39 @@ enum PantryUnit {
   tablespoon,
   teaspoon,
   fluidOunce,
-  gallon,
-  quart,
-  pint,
   can,
-  bottle,
-  box,
-  bag,
   package,
-  bunch;
+  bunch,
+  pinch,
+  dash,
+  slice,
+  clove,
+  stick,
+  handful;
 
   String toJson() {
     switch (this) {
-      case PantryUnit.fluidOunce:
-        return 'fluid_ounce';
-      default:
-        return _camelToSnake(name);
+      case PantryUnit.piece:       return 'pieces';
+      case PantryUnit.gram:        return 'grams';
+      case PantryUnit.kilogram:    return 'kg';
+      case PantryUnit.milligram:   return 'mg';
+      case PantryUnit.ounce:       return 'oz';
+      case PantryUnit.pound:       return 'lbs';
+      case PantryUnit.liter:       return 'liters';
+      case PantryUnit.milliliter:  return 'ml';
+      case PantryUnit.cup:         return 'cup';
+      case PantryUnit.tablespoon:  return 'tbsp';
+      case PantryUnit.teaspoon:    return 'tsp';
+      case PantryUnit.fluidOunce:  return 'fl_oz';
+      case PantryUnit.can:         return 'can';
+      case PantryUnit.package:     return 'package';
+      case PantryUnit.bunch:       return 'bunch';
+      case PantryUnit.pinch:       return 'pinch';
+      case PantryUnit.dash:        return 'dash';
+      case PantryUnit.slice:       return 'slice';
+      case PantryUnit.clove:       return 'clove';
+      case PantryUnit.stick:       return 'stick';
+      case PantryUnit.handful:     return 'handful';
     }
   }
 
