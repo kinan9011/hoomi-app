@@ -59,6 +59,13 @@ import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
+import '../../features/shopping/ui/shopping_analytics_screen.dart';
+import '../../features/shopping/ui/shopping_list_detail_screen.dart';
+import '../../features/shopping/ui/shopping_lists_screen.dart';
+import '../../features/shopping/ui/shopping_store_detail_screen.dart';
+import '../../features/shopping/ui/shopping_stores_screen.dart';
+import '../../features/shopping/ui/shopping_templates_screen.dart';
+import '../../features/shopping/ui/shopping_trip_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -323,25 +330,42 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.shopping,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.shopping),
+                builder: (context, state) {
+                  final showCreate = state.uri.queryParameters['showCreate'] == 'true';
+                  return ShoppingListsScreen(showCreateSheet: showCreate);
+                },
                 routes: [
-                  GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingNew)),
+                  GoRoute(
+                    path: 'new',
+                    redirect: (context, state) => '${AppRoutes.shopping}?showCreate=true',
+                  ),
                   GoRoute(
                     path: 'stores',
-                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingStores),
+                    builder: (c, s) => const ShoppingStoresScreen(),
                     routes: [
-                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingStoreNew)),
-                      GoRoute(path: ':id', builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/stores/:id')),
+                      GoRoute(
+                        path: 'new',
+                        redirect: (context, state) => AppRoutes.shoppingStores,
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (c, s) => ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!),
+                      ),
                     ],
                   ),
-                  GoRoute(path: 'templates', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingTemplates)),
-                  GoRoute(path: 'analytics', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.shoppingAnalytics)),
+                  GoRoute(path: 'templates', builder: (c, s) => const ShoppingTemplatesScreen()),
+                  GoRoute(path: 'analytics', builder: (c, s) => const ShoppingAnalyticsScreen()),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/:id'),
+                    builder: (c, s) => ShoppingListDetailScreen(listId: s.pathParameters['id']!),
                     routes: [
-                      GoRoute(path: 'trip', builder: (c, s) => _buildPlaceholderScreen(c, '/shopping/:id/trip')),
+                      GoRoute(
+                        path: 'trip',
+                        builder: (c, s) => ShoppingTripScreen(
+                          listId: s.pathParameters['id']!,
+                          storeId: s.uri.queryParameters['storeId'],
+                        ),
+                      ),
                     ],
                   ),
                 ],
