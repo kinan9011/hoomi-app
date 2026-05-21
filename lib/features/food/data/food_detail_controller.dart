@@ -178,7 +178,9 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
       await _repository.consumeFoodItem(state.itemId, request);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      if (state.status != FoodDetailStatus.failure) {
+        state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      }
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[FoodDetailController] consumeItem failed');
@@ -260,7 +262,9 @@ class FoodDetailController extends StateNotifier<FoodDetailState> {
       await action();
       await _loadDetail(refreshing: true);
       if (!mounted) return;
-      state = state.copyWith(batchStatus: FoodMutationStatus.success);
+      if (state.status != FoodDetailStatus.failure) {
+        state = state.copyWith(batchStatus: FoodMutationStatus.success);
+      }
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[FoodDetailController] _runBatchMutation failed');
