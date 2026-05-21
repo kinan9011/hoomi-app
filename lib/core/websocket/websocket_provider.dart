@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/calendar/data/calendar_controller.dart';
+import '../../features/food/data/food_controller.dart';
+import '../../features/recipes/data/recipe_list_controller.dart';
 import '../../features/shopping/data/shopping_lists_controller.dart';
+import '../../features/supplies/data/supplies_controller.dart';
 import '../../features/dashboard/data/dashboard_controller.dart';
 import '../../features/items/data/items_controller.dart';
 import '../../features/locations/data/taxonomy_controller.dart';
@@ -34,6 +37,9 @@ final wsEventStreamProvider = StreamProvider.autoDispose<WsEvent>((ref) {
 ///   [calendarControllerProvider]
 /// - Notification received -> calls `fetchUnreadCount()` on
 ///   [notificationsControllerProvider]
+/// - Food mutated -> [foodControllerProvider], [recipeListControllerProvider]
+/// - Supplies mutated -> [suppliesControllerProvider]
+/// - Recipe mutated -> [recipeListControllerProvider]
 final wsEventListenerProvider = Provider.autoDispose<void>((ref) {
   ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (previous, next) {
     next.whenData((event) {
@@ -65,12 +71,19 @@ final wsEventListenerProvider = Provider.autoDispose<void>((ref) {
               .read(notificationsControllerProvider.notifier)
               .fetchUnreadCount();
         },
-        foodMutated: (_) {},
-        suppliesMutated: (_) {},
+        foodMutated: (_) {
+          ref.invalidate(foodControllerProvider);
+          ref.invalidate(recipeListControllerProvider);
+        },
+        suppliesMutated: (_) {
+          ref.invalidate(suppliesControllerProvider);
+        },
         shoppingMutated: (_) {
           ref.invalidate(shoppingListsControllerProvider);
         },
-        recipeMutated: (_) {},
+        recipeMutated: (_) {
+          ref.invalidate(recipeListControllerProvider);
+        },
       );
     });
   });
