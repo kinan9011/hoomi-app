@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Pantry Module
 status: completed
-last_updated: "2026-05-21T10:35:00.000Z"
-last_activity: 2026-05-21 — Phase 51 complete
+last_updated: "2026-05-21T00:12:00.000Z"
+last_activity: 2026-05-21 — Phase 52 Plan 02 complete
 progress:
   total_phases: 29
   completed_phases: 16
   total_plans: 91
-  completed_plans: 85
+  completed_plans: 87
   percent: 55
 ---
 
@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 52 (Food UI Screens) — planned, ready for execution
+Phase: Phase 52 (Food UI Screens) — Plan 02 complete, Plan 03 next
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 52 planned (6 plans, 4 waves)
+Last activity: 2026-05-21 — Phase 52 Plan 02 complete (6 widgets: FoodItemCard, FoodStatsGrid, FoodWarningBanner, FoodExpiryAlertRow, FoodBarcodeField, FoodBarcodeScanScreen)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -106,6 +106,8 @@ Known deferred items at close: 7 (see above)
 - CalendarScreen list mode: bool _isListMode (not CalendarFormat enum); TableCalendar locked to CalendarFormat.month
 - ANA-01 verified: all 7 analytics sections confirmed present in analytics_screen.dart (DonutCard x2, LineCard, BarCard, ListCard x2, LentCard); AnalyticsItemRow drill-down via context.push('/items/${item.id}')
 - MAINT-01 UI complete: FAB + item picker (_ItemPickerDialog with itemsRepositoryProvider) + _DateFilterChipRow (All/This week/This month) + snooze IconButton + snooze bottom sheet on MaintenanceEntryCard
+- Phase 52-02: private widget helper functions use lowerCamelCase (_categoryBadge, _expiryChip) to satisfy Dart non_constant_identifier_names lint
+- Phase 52-02: FoodExpiryAlertRow bounded at SizedBox(width:160) for horizontal scroll; FoodBarcodeField uses literal route until plan 52-06 registers it
 
 ## Next Command
 
