@@ -1,0 +1,405 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
+import '../../../core/pantry/pantry_enums.dart';
+import '../models/shopping_models.dart';
+import 'shopping_lists_controller.dart' show ShoppingMutationStatus;
+import 'shopping_repository.dart';
+import 'shopping_sse_service.dart';
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum ShoppingDetailStatus { initial, loading, loaded, notFound, failure }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+
+class ShoppingDetailState {
+  const ShoppingDetailState({
+    required this.listId,
+    required this.status,
+    this.list,
+    required this.items,
+    required this.isRefreshing,
+    this.error,
+    required this.isSseConnected,
+    required this.itemMutationStatus,
+    this.itemMutationError,
+    required this.deleteStatus,
+    this.deleteError,
+  });
+
+  const ShoppingDetailState.initial(this.listId)
+    : status = ShoppingDetailStatus.initial,
+      list = null,
+      items = const <ShoppingItemOut>[],
+      isRefreshing = false,
+      error = null,
+      isSseConnected = false,
+      itemMutationStatus = ShoppingMutationStatus.idle,
+      itemMutationError = null,
+      deleteStatus = ShoppingMutationStatus.idle,
+      deleteError = null;
+
+  final String listId;
+  final ShoppingDetailStatus status;
+  final ShoppingListOut? list;
+  final List<ShoppingItemOut> items;
+  final bool isRefreshing;
+  final Object? error;
+  final bool isSseConnected;
+  final ShoppingMutationStatus itemMutationStatus;
+  final Object? itemMutationError;
+  final ShoppingMutationStatus deleteStatus;
+  final Object? deleteError;
+
+  ShoppingDetailState copyWith({
+    ShoppingDetailStatus? status,
+    ShoppingListOut? list,
+    bool clearList = false,
+    List<ShoppingItemOut>? items,
+    bool? isRefreshing,
+    Object? error,
+    bool clearError = false,
+    bool? isSseConnected,
+    ShoppingMutationStatus? itemMutationStatus,
+    Object? itemMutationError,
+    bool clearItemMutationError = false,
+    ShoppingMutationStatus? deleteStatus,
+    Object? deleteError,
+    bool clearDeleteError = false,
+  }) {
+    return ShoppingDetailState(
+      listId: listId,
+      status: status ?? this.status,
+      list: clearList ? null : (list ?? this.list),
+      items: items ?? this.items,
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      error: clearError ? null : (error ?? this.error),
+      isSseConnected: isSseConnected ?? this.isSseConnected,
+      itemMutationStatus: itemMutationStatus ?? this.itemMutationStatus,
+      itemMutationError: clearItemMutationError
+          ? null
+          : (itemMutationError ?? this.itemMutationError),
+      deleteStatus: deleteStatus ?? this.deleteStatus,
+      deleteError:
+          clearDeleteError ? null : (deleteError ?? this.deleteError),
+    );
+  }
+}
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+
+final shoppingDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<ShoppingDetailController, ShoppingDetailState, String>(
+  (ref, listId) {
+    final controller = ShoppingDetailController(
+      listId: listId,
+      repository: ref.read(shoppingRepositoryProvider),
+    )..load();
+
+    // Subscribe to SSE events — re-fetch on mutations.
+    ref.listen<AsyncValue<ShoppingSSEEvent>>(
+      shoppingSSEProvider(listId),
+      (_, next) {
+        next.whenData(controller._onSseEvent);
+      },
+    );
+
+    return controller;
+  },
+);
+
+// ─── Controller ───────────────────────────────────────────────────────────────
+
+class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
+  ShoppingDetailController({
+    required String listId,
+    required ShoppingRepository repository,
+  }) : _repository = repository,
+       super(ShoppingDetailState.initial(listId));
+
+  final ShoppingRepository _repository;
+
+  // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: state.list == null
+          ? ShoppingDetailStatus.loading
+          : state.status,
+      clearError: true,
+    );
+    await _loadDetail(refreshing: false);
+  }
+
+  Future<void> refresh() async {
+    state = state.copyWith(isRefreshing: true, clearError: true);
+    try {
+      await _loadDetail(refreshing: true);
+    } finally {
+      if (mounted) {
+        state = state.copyWith(isRefreshing: false);
+      }
+    }
+  }
+
+  Future<void> retry() => load();
+
+  // ─── Item Mutations ───────────────────────────────────────────────────────────
+
+  Future<void> addItem(ShoppingItemCreate request) async {
+    if (state.itemMutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.addItem(state.listId, request);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] addItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  Future<void> updateItem(String itemId, ShoppingItemUpdate request) async {
+    if (state.itemMutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.updateItem(state.listId, itemId, request);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] updateItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  /// Optimistically updates the item status, then syncs with server.
+  Future<void> toggleItemChecked(
+    String itemId,
+    ShoppingItemStatus newStatus,
+  ) async {
+    // Optimistic update — replace item in list immediately.
+    final optimisticItems = state.items.map((item) {
+      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+    }).toList(growable: false);
+
+    state = state.copyWith(
+      items: optimisticItems,
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.updateItem(
+        state.listId,
+        itemId,
+        ShoppingItemUpdate(status: newStatus),
+      );
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ShoppingDetailController] toggleItemChecked failed',
+      );
+      // Revert optimistic update by reloading from server.
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  Future<void> removeItem(String itemId) async {
+    if (state.itemMutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.deleteItem(state.listId, itemId);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] removeItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  Future<void> uploadItemPhoto(
+    String itemId,
+    List<int> bytes,
+    String filename,
+  ) async {
+    if (state.itemMutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.uploadItemPhoto(state.listId, itemId, bytes, filename);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ShoppingDetailController] uploadItemPhoto failed',
+      );
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  void clearItemMutationFeedback() {
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.idle,
+      clearItemMutationError: true,
+    );
+  }
+
+  // ─── Delete List ──────────────────────────────────────────────────────────────
+
+  Future<void> deleteList() async {
+    if (state.deleteStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      deleteStatus: ShoppingMutationStatus.submitting,
+      clearDeleteError: true,
+    );
+
+    try {
+      await _repository.deleteList(state.listId);
+      if (!mounted) return;
+      state = state.copyWith(
+        deleteStatus: ShoppingMutationStatus.success,
+        clearList: true,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] deleteList failed');
+      state = state.copyWith(
+        deleteStatus: ShoppingMutationStatus.failure,
+        deleteError: error,
+      );
+    }
+  }
+
+  void clearDeleteFeedback() {
+    state = state.copyWith(
+      deleteStatus: ShoppingMutationStatus.idle,
+      clearDeleteError: true,
+    );
+  }
+
+  // ─── SSE Handler ─────────────────────────────────────────────────────────────
+
+  // ignore: library_private_types_in_public_api
+  void _onSseEvent(ShoppingSSEEvent event) {
+    // Any event confirms SSE connection is alive.
+    state = state.copyWith(isSseConnected: true);
+
+    switch (event.type) {
+      case ShoppingSSEEventType.itemAdded:
+      case ShoppingSSEEventType.itemUpdated:
+      case ShoppingSSEEventType.itemToggled:
+      case ShoppingSSEEventType.listCompleted:
+        _loadDetail(refreshing: true);
+      case ShoppingSSEEventType.memberJoined:
+        // Connection confirmed; no data re-fetch needed.
+        break;
+    }
+  }
+
+  // ─── Private helpers ─────────────────────────────────────────────────────────
+
+  Future<void> _loadDetail({required bool refreshing}) async {
+    try {
+      final detail = await _repository.fetchList(state.listId);
+      if (!mounted) return;
+      state = state.copyWith(
+        status: ShoppingDetailStatus.loaded,
+        list: detail,
+        items: detail.items,
+        isRefreshing: false,
+        clearError: true,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ShoppingDetailController] _loadDetail failed',
+      );
+      if (error is NotFoundException) {
+        state = state.copyWith(
+          status: ShoppingDetailStatus.notFound,
+          isRefreshing: false,
+          error: error,
+        );
+        return;
+      }
+      state = state.copyWith(
+        status: state.list == null
+            ? ShoppingDetailStatus.failure
+            : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+}
