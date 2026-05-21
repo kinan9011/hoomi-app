@@ -4,11 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../data/supplies_categories_controller.dart';
+import '../../../../l10n/app_localizations.dart';
 
-/// Bottom sheet for picking a supply category.
-///
-/// Created as part of Plan 54-02 (Supplies list + widgets).
-/// Referenced by SupplyItemCreateScreen (Plan 54-03).
 class SuppliesCategoryPickerSheet extends ConsumerWidget {
   const SuppliesCategoryPickerSheet({
     super.key,
@@ -21,6 +18,7 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final viewInsets = MediaQuery.viewInsetsOf(context);
@@ -53,7 +51,7 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            Text('Category', style: textTheme.titleLarge),
+            Text(l10n.pantrySuppliesCategoryLabel, style: textTheme.titleLarge),
             const SizedBox(height: HoomiSpacing.md),
             // "None" option
             ListTile(
@@ -61,27 +59,36 @@ class SuppliesCategoryPickerSheet extends ConsumerWidget {
                 selectedCategoryId == null
                     ? Icons.check
                     : Icons.circle_outlined,
+                color: selectedCategoryId == null
+                    ? Theme.of(context).colorScheme.primary
+                    : null,
               ),
-              title: const Text('None'),
+              title: Text(l10n.pantrySuppliesTotalCategoryNone),
               onTap: () {
                 onSelected(null);
                 Navigator.of(context).pop();
               },
             ),
             Divider(height: 1, color: colors.hairlineSoft),
-            for (final category in categories) ...[
+            for (final cat in categories) ...[
               ListTile(
                 leading: Icon(
-                  selectedCategoryId == category.id
+                  selectedCategoryId == cat.id
                       ? Icons.check
                       : Icons.circle_outlined,
+                  color: selectedCategoryId == cat.id
+                      ? Theme.of(context).colorScheme.primary
+                      : null,
                 ),
-                title: Text(category.name),
-                subtitle: category.description.isNotEmpty
-                    ? Text(category.description, style: textTheme.bodySmall)
+                title: Text(cat.name),
+                subtitle: cat.description.isNotEmpty
+                    ? Text(cat.description, style: textTheme.bodySmall)
+                    : null,
+                trailing: selectedCategoryId == cat.id
+                    ? null
                     : null,
                 onTap: () {
-                  onSelected(category.id);
+                  onSelected(cat.id);
                   Navigator.of(context).pop();
                 },
               ),
