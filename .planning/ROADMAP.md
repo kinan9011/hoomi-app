@@ -466,7 +466,14 @@ Plans:
   3. Create form handles all fields including first batch, category picker, barcode scanner
   4. Detail screen shows aggregated data, batch list, consume/mark-consumed actions, warnings, price history
   5. Categories screen supports inline CRUD; `/pantry` route loads FoodDashboardScreen
-**Plans:** TBD
+**Plans:** 6 plans
+Plans:
+- [ ] 52-01-PLAN.md — L10n keys, foodStatsProvider, FoodController.createItem() (Wave 0)
+- [ ] 52-02-PLAN.md — Display widgets: FoodItemCard, FoodStatsGrid, FoodWarningBanner, FoodExpiryAlertRow, FoodBarcodeField, FoodBarcodeScanScreen
+- [ ] 52-03-PLAN.md — Interactive widgets: FoodFilterSheet, FoodConsumeSheet, FoodCategoryPickerSheet, FoodBatchRow, FoodCategoryRow, FoodPriceHistorySection, FoodRecentItemsSection
+- [ ] 52-04-PLAN.md — FoodDashboardScreen + FoodItemsListScreen
+- [ ] 52-05-PLAN.md — FoodItemCreateScreen + FoodItemDetailScreen + FoodCategoriesScreen
+- [ ] 52-06-PLAN.md — Router wiring: replace all food placeholders, add barcode-scan route
 **UI hint**: yes
 
 ### Phase 53: Supplies Models + Data
