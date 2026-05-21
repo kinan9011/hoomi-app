@@ -131,7 +131,7 @@ Known deferred items at close: 7 (see above)
 | 53 | Supplies Models + Data | (supports SUPP-01–04) | Complete ✓ |
 | 54 | Supplies UI Screens | SUPP-01–04 | Complete ✓ |
 | 55 | Shopping Models | (supports SHOP-01–09) | Complete ✓ |
-| 56 | Shopping Data + SSE | (supports SHOP-01–09) | Not started |
+| 56 | Shopping Data + SSE | (supports SHOP-01–09) | Planning complete (5 plans) |
 | 57 | Shopping UI Screens | SHOP-01–09 | Not started |
 | 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Not started |
 | 59 | Recipe Data + Controllers | (supports RECP-01–09, MEAL-01–02) | Not started |
