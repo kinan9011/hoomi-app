@@ -128,6 +128,7 @@ class FoodController extends StateNotifier<FoodState> {
       return;
     }
 
+    final requestId = ++_requestId;
     state = state.copyWith(isLoadingMore: true, clearAppendError: true);
     try {
       final nextOffset = state.items.length;
@@ -136,6 +137,7 @@ class FoodController extends StateNotifier<FoodState> {
         limit: state.query.limit ?? 25,
       );
       final page = await _repository.fetchFoodItems(nextQuery);
+      if (requestId != _requestId) return;
       final combined = [...state.items, ...page.items];
       state = state.copyWith(
         query: nextQuery,
@@ -145,11 +147,18 @@ class FoodController extends StateNotifier<FoodState> {
         isLoadingMore: false,
       );
     } catch (error) {
+      if (requestId != _requestId) return;
       printError(error, null, '[FoodController] loadMore failed');
       state = state.copyWith(isLoadingMore: false, appendError: error);
+    } finally {
+      if (mounted && requestId == _requestId && state.isLoadingMore) {
+        state = state.copyWith(isLoadingMore: false);
+      }
     }
   }
 
+  // Passing null for any parameter preserves the existing value for that filter.
+  // To remove all active filters entirely, call clearFilters() instead.
   Future<void> applyFilters({
     String? categoryId,
     String? locationId,
@@ -214,7 +223,6 @@ class FoodController extends StateNotifier<FoodState> {
         items: page.items,
         total: page.total,
         status: page.items.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
-        isRefreshing: refreshing ? false : state.isRefreshing,
         clearError: true,
         clearAppendError: true,
       );
