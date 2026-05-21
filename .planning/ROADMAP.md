@@ -100,7 +100,7 @@
 - [x] **Phase 58: Recipe Models** — Freezed models for recipes, ingredients, steps, photos, tags, meal plans
 - [x] **Phase 59: Recipe Data + Controllers** — RecipesRepository (27 endpoints), MealPlanRepository, all controllers
 - [x] **Phase 60: Recipe UI Screens** — Recipes list, detail, create/import, tags, meal plan calendar
-- [ ] **Phase 61: Cross-Domain Integration** — Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, premium gate
+- [x] **Phase 61: Cross-Domain Integration** — Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, premium gate
 
 ---
 
@@ -703,7 +703,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 58. Recipe Models | 1/1 | Complete | 2026-05-21 |
 | 59. Recipe Data + Controllers | 5/5 | Complete | 2026-05-21 |
 | 60. Recipe UI Screens | 6/6 | Complete | 2026-05-21 |
-| 61. Cross-Domain Integration | 0/TBD | Not started | - |
+| 61. Cross-Domain Integration | 3/3 | Complete | 2026-05-21 |
 
 ## Coverage: v2.0 Requirements
 

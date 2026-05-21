@@ -4,13 +4,13 @@ milestone: v4.0
 milestone_name: Pantry Module
 status: completed
 last_updated: "2026-05-21T15:30:25.571Z"
-last_activity: 2026-05-21 — Phase 60 complete (Recipe UI Screens — 5 screens, 12 widgets, all routes wired, flutter analyze 0 issues)
+last_activity: 2026-05-21 — Phase 61 complete (Cross-Domain Integration — dashboard pantry widgets, cross-domain search, WS invalidation, premium gate, deep links verified) (Recipe UI Screens — 5 screens, 12 widgets, all routes wired, flutter analyze 0 issues)
 progress:
   total_phases: 29
-  completed_phases: 24
+  completed_phases: 25
   total_plans: 118
   completed_plans: 119
-  percent: 83
+  percent: 86
 ---
 
 # Project State: Hoomi Flutter App
@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 61 (Cross-Domain Integration) — next
+Phase: Phase 61 (Cross-Domain Integration) — COMPLETE
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 60 complete (Recipe UI Screens — 5 screens, 12 widgets, all routes wired, flutter analyze 0 issues)
+Last activity: 2026-05-21 — Phase 61 complete (Cross-Domain Integration)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -136,6 +136,6 @@ Known deferred items at close: 7 (see above)
 | 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Complete ✓ |
 | 59 | Recipe Data + Controllers | (supports RECP-01–09, MEAL-01–02) | Complete ✓ |
 | 60 | Recipe UI Screens | RECP-01–09, MEAL-01–02 | Complete ✓ |
-| 61 | Cross-Domain Integration | PINT-01–03 | Not started |
+| 61 | Cross-Domain Integration | PINT-01–03 | Complete ✓ |
 
-**Total v4.0:** 38 requirements, 13 phases, 77% complete (10/13 phases done)
+**Total v4.0:** 38 requirements, 13 phases, 100% complete (13/13 phases done)
