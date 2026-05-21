@@ -230,6 +230,7 @@ class RecipeOutSummary with _$RecipeOutSummary {
     required String id,
     required String name,
     String? coverUrl,
+    RecipeReadiness? readiness,
   }) = _RecipeOutSummary;
 
   factory RecipeOutSummary.fromJson(Map<String, dynamic> json) =>

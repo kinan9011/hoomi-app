@@ -2716,6 +2716,7 @@ mixin _$RecipeOutSummary {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String? get coverUrl => throw _privateConstructorUsedError;
+  RecipeReadiness? get readiness => throw _privateConstructorUsedError;
 
   /// Serializes this RecipeOutSummary to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2734,7 +2735,14 @@ abstract class $RecipeOutSummaryCopyWith<$Res> {
     $Res Function(RecipeOutSummary) then,
   ) = _$RecipeOutSummaryCopyWithImpl<$Res, RecipeOutSummary>;
   @useResult
-  $Res call({String id, String name, String? coverUrl});
+  $Res call({
+    String id,
+    String name,
+    String? coverUrl,
+    RecipeReadiness? readiness,
+  });
+
+  $RecipeReadinessCopyWith<$Res>? get readiness;
 }
 
 /// @nodoc
@@ -2755,6 +2763,7 @@ class _$RecipeOutSummaryCopyWithImpl<$Res, $Val extends RecipeOutSummary>
     Object? id = null,
     Object? name = null,
     Object? coverUrl = freezed,
+    Object? readiness = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2770,9 +2779,27 @@ class _$RecipeOutSummaryCopyWithImpl<$Res, $Val extends RecipeOutSummary>
                 ? _value.coverUrl
                 : coverUrl // ignore: cast_nullable_to_non_nullable
                       as String?,
+            readiness: freezed == readiness
+                ? _value.readiness
+                : readiness // ignore: cast_nullable_to_non_nullable
+                      as RecipeReadiness?,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of RecipeOutSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $RecipeReadinessCopyWith<$Res>? get readiness {
+    if (_value.readiness == null) {
+      return null;
+    }
+
+    return $RecipeReadinessCopyWith<$Res>(_value.readiness!, (value) {
+      return _then(_value.copyWith(readiness: value) as $Val);
+    });
   }
 }
 
@@ -2785,7 +2812,15 @@ abstract class _$$RecipeOutSummaryImplCopyWith<$Res>
   ) = __$$RecipeOutSummaryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String name, String? coverUrl});
+  $Res call({
+    String id,
+    String name,
+    String? coverUrl,
+    RecipeReadiness? readiness,
+  });
+
+  @override
+  $RecipeReadinessCopyWith<$Res>? get readiness;
 }
 
 /// @nodoc
@@ -2805,6 +2840,7 @@ class __$$RecipeOutSummaryImplCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? coverUrl = freezed,
+    Object? readiness = freezed,
   }) {
     return _then(
       _$RecipeOutSummaryImpl(
@@ -2820,6 +2856,10 @@ class __$$RecipeOutSummaryImplCopyWithImpl<$Res>
             ? _value.coverUrl
             : coverUrl // ignore: cast_nullable_to_non_nullable
                   as String?,
+        readiness: freezed == readiness
+            ? _value.readiness
+            : readiness // ignore: cast_nullable_to_non_nullable
+                  as RecipeReadiness?,
       ),
     );
   }
@@ -2832,6 +2872,7 @@ class _$RecipeOutSummaryImpl implements _RecipeOutSummary {
     required this.id,
     required this.name,
     this.coverUrl,
+    this.readiness,
   });
 
   factory _$RecipeOutSummaryImpl.fromJson(Map<String, dynamic> json) =>
@@ -2843,10 +2884,12 @@ class _$RecipeOutSummaryImpl implements _RecipeOutSummary {
   final String name;
   @override
   final String? coverUrl;
+  @override
+  final RecipeReadiness? readiness;
 
   @override
   String toString() {
-    return 'RecipeOutSummary(id: $id, name: $name, coverUrl: $coverUrl)';
+    return 'RecipeOutSummary(id: $id, name: $name, coverUrl: $coverUrl, readiness: $readiness)';
   }
 
   @override
@@ -2857,12 +2900,14 @@ class _$RecipeOutSummaryImpl implements _RecipeOutSummary {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.coverUrl, coverUrl) ||
-                other.coverUrl == coverUrl));
+                other.coverUrl == coverUrl) &&
+            (identical(other.readiness, readiness) ||
+                other.readiness == readiness));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, coverUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, coverUrl, readiness);
 
   /// Create a copy of RecipeOutSummary
   /// with the given fields replaced by the non-null parameter values.
@@ -2886,6 +2931,7 @@ abstract class _RecipeOutSummary implements RecipeOutSummary {
     required final String id,
     required final String name,
     final String? coverUrl,
+    final RecipeReadiness? readiness,
   }) = _$RecipeOutSummaryImpl;
 
   factory _RecipeOutSummary.fromJson(Map<String, dynamic> json) =
@@ -2897,6 +2943,8 @@ abstract class _RecipeOutSummary implements RecipeOutSummary {
   String get name;
   @override
   String? get coverUrl;
+  @override
+  RecipeReadiness? get readiness;
 
   /// Create a copy of RecipeOutSummary
   /// with the given fields replaced by the non-null parameter values.

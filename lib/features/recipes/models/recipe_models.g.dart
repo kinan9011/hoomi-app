@@ -196,6 +196,9 @@ _$RecipeOutSummaryImpl _$$RecipeOutSummaryImplFromJson(
   id: json['id'] as String,
   name: json['name'] as String,
   coverUrl: json['coverUrl'] as String?,
+  readiness: json['readiness'] == null
+      ? null
+      : RecipeReadiness.fromJson(json['readiness'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$$RecipeOutSummaryImplToJson(
@@ -204,6 +207,7 @@ Map<String, dynamic> _$$RecipeOutSummaryImplToJson(
   'id': instance.id,
   'name': instance.name,
   'coverUrl': instance.coverUrl,
+  'readiness': instance.readiness,
 };
 
 _$RecipeCreateImpl _$$RecipeCreateImplFromJson(Map<String, dynamic> json) =>
