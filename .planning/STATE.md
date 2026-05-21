@@ -4,7 +4,7 @@ milestone: v4.0
 milestone_name: Pantry Module
 status: completed
 last_updated: "2026-05-21T16:30:00.000Z"
-last_activity: 2026-05-21 — Phase 57 complete (Shopping UI Screens — 7 screens, ~16 widgets, router wired)
+last_activity: 2026-05-21 — Phase 58 complete (Recipe Models — 29 Freezed models, build_runner clean)
 progress:
   total_phases: 29
   completed_phases: 22
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 58 (Recipe Models) — next
+Phase: Phase 59 (Recipe Data + Controllers) — next
 Status: v4.0 in progress
 Last activity: 2026-05-21 — Phase 57 complete (Shopping UI Screens — 7 screens, ~16 widgets, router wired)
 
@@ -133,9 +133,9 @@ Known deferred items at close: 7 (see above)
 | 55 | Shopping Models | (supports SHOP-01–09) | Complete ✓ |
 | 56 | Shopping Data + SSE | (supports SHOP-01–09) | Complete ✓ |
 | 57 | Shopping UI Screens | SHOP-01–09 | Complete ✓ |
-| 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Not started |
+| 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Complete ✓ |
 | 59 | Recipe Data + Controllers | (supports RECP-01–09, MEAL-01–02) | Not started |
 | 60 | Recipe UI Screens | RECP-01–09, MEAL-01–02 | Not started |
 | 61 | Cross-Domain Integration | PINT-01–03 | Not started |
 
-**Total v4.0:** 38 requirements, 13 phases, 54% complete (7/13 phases done)
+**Total v4.0:** 38 requirements, 13 phases, 62% complete (8/13 phases done)
