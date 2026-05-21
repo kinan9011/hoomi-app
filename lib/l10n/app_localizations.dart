@@ -7477,6 +7477,540 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snack'**
   String get mealSlotSnack;
+
+  /// No description provided for @foodDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry'**
+  String get foodDashboardTitle;
+
+  /// No description provided for @foodDashboardLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading pantry...'**
+  String get foodDashboardLoading;
+
+  /// No description provided for @foodDashboardError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load pantry. Try again.'**
+  String get foodDashboardError;
+
+  /// No description provided for @foodDashboardRefreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing pantry'**
+  String get foodDashboardRefreshing;
+
+  /// No description provided for @foodDashboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pantry is empty'**
+  String get foodDashboardEmpty;
+
+  /// No description provided for @foodDashboardEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start tracking food items to see expiry alerts and stock levels.'**
+  String get foodDashboardEmptyBody;
+
+  /// No description provided for @foodDashboardEmptyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food item'**
+  String get foodDashboardEmptyCta;
+
+  /// No description provided for @foodExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
+  String get foodExpiringSoon;
+
+  /// No description provided for @foodRecentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Items'**
+  String get foodRecentItems;
+
+  /// No description provided for @foodSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get foodSeeAll;
+
+  /// No description provided for @addFoodItemTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add food item'**
+  String get addFoodItemTooltip;
+
+  /// No description provided for @viewAllFoodItems.
+  ///
+  /// In en, this message translates to:
+  /// **'View all food items'**
+  String get viewAllFoodItems;
+
+  /// No description provided for @foodItemsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading food items...'**
+  String get foodItemsLoading;
+
+  /// No description provided for @foodItemsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load food items. Check your connection and try again.'**
+  String get foodItemsError;
+
+  /// No description provided for @foodItemsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search food items...'**
+  String get foodItemsSearchHint;
+
+  /// No description provided for @foodItemsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No food items yet'**
+  String get foodItemsEmpty;
+
+  /// No description provided for @foodItemsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to add your first food item.'**
+  String get foodItemsEmptyBody;
+
+  /// No description provided for @foodItemsFilteredEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your filters'**
+  String get foodItemsFilteredEmpty;
+
+  /// No description provided for @foodItemsFilteredEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting or clearing your filters.'**
+  String get foodItemsFilteredEmptyBody;
+
+  /// No description provided for @foodFilterItemsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter food items'**
+  String get foodFilterItemsTooltip;
+
+  /// No description provided for @foodCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Food Item'**
+  String get foodCreateTitle;
+
+  /// No description provided for @foodCreateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Food Item'**
+  String get foodCreateCta;
+
+  /// No description provided for @foodCreateBatchSection.
+  ///
+  /// In en, this message translates to:
+  /// **'First Batch (optional)'**
+  String get foodCreateBatchSection;
+
+  /// No description provided for @foodBarcodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan or enter barcode'**
+  String get foodBarcodeHint;
+
+  /// No description provided for @foodBarcodeFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Item details filled from barcode'**
+  String get foodBarcodeFilled;
+
+  /// No description provided for @foodCreateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Food item added'**
+  String get foodCreateSuccess;
+
+  /// No description provided for @foodCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add item. Please try again.'**
+  String get foodCreateError;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan barcode'**
+  String get scanBarcode;
+
+  /// No description provided for @foodNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get foodNameLabel;
+
+  /// No description provided for @foodDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get foodDescriptionLabel;
+
+  /// No description provided for @foodUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get foodUnitLabel;
+
+  /// No description provided for @foodLowStockThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock threshold'**
+  String get foodLowStockThresholdLabel;
+
+  /// No description provided for @foodNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get foodNotesLabel;
+
+  /// No description provided for @foodBatchQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get foodBatchQuantityLabel;
+
+  /// No description provided for @foodBatchExpiryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get foodBatchExpiryLabel;
+
+  /// No description provided for @foodBatchPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get foodBatchPriceLabel;
+
+  /// No description provided for @foodBatchNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch number'**
+  String get foodBatchNumberLabel;
+
+  /// No description provided for @foodBatchLotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lot number'**
+  String get foodBatchLotLabel;
+
+  /// No description provided for @foodBatchManufacturerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get foodBatchManufacturerLabel;
+
+  /// No description provided for @foodBatchPurchaseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get foodBatchPurchaseDateLabel;
+
+  /// No description provided for @foodBatchNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch notes'**
+  String get foodBatchNotesLabel;
+
+  /// No description provided for @foodDetailLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading item...'**
+  String get foodDetailLoading;
+
+  /// No description provided for @foodDetailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load item.'**
+  String get foodDetailError;
+
+  /// No description provided for @foodDetailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found'**
+  String get foodDetailNotFound;
+
+  /// No description provided for @foodDetailNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This food item may have been deleted.'**
+  String get foodDetailNotFoundBody;
+
+  /// No description provided for @foodDetailGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get foodDetailGoBack;
+
+  /// No description provided for @foodDetailBatchesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Batches'**
+  String get foodDetailBatchesSection;
+
+  /// No description provided for @foodDetailAddBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add batch'**
+  String get foodDetailAddBatch;
+
+  /// No description provided for @foodDetailNoBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No batches recorded yet.'**
+  String get foodDetailNoBatches;
+
+  /// No description provided for @foodDetailPriceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Price History'**
+  String get foodDetailPriceHistory;
+
+  /// No description provided for @foodDetailNoPriceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No price history yet.'**
+  String get foodDetailNoPriceHistory;
+
+  /// No description provided for @foodDeleteItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete food item'**
+  String get foodDeleteItemTitle;
+
+  /// No description provided for @foodDeleteItemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this food item and all its batches? This cannot be undone.'**
+  String get foodDeleteItemDescription;
+
+  /// No description provided for @foodDeleteItemMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get foodDeleteItemMenu;
+
+  /// No description provided for @foodDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Food item deleted'**
+  String get foodDeleteSuccess;
+
+  /// No description provided for @foodDetailRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh item. Pull to try again.'**
+  String get foodDetailRefreshError;
+
+  /// No description provided for @foodConsumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consume Batch'**
+  String get foodConsumeTitle;
+
+  /// No description provided for @foodConsumeQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to consume'**
+  String get foodConsumeQuantityLabel;
+
+  /// No description provided for @foodConsumeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep batch'**
+  String get foodConsumeCancel;
+
+  /// No description provided for @foodConsumeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Consumption'**
+  String get foodConsumeCta;
+
+  /// No description provided for @foodConsumeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch consumed'**
+  String get foodConsumeSuccess;
+
+  /// No description provided for @foodConsumeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record consumption. Try again.'**
+  String get foodConsumeError;
+
+  /// No description provided for @foodConsumeValidationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity between 1 and {available}.'**
+  String foodConsumeValidationError(num available);
+
+  /// No description provided for @foodCategoriesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories...'**
+  String get foodCategoriesLoading;
+
+  /// No description provided for @foodCategoriesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories.'**
+  String get foodCategoriesError;
+
+  /// No description provided for @foodCategoriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get foodCategoriesEmpty;
+
+  /// No description provided for @foodCategoriesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add categories to organize your food items.'**
+  String get foodCategoriesEmptyBody;
+
+  /// No description provided for @addCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addCategory;
+
+  /// No description provided for @foodCategoryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get foodCategoryEdit;
+
+  /// No description provided for @foodCategoryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get foodCategoryDelete;
+
+  /// No description provided for @foodCategoryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get foodCategoryDeleteTitle;
+
+  /// No description provided for @foodCategoryDeleteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? Items in this category will become uncategorized.'**
+  String foodCategoryDeleteDescription(String name);
+
+  /// No description provided for @foodCategoryDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get foodCategoryDeleteSuccess;
+
+  /// No description provided for @foodFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Items'**
+  String get foodFilterTitle;
+
+  /// No description provided for @foodFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get foodFilterCategory;
+
+  /// No description provided for @foodFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get foodFilterStatus;
+
+  /// No description provided for @foodFilterExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
+  String get foodFilterExpiringSoon;
+
+  /// No description provided for @foodFilterExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get foodFilterExpired;
+
+  /// No description provided for @foodFilterLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get foodFilterLowStock;
+
+  /// No description provided for @foodFilterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Filters'**
+  String get foodFilterReset;
+
+  /// No description provided for @foodFilterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Filters'**
+  String get foodFilterApply;
+
+  /// No description provided for @foodStatsTotalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items'**
+  String get foodStatsTotalItems;
+
+  /// No description provided for @foodStatsExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
+  String get foodStatsExpiringSoon;
+
+  /// No description provided for @foodStatsStockValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Value'**
+  String get foodStatsStockValue;
+
+  /// No description provided for @foodStatsHealthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Score'**
+  String get foodStatsHealthScore;
+
+  /// No description provided for @foodWarningSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Warning'**
+  String get foodWarningSafetyTitle;
+
+  /// No description provided for @foodWarningViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all ({count})'**
+  String foodWarningViewAll(int count);
+
+  /// No description provided for @foodBarcodeScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Point camera at barcode'**
+  String get foodBarcodeScanning;
+
+  /// No description provided for @foodBarcodeManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get foodBarcodeManualEntry;
 }
 
 class _AppLocalizationsDelegate

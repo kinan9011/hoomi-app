@@ -3983,4 +3983,283 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealSlotSnack => 'Snack';
+
+  @override
+  String get foodDashboardTitle => 'Pantry';
+
+  @override
+  String get foodDashboardLoading => 'Loading pantry...';
+
+  @override
+  String get foodDashboardError => 'Could not load pantry. Try again.';
+
+  @override
+  String get foodDashboardRefreshing => 'Refreshing pantry';
+
+  @override
+  String get foodDashboardEmpty => 'Your pantry is empty';
+
+  @override
+  String get foodDashboardEmptyBody =>
+      'Start tracking food items to see expiry alerts and stock levels.';
+
+  @override
+  String get foodDashboardEmptyCta => 'Add food item';
+
+  @override
+  String get foodExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get foodRecentItems => 'Recent Items';
+
+  @override
+  String get foodSeeAll => 'See all';
+
+  @override
+  String get addFoodItemTooltip => 'Add food item';
+
+  @override
+  String get viewAllFoodItems => 'View all food items';
+
+  @override
+  String get foodItemsLoading => 'Loading food items...';
+
+  @override
+  String get foodItemsError =>
+      'Could not load food items. Check your connection and try again.';
+
+  @override
+  String get foodItemsSearchHint => 'Search food items...';
+
+  @override
+  String get foodItemsEmpty => 'No food items yet';
+
+  @override
+  String get foodItemsEmptyBody => 'Tap + to add your first food item.';
+
+  @override
+  String get foodItemsFilteredEmpty => 'No items match your filters';
+
+  @override
+  String get foodItemsFilteredEmptyBody =>
+      'Try adjusting or clearing your filters.';
+
+  @override
+  String get foodFilterItemsTooltip => 'Filter food items';
+
+  @override
+  String get foodCreateTitle => 'Add Food Item';
+
+  @override
+  String get foodCreateCta => 'Add Food Item';
+
+  @override
+  String get foodCreateBatchSection => 'First Batch (optional)';
+
+  @override
+  String get foodBarcodeHint => 'Scan or enter barcode';
+
+  @override
+  String get foodBarcodeFilled => 'Item details filled from barcode';
+
+  @override
+  String get foodCreateSuccess => 'Food item added';
+
+  @override
+  String get foodCreateError => 'Could not add item. Please try again.';
+
+  @override
+  String get scanBarcode => 'Scan barcode';
+
+  @override
+  String get foodNameLabel => 'Name';
+
+  @override
+  String get foodDescriptionLabel => 'Description';
+
+  @override
+  String get foodUnitLabel => 'Unit';
+
+  @override
+  String get foodLowStockThresholdLabel => 'Low stock threshold';
+
+  @override
+  String get foodNotesLabel => 'Notes';
+
+  @override
+  String get foodBatchQuantityLabel => 'Quantity';
+
+  @override
+  String get foodBatchExpiryLabel => 'Expiry date';
+
+  @override
+  String get foodBatchPriceLabel => 'Price';
+
+  @override
+  String get foodBatchNumberLabel => 'Batch number';
+
+  @override
+  String get foodBatchLotLabel => 'Lot number';
+
+  @override
+  String get foodBatchManufacturerLabel => 'Manufacturer';
+
+  @override
+  String get foodBatchPurchaseDateLabel => 'Purchase date';
+
+  @override
+  String get foodBatchNotesLabel => 'Batch notes';
+
+  @override
+  String get foodDetailLoading => 'Loading item...';
+
+  @override
+  String get foodDetailError => 'Could not load item.';
+
+  @override
+  String get foodDetailNotFound => 'Item not found';
+
+  @override
+  String get foodDetailNotFoundBody => 'This food item may have been deleted.';
+
+  @override
+  String get foodDetailGoBack => 'Go back';
+
+  @override
+  String get foodDetailBatchesSection => 'Batches';
+
+  @override
+  String get foodDetailAddBatch => 'Add batch';
+
+  @override
+  String get foodDetailNoBatches => 'No batches recorded yet.';
+
+  @override
+  String get foodDetailPriceHistory => 'Price History';
+
+  @override
+  String get foodDetailNoPriceHistory => 'No price history yet.';
+
+  @override
+  String get foodDeleteItemTitle => 'Delete food item';
+
+  @override
+  String get foodDeleteItemDescription =>
+      'Delete this food item and all its batches? This cannot be undone.';
+
+  @override
+  String get foodDeleteItemMenu => 'Delete item';
+
+  @override
+  String get foodDeleteSuccess => 'Food item deleted';
+
+  @override
+  String get foodDetailRefreshError =>
+      'Could not refresh item. Pull to try again.';
+
+  @override
+  String get foodConsumeTitle => 'Consume Batch';
+
+  @override
+  String get foodConsumeQuantityLabel => 'Quantity to consume';
+
+  @override
+  String get foodConsumeCancel => 'Keep batch';
+
+  @override
+  String get foodConsumeCta => 'Confirm Consumption';
+
+  @override
+  String get foodConsumeSuccess => 'Batch consumed';
+
+  @override
+  String get foodConsumeError => 'Could not record consumption. Try again.';
+
+  @override
+  String foodConsumeValidationError(num available) {
+    return 'Enter a quantity between 1 and $available.';
+  }
+
+  @override
+  String get foodCategoriesLoading => 'Loading categories...';
+
+  @override
+  String get foodCategoriesError => 'Could not load categories.';
+
+  @override
+  String get foodCategoriesEmpty => 'No categories yet';
+
+  @override
+  String get foodCategoriesEmptyBody =>
+      'Add categories to organize your food items.';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get foodCategoryEdit => 'Edit';
+
+  @override
+  String get foodCategoryDelete => 'Delete category';
+
+  @override
+  String get foodCategoryDeleteTitle => 'Delete category';
+
+  @override
+  String foodCategoryDeleteDescription(String name) {
+    return 'Delete \"$name\"? Items in this category will become uncategorized.';
+  }
+
+  @override
+  String get foodCategoryDeleteSuccess => 'Category deleted';
+
+  @override
+  String get foodFilterTitle => 'Filter Items';
+
+  @override
+  String get foodFilterCategory => 'Category';
+
+  @override
+  String get foodFilterStatus => 'Status';
+
+  @override
+  String get foodFilterExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get foodFilterExpired => 'Expired';
+
+  @override
+  String get foodFilterLowStock => 'Low Stock';
+
+  @override
+  String get foodFilterReset => 'Reset Filters';
+
+  @override
+  String get foodFilterApply => 'Apply Filters';
+
+  @override
+  String get foodStatsTotalItems => 'Total Items';
+
+  @override
+  String get foodStatsExpiringSoon => 'Expiring Soon';
+
+  @override
+  String get foodStatsStockValue => 'Stock Value';
+
+  @override
+  String get foodStatsHealthScore => 'Health Score';
+
+  @override
+  String get foodWarningSafetyTitle => 'Safety Warning';
+
+  @override
+  String foodWarningViewAll(int count) {
+    return 'View all ($count)';
+  }
+
+  @override
+  String get foodBarcodeScanning => 'Point camera at barcode';
+
+  @override
+  String get foodBarcodeManualEntry => 'Enter manually';
 }

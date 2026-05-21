@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Pantry Module
 status: completed
-last_updated: "2026-05-21T00:12:00.000Z"
-last_activity: 2026-05-21 — Phase 52 Plan 02 complete
+last_updated: "2026-05-21T00:30:00.000Z"
+last_activity: 2026-05-21 — Phase 52 Plan 03 complete
 progress:
   total_phases: 29
   completed_phases: 16
   total_plans: 91
-  completed_plans: 87
+  completed_plans: 88
   percent: 55
 ---
 
@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 52 (Food UI Screens) — Plan 02 complete, Plan 03 next
+Phase: Phase 52 (Food UI Screens) — Plan 03 complete, Plan 04 next
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 52 Plan 02 complete (6 widgets: FoodItemCard, FoodStatsGrid, FoodWarningBanner, FoodExpiryAlertRow, FoodBarcodeField, FoodBarcodeScanScreen)
+Last activity: 2026-05-21 — Phase 52 Plan 03 complete (7 widgets: FoodFilterSheet, FoodConsumeSheet, FoodCategoryPickerSheet, FoodBatchRow, FoodCategoryRow, FoodPriceHistorySection, FoodRecentItemsSection)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -108,6 +108,8 @@ Known deferred items at close: 7 (see above)
 - MAINT-01 UI complete: FAB + item picker (_ItemPickerDialog with itemsRepositoryProvider) + _DateFilterChipRow (All/This week/This month) + snooze IconButton + snooze bottom sheet on MaintenanceEntryCard
 - Phase 52-02: private widget helper functions use lowerCamelCase (_categoryBadge, _expiryChip) to satisfy Dart non_constant_identifier_names lint
 - Phase 52-02: FoodExpiryAlertRow bounded at SizedBox(width:160) for horizontal scroll; FoodBarcodeField uses literal route until plan 52-06 registers it
+- Phase 52-03: Use `mounted` (State.mounted) not `context.mounted` in ConsumerState after async gaps to satisfy use_build_context_synchronously lint
+- Phase 52-03: FoodConsumeSheet calls clearConsumeFeedback() before Navigator.pop() to prevent stale success state on re-open (PITFALL-02)
 
 ## Next Command
 
