@@ -72,6 +72,7 @@ class FoodCategoriesController
     );
     try {
       final result = await _repository.fetchCategories();
+      if (!mounted) return;
       state = state.copyWith(
         categories: result,
         status: result.isEmpty
@@ -80,6 +81,7 @@ class FoodCategoriesController
         clearError: true,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodCategoriesController] load failed');
       state = state.copyWith(
         status: FoodCategoriesStatus.failure,
@@ -97,9 +99,11 @@ class FoodCategoriesController
     );
     try {
       await _repository.createCategory(request);
+      if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
       await _reload();
     } catch (error) {
+      if (!mounted) return;
       printError(
         error,
         null,
@@ -119,9 +123,11 @@ class FoodCategoriesController
     );
     try {
       await _repository.updateCategory(id, request);
+      if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
       await _reload();
     } catch (error) {
+      if (!mounted) return;
       printError(
         error,
         null,
@@ -141,9 +147,11 @@ class FoodCategoriesController
     );
     try {
       await _repository.deleteCategory(id);
+      if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
       await _reload();
     } catch (error) {
+      if (!mounted) return;
       printError(
         error,
         null,
@@ -166,6 +174,7 @@ class FoodCategoriesController
   Future<void> _reload() async {
     try {
       final result = await _repository.fetchCategories();
+      if (!mounted) return;
       state = state.copyWith(
         categories: result,
         status: result.isEmpty
@@ -173,6 +182,7 @@ class FoodCategoriesController
             : FoodCategoriesStatus.loaded,
       );
     } catch (error) {
+      if (!mounted) return;
       printError(error, null, '[FoodCategoriesController] _reload failed');
       // Keep current status — only update the list if successful
     }
