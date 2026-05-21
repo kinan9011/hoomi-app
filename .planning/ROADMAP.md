@@ -91,7 +91,7 @@
 - [x] **Phase 49: Shared Pantry Infrastructure** — Enums, API paths, WsEvent extensions, route constants, base l10n keys
 - [x] **Phase 50: Food Models** — All Freezed data models for Food domain (categories, items, batches, audit, barcode, warnings, stats)
 - [x] **Phase 51: Food Repository + Controllers** — FoodRepository (17 API calls), list/detail/categories controllers
-- [ ] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
+- [x] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
 - [ ] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
 - [ ] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
 - [ ] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events

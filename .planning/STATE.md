@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 52 (Food UI Screens) — Plan 05 complete, Plan 06 next
+Phase: Phase 53 (Supplies Models + Data) — next
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 52 Plan 05 complete (FoodItemCreateScreen + FoodItemDetailScreen + FoodCategoriesScreen)
+Last activity: 2026-05-21 — Phase 52 complete (5 screens, 13 widgets, FOOD-01–09)
 
 ## Milestone v2.0 — COMPLETE
 
