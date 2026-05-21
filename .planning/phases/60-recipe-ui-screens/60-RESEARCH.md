@@ -75,8 +75,9 @@ The router already has all recipe routes registered as placeholder screens (`_bu
 | URL scrape preview | Flutter Client → API | — | RecipeScrapePreview calls recipesRepositoryProvider.scrapeRecipe() directly |
 | URL import | Flutter Client → API | — | Calls recipesRepositoryProvider.importRecipe() |
 | Manual create | Flutter Client → API | — | RecipeCreateForm calls recipesRepositoryProvider.createRecipe() |
+| Recipe edit | Flutter Client → API | — | RecipeCreateScreen(recipeId: id) calls recipeDetailControllerProvider.updateRecipe() |
 | Ingredient availability display | Flutter Client | — | Color logic on RecipeIngredientOut.availabilityStatus string |
-| Readiness badge | Flutter Client | — | Ratio from RecipeReadiness.availableCount/requiredCount |
+| Readiness badge (list + detail) | Flutter Client | — | RecipeOutSummary.readiness? (Plan 60-01 adds field); RecipeOut.readiness (detail) |
 | Meal plan calendar | Flutter Client → API | — | TableCalendar renders byDate map from mealPlanCalendarControllerProvider |
 | Meal plan assignment | Flutter Client → API | — | MealPlanDaySheet calls mealPlanCalendarControllerProvider.createEntry() |
 | Tags CRUD | Flutter Client → API | — | RecipeTagsScreen via recipeTagsControllerProvider |
@@ -130,7 +131,8 @@ User Tap (RecipesScreen)
          ▼                                           │
   SliverGrid (grid) / SliverList (list)              │
   └── RecipeCard(recipe)                             │
-       └── RecipeReadinessBadge(readiness)           │
+       └── if recipe.readiness != null:              │
+           RecipeReadinessBadge(readiness)           │
                                                      │
 User Tap Card → context.push('/recipes/:id')         │
          │                                           │
@@ -148,6 +150,10 @@ User Tap Card → context.push('/recipes/:id')         │
          │
   "Add to Shopping List" → RecipeAddToListSheet
   └── controller.addToShoppingList(AddToListRequest)
+
+  Edit button → context.push('/recipes/:id/edit')
+  └── RecipeCreateScreen(recipeId: id)
+      └── recipeDetailControllerProvider(id).updateRecipe(RecipeUpdate)
 
 User Tap "Meal Plan" → MealPlanCalendarScreen
          │
@@ -175,12 +181,12 @@ lib/features/recipes/
 │   ├── meal_plan_calendar_controller.dart
 │   ├── recipes_repository.dart
 │   └── meal_plan_repository.dart
-├── models/                        # EXISTING — do not modify
+├── models/                        # MODIFIED in Plan 60-01 (add readiness to RecipeOutSummary)
 │   └── recipe_models.dart
 └── ui/                            # NEW — entire directory
     ├── recipes_screen.dart
     ├── recipe_detail_screen.dart
-    ├── recipe_create_screen.dart
+    ├── recipe_create_screen.dart   # also handles edit mode via recipeId param
     ├── recipe_tags_screen.dart
     ├── meal_plan_calendar_screen.dart
     └── widgets/
@@ -316,28 +322,27 @@ IconButton(
 ),
 ```
 
-### Pattern 4: Create Screen with Tab Toggle
+### Pattern 4: Create Screen with Tab Toggle (also handles Edit mode)
 
-**What:** `ConsumerStatefulWidget` with `DefaultTabController(length: 2)`. Two tabs: manual form + URL import. FilledButton CTA at bottom of each tab.
+**What:** `ConsumerStatefulWidget` with `DefaultTabController(length: 2)` in create mode, `length: 1` in edit mode. Two tabs: manual form + URL import. FilledButton CTA at bottom of each tab. Edit mode: `RecipeCreateScreen(recipeId: id)` — prefills from `recipeDetailControllerProvider(id).detail`, calls `updateRecipe()`.
 
 **Reference files:**
 - `lib/features/food/ui/food_item_create_screen.dart` — single form pattern with bottomNavigationBar
 - `lib/features/shopping/ui/shopping_lists_screen.dart` — TabController pattern
 
 ```dart
-// Source: item_detail_screen.dart (DefaultTabController), food_item_create_screen.dart (form)
+// Edit vs create mode:
+final isEditMode = widget.recipeId != null;
+
 return DefaultTabController(
-  length: 2,
+  length: isEditMode ? 1 : 2,
   child: Scaffold(
     appBar: AppBar(
-      title: const Text('New Recipe'),
+      title: Text(isEditMode ? 'Edit Recipe' : 'New Recipe'),
       leading: IconButton(icon: const Icon(Icons.close), onPressed: () => context.pop()),
-      bottom: const TabBar(tabs: [Tab(text: 'Manual'), Tab(text: 'Import URL')]),
+      bottom: isEditMode ? null : const TabBar(tabs: [Tab(text: 'Manual'), Tab(text: 'Import URL')]),
     ),
-    body: const TabBarView(children: [
-      RecipeCreateForm(),
-      _ImportUrlTab(),
-    ]),
+    body: isEditMode ? _manualTab() : TabBarView(children: [_manualTab(), _importTab()]),
   ),
 );
 ```
@@ -444,7 +449,7 @@ Widget build(BuildContext context) {
 
 ### Pattern 8: Router Replacement
 
-**What:** In `app_router.dart`, replace `_buildPlaceholderScreen(context, AppRoutes.recipes)` with `RecipesScreen()`, etc.
+**What:** In `app_router.dart`, replace `_buildPlaceholderScreen(context, AppRoutes.recipes)` with `RecipesScreen()`, etc. Add nested edit subroute under `:id`.
 
 **Critical:** `recipeDetail(id)` helper already exists as `AppRoutes.recipeDetail(String id) => '/recipes/$id'` [VERIFIED: codebase read].
 
@@ -470,7 +475,16 @@ GoRoute(
     GoRoute(path: 'new', builder: (c, s) => const RecipeCreateScreen()),
     GoRoute(path: 'tags', builder: (c, s) => const RecipeTagsScreen()),
     GoRoute(path: 'meal-plan', builder: (c, s) => const MealPlanCalendarScreen()),
-    GoRoute(path: ':id', builder: (c, s) => RecipeDetailScreen(recipeId: s.pathParameters['id']!)),
+    GoRoute(
+      path: ':id',
+      builder: (c, s) => RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'edit',
+          builder: (c, s) => RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+        ),
+      ],
+    ),
     GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesCategories)),
   ],
 ),
@@ -487,7 +501,9 @@ GoRoute(
 - **Clearing stale mutation state on re-open:** Call `clearMutationFeedback()` before `Navigator.pop()` in success branches to prevent stale success state on re-open. [VERIFIED: STATE.md PITFALL reference]
 - **rangeKey for mealPlanCalendarControllerProvider:** Must be `"2026-05-01,2026-05-31"` format. Recompute on `_onPageChanged`. [VERIFIED: controller reads `rangeKey.split(',')` in provider factory]
 - **MealPlanCalendarState.byDate key format:** The controller stores `byDate` keyed by `MealPlanOut.plannedDate` string (from backend). Verify key format matches what `eventLoader` queries. [VERIFIED: meal_plan_calendar_controller.dart `_groupByDate`]
-- **RecipeOutSummary missing readiness:** `RecipeOutSummary` only has `id`, `name`, `coverUrl`. It does NOT have a `readiness` field. [VERIFIED: recipe_models.dart]. The `RecipeCard` readiness badge cannot be shown from list data alone — either the API returns readiness in the summary or omit the badge in list view. See Open Questions.
+- **RecipeStepOut field names:** `RecipeStepOut` uses `body` (not `description`) and `imagePath` (not `photos` list). Use `step.body` and `step.imagePath` in RecipeStepRow.
+- **RecipePhotoOut field name:** `RecipePhotoOut` uses `fileUrl` (not `url`). Use `photo.fileUrl` in RecipeGalleryStrip.
+- **RecipeCreate field names:** `RecipeCreate` uses `prepTime`/`cookTime` (not `prepTimeMinutes`/`cookTimeMinutes`) and has no `coverUrl` field.
 - **Private widget helpers naming:** Use lowerCamelCase for private widget helper functions (`_readinessBadge`, `_coverImage`, `_metadataRow`) to satisfy `non_constant_identifier_names` lint. [VERIFIED: STATE.md Phase 52-02 decision]
 
 ---
@@ -517,11 +533,8 @@ Not applicable — this is a greenfield UI phase with no data migration.
 
 ## Common Pitfalls
 
-### Pitfall 1: RecipeOutSummary Has No Readiness Field
-**What goes wrong:** Planning tasks that show readiness badge in `RecipeCard` using list-screen data will fail — `RecipeOutSummary` only exposes `id`, `name`, `coverUrl`.
-**Why it happens:** The models file defines `RecipeOutSummary` and `RecipeOut` as separate types. List API returns summaries, not full detail.
-**How to avoid:** Either the badge is omitted from list cards (show only on detail), or confirm with backend that the list API returns readiness. See Open Questions #1.
-**Warning signs:** Dart compile error on `recipe.readiness` in `RecipeCard`.
+### Pitfall 1: RecipeOutSummary Readiness Field (RESOLVED)
+**Resolution (2026-05-21):** User decided to extend `RecipeOutSummary` with `RecipeReadiness? readiness` (nullable) in Plan 60-01 Task 0. The field is added to `recipe_models.dart` and regenerated. `RecipeCard` shows the badge overlay when `recipe.readiness != null`. The nullable field means existing JSON without readiness still deserializes correctly.
 
 ### Pitfall 2: MealPlanCalendarController rangeKey Stale on Month Navigation
 **What goes wrong:** `mealPlanCalendarControllerProvider(rangeKey)` is a family provider — changing the rangeKey creates a NEW provider instance, but `ref.watch` inside the screen must update to watch the new instance.
@@ -605,7 +618,7 @@ if (!mounted) return;
 Navigator.of(context).pop();
 ```
 
-### RecipeScrapePreview — Scrape Flow
+### RecipeScrapePreview — Scrape Flow + RecipeImportRequest exact fields
 
 ```dart
 // Source: recipe_models.dart RecipeScrapeResponse + recipes_repository.dart
@@ -621,16 +634,32 @@ Future<void> _onPreview() async {
   }
 }
 
-// Import uses RecipeImportRequest wrapping ScrapedRecipeData
+// Import uses RecipeImportRequest with exact model field names
+// RecipeImportRequest: { required sourceType, sourceName?, sourceUrl?, imageUrl?, required recipe, ingredients?, steps?, tags? }
+// RecipeCreate: { required name, description?, servings?, prepTime?, cookTime?, instructions?, categoryId?, notes?, cuisine?, calories?, nutrition? }
+//   NOTE: NO coverUrl field in RecipeCreate. NO prepTimeMinutes/cookTimeMinutes — use prepTime/cookTime.
 Future<void> _onImport() async {
   final scrape = _scrapeResult!;
   final request = RecipeImportRequest(
     sourceType: 'url',
     sourceUrl: _urlCtrl.text.trim(),
-    imageUrl: scrape.imageUrl,
-    recipe: RecipeCreate(name: scrape.recipe.name, description: scrape.recipe.description ?? ''),
-    ingredients: scrape.recipe.ingredients?.map((i) => RecipeIngredientCreate(name: i.name, quantity: i.quantity, unit: i.unit, optional: false)).toList(),
+    imageUrl: scrape.imageUrl,  // required String in RecipeScrapeResponse
+    recipe: RecipeCreate(
+      name: scrape.recipe.name,
+      description: scrape.recipe.description,
+      servings: scrape.recipe.servings,
+      prepTime: scrape.recipe.prepTime,   // NOT prepTimeMinutes
+      cookTime: scrape.recipe.cookTime,   // NOT cookTimeMinutes
+      instructions: scrape.recipe.instructions,
+      notes: scrape.recipe.notes,
+      cuisine: scrape.recipe.cuisine,
+      calories: scrape.recipe.calories,
+    ),
+    ingredients: scrape.recipe.ingredients?.map((i) => RecipeIngredientCreate(
+      name: i.name, quantity: i.quantity, unit: i.unit, optional: false,
+    )).toList(),
     steps: scrape.recipe.steps,
+    tags: scrape.tags,
   );
   final created = await ref.read(recipesRepositoryProvider).importRecipe(request);
   if (!mounted) return;
@@ -650,6 +679,7 @@ Future<void> _onImport() async {
 | Manual grid layout | `SliverGrid` with `SliverGridDelegateWithFixedCrossAxisCount` | templates_screen.dart |
 | `CalendarFormat.week` toggle | `CalendarFormat.month` locked, `onFormatChanged: null` | calendar_screen.dart STATE.md decision |
 | `context.mounted` in ConsumerState | `mounted` (State.mounted) | STATE.md Phase 52-03 decision |
+| Separate edit screen | `RecipeCreateScreen(recipeId: id)` — same screen, edit mode | Phase 60 user decision |
 
 ---
 
@@ -657,25 +687,19 @@ Future<void> _onImport() async {
 
 | # | Claim | Section | Risk if Wrong |
 |---|-------|---------|---------------|
-| A1 | `RecipeOutSummary` from list API does not include `readiness` data | Pitfalls #1, Code Examples | RecipeCard readiness badge silently absent or compile error — low risk, plan should handle both cases |
+| A1 | `RecipeOutSummary.readiness` nullable field added in Plan 60-01 satisfies list API and UI badge requirement | Open Questions #1 (RESOLVED) | If backend never returns readiness in list response, badge never shows — acceptable UX fallback |
 | A2 | `MealPlanOut.plannedDate` is an ISO date string (`"2026-05-21"`) matching the rangeKey date format | Pattern 5 / Code Examples | Wrong key format in `byDate` lookup → no markers shown |
 | A3 | `recipesRepositoryProvider` exposes `scrapeRecipe(String url)` and `importRecipe(RecipeImportRequest)` as public methods | Code Examples | Compile error if method names differ — low risk, verify before using |
-
-**Note on A1:** `RecipeOutSummary` was read directly from `recipe_models.dart` — fields confirmed as `id`, `name`, `coverUrl` only. No `readiness` field exists. This is a design gap requiring a decision (see Open Questions).
 
 ---
 
 ## Open Questions
 
-1. **RecipeCard readiness badge data source**
-   - What we know: `RecipeOutSummary` (used in list) only has `id`, `name`, `coverUrl` — no `readiness` field. `RecipeReadiness` is only in the full `RecipeOut` (detail endpoint).
-   - What's unclear: Does the list endpoint return readiness data? If so, `RecipeOutSummary` model needs a `readiness` field added. If not, badge must be omitted from list cards.
-   - Recommendation: Planner should check the recipes list API response or confirm with user. Safe fallback: omit badge from `RecipeCard` on list screen, show it only on detail screen. The UI-SPEC describes the badge on the card, so this needs resolution before implementing `RecipeCard`.
+1. **RecipeCard readiness badge data source (RESOLVED)**
+   - Resolution: User decided to extend `RecipeOutSummary` with `RecipeReadiness? readiness` (nullable). Plan 60-01 Task 0 modifies `recipe_models.dart` and runs build_runner. `RecipeCard` shows badge when `recipe.readiness != null`. Backend may or may not populate this field — if null, badge simply does not appear on list cards.
 
-2. **RecipeCreateScreen: navigate to detail after create**
-   - What we know: After `createRecipe()` returns a `RecipeOut`, the CONTEXT says "navigate to detail screen of newly created recipe". In food screens, `context.pop()` is used after create. For recipe, `context.pop(); context.push(AppRoutes.recipeDetail(created.id))` is needed.
-   - What's unclear: Whether the created recipe's ID is returned by `createRecipe()` directly or must be read from state.
-   - Recommendation: `recipesRepositoryProvider.createRecipe(request)` returns `RecipeOut` — use `created.id` directly, no state read needed.
+2. **RecipeCreateScreen: navigate to detail after create (RESOLVED)**
+   - Resolution: `recipesRepositoryProvider.createRecipe(request)` returns `RecipeOut` directly. Use `created.id` — no state read needed. Pattern confirmed: `context.pop(); context.push(AppRoutes.recipeDetail(created.id))`.
 
 ---
 
@@ -754,11 +778,12 @@ All findings are from direct codebase file reads in this session.
 - `lib/features/calendar/ui/calendar_screen.dart` — TableCalendar usage, CalendarFormat.month, markerBuilder
 - `lib/features/templates/ui/templates_screen.dart` — SliverGrid 2-column pattern
 - `lib/features/shopping/ui/shopping_list_detail_screen.dart` — complex detail screen reference
+- `lib/features/shopping/data/shopping_lists_controller.dart` — shoppingListsControllerProvider confirmed present; ShoppingListsState.items: List<ShoppingListOut>
 - `lib/features/recipes/data/recipe_list_controller.dart` — RecipeListState shape, RecipeListStatus enum
 - `lib/features/recipes/data/recipe_detail_controller.dart` — RecipeDetailState, all mutation status fields
 - `lib/features/recipes/data/recipe_tags_controller.dart` — RecipeTagsState, RecipeTagMutationStatus
 - `lib/features/recipes/data/meal_plan_calendar_controller.dart` — MealPlanCalendarState.byDate, rangeKey parsing
-- `lib/features/recipes/models/recipe_models.dart` — all model types, RecipeOutSummary fields, MealPlanOut.plannedDate
+- `lib/features/recipes/models/recipe_models.dart` — all model types, exact field names: RecipeStepOut.body/imagePath, RecipePhotoOut.fileUrl, RecipeCreate.prepTime/cookTime, RecipeImportRequest fields, RecipeOutSummary fields, MealPlanOut.plannedDate, RecipeScrapeResponse.imageUrl (required)
 - `lib/core/routing/app_router.dart` — existing route registration, all AppRoutes constants, placeholder pattern
 - `lib/core/widgets/confirm_delete_sheet.dart` — ConfirmDeleteSheet signature and pop-before-onConfirm behavior
 - `lib/core/widgets/hoomi_card.dart` — HoomiCard constructor
