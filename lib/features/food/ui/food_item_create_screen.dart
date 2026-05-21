@@ -1,0 +1,388 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+import '../data/food_categories_controller.dart';
+import '../data/food_controller.dart';
+import '../data/food_detail_controller.dart';
+import '../data/food_repository.dart';
+import '../models/food_models.dart';
+import 'widgets/food_barcode_field.dart';
+import 'widgets/food_category_picker_sheet.dart';
+
+class FoodItemCreateScreen extends ConsumerStatefulWidget {
+  const FoodItemCreateScreen({super.key});
+
+  @override
+  ConsumerState<FoodItemCreateScreen> createState() =>
+      _FoodItemCreateScreenState();
+}
+
+class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _descCtrl;
+  late final TextEditingController _barcodeCtrl;
+  late final TextEditingController _notesCtrl;
+
+  // Batch fields
+  late final TextEditingController _batchQtyCtrl;
+  late final TextEditingController _batchPriceCtrl;
+  late final TextEditingController _batchNumberCtrl;
+  late final TextEditingController _batchLotCtrl;
+  late final TextEditingController _batchManufacturerCtrl;
+  late final TextEditingController _batchNotesCtrl;
+
+  PantryUnit _selectedUnit = PantryUnit.piece;
+  int _lowStockThreshold = 0;
+  String? _selectedCategoryId;
+  DateTime? _batchExpiryDate;
+  DateTime? _batchPurchaseDate;
+  bool _batchExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController();
+    _descCtrl = TextEditingController();
+    _barcodeCtrl = TextEditingController();
+    _notesCtrl = TextEditingController();
+    _batchQtyCtrl = TextEditingController();
+    _batchPriceCtrl = TextEditingController();
+    _batchNumberCtrl = TextEditingController();
+    _batchLotCtrl = TextEditingController();
+    _batchManufacturerCtrl = TextEditingController();
+    _batchNotesCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _descCtrl.dispose();
+    _barcodeCtrl.dispose();
+    _notesCtrl.dispose();
+    _batchQtyCtrl.dispose();
+    _batchPriceCtrl.dispose();
+    _batchNumberCtrl.dispose();
+    _batchLotCtrl.dispose();
+    _batchManufacturerCtrl.dispose();
+    _batchNotesCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    // Category name lookup for display
+    final categoryName = _selectedCategoryId == null
+        ? 'None'
+        : (ref
+                .watch(foodCategoriesControllerProvider)
+                .categories
+                .where((c) => c.id == _selectedCategoryId)
+                .firstOrNull
+                ?.name ??
+            'None');
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.foodCreateTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.pop(),
+        ),
+      ),
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FoodBarcodeField(
+                controller: _barcodeCtrl,
+                onScanned: _onBarcodeScanned,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _nameCtrl,
+                decoration: InputDecoration(labelText: l10n.foodNameLabel),
+                validator: (v) =>
+                    (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _descCtrl,
+                decoration:
+                    InputDecoration(labelText: l10n.foodDescriptionLabel),
+                maxLines: 2,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              InkWell(
+                onTap: _showCategoryPicker,
+                child: InputDecorator(
+                  decoration: const InputDecoration(labelText: 'Category'),
+                  child: Text(
+                    categoryName,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              DropdownButtonFormField<PantryUnit>(
+                value: _selectedUnit,
+                items: PantryUnit.values
+                    .map(
+                      (u) => DropdownMenuItem(
+                        value: u,
+                        child: Text(u.name),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (v) => setState(() => _selectedUnit = v!),
+                decoration: InputDecoration(labelText: l10n.foodUnitLabel),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                initialValue: '0',
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: l10n.foodLowStockThresholdLabel,
+                ),
+                onChanged: (v) =>
+                    _lowStockThreshold = int.tryParse(v) ?? 0,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _notesCtrl,
+                decoration: InputDecoration(labelText: l10n.foodNotesLabel),
+                maxLines: 3,
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              ExpansionTile(
+                title: Text(l10n.foodCreateBatchSection),
+                initiallyExpanded: _batchExpanded,
+                onExpansionChanged: (v) =>
+                    setState(() => _batchExpanded = v),
+                children: [_buildBatchFields(context, l10n)],
+              ),
+              const SizedBox(height: HoomiSpacing.xl2),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: SizedBox(
+          height: 64,
+          child: Consumer(
+            builder: (context, ref, _) {
+              final isSubmitting = ref.watch(
+                foodControllerProvider.select(
+                  (s) => s.createStatus == FoodMutationStatus.submitting,
+                ),
+              );
+              return FilledButton(
+                onPressed: isSubmitting ? null : _doSubmit,
+                child: isSubmitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.foodCreateCta),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBatchFields(BuildContext context, AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _batchQtyCtrl,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: 'Quantity'),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _batchPriceCtrl,
+            keyboardType: TextInputType.number,
+            decoration:
+                InputDecoration(labelText: l10n.foodBatchPriceLabel),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _batchNumberCtrl,
+            decoration:
+                InputDecoration(labelText: l10n.foodBatchNumberLabel),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _batchLotCtrl,
+            decoration: InputDecoration(labelText: l10n.foodBatchLotLabel),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _batchManufacturerCtrl,
+            decoration:
+                InputDecoration(labelText: l10n.foodBatchManufacturerLabel),
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          TextFormField(
+            controller: _batchNotesCtrl,
+            decoration:
+                InputDecoration(labelText: l10n.foodBatchNotesLabel),
+            maxLines: 2,
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          ListTile(
+            title: Text(l10n.foodBatchExpiryLabel),
+            subtitle: Text(
+              _batchExpiryDate == null
+                  ? 'Not set'
+                  : DateFormat('MMM d, y').format(_batchExpiryDate!),
+            ),
+            trailing: const Icon(Icons.calendar_month_outlined),
+            onTap: () async {
+              final d = await showDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                firstDate: DateTime.now(),
+                lastDate: DateTime(2100),
+              );
+              if (d != null) setState(() => _batchExpiryDate = d);
+            },
+          ),
+          ListTile(
+            title: Text(l10n.foodBatchPurchaseDateLabel),
+            subtitle: Text(
+              _batchPurchaseDate == null
+                  ? 'Not set'
+                  : DateFormat('MMM d, y').format(_batchPurchaseDate!),
+            ),
+            trailing: const Icon(Icons.calendar_month_outlined),
+            onTap: () async {
+              final d = await showDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime.now(),
+              );
+              if (d != null) setState(() => _batchPurchaseDate = d);
+            },
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _onBarcodeScanned(String barcode) async {
+    _barcodeCtrl.text = barcode;
+    try {
+      final result =
+          await ref.read(foodRepositoryProvider).lookupBarcode(barcode);
+      if (!mounted) return;
+      _nameCtrl.text = result.name;
+      _descCtrl.text = result.description;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context)!.foodBarcodeFilled)),
+        );
+    } catch (_) {
+      // Lookup failed — barcode field already set, just continue
+    }
+  }
+
+  void _showCategoryPicker() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => FoodCategoryPickerSheet(
+        selectedCategoryId: _selectedCategoryId,
+        onSelected: (id) => setState(() => _selectedCategoryId = id),
+      ),
+    );
+  }
+
+  Future<void> _doSubmit() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final l10n = AppLocalizations.of(context)!;
+
+    // GAP-03: ALWAYS construct firstBatch — never null — use safe defaults when skipped
+    final firstBatch =
+        _batchExpanded && _batchQtyCtrl.text.isNotEmpty
+            ? FoodItemBatchCreate(
+                quantity: num.tryParse(_batchQtyCtrl.text) ?? 0,
+                expiryDate: _batchExpiryDate,
+                price: num.tryParse(_batchPriceCtrl.text),
+                batchNumber: _batchNumberCtrl.text,
+                lotNumber: _batchLotCtrl.text,
+                manufacturer: _batchManufacturerCtrl.text,
+                purchaseDate: _batchPurchaseDate,
+                notes: _batchNotesCtrl.text,
+              )
+            : const FoodItemBatchCreate(
+                quantity: 0,
+                batchNumber: '',
+                lotNumber: '',
+                manufacturer: '',
+                notes: '',
+              );
+
+    final request = FoodItemCreate(
+      name: _nameCtrl.text.trim(),
+      description: _descCtrl.text.trim(),
+      categoryId: _selectedCategoryId,
+      locationId: null,
+      unit: _selectedUnit,
+      lowStockThreshold: _lowStockThreshold,
+      barcode: _barcodeCtrl.text.trim(),
+      notes: _notesCtrl.text.trim(),
+      icon: '',
+      imageURL: '',
+      firstBatch: firstBatch,
+    );
+
+    await ref.read(foodControllerProvider.notifier).createItem(request);
+    if (!mounted) return;
+
+    final state = ref.read(foodControllerProvider);
+    if (state.createStatus == FoodMutationStatus.failure) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.foodCreateError)));
+      return;
+    }
+
+    // PITFALL-04: refresh list so new item appears
+    ref.read(foodControllerProvider.notifier).refresh();
+    ref.read(foodControllerProvider.notifier).clearCreateFeedback();
+    if (mounted) {
+      context.pop();
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(l10n.foodCreateSuccess)));
+    }
+  }
+}

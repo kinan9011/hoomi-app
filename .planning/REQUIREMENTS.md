@@ -128,13 +128,13 @@ Requirements derived from the pantry module backend API (78 REST endpoints acros
 
 - [ ] **FOOD-01**: User can view food dashboard with stats (total items, expiring soon, stock value, health score), quick filters, and recent items list
 - [ ] **FOOD-02**: User can browse all food items with pagination, category/location/status filters (expired, expiring, low stock), and pull-to-refresh
-- [ ] **FOOD-03**: User can create a food item with name, description, category, location, unit, low-stock threshold, barcode, notes, icon, image, and first batch (quantity + expiry + price)
-- [ ] **FOOD-04**: User can view food item detail showing aggregated quantity/expiry/price from batches, warnings, and price history
-- [ ] **FOOD-05**: User can consume food (FEFO across batches) and mark items fully consumed
-- [ ] **FOOD-06**: User can CRUD food batches per item (add, edit quantity/expiry/price, delete)
-- [ ] **FOOD-07**: User can CRUD food categories with item counts displayed
-- [ ] **FOOD-08**: User can scan a barcode to look up food item info from OpenFoodFacts
-- [ ] **FOOD-09**: User can view food safety warnings matched to their items
+- [x] **FOOD-03**: User can create a food item with name, description, category, location, unit, low-stock threshold, barcode, notes, icon, image, and first batch (quantity + expiry + price)
+- [x] **FOOD-04**: User can view food item detail showing aggregated quantity/expiry/price from batches, warnings, and price history
+- [x] **FOOD-05**: User can consume food (FEFO across batches) and mark items fully consumed
+- [x] **FOOD-06**: User can CRUD food batches per item (add, edit quantity/expiry/price, delete)
+- [x] **FOOD-07**: User can CRUD food categories with item counts displayed
+- [x] **FOOD-08**: User can scan a barcode to look up food item info from OpenFoodFacts
+- [x] **FOOD-09**: User can view food safety warnings matched to their items
 - [ ] **FOOD-10**: User can view food audit log (added/consumed/restocked/deleted history)
 
 ### SUPP — Supplies (Non-Food Consumables)

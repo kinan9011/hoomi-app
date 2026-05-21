@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Pantry Module
 status: completed
-last_updated: "2026-05-21T10:21:39.000Z"
-last_activity: 2026-05-21 — Phase 52 Plan 04 complete
+last_updated: "2026-05-21T00:00:00.000Z"
+last_activity: 2026-05-21 — Phase 52 Plan 05 complete
 progress:
   total_phases: 29
   completed_phases: 16
@@ -24,9 +24,9 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 ## Current Position
 
-Phase: Phase 52 (Food UI Screens) — Plan 04 complete, Plan 05 next
+Phase: Phase 52 (Food UI Screens) — Plan 05 complete, Plan 06 next
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 52 Plan 04 complete (FoodDashboardScreen + FoodItemsListScreen)
+Last activity: 2026-05-21 — Phase 52 Plan 05 complete (FoodItemCreateScreen + FoodItemDetailScreen + FoodCategoriesScreen)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -110,6 +110,9 @@ Known deferred items at close: 7 (see above)
 - Phase 52-02: FoodExpiryAlertRow bounded at SizedBox(width:160) for horizontal scroll; FoodBarcodeField uses literal route until plan 52-06 registers it
 - Phase 52-03: Use `mounted` (State.mounted) not `context.mounted` in ConsumerState after async gaps to satisfy use_build_context_synchronously lint
 - Phase 52-03: FoodConsumeSheet calls clearConsumeFeedback() before Navigator.pop() to prevent stale success state on re-open (PITFALL-02)
+- Phase 52-05: FoodDetailState field is 'detail' (not 'item') — plan spec had wrong field name
+- Phase 52-05: FoodCategoryMutationStatus is a separate enum from FoodMutationStatus — used for categories controller state guards
+- Phase 52-05: ref.listen on deleteStatus handles post-delete navigation; onConfirm only calls deleteItem() to avoid double-pop with ConfirmDeleteSheet
 
 ## Next Command
 
