@@ -1,8 +1,9 @@
 ---
 status: fixed
 phase: 51-food-repository-controllers
-fixes_applied: [CR-01, CR-02, WR-01, WR-02, WR-03, WR-04, WR-05, WR-06]
+fixes_applied: [CR-01, CR-02, WR-01, WR-02, WR-03, WR-04, WR-05, WR-06, WR-new-02]
 dart_analyze: zero_errors
+iteration: 2
 ---
 
 # Phase 51 Review Fix Report
@@ -39,6 +40,28 @@ dart_analyze: zero_errors
 **WR-06** — Added two-line comment above `applyFilters()` documenting that `null` parameters preserve existing values and `clearFilters()` should be used to remove all filters.
 
 ## dart analyze
+
+```
+Analyzing data...
+No issues found!
+```
+
+---
+
+## Iteration 2 — Post-fix review (2026-05-21)
+
+### Findings reviewed
+
+**WR-new-01** (`food_detail_controller.dart` — `_runBatchMutation`) — **Already correct.** `_runBatchMutation` already followed the correct order: `await action()` → `await _loadDetail(refreshing: true)` → `if (!mounted) return` → `state = ...success`. No change needed.
+
+**WR-new-02** (`food_categories_controller.dart` — mutation methods) — **Fixed.** In `createCategory`, `updateCategory`, and `deleteCategory`: moved `mutationStatus: success` write to after `await _reload()` completes, with `if (!mounted) return` guard before the success write.
+
+| Finding | File | Commit |
+|---------|------|--------|
+| WR-new-01 | food_detail_controller.dart | already correct — no change |
+| WR-new-02 | food_categories_controller.dart | db0019c |
+
+### dart analyze (iteration 2)
 
 ```
 Analyzing data...
