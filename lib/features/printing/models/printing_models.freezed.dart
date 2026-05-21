@@ -1,0 +1,6222 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'printing_models.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
+
+FilamentCreate _$FilamentCreateFromJson(Map<String, dynamic> json) {
+  return _FilamentCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FilamentCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  String get colorName => throw _privateConstructorUsedError;
+  String get colorHex => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  int? get printTempMin => throw _privateConstructorUsedError;
+  int? get printTempMax => throw _privateConstructorUsedError;
+  int? get bedTempMin => throw _privateConstructorUsedError;
+  int? get bedTempMax => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  int? get wavelength => throw _privateConstructorUsedError;
+  double? get exposureTime => throw _privateConstructorUsedError;
+  double? get bottomExposureTime => throw _privateConstructorUsedError;
+  double? get viscosity => throw _privateConstructorUsedError;
+
+  /// Serializes this FilamentCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FilamentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FilamentCreateCopyWith<FilamentCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FilamentCreateCopyWith<$Res> {
+  factory $FilamentCreateCopyWith(
+    FilamentCreate value,
+    $Res Function(FilamentCreate) then,
+  ) = _$FilamentCreateCopyWithImpl<$Res, FilamentCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
+    implements $FilamentCreateCopyWith<$Res> {
+  _$FilamentCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FilamentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorName: null == colorName
+                ? _value.colorName
+                : colorName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorHex: null == colorHex
+                ? _value.colorHex
+                : colorHex // ignore: cast_nullable_to_non_nullable
+                      as String,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            printTempMin: freezed == printTempMin
+                ? _value.printTempMin
+                : printTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            printTempMax: freezed == printTempMax
+                ? _value.printTempMax
+                : printTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMin: freezed == bedTempMin
+                ? _value.bedTempMin
+                : bedTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMax: freezed == bedTempMax
+                ? _value.bedTempMax
+                : bedTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            density: null == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            wavelength: freezed == wavelength
+                ? _value.wavelength
+                : wavelength // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            exposureTime: freezed == exposureTime
+                ? _value.exposureTime
+                : exposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            bottomExposureTime: freezed == bottomExposureTime
+                ? _value.bottomExposureTime
+                : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            viscosity: freezed == viscosity
+                ? _value.viscosity
+                : viscosity // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FilamentCreateImplCopyWith<$Res>
+    implements $FilamentCreateCopyWith<$Res> {
+  factory _$$FilamentCreateImplCopyWith(
+    _$FilamentCreateImpl value,
+    $Res Function(_$FilamentCreateImpl) then,
+  ) = __$$FilamentCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class __$$FilamentCreateImplCopyWithImpl<$Res>
+    extends _$FilamentCreateCopyWithImpl<$Res, _$FilamentCreateImpl>
+    implements _$$FilamentCreateImplCopyWith<$Res> {
+  __$$FilamentCreateImplCopyWithImpl(
+    _$FilamentCreateImpl _value,
+    $Res Function(_$FilamentCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FilamentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _$FilamentCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorName: null == colorName
+            ? _value.colorName
+            : colorName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorHex: null == colorHex
+            ? _value.colorHex
+            : colorHex // ignore: cast_nullable_to_non_nullable
+                  as String,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        printTempMin: freezed == printTempMin
+            ? _value.printTempMin
+            : printTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        printTempMax: freezed == printTempMax
+            ? _value.printTempMax
+            : printTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMin: freezed == bedTempMin
+            ? _value.bedTempMin
+            : bedTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMax: freezed == bedTempMax
+            ? _value.bedTempMax
+            : bedTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        density: null == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        wavelength: freezed == wavelength
+            ? _value.wavelength
+            : wavelength // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        exposureTime: freezed == exposureTime
+            ? _value.exposureTime
+            : exposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        bottomExposureTime: freezed == bottomExposureTime
+            ? _value.bottomExposureTime
+            : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        viscosity: freezed == viscosity
+            ? _value.viscosity
+            : viscosity // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FilamentCreateImpl implements _FilamentCreate {
+  const _$FilamentCreateImpl({
+    required this.name,
+    required this.material,
+    this.manufacturer = '',
+    this.colorName = '',
+    this.colorHex = '',
+    this.diameter,
+    this.printTempMin,
+    this.printTempMax,
+    this.bedTempMin,
+    this.bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.density = 1.24,
+    this.type = 'filament',
+    this.wavelength,
+    this.exposureTime,
+    this.bottomExposureTime,
+    this.viscosity,
+  });
+
+  factory _$FilamentCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FilamentCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String material;
+  @override
+  @JsonKey()
+  final String manufacturer;
+  @override
+  @JsonKey()
+  final String colorName;
+  @override
+  @JsonKey()
+  final String colorHex;
+  @override
+  final double? diameter;
+  @override
+  final int? printTempMin;
+  @override
+  final int? printTempMax;
+  @override
+  final int? bedTempMin;
+  @override
+  final int? bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double density;
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  final int? wavelength;
+  @override
+  final double? exposureTime;
+  @override
+  final double? bottomExposureTime;
+  @override
+  final double? viscosity;
+
+  @override
+  String toString() {
+    return 'FilamentCreate(name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FilamentCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.colorName, colorName) ||
+                other.colorName == colorName) &&
+            (identical(other.colorHex, colorHex) ||
+                other.colorHex == colorHex) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            (identical(other.printTempMin, printTempMin) ||
+                other.printTempMin == printTempMin) &&
+            (identical(other.printTempMax, printTempMax) ||
+                other.printTempMax == printTempMax) &&
+            (identical(other.bedTempMin, bedTempMin) ||
+                other.bedTempMin == bedTempMin) &&
+            (identical(other.bedTempMax, bedTempMax) ||
+                other.bedTempMax == bedTempMax) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.wavelength, wavelength) ||
+                other.wavelength == wavelength) &&
+            (identical(other.exposureTime, exposureTime) ||
+                other.exposureTime == exposureTime) &&
+            (identical(other.bottomExposureTime, bottomExposureTime) ||
+                other.bottomExposureTime == bottomExposureTime) &&
+            (identical(other.viscosity, viscosity) ||
+                other.viscosity == viscosity));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    material,
+    manufacturer,
+    colorName,
+    colorHex,
+    diameter,
+    printTempMin,
+    printTempMax,
+    bedTempMin,
+    bedTempMax,
+    density,
+    type,
+    wavelength,
+    exposureTime,
+    bottomExposureTime,
+    viscosity,
+  );
+
+  /// Create a copy of FilamentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FilamentCreateImplCopyWith<_$FilamentCreateImpl> get copyWith =>
+      __$$FilamentCreateImplCopyWithImpl<_$FilamentCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FilamentCreateImplToJson(this);
+  }
+}
+
+abstract class _FilamentCreate implements FilamentCreate {
+  const factory _FilamentCreate({
+    required final String name,
+    required final String material,
+    final String manufacturer,
+    final String colorName,
+    final String colorHex,
+    final double? diameter,
+    final int? printTempMin,
+    final int? printTempMax,
+    final int? bedTempMin,
+    final int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double density,
+    final String type,
+    final int? wavelength,
+    final double? exposureTime,
+    final double? bottomExposureTime,
+    final double? viscosity,
+  }) = _$FilamentCreateImpl;
+
+  factory _FilamentCreate.fromJson(Map<String, dynamic> json) =
+      _$FilamentCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get material;
+  @override
+  String get manufacturer;
+  @override
+  String get colorName;
+  @override
+  String get colorHex;
+  @override
+  double? get diameter;
+  @override
+  int? get printTempMin;
+  @override
+  int? get printTempMax;
+  @override
+  int? get bedTempMin;
+  @override
+  int? get bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density;
+  @override
+  String get type;
+  @override
+  int? get wavelength;
+  @override
+  double? get exposureTime;
+  @override
+  double? get bottomExposureTime;
+  @override
+  double? get viscosity;
+
+  /// Create a copy of FilamentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FilamentCreateImplCopyWith<_$FilamentCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FilamentUpdate _$FilamentUpdateFromJson(Map<String, dynamic> json) {
+  return _FilamentUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FilamentUpdate {
+  String get name => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  String get colorName => throw _privateConstructorUsedError;
+  String get colorHex => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  int? get printTempMin => throw _privateConstructorUsedError;
+  int? get printTempMax => throw _privateConstructorUsedError;
+  int? get bedTempMin => throw _privateConstructorUsedError;
+  int? get bedTempMax => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  int? get wavelength => throw _privateConstructorUsedError;
+  double? get exposureTime => throw _privateConstructorUsedError;
+  double? get bottomExposureTime => throw _privateConstructorUsedError;
+  double? get viscosity => throw _privateConstructorUsedError;
+
+  /// Serializes this FilamentUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FilamentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FilamentUpdateCopyWith<FilamentUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FilamentUpdateCopyWith<$Res> {
+  factory $FilamentUpdateCopyWith(
+    FilamentUpdate value,
+    $Res Function(FilamentUpdate) then,
+  ) = _$FilamentUpdateCopyWithImpl<$Res, FilamentUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
+    implements $FilamentUpdateCopyWith<$Res> {
+  _$FilamentUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FilamentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorName: null == colorName
+                ? _value.colorName
+                : colorName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorHex: null == colorHex
+                ? _value.colorHex
+                : colorHex // ignore: cast_nullable_to_non_nullable
+                      as String,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            printTempMin: freezed == printTempMin
+                ? _value.printTempMin
+                : printTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            printTempMax: freezed == printTempMax
+                ? _value.printTempMax
+                : printTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMin: freezed == bedTempMin
+                ? _value.bedTempMin
+                : bedTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMax: freezed == bedTempMax
+                ? _value.bedTempMax
+                : bedTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            density: null == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            wavelength: freezed == wavelength
+                ? _value.wavelength
+                : wavelength // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            exposureTime: freezed == exposureTime
+                ? _value.exposureTime
+                : exposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            bottomExposureTime: freezed == bottomExposureTime
+                ? _value.bottomExposureTime
+                : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            viscosity: freezed == viscosity
+                ? _value.viscosity
+                : viscosity // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FilamentUpdateImplCopyWith<$Res>
+    implements $FilamentUpdateCopyWith<$Res> {
+  factory _$$FilamentUpdateImplCopyWith(
+    _$FilamentUpdateImpl value,
+    $Res Function(_$FilamentUpdateImpl) then,
+  ) = __$$FilamentUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class __$$FilamentUpdateImplCopyWithImpl<$Res>
+    extends _$FilamentUpdateCopyWithImpl<$Res, _$FilamentUpdateImpl>
+    implements _$$FilamentUpdateImplCopyWith<$Res> {
+  __$$FilamentUpdateImplCopyWithImpl(
+    _$FilamentUpdateImpl _value,
+    $Res Function(_$FilamentUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FilamentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _$FilamentUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorName: null == colorName
+            ? _value.colorName
+            : colorName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorHex: null == colorHex
+            ? _value.colorHex
+            : colorHex // ignore: cast_nullable_to_non_nullable
+                  as String,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        printTempMin: freezed == printTempMin
+            ? _value.printTempMin
+            : printTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        printTempMax: freezed == printTempMax
+            ? _value.printTempMax
+            : printTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMin: freezed == bedTempMin
+            ? _value.bedTempMin
+            : bedTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMax: freezed == bedTempMax
+            ? _value.bedTempMax
+            : bedTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        density: null == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        wavelength: freezed == wavelength
+            ? _value.wavelength
+            : wavelength // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        exposureTime: freezed == exposureTime
+            ? _value.exposureTime
+            : exposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        bottomExposureTime: freezed == bottomExposureTime
+            ? _value.bottomExposureTime
+            : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        viscosity: freezed == viscosity
+            ? _value.viscosity
+            : viscosity // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FilamentUpdateImpl implements _FilamentUpdate {
+  const _$FilamentUpdateImpl({
+    required this.name,
+    required this.material,
+    this.manufacturer = '',
+    this.colorName = '',
+    this.colorHex = '',
+    this.diameter,
+    this.printTempMin,
+    this.printTempMax,
+    this.bedTempMin,
+    this.bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.density = 1.24,
+    this.type = 'filament',
+    this.wavelength,
+    this.exposureTime,
+    this.bottomExposureTime,
+    this.viscosity,
+  });
+
+  factory _$FilamentUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FilamentUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String material;
+  @override
+  @JsonKey()
+  final String manufacturer;
+  @override
+  @JsonKey()
+  final String colorName;
+  @override
+  @JsonKey()
+  final String colorHex;
+  @override
+  final double? diameter;
+  @override
+  final int? printTempMin;
+  @override
+  final int? printTempMax;
+  @override
+  final int? bedTempMin;
+  @override
+  final int? bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double density;
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  final int? wavelength;
+  @override
+  final double? exposureTime;
+  @override
+  final double? bottomExposureTime;
+  @override
+  final double? viscosity;
+
+  @override
+  String toString() {
+    return 'FilamentUpdate(name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FilamentUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.colorName, colorName) ||
+                other.colorName == colorName) &&
+            (identical(other.colorHex, colorHex) ||
+                other.colorHex == colorHex) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            (identical(other.printTempMin, printTempMin) ||
+                other.printTempMin == printTempMin) &&
+            (identical(other.printTempMax, printTempMax) ||
+                other.printTempMax == printTempMax) &&
+            (identical(other.bedTempMin, bedTempMin) ||
+                other.bedTempMin == bedTempMin) &&
+            (identical(other.bedTempMax, bedTempMax) ||
+                other.bedTempMax == bedTempMax) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.wavelength, wavelength) ||
+                other.wavelength == wavelength) &&
+            (identical(other.exposureTime, exposureTime) ||
+                other.exposureTime == exposureTime) &&
+            (identical(other.bottomExposureTime, bottomExposureTime) ||
+                other.bottomExposureTime == bottomExposureTime) &&
+            (identical(other.viscosity, viscosity) ||
+                other.viscosity == viscosity));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    material,
+    manufacturer,
+    colorName,
+    colorHex,
+    diameter,
+    printTempMin,
+    printTempMax,
+    bedTempMin,
+    bedTempMax,
+    density,
+    type,
+    wavelength,
+    exposureTime,
+    bottomExposureTime,
+    viscosity,
+  );
+
+  /// Create a copy of FilamentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FilamentUpdateImplCopyWith<_$FilamentUpdateImpl> get copyWith =>
+      __$$FilamentUpdateImplCopyWithImpl<_$FilamentUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FilamentUpdateImplToJson(this);
+  }
+}
+
+abstract class _FilamentUpdate implements FilamentUpdate {
+  const factory _FilamentUpdate({
+    required final String name,
+    required final String material,
+    final String manufacturer,
+    final String colorName,
+    final String colorHex,
+    final double? diameter,
+    final int? printTempMin,
+    final int? printTempMax,
+    final int? bedTempMin,
+    final int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double density,
+    final String type,
+    final int? wavelength,
+    final double? exposureTime,
+    final double? bottomExposureTime,
+    final double? viscosity,
+  }) = _$FilamentUpdateImpl;
+
+  factory _FilamentUpdate.fromJson(Map<String, dynamic> json) =
+      _$FilamentUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get material;
+  @override
+  String get manufacturer;
+  @override
+  String get colorName;
+  @override
+  String get colorHex;
+  @override
+  double? get diameter;
+  @override
+  int? get printTempMin;
+  @override
+  int? get printTempMax;
+  @override
+  int? get bedTempMin;
+  @override
+  int? get bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density;
+  @override
+  String get type;
+  @override
+  int? get wavelength;
+  @override
+  double? get exposureTime;
+  @override
+  double? get bottomExposureTime;
+  @override
+  double? get viscosity;
+
+  /// Create a copy of FilamentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FilamentUpdateImplCopyWith<_$FilamentUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FilamentOut _$FilamentOutFromJson(Map<String, dynamic> json) {
+  return _FilamentOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FilamentOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get material => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  String get colorName => throw _privateConstructorUsedError;
+  String get colorHex => throw _privateConstructorUsedError;
+  double? get diameter => throw _privateConstructorUsedError;
+  int? get printTempMin => throw _privateConstructorUsedError;
+  int? get printTempMax => throw _privateConstructorUsedError;
+  int? get bedTempMin => throw _privateConstructorUsedError;
+  int? get bedTempMax => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  int? get wavelength => throw _privateConstructorUsedError;
+  double? get exposureTime => throw _privateConstructorUsedError;
+  double? get bottomExposureTime => throw _privateConstructorUsedError;
+  double? get viscosity => throw _privateConstructorUsedError;
+
+  /// Serializes this FilamentOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FilamentOutCopyWith<FilamentOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FilamentOutCopyWith<$Res> {
+  factory $FilamentOutCopyWith(
+    FilamentOut value,
+    $Res Function(FilamentOut) then,
+  ) = _$FilamentOutCopyWithImpl<$Res, FilamentOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
+    implements $FilamentOutCopyWith<$Res> {
+  _$FilamentOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorName: null == colorName
+                ? _value.colorName
+                : colorName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorHex: null == colorHex
+                ? _value.colorHex
+                : colorHex // ignore: cast_nullable_to_non_nullable
+                      as String,
+            diameter: freezed == diameter
+                ? _value.diameter
+                : diameter // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            printTempMin: freezed == printTempMin
+                ? _value.printTempMin
+                : printTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            printTempMax: freezed == printTempMax
+                ? _value.printTempMax
+                : printTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMin: freezed == bedTempMin
+                ? _value.bedTempMin
+                : bedTempMin // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            bedTempMax: freezed == bedTempMax
+                ? _value.bedTempMax
+                : bedTempMax // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            density: null == density
+                ? _value.density
+                : density // ignore: cast_nullable_to_non_nullable
+                      as double,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            wavelength: freezed == wavelength
+                ? _value.wavelength
+                : wavelength // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            exposureTime: freezed == exposureTime
+                ? _value.exposureTime
+                : exposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            bottomExposureTime: freezed == bottomExposureTime
+                ? _value.bottomExposureTime
+                : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            viscosity: freezed == viscosity
+                ? _value.viscosity
+                : viscosity // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FilamentOutImplCopyWith<$Res>
+    implements $FilamentOutCopyWith<$Res> {
+  factory _$$FilamentOutImplCopyWith(
+    _$FilamentOutImpl value,
+    $Res Function(_$FilamentOutImpl) then,
+  ) = __$$FilamentOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    String name,
+    String material,
+    String manufacturer,
+    String colorName,
+    String colorHex,
+    double? diameter,
+    int? printTempMin,
+    int? printTempMax,
+    int? bedTempMin,
+    int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    String type,
+    int? wavelength,
+    double? exposureTime,
+    double? bottomExposureTime,
+    double? viscosity,
+  });
+}
+
+/// @nodoc
+class __$$FilamentOutImplCopyWithImpl<$Res>
+    extends _$FilamentOutCopyWithImpl<$Res, _$FilamentOutImpl>
+    implements _$$FilamentOutImplCopyWith<$Res> {
+  __$$FilamentOutImplCopyWithImpl(
+    _$FilamentOutImpl _value,
+    $Res Function(_$FilamentOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? name = null,
+    Object? material = null,
+    Object? manufacturer = null,
+    Object? colorName = null,
+    Object? colorHex = null,
+    Object? diameter = freezed,
+    Object? printTempMin = freezed,
+    Object? printTempMax = freezed,
+    Object? bedTempMin = freezed,
+    Object? bedTempMax = freezed,
+    Object? density = null,
+    Object? type = null,
+    Object? wavelength = freezed,
+    Object? exposureTime = freezed,
+    Object? bottomExposureTime = freezed,
+    Object? viscosity = freezed,
+  }) {
+    return _then(
+      _$FilamentOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorName: null == colorName
+            ? _value.colorName
+            : colorName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorHex: null == colorHex
+            ? _value.colorHex
+            : colorHex // ignore: cast_nullable_to_non_nullable
+                  as String,
+        diameter: freezed == diameter
+            ? _value.diameter
+            : diameter // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        printTempMin: freezed == printTempMin
+            ? _value.printTempMin
+            : printTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        printTempMax: freezed == printTempMax
+            ? _value.printTempMax
+            : printTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMin: freezed == bedTempMin
+            ? _value.bedTempMin
+            : bedTempMin // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        bedTempMax: freezed == bedTempMax
+            ? _value.bedTempMax
+            : bedTempMax // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        density: null == density
+            ? _value.density
+            : density // ignore: cast_nullable_to_non_nullable
+                  as double,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        wavelength: freezed == wavelength
+            ? _value.wavelength
+            : wavelength // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        exposureTime: freezed == exposureTime
+            ? _value.exposureTime
+            : exposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        bottomExposureTime: freezed == bottomExposureTime
+            ? _value.bottomExposureTime
+            : bottomExposureTime // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        viscosity: freezed == viscosity
+            ? _value.viscosity
+            : viscosity // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FilamentOutImpl implements _FilamentOut {
+  const _$FilamentOutImpl({
+    required this.id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+    required this.name,
+    required this.material,
+    this.manufacturer = '',
+    this.colorName = '',
+    this.colorHex = '',
+    this.diameter,
+    this.printTempMin,
+    this.printTempMax,
+    this.bedTempMin,
+    this.bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.density = 1.24,
+    this.type = 'filament',
+    this.wavelength,
+    this.exposureTime,
+    this.bottomExposureTime,
+    this.viscosity,
+  });
+
+  factory _$FilamentOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FilamentOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+  @override
+  final String name;
+  @override
+  final String material;
+  @override
+  @JsonKey()
+  final String manufacturer;
+  @override
+  @JsonKey()
+  final String colorName;
+  @override
+  @JsonKey()
+  final String colorHex;
+  @override
+  final double? diameter;
+  @override
+  final int? printTempMin;
+  @override
+  final int? printTempMax;
+  @override
+  final int? bedTempMin;
+  @override
+  final int? bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double density;
+  @override
+  @JsonKey()
+  final String type;
+  @override
+  final int? wavelength;
+  @override
+  final double? exposureTime;
+  @override
+  final double? bottomExposureTime;
+  @override
+  final double? viscosity;
+
+  @override
+  String toString() {
+    return 'FilamentOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FilamentOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.colorName, colorName) ||
+                other.colorName == colorName) &&
+            (identical(other.colorHex, colorHex) ||
+                other.colorHex == colorHex) &&
+            (identical(other.diameter, diameter) ||
+                other.diameter == diameter) &&
+            (identical(other.printTempMin, printTempMin) ||
+                other.printTempMin == printTempMin) &&
+            (identical(other.printTempMax, printTempMax) ||
+                other.printTempMax == printTempMax) &&
+            (identical(other.bedTempMin, bedTempMin) ||
+                other.bedTempMin == bedTempMin) &&
+            (identical(other.bedTempMax, bedTempMax) ||
+                other.bedTempMax == bedTempMax) &&
+            (identical(other.density, density) || other.density == density) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.wavelength, wavelength) ||
+                other.wavelength == wavelength) &&
+            (identical(other.exposureTime, exposureTime) ||
+                other.exposureTime == exposureTime) &&
+            (identical(other.bottomExposureTime, bottomExposureTime) ||
+                other.bottomExposureTime == bottomExposureTime) &&
+            (identical(other.viscosity, viscosity) ||
+                other.viscosity == viscosity));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    createdAt,
+    updatedAt,
+    name,
+    material,
+    manufacturer,
+    colorName,
+    colorHex,
+    diameter,
+    printTempMin,
+    printTempMax,
+    bedTempMin,
+    bedTempMax,
+    density,
+    type,
+    wavelength,
+    exposureTime,
+    bottomExposureTime,
+    viscosity,
+  ]);
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FilamentOutImplCopyWith<_$FilamentOutImpl> get copyWith =>
+      __$$FilamentOutImplCopyWithImpl<_$FilamentOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FilamentOutImplToJson(this);
+  }
+}
+
+abstract class _FilamentOut implements FilamentOut {
+  const factory _FilamentOut({
+    required final String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+    required final String name,
+    required final String material,
+    final String manufacturer,
+    final String colorName,
+    final String colorHex,
+    final double? diameter,
+    final int? printTempMin,
+    final int? printTempMax,
+    final int? bedTempMin,
+    final int? bedTempMax,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double density,
+    final String type,
+    final int? wavelength,
+    final double? exposureTime,
+    final double? bottomExposureTime,
+    final double? viscosity,
+  }) = _$FilamentOutImpl;
+
+  factory _FilamentOut.fromJson(Map<String, dynamic> json) =
+      _$FilamentOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+  @override
+  String get name;
+  @override
+  String get material;
+  @override
+  String get manufacturer;
+  @override
+  String get colorName;
+  @override
+  String get colorHex;
+  @override
+  double? get diameter;
+  @override
+  int? get printTempMin;
+  @override
+  int? get printTempMax;
+  @override
+  int? get bedTempMin;
+  @override
+  int? get bedTempMax;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get density;
+  @override
+  String get type;
+  @override
+  int? get wavelength;
+  @override
+  double? get exposureTime;
+  @override
+  double? get bottomExposureTime;
+  @override
+  double? get viscosity;
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FilamentOutImplCopyWith<_$FilamentOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolCreate _$SpoolCreateFromJson(Map<String, dynamic> json) {
+  return _SpoolCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolCreate {
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  String? get lotNumber => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get visibility => throw _privateConstructorUsedError;
+  String get materialId => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolCreateCopyWith<SpoolCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolCreateCopyWith<$Res> {
+  factory $SpoolCreateCopyWith(
+    SpoolCreate value,
+    $Res Function(SpoolCreate) then,
+  ) = _$SpoolCreateCopyWithImpl<$Res, SpoolCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    String materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+  });
+}
+
+/// @nodoc
+class _$SpoolCreateCopyWithImpl<$Res, $Val extends SpoolCreate>
+    implements $SpoolCreateCopyWith<$Res> {
+  _$SpoolCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? materialId = null,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            weightTotal: null == weightTotal
+                ? _value.weightTotal
+                : weightTotal // ignore: cast_nullable_to_non_nullable
+                      as double,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            lotNumber: freezed == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            visibility: null == visibility
+                ? _value.visibility
+                : visibility // ignore: cast_nullable_to_non_nullable
+                      as String,
+            materialId: null == materialId
+                ? _value.materialId
+                : materialId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            volumeTotal: freezed == volumeTotal
+                ? _value.volumeTotal
+                : volumeTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolCreateImplCopyWith<$Res>
+    implements $SpoolCreateCopyWith<$Res> {
+  factory _$$SpoolCreateImplCopyWith(
+    _$SpoolCreateImpl value,
+    $Res Function(_$SpoolCreateImpl) then,
+  ) = __$$SpoolCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    String materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+  });
+}
+
+/// @nodoc
+class __$$SpoolCreateImplCopyWithImpl<$Res>
+    extends _$SpoolCreateCopyWithImpl<$Res, _$SpoolCreateImpl>
+    implements _$$SpoolCreateImplCopyWith<$Res> {
+  __$$SpoolCreateImplCopyWithImpl(
+    _$SpoolCreateImpl _value,
+    $Res Function(_$SpoolCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? materialId = null,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+  }) {
+    return _then(
+      _$SpoolCreateImpl(
+        weightTotal: null == weightTotal
+            ? _value.weightTotal
+            : weightTotal // ignore: cast_nullable_to_non_nullable
+                  as double,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        lotNumber: freezed == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        visibility: null == visibility
+            ? _value.visibility
+            : visibility // ignore: cast_nullable_to_non_nullable
+                  as String,
+        materialId: null == materialId
+            ? _value.materialId
+            : materialId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        volumeTotal: freezed == volumeTotal
+            ? _value.volumeTotal
+            : volumeTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolCreateImpl implements _SpoolCreate {
+  const _$SpoolCreateImpl({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required this.weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+    this.lotNumber,
+    this.notes = '',
+    this.visibility = 'home',
+    required this.materialId,
+    this.locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeTotal,
+  });
+
+  factory _$SpoolCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolCreateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+  @override
+  final String? lotNumber;
+  @override
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final String visibility;
+  @override
+  final String materialId;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeTotal;
+
+  @override
+  String toString() {
+    return 'SpoolCreate(weightTotal: $weightTotal, price: $price, purchaseDate: $purchaseDate, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolCreateImpl &&
+            (identical(other.weightTotal, weightTotal) ||
+                other.weightTotal == weightTotal) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.visibility, visibility) ||
+                other.visibility == visibility) &&
+            (identical(other.materialId, materialId) ||
+                other.materialId == materialId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.volumeTotal, volumeTotal) ||
+                other.volumeTotal == volumeTotal));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    weightTotal,
+    price,
+    purchaseDate,
+    lotNumber,
+    notes,
+    visibility,
+    materialId,
+    locationId,
+    volumeTotal,
+  );
+
+  /// Create a copy of SpoolCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolCreateImplCopyWith<_$SpoolCreateImpl> get copyWith =>
+      __$$SpoolCreateImplCopyWithImpl<_$SpoolCreateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolCreateImplToJson(this);
+  }
+}
+
+abstract class _SpoolCreate implements SpoolCreate {
+  const factory _SpoolCreate({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required final double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+    final String? lotNumber,
+    final String notes,
+    final String visibility,
+    required final String materialId,
+    final String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeTotal,
+  }) = _$SpoolCreateImpl;
+
+  factory _SpoolCreate.fromJson(Map<String, dynamic> json) =
+      _$SpoolCreateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+  @override
+  String? get lotNumber;
+  @override
+  String get notes;
+  @override
+  String get visibility;
+  @override
+  String get materialId;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal;
+
+  /// Create a copy of SpoolCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolCreateImplCopyWith<_$SpoolCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolUpdate _$SpoolUpdateFromJson(Map<String, dynamic> json) {
+  return _SpoolUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolUpdate {
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get weightTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get openedAt => throw _privateConstructorUsedError;
+  bool? get archived => throw _privateConstructorUsedError;
+  String? get lotNumber => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  String? get visibility => throw _privateConstructorUsedError;
+  String? get materialId => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeUsed => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolUpdateCopyWith<SpoolUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolUpdateCopyWith<$Res> {
+  factory $SpoolUpdateCopyWith(
+    SpoolUpdate value,
+    $Res Function(SpoolUpdate) then,
+  ) = _$SpoolUpdateCopyWithImpl<$Res, SpoolUpdate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? weightTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? openedAt,
+    bool? archived,
+    String? lotNumber,
+    String? notes,
+    String? visibility,
+    String? materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeUsed,
+  });
+}
+
+/// @nodoc
+class _$SpoolUpdateCopyWithImpl<$Res, $Val extends SpoolUpdate>
+    implements $SpoolUpdateCopyWith<$Res> {
+  _$SpoolUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = freezed,
+    Object? price = freezed,
+    Object? purchaseDate = freezed,
+    Object? openedAt = freezed,
+    Object? archived = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = freezed,
+    Object? visibility = freezed,
+    Object? materialId = freezed,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? volumeUsed = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            weightTotal: freezed == weightTotal
+                ? _value.weightTotal
+                : weightTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            openedAt: freezed == openedAt
+                ? _value.openedAt
+                : openedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            archived: freezed == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            lotNumber: freezed == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            visibility: freezed == visibility
+                ? _value.visibility
+                : visibility // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            materialId: freezed == materialId
+                ? _value.materialId
+                : materialId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            volumeTotal: freezed == volumeTotal
+                ? _value.volumeTotal
+                : volumeTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            volumeUsed: freezed == volumeUsed
+                ? _value.volumeUsed
+                : volumeUsed // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolUpdateImplCopyWith<$Res>
+    implements $SpoolUpdateCopyWith<$Res> {
+  factory _$$SpoolUpdateImplCopyWith(
+    _$SpoolUpdateImpl value,
+    $Res Function(_$SpoolUpdateImpl) then,
+  ) = __$$SpoolUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? weightTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? openedAt,
+    bool? archived,
+    String? lotNumber,
+    String? notes,
+    String? visibility,
+    String? materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeUsed,
+  });
+}
+
+/// @nodoc
+class __$$SpoolUpdateImplCopyWithImpl<$Res>
+    extends _$SpoolUpdateCopyWithImpl<$Res, _$SpoolUpdateImpl>
+    implements _$$SpoolUpdateImplCopyWith<$Res> {
+  __$$SpoolUpdateImplCopyWithImpl(
+    _$SpoolUpdateImpl _value,
+    $Res Function(_$SpoolUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = freezed,
+    Object? price = freezed,
+    Object? purchaseDate = freezed,
+    Object? openedAt = freezed,
+    Object? archived = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = freezed,
+    Object? visibility = freezed,
+    Object? materialId = freezed,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? volumeUsed = freezed,
+  }) {
+    return _then(
+      _$SpoolUpdateImpl(
+        weightTotal: freezed == weightTotal
+            ? _value.weightTotal
+            : weightTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        openedAt: freezed == openedAt
+            ? _value.openedAt
+            : openedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        archived: freezed == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        lotNumber: freezed == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        visibility: freezed == visibility
+            ? _value.visibility
+            : visibility // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        materialId: freezed == materialId
+            ? _value.materialId
+            : materialId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        volumeTotal: freezed == volumeTotal
+            ? _value.volumeTotal
+            : volumeTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        volumeUsed: freezed == volumeUsed
+            ? _value.volumeUsed
+            : volumeUsed // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolUpdateImpl implements _SpoolUpdate {
+  const _$SpoolUpdateImpl({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.weightTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.openedAt,
+    this.archived,
+    this.lotNumber,
+    this.notes,
+    this.visibility,
+    this.materialId,
+    this.locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeUsed,
+  });
+
+  factory _$SpoolUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolUpdateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? weightTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? openedAt;
+  @override
+  final bool? archived;
+  @override
+  final String? lotNumber;
+  @override
+  final String? notes;
+  @override
+  final String? visibility;
+  @override
+  final String? materialId;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeUsed;
+
+  @override
+  String toString() {
+    return 'SpoolUpdate(weightTotal: $weightTotal, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolUpdateImpl &&
+            (identical(other.weightTotal, weightTotal) ||
+                other.weightTotal == weightTotal) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.openedAt, openedAt) ||
+                other.openedAt == openedAt) &&
+            (identical(other.archived, archived) ||
+                other.archived == archived) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.visibility, visibility) ||
+                other.visibility == visibility) &&
+            (identical(other.materialId, materialId) ||
+                other.materialId == materialId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.volumeTotal, volumeTotal) ||
+                other.volumeTotal == volumeTotal) &&
+            (identical(other.volumeUsed, volumeUsed) ||
+                other.volumeUsed == volumeUsed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    weightTotal,
+    price,
+    purchaseDate,
+    openedAt,
+    archived,
+    lotNumber,
+    notes,
+    visibility,
+    materialId,
+    locationId,
+    volumeTotal,
+    volumeUsed,
+  );
+
+  /// Create a copy of SpoolUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolUpdateImplCopyWith<_$SpoolUpdateImpl> get copyWith =>
+      __$$SpoolUpdateImplCopyWithImpl<_$SpoolUpdateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolUpdateImplToJson(this);
+  }
+}
+
+abstract class _SpoolUpdate implements SpoolUpdate {
+  const factory _SpoolUpdate({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? weightTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? openedAt,
+    final bool? archived,
+    final String? lotNumber,
+    final String? notes,
+    final String? visibility,
+    final String? materialId,
+    final String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeUsed,
+  }) = _$SpoolUpdateImpl;
+
+  factory _SpoolUpdate.fromJson(Map<String, dynamic> json) =
+      _$SpoolUpdateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get weightTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get openedAt;
+  @override
+  bool? get archived;
+  @override
+  String? get lotNumber;
+  @override
+  String? get notes;
+  @override
+  String? get visibility;
+  @override
+  String? get materialId;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeUsed;
+
+  /// Create a copy of SpoolUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolUpdateImplCopyWith<_$SpoolUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolOut _$SpoolOutFromJson(Map<String, dynamic> json) {
+  return _SpoolOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightRemaining => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get percentRemaining => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get openedAt => throw _privateConstructorUsedError;
+  bool get archived => throw _privateConstructorUsedError;
+  String? get lotNumber => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get visibility => throw _privateConstructorUsedError;
+  FilamentOut? get filament => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeUsed => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeRemaining => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolOutCopyWith<SpoolOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolOutCopyWith<$Res> {
+  factory $SpoolOutCopyWith(SpoolOut value, $Res Function(SpoolOut) then) =
+      _$SpoolOutCopyWithImpl<$Res, SpoolOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double percentRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? openedAt,
+    bool archived,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    FilamentOut? filament,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+
+  $FilamentOutCopyWith<$Res>? get filament;
+}
+
+/// @nodoc
+class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
+    implements $SpoolOutCopyWith<$Res> {
+  _$SpoolOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? weightTotal = null,
+    Object? weightUsed = null,
+    Object? weightRemaining = null,
+    Object? percentRemaining = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? openedAt = freezed,
+    Object? archived = null,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? filament = freezed,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? volumeUsed = freezed,
+    Object? volumeRemaining = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            weightTotal: null == weightTotal
+                ? _value.weightTotal
+                : weightTotal // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weightRemaining: null == weightRemaining
+                ? _value.weightRemaining
+                : weightRemaining // ignore: cast_nullable_to_non_nullable
+                      as double,
+            percentRemaining: null == percentRemaining
+                ? _value.percentRemaining
+                : percentRemaining // ignore: cast_nullable_to_non_nullable
+                      as double,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            openedAt: freezed == openedAt
+                ? _value.openedAt
+                : openedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            archived: null == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            lotNumber: freezed == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            visibility: null == visibility
+                ? _value.visibility
+                : visibility // ignore: cast_nullable_to_non_nullable
+                      as String,
+            filament: freezed == filament
+                ? _value.filament
+                : filament // ignore: cast_nullable_to_non_nullable
+                      as FilamentOut?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            volumeTotal: freezed == volumeTotal
+                ? _value.volumeTotal
+                : volumeTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            volumeUsed: freezed == volumeUsed
+                ? _value.volumeUsed
+                : volumeUsed // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            volumeRemaining: freezed == volumeRemaining
+                ? _value.volumeRemaining
+                : volumeRemaining // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FilamentOutCopyWith<$Res>? get filament {
+    if (_value.filament == null) {
+      return null;
+    }
+
+    return $FilamentOutCopyWith<$Res>(_value.filament!, (value) {
+      return _then(_value.copyWith(filament: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolOutImplCopyWith<$Res>
+    implements $SpoolOutCopyWith<$Res> {
+  factory _$$SpoolOutImplCopyWith(
+    _$SpoolOutImpl value,
+    $Res Function(_$SpoolOutImpl) then,
+  ) = __$$SpoolOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double percentRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? openedAt,
+    bool archived,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    FilamentOut? filament,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+
+  @override
+  $FilamentOutCopyWith<$Res>? get filament;
+}
+
+/// @nodoc
+class __$$SpoolOutImplCopyWithImpl<$Res>
+    extends _$SpoolOutCopyWithImpl<$Res, _$SpoolOutImpl>
+    implements _$$SpoolOutImplCopyWith<$Res> {
+  __$$SpoolOutImplCopyWithImpl(
+    _$SpoolOutImpl _value,
+    $Res Function(_$SpoolOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? weightTotal = null,
+    Object? weightUsed = null,
+    Object? weightRemaining = null,
+    Object? percentRemaining = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? openedAt = freezed,
+    Object? archived = null,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? filament = freezed,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? volumeUsed = freezed,
+    Object? volumeRemaining = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$SpoolOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        weightTotal: null == weightTotal
+            ? _value.weightTotal
+            : weightTotal // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weightRemaining: null == weightRemaining
+            ? _value.weightRemaining
+            : weightRemaining // ignore: cast_nullable_to_non_nullable
+                  as double,
+        percentRemaining: null == percentRemaining
+            ? _value.percentRemaining
+            : percentRemaining // ignore: cast_nullable_to_non_nullable
+                  as double,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        openedAt: freezed == openedAt
+            ? _value.openedAt
+            : openedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        archived: null == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        lotNumber: freezed == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        visibility: null == visibility
+            ? _value.visibility
+            : visibility // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filament: freezed == filament
+            ? _value.filament
+            : filament // ignore: cast_nullable_to_non_nullable
+                  as FilamentOut?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        volumeTotal: freezed == volumeTotal
+            ? _value.volumeTotal
+            : volumeTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        volumeUsed: freezed == volumeUsed
+            ? _value.volumeUsed
+            : volumeUsed // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        volumeRemaining: freezed == volumeRemaining
+            ? _value.volumeRemaining
+            : volumeRemaining // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$SpoolOutImpl implements _SpoolOut {
+  const _$SpoolOutImpl({
+    required this.id,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightTotal = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightUsed = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightRemaining = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.percentRemaining = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.openedAt,
+    this.archived = false,
+    this.lotNumber,
+    this.notes = '',
+    this.visibility = 'home',
+    this.filament,
+    this.locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$SpoolOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightRemaining;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double percentRemaining;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? openedAt;
+  @override
+  @JsonKey()
+  final bool archived;
+  @override
+  final String? lotNumber;
+  @override
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final String visibility;
+  @override
+  final FilamentOut? filament;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeUsed;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeRemaining;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.weightTotal, weightTotal) ||
+                other.weightTotal == weightTotal) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
+            (identical(other.weightRemaining, weightRemaining) ||
+                other.weightRemaining == weightRemaining) &&
+            (identical(other.percentRemaining, percentRemaining) ||
+                other.percentRemaining == percentRemaining) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.openedAt, openedAt) ||
+                other.openedAt == openedAt) &&
+            (identical(other.archived, archived) ||
+                other.archived == archived) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.visibility, visibility) ||
+                other.visibility == visibility) &&
+            (identical(other.filament, filament) ||
+                other.filament == filament) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.volumeTotal, volumeTotal) ||
+                other.volumeTotal == volumeTotal) &&
+            (identical(other.volumeUsed, volumeUsed) ||
+                other.volumeUsed == volumeUsed) &&
+            (identical(other.volumeRemaining, volumeRemaining) ||
+                other.volumeRemaining == volumeRemaining) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    weightTotal,
+    weightUsed,
+    weightRemaining,
+    percentRemaining,
+    price,
+    purchaseDate,
+    openedAt,
+    archived,
+    lotNumber,
+    notes,
+    visibility,
+    filament,
+    locationId,
+    volumeTotal,
+    volumeUsed,
+    volumeRemaining,
+    createdAt,
+    updatedAt,
+  ]);
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolOutImplCopyWith<_$SpoolOutImpl> get copyWith =>
+      __$$SpoolOutImplCopyWithImpl<_$SpoolOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolOutImplToJson(this);
+  }
+}
+
+abstract class _SpoolOut implements SpoolOut {
+  const factory _SpoolOut({
+    required final String id,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double percentRemaining,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? openedAt,
+    final bool archived,
+    final String? lotNumber,
+    final String notes,
+    final String visibility,
+    final FilamentOut? filament,
+    final String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$SpoolOutImpl;
+
+  factory _SpoolOut.fromJson(Map<String, dynamic> json) =
+      _$SpoolOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightRemaining;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get percentRemaining;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get openedAt;
+  @override
+  bool get archived;
+  @override
+  String? get lotNumber;
+  @override
+  String get notes;
+  @override
+  String get visibility;
+  @override
+  FilamentOut? get filament;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeUsed;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeRemaining;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of SpoolOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolOutImplCopyWith<_$SpoolOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolQuery _$SpoolQueryFromJson(Map<String, dynamic> json) {
+  return _SpoolQuery.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolQuery {
+  bool? get archived => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolQuery to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolQueryCopyWith<SpoolQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolQueryCopyWith<$Res> {
+  factory $SpoolQueryCopyWith(
+    SpoolQuery value,
+    $Res Function(SpoolQuery) then,
+  ) = _$SpoolQueryCopyWithImpl<$Res, SpoolQuery>;
+  @useResult
+  $Res call({bool? archived});
+}
+
+/// @nodoc
+class _$SpoolQueryCopyWithImpl<$Res, $Val extends SpoolQuery>
+    implements $SpoolQueryCopyWith<$Res> {
+  _$SpoolQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? archived = freezed}) {
+    return _then(
+      _value.copyWith(
+            archived: freezed == archived
+                ? _value.archived
+                : archived // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolQueryImplCopyWith<$Res>
+    implements $SpoolQueryCopyWith<$Res> {
+  factory _$$SpoolQueryImplCopyWith(
+    _$SpoolQueryImpl value,
+    $Res Function(_$SpoolQueryImpl) then,
+  ) = __$$SpoolQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({bool? archived});
+}
+
+/// @nodoc
+class __$$SpoolQueryImplCopyWithImpl<$Res>
+    extends _$SpoolQueryCopyWithImpl<$Res, _$SpoolQueryImpl>
+    implements _$$SpoolQueryImplCopyWith<$Res> {
+  __$$SpoolQueryImplCopyWithImpl(
+    _$SpoolQueryImpl _value,
+    $Res Function(_$SpoolQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? archived = freezed}) {
+    return _then(
+      _$SpoolQueryImpl(
+        archived: freezed == archived
+            ? _value.archived
+            : archived // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolQueryImpl extends _SpoolQuery {
+  const _$SpoolQueryImpl({this.archived}) : super._();
+
+  factory _$SpoolQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolQueryImplFromJson(json);
+
+  @override
+  final bool? archived;
+
+  @override
+  String toString() {
+    return 'SpoolQuery(archived: $archived)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolQueryImpl &&
+            (identical(other.archived, archived) ||
+                other.archived == archived));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, archived);
+
+  /// Create a copy of SpoolQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolQueryImplCopyWith<_$SpoolQueryImpl> get copyWith =>
+      __$$SpoolQueryImplCopyWithImpl<_$SpoolQueryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolQueryImplToJson(this);
+  }
+}
+
+abstract class _SpoolQuery extends SpoolQuery {
+  const factory _SpoolQuery({final bool? archived}) = _$SpoolQueryImpl;
+  const _SpoolQuery._() : super._();
+
+  factory _SpoolQuery.fromJson(Map<String, dynamic> json) =
+      _$SpoolQueryImpl.fromJson;
+
+  @override
+  bool? get archived;
+
+  /// Create a copy of SpoolQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolQueryImplCopyWith<_$SpoolQueryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+WeightAdjustment _$WeightAdjustmentFromJson(Map<String, dynamic> json) {
+  return _WeightAdjustment.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WeightAdjustment {
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+
+  /// Serializes this WeightAdjustment to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WeightAdjustment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WeightAdjustmentCopyWith<WeightAdjustment> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WeightAdjustmentCopyWith<$Res> {
+  factory $WeightAdjustmentCopyWith(
+    WeightAdjustment value,
+    $Res Function(WeightAdjustment) then,
+  ) = _$WeightAdjustmentCopyWithImpl<$Res, WeightAdjustment>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+  });
+}
+
+/// @nodoc
+class _$WeightAdjustmentCopyWithImpl<$Res, $Val extends WeightAdjustment>
+    implements $WeightAdjustmentCopyWith<$Res> {
+  _$WeightAdjustmentCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WeightAdjustment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? weightUsed = null}) {
+    return _then(
+      _value.copyWith(
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WeightAdjustmentImplCopyWith<$Res>
+    implements $WeightAdjustmentCopyWith<$Res> {
+  factory _$$WeightAdjustmentImplCopyWith(
+    _$WeightAdjustmentImpl value,
+    $Res Function(_$WeightAdjustmentImpl) then,
+  ) = __$$WeightAdjustmentImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+  });
+}
+
+/// @nodoc
+class __$$WeightAdjustmentImplCopyWithImpl<$Res>
+    extends _$WeightAdjustmentCopyWithImpl<$Res, _$WeightAdjustmentImpl>
+    implements _$$WeightAdjustmentImplCopyWith<$Res> {
+  __$$WeightAdjustmentImplCopyWithImpl(
+    _$WeightAdjustmentImpl _value,
+    $Res Function(_$WeightAdjustmentImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WeightAdjustment
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? weightUsed = null}) {
+    return _then(
+      _$WeightAdjustmentImpl(
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WeightAdjustmentImpl implements _WeightAdjustment {
+  const _$WeightAdjustmentImpl({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required this.weightUsed,
+  });
+
+  factory _$WeightAdjustmentImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WeightAdjustmentImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
+
+  @override
+  String toString() {
+    return 'WeightAdjustment(weightUsed: $weightUsed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WeightAdjustmentImpl &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, weightUsed);
+
+  /// Create a copy of WeightAdjustment
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WeightAdjustmentImplCopyWith<_$WeightAdjustmentImpl> get copyWith =>
+      __$$WeightAdjustmentImplCopyWithImpl<_$WeightAdjustmentImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WeightAdjustmentImplToJson(this);
+  }
+}
+
+abstract class _WeightAdjustment implements WeightAdjustment {
+  const factory _WeightAdjustment({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required final double weightUsed,
+  }) = _$WeightAdjustmentImpl;
+
+  factory _WeightAdjustment.fromJson(Map<String, dynamic> json) =
+      _$WeightAdjustmentImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
+
+  /// Create a copy of WeightAdjustment
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WeightAdjustmentImplCopyWith<_$WeightAdjustmentImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrintJobCreate _$PrintJobCreateFromJson(Map<String, dynamic> json) {
+  return _PrintJobCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrintJobCreate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+  int get durationMins => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  DateTime get printedAt => throw _privateConstructorUsedError;
+  String get printerName => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this PrintJobCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrintJobCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrintJobCreateCopyWith<PrintJobCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrintJobCreateCopyWith<$Res> {
+  factory $PrintJobCreateCopyWith(
+    PrintJobCreate value,
+    $Res Function(PrintJobCreate) then,
+  ) = _$PrintJobCreateCopyWithImpl<$Res, PrintJobCreate>;
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    int durationMins,
+    String status,
+    DateTime printedAt,
+    String printerName,
+    String notes,
+  });
+}
+
+/// @nodoc
+class _$PrintJobCreateCopyWithImpl<$Res, $Val extends PrintJobCreate>
+    implements $PrintJobCreateCopyWith<$Res> {
+  _$PrintJobCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrintJobCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? weightUsed = null,
+    Object? durationMins = null,
+    Object? status = null,
+    Object? printedAt = null,
+    Object? printerName = null,
+    Object? notes = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+            durationMins: null == durationMins
+                ? _value.durationMins
+                : durationMins // ignore: cast_nullable_to_non_nullable
+                      as int,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            printedAt: null == printedAt
+                ? _value.printedAt
+                : printedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            printerName: null == printerName
+                ? _value.printerName
+                : printerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrintJobCreateImplCopyWith<$Res>
+    implements $PrintJobCreateCopyWith<$Res> {
+  factory _$$PrintJobCreateImplCopyWith(
+    _$PrintJobCreateImpl value,
+    $Res Function(_$PrintJobCreateImpl) then,
+  ) = __$$PrintJobCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    int durationMins,
+    String status,
+    DateTime printedAt,
+    String printerName,
+    String notes,
+  });
+}
+
+/// @nodoc
+class __$$PrintJobCreateImplCopyWithImpl<$Res>
+    extends _$PrintJobCreateCopyWithImpl<$Res, _$PrintJobCreateImpl>
+    implements _$$PrintJobCreateImplCopyWith<$Res> {
+  __$$PrintJobCreateImplCopyWithImpl(
+    _$PrintJobCreateImpl _value,
+    $Res Function(_$PrintJobCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrintJobCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? weightUsed = null,
+    Object? durationMins = null,
+    Object? status = null,
+    Object? printedAt = null,
+    Object? printerName = null,
+    Object? notes = null,
+  }) {
+    return _then(
+      _$PrintJobCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+        durationMins: null == durationMins
+            ? _value.durationMins
+            : durationMins // ignore: cast_nullable_to_non_nullable
+                  as int,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        printedAt: null == printedAt
+            ? _value.printedAt
+            : printedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        printerName: null == printerName
+            ? _value.printerName
+            : printerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrintJobCreateImpl implements _PrintJobCreate {
+  const _$PrintJobCreateImpl({
+    required this.name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required this.weightUsed,
+    this.durationMins = 0,
+    this.status = 'completed',
+    required this.printedAt,
+    this.printerName = '',
+    this.notes = '',
+  });
+
+  factory _$PrintJobCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrintJobCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
+  @override
+  @JsonKey()
+  final int durationMins;
+  @override
+  @JsonKey()
+  final String status;
+  @override
+  final DateTime printedAt;
+  @override
+  @JsonKey()
+  final String printerName;
+  @override
+  @JsonKey()
+  final String notes;
+
+  @override
+  String toString() {
+    return 'PrintJobCreate(name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrintJobCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
+            (identical(other.durationMins, durationMins) ||
+                other.durationMins == durationMins) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.printedAt, printedAt) ||
+                other.printedAt == printedAt) &&
+            (identical(other.printerName, printerName) ||
+                other.printerName == printerName) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    weightUsed,
+    durationMins,
+    status,
+    printedAt,
+    printerName,
+    notes,
+  );
+
+  /// Create a copy of PrintJobCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrintJobCreateImplCopyWith<_$PrintJobCreateImpl> get copyWith =>
+      __$$PrintJobCreateImplCopyWithImpl<_$PrintJobCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrintJobCreateImplToJson(this);
+  }
+}
+
+abstract class _PrintJobCreate implements PrintJobCreate {
+  const factory _PrintJobCreate({
+    required final String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required final double weightUsed,
+    final int durationMins,
+    final String status,
+    required final DateTime printedAt,
+    final String printerName,
+    final String notes,
+  }) = _$PrintJobCreateImpl;
+
+  factory _PrintJobCreate.fromJson(Map<String, dynamic> json) =
+      _$PrintJobCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
+  @override
+  int get durationMins;
+  @override
+  String get status;
+  @override
+  DateTime get printedAt;
+  @override
+  String get printerName;
+  @override
+  String get notes;
+
+  /// Create a copy of PrintJobCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrintJobCreateImplCopyWith<_$PrintJobCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrintJobUpdate _$PrintJobUpdateFromJson(Map<String, dynamic> json) {
+  return _PrintJobUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrintJobUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  int? get durationMins => throw _privateConstructorUsedError;
+  String? get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get printedAt => throw _privateConstructorUsedError;
+  String? get printerName => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this PrintJobUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrintJobUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrintJobUpdateCopyWith<PrintJobUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrintJobUpdateCopyWith<$Res> {
+  factory $PrintJobUpdateCopyWith(
+    PrintJobUpdate value,
+    $Res Function(PrintJobUpdate) then,
+  ) = _$PrintJobUpdateCopyWithImpl<$Res, PrintJobUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    int? durationMins,
+    String? status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? printedAt,
+    String? printerName,
+    String? notes,
+  });
+}
+
+/// @nodoc
+class _$PrintJobUpdateCopyWithImpl<$Res, $Val extends PrintJobUpdate>
+    implements $PrintJobUpdateCopyWith<$Res> {
+  _$PrintJobUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrintJobUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? durationMins = freezed,
+    Object? status = freezed,
+    Object? printedAt = freezed,
+    Object? printerName = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            durationMins: freezed == durationMins
+                ? _value.durationMins
+                : durationMins // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            printedAt: freezed == printedAt
+                ? _value.printedAt
+                : printedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            printerName: freezed == printerName
+                ? _value.printerName
+                : printerName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrintJobUpdateImplCopyWith<$Res>
+    implements $PrintJobUpdateCopyWith<$Res> {
+  factory _$$PrintJobUpdateImplCopyWith(
+    _$PrintJobUpdateImpl value,
+    $Res Function(_$PrintJobUpdateImpl) then,
+  ) = __$$PrintJobUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    int? durationMins,
+    String? status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? printedAt,
+    String? printerName,
+    String? notes,
+  });
+}
+
+/// @nodoc
+class __$$PrintJobUpdateImplCopyWithImpl<$Res>
+    extends _$PrintJobUpdateCopyWithImpl<$Res, _$PrintJobUpdateImpl>
+    implements _$$PrintJobUpdateImplCopyWith<$Res> {
+  __$$PrintJobUpdateImplCopyWithImpl(
+    _$PrintJobUpdateImpl _value,
+    $Res Function(_$PrintJobUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrintJobUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? durationMins = freezed,
+    Object? status = freezed,
+    Object? printedAt = freezed,
+    Object? printerName = freezed,
+    Object? notes = freezed,
+  }) {
+    return _then(
+      _$PrintJobUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        durationMins: freezed == durationMins
+            ? _value.durationMins
+            : durationMins // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        printedAt: freezed == printedAt
+            ? _value.printedAt
+            : printedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        printerName: freezed == printerName
+            ? _value.printerName
+            : printerName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrintJobUpdateImpl implements _PrintJobUpdate {
+  const _$PrintJobUpdateImpl({
+    this.name,
+    this.durationMins,
+    this.status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.printedAt,
+    this.printerName,
+    this.notes,
+  });
+
+  factory _$PrintJobUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrintJobUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  final int? durationMins;
+  @override
+  final String? status;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? printedAt;
+  @override
+  final String? printerName;
+  @override
+  final String? notes;
+
+  @override
+  String toString() {
+    return 'PrintJobUpdate(name: $name, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrintJobUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.durationMins, durationMins) ||
+                other.durationMins == durationMins) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.printedAt, printedAt) ||
+                other.printedAt == printedAt) &&
+            (identical(other.printerName, printerName) ||
+                other.printerName == printerName) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    durationMins,
+    status,
+    printedAt,
+    printerName,
+    notes,
+  );
+
+  /// Create a copy of PrintJobUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrintJobUpdateImplCopyWith<_$PrintJobUpdateImpl> get copyWith =>
+      __$$PrintJobUpdateImplCopyWithImpl<_$PrintJobUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrintJobUpdateImplToJson(this);
+  }
+}
+
+abstract class _PrintJobUpdate implements PrintJobUpdate {
+  const factory _PrintJobUpdate({
+    final String? name,
+    final int? durationMins,
+    final String? status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? printedAt,
+    final String? printerName,
+    final String? notes,
+  }) = _$PrintJobUpdateImpl;
+
+  factory _PrintJobUpdate.fromJson(Map<String, dynamic> json) =
+      _$PrintJobUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  int? get durationMins;
+  @override
+  String? get status;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get printedAt;
+  @override
+  String? get printerName;
+  @override
+  String? get notes;
+
+  /// Create a copy of PrintJobUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrintJobUpdateImplCopyWith<_$PrintJobUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrintJobOut _$PrintJobOutFromJson(Map<String, dynamic> json) {
+  return _PrintJobOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrintJobOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+  int get durationMins => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get printedAt => throw _privateConstructorUsedError;
+  String get printerName => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get spoolId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PrintJobOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrintJobOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrintJobOutCopyWith<PrintJobOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrintJobOutCopyWith<$Res> {
+  factory $PrintJobOutCopyWith(
+    PrintJobOut value,
+    $Res Function(PrintJobOut) then,
+  ) = _$PrintJobOutCopyWithImpl<$Res, PrintJobOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    int durationMins,
+    String status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? printedAt,
+    String printerName,
+    String notes,
+    String spoolId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$PrintJobOutCopyWithImpl<$Res, $Val extends PrintJobOut>
+    implements $PrintJobOutCopyWith<$Res> {
+  _$PrintJobOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrintJobOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? weightUsed = null,
+    Object? durationMins = null,
+    Object? status = null,
+    Object? printedAt = freezed,
+    Object? printerName = null,
+    Object? notes = null,
+    Object? spoolId = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+            durationMins: null == durationMins
+                ? _value.durationMins
+                : durationMins // ignore: cast_nullable_to_non_nullable
+                      as int,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            printedAt: freezed == printedAt
+                ? _value.printedAt
+                : printedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            printerName: null == printerName
+                ? _value.printerName
+                : printerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            spoolId: null == spoolId
+                ? _value.spoolId
+                : spoolId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrintJobOutImplCopyWith<$Res>
+    implements $PrintJobOutCopyWith<$Res> {
+  factory _$$PrintJobOutImplCopyWith(
+    _$PrintJobOutImpl value,
+    $Res Function(_$PrintJobOutImpl) then,
+  ) = __$$PrintJobOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    int durationMins,
+    String status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? printedAt,
+    String printerName,
+    String notes,
+    String spoolId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$PrintJobOutImplCopyWithImpl<$Res>
+    extends _$PrintJobOutCopyWithImpl<$Res, _$PrintJobOutImpl>
+    implements _$$PrintJobOutImplCopyWith<$Res> {
+  __$$PrintJobOutImplCopyWithImpl(
+    _$PrintJobOutImpl _value,
+    $Res Function(_$PrintJobOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrintJobOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? weightUsed = null,
+    Object? durationMins = null,
+    Object? status = null,
+    Object? printedAt = freezed,
+    Object? printerName = null,
+    Object? notes = null,
+    Object? spoolId = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$PrintJobOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+        durationMins: null == durationMins
+            ? _value.durationMins
+            : durationMins // ignore: cast_nullable_to_non_nullable
+                  as int,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        printedAt: freezed == printedAt
+            ? _value.printedAt
+            : printedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        printerName: null == printerName
+            ? _value.printerName
+            : printerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        spoolId: null == spoolId
+            ? _value.spoolId
+            : spoolId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrintJobOutImpl implements _PrintJobOut {
+  const _$PrintJobOutImpl({
+    required this.id,
+    this.name = '',
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightUsed = 0,
+    this.durationMins = 0,
+    this.status = 'completed',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.printedAt,
+    this.printerName = '',
+    this.notes = '',
+    this.spoolId = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$PrintJobOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrintJobOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final String name;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
+  @override
+  @JsonKey()
+  final int durationMins;
+  @override
+  @JsonKey()
+  final String status;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? printedAt;
+  @override
+  @JsonKey()
+  final String printerName;
+  @override
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final String spoolId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'PrintJobOut(id: $id, name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes, spoolId: $spoolId, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrintJobOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
+            (identical(other.durationMins, durationMins) ||
+                other.durationMins == durationMins) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.printedAt, printedAt) ||
+                other.printedAt == printedAt) &&
+            (identical(other.printerName, printerName) ||
+                other.printerName == printerName) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.spoolId, spoolId) || other.spoolId == spoolId) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    weightUsed,
+    durationMins,
+    status,
+    printedAt,
+    printerName,
+    notes,
+    spoolId,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of PrintJobOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrintJobOutImplCopyWith<_$PrintJobOutImpl> get copyWith =>
+      __$$PrintJobOutImplCopyWithImpl<_$PrintJobOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrintJobOutImplToJson(this);
+  }
+}
+
+abstract class _PrintJobOut implements PrintJobOut {
+  const factory _PrintJobOut({
+    required final String id,
+    final String name,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightUsed,
+    final int durationMins,
+    final String status,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? printedAt,
+    final String printerName,
+    final String notes,
+    final String spoolId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$PrintJobOutImpl;
+
+  factory _PrintJobOut.fromJson(Map<String, dynamic> json) =
+      _$PrintJobOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
+  @override
+  int get durationMins;
+  @override
+  String get status;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get printedAt;
+  @override
+  String get printerName;
+  @override
+  String get notes;
+  @override
+  String get spoolId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of PrintJobOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrintJobOutImplCopyWith<_$PrintJobOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrintingStats _$PrintingStatsFromJson(Map<String, dynamic> json) {
+  return _PrintingStats.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrintingStats {
+  int get totalJobs => throw _privateConstructorUsedError;
+  int get completedJobs => throw _privateConstructorUsedError;
+  int get failedJobs => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalWeight => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get successRate => throw _privateConstructorUsedError;
+
+  /// Serializes this PrintingStats to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrintingStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrintingStatsCopyWith<PrintingStats> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrintingStatsCopyWith<$Res> {
+  factory $PrintingStatsCopyWith(
+    PrintingStats value,
+    $Res Function(PrintingStats) then,
+  ) = _$PrintingStatsCopyWithImpl<$Res, PrintingStats>;
+  @useResult
+  $Res call({
+    int totalJobs,
+    int completedJobs,
+    int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalWeight,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double successRate,
+  });
+}
+
+/// @nodoc
+class _$PrintingStatsCopyWithImpl<$Res, $Val extends PrintingStats>
+    implements $PrintingStatsCopyWith<$Res> {
+  _$PrintingStatsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrintingStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalJobs = null,
+    Object? completedJobs = null,
+    Object? failedJobs = null,
+    Object? totalWeight = null,
+    Object? successRate = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            totalJobs: null == totalJobs
+                ? _value.totalJobs
+                : totalJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            completedJobs: null == completedJobs
+                ? _value.completedJobs
+                : completedJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            failedJobs: null == failedJobs
+                ? _value.failedJobs
+                : failedJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalWeight: null == totalWeight
+                ? _value.totalWeight
+                : totalWeight // ignore: cast_nullable_to_non_nullable
+                      as double,
+            successRate: null == successRate
+                ? _value.successRate
+                : successRate // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrintingStatsImplCopyWith<$Res>
+    implements $PrintingStatsCopyWith<$Res> {
+  factory _$$PrintingStatsImplCopyWith(
+    _$PrintingStatsImpl value,
+    $Res Function(_$PrintingStatsImpl) then,
+  ) = __$$PrintingStatsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int totalJobs,
+    int completedJobs,
+    int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalWeight,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double successRate,
+  });
+}
+
+/// @nodoc
+class __$$PrintingStatsImplCopyWithImpl<$Res>
+    extends _$PrintingStatsCopyWithImpl<$Res, _$PrintingStatsImpl>
+    implements _$$PrintingStatsImplCopyWith<$Res> {
+  __$$PrintingStatsImplCopyWithImpl(
+    _$PrintingStatsImpl _value,
+    $Res Function(_$PrintingStatsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrintingStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalJobs = null,
+    Object? completedJobs = null,
+    Object? failedJobs = null,
+    Object? totalWeight = null,
+    Object? successRate = null,
+  }) {
+    return _then(
+      _$PrintingStatsImpl(
+        totalJobs: null == totalJobs
+            ? _value.totalJobs
+            : totalJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        completedJobs: null == completedJobs
+            ? _value.completedJobs
+            : completedJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        failedJobs: null == failedJobs
+            ? _value.failedJobs
+            : failedJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalWeight: null == totalWeight
+            ? _value.totalWeight
+            : totalWeight // ignore: cast_nullable_to_non_nullable
+                  as double,
+        successRate: null == successRate
+            ? _value.successRate
+            : successRate // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrintingStatsImpl implements _PrintingStats {
+  const _$PrintingStatsImpl({
+    this.totalJobs = 0,
+    this.completedJobs = 0,
+    this.failedJobs = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.totalWeight = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.successRate = 0,
+  });
+
+  factory _$PrintingStatsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrintingStatsImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int totalJobs;
+  @override
+  @JsonKey()
+  final int completedJobs;
+  @override
+  @JsonKey()
+  final int failedJobs;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double totalWeight;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double successRate;
+
+  @override
+  String toString() {
+    return 'PrintingStats(totalJobs: $totalJobs, completedJobs: $completedJobs, failedJobs: $failedJobs, totalWeight: $totalWeight, successRate: $successRate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrintingStatsImpl &&
+            (identical(other.totalJobs, totalJobs) ||
+                other.totalJobs == totalJobs) &&
+            (identical(other.completedJobs, completedJobs) ||
+                other.completedJobs == completedJobs) &&
+            (identical(other.failedJobs, failedJobs) ||
+                other.failedJobs == failedJobs) &&
+            (identical(other.totalWeight, totalWeight) ||
+                other.totalWeight == totalWeight) &&
+            (identical(other.successRate, successRate) ||
+                other.successRate == successRate));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    totalJobs,
+    completedJobs,
+    failedJobs,
+    totalWeight,
+    successRate,
+  );
+
+  /// Create a copy of PrintingStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrintingStatsImplCopyWith<_$PrintingStatsImpl> get copyWith =>
+      __$$PrintingStatsImplCopyWithImpl<_$PrintingStatsImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrintingStatsImplToJson(this);
+  }
+}
+
+abstract class _PrintingStats implements PrintingStats {
+  const factory _PrintingStats({
+    final int totalJobs,
+    final int completedJobs,
+    final int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double totalWeight,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double successRate,
+  }) = _$PrintingStatsImpl;
+
+  factory _PrintingStats.fromJson(Map<String, dynamic> json) =
+      _$PrintingStatsImpl.fromJson;
+
+  @override
+  int get totalJobs;
+  @override
+  int get completedJobs;
+  @override
+  int get failedJobs;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalWeight;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get successRate;
+
+  /// Create a copy of PrintingStats
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrintingStatsImplCopyWith<_$PrintingStatsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AnalyticsSummary _$AnalyticsSummaryFromJson(Map<String, dynamic> json) {
+  return _AnalyticsSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AnalyticsSummary {
+  int get totalSpools => throw _privateConstructorUsedError;
+  int get activeSpools => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalSpend => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalVolumeMl => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalWeightG => throw _privateConstructorUsedError;
+  int get totalJobs => throw _privateConstructorUsedError;
+  int get completedJobs => throw _privateConstructorUsedError;
+  int get failedJobs => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get successRate => throw _privateConstructorUsedError;
+
+  /// Serializes this AnalyticsSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AnalyticsSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AnalyticsSummaryCopyWith<AnalyticsSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AnalyticsSummaryCopyWith<$Res> {
+  factory $AnalyticsSummaryCopyWith(
+    AnalyticsSummary value,
+    $Res Function(AnalyticsSummary) then,
+  ) = _$AnalyticsSummaryCopyWithImpl<$Res, AnalyticsSummary>;
+  @useResult
+  $Res call({
+    int totalSpools,
+    int activeSpools,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalVolumeMl,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalWeightG,
+    int totalJobs,
+    int completedJobs,
+    int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double successRate,
+  });
+}
+
+/// @nodoc
+class _$AnalyticsSummaryCopyWithImpl<$Res, $Val extends AnalyticsSummary>
+    implements $AnalyticsSummaryCopyWith<$Res> {
+  _$AnalyticsSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AnalyticsSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalSpools = null,
+    Object? activeSpools = null,
+    Object? totalSpend = null,
+    Object? totalVolumeMl = null,
+    Object? totalWeightG = null,
+    Object? totalJobs = null,
+    Object? completedJobs = null,
+    Object? failedJobs = null,
+    Object? successRate = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            totalSpools: null == totalSpools
+                ? _value.totalSpools
+                : totalSpools // ignore: cast_nullable_to_non_nullable
+                      as int,
+            activeSpools: null == activeSpools
+                ? _value.activeSpools
+                : activeSpools // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalSpend: null == totalSpend
+                ? _value.totalSpend
+                : totalSpend // ignore: cast_nullable_to_non_nullable
+                      as double,
+            totalVolumeMl: null == totalVolumeMl
+                ? _value.totalVolumeMl
+                : totalVolumeMl // ignore: cast_nullable_to_non_nullable
+                      as double,
+            totalWeightG: null == totalWeightG
+                ? _value.totalWeightG
+                : totalWeightG // ignore: cast_nullable_to_non_nullable
+                      as double,
+            totalJobs: null == totalJobs
+                ? _value.totalJobs
+                : totalJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            completedJobs: null == completedJobs
+                ? _value.completedJobs
+                : completedJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            failedJobs: null == failedJobs
+                ? _value.failedJobs
+                : failedJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            successRate: null == successRate
+                ? _value.successRate
+                : successRate // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AnalyticsSummaryImplCopyWith<$Res>
+    implements $AnalyticsSummaryCopyWith<$Res> {
+  factory _$$AnalyticsSummaryImplCopyWith(
+    _$AnalyticsSummaryImpl value,
+    $Res Function(_$AnalyticsSummaryImpl) then,
+  ) = __$$AnalyticsSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int totalSpools,
+    int activeSpools,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalVolumeMl,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalWeightG,
+    int totalJobs,
+    int completedJobs,
+    int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double successRate,
+  });
+}
+
+/// @nodoc
+class __$$AnalyticsSummaryImplCopyWithImpl<$Res>
+    extends _$AnalyticsSummaryCopyWithImpl<$Res, _$AnalyticsSummaryImpl>
+    implements _$$AnalyticsSummaryImplCopyWith<$Res> {
+  __$$AnalyticsSummaryImplCopyWithImpl(
+    _$AnalyticsSummaryImpl _value,
+    $Res Function(_$AnalyticsSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AnalyticsSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalSpools = null,
+    Object? activeSpools = null,
+    Object? totalSpend = null,
+    Object? totalVolumeMl = null,
+    Object? totalWeightG = null,
+    Object? totalJobs = null,
+    Object? completedJobs = null,
+    Object? failedJobs = null,
+    Object? successRate = null,
+  }) {
+    return _then(
+      _$AnalyticsSummaryImpl(
+        totalSpools: null == totalSpools
+            ? _value.totalSpools
+            : totalSpools // ignore: cast_nullable_to_non_nullable
+                  as int,
+        activeSpools: null == activeSpools
+            ? _value.activeSpools
+            : activeSpools // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalSpend: null == totalSpend
+            ? _value.totalSpend
+            : totalSpend // ignore: cast_nullable_to_non_nullable
+                  as double,
+        totalVolumeMl: null == totalVolumeMl
+            ? _value.totalVolumeMl
+            : totalVolumeMl // ignore: cast_nullable_to_non_nullable
+                  as double,
+        totalWeightG: null == totalWeightG
+            ? _value.totalWeightG
+            : totalWeightG // ignore: cast_nullable_to_non_nullable
+                  as double,
+        totalJobs: null == totalJobs
+            ? _value.totalJobs
+            : totalJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        completedJobs: null == completedJobs
+            ? _value.completedJobs
+            : completedJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        failedJobs: null == failedJobs
+            ? _value.failedJobs
+            : failedJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        successRate: null == successRate
+            ? _value.successRate
+            : successRate // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AnalyticsSummaryImpl implements _AnalyticsSummary {
+  const _$AnalyticsSummaryImpl({
+    this.totalSpools = 0,
+    this.activeSpools = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.totalSpend = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.totalVolumeMl = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.totalWeightG = 0,
+    this.totalJobs = 0,
+    this.completedJobs = 0,
+    this.failedJobs = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.successRate = 0,
+  });
+
+  factory _$AnalyticsSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AnalyticsSummaryImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int totalSpools;
+  @override
+  @JsonKey()
+  final int activeSpools;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double totalSpend;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double totalVolumeMl;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double totalWeightG;
+  @override
+  @JsonKey()
+  final int totalJobs;
+  @override
+  @JsonKey()
+  final int completedJobs;
+  @override
+  @JsonKey()
+  final int failedJobs;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double successRate;
+
+  @override
+  String toString() {
+    return 'AnalyticsSummary(totalSpools: $totalSpools, activeSpools: $activeSpools, totalSpend: $totalSpend, totalVolumeMl: $totalVolumeMl, totalWeightG: $totalWeightG, totalJobs: $totalJobs, completedJobs: $completedJobs, failedJobs: $failedJobs, successRate: $successRate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AnalyticsSummaryImpl &&
+            (identical(other.totalSpools, totalSpools) ||
+                other.totalSpools == totalSpools) &&
+            (identical(other.activeSpools, activeSpools) ||
+                other.activeSpools == activeSpools) &&
+            (identical(other.totalSpend, totalSpend) ||
+                other.totalSpend == totalSpend) &&
+            (identical(other.totalVolumeMl, totalVolumeMl) ||
+                other.totalVolumeMl == totalVolumeMl) &&
+            (identical(other.totalWeightG, totalWeightG) ||
+                other.totalWeightG == totalWeightG) &&
+            (identical(other.totalJobs, totalJobs) ||
+                other.totalJobs == totalJobs) &&
+            (identical(other.completedJobs, completedJobs) ||
+                other.completedJobs == completedJobs) &&
+            (identical(other.failedJobs, failedJobs) ||
+                other.failedJobs == failedJobs) &&
+            (identical(other.successRate, successRate) ||
+                other.successRate == successRate));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    totalSpools,
+    activeSpools,
+    totalSpend,
+    totalVolumeMl,
+    totalWeightG,
+    totalJobs,
+    completedJobs,
+    failedJobs,
+    successRate,
+  );
+
+  /// Create a copy of AnalyticsSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AnalyticsSummaryImplCopyWith<_$AnalyticsSummaryImpl> get copyWith =>
+      __$$AnalyticsSummaryImplCopyWithImpl<_$AnalyticsSummaryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AnalyticsSummaryImplToJson(this);
+  }
+}
+
+abstract class _AnalyticsSummary implements AnalyticsSummary {
+  const factory _AnalyticsSummary({
+    final int totalSpools,
+    final int activeSpools,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double totalVolumeMl,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double totalWeightG,
+    final int totalJobs,
+    final int completedJobs,
+    final int failedJobs,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double successRate,
+  }) = _$AnalyticsSummaryImpl;
+
+  factory _AnalyticsSummary.fromJson(Map<String, dynamic> json) =
+      _$AnalyticsSummaryImpl.fromJson;
+
+  @override
+  int get totalSpools;
+  @override
+  int get activeSpools;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalSpend;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalVolumeMl;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalWeightG;
+  @override
+  int get totalJobs;
+  @override
+  int get completedJobs;
+  @override
+  int get failedJobs;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get successRate;
+
+  /// Create a copy of AnalyticsSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AnalyticsSummaryImplCopyWith<_$AnalyticsSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ConsumptionMonth _$ConsumptionMonthFromJson(Map<String, dynamic> json) {
+  return _ConsumptionMonth.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConsumptionMonth {
+  String get month => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsedG => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get volumeUsedMl => throw _privateConstructorUsedError;
+
+  /// Serializes this ConsumptionMonth to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConsumptionMonth
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConsumptionMonthCopyWith<ConsumptionMonth> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConsumptionMonthCopyWith<$Res> {
+  factory $ConsumptionMonthCopyWith(
+    ConsumptionMonth value,
+    $Res Function(ConsumptionMonth) then,
+  ) = _$ConsumptionMonthCopyWithImpl<$Res, ConsumptionMonth>;
+  @useResult
+  $Res call({
+    String month,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsedG,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double volumeUsedMl,
+  });
+}
+
+/// @nodoc
+class _$ConsumptionMonthCopyWithImpl<$Res, $Val extends ConsumptionMonth>
+    implements $ConsumptionMonthCopyWith<$Res> {
+  _$ConsumptionMonthCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConsumptionMonth
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? month = null,
+    Object? weightUsedG = null,
+    Object? volumeUsedMl = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            month: null == month
+                ? _value.month
+                : month // ignore: cast_nullable_to_non_nullable
+                      as String,
+            weightUsedG: null == weightUsedG
+                ? _value.weightUsedG
+                : weightUsedG // ignore: cast_nullable_to_non_nullable
+                      as double,
+            volumeUsedMl: null == volumeUsedMl
+                ? _value.volumeUsedMl
+                : volumeUsedMl // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ConsumptionMonthImplCopyWith<$Res>
+    implements $ConsumptionMonthCopyWith<$Res> {
+  factory _$$ConsumptionMonthImplCopyWith(
+    _$ConsumptionMonthImpl value,
+    $Res Function(_$ConsumptionMonthImpl) then,
+  ) = __$$ConsumptionMonthImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String month,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsedG,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double volumeUsedMl,
+  });
+}
+
+/// @nodoc
+class __$$ConsumptionMonthImplCopyWithImpl<$Res>
+    extends _$ConsumptionMonthCopyWithImpl<$Res, _$ConsumptionMonthImpl>
+    implements _$$ConsumptionMonthImplCopyWith<$Res> {
+  __$$ConsumptionMonthImplCopyWithImpl(
+    _$ConsumptionMonthImpl _value,
+    $Res Function(_$ConsumptionMonthImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ConsumptionMonth
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? month = null,
+    Object? weightUsedG = null,
+    Object? volumeUsedMl = null,
+  }) {
+    return _then(
+      _$ConsumptionMonthImpl(
+        month: null == month
+            ? _value.month
+            : month // ignore: cast_nullable_to_non_nullable
+                  as String,
+        weightUsedG: null == weightUsedG
+            ? _value.weightUsedG
+            : weightUsedG // ignore: cast_nullable_to_non_nullable
+                  as double,
+        volumeUsedMl: null == volumeUsedMl
+            ? _value.volumeUsedMl
+            : volumeUsedMl // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ConsumptionMonthImpl implements _ConsumptionMonth {
+  const _$ConsumptionMonthImpl({
+    this.month = '',
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightUsedG = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.volumeUsedMl = 0,
+  });
+
+  factory _$ConsumptionMonthImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConsumptionMonthImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String month;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsedG;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double volumeUsedMl;
+
+  @override
+  String toString() {
+    return 'ConsumptionMonth(month: $month, weightUsedG: $weightUsedG, volumeUsedMl: $volumeUsedMl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ConsumptionMonthImpl &&
+            (identical(other.month, month) || other.month == month) &&
+            (identical(other.weightUsedG, weightUsedG) ||
+                other.weightUsedG == weightUsedG) &&
+            (identical(other.volumeUsedMl, volumeUsedMl) ||
+                other.volumeUsedMl == volumeUsedMl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, month, weightUsedG, volumeUsedMl);
+
+  /// Create a copy of ConsumptionMonth
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConsumptionMonthImplCopyWith<_$ConsumptionMonthImpl> get copyWith =>
+      __$$ConsumptionMonthImplCopyWithImpl<_$ConsumptionMonthImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConsumptionMonthImplToJson(this);
+  }
+}
+
+abstract class _ConsumptionMonth implements ConsumptionMonth {
+  const factory _ConsumptionMonth({
+    final String month,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightUsedG,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double volumeUsedMl,
+  }) = _$ConsumptionMonthImpl;
+
+  factory _ConsumptionMonth.fromJson(Map<String, dynamic> json) =
+      _$ConsumptionMonthImpl.fromJson;
+
+  @override
+  String get month;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsedG;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get volumeUsedMl;
+
+  /// Create a copy of ConsumptionMonth
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConsumptionMonthImplCopyWith<_$ConsumptionMonthImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ConsumptionResponse _$ConsumptionResponseFromJson(Map<String, dynamic> json) {
+  return _ConsumptionResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConsumptionResponse {
+  List<ConsumptionMonth> get months => throw _privateConstructorUsedError;
+
+  /// Serializes this ConsumptionResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConsumptionResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConsumptionResponseCopyWith<ConsumptionResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConsumptionResponseCopyWith<$Res> {
+  factory $ConsumptionResponseCopyWith(
+    ConsumptionResponse value,
+    $Res Function(ConsumptionResponse) then,
+  ) = _$ConsumptionResponseCopyWithImpl<$Res, ConsumptionResponse>;
+  @useResult
+  $Res call({List<ConsumptionMonth> months});
+}
+
+/// @nodoc
+class _$ConsumptionResponseCopyWithImpl<$Res, $Val extends ConsumptionResponse>
+    implements $ConsumptionResponseCopyWith<$Res> {
+  _$ConsumptionResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConsumptionResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? months = null}) {
+    return _then(
+      _value.copyWith(
+            months: null == months
+                ? _value.months
+                : months // ignore: cast_nullable_to_non_nullable
+                      as List<ConsumptionMonth>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ConsumptionResponseImplCopyWith<$Res>
+    implements $ConsumptionResponseCopyWith<$Res> {
+  factory _$$ConsumptionResponseImplCopyWith(
+    _$ConsumptionResponseImpl value,
+    $Res Function(_$ConsumptionResponseImpl) then,
+  ) = __$$ConsumptionResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<ConsumptionMonth> months});
+}
+
+/// @nodoc
+class __$$ConsumptionResponseImplCopyWithImpl<$Res>
+    extends _$ConsumptionResponseCopyWithImpl<$Res, _$ConsumptionResponseImpl>
+    implements _$$ConsumptionResponseImplCopyWith<$Res> {
+  __$$ConsumptionResponseImplCopyWithImpl(
+    _$ConsumptionResponseImpl _value,
+    $Res Function(_$ConsumptionResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ConsumptionResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? months = null}) {
+    return _then(
+      _$ConsumptionResponseImpl(
+        months: null == months
+            ? _value._months
+            : months // ignore: cast_nullable_to_non_nullable
+                  as List<ConsumptionMonth>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$ConsumptionResponseImpl implements _ConsumptionResponse {
+  const _$ConsumptionResponseImpl({
+    final List<ConsumptionMonth> months = const <ConsumptionMonth>[],
+  }) : _months = months;
+
+  factory _$ConsumptionResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConsumptionResponseImplFromJson(json);
+
+  final List<ConsumptionMonth> _months;
+  @override
+  @JsonKey()
+  List<ConsumptionMonth> get months {
+    if (_months is EqualUnmodifiableListView) return _months;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_months);
+  }
+
+  @override
+  String toString() {
+    return 'ConsumptionResponse(months: $months)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ConsumptionResponseImpl &&
+            const DeepCollectionEquality().equals(other._months, _months));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_months));
+
+  /// Create a copy of ConsumptionResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConsumptionResponseImplCopyWith<_$ConsumptionResponseImpl> get copyWith =>
+      __$$ConsumptionResponseImplCopyWithImpl<_$ConsumptionResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConsumptionResponseImplToJson(this);
+  }
+}
+
+abstract class _ConsumptionResponse implements ConsumptionResponse {
+  const factory _ConsumptionResponse({final List<ConsumptionMonth> months}) =
+      _$ConsumptionResponseImpl;
+
+  factory _ConsumptionResponse.fromJson(Map<String, dynamic> json) =
+      _$ConsumptionResponseImpl.fromJson;
+
+  @override
+  List<ConsumptionMonth> get months;
+
+  /// Create a copy of ConsumptionResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConsumptionResponseImplCopyWith<_$ConsumptionResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MaterialBreakdown _$MaterialBreakdownFromJson(Map<String, dynamic> json) {
+  return _MaterialBreakdown.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MaterialBreakdown {
+  String get material => throw _privateConstructorUsedError;
+  int get spoolCount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightG => throw _privateConstructorUsedError;
+
+  /// Serializes this MaterialBreakdown to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MaterialBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MaterialBreakdownCopyWith<MaterialBreakdown> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MaterialBreakdownCopyWith<$Res> {
+  factory $MaterialBreakdownCopyWith(
+    MaterialBreakdown value,
+    $Res Function(MaterialBreakdown) then,
+  ) = _$MaterialBreakdownCopyWithImpl<$Res, MaterialBreakdown>;
+  @useResult
+  $Res call({
+    String material,
+    int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double weightG,
+  });
+}
+
+/// @nodoc
+class _$MaterialBreakdownCopyWithImpl<$Res, $Val extends MaterialBreakdown>
+    implements $MaterialBreakdownCopyWith<$Res> {
+  _$MaterialBreakdownCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MaterialBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? spoolCount = null,
+    Object? weightG = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            spoolCount: null == spoolCount
+                ? _value.spoolCount
+                : spoolCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            weightG: null == weightG
+                ? _value.weightG
+                : weightG // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MaterialBreakdownImplCopyWith<$Res>
+    implements $MaterialBreakdownCopyWith<$Res> {
+  factory _$$MaterialBreakdownImplCopyWith(
+    _$MaterialBreakdownImpl value,
+    $Res Function(_$MaterialBreakdownImpl) then,
+  ) = __$$MaterialBreakdownImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String material,
+    int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double weightG,
+  });
+}
+
+/// @nodoc
+class __$$MaterialBreakdownImplCopyWithImpl<$Res>
+    extends _$MaterialBreakdownCopyWithImpl<$Res, _$MaterialBreakdownImpl>
+    implements _$$MaterialBreakdownImplCopyWith<$Res> {
+  __$$MaterialBreakdownImplCopyWithImpl(
+    _$MaterialBreakdownImpl _value,
+    $Res Function(_$MaterialBreakdownImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MaterialBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? spoolCount = null,
+    Object? weightG = null,
+  }) {
+    return _then(
+      _$MaterialBreakdownImpl(
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        spoolCount: null == spoolCount
+            ? _value.spoolCount
+            : spoolCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        weightG: null == weightG
+            ? _value.weightG
+            : weightG // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MaterialBreakdownImpl implements _MaterialBreakdown {
+  const _$MaterialBreakdownImpl({
+    this.material = '',
+    this.spoolCount = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.weightG = 0,
+  });
+
+  factory _$MaterialBreakdownImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MaterialBreakdownImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String material;
+  @override
+  @JsonKey()
+  final int spoolCount;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightG;
+
+  @override
+  String toString() {
+    return 'MaterialBreakdown(material: $material, spoolCount: $spoolCount, weightG: $weightG)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MaterialBreakdownImpl &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.spoolCount, spoolCount) ||
+                other.spoolCount == spoolCount) &&
+            (identical(other.weightG, weightG) || other.weightG == weightG));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, material, spoolCount, weightG);
+
+  /// Create a copy of MaterialBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MaterialBreakdownImplCopyWith<_$MaterialBreakdownImpl> get copyWith =>
+      __$$MaterialBreakdownImplCopyWithImpl<_$MaterialBreakdownImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MaterialBreakdownImplToJson(this);
+  }
+}
+
+abstract class _MaterialBreakdown implements MaterialBreakdown {
+  const factory _MaterialBreakdown({
+    final String material,
+    final int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightG,
+  }) = _$MaterialBreakdownImpl;
+
+  factory _MaterialBreakdown.fromJson(Map<String, dynamic> json) =
+      _$MaterialBreakdownImpl.fromJson;
+
+  @override
+  String get material;
+  @override
+  int get spoolCount;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightG;
+
+  /// Create a copy of MaterialBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MaterialBreakdownImplCopyWith<_$MaterialBreakdownImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+QuarterlySpend _$QuarterlySpendFromJson(Map<String, dynamic> json) {
+  return _QuarterlySpend.fromJson(json);
+}
+
+/// @nodoc
+mixin _$QuarterlySpend {
+  String get quarter => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get amount => throw _privateConstructorUsedError;
+
+  /// Serializes this QuarterlySpend to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of QuarterlySpend
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $QuarterlySpendCopyWith<QuarterlySpend> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $QuarterlySpendCopyWith<$Res> {
+  factory $QuarterlySpendCopyWith(
+    QuarterlySpend value,
+    $Res Function(QuarterlySpend) then,
+  ) = _$QuarterlySpendCopyWithImpl<$Res, QuarterlySpend>;
+  @useResult
+  $Res call({
+    String quarter,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double amount,
+  });
+}
+
+/// @nodoc
+class _$QuarterlySpendCopyWithImpl<$Res, $Val extends QuarterlySpend>
+    implements $QuarterlySpendCopyWith<$Res> {
+  _$QuarterlySpendCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of QuarterlySpend
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quarter = null, Object? amount = null}) {
+    return _then(
+      _value.copyWith(
+            quarter: null == quarter
+                ? _value.quarter
+                : quarter // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$QuarterlySpendImplCopyWith<$Res>
+    implements $QuarterlySpendCopyWith<$Res> {
+  factory _$$QuarterlySpendImplCopyWith(
+    _$QuarterlySpendImpl value,
+    $Res Function(_$QuarterlySpendImpl) then,
+  ) = __$$QuarterlySpendImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String quarter,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double amount,
+  });
+}
+
+/// @nodoc
+class __$$QuarterlySpendImplCopyWithImpl<$Res>
+    extends _$QuarterlySpendCopyWithImpl<$Res, _$QuarterlySpendImpl>
+    implements _$$QuarterlySpendImplCopyWith<$Res> {
+  __$$QuarterlySpendImplCopyWithImpl(
+    _$QuarterlySpendImpl _value,
+    $Res Function(_$QuarterlySpendImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of QuarterlySpend
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quarter = null, Object? amount = null}) {
+    return _then(
+      _$QuarterlySpendImpl(
+        quarter: null == quarter
+            ? _value.quarter
+            : quarter // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$QuarterlySpendImpl implements _QuarterlySpend {
+  const _$QuarterlySpendImpl({
+    this.quarter = '',
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.amount = 0,
+  });
+
+  factory _$QuarterlySpendImpl.fromJson(Map<String, dynamic> json) =>
+      _$$QuarterlySpendImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String quarter;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double amount;
+
+  @override
+  String toString() {
+    return 'QuarterlySpend(quarter: $quarter, amount: $amount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$QuarterlySpendImpl &&
+            (identical(other.quarter, quarter) || other.quarter == quarter) &&
+            (identical(other.amount, amount) || other.amount == amount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, quarter, amount);
+
+  /// Create a copy of QuarterlySpend
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$QuarterlySpendImplCopyWith<_$QuarterlySpendImpl> get copyWith =>
+      __$$QuarterlySpendImplCopyWithImpl<_$QuarterlySpendImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$QuarterlySpendImplToJson(this);
+  }
+}
+
+abstract class _QuarterlySpend implements QuarterlySpend {
+  const factory _QuarterlySpend({
+    final String quarter,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double amount,
+  }) = _$QuarterlySpendImpl;
+
+  factory _QuarterlySpend.fromJson(Map<String, dynamic> json) =
+      _$QuarterlySpendImpl.fromJson;
+
+  @override
+  String get quarter;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get amount;
+
+  /// Create a copy of QuarterlySpend
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$QuarterlySpendImplCopyWith<_$QuarterlySpendImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BreakdownResponse _$BreakdownResponseFromJson(Map<String, dynamic> json) {
+  return _BreakdownResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BreakdownResponse {
+  List<MaterialBreakdown> get byMaterial => throw _privateConstructorUsedError;
+  List<QuarterlySpend> get spendByQuarter => throw _privateConstructorUsedError;
+
+  /// Serializes this BreakdownResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BreakdownResponseCopyWith<BreakdownResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BreakdownResponseCopyWith<$Res> {
+  factory $BreakdownResponseCopyWith(
+    BreakdownResponse value,
+    $Res Function(BreakdownResponse) then,
+  ) = _$BreakdownResponseCopyWithImpl<$Res, BreakdownResponse>;
+  @useResult
+  $Res call({
+    List<MaterialBreakdown> byMaterial,
+    List<QuarterlySpend> spendByQuarter,
+  });
+}
+
+/// @nodoc
+class _$BreakdownResponseCopyWithImpl<$Res, $Val extends BreakdownResponse>
+    implements $BreakdownResponseCopyWith<$Res> {
+  _$BreakdownResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? byMaterial = null, Object? spendByQuarter = null}) {
+    return _then(
+      _value.copyWith(
+            byMaterial: null == byMaterial
+                ? _value.byMaterial
+                : byMaterial // ignore: cast_nullable_to_non_nullable
+                      as List<MaterialBreakdown>,
+            spendByQuarter: null == spendByQuarter
+                ? _value.spendByQuarter
+                : spendByQuarter // ignore: cast_nullable_to_non_nullable
+                      as List<QuarterlySpend>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BreakdownResponseImplCopyWith<$Res>
+    implements $BreakdownResponseCopyWith<$Res> {
+  factory _$$BreakdownResponseImplCopyWith(
+    _$BreakdownResponseImpl value,
+    $Res Function(_$BreakdownResponseImpl) then,
+  ) = __$$BreakdownResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<MaterialBreakdown> byMaterial,
+    List<QuarterlySpend> spendByQuarter,
+  });
+}
+
+/// @nodoc
+class __$$BreakdownResponseImplCopyWithImpl<$Res>
+    extends _$BreakdownResponseCopyWithImpl<$Res, _$BreakdownResponseImpl>
+    implements _$$BreakdownResponseImplCopyWith<$Res> {
+  __$$BreakdownResponseImplCopyWithImpl(
+    _$BreakdownResponseImpl _value,
+    $Res Function(_$BreakdownResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? byMaterial = null, Object? spendByQuarter = null}) {
+    return _then(
+      _$BreakdownResponseImpl(
+        byMaterial: null == byMaterial
+            ? _value._byMaterial
+            : byMaterial // ignore: cast_nullable_to_non_nullable
+                  as List<MaterialBreakdown>,
+        spendByQuarter: null == spendByQuarter
+            ? _value._spendByQuarter
+            : spendByQuarter // ignore: cast_nullable_to_non_nullable
+                  as List<QuarterlySpend>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$BreakdownResponseImpl implements _BreakdownResponse {
+  const _$BreakdownResponseImpl({
+    final List<MaterialBreakdown> byMaterial = const <MaterialBreakdown>[],
+    final List<QuarterlySpend> spendByQuarter = const <QuarterlySpend>[],
+  }) : _byMaterial = byMaterial,
+       _spendByQuarter = spendByQuarter;
+
+  factory _$BreakdownResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BreakdownResponseImplFromJson(json);
+
+  final List<MaterialBreakdown> _byMaterial;
+  @override
+  @JsonKey()
+  List<MaterialBreakdown> get byMaterial {
+    if (_byMaterial is EqualUnmodifiableListView) return _byMaterial;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_byMaterial);
+  }
+
+  final List<QuarterlySpend> _spendByQuarter;
+  @override
+  @JsonKey()
+  List<QuarterlySpend> get spendByQuarter {
+    if (_spendByQuarter is EqualUnmodifiableListView) return _spendByQuarter;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_spendByQuarter);
+  }
+
+  @override
+  String toString() {
+    return 'BreakdownResponse(byMaterial: $byMaterial, spendByQuarter: $spendByQuarter)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BreakdownResponseImpl &&
+            const DeepCollectionEquality().equals(
+              other._byMaterial,
+              _byMaterial,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._spendByQuarter,
+              _spendByQuarter,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_byMaterial),
+    const DeepCollectionEquality().hash(_spendByQuarter),
+  );
+
+  /// Create a copy of BreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BreakdownResponseImplCopyWith<_$BreakdownResponseImpl> get copyWith =>
+      __$$BreakdownResponseImplCopyWithImpl<_$BreakdownResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BreakdownResponseImplToJson(this);
+  }
+}
+
+abstract class _BreakdownResponse implements BreakdownResponse {
+  const factory _BreakdownResponse({
+    final List<MaterialBreakdown> byMaterial,
+    final List<QuarterlySpend> spendByQuarter,
+  }) = _$BreakdownResponseImpl;
+
+  factory _BreakdownResponse.fromJson(Map<String, dynamic> json) =
+      _$BreakdownResponseImpl.fromJson;
+
+  @override
+  List<MaterialBreakdown> get byMaterial;
+  @override
+  List<QuarterlySpend> get spendByQuarter;
+
+  /// Create a copy of BreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BreakdownResponseImplCopyWith<_$BreakdownResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
