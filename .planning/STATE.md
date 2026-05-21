@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-05-20)
 
 Phase: Phase 56 (Shopping Data + SSE) — next
 Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 55 complete (31 Shopping Freezed models + codegen)
+Last activity: 2026-05-21 — Phase 56 complete (ShoppingRepository + SSEService + 3 controllers)
 
 ## Milestone v2.0 — COMPLETE
 
@@ -131,7 +131,7 @@ Known deferred items at close: 7 (see above)
 | 53 | Supplies Models + Data | (supports SUPP-01–04) | Complete ✓ |
 | 54 | Supplies UI Screens | SUPP-01–04 | Complete ✓ |
 | 55 | Shopping Models | (supports SHOP-01–09) | Complete ✓ |
-| 56 | Shopping Data + SSE | (supports SHOP-01–09) | Planning complete (5 plans) |
+| 56 | Shopping Data + SSE | (supports SHOP-01–09) | Complete ✓ |
 | 57 | Shopping UI Screens | SHOP-01–09 | Not started |
 | 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Not started |
 | 59 | Recipe Data + Controllers | (supports RECP-01–09, MEAL-01–02) | Not started |
