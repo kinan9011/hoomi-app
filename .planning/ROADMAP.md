@@ -527,7 +527,13 @@ Plans:
   2. `ShoppingAnalyticsRepository` implements spending, frequency, seasonal endpoints
   3. `ShoppingSSEService` provides `Stream<ShoppingSSEEvent>` per list with auto-reconnect
   4. Controllers for lists, detail (with SSE), and stores are wired
-**Plans:** TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 56-01-PLAN.md — ShoppingRepository (27 methods, 7 sections, all shopping REST endpoints)
+- [ ] 56-02-PLAN.md — ShoppingAnalyticsRepository + ShoppingSSEService with Riverpod family providers
+- [ ] 56-03-PLAN.md — ShoppingListsController (paginated list + CRUD + createFromTemplate)
+- [ ] 56-04-PLAN.md — ShoppingDetailController (single list + item mutations + SSE subscription)
+- [ ] 56-05-PLAN.md — ShoppingStoresController (stores + aisles CRUD) + wsEventListenerProvider shoppingMutated wiring
 **UI hint**: no
 
 ### Phase 57: Shopping UI Screens
