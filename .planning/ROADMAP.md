@@ -624,7 +624,11 @@ Plans:
   4. WebSocket events invalidate correct controllers (food mutation refreshes recipe readiness)
   5. All pantry deep links work (/pantry, /shopping, /recipes, and sub-routes)
   6. Premium gate blocks free users from pantry modules
-**Plans:** TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 61-01-PLAN.md — WebSocket invalidation (food/supplies/recipe handlers) + premium gate router redirects
+- [ ] 61-02-PLAN.md — Dashboard Pantry Snapshot widgets (PantryExpiryWidget + ActiveShoppingListWidget)
+- [ ] 61-03-PLAN.md — Cross-domain search extension (GlobalSearchOverlay parallel pantry searches)
 **UI hint**: yes
 
 ---
