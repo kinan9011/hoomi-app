@@ -98,7 +98,7 @@
 - [x] **Phase 56: Shopping Data + SSE** — ShoppingRepository (22 endpoints), analytics, first SSE integration in app
 - [x] **Phase 57: Shopping UI Screens** — Lists, detail with real-time, trip mode, analytics, stores
 - [x] **Phase 58: Recipe Models** — Freezed models for recipes, ingredients, steps, photos, tags, meal plans
-- [ ] **Phase 59: Recipe Data + Controllers** — RecipesRepository (27 endpoints), MealPlanRepository, all controllers
+- [x] **Phase 59: Recipe Data + Controllers** — RecipesRepository (27 endpoints), MealPlanRepository, all controllers
 - [ ] **Phase 60: Recipe UI Screens** — Recipes list, detail, create/import, tags, meal plan calendar
 - [ ] **Phase 61: Cross-Domain Integration** — Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, premium gate
 
@@ -690,7 +690,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 56. Shopping Data + SSE | 5/5 | Complete | 2026-05-21 |
 | 57. Shopping UI Screens | 0/TBD | Not started | - |
 | 58. Recipe Models | 1/1 | Complete | 2026-05-21 |
-| 59. Recipe Data + Controllers | 0/TBD | Not started | - |
+| 59. Recipe Data + Controllers | 5/5 | Complete | 2026-05-21 |
 | 60. Recipe UI Screens | 0/TBD | Not started | - |
 | 61. Cross-Domain Integration | 0/TBD | Not started | - |
 
