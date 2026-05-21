@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../models/food_models.dart';
+import 'food_detail_controller.dart';
 import 'food_repository.dart';
 
 // ─── Status Enum ─────────────────────────────────────────────────────────────
@@ -22,6 +23,8 @@ class FoodState {
     required this.isLoadingMore,
     this.error,
     this.appendError,
+    this.createStatus = FoodMutationStatus.idle,
+    this.createError,
   });
 
   const FoodState.initial()
@@ -32,7 +35,9 @@ class FoodState {
       isRefreshing = false,
       isLoadingMore = false,
       error = null,
-      appendError = null;
+      appendError = null,
+      createStatus = FoodMutationStatus.idle,
+      createError = null;
 
   final FoodItemQuery query;
   final List<FoodItemOut> items;
@@ -42,6 +47,8 @@ class FoodState {
   final bool isLoadingMore;
   final Object? error;
   final Object? appendError;
+  final FoodMutationStatus createStatus;
+  final Object? createError;
 
   bool get hasMore => items.length < total;
 
@@ -56,6 +63,9 @@ class FoodState {
     bool clearError = false,
     Object? appendError,
     bool clearAppendError = false,
+    FoodMutationStatus? createStatus,
+    Object? createError,
+    bool clearCreateError = false,
   }) {
     return FoodState(
       query: query ?? this.query,
@@ -66,6 +76,8 @@ class FoodState {
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       error: clearError ? null : (error ?? this.error),
       appendError: clearAppendError ? null : (appendError ?? this.appendError),
+      createStatus: createStatus ?? this.createStatus,
+      createError: clearCreateError ? null : (createError ?? this.createError),
     );
   }
 }
@@ -182,6 +194,22 @@ class FoodController extends StateNotifier<FoodState> {
 
   Future<void> clearFilters() {
     return _applyQuery(const FoodItemQuery());
+  }
+
+  Future<void> createItem(FoodItemCreate request) async {
+    if (state.createStatus == FoodMutationStatus.submitting) return;
+    state = state.copyWith(createStatus: FoodMutationStatus.submitting, clearCreateError: true);
+    try {
+      await _repository.createFoodItem(request);
+      state = state.copyWith(createStatus: FoodMutationStatus.success);
+    } catch (error) {
+      printError(error, null, '[FoodController] createItem failed');
+      state = state.copyWith(createStatus: FoodMutationStatus.failure, createError: error);
+    }
+  }
+
+  void clearCreateFeedback() {
+    state = state.copyWith(createStatus: FoodMutationStatus.idle, clearCreateError: true);
   }
 
   Future<void> _applyQuery(FoodItemQuery query) async {
