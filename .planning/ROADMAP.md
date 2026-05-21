@@ -448,7 +448,12 @@ Plans:
   3. `FoodDetailController` manages single-item detail state including batch CRUD and consume actions
   4. `FoodCategoriesController` handles category list with CRUD
   5. All providers are wired and flutter analyze passes
-**Plans:** TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 51-01-PLAN.md — FoodRepository: all 17 Food API methods with _guard() + PantryApiPaths constants
+- [ ] 51-02-PLAN.md — FoodController: StateNotifier list with FoodItemQuery, pagination, infinite scroll, pull-to-refresh
+- [ ] 51-03-PLAN.md — FoodDetailController: .family detail controller with batch CRUD + consume + re-fetch
+- [ ] 51-04-PLAN.md — FoodCategoriesController: category list + CRUD + full dart analyze verification
 **UI hint**: no
 
 ### Phase 52: Food UI Screens
