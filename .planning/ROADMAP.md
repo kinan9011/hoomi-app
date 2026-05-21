@@ -496,7 +496,12 @@ Plans:
   2. Supplies detail shows batches with restock and edit
   3. `PantryBatchCard` / `PantryBatchFormSheet` shared between Food and Supplies
   4. Categories screen supports CRUD
-**Plans:** TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 54-01-PLAN.md — Shared pantry batch widgets + l10n keys
+- [ ] 54-02-PLAN.md — Supplies list screen + list widgets
+- [ ] 54-03-PLAN.md — Supplies detail + create screens
+- [ ] 54-04-PLAN.md — Categories screen + router wiring
 **UI hint**: yes
 
 ### Phase 55: Shopping Models
