@@ -3896,6 +3896,249 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suppliesRestockAction => 'إعادة التخزين';
 
   @override
+  String get pantrySuppliesTitle => 'Supplies';
+
+  @override
+  String get pantrySuppliesLoading => 'Loading supplies…';
+
+  @override
+  String get pantrySuppliesError =>
+      'Could not load supplies. Please try again.';
+
+  @override
+  String get pantrySuppliesEmpty => 'No supplies yet';
+
+  @override
+  String get pantrySuppliesEmptyBody =>
+      'Add your first supply item to start tracking stock.';
+
+  @override
+  String get pantrySuppliesFilteredEmpty => 'No items match your filters';
+
+  @override
+  String get pantrySuppliesFilteredEmptyBody =>
+      'Try clearing filters or adjusting your search.';
+
+  @override
+  String get pantrySuppliesSearchHint => 'Search supplies…';
+
+  @override
+  String get addSupplyItemTooltip => 'Add supply item';
+
+  @override
+  String get pantrySuppliesFilterTooltip => 'Filter supplies';
+
+  @override
+  String get pantrySuppliesCategoriesAction => 'Categories';
+
+  @override
+  String pantrySuppliesStatsTotalLabel(int count) {
+    return '$count items';
+  }
+
+  @override
+  String pantrySuppliesStatsLowStockLabel(int count) {
+    return '$count low';
+  }
+
+  @override
+  String get pantrySuppliesDetailLoading => 'Loading supply details…';
+
+  @override
+  String get pantrySuppliesDetailError =>
+      'Could not load this supply. Please try again.';
+
+  @override
+  String get pantrySuppliesDetailNotFound => 'Supply not found';
+
+  @override
+  String get pantrySuppliesDetailNotFoundBody =>
+      'This item may have been deleted.';
+
+  @override
+  String get pantrySuppliesDetailGoBack => 'Go back';
+
+  @override
+  String get pantrySuppliesDetailBatchesSection => 'Stock batches';
+
+  @override
+  String get pantrySuppliesDetailAddBatch => 'Add restock';
+
+  @override
+  String get pantrySuppliesDetailNoBatches => 'No stock batches recorded.';
+
+  @override
+  String get pantrySuppliesDeleteItemMenu => 'Delete item';
+
+  @override
+  String get pantrySuppliesDeleteItemTitle => 'Delete supply item?';
+
+  @override
+  String get pantrySuppliesDeleteItemDescription =>
+      'This will remove the item and all its stock history. This cannot be undone.';
+
+  @override
+  String get pantrySuppliesDeleteSuccess => 'Supply item deleted';
+
+  @override
+  String get pantrySuppliesRestockSuccess => 'Stock added';
+
+  @override
+  String get pantrySuppliesRestockError =>
+      'Could not add stock. Please try again.';
+
+  @override
+  String get pantrySuppliesLowStockChip => 'Low stock';
+
+  @override
+  String get pantrySuppliesCreateTitle => 'New supply';
+
+  @override
+  String get pantrySuppliesNameLabel => 'Name';
+
+  @override
+  String get pantrySuppliesDescriptionLabel => 'Description';
+
+  @override
+  String get pantrySuppliesCategoryLabel => 'Category';
+
+  @override
+  String get pantrySuppliesLocationLabel => 'Location';
+
+  @override
+  String get pantrySuppliesUnitLabel => 'Unit';
+
+  @override
+  String get pantrySuppliesLowStockThresholdLabel => 'Low stock threshold';
+
+  @override
+  String get pantrySuppliesNotesLabel => 'Notes';
+
+  @override
+  String get pantrySuppliesCreateBatchSection => 'Add initial stock (optional)';
+
+  @override
+  String get pantrySuppliesCreateCta => 'Add supply';
+
+  @override
+  String get pantrySuppliesCreateSuccess => 'Supply item added';
+
+  @override
+  String get pantrySuppliesCreateError =>
+      'Could not save supply. Please try again.';
+
+  @override
+  String get pantrySuppliesNameRequired => 'Name is required';
+
+  @override
+  String get pantrySuppliesTotalCategoryNone => 'None';
+
+  @override
+  String get pantryCategoriesTitle => 'Supply categories';
+
+  @override
+  String get pantryCategoriesLoading => 'Loading categories…';
+
+  @override
+  String get pantryCategoriesError =>
+      'Could not load categories. Please try again.';
+
+  @override
+  String get pantryCategoriesEmpty => 'No categories yet';
+
+  @override
+  String get pantryCategoriesEmptyBody =>
+      'Create a category to organise your supplies.';
+
+  @override
+  String get addSupplyCategory => 'Add category';
+
+  @override
+  String get pantryCategoryEdit => 'Edit category';
+
+  @override
+  String get pantryCategoryDeleteTitle => 'Delete category?';
+
+  @override
+  String pantryCategoryDeleteDescription(String name) {
+    return '\"$name\" will be removed. Items in this category will become uncategorised.';
+  }
+
+  @override
+  String get pantryCategoryDeleteSuccess => 'Category deleted';
+
+  @override
+  String get pantrySuppliesFilterTitle => 'Filters';
+
+  @override
+  String get pantrySuppliesFilterCategory => 'Category';
+
+  @override
+  String get pantrySuppliesFilterLocation => 'Location';
+
+  @override
+  String get pantrySuppliesFilterSortBy => 'Sort by';
+
+  @override
+  String get pantrySuppliesFilterSortName => 'Name';
+
+  @override
+  String get pantrySuppliesFilterSortQuantity => 'Quantity';
+
+  @override
+  String get pantrySuppliesFilterSortLastRestocked => 'Last restocked';
+
+  @override
+  String get pantrySuppliesFilterLowStockOnly => 'Low stock only';
+
+  @override
+  String get pantrySuppliesFilterReset => 'Reset filters';
+
+  @override
+  String get pantrySuppliesFilterApply => 'Apply filters';
+
+  @override
+  String get pantryBatchFormAddTitle => 'Add restock';
+
+  @override
+  String get pantryBatchFormEditTitle => 'Edit stock batch';
+
+  @override
+  String get pantryBatchQtyLabel => 'Quantity';
+
+  @override
+  String get pantryBatchNotesLabel => 'Notes';
+
+  @override
+  String get pantryBatchPurchaseDateLabel => 'Purchase date (optional)';
+
+  @override
+  String get pantryBatchPurchaseDateNotSet => 'Not set';
+
+  @override
+  String get pantryBatchEditAction => 'Edit';
+
+  @override
+  String get pantryBatchDeleteAction => 'Delete';
+
+  @override
+  String get pantryBatchDeleteTitle => 'Delete batch?';
+
+  @override
+  String get pantryBatchDeleteDescription =>
+      'This stock batch will be removed permanently.';
+
+  @override
+  String get pantryBatchDeleteSuccess => 'Batch deleted';
+
+  @override
+  String get pantryBatchQtyRequired => 'Quantity is required';
+
+  @override
+  String get pantryBatchQtyMustBePositive =>
+      'Quantity must be greater than zero';
+
+  @override
   String get shoppingListsTitle => 'قوائم التسوق';
 
   @override

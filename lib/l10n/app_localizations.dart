@@ -7304,6 +7304,456 @@ abstract class AppLocalizations {
   /// **'Restock'**
   String get suppliesRestockAction;
 
+  /// No description provided for @pantrySuppliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get pantrySuppliesTitle;
+
+  /// No description provided for @pantrySuppliesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading supplies…'**
+  String get pantrySuppliesLoading;
+
+  /// No description provided for @pantrySuppliesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load supplies. Please try again.'**
+  String get pantrySuppliesError;
+
+  /// No description provided for @pantrySuppliesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplies yet'**
+  String get pantrySuppliesEmpty;
+
+  /// No description provided for @pantrySuppliesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first supply item to start tracking stock.'**
+  String get pantrySuppliesEmptyBody;
+
+  /// No description provided for @pantrySuppliesFilteredEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your filters'**
+  String get pantrySuppliesFilteredEmpty;
+
+  /// No description provided for @pantrySuppliesFilteredEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing filters or adjusting your search.'**
+  String get pantrySuppliesFilteredEmptyBody;
+
+  /// No description provided for @pantrySuppliesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplies…'**
+  String get pantrySuppliesSearchHint;
+
+  /// No description provided for @addSupplyItemTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supply item'**
+  String get addSupplyItemTooltip;
+
+  /// No description provided for @pantrySuppliesFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter supplies'**
+  String get pantrySuppliesFilterTooltip;
+
+  /// No description provided for @pantrySuppliesCategoriesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get pantrySuppliesCategoriesAction;
+
+  /// No description provided for @pantrySuppliesStatsTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String pantrySuppliesStatsTotalLabel(int count);
+
+  /// No description provided for @pantrySuppliesStatsLowStockLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} low'**
+  String pantrySuppliesStatsLowStockLabel(int count);
+
+  /// No description provided for @pantrySuppliesDetailLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading supply details…'**
+  String get pantrySuppliesDetailLoading;
+
+  /// No description provided for @pantrySuppliesDetailError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this supply. Please try again.'**
+  String get pantrySuppliesDetailError;
+
+  /// No description provided for @pantrySuppliesDetailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply not found'**
+  String get pantrySuppliesDetailNotFound;
+
+  /// No description provided for @pantrySuppliesDetailNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item may have been deleted.'**
+  String get pantrySuppliesDetailNotFoundBody;
+
+  /// No description provided for @pantrySuppliesDetailGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get pantrySuppliesDetailGoBack;
+
+  /// No description provided for @pantrySuppliesDetailBatchesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock batches'**
+  String get pantrySuppliesDetailBatchesSection;
+
+  /// No description provided for @pantrySuppliesDetailAddBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add restock'**
+  String get pantrySuppliesDetailAddBatch;
+
+  /// No description provided for @pantrySuppliesDetailNoBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock batches recorded.'**
+  String get pantrySuppliesDetailNoBatches;
+
+  /// No description provided for @pantrySuppliesDeleteItemMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete item'**
+  String get pantrySuppliesDeleteItemMenu;
+
+  /// No description provided for @pantrySuppliesDeleteItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete supply item?'**
+  String get pantrySuppliesDeleteItemTitle;
+
+  /// No description provided for @pantrySuppliesDeleteItemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove the item and all its stock history. This cannot be undone.'**
+  String get pantrySuppliesDeleteItemDescription;
+
+  /// No description provided for @pantrySuppliesDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply item deleted'**
+  String get pantrySuppliesDeleteSuccess;
+
+  /// No description provided for @pantrySuppliesRestockSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock added'**
+  String get pantrySuppliesRestockSuccess;
+
+  /// No description provided for @pantrySuppliesRestockError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add stock. Please try again.'**
+  String get pantrySuppliesRestockError;
+
+  /// No description provided for @pantrySuppliesLowStockChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get pantrySuppliesLowStockChip;
+
+  /// No description provided for @pantrySuppliesCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New supply'**
+  String get pantrySuppliesCreateTitle;
+
+  /// No description provided for @pantrySuppliesNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pantrySuppliesNameLabel;
+
+  /// No description provided for @pantrySuppliesDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get pantrySuppliesDescriptionLabel;
+
+  /// No description provided for @pantrySuppliesCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get pantrySuppliesCategoryLabel;
+
+  /// No description provided for @pantrySuppliesLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get pantrySuppliesLocationLabel;
+
+  /// No description provided for @pantrySuppliesUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get pantrySuppliesUnitLabel;
+
+  /// No description provided for @pantrySuppliesLowStockThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock threshold'**
+  String get pantrySuppliesLowStockThresholdLabel;
+
+  /// No description provided for @pantrySuppliesNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get pantrySuppliesNotesLabel;
+
+  /// No description provided for @pantrySuppliesCreateBatchSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add initial stock (optional)'**
+  String get pantrySuppliesCreateBatchSection;
+
+  /// No description provided for @pantrySuppliesCreateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supply'**
+  String get pantrySuppliesCreateCta;
+
+  /// No description provided for @pantrySuppliesCreateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply item added'**
+  String get pantrySuppliesCreateSuccess;
+
+  /// No description provided for @pantrySuppliesCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save supply. Please try again.'**
+  String get pantrySuppliesCreateError;
+
+  /// No description provided for @pantrySuppliesNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get pantrySuppliesNameRequired;
+
+  /// No description provided for @pantrySuppliesTotalCategoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get pantrySuppliesTotalCategoryNone;
+
+  /// No description provided for @pantryCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supply categories'**
+  String get pantryCategoriesTitle;
+
+  /// No description provided for @pantryCategoriesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories…'**
+  String get pantryCategoriesLoading;
+
+  /// No description provided for @pantryCategoriesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories. Please try again.'**
+  String get pantryCategoriesError;
+
+  /// No description provided for @pantryCategoriesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get pantryCategoriesEmpty;
+
+  /// No description provided for @pantryCategoriesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a category to organise your supplies.'**
+  String get pantryCategoriesEmptyBody;
+
+  /// No description provided for @addSupplyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addSupplyCategory;
+
+  /// No description provided for @pantryCategoryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get pantryCategoryEdit;
+
+  /// No description provided for @pantryCategoryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category?'**
+  String get pantryCategoryDeleteTitle;
+
+  /// No description provided for @pantryCategoryDeleteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" will be removed. Items in this category will become uncategorised.'**
+  String pantryCategoryDeleteDescription(String name);
+
+  /// No description provided for @pantryCategoryDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Category deleted'**
+  String get pantryCategoryDeleteSuccess;
+
+  /// No description provided for @pantrySuppliesFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get pantrySuppliesFilterTitle;
+
+  /// No description provided for @pantrySuppliesFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get pantrySuppliesFilterCategory;
+
+  /// No description provided for @pantrySuppliesFilterLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get pantrySuppliesFilterLocation;
+
+  /// No description provided for @pantrySuppliesFilterSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get pantrySuppliesFilterSortBy;
+
+  /// No description provided for @pantrySuppliesFilterSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pantrySuppliesFilterSortName;
+
+  /// No description provided for @pantrySuppliesFilterSortQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pantrySuppliesFilterSortQuantity;
+
+  /// No description provided for @pantrySuppliesFilterSortLastRestocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last restocked'**
+  String get pantrySuppliesFilterSortLastRestocked;
+
+  /// No description provided for @pantrySuppliesFilterLowStockOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock only'**
+  String get pantrySuppliesFilterLowStockOnly;
+
+  /// No description provided for @pantrySuppliesFilterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get pantrySuppliesFilterReset;
+
+  /// No description provided for @pantrySuppliesFilterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get pantrySuppliesFilterApply;
+
+  /// No description provided for @pantryBatchFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add restock'**
+  String get pantryBatchFormAddTitle;
+
+  /// No description provided for @pantryBatchFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit stock batch'**
+  String get pantryBatchFormEditTitle;
+
+  /// No description provided for @pantryBatchQtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get pantryBatchQtyLabel;
+
+  /// No description provided for @pantryBatchNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get pantryBatchNotesLabel;
+
+  /// No description provided for @pantryBatchPurchaseDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date (optional)'**
+  String get pantryBatchPurchaseDateLabel;
+
+  /// No description provided for @pantryBatchPurchaseDateNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get pantryBatchPurchaseDateNotSet;
+
+  /// No description provided for @pantryBatchEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get pantryBatchEditAction;
+
+  /// No description provided for @pantryBatchDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get pantryBatchDeleteAction;
+
+  /// No description provided for @pantryBatchDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete batch?'**
+  String get pantryBatchDeleteTitle;
+
+  /// No description provided for @pantryBatchDeleteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This stock batch will be removed permanently.'**
+  String get pantryBatchDeleteDescription;
+
+  /// No description provided for @pantryBatchDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch deleted'**
+  String get pantryBatchDeleteSuccess;
+
+  /// No description provided for @pantryBatchQtyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity is required'**
+  String get pantryBatchQtyRequired;
+
+  /// No description provided for @pantryBatchQtyMustBePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than zero'**
+  String get pantryBatchQtyMustBePositive;
+
   /// No description provided for @shoppingListsTitle.
   ///
   /// In en, this message translates to:
