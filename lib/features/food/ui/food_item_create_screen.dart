@@ -304,7 +304,15 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
           SnackBar(content: Text(AppLocalizations.of(context)!.foodBarcodeFilled)),
         );
     } catch (_) {
-      // Lookup failed — barcode field already set, just continue
+      // Auto-fill failed — barcode is already set; show a non-blocking hint
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(
+            content: Text(AppLocalizations.of(context)!.foodBarcodeManualEntry),
+            duration: const Duration(seconds: 2),
+          ));
+      }
     }
   }
 
