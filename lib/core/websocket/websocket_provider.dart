@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/calendar/data/calendar_controller.dart';
+import '../../features/shopping/data/shopping_lists_controller.dart';
 import '../../features/dashboard/data/dashboard_controller.dart';
 import '../../features/items/data/items_controller.dart';
 import '../../features/locations/data/taxonomy_controller.dart';
@@ -66,7 +67,9 @@ final wsEventListenerProvider = Provider.autoDispose<void>((ref) {
         },
         foodMutated: (_) {},
         suppliesMutated: (_) {},
-        shoppingMutated: (_) {},
+        shoppingMutated: (_) {
+          ref.invalidate(shoppingListsControllerProvider);
+        },
         recipeMutated: (_) {},
       );
     });
