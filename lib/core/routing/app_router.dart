@@ -86,6 +86,8 @@ import '../../features/settings/ui/notification_log_screen.dart';
 import '../../features/settings/ui/shares_screen.dart';
 import '../../features/settings/ui/subscription_screen.dart';
 import '../../features/settings/ui/tools_screen.dart';
+import '../../features/payments/data/subscription_status_notifier.dart';
+import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -283,8 +285,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              // Deep-link routes: /pantry, /pantry/food, /pantry/food/:id,
+              // /pantry/supplies, /pantry/supplies/:id, /shopping, /shopping/:id,
+              // /shopping/stores, /shopping/stores/:id, /shopping/templates,
+              // /shopping/analytics, /recipes, /recipes/:id, /recipes/meal-plan
+              // All registered and verified Phase 61. No manifest changes needed
+              // (deep-link URI scheme configured in Phase 49).
               GoRoute(
                 path: AppRoutes.pantry,
+                redirect: (context, state) {
+                  final container = ProviderScope.containerOf(context, listen: false);
+                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
                 builder: (context, state) => const FoodDashboardScreen(),
                 routes: [
                   GoRoute(
@@ -335,6 +351,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.shopping,
+                redirect: (context, state) {
+                  final container = ProviderScope.containerOf(context, listen: false);
+                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
                 builder: (context, state) {
                   final showCreate = state.uri.queryParameters['showCreate'] == 'true';
                   return ShoppingListsScreen(showCreateSheet: showCreate);
@@ -377,6 +401,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.recipes,
+                redirect: (context, state) {
+                  final container = ProviderScope.containerOf(context, listen: false);
+                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
                 builder: (context, state) => const RecipesScreen(),
                 routes: [
                   GoRoute(path: 'new', builder: (c, s) => const RecipeCreateScreen()),
