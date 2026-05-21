@@ -484,7 +484,13 @@ Plans:
   1. Freezed models for supplies categories, items, batches, and queries are defined and generated
   2. `SuppliesRepository` implements all 12 API calls including restock
   3. Controllers for list, detail, and categories are wired with providers
-**Plans:** TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 59-01-PLAN.md — RecipesRepository (all 27 recipe API methods + provider)
+- [ ] 59-02-PLAN.md — MealPlanRepository (meal plans + entries CRUD + shopping list + nutrition)
+- [ ] 59-03-PLAN.md — RecipeListController + RecipeTagsController
+- [ ] 59-04-PLAN.md — RecipeDetailController + MealPlanCalendarController
+- [ ] 59-05-PLAN.md — WebSocket recipeMutated wiring + flutter analyze sweep
 **UI hint**: no
 
 ### Phase 54: Supplies UI Screens
@@ -578,7 +584,13 @@ Plans:
   1. `RecipesRepository` implements all 27 API calls (CRUD, import, scrape, ingredients, steps, photos, tags, links, favorite, add-to-list)
   2. `MealPlanRepository` implements CRUD endpoints
   3. Controllers for recipe list, detail, tags, and meal plan calendar are wired
-**Plans:** TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 59-01-PLAN.md — RecipesRepository (all 27 recipe API methods + provider)
+- [ ] 59-02-PLAN.md — MealPlanRepository (meal plans + entries CRUD + shopping list + nutrition)
+- [ ] 59-03-PLAN.md — RecipeListController + RecipeTagsController
+- [ ] 59-04-PLAN.md — RecipeDetailController + MealPlanCalendarController
+- [ ] 59-05-PLAN.md — WebSocket recipeMutated wiring + flutter analyze sweep
 **UI hint**: no
 
 ### Phase 60: Recipe UI Screens
