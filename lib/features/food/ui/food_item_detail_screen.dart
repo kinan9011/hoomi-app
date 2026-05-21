@@ -224,7 +224,9 @@ class FoodItemDetailScreen extends ConsumerWidget {
   }
 
   Widget _buildExpiryChip(DateTime expiryDate, HoomiColors colors) {
-    final daysUntilExpiry = expiryDate.difference(DateTime.now()).inDays;
+    final today = DateUtils.dateOnly(DateTime.now());
+    final expiry = DateUtils.dateOnly(expiryDate);
+    final daysUntilExpiry = expiry.difference(today).inDays;
     final (label, bg) = daysUntilExpiry < 0
         ? ('Expired', colors.danger)
         : daysUntilExpiry <= 7

@@ -27,7 +27,9 @@ class FoodExpiryAlertRow extends StatelessWidget {
         icon: Icons.schedule_outlined,
       );
     }
-    final days = expiryDate.difference(DateTime.now()).inDays;
+    final today = DateUtils.dateOnly(DateTime.now());
+    final expiry = DateUtils.dateOnly(expiryDate);
+    final days = expiry.difference(today).inDays;
     if (days < 0) {
       return (
         label: 'Expired',

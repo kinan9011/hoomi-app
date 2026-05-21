@@ -92,7 +92,9 @@ class FoodBatchRow extends StatelessWidget {
 
 Widget _expiryChip(DateTime? expiryDate, HoomiColors colors) {
   if (expiryDate == null) return const SizedBox.shrink();
-  final daysUntilExpiry = expiryDate.difference(DateTime.now()).inDays;
+  final today = DateUtils.dateOnly(DateTime.now());
+  final expiry = DateUtils.dateOnly(expiryDate);
+  final daysUntilExpiry = expiry.difference(today).inDays;
   final String label;
   final Color bg;
   if (daysUntilExpiry < 0) {
