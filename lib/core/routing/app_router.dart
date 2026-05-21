@@ -284,10 +284,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         builder: (c, s) => const FoodCategoriesScreen(),
                       ),
                       GoRoute(
-                        path: 'barcode-scan',
-                        builder: (c, s) => const FoodBarcodeScanScreen(),
-                      ),
-                      GoRoute(
                         path: ':id',
                         builder: (c, s) => FoodItemDetailScreen(itemId: s.pathParameters['id']!),
                         routes: [
@@ -534,6 +530,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.scan,
         builder: (context, state) => const ScannerScreen(),
+      ),
+      // Barcode scan for food — registered at root navigator so it covers
+      // the full screen without the bottom nav bar (mirrors AppRoutes.scan).
+      GoRoute(
+        path: AppRoutes.foodBarcodeScan,
+        builder: (c, s) => const FoodBarcodeScanScreen(),
       ),
       GoRoute(
         path: AppRoutes.appearance,
