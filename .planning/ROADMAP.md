@@ -94,7 +94,7 @@
 - [x] **Phase 52: Food UI Screens** — Food dashboard, items list, create, detail, categories + router wiring
 - [x] **Phase 53: Supplies Models + Data** — Supplies models, repository (12 endpoints), controllers (mirrors Food, simpler)
 - [x] **Phase 54: Supplies UI Screens** — Supplies list, detail, categories + shared batch widgets with Food
-- [ ] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events
+- [x] **Phase 55: Shopping Models** — Freezed models for stores, lists, items, analytics, SSE events
 - [ ] **Phase 56: Shopping Data + SSE** — ShoppingRepository (22 endpoints), analytics, first SSE integration in app
 - [ ] **Phase 57: Shopping UI Screens** — Lists, detail with real-time, trip mode, analytics, stores
 - [ ] **Phase 58: Recipe Models** — Freezed models for recipes, ingredients, steps, photos, tags, meal plans
