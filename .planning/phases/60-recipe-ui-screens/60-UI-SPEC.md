@@ -74,18 +74,13 @@ All roles map to TextTheme slots (do not use raw TextStyle literals where a slot
 | Role | TextTheme slot | Size | Weight | Line Height | Usage |
 |------|----------------|------|--------|-------------|-------|
 | Display | textTheme.displayLarge | 28sp | w700 | 1.20 | Screen titles (RecipesScreen AppBar, detail hero title) |
-| Heading | textTheme.headlineLarge | 20sp | w600 | 1.30 | Section headings (Ingredients, Steps, Gallery, Tags) |
+| Heading | textTheme.headlineLarge | 20sp | w700 | 1.30 | Section headings (Ingredients, Steps, Gallery, Tags) |
 | Title | textTheme.titleLarge | 16sp | w700 | 1.30 | Card title, sheet title, tab label |
-| Label | textTheme.titleMedium | 14sp | w600 | 1.43 | Metadata labels, filter chip labels, form field labels |
 | Body | textTheme.bodyLarge | 16sp+fontShift | w400 | 1.50 | Recipe descriptions, step text, ingredient notes |
-| Body small | textTheme.bodyMedium | 13sp+fontShift | w400 | 1.50 | Secondary metadata (prep time, servings, quantity) |
-| Muted | textTheme.bodySmall | 13sp+fontShift | w400 | 1.43 | Timestamps, placeholder text, secondary row detail |
-| Label strong | HoomiTypography.labelStrong | 13sp+fontShift | w700 | 1.40 | Readiness ratio text in badge (e.g. "3/4"), numeric values |
-| Muted small | HoomiTypography.mutedText | 11sp | w400 | 1.40 | URL import field hint, empty scrape state caption |
+| Label | textTheme.titleMedium | 14sp | w700 | 1.43 | Metadata labels, filter chip labels, form field labels, readiness ratio, secondary metadata, muted captions |
 
-Weights in use: w400 (regular) + w600 (semibold) + w700 (bold — display/labelStrong/badge only).
+Weights in use: w400 (regular) + w700 (bold).
 fontShift: density-aware, resolved via HoomiDensityTokens.fontShift from AppearanceNotifier.
-
 ---
 
 ## Color
@@ -243,9 +238,10 @@ availabilityStatus == "missing" → left border color = colors.danger
 | Meal plan day sheet title | dynamic — "Meals for May 21" format |
 | Delete recipe confirmation heading | "Delete Recipe" |
 | Delete recipe confirmation body | "This will permanently delete the recipe and all its data. This cannot be undone." |
-| Delete recipe confirm button | "Delete" |
+| Delete recipe confirm button | "Delete Recipe" |
 | Delete tag confirmation heading | "Delete Tag" |
-| Delete tag confirm button | "Delete" |
+| Delete tag confirmation body | "This tag will be removed from all recipes. This cannot be undone." |
+| Delete tag confirm button | "Delete Tag" |
 | Loading message (recipes) | "Loading recipes…" |
 | Retry button | "Retry" |
 
@@ -302,11 +298,11 @@ Each screen has defined loading/error/empty/populated states wired to core/widge
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: FLAG (3 non-blocking single-word CTAs: Preview/Retry/Assign)
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS (4 sizes / 2 weights)
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** APPROVED 2026-05-21
