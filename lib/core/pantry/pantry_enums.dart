@@ -117,6 +117,40 @@ enum RecipeReadinessStatus {
   }
 }
 
+/// Shopping item check state.
+enum ShoppingItemStatus {
+  pending,
+  checked,
+  skipped;
+
+  String toJson() => _camelToSnake(name);
+
+  static ShoppingItemStatus fromJson(String value) {
+    for (final status in ShoppingItemStatus.values) {
+      if (status.toJson() == value) return status;
+    }
+    throw ArgumentError('Unknown ShoppingItemStatus value: $value');
+  }
+}
+
+/// Real-time SSE event types for shopping list collaboration.
+enum ShoppingSSEEventType {
+  itemAdded,
+  itemUpdated,
+  itemToggled,
+  listCompleted,
+  memberJoined;
+
+  String toJson() => _camelToSnake(name);
+
+  static ShoppingSSEEventType fromJson(String value) {
+    for (final t in ShoppingSSEEventType.values) {
+      if (t.toJson() == value) return t;
+    }
+    throw ArgumentError('Unknown ShoppingSSEEventType value: $value');
+  }
+}
+
 /// Converts a camelCase identifier to snake_case.
 String _camelToSnake(String input) {
   final buffer = StringBuffer();
