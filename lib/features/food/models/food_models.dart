@@ -254,6 +254,7 @@ class FoodItemQuery with _$FoodItemQuery {
   const FoodItemQuery._();
 
   const factory FoodItemQuery({
+    String? q,
     String? categoryId,
     bool? expired,
     bool? expiringSoon,
@@ -268,6 +269,7 @@ class FoodItemQuery with _$FoodItemQuery {
 
   Map<String, dynamic> toQueryParameters() {
     final params = <String, dynamic>{};
+    if (q != null) params['q'] = q!;
     if (categoryId != null) params['categoryId'] = categoryId!;
     if (expired != null) params['expired'] = expired!;
     if (expiringSoon != null) params['expiringSoon'] = expiringSoon!;

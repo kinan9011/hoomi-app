@@ -123,7 +123,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
             ItemsQuery(search: query, pageSize: 10),
           );
       final foodFuture = ref.read(foodRepositoryProvider).fetchFoodItems(
-            const FoodItemQuery(limit: 5),
+            FoodItemQuery(q: query, limit: 5),
           );
       final recipesFuture = ref.read(recipesRepositoryProvider).fetchRecipes(
             RecipeQuery(q: query),

@@ -276,6 +276,7 @@ Map<String, dynamic> _$$FoodItemOutImplToJson(_$FoodItemOutImpl instance) =>
 
 _$FoodItemQueryImpl _$$FoodItemQueryImplFromJson(Map<String, dynamic> json) =>
     _$FoodItemQueryImpl(
+      q: json['q'] as String?,
       categoryId: json['categoryId'] as String?,
       expired: json['expired'] as bool?,
       expiringSoon: json['expiringSoon'] as bool?,
@@ -287,6 +288,7 @@ _$FoodItemQueryImpl _$$FoodItemQueryImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$FoodItemQueryImplToJson(_$FoodItemQueryImpl instance) =>
     <String, dynamic>{
+      'q': instance.q,
       'categoryId': instance.categoryId,
       'expired': instance.expired,
       'expiringSoon': instance.expiringSoon,
