@@ -432,7 +432,10 @@ Plans:
   1. `FoodItemOut` model has computed `quantity`/`expiryDate`/`price` fields matching batch-aggregated backend shape
   2. All `*Create`, `*Update`, `*Out`, `*Query` models for categories, items, batches, audit log, barcode, warnings, stats, price history are defined
   3. `build_runner` generates `.freezed.dart` and `.g.dart` without errors
-**Plans:** TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 50-01-PLAN.md — Define all Food domain Freezed models in food_models.dart
+- [ ] 50-02-PLAN.md — Run build_runner to generate .freezed.dart and .g.dart
 **UI hint**: no
 
 ### Phase 51: Food Repository + Controllers
