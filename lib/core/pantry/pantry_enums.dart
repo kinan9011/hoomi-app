@@ -103,7 +103,7 @@ enum RecipeReadinessStatus {
   String toJson() {
     switch (this) {
       case RecipeReadinessStatus.needsLinking:
-        return 'needs_linking';
+        return 'needs-linking';
       default:
         return _camelToSnake(name);
     }
