@@ -212,11 +212,6 @@ class FoodRepository {
       return await request();
     } on DioException catch (error) {
       printError(error, error.stackTrace, '[FoodRepository] request failed');
-      final mapped = error.error;
-      if (mapped is Exception) {
-        throw mapped;
-      }
-
       throw ApiErrorMapper.map(error);
     }
   }
