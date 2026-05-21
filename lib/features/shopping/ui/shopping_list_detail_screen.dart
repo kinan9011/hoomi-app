@@ -179,6 +179,14 @@ class ShoppingListDetailScreen extends ConsumerWidget {
                 : ShoppingItemStatus.checked,
           ),
           onDelete: () => controller.removeItem(item.id),
+          onEdit: () => showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) => ShoppingAddItemSheet(
+              listId: listId,
+              existingItem: item,
+            ),
+          ),
         );
       },
       separatorBuilder: (_, __) =>

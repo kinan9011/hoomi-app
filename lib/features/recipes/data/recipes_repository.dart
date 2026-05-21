@@ -196,6 +196,15 @@ class RecipesRepository {
     );
   }
 
+  Future<void> reorderSteps(String recipeId, List<String> stepIds) async {
+    await _guard(
+      () => _dio.put<void>(
+        PantryApiPaths.recipeStepsReorder(recipeId),
+        data: <String, dynamic>{'stepIds': stepIds},
+      ),
+    );
+  }
+
   Future<RecipeStepOut> uploadStepPhoto(
     String recipeId,
     String stepId,
@@ -384,7 +393,7 @@ class RecipesRepository {
 
   Future<RecipeOut> toggleFavorite(String id) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
+      () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.recipeFavorite(id),
         data: <String, dynamic>{},
       ),

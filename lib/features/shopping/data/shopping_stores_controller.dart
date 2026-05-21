@@ -170,7 +170,12 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingStoresController] _reload failed');
-      // Keep current status — only update the list if successful
+      if (state.status == ShoppingStoresStatus.loading) {
+        state = state.copyWith(
+          status: ShoppingStoresStatus.failure,
+          error: error,
+        );
+      }
     }
   }
 

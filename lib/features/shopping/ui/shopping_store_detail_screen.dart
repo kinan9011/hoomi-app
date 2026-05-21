@@ -512,7 +512,7 @@ class _ShoppingStoreEditSheetState
     super.initState();
     _nameController = TextEditingController(text: widget.store.name);
     _addressController = TextEditingController(text: widget.store.address);
-    _notesController = TextEditingController(text: widget.store.notes);
+    _notesController = TextEditingController(text: widget.store.description);
   }
 
   @override
@@ -530,7 +530,7 @@ class _ShoppingStoreEditSheetState
           StoreUpdate(
             name: _nameController.text.trim(),
             address: _addressController.text.trim(),
-            notes: _notesController.text.trim(),
+            description: _notesController.text.trim(),
           ),
         );
     if (!mounted) return;

@@ -320,6 +320,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         builder: (c, s) => FoodItemDetailScreen(itemId: s.pathParameters['id']!),
                         routes: [
                           GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id/batches')),
+                          GoRoute(
+                            path: 'edit',
+                            builder: (c, s) => FoodItemCreateScreen(itemId: s.pathParameters['id']!),
+                          ),
                         ],
                       ),
                     ],
@@ -748,6 +752,7 @@ abstract final class AppRoutes {
   // Pantry helper methods
   static String pantryFoodDetail(String id) => '/pantry/food/$id';
   static String pantryFoodBatches(String id) => '/pantry/food/$id/batches';
+  static String pantryFoodEdit(String id) => '/pantry/food/$id/edit';
   static String pantrySuppliesDetail(String id) => '/pantry/supplies/$id';
   static String pantrySuppliesBatches(String id) => '/pantry/supplies/$id/batches';
   static String shoppingListDetail(String id) => '/shopping/$id';

@@ -13,6 +13,11 @@ final _shoppingTemplatesProvider =
   return ref.read(shoppingRepositoryProvider).fetchTemplates();
 });
 
+final _shoppingStoresForPickerProvider =
+    FutureProvider.autoDispose<List<StoreOut>>((ref) {
+  return ref.read(shoppingRepositoryProvider).fetchStores();
+});
+
 class ShoppingCreateListSheet extends ConsumerStatefulWidget {
   const ShoppingCreateListSheet({super.key, this.fromTemplate});
 
@@ -26,14 +31,18 @@ class ShoppingCreateListSheet extends ConsumerStatefulWidget {
 class _ShoppingCreateListSheetState
     extends ConsumerState<ShoppingCreateListSheet> {
   late final TextEditingController _nameController;
+  late final TextEditingController _descriptionController;
   late final TextEditingController _budgetController;
   bool _fromTemplate = false;
   String? _selectedTemplateId;
+  String? _selectedStoreId;
+  String? _selectedDefaultCategory;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController();
+    _descriptionController = TextEditingController();
     _budgetController = TextEditingController();
     _fromTemplate = widget.fromTemplate != null;
     _selectedTemplateId = widget.fromTemplate?.id;
@@ -42,6 +51,7 @@ class _ShoppingCreateListSheetState
   @override
   void dispose() {
     _nameController.dispose();
+    _descriptionController.dispose();
     _budgetController.dispose();
     super.dispose();
   }
@@ -56,10 +66,14 @@ class _ShoppingCreateListSheetState
     }
     final budgetText = _budgetController.text.trim();
     final budget = budgetText.isEmpty ? null : num.tryParse(budgetText);
+    final description = _descriptionController.text.trim();
     ref.read(shoppingListsControllerProvider.notifier).createList(
           ShoppingListCreate(
             name: name,
+            description: description.isEmpty ? null : description,
             budget: budget,
+            storeId: _selectedStoreId,
+            defaultCategory: _selectedDefaultCategory,
             templateId: _fromTemplate ? _selectedTemplateId : null,
           ),
         );
@@ -89,6 +103,7 @@ class _ShoppingCreateListSheetState
     });
 
     final templates = ref.watch(_shoppingTemplatesProvider);
+    final stores = ref.watch(_shoppingStoresForPickerProvider);
 
     return SafeArea(
       child: Padding(
@@ -126,6 +141,29 @@ class _ShoppingCreateListSheetState
             ),
             const SizedBox(height: HoomiSpacing.md),
             TextField(
+              controller: _descriptionController,
+              decoration: const InputDecoration(
+                labelText: 'Description (optional)',
+                hintText: 'e.g. For the BBQ party',
+              ),
+              maxLines: 2,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            DropdownButtonFormField<String?>(
+              value: _selectedDefaultCategory,
+              decoration: const InputDecoration(
+                labelText: 'Default item category (optional)',
+              ),
+              items: const [
+                DropdownMenuItem(value: null, child: Text('Mixed')),
+                DropdownMenuItem(value: 'food', child: Text('Food')),
+                DropdownMenuItem(value: 'supplies', child: Text('Supplies')),
+              ],
+              onChanged: (v) =>
+                  setState(() => _selectedDefaultCategory = v),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            TextField(
               controller: _budgetController,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
@@ -134,6 +172,32 @@ class _ShoppingCreateListSheetState
               decoration: const InputDecoration(
                 labelText: 'Budget (optional)',
               ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            stores.when(
+              data: (list) => list.isEmpty
+                  ? const SizedBox.shrink()
+                  : DropdownButtonFormField<String?>(
+                      initialValue: _selectedStoreId,
+                      decoration: const InputDecoration(
+                        labelText: 'Store (optional)',
+                      ),
+                      items: [
+                        const DropdownMenuItem(
+                          value: null,
+                          child: Text('No store'),
+                        ),
+                        ...list.map(
+                          (s) => DropdownMenuItem(
+                            value: s.id,
+                            child: Text(s.name),
+                          ),
+                        ),
+                      ],
+                      onChanged: (v) => setState(() => _selectedStoreId = v),
+                    ),
+              loading: () => const LinearProgressIndicator(),
+              error: (e, s) => const SizedBox.shrink(),
             ),
             const SizedBox(height: HoomiSpacing.md),
             SwitchListTile(
@@ -158,10 +222,8 @@ class _ShoppingCreateListSheetState
                       .toList(),
                   onChanged: (v) => setState(() => _selectedTemplateId = v),
                 ),
-                loading: () =>
-                    const LinearProgressIndicator(),
-                error: (_, __) =>
-                    const Text('Could not load templates.'),
+                loading: () => const LinearProgressIndicator(),
+                error: (e, s) => const Text('Could not load templates.'),
               ),
             const SizedBox(height: HoomiSpacing.lg),
             Row(

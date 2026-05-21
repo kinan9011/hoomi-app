@@ -23,8 +23,11 @@ class ShoppingListCard extends ConsumerWidget {
     final colors = theme.extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
 
+    final itemCount = list.itemCount > 0 ? list.itemCount : list.items.length;
+    final checkedCount = list.itemCount > 0 ? list.checkedCount : list.items.where((i) => i.status == ShoppingItemStatus.checked).length;
+
     return Semantics(
-      label: '${list.name}, ${list.status.name}, ${list.items.length} items',
+      label: '${list.name}, ${list.status.name}, $itemCount items',
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
@@ -48,18 +51,65 @@ class ShoppingListCard extends ConsumerWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+                      if (list.description != null &&
+                          list.description!.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          list.description!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.inkMuted,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: HoomiSpacing.xs),
                       Row(
                         children: [
                           _StatusChip(status: list.status, colors: colors),
                           const SizedBox(width: HoomiSpacing.xs),
                           Text(
-                            '${list.items.length} items',
+                            '$checkedCount/$itemCount items',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colors.inkMuted,
                             ),
                           ),
-                          if (list.storeId != null) ...[
+                          if (itemCount > 0) ...[
+                            const SizedBox(width: HoomiSpacing.xs),
+                            SizedBox(
+                              width: 36,
+                              child: LinearProgressIndicator(
+                                value: itemCount > 0
+                                    ? checkedCount / itemCount
+                                    : 0,
+                                minHeight: 4,
+                                backgroundColor:
+                                    colors.surfaceAlt,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    colors.success),
+                              ),
+                            ),
+                          ],
+                          if (list.store != null) ...[
+                            const SizedBox(width: HoomiSpacing.xs),
+                            Icon(
+                              Icons.store_outlined,
+                              size: 14,
+                              color: colors.inkMuted,
+                            ),
+                            const SizedBox(width: 2),
+                            Flexible(
+                              child: Text(
+                                list.store!.name,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colors.inkMuted,
+                                  fontSize: 12,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ] else if (list.storeId != null) ...[
                             const SizedBox(width: HoomiSpacing.xs),
                             Icon(
                               Icons.store_outlined,

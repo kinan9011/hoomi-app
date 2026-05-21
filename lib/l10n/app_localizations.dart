@@ -8462,14 +8462,34 @@ abstract class AppLocalizations {
   /// **'Enter manually'**
   String get foodBarcodeManualEntry;
 
+  /// Section header for pantry snapshot on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Snapshot'**
   String get pantrySnapshotTitle;
 
+  /// Title for food expiry widget
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soon'**
   String get pantryExpiryWidgetTitle;
 
+  /// Empty state for pantry expiry widget
+  ///
+  /// In en, this message translates to:
+  /// **'No items expiring soon'**
   String get pantryExpiryEmpty;
 
+  /// Title for active shopping list widget
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List'**
   String get activeShoppingListTitle;
 
+  /// Empty state for active shopping list widget
+  ///
+  /// In en, this message translates to:
+  /// **'No active shopping list'**
   String get activeShoppingListEmpty;
 }
 

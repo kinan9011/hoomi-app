@@ -15,7 +15,11 @@ import 'widgets/food_barcode_field.dart';
 import 'widgets/food_category_picker_sheet.dart';
 
 class FoodItemCreateScreen extends ConsumerStatefulWidget {
-  const FoodItemCreateScreen({super.key});
+  const FoodItemCreateScreen({super.key, this.itemId});
+
+  final String? itemId;
+
+  bool get isEditMode => itemId != null;
 
   @override
   ConsumerState<FoodItemCreateScreen> createState() =>
@@ -58,6 +62,24 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     _batchLotCtrl = TextEditingController();
     _batchManufacturerCtrl = TextEditingController();
     _batchNotesCtrl = TextEditingController();
+
+    if (widget.isEditMode) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final detail =
+            ref.read(foodDetailControllerProvider(widget.itemId!)).detail;
+        if (detail != null && mounted) {
+          setState(() {
+            _nameCtrl.text = detail.name;
+            _descCtrl.text = detail.description;
+            _barcodeCtrl.text = detail.barcode;
+            _notesCtrl.text = detail.notes;
+            _selectedUnit = detail.unit;
+            _selectedCategoryId = detail.category?.id;
+            _lowStockThreshold = detail.lowStockThreshold;
+          });
+        }
+      });
+    }
   }
 
   @override
@@ -92,7 +114,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.foodCreateTitle),
+        title: Text(widget.isEditMode ? 'Edit Item' : l10n.foodCreateTitle),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => context.pop(),
@@ -150,7 +172,8 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
               ),
               const SizedBox(height: HoomiSpacing.md),
               TextFormField(
-                initialValue: '0',
+                key: ValueKey(_lowStockThreshold),
+                initialValue: '$_lowStockThreshold',
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   labelText: l10n.foodLowStockThresholdLabel,
@@ -164,14 +187,16 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 decoration: InputDecoration(labelText: l10n.foodNotesLabel),
                 maxLines: 3,
               ),
-              const SizedBox(height: HoomiSpacing.lg),
-              ExpansionTile(
-                title: Text(l10n.foodCreateBatchSection),
-                initiallyExpanded: _batchExpanded,
-                onExpansionChanged: (v) =>
-                    setState(() => _batchExpanded = v),
-                children: [_buildBatchFields(context, l10n)],
-              ),
+              if (!widget.isEditMode) ...[
+                const SizedBox(height: HoomiSpacing.lg),
+                ExpansionTile(
+                  title: Text(l10n.foodCreateBatchSection),
+                  initiallyExpanded: _batchExpanded,
+                  onExpansionChanged: (v) =>
+                      setState(() => _batchExpanded = v),
+                  children: [_buildBatchFields(context, l10n)],
+                ),
+              ],
               const SizedBox(height: HoomiSpacing.xl2),
             ],
           ),
@@ -181,25 +206,7 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
         padding: const EdgeInsets.all(HoomiSpacing.md),
         child: SizedBox(
           height: 64,
-          child: Consumer(
-            builder: (context, ref, _) {
-              final isSubmitting = ref.watch(
-                foodControllerProvider.select(
-                  (s) => s.createStatus == FoodMutationStatus.submitting,
-                ),
-              );
-              return FilledButton(
-                onPressed: isSubmitting ? null : _doSubmit,
-                child: isSubmitting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.foodCreateCta),
-              );
-            },
-          ),
+          child: _buildSubmitButton(l10n),
         ),
       ),
     );
@@ -332,10 +339,84 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
     );
   }
 
+  Widget _buildSubmitButton(AppLocalizations l10n) {
+    if (widget.isEditMode) {
+      return StatefulBuilder(
+        builder: (context, setInner) {
+          return FilledButton(
+            onPressed: _isEditSubmitting ? null : _doSubmit,
+            child: _isEditSubmitting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Save Changes'),
+          );
+        },
+      );
+    }
+    return Consumer(
+      builder: (context, ref, _) {
+        final isSubmitting = ref.watch(
+          foodControllerProvider.select(
+            (s) => s.createStatus == FoodMutationStatus.submitting,
+          ),
+        );
+        return FilledButton(
+          onPressed: isSubmitting ? null : _doSubmit,
+          child: isSubmitting
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l10n.foodCreateCta),
+        );
+      },
+    );
+  }
+
+  bool _isEditSubmitting = false;
+
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
 
     final l10n = AppLocalizations.of(context)!;
+
+    if (widget.isEditMode) {
+      setState(() => _isEditSubmitting = true);
+      try {
+        final update = FoodItemUpdate(
+          name: _nameCtrl.text.trim(),
+          description: _descCtrl.text.trim(),
+          categoryId: _selectedCategoryId,
+          locationId: null,
+          unit: _selectedUnit,
+          lowStockThreshold: _lowStockThreshold,
+          barcode: _barcodeCtrl.text.trim(),
+          notes: _notesCtrl.text.trim(),
+          icon: '',
+          imageURL: '',
+        );
+        await ref
+            .read(foodRepositoryProvider)
+            .updateFoodItem(widget.itemId!, update);
+        if (!mounted) return;
+        ref.invalidate(foodDetailControllerProvider(widget.itemId!));
+        context.pop();
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(const SnackBar(content: Text('Item updated')));
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _isEditSubmitting = false);
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(l10n.foodCreateError)));
+      }
+      return;
+    }
 
     // GAP-03: ALWAYS construct firstBatch — never null — use safe defaults when skipped
     final firstBatch =

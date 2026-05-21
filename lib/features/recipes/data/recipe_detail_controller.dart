@@ -266,6 +266,9 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
   Future<void> deleteStep(String stepId) =>
       _runStepMutation(() => _repository.deleteStep(state.recipeId, stepId));
 
+  Future<void> reorderSteps(List<String> stepIds) =>
+      _runStepMutation(() => _repository.reorderSteps(state.recipeId, stepIds));
+
   Future<void> uploadStepPhoto(String stepId, FormData formData) =>
       _runStepMutation(
         () => _repository.uploadStepPhoto(state.recipeId, stepId, formData),

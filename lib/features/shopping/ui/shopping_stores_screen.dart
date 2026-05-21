@@ -108,7 +108,7 @@ class _ShoppingStoreCreateSheetState
       StoreCreate(
         name: _nameController.text.trim(),
         address: _addressController.text.trim(),
-        notes: _notesController.text.trim(),
+        description: _notesController.text.trim(),
       ),
     );
     if (!mounted) return;

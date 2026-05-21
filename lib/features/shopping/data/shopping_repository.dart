@@ -22,12 +22,21 @@ class ShoppingRepository {
     ShoppingListQuery query,
   ) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<List<dynamic>>(
         PantryApiPaths.shoppingLists,
         queryParameters: query.toQueryParameters(),
       ),
     );
-    return ShoppingListPaginatedResult.fromJson(response.data ?? const {});
+    final items = (response.data ?? const <dynamic>[])
+        .whereType<Map<String, dynamic>>()
+        .map(ShoppingListOut.fromJson)
+        .toList();
+    return ShoppingListPaginatedResult(
+      items: items,
+      total: items.length,
+      page: 1,
+      pageSize: items.length,
+    );
   }
 
   Future<ShoppingListOut> fetchList(String id) async {
@@ -52,7 +61,7 @@ class ShoppingRepository {
     ShoppingListUpdate request,
   ) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingList(id),
         data: request.toJson(),
       ),
@@ -66,7 +75,7 @@ class ShoppingRepository {
 
   Future<ShoppingListOut> completeList(String id) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
+      () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListComplete(id),
       ),
     );
@@ -114,7 +123,7 @@ class ShoppingRepository {
     ShoppingItemUpdate request,
   ) async {
     final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
+      () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItem(listId, itemId),
         data: request.toJson(),
       ),
@@ -128,6 +137,15 @@ class ShoppingRepository {
         PantryApiPaths.shoppingListItem(listId, itemId),
       ),
     );
+  }
+
+  Future<ShoppingItemOut> toggleItem(String listId, String itemId) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        PantryApiPaths.shoppingListItemToggle(listId, itemId),
+      ),
+    );
+    return ShoppingItemOut.fromJson(response.data ?? const {});
   }
 
   Future<ShoppingItemOut> uploadItemPhoto(

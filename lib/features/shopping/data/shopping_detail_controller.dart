@@ -217,11 +217,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.updateItem(
-        state.listId,
-        itemId,
-        ShoppingItemUpdate(status: newStatus),
-      );
+      await _repository.toggleItem(state.listId, itemId);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -358,9 +354,10 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
       case ShoppingSSEEventType.itemUpdated:
       case ShoppingSSEEventType.itemToggled:
       case ShoppingSSEEventType.listCompleted:
+      case ShoppingSSEEventType.listUpdated:
         _loadDetail(refreshing: true);
       case ShoppingSSEEventType.memberJoined:
-        // Connection confirmed; no data re-fetch needed.
+      case ShoppingSSEEventType.connectionCount:
         break;
     }
   }
@@ -369,12 +366,17 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
 
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchList(state.listId);
+      final results = await Future.wait([
+        _repository.fetchList(state.listId),
+        _repository.fetchItems(state.listId),
+      ]);
       if (!mounted) return;
+      final detail = results[0] as ShoppingListOut;
+      final items = results[1] as List<ShoppingItemOut>;
       state = state.copyWith(
         status: ShoppingDetailStatus.loaded,
         list: detail,
-        items: detail.items,
+        items: items,
         isRefreshing: false,
         clearError: true,
       );

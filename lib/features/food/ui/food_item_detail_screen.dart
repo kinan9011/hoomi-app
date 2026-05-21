@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/confirm_delete_sheet.dart';
@@ -97,6 +98,14 @@ class FoodItemDetailScreen extends ConsumerWidget {
           PopupMenuButton<String>(
             itemBuilder: (_) => [
               PopupMenuItem(
+                value: 'edit',
+                child: const ListTile(
+                  leading: Icon(Icons.edit_outlined),
+                  title: Text('Edit Item'),
+                  dense: true,
+                ),
+              ),
+              PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
                   leading: Icon(Icons.delete_outline, color: colors.danger),
@@ -109,6 +118,7 @@ class FoodItemDetailScreen extends ConsumerWidget {
               ),
             ],
             onSelected: (v) {
+              if (v == 'edit') context.push(AppRoutes.pantryFoodEdit(itemId));
               if (v == 'delete') _showDeleteSheet(context, ref, l10n, colors);
             },
           ),

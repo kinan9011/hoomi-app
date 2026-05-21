@@ -11,17 +11,26 @@ class ShoppingItemRow extends StatelessWidget {
     required this.item,
     required this.onToggle,
     required this.onDelete,
+    this.onEdit,
   });
 
   final ShoppingItemOut item;
   final VoidCallback onToggle;
   final VoidCallback onDelete;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
     final isChecked = item.status == ShoppingItemStatus.checked;
+
+    final subtitleParts = ['${item.quantity} ${item.unit.name}'];
+    if (item.estimatedPrice != null && !isChecked) {
+      subtitleParts.add('Est. ${item.estimatedPrice}');
+    } else if (item.actualPrice != null && isChecked) {
+      subtitleParts.add('Paid ${item.actualPrice}');
+    }
 
     return Semantics(
       label: '${item.name}, ${isChecked ? 'checked' : 'unchecked'}',
@@ -33,50 +42,126 @@ class ShoppingItemRow extends StatelessWidget {
         ),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
-          child: Row(
-            children: [
-              Checkbox(
-                value: isChecked,
-                activeColor: colors.success,
-                onChanged: (_) => onToggle(),
-              ),
-              const SizedBox(width: HoomiSpacing.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      item.name,
-                      style: textTheme.titleLarge?.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        decoration:
-                            isChecked ? TextDecoration.lineThrough : null,
-                        color: isChecked ? colors.inkMuted : colors.ink,
-                      ),
-                    ),
-                    Text(
-                      '${item.quantity} ${item.unit.name}',
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkSoft,
-                      ),
-                    ),
-                  ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Checkbox(
+                  value: isChecked,
+                  activeColor: colors.success,
+                  onChanged: (_) => onToggle(),
                 ),
-              ),
-              if (item.linkedFoodItemId != null ||
-                  item.linkedSupplyItemId != null)
-                Icon(Icons.link_outlined, size: 16, color: colors.info),
-              IconButton(
-                icon: const Icon(Icons.delete_outline),
-                tooltip: 'Remove item',
-                onPressed: onDelete,
-                iconSize: 20,
-              ),
-            ],
+                const SizedBox(width: HoomiSpacing.xs),
+                Expanded(
+                  child: InkWell(
+                    onTap: onEdit,
+                    borderRadius:
+                        BorderRadius.circular(HoomiSpacing.radiusMd),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: HoomiSpacing.xs,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            item.name,
+                            style: textTheme.titleLarge?.copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              decoration:
+                                  isChecked ? TextDecoration.lineThrough : null,
+                              color: isChecked ? colors.inkMuted : colors.ink,
+                            ),
+                          ),
+                          Text(
+                            subtitleParts.join(' · '),
+                            style: textTheme.bodySmall?.copyWith(
+                              fontSize: 13,
+                              color: colors.inkSoft,
+                            ),
+                          ),
+                          if (item.stores.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Wrap(
+                              spacing: 4,
+                              runSpacing: 4,
+                              children: item.stores
+                                  .map(
+                                    (store) => Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: colors.surfaceAlt,
+                                        borderRadius: BorderRadius.circular(
+                                            HoomiSpacing.radiusXs),
+                                      ),
+                                      child: Text(
+                                        store.name,
+                                        style: textTheme.bodySmall?.copyWith(
+                                          fontSize: 10,
+                                          color: colors.inkMuted,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                if (item.category != null && item.category!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: item.category == 'food'
+                            ? colors.success.withValues(alpha: 0.12)
+                            : colors.info.withValues(alpha: 0.12),
+                        borderRadius:
+                            BorderRadius.circular(HoomiSpacing.radiusXs),
+                      ),
+                      child: Text(
+                        item.category!,
+                        style: textTheme.bodySmall?.copyWith(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: item.category == 'food'
+                              ? colors.success
+                              : colors.info,
+                        ),
+                      ),
+                    ),
+                  ),
+                if (item.notes != null && item.notes!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Tooltip(
+                      message: item.notes!,
+                      child: Icon(Icons.notes_outlined,
+                          size: 16, color: colors.inkMuted),
+                    ),
+                  ),
+                if (item.linkedFoodItemId != null ||
+                    item.linkedSupplyItemId != null)
+                  Icon(Icons.link_outlined, size: 16, color: colors.info),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: 'Remove item',
+                  onPressed: onDelete,
+                  iconSize: 20,
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -46,6 +46,22 @@ class RecipeDetailScreen extends ConsumerWidget {
       },
     );
 
+    ref.listen(
+      recipeDetailControllerProvider(recipeId).select((s) => s.favoriteStatus),
+      (prev, next) {
+        if (next == RecipeMutationStatus.failure) {
+          controller.clearFavoriteFeedback();
+          if (context.mounted) {
+            ScaffoldMessenger.of(context)
+              ..clearSnackBars()
+              ..showSnackBar(
+                const SnackBar(content: Text('Could not update favorite')),
+              );
+          }
+        }
+      },
+    );
+
     if (state.status == RecipeDetailStatus.loading) {
       return Scaffold(
         appBar: AppBar(),
@@ -145,9 +161,9 @@ class RecipeDetailScreen extends ConsumerWidget {
           _coverHeader(recipe, colors, textTheme),
           _addToListButton(context, recipeId, colors),
           const SizedBox(height: HoomiSpacing.lg),
-          _ingredientsSection(recipe, colors, textTheme),
+          _ingredientsSection(context, recipe, colors, textTheme, controller),
           const SizedBox(height: HoomiSpacing.xl),
-          _stepsSection(recipe, textTheme),
+          _stepsSection(context, recipe, textTheme, controller),
           const SizedBox(height: HoomiSpacing.xl),
           if (recipe.photos.isNotEmpty) ...[
             _gallerySection(recipe, textTheme),
@@ -239,36 +255,289 @@ class RecipeDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _ingredientsSection(RecipeOut recipe, HoomiColors colors, TextTheme textTheme) {
+  Widget _ingredientsSection(
+    BuildContext context,
+    RecipeOut recipe,
+    HoomiColors colors,
+    TextTheme textTheme,
+    RecipeDetailController controller,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(label: 'Ingredients'),
+        SectionHeader(
+          label: 'Ingredients',
+          actionLabel: 'Add',
+          onAction: () => _showAddIngredientDialog(context, controller),
+        ),
         ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: recipe.ingredients.length,
           separatorBuilder: (ctx, idx) =>
               Divider(color: colors.hairlineSoft, height: 1),
-          itemBuilder: (_, i) =>
-              RecipeIngredientRow(ingredient: recipe.ingredients[i]),
+          itemBuilder: (_, i) {
+            final ing = recipe.ingredients[i];
+            return Row(
+              children: [
+                Expanded(child: RecipeIngredientRow(ingredient: ing)),
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  onPressed: () => _showEditIngredientDialog(context, controller, ing),
+                ),
+                IconButton(
+                  icon: Icon(Icons.delete_outline, color: colors.danger, size: 20),
+                  onPressed: () => controller.deleteIngredient(ing.id),
+                ),
+              ],
+            );
+          },
         ),
       ],
     );
   }
 
-  Widget _stepsSection(RecipeOut recipe, TextTheme textTheme) {
+  Widget _stepsSection(
+    BuildContext context,
+    RecipeOut recipe,
+    TextTheme textTheme,
+    RecipeDetailController controller,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(label: 'Steps'),
-        ListView.builder(
+        SectionHeader(
+          label: 'Steps',
+          actionLabel: 'Add',
+          onAction: () => _showAddStepDialog(context, controller),
+        ),
+        ReorderableListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: recipe.steps.length,
-          itemBuilder: (_, i) => RecipeStepRow(step: recipe.steps[i]),
+          onReorder: (oldIndex, newIndex) {
+            if (newIndex > oldIndex) newIndex--;
+            final ids = recipe.steps.map((s) => s.id).toList();
+            final id = ids.removeAt(oldIndex);
+            ids.insert(newIndex, id);
+            controller.reorderSteps(ids);
+          },
+          itemBuilder: (_, i) {
+            final step = recipe.steps[i];
+            return Row(
+              key: ValueKey(step.id),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: RecipeStepRow(step: step)),
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 20),
+                  onPressed: () => _showEditStepDialog(context, controller, step),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, size: 20),
+                  onPressed: () => controller.deleteStep(step.id),
+                ),
+              ],
+            );
+          },
         ),
       ],
+    );
+  }
+
+  void _showAddIngredientDialog(
+    BuildContext context,
+    RecipeDetailController controller,
+  ) {
+    final nameCtrl = TextEditingController();
+    final qtyCtrl = TextEditingController(text: '1');
+    final unitCtrl = TextEditingController();
+    var optional = false;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: const Text('Add Ingredient'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Name *')),
+              const SizedBox(height: 8),
+              TextField(controller: qtyCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Quantity')),
+              const SizedBox(height: 8),
+              TextField(controller: unitCtrl, decoration: const InputDecoration(labelText: 'Unit (e.g. g, ml, cup)')),
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                value: optional,
+                onChanged: (v) => setState(() => optional = v ?? false),
+                title: const Text('Optional'),
+                contentPadding: EdgeInsets.zero,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                final name = nameCtrl.text.trim();
+                if (name.isEmpty) return;
+                controller.addIngredient(RecipeIngredientCreate(
+                  name: name,
+                  quantity: num.tryParse(qtyCtrl.text) ?? 1,
+                  unit: unitCtrl.text.trim(),
+                  optional: optional,
+                ));
+                Navigator.pop(ctx);
+              },
+              child: const Text('Add'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showAddStepDialog(
+    BuildContext context,
+    RecipeDetailController controller,
+  ) {
+    final titleCtrl = TextEditingController();
+    final bodyCtrl = TextEditingController();
+    final durationCtrl = TextEditingController();
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Add Step'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title (optional)')),
+            const SizedBox(height: 8),
+            TextField(controller: bodyCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Instructions *')),
+            const SizedBox(height: 8),
+            TextField(controller: durationCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Duration (min)')),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () {
+              final body = bodyCtrl.text.trim();
+              if (body.isEmpty) return;
+              controller.createStep(RecipeStepCreate(
+                title: titleCtrl.text.trim().isEmpty ? null : titleCtrl.text.trim(),
+                body: body,
+                durationMinutes: int.tryParse(durationCtrl.text),
+              ));
+              Navigator.pop(ctx);
+            },
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showEditIngredientDialog(
+    BuildContext context,
+    RecipeDetailController controller,
+    RecipeIngredientOut ing,
+  ) {
+    final nameCtrl = TextEditingController(text: ing.name);
+    final qtyCtrl = TextEditingController(text: ing.quantity.toString());
+    final unitCtrl = TextEditingController(text: ing.unit);
+    var optional = ing.optional;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: const Text('Edit Ingredient'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Name *')),
+              const SizedBox(height: 8),
+              TextField(controller: qtyCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Quantity')),
+              const SizedBox(height: 8),
+              TextField(controller: unitCtrl, decoration: const InputDecoration(labelText: 'Unit (e.g. g, ml, cup)')),
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                value: optional,
+                onChanged: (v) => setState(() => optional = v ?? false),
+                title: const Text('Optional'),
+                contentPadding: EdgeInsets.zero,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                final name = nameCtrl.text.trim();
+                if (name.isEmpty) return;
+                controller.updateIngredient(
+                  ing.id,
+                  RecipeIngredientUpdate(
+                    name: name,
+                    quantity: num.tryParse(qtyCtrl.text) ?? ing.quantity,
+                    unit: unitCtrl.text.trim(),
+                    optional: optional,
+                  ),
+                );
+                Navigator.pop(ctx);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showEditStepDialog(
+    BuildContext context,
+    RecipeDetailController controller,
+    RecipeStepOut step,
+  ) {
+    final titleCtrl = TextEditingController(text: step.title);
+    final bodyCtrl = TextEditingController(text: step.body);
+    final durationCtrl = TextEditingController(
+      text: step.durationMinutes > 0 ? step.durationMinutes.toString() : '',
+    );
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Edit Step'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title (optional)')),
+            const SizedBox(height: 8),
+            TextField(controller: bodyCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Instructions *')),
+            const SizedBox(height: 8),
+            TextField(controller: durationCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Duration (min)')),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () {
+              final body = bodyCtrl.text.trim();
+              if (body.isEmpty) return;
+              controller.updateStep(
+                step.id,
+                RecipeStepUpdate(
+                  title: titleCtrl.text.trim().isEmpty ? null : titleCtrl.text.trim(),
+                  body: body,
+                  durationMinutes: int.tryParse(durationCtrl.text),
+                ),
+              );
+              Navigator.pop(ctx);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
     );
   }
 

@@ -93,6 +93,10 @@ abstract final class PantryApiPaths {
   static String shoppingListItem(String listId, String itemId) =>
       '/api/v1/shopping/lists/$listId/items/$itemId';
 
+  /// Toggle checked status of a shopping list item.
+  static String shoppingListItemToggle(String listId, String itemId) =>
+      '/api/v1/shopping/lists/$listId/items/$itemId/toggle';
+
   /// Mark a shopping list as complete.
   static String shoppingListComplete(String id) => '/api/v1/shopping/lists/$id/complete';
 
@@ -161,6 +165,9 @@ abstract final class PantryApiPaths {
   /// GET / PATCH / DELETE a specific step.
   static String recipeStep(String recipeId, String stepId) =>
       '/api/v1/recipes/$recipeId/steps/$stepId';
+
+  /// Reorder steps for a recipe (PUT).
+  static String recipeStepsReorder(String id) => '/api/v1/recipes/$id/steps/reorder';
 
   /// Upload / replace a photo for a recipe step.
   static String recipeStepPhoto(String recipeId, String stepId) =>

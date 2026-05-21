@@ -6,6 +6,36 @@ import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 part 'shopping_models.freezed.dart';
 part 'shopping_models.g.dart';
 
+// ─── Inventory Link Summaries ─────────────────────────────────────────────────
+
+@freezed
+class ShoppingFoodItemSummary with _$ShoppingFoodItemSummary {
+  const factory ShoppingFoodItemSummary({
+    required String id,
+    required String name,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    required String unit,
+    String? categoryId,
+  }) = _ShoppingFoodItemSummary;
+
+  factory ShoppingFoodItemSummary.fromJson(Map<String, dynamic> json) =>
+      _$ShoppingFoodItemSummaryFromJson(json);
+}
+
+@freezed
+class ShoppingSuppliesItemSummary with _$ShoppingSuppliesItemSummary {
+  const factory ShoppingSuppliesItemSummary({
+    required String id,
+    required String name,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
+    required String unit,
+    String? categoryId,
+  }) = _ShoppingSuppliesItemSummary;
+
+  factory ShoppingSuppliesItemSummary.fromJson(Map<String, dynamic> json) =>
+      _$ShoppingSuppliesItemSummaryFromJson(json);
+}
+
 // ─── Store + Aisle Models ─────────────────────────────────────────────────────
 
 @freezed
@@ -13,7 +43,7 @@ class StoreCreate with _$StoreCreate {
   const factory StoreCreate({
     required String name,
     required String address,
-    required String notes,
+    String? description,
   }) = _StoreCreate;
 
   factory StoreCreate.fromJson(Map<String, dynamic> json) =>
@@ -25,7 +55,7 @@ class StoreUpdate with _$StoreUpdate {
   const factory StoreUpdate({
     required String name,
     required String address,
-    required String notes,
+    String? description,
   }) = _StoreUpdate;
 
   factory StoreUpdate.fromJson(Map<String, dynamic> json) =>
@@ -38,7 +68,7 @@ class StoreOut with _$StoreOut {
     required String id,
     required String name,
     required String address,
-    required String notes,
+    String? description,
     int? aisleCount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -136,6 +166,7 @@ class ShoppingListCreate with _$ShoppingListCreate {
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? budget,
     String? templateId,
+    String? defaultCategory,
   }) = _ShoppingListCreate;
 
   factory ShoppingListCreate.fromJson(Map<String, dynamic> json) =>
@@ -180,6 +211,14 @@ class ShoppingListOut with _$ShoppingListOut {
     String? storeId,
     StoreOut? store,
     @Default(<ShoppingItemOut>[]) List<ShoppingItemOut> items,
+    @Default(0) int itemCount,
+    @Default(0) int checkedCount,
+    String? defaultCategory,
+    @Default(false) bool isTemplate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? estimatedTotal,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? actualTotal,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -256,6 +295,10 @@ class ShoppingItemCreate with _$ShoppingItemCreate {
     String? notes,
     String? linkedFoodItemId,
     String? linkedSupplyItemId,
+    @Default(<String>[]) List<String> storeIds,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? estimatedPrice,
+    String? category,
   }) = _ShoppingItemCreate;
 
   factory ShoppingItemCreate.fromJson(Map<String, dynamic> json) =>
@@ -278,6 +321,14 @@ class ShoppingItemUpdate with _$ShoppingItemUpdate {
     String? notes,
     String? linkedFoodItemId,
     String? linkedSupplyItemId,
+    List<String>? storeIds,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? estimatedPrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? actualPrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? actualQuantity,
+    String? category,
   }) = _ShoppingItemUpdate;
 
   factory ShoppingItemUpdate.fromJson(Map<String, dynamic> json) =>
@@ -286,16 +337,18 @@ class ShoppingItemUpdate with _$ShoppingItemUpdate {
 
 @freezed
 class ShoppingItemOut with _$ShoppingItemOut {
+  @JsonSerializable(explicitToJson: true)
   const factory ShoppingItemOut({
     required String id,
-    required String listId,
+    String? listId,
     required String name,
     @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required num quantity,
-    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    @JsonKey(fromJson: _pantryUnitFromJsonOrPiece, toJson: _pantryUnitToJson)
     required PantryUnit unit,
     @JsonKey(
-      fromJson: ShoppingItemStatus.fromJson,
-      toJson: _shoppingItemStatusToJson,
+      name: 'checked',
+      fromJson: _shoppingItemStatusFromChecked,
+      toJson: _shoppingItemStatusCheckedToJson,
     )
     required ShoppingItemStatus status,
     String? notes,
@@ -303,6 +356,18 @@ class ShoppingItemOut with _$ShoppingItemOut {
     String? linkedSupplyItemId,
     String? categoryId,
     String? aisleId,
+    @Default(<StoreOut>[]) List<StoreOut> stores,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? estimatedPrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? actualPrice,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? actualQuantity,
+    String? photoPath,
+    String? category,
+    String? origin,
+    ShoppingFoodItemSummary? foodItem,
+    ShoppingSuppliesItemSummary? suppliesItem,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -595,8 +660,22 @@ ShoppingItemStatus? _nullableShoppingItemStatusFromJson(Object? value) =>
     value == null ? null : ShoppingItemStatus.fromJson(value as String);
 String? _nullableShoppingItemStatusToJson(ShoppingItemStatus? s) => s?.toJson();
 
+ShoppingItemStatus _shoppingItemStatusFromChecked(Object? value) {
+  if (value is bool) {
+    return value ? ShoppingItemStatus.checked : ShoppingItemStatus.pending;
+  }
+  if (value is String) return ShoppingItemStatus.fromJson(value);
+  return ShoppingItemStatus.pending;
+}
+
+bool _shoppingItemStatusCheckedToJson(ShoppingItemStatus s) =>
+    s == ShoppingItemStatus.checked;
+
 PantryUnit? _nullablePantryUnitFromJson(Object? value) =>
     value == null ? null : PantryUnit.fromJson(value as String);
 String? _nullablePantryUnitToJson(PantryUnit? u) => u?.toJson();
+
+PantryUnit _pantryUnitFromJsonOrPiece(Object? value) =>
+    value == null ? PantryUnit.piece : PantryUnit.fromJson(value as String);
 
 String _shoppingSSEEventTypeToJson(ShoppingSSEEventType t) => t.toJson();
