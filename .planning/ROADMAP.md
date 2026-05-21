@@ -546,7 +546,14 @@ Plans:
   3. Trip screen groups items by aisle for store-optimized shopping
   4. Analytics screen shows spending charts, frequency table, seasonal suggestions
   5. Stores screen supports CRUD with aisle management; `/shopping` route loads ShoppingListsScreen
-**Plans:** TBD
+**Plans:** 6 plans
+Plans:
+- [ ] 57-01-PLAN.md — ShoppingAnalyticsController + ShoppingListsScreen + ShoppingTemplatesScreen
+- [ ] 57-02-PLAN.md — ShoppingListDetailScreen + item widgets + ShoppingCompleteSheet + ShoppingAddItemSheet
+- [ ] 57-03-PLAN.md — ShoppingTripScreen + ShoppingTripItemRow + ShoppingStorePicker
+- [ ] 57-04-PLAN.md — ShoppingAnalyticsScreen + analytics chart widgets
+- [ ] 57-05-PLAN.md — ShoppingStoresScreen + ShoppingStoreDetailScreen + store widgets
+- [ ] 57-06-PLAN.md — Router wiring (replace all 9 /shopping/* placeholders)
 **UI hint**: yes
 
 ### Phase 58: Recipe Models
