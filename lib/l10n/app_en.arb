@@ -1926,5 +1926,16 @@
   },
 
   "foodBarcodeScanning": "Point camera at barcode",
-  "foodBarcodeManualEntry": "Enter manually"
+  "foodBarcodeManualEntry": "Enter manually",
+
+  "pantrySnapshotTitle": "Pantry Snapshot",
+  "@pantrySnapshotTitle": {"description": "Section header for pantry snapshot on dashboard"},
+  "pantryExpiryWidgetTitle": "Expiring Soon",
+  "@pantryExpiryWidgetTitle": {"description": "Title for food expiry widget"},
+  "pantryExpiryEmpty": "No items expiring soon",
+  "@pantryExpiryEmpty": {"description": "Empty state for pantry expiry widget"},
+  "activeShoppingListTitle": "Shopping List",
+  "@activeShoppingListTitle": {"description": "Title for active shopping list widget"},
+  "activeShoppingListEmpty": "No active shopping list",
+  "@activeShoppingListEmpty": {"description": "Empty state for active shopping list widget"}
 }

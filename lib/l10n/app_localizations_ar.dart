@@ -4503,4 +4503,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodBarcodeManualEntry => 'Enter manually';
+
+  @override
+  String get pantrySnapshotTitle => 'Pantry Snapshot';
+
+  @override
+  String get pantryExpiryWidgetTitle => 'Expiring Soon';
+
+  @override
+  String get pantryExpiryEmpty => 'No items expiring soon';
+
+  @override
+  String get activeShoppingListTitle => 'Shopping List';
+
+  @override
+  String get activeShoppingListEmpty => 'No active shopping list';
 }

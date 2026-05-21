@@ -21,7 +21,11 @@ import 'widgets/gated_stats_section.dart';
 import 'widgets/home_pulse_card.dart';
 import 'widgets/maintenance_alerts_section.dart';
 import 'widgets/recent_items_section.dart';
+import '../../payments/models/subscription_models.dart';
+import '../../payments/ui/widgets/subscription_guard.dart';
 import '../../shell/widgets/quick_create_fab.dart';
+import 'widgets/active_shopping_list_widget.dart';
+import 'widgets/pantry_expiry_widget.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -141,6 +145,20 @@ class DashboardScreen extends ConsumerWidget {
                           onOpenItem: (itemId) =>
                               context.go(AppRoutes.itemDetail(itemId)),
                           onSeeAll: () => context.go(AppRoutes.items),
+                        ),
+                        const SizedBox(height: HoomiSpacing.lg),
+                        const SectionHeader(label: 'Pantry Snapshot'),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        const SubscriptionGuard(
+                          requiredTier: SubscriptionTier.premium,
+                          featureName: 'Pantry',
+                          child: PantryExpiryWidget(),
+                        ),
+                        const SizedBox(height: HoomiSpacing.md),
+                        const SubscriptionGuard(
+                          requiredTier: SubscriptionTier.premium,
+                          featureName: 'Pantry',
+                          child: ActiveShoppingListWidget(),
                         ),
                         const SizedBox(height: HoomiSpacing.lg),
                         MaintenanceAlertsSection(

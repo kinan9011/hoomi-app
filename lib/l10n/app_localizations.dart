@@ -8461,6 +8461,16 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter manually'**
   String get foodBarcodeManualEntry;
+
+  String get pantrySnapshotTitle;
+
+  String get pantryExpiryWidgetTitle;
+
+  String get pantryExpiryEmpty;
+
+  String get activeShoppingListTitle;
+
+  String get activeShoppingListEmpty;
 }
 
 class _AppLocalizationsDelegate
