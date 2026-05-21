@@ -11,8 +11,14 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../food/data/food_repository.dart';
+import '../../food/models/food_models.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
+import '../../recipes/data/recipes_repository.dart';
+import '../../recipes/models/recipe_models.dart';
+import '../../shopping/data/shopping_repository.dart';
+import '../../shopping/models/shopping_models.dart';
 import '../data/recent_searches_store.dart';
 import 'search_result_tile.dart';
 
@@ -60,6 +66,9 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   final TextEditingController _controller = TextEditingController();
   Timer? _debounce;
   List<ItemSummary> _results = [];
+  List<FoodItemOut> _foodResults = [];
+  List<RecipeOutSummary> _recipeResults = [];
+  List<ShoppingListOut> _shoppingResults = [];
   List<String> _recentSearches = [];
   bool _isLoading = false;
   String? _error;
@@ -90,6 +99,9 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     if (trimmed.length < Env.searchMinChars) {
       setState(() {
         _results = [];
+        _foodResults = [];
+        _recipeResults = [];
+        _shoppingResults = [];
         _error = null;
       });
       return;
@@ -107,12 +119,38 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     });
 
     try {
-      final page = await ref.read(itemsRepositoryProvider).fetchItems(
+      final itemsFuture = ref.read(itemsRepositoryProvider).fetchItems(
             ItemsQuery(search: query, pageSize: 10),
           );
+      final foodFuture = ref.read(foodRepositoryProvider).fetchFoodItems(
+            const FoodItemQuery(limit: 5),
+          );
+      final recipesFuture = ref.read(recipesRepositoryProvider).fetchRecipes(
+            RecipeQuery(q: query),
+          );
+      final shoppingFuture = ref.read(shoppingRepositoryProvider).fetchLists(
+            ShoppingListQuery(search: query, pageSize: 5),
+          );
+
+      final results = await Future.wait([
+        itemsFuture,
+        foodFuture,
+        recipesFuture,
+        shoppingFuture,
+      ]);
+
       if (!mounted) return;
+
+      final itemsPage = results[0] as ItemsPage;
+      final foodPage = results[1] as FoodItemPaginatedResult;
+      final recipeList = results[2] as List<RecipeOutSummary>;
+      final shoppingPage = results[3] as ShoppingListPaginatedResult;
+
       setState(() {
-        _results = page.items;
+        _results = itemsPage.items;
+        _foodResults = foodPage.items;
+        _recipeResults = recipeList;
+        _shoppingResults = shoppingPage.items;
         _isLoading = false;
       });
 
@@ -125,6 +163,10 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       final l10n = AppLocalizations.of(context)!;
       setState(() {
         _error = l10n.globalSearchError;
+        _results = [];
+        _foodResults = [];
+        _recipeResults = [];
+        _shoppingResults = [];
         _isLoading = false;
       });
     }
@@ -208,8 +250,13 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       );
     }
 
+    final hasAnyResults = _results.isNotEmpty ||
+        _foodResults.isNotEmpty ||
+        _recipeResults.isNotEmpty ||
+        _shoppingResults.isNotEmpty;
+
     // No results.
-    if (_results.isEmpty && queryText.length >= Env.searchMinChars) {
+    if (!hasAnyResults && queryText.length >= Env.searchMinChars) {
       return EmptyStateView(
         icon: Icons.search_off,
         title: l10n.globalSearchNoResults,
@@ -218,18 +265,32 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
     }
 
     // Results list.
-    if (_results.isNotEmpty) {
-      return ListView.separated(
-        itemCount: _results.length,
-        separatorBuilder: (_, _) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final item = _results[index];
-          return SearchResultTile(
-            item: item,
-            query: queryText,
-            onTap: () => _onResultTap(item),
-          );
-        },
+    if (hasAnyResults) {
+      final hasPantryResults = _foodResults.isNotEmpty ||
+          _recipeResults.isNotEmpty ||
+          _shoppingResults.isNotEmpty;
+
+      return ListView(
+        children: [
+          if (_results.isNotEmpty)
+            ...List.generate(_results.length * 2 - 1, (index) {
+              if (index.isOdd) return const Divider(height: 1);
+              final item = _results[index ~/ 2];
+              return SearchResultTile(
+                item: item,
+                query: queryText,
+                onTap: () => _onResultTap(item),
+              );
+            }),
+          if (hasPantryResults)
+            _PantrySearchSection(
+              foodResults: _foodResults,
+              recipeResults: _recipeResults,
+              shoppingResults: _shoppingResults,
+              onClose: () => Navigator.of(context).pop(),
+              onNavigate: (route) => context.go(route),
+            ),
+        ],
       );
     }
 
@@ -278,6 +339,97 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Displays pantry domain results (food items, recipes, shopping lists) in a
+/// labelled section below the main items results.
+class _PantrySearchSection extends StatelessWidget {
+  const _PantrySearchSection({
+    required this.foodResults,
+    required this.recipeResults,
+    required this.shoppingResults,
+    required this.onClose,
+    required this.onNavigate,
+  });
+
+  final List<FoodItemOut> foodResults;
+  final List<RecipeOutSummary> recipeResults;
+  final List<ShoppingListOut> shoppingResults;
+  final VoidCallback onClose;
+  final void Function(String route) onNavigate;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final rows = <Widget>[];
+
+    // Section header.
+    rows.add(
+      Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: HoomiSpacing.md,
+          vertical: HoomiSpacing.sm,
+        ),
+        child: Text('Pantry', style: theme.textTheme.titleSmall),
+      ),
+    );
+
+    bool addedAny = false;
+
+    void addDivider() {
+      if (addedAny) rows.add(const Divider(height: 1));
+    }
+
+    for (final food in foodResults) {
+      addDivider();
+      rows.add(
+        ListTile(
+          leading: const Icon(Icons.set_meal_outlined),
+          title: Text(food.name),
+          onTap: () {
+            onClose();
+            onNavigate(AppRoutes.pantryFoodDetail(food.id));
+          },
+        ),
+      );
+      addedAny = true;
+    }
+
+    for (final recipe in recipeResults) {
+      addDivider();
+      rows.add(
+        ListTile(
+          leading: const Icon(Icons.menu_book_outlined),
+          title: Text(recipe.name),
+          onTap: () {
+            onClose();
+            onNavigate(AppRoutes.recipeDetail(recipe.id));
+          },
+        ),
+      );
+      addedAny = true;
+    }
+
+    for (final list in shoppingResults) {
+      addDivider();
+      rows.add(
+        ListTile(
+          leading: const Icon(Icons.shopping_cart_outlined),
+          title: Text(list.name),
+          onTap: () {
+            onClose();
+            onNavigate(AppRoutes.shoppingListDetail(list.id));
+          },
+        ),
+      );
+      addedAny = true;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: rows,
     );
   }
 }
