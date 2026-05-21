@@ -1,7 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hoomi/core/pantry/pantry_enums.dart';
+import 'package:hoomi_app/core/pantry/pantry_enums.dart';
 
 part 'food_models.freezed.dart';
 part 'food_models.g.dart';

@@ -1,0 +1,6180 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'food_models.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
+
+FoodCategoryCreate _$FoodCategoryCreateFromJson(Map<String, dynamic> json) {
+  return _FoodCategoryCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodCategoryCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodCategoryCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodCategoryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodCategoryCreateCopyWith<FoodCategoryCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodCategoryCreateCopyWith<$Res> {
+  factory $FoodCategoryCreateCopyWith(
+    FoodCategoryCreate value,
+    $Res Function(FoodCategoryCreate) then,
+  ) = _$FoodCategoryCreateCopyWithImpl<$Res, FoodCategoryCreate>;
+  @useResult
+  $Res call({String name, String description});
+}
+
+/// @nodoc
+class _$FoodCategoryCreateCopyWithImpl<$Res, $Val extends FoodCategoryCreate>
+    implements $FoodCategoryCreateCopyWith<$Res> {
+  _$FoodCategoryCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodCategoryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = null}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodCategoryCreateImplCopyWith<$Res>
+    implements $FoodCategoryCreateCopyWith<$Res> {
+  factory _$$FoodCategoryCreateImplCopyWith(
+    _$FoodCategoryCreateImpl value,
+    $Res Function(_$FoodCategoryCreateImpl) then,
+  ) = __$$FoodCategoryCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name, String description});
+}
+
+/// @nodoc
+class __$$FoodCategoryCreateImplCopyWithImpl<$Res>
+    extends _$FoodCategoryCreateCopyWithImpl<$Res, _$FoodCategoryCreateImpl>
+    implements _$$FoodCategoryCreateImplCopyWith<$Res> {
+  __$$FoodCategoryCreateImplCopyWithImpl(
+    _$FoodCategoryCreateImpl _value,
+    $Res Function(_$FoodCategoryCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodCategoryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = null}) {
+    return _then(
+      _$FoodCategoryCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodCategoryCreateImpl implements _FoodCategoryCreate {
+  const _$FoodCategoryCreateImpl({
+    required this.name,
+    required this.description,
+  });
+
+  factory _$FoodCategoryCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodCategoryCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String description;
+
+  @override
+  String toString() {
+    return 'FoodCategoryCreate(name: $name, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodCategoryCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, description);
+
+  /// Create a copy of FoodCategoryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodCategoryCreateImplCopyWith<_$FoodCategoryCreateImpl> get copyWith =>
+      __$$FoodCategoryCreateImplCopyWithImpl<_$FoodCategoryCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodCategoryCreateImplToJson(this);
+  }
+}
+
+abstract class _FoodCategoryCreate implements FoodCategoryCreate {
+  const factory _FoodCategoryCreate({
+    required final String name,
+    required final String description,
+  }) = _$FoodCategoryCreateImpl;
+
+  factory _FoodCategoryCreate.fromJson(Map<String, dynamic> json) =
+      _$FoodCategoryCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get description;
+
+  /// Create a copy of FoodCategoryCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodCategoryCreateImplCopyWith<_$FoodCategoryCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodCategoryUpdate _$FoodCategoryUpdateFromJson(Map<String, dynamic> json) {
+  return _FoodCategoryUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodCategoryUpdate {
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodCategoryUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodCategoryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodCategoryUpdateCopyWith<FoodCategoryUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodCategoryUpdateCopyWith<$Res> {
+  factory $FoodCategoryUpdateCopyWith(
+    FoodCategoryUpdate value,
+    $Res Function(FoodCategoryUpdate) then,
+  ) = _$FoodCategoryUpdateCopyWithImpl<$Res, FoodCategoryUpdate>;
+  @useResult
+  $Res call({String name, String description});
+}
+
+/// @nodoc
+class _$FoodCategoryUpdateCopyWithImpl<$Res, $Val extends FoodCategoryUpdate>
+    implements $FoodCategoryUpdateCopyWith<$Res> {
+  _$FoodCategoryUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodCategoryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = null}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodCategoryUpdateImplCopyWith<$Res>
+    implements $FoodCategoryUpdateCopyWith<$Res> {
+  factory _$$FoodCategoryUpdateImplCopyWith(
+    _$FoodCategoryUpdateImpl value,
+    $Res Function(_$FoodCategoryUpdateImpl) then,
+  ) = __$$FoodCategoryUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name, String description});
+}
+
+/// @nodoc
+class __$$FoodCategoryUpdateImplCopyWithImpl<$Res>
+    extends _$FoodCategoryUpdateCopyWithImpl<$Res, _$FoodCategoryUpdateImpl>
+    implements _$$FoodCategoryUpdateImplCopyWith<$Res> {
+  __$$FoodCategoryUpdateImplCopyWithImpl(
+    _$FoodCategoryUpdateImpl _value,
+    $Res Function(_$FoodCategoryUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodCategoryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? description = null}) {
+    return _then(
+      _$FoodCategoryUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodCategoryUpdateImpl implements _FoodCategoryUpdate {
+  const _$FoodCategoryUpdateImpl({
+    required this.name,
+    required this.description,
+  });
+
+  factory _$FoodCategoryUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodCategoryUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String description;
+
+  @override
+  String toString() {
+    return 'FoodCategoryUpdate(name: $name, description: $description)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodCategoryUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, description);
+
+  /// Create a copy of FoodCategoryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodCategoryUpdateImplCopyWith<_$FoodCategoryUpdateImpl> get copyWith =>
+      __$$FoodCategoryUpdateImplCopyWithImpl<_$FoodCategoryUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodCategoryUpdateImplToJson(this);
+  }
+}
+
+abstract class _FoodCategoryUpdate implements FoodCategoryUpdate {
+  const factory _FoodCategoryUpdate({
+    required final String name,
+    required final String description,
+  }) = _$FoodCategoryUpdateImpl;
+
+  factory _FoodCategoryUpdate.fromJson(Map<String, dynamic> json) =
+      _$FoodCategoryUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get description;
+
+  /// Create a copy of FoodCategoryUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodCategoryUpdateImplCopyWith<_$FoodCategoryUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodCategoryOut _$FoodCategoryOutFromJson(Map<String, dynamic> json) {
+  return _FoodCategoryOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodCategoryOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+  int get itemCount => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodCategoryOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodCategoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodCategoryOutCopyWith<FoodCategoryOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodCategoryOutCopyWith<$Res> {
+  factory $FoodCategoryOutCopyWith(
+    FoodCategoryOut value,
+    $Res Function(FoodCategoryOut) then,
+  ) = _$FoodCategoryOutCopyWithImpl<$Res, FoodCategoryOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    int itemCount,
+  });
+}
+
+/// @nodoc
+class _$FoodCategoryOutCopyWithImpl<$Res, $Val extends FoodCategoryOut>
+    implements $FoodCategoryOutCopyWith<$Res> {
+  _$FoodCategoryOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodCategoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? itemCount = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            itemCount: null == itemCount
+                ? _value.itemCount
+                : itemCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodCategoryOutImplCopyWith<$Res>
+    implements $FoodCategoryOutCopyWith<$Res> {
+  factory _$$FoodCategoryOutImplCopyWith(
+    _$FoodCategoryOutImpl value,
+    $Res Function(_$FoodCategoryOutImpl) then,
+  ) = __$$FoodCategoryOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    int itemCount,
+  });
+}
+
+/// @nodoc
+class __$$FoodCategoryOutImplCopyWithImpl<$Res>
+    extends _$FoodCategoryOutCopyWithImpl<$Res, _$FoodCategoryOutImpl>
+    implements _$$FoodCategoryOutImplCopyWith<$Res> {
+  __$$FoodCategoryOutImplCopyWithImpl(
+    _$FoodCategoryOutImpl _value,
+    $Res Function(_$FoodCategoryOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodCategoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? itemCount = null,
+  }) {
+    return _then(
+      _$FoodCategoryOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        itemCount: null == itemCount
+            ? _value.itemCount
+            : itemCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodCategoryOutImpl implements _FoodCategoryOut {
+  const _$FoodCategoryOutImpl({
+    required this.id,
+    required this.name,
+    required this.description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+    required this.itemCount,
+  });
+
+  factory _$FoodCategoryOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodCategoryOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+  @override
+  final int itemCount;
+
+  @override
+  String toString() {
+    return 'FoodCategoryOut(id: $id, name: $name, description: $description, createdAt: $createdAt, updatedAt: $updatedAt, itemCount: $itemCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodCategoryOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.itemCount, itemCount) ||
+                other.itemCount == itemCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    description,
+    createdAt,
+    updatedAt,
+    itemCount,
+  );
+
+  /// Create a copy of FoodCategoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodCategoryOutImplCopyWith<_$FoodCategoryOutImpl> get copyWith =>
+      __$$FoodCategoryOutImplCopyWithImpl<_$FoodCategoryOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodCategoryOutImplToJson(this);
+  }
+}
+
+abstract class _FoodCategoryOut implements FoodCategoryOut {
+  const factory _FoodCategoryOut({
+    required final String id,
+    required final String name,
+    required final String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+    required final int itemCount,
+  }) = _$FoodCategoryOutImpl;
+
+  factory _FoodCategoryOut.fromJson(Map<String, dynamic> json) =
+      _$FoodCategoryOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+  @override
+  int get itemCount;
+
+  /// Create a copy of FoodCategoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodCategoryOutImplCopyWith<_$FoodCategoryOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemBatchCreate _$FoodItemBatchCreateFromJson(Map<String, dynamic> json) {
+  return _FoodItemBatchCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemBatchCreate {
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price => throw _privateConstructorUsedError;
+  String get batchNumber => throw _privateConstructorUsedError;
+  String get lotNumber => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemBatchCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemBatchCreateCopyWith<FoodItemBatchCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemBatchCreateCopyWith<$Res> {
+  factory $FoodItemBatchCreateCopyWith(
+    FoodItemBatchCreate value,
+    $Res Function(FoodItemBatchCreate) then,
+  ) = _$FoodItemBatchCreateCopyWithImpl<$Res, FoodItemBatchCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseDate,
+    String notes,
+  });
+}
+
+/// @nodoc
+class _$FoodItemBatchCreateCopyWithImpl<$Res, $Val extends FoodItemBatchCreate>
+    implements $FoodItemBatchCreateCopyWith<$Res> {
+  _$FoodItemBatchCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            batchNumber: null == batchNumber
+                ? _value.batchNumber
+                : batchNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lotNumber: null == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemBatchCreateImplCopyWith<$Res>
+    implements $FoodItemBatchCreateCopyWith<$Res> {
+  factory _$$FoodItemBatchCreateImplCopyWith(
+    _$FoodItemBatchCreateImpl value,
+    $Res Function(_$FoodItemBatchCreateImpl) then,
+  ) = __$$FoodItemBatchCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseDate,
+    String notes,
+  });
+}
+
+/// @nodoc
+class __$$FoodItemBatchCreateImplCopyWithImpl<$Res>
+    extends _$FoodItemBatchCreateCopyWithImpl<$Res, _$FoodItemBatchCreateImpl>
+    implements _$$FoodItemBatchCreateImplCopyWith<$Res> {
+  __$$FoodItemBatchCreateImplCopyWithImpl(
+    _$FoodItemBatchCreateImpl _value,
+    $Res Function(_$FoodItemBatchCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+  }) {
+    return _then(
+      _$FoodItemBatchCreateImpl(
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        batchNumber: null == batchNumber
+            ? _value.batchNumber
+            : batchNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lotNumber: null == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$FoodItemBatchCreateImpl implements _FoodItemBatchCreate {
+  const _$FoodItemBatchCreateImpl({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.price,
+    required this.batchNumber,
+    required this.lotNumber,
+    required this.manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.purchaseDate,
+    required this.notes,
+  });
+
+  factory _$FoodItemBatchCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemBatchCreateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? price;
+  @override
+  final String batchNumber;
+  @override
+  final String lotNumber;
+  @override
+  final String manufacturer;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? purchaseDate;
+  @override
+  final String notes;
+
+  @override
+  String toString() {
+    return 'FoodItemBatchCreate(quantity: $quantity, expiryDate: $expiryDate, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemBatchCreateImpl &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.batchNumber, batchNumber) ||
+                other.batchNumber == batchNumber) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    quantity,
+    expiryDate,
+    price,
+    batchNumber,
+    lotNumber,
+    manufacturer,
+    purchaseDate,
+    notes,
+  );
+
+  /// Create a copy of FoodItemBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemBatchCreateImplCopyWith<_$FoodItemBatchCreateImpl> get copyWith =>
+      __$$FoodItemBatchCreateImplCopyWithImpl<_$FoodItemBatchCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemBatchCreateImplToJson(this);
+  }
+}
+
+abstract class _FoodItemBatchCreate implements FoodItemBatchCreate {
+  const factory _FoodItemBatchCreate({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    required final num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? price,
+    required final String batchNumber,
+    required final String lotNumber,
+    required final String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? purchaseDate,
+    required final String notes,
+  }) = _$FoodItemBatchCreateImpl;
+
+  factory _FoodItemBatchCreate.fromJson(Map<String, dynamic> json) =
+      _$FoodItemBatchCreateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price;
+  @override
+  String get batchNumber;
+  @override
+  String get lotNumber;
+  @override
+  String get manufacturer;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseDate;
+  @override
+  String get notes;
+
+  /// Create a copy of FoodItemBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemBatchCreateImplCopyWith<_$FoodItemBatchCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemBatchUpdate _$FoodItemBatchUpdateFromJson(Map<String, dynamic> json) {
+  return _FoodItemBatchUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemBatchUpdate {
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price => throw _privateConstructorUsedError;
+  String get batchNumber => throw _privateConstructorUsedError;
+  String get lotNumber => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemBatchUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemBatchUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemBatchUpdateCopyWith<FoodItemBatchUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemBatchUpdateCopyWith<$Res> {
+  factory $FoodItemBatchUpdateCopyWith(
+    FoodItemBatchUpdate value,
+    $Res Function(FoodItemBatchUpdate) then,
+  ) = _$FoodItemBatchUpdateCopyWithImpl<$Res, FoodItemBatchUpdate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseDate,
+    String notes,
+  });
+}
+
+/// @nodoc
+class _$FoodItemBatchUpdateCopyWithImpl<$Res, $Val extends FoodItemBatchUpdate>
+    implements $FoodItemBatchUpdateCopyWith<$Res> {
+  _$FoodItemBatchUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemBatchUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            batchNumber: null == batchNumber
+                ? _value.batchNumber
+                : batchNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lotNumber: null == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemBatchUpdateImplCopyWith<$Res>
+    implements $FoodItemBatchUpdateCopyWith<$Res> {
+  factory _$$FoodItemBatchUpdateImplCopyWith(
+    _$FoodItemBatchUpdateImpl value,
+    $Res Function(_$FoodItemBatchUpdateImpl) then,
+  ) = __$$FoodItemBatchUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    DateTime? purchaseDate,
+    String notes,
+  });
+}
+
+/// @nodoc
+class __$$FoodItemBatchUpdateImplCopyWithImpl<$Res>
+    extends _$FoodItemBatchUpdateCopyWithImpl<$Res, _$FoodItemBatchUpdateImpl>
+    implements _$$FoodItemBatchUpdateImplCopyWith<$Res> {
+  __$$FoodItemBatchUpdateImplCopyWithImpl(
+    _$FoodItemBatchUpdateImpl _value,
+    $Res Function(_$FoodItemBatchUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemBatchUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+  }) {
+    return _then(
+      _$FoodItemBatchUpdateImpl(
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        batchNumber: null == batchNumber
+            ? _value.batchNumber
+            : batchNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lotNumber: null == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$FoodItemBatchUpdateImpl implements _FoodItemBatchUpdate {
+  const _$FoodItemBatchUpdateImpl({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.price,
+    required this.batchNumber,
+    required this.lotNumber,
+    required this.manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    this.purchaseDate,
+    required this.notes,
+  });
+
+  factory _$FoodItemBatchUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemBatchUpdateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? price;
+  @override
+  final String batchNumber;
+  @override
+  final String lotNumber;
+  @override
+  final String manufacturer;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  final DateTime? purchaseDate;
+  @override
+  final String notes;
+
+  @override
+  String toString() {
+    return 'FoodItemBatchUpdate(quantity: $quantity, expiryDate: $expiryDate, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemBatchUpdateImpl &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.batchNumber, batchNumber) ||
+                other.batchNumber == batchNumber) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    quantity,
+    expiryDate,
+    price,
+    batchNumber,
+    lotNumber,
+    manufacturer,
+    purchaseDate,
+    notes,
+  );
+
+  /// Create a copy of FoodItemBatchUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemBatchUpdateImplCopyWith<_$FoodItemBatchUpdateImpl> get copyWith =>
+      __$$FoodItemBatchUpdateImplCopyWithImpl<_$FoodItemBatchUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemBatchUpdateImplToJson(this);
+  }
+}
+
+abstract class _FoodItemBatchUpdate implements FoodItemBatchUpdate {
+  const factory _FoodItemBatchUpdate({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    required final num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? price,
+    required final String batchNumber,
+    required final String lotNumber,
+    required final String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
+    )
+    final DateTime? purchaseDate,
+    required final String notes,
+  }) = _$FoodItemBatchUpdateImpl;
+
+  factory _FoodItemBatchUpdate.fromJson(Map<String, dynamic> json) =
+      _$FoodItemBatchUpdateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price;
+  @override
+  String get batchNumber;
+  @override
+  String get lotNumber;
+  @override
+  String get manufacturer;
+  @override
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
+  DateTime? get purchaseDate;
+  @override
+  String get notes;
+
+  /// Create a copy of FoodItemBatchUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemBatchUpdateImplCopyWith<_$FoodItemBatchUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemBatchOut _$FoodItemBatchOutFromJson(Map<String, dynamic> json) {
+  return _FoodItemBatchOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemBatchOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price => throw _privateConstructorUsedError;
+  String get batchNumber => throw _privateConstructorUsedError;
+  String get lotNumber => throw _privateConstructorUsedError;
+  String get manufacturer => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get consumedAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemBatchOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemBatchOutCopyWith<FoodItemBatchOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemBatchOutCopyWith<$Res> {
+  factory $FoodItemBatchOutCopyWith(
+    FoodItemBatchOut value,
+    $Res Function(FoodItemBatchOut) then,
+  ) = _$FoodItemBatchOutCopyWithImpl<$Res, FoodItemBatchOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? consumedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$FoodItemBatchOutCopyWithImpl<$Res, $Val extends FoodItemBatchOut>
+    implements $FoodItemBatchOutCopyWith<$Res> {
+  _$FoodItemBatchOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+    Object? consumedAt = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            batchNumber: null == batchNumber
+                ? _value.batchNumber
+                : batchNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lotNumber: null == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String,
+            manufacturer: null == manufacturer
+                ? _value.manufacturer
+                : manufacturer // ignore: cast_nullable_to_non_nullable
+                      as String,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            consumedAt: freezed == consumedAt
+                ? _value.consumedAt
+                : consumedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemBatchOutImplCopyWith<$Res>
+    implements $FoodItemBatchOutCopyWith<$Res> {
+  factory _$$FoodItemBatchOutImplCopyWith(
+    _$FoodItemBatchOutImpl value,
+    $Res Function(_$FoodItemBatchOutImpl) then,
+  ) = __$$FoodItemBatchOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String batchNumber,
+    String lotNumber,
+    String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? consumedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$FoodItemBatchOutImplCopyWithImpl<$Res>
+    extends _$FoodItemBatchOutCopyWithImpl<$Res, _$FoodItemBatchOutImpl>
+    implements _$$FoodItemBatchOutImplCopyWith<$Res> {
+  __$$FoodItemBatchOutImplCopyWithImpl(
+    _$FoodItemBatchOutImpl _value,
+    $Res Function(_$FoodItemBatchOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? quantity = null,
+    Object? expiryDate = freezed,
+    Object? price = freezed,
+    Object? batchNumber = null,
+    Object? lotNumber = null,
+    Object? manufacturer = null,
+    Object? purchaseDate = freezed,
+    Object? notes = null,
+    Object? consumedAt = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$FoodItemBatchOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        batchNumber: null == batchNumber
+            ? _value.batchNumber
+            : batchNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lotNumber: null == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String,
+        manufacturer: null == manufacturer
+            ? _value.manufacturer
+            : manufacturer // ignore: cast_nullable_to_non_nullable
+                  as String,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        consumedAt: freezed == consumedAt
+            ? _value.consumedAt
+            : consumedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodItemBatchOutImpl implements _FoodItemBatchOut {
+  const _$FoodItemBatchOutImpl({
+    required this.id,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.price,
+    required this.batchNumber,
+    required this.lotNumber,
+    required this.manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+    required this.notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.consumedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$FoodItemBatchOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemBatchOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? price;
+  @override
+  final String batchNumber;
+  @override
+  final String lotNumber;
+  @override
+  final String manufacturer;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+  @override
+  final String notes;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? consumedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'FoodItemBatchOut(id: $id, quantity: $quantity, expiryDate: $expiryDate, price: $price, batchNumber: $batchNumber, lotNumber: $lotNumber, manufacturer: $manufacturer, purchaseDate: $purchaseDate, notes: $notes, consumedAt: $consumedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemBatchOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.batchNumber, batchNumber) ||
+                other.batchNumber == batchNumber) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.manufacturer, manufacturer) ||
+                other.manufacturer == manufacturer) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.consumedAt, consumedAt) ||
+                other.consumedAt == consumedAt) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    quantity,
+    expiryDate,
+    price,
+    batchNumber,
+    lotNumber,
+    manufacturer,
+    purchaseDate,
+    notes,
+    consumedAt,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of FoodItemBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemBatchOutImplCopyWith<_$FoodItemBatchOutImpl> get copyWith =>
+      __$$FoodItemBatchOutImplCopyWithImpl<_$FoodItemBatchOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemBatchOutImplToJson(this);
+  }
+}
+
+abstract class _FoodItemBatchOut implements FoodItemBatchOut {
+  const factory _FoodItemBatchOut({
+    required final String id,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    required final num quantity,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? expiryDate,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? price,
+    required final String batchNumber,
+    required final String lotNumber,
+    required final String manufacturer,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+    required final String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? consumedAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$FoodItemBatchOutImpl;
+
+  factory _FoodItemBatchOut.fromJson(Map<String, dynamic> json) =
+      _$FoodItemBatchOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expiryDate;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price;
+  @override
+  String get batchNumber;
+  @override
+  String get lotNumber;
+  @override
+  String get manufacturer;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+  @override
+  String get notes;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get consumedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of FoodItemBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemBatchOutImplCopyWith<_$FoodItemBatchOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemCreate _$FoodItemCreateFromJson(Map<String, dynamic> json) {
+  return _FoodItemCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String? get categoryId => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get icon => throw _privateConstructorUsedError;
+  String get imageURL => throw _privateConstructorUsedError;
+  FoodItemBatchCreate get firstBatch => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemCreateCopyWith<FoodItemCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemCreateCopyWith<$Res> {
+  factory $FoodItemCreateCopyWith(
+    FoodItemCreate value,
+    $Res Function(FoodItemCreate) then,
+  ) = _$FoodItemCreateCopyWithImpl<$Res, FoodItemCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String description,
+    String? categoryId,
+    String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    int lowStockThreshold,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+    FoodItemBatchCreate firstBatch,
+  });
+
+  $FoodItemBatchCreateCopyWith<$Res> get firstBatch;
+}
+
+/// @nodoc
+class _$FoodItemCreateCopyWithImpl<$Res, $Val extends FoodItemCreate>
+    implements $FoodItemCreateCopyWith<$Res> {
+  _$FoodItemCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? description = null,
+    Object? categoryId = freezed,
+    Object? locationId = freezed,
+    Object? unit = null,
+    Object? lowStockThreshold = null,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+    Object? firstBatch = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            unit: null == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as PantryUnit,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageURL: null == imageURL
+                ? _value.imageURL
+                : imageURL // ignore: cast_nullable_to_non_nullable
+                      as String,
+            firstBatch: null == firstBatch
+                ? _value.firstBatch
+                : firstBatch // ignore: cast_nullable_to_non_nullable
+                      as FoodItemBatchCreate,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodItemBatchCreateCopyWith<$Res> get firstBatch {
+    return $FoodItemBatchCreateCopyWith<$Res>(_value.firstBatch, (value) {
+      return _then(_value.copyWith(firstBatch: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemCreateImplCopyWith<$Res>
+    implements $FoodItemCreateCopyWith<$Res> {
+  factory _$$FoodItemCreateImplCopyWith(
+    _$FoodItemCreateImpl value,
+    $Res Function(_$FoodItemCreateImpl) then,
+  ) = __$$FoodItemCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String description,
+    String? categoryId,
+    String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    int lowStockThreshold,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+    FoodItemBatchCreate firstBatch,
+  });
+
+  @override
+  $FoodItemBatchCreateCopyWith<$Res> get firstBatch;
+}
+
+/// @nodoc
+class __$$FoodItemCreateImplCopyWithImpl<$Res>
+    extends _$FoodItemCreateCopyWithImpl<$Res, _$FoodItemCreateImpl>
+    implements _$$FoodItemCreateImplCopyWith<$Res> {
+  __$$FoodItemCreateImplCopyWithImpl(
+    _$FoodItemCreateImpl _value,
+    $Res Function(_$FoodItemCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? description = null,
+    Object? categoryId = freezed,
+    Object? locationId = freezed,
+    Object? unit = null,
+    Object? lowStockThreshold = null,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+    Object? firstBatch = null,
+  }) {
+    return _then(
+      _$FoodItemCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        unit: null == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as PantryUnit,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageURL: null == imageURL
+            ? _value.imageURL
+            : imageURL // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstBatch: null == firstBatch
+            ? _value.firstBatch
+            : firstBatch // ignore: cast_nullable_to_non_nullable
+                  as FoodItemBatchCreate,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$FoodItemCreateImpl implements _FoodItemCreate {
+  const _$FoodItemCreateImpl({
+    required this.name,
+    required this.description,
+    this.categoryId,
+    this.locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required this.unit,
+    required this.lowStockThreshold,
+    required this.barcode,
+    required this.notes,
+    required this.icon,
+    required this.imageURL,
+    required this.firstBatch,
+  });
+
+  factory _$FoodItemCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  final String? categoryId;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  final PantryUnit unit;
+  @override
+  final int lowStockThreshold;
+  @override
+  final String barcode;
+  @override
+  final String notes;
+  @override
+  final String icon;
+  @override
+  final String imageURL;
+  @override
+  final FoodItemBatchCreate firstBatch;
+
+  @override
+  String toString() {
+    return 'FoodItemCreate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, firstBatch: $firstBatch)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.imageURL, imageURL) ||
+                other.imageURL == imageURL) &&
+            (identical(other.firstBatch, firstBatch) ||
+                other.firstBatch == firstBatch));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    description,
+    categoryId,
+    locationId,
+    unit,
+    lowStockThreshold,
+    barcode,
+    notes,
+    icon,
+    imageURL,
+    firstBatch,
+  );
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemCreateImplCopyWith<_$FoodItemCreateImpl> get copyWith =>
+      __$$FoodItemCreateImplCopyWithImpl<_$FoodItemCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemCreateImplToJson(this);
+  }
+}
+
+abstract class _FoodItemCreate implements FoodItemCreate {
+  const factory _FoodItemCreate({
+    required final String name,
+    required final String description,
+    final String? categoryId,
+    final String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required final PantryUnit unit,
+    required final int lowStockThreshold,
+    required final String barcode,
+    required final String notes,
+    required final String icon,
+    required final String imageURL,
+    required final FoodItemBatchCreate firstBatch,
+  }) = _$FoodItemCreateImpl;
+
+  factory _FoodItemCreate.fromJson(Map<String, dynamic> json) =
+      _$FoodItemCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  String? get categoryId;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit;
+  @override
+  int get lowStockThreshold;
+  @override
+  String get barcode;
+  @override
+  String get notes;
+  @override
+  String get icon;
+  @override
+  String get imageURL;
+  @override
+  FoodItemBatchCreate get firstBatch;
+
+  /// Create a copy of FoodItemCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemCreateImplCopyWith<_$FoodItemCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemUpdate _$FoodItemUpdateFromJson(Map<String, dynamic> json) {
+  return _FoodItemUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemUpdate {
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String? get categoryId => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get icon => throw _privateConstructorUsedError;
+  String get imageURL => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemUpdateCopyWith<FoodItemUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemUpdateCopyWith<$Res> {
+  factory $FoodItemUpdateCopyWith(
+    FoodItemUpdate value,
+    $Res Function(FoodItemUpdate) then,
+  ) = _$FoodItemUpdateCopyWithImpl<$Res, FoodItemUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    String description,
+    String? categoryId,
+    String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    int lowStockThreshold,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+  });
+}
+
+/// @nodoc
+class _$FoodItemUpdateCopyWithImpl<$Res, $Val extends FoodItemUpdate>
+    implements $FoodItemUpdateCopyWith<$Res> {
+  _$FoodItemUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? description = null,
+    Object? categoryId = freezed,
+    Object? locationId = freezed,
+    Object? unit = null,
+    Object? lowStockThreshold = null,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            unit: null == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as PantryUnit,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageURL: null == imageURL
+                ? _value.imageURL
+                : imageURL // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemUpdateImplCopyWith<$Res>
+    implements $FoodItemUpdateCopyWith<$Res> {
+  factory _$$FoodItemUpdateImplCopyWith(
+    _$FoodItemUpdateImpl value,
+    $Res Function(_$FoodItemUpdateImpl) then,
+  ) = __$$FoodItemUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String description,
+    String? categoryId,
+    String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    int lowStockThreshold,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+  });
+}
+
+/// @nodoc
+class __$$FoodItemUpdateImplCopyWithImpl<$Res>
+    extends _$FoodItemUpdateCopyWithImpl<$Res, _$FoodItemUpdateImpl>
+    implements _$$FoodItemUpdateImplCopyWith<$Res> {
+  __$$FoodItemUpdateImplCopyWithImpl(
+    _$FoodItemUpdateImpl _value,
+    $Res Function(_$FoodItemUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? description = null,
+    Object? categoryId = freezed,
+    Object? locationId = freezed,
+    Object? unit = null,
+    Object? lowStockThreshold = null,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+  }) {
+    return _then(
+      _$FoodItemUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        unit: null == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as PantryUnit,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageURL: null == imageURL
+            ? _value.imageURL
+            : imageURL // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$FoodItemUpdateImpl implements _FoodItemUpdate {
+  const _$FoodItemUpdateImpl({
+    required this.name,
+    required this.description,
+    this.categoryId,
+    this.locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required this.unit,
+    required this.lowStockThreshold,
+    required this.barcode,
+    required this.notes,
+    required this.icon,
+    required this.imageURL,
+  });
+
+  factory _$FoodItemUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  final String? categoryId;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  final PantryUnit unit;
+  @override
+  final int lowStockThreshold;
+  @override
+  final String barcode;
+  @override
+  final String notes;
+  @override
+  final String icon;
+  @override
+  final String imageURL;
+
+  @override
+  String toString() {
+    return 'FoodItemUpdate(name: $name, description: $description, categoryId: $categoryId, locationId: $locationId, unit: $unit, lowStockThreshold: $lowStockThreshold, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.imageURL, imageURL) ||
+                other.imageURL == imageURL));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    description,
+    categoryId,
+    locationId,
+    unit,
+    lowStockThreshold,
+    barcode,
+    notes,
+    icon,
+    imageURL,
+  );
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemUpdateImplCopyWith<_$FoodItemUpdateImpl> get copyWith =>
+      __$$FoodItemUpdateImplCopyWithImpl<_$FoodItemUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemUpdateImplToJson(this);
+  }
+}
+
+abstract class _FoodItemUpdate implements FoodItemUpdate {
+  const factory _FoodItemUpdate({
+    required final String name,
+    required final String description,
+    final String? categoryId,
+    final String? locationId,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required final PantryUnit unit,
+    required final int lowStockThreshold,
+    required final String barcode,
+    required final String notes,
+    required final String icon,
+    required final String imageURL,
+  }) = _$FoodItemUpdateImpl;
+
+  factory _FoodItemUpdate.fromJson(Map<String, dynamic> json) =
+      _$FoodItemUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  String? get categoryId;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit;
+  @override
+  int get lowStockThreshold;
+  @override
+  String get barcode;
+  @override
+  String get notes;
+  @override
+  String get icon;
+  @override
+  String get imageURL;
+
+  /// Create a copy of FoodItemUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemUpdateImplCopyWith<_$FoodItemUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemOut _$FoodItemOutFromJson(Map<String, dynamic> json) {
+  return _FoodItemOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expiryDate => throw _privateConstructorUsedError;
+  int get lowStockThreshold => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price => throw _privateConstructorUsedError;
+  String get barcode => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get icon => throw _privateConstructorUsedError;
+  String get imageURL => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get consumedAt => throw _privateConstructorUsedError;
+  List<int> get firedReminders => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+  FoodCategoryOut? get category => throw _privateConstructorUsedError;
+  FoodLocationSummary? get location => throw _privateConstructorUsedError;
+  List<FoodWarningOut> get warnings => throw _privateConstructorUsedError;
+  List<FoodItemBatchOut> get batches => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemOutCopyWith<FoodItemOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemOutCopyWith<$Res> {
+  factory $FoodItemOutCopyWith(
+    FoodItemOut value,
+    $Res Function(FoodItemOut) then,
+  ) = _$FoodItemOutCopyWithImpl<$Res, FoodItemOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expiryDate,
+    int lowStockThreshold,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? consumedAt,
+    List<int> firedReminders,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    FoodCategoryOut? category,
+    FoodLocationSummary? location,
+    List<FoodWarningOut> warnings,
+    List<FoodItemBatchOut> batches,
+  });
+
+  $FoodCategoryOutCopyWith<$Res>? get category;
+  $FoodLocationSummaryCopyWith<$Res>? get location;
+}
+
+/// @nodoc
+class _$FoodItemOutCopyWithImpl<$Res, $Val extends FoodItemOut>
+    implements $FoodItemOutCopyWith<$Res> {
+  _$FoodItemOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? unit = null,
+    Object? expiryDate = freezed,
+    Object? lowStockThreshold = null,
+    Object? price = freezed,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+    Object? consumedAt = freezed,
+    Object? firedReminders = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? category = freezed,
+    Object? location = freezed,
+    Object? warnings = null,
+    Object? batches = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            unit: null == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as PantryUnit,
+            expiryDate: freezed == expiryDate
+                ? _value.expiryDate
+                : expiryDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as int,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as num?,
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageURL: null == imageURL
+                ? _value.imageURL
+                : imageURL // ignore: cast_nullable_to_non_nullable
+                      as String,
+            consumedAt: freezed == consumedAt
+                ? _value.consumedAt
+                : consumedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            firedReminders: null == firedReminders
+                ? _value.firedReminders
+                : firedReminders // ignore: cast_nullable_to_non_nullable
+                      as List<int>,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            category: freezed == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as FoodCategoryOut?,
+            location: freezed == location
+                ? _value.location
+                : location // ignore: cast_nullable_to_non_nullable
+                      as FoodLocationSummary?,
+            warnings: null == warnings
+                ? _value.warnings
+                : warnings // ignore: cast_nullable_to_non_nullable
+                      as List<FoodWarningOut>,
+            batches: null == batches
+                ? _value.batches
+                : batches // ignore: cast_nullable_to_non_nullable
+                      as List<FoodItemBatchOut>,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodCategoryOutCopyWith<$Res>? get category {
+    if (_value.category == null) {
+      return null;
+    }
+
+    return $FoodCategoryOutCopyWith<$Res>(_value.category!, (value) {
+      return _then(_value.copyWith(category: value) as $Val);
+    });
+  }
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $FoodLocationSummaryCopyWith<$Res>? get location {
+    if (_value.location == null) {
+      return null;
+    }
+
+    return $FoodLocationSummaryCopyWith<$Res>(_value.location!, (value) {
+      return _then(_value.copyWith(location: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemOutImplCopyWith<$Res>
+    implements $FoodItemOutCopyWith<$Res> {
+  factory _$$FoodItemOutImplCopyWith(
+    _$FoodItemOutImpl value,
+    $Res Function(_$FoodItemOutImpl) then,
+  ) = __$$FoodItemOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? expiryDate,
+    int lowStockThreshold,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    num? price,
+    String barcode,
+    String notes,
+    String icon,
+    String imageURL,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? consumedAt,
+    List<int> firedReminders,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    FoodCategoryOut? category,
+    FoodLocationSummary? location,
+    List<FoodWarningOut> warnings,
+    List<FoodItemBatchOut> batches,
+  });
+
+  @override
+  $FoodCategoryOutCopyWith<$Res>? get category;
+  @override
+  $FoodLocationSummaryCopyWith<$Res>? get location;
+}
+
+/// @nodoc
+class __$$FoodItemOutImplCopyWithImpl<$Res>
+    extends _$FoodItemOutCopyWithImpl<$Res, _$FoodItemOutImpl>
+    implements _$$FoodItemOutImplCopyWith<$Res> {
+  __$$FoodItemOutImplCopyWithImpl(
+    _$FoodItemOutImpl _value,
+    $Res Function(_$FoodItemOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? quantity = null,
+    Object? unit = null,
+    Object? expiryDate = freezed,
+    Object? lowStockThreshold = null,
+    Object? price = freezed,
+    Object? barcode = null,
+    Object? notes = null,
+    Object? icon = null,
+    Object? imageURL = null,
+    Object? consumedAt = freezed,
+    Object? firedReminders = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? category = freezed,
+    Object? location = freezed,
+    Object? warnings = null,
+    Object? batches = null,
+  }) {
+    return _then(
+      _$FoodItemOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        unit: null == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as PantryUnit,
+        expiryDate: freezed == expiryDate
+            ? _value.expiryDate
+            : expiryDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as int,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as num?,
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageURL: null == imageURL
+            ? _value.imageURL
+            : imageURL // ignore: cast_nullable_to_non_nullable
+                  as String,
+        consumedAt: freezed == consumedAt
+            ? _value.consumedAt
+            : consumedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        firedReminders: null == firedReminders
+            ? _value._firedReminders
+            : firedReminders // ignore: cast_nullable_to_non_nullable
+                  as List<int>,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        category: freezed == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as FoodCategoryOut?,
+        location: freezed == location
+            ? _value.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as FoodLocationSummary?,
+        warnings: null == warnings
+            ? _value._warnings
+            : warnings // ignore: cast_nullable_to_non_nullable
+                  as List<FoodWarningOut>,
+        batches: null == batches
+            ? _value._batches
+            : batches // ignore: cast_nullable_to_non_nullable
+                  as List<FoodItemBatchOut>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodItemOutImpl implements _FoodItemOut {
+  const _$FoodItemOutImpl({
+    required this.id,
+    required this.name,
+    required this.description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.quantity = 0,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required this.unit,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.expiryDate,
+    required this.lowStockThreshold,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    this.price,
+    required this.barcode,
+    required this.notes,
+    required this.icon,
+    required this.imageURL,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.consumedAt,
+    final List<int> firedReminders = const <int>[],
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+    this.category,
+    this.location,
+    final List<FoodWarningOut> warnings = const <FoodWarningOut>[],
+    final List<FoodItemBatchOut> batches = const <FoodItemBatchOut>[],
+  }) : _firedReminders = firedReminders,
+       _warnings = warnings,
+       _batches = batches;
+
+  factory _$FoodItemOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  final PantryUnit unit;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? expiryDate;
+  @override
+  final int lowStockThreshold;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  final num? price;
+  @override
+  final String barcode;
+  @override
+  final String notes;
+  @override
+  final String icon;
+  @override
+  final String imageURL;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? consumedAt;
+  final List<int> _firedReminders;
+  @override
+  @JsonKey()
+  List<int> get firedReminders {
+    if (_firedReminders is EqualUnmodifiableListView) return _firedReminders;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_firedReminders);
+  }
+
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+  @override
+  final FoodCategoryOut? category;
+  @override
+  final FoodLocationSummary? location;
+  final List<FoodWarningOut> _warnings;
+  @override
+  @JsonKey()
+  List<FoodWarningOut> get warnings {
+    if (_warnings is EqualUnmodifiableListView) return _warnings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_warnings);
+  }
+
+  final List<FoodItemBatchOut> _batches;
+  @override
+  @JsonKey()
+  List<FoodItemBatchOut> get batches {
+    if (_batches is EqualUnmodifiableListView) return _batches;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_batches);
+  }
+
+  @override
+  String toString() {
+    return 'FoodItemOut(id: $id, name: $name, description: $description, quantity: $quantity, unit: $unit, expiryDate: $expiryDate, lowStockThreshold: $lowStockThreshold, price: $price, barcode: $barcode, notes: $notes, icon: $icon, imageURL: $imageURL, consumedAt: $consumedAt, firedReminders: $firedReminders, createdAt: $createdAt, updatedAt: $updatedAt, category: $category, location: $location, warnings: $warnings, batches: $batches)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.expiryDate, expiryDate) ||
+                other.expiryDate == expiryDate) &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.imageURL, imageURL) ||
+                other.imageURL == imageURL) &&
+            (identical(other.consumedAt, consumedAt) ||
+                other.consumedAt == consumedAt) &&
+            const DeepCollectionEquality().equals(
+              other._firedReminders,
+              _firedReminders,
+            ) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.location, location) ||
+                other.location == location) &&
+            const DeepCollectionEquality().equals(other._warnings, _warnings) &&
+            const DeepCollectionEquality().equals(other._batches, _batches));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    name,
+    description,
+    quantity,
+    unit,
+    expiryDate,
+    lowStockThreshold,
+    price,
+    barcode,
+    notes,
+    icon,
+    imageURL,
+    consumedAt,
+    const DeepCollectionEquality().hash(_firedReminders),
+    createdAt,
+    updatedAt,
+    category,
+    location,
+    const DeepCollectionEquality().hash(_warnings),
+    const DeepCollectionEquality().hash(_batches),
+  ]);
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemOutImplCopyWith<_$FoodItemOutImpl> get copyWith =>
+      __$$FoodItemOutImplCopyWithImpl<_$FoodItemOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemOutImplToJson(this);
+  }
+}
+
+abstract class _FoodItemOut implements FoodItemOut {
+  const factory _FoodItemOut({
+    required final String id,
+    required final String name,
+    required final String description,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required final PantryUnit unit,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? expiryDate,
+    required final int lowStockThreshold,
+    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    final num? price,
+    required final String barcode,
+    required final String notes,
+    required final String icon,
+    required final String imageURL,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? consumedAt,
+    final List<int> firedReminders,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+    final FoodCategoryOut? category,
+    final FoodLocationSummary? location,
+    final List<FoodWarningOut> warnings,
+    final List<FoodItemBatchOut> batches,
+  }) = _$FoodItemOutImpl;
+
+  factory _FoodItemOut.fromJson(Map<String, dynamic> json) =
+      _$FoodItemOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get expiryDate;
+  @override
+  int get lowStockThreshold;
+  @override
+  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  num? get price;
+  @override
+  String get barcode;
+  @override
+  String get notes;
+  @override
+  String get icon;
+  @override
+  String get imageURL;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get consumedAt;
+  @override
+  List<int> get firedReminders;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+  @override
+  FoodCategoryOut? get category;
+  @override
+  FoodLocationSummary? get location;
+  @override
+  List<FoodWarningOut> get warnings;
+  @override
+  List<FoodItemBatchOut> get batches;
+
+  /// Create a copy of FoodItemOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemOutImplCopyWith<_$FoodItemOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemQuery _$FoodItemQueryFromJson(Map<String, dynamic> json) {
+  return _FoodItemQuery.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemQuery {
+  String? get categoryId => throw _privateConstructorUsedError;
+  bool? get expired => throw _privateConstructorUsedError;
+  bool? get expiringSoon => throw _privateConstructorUsedError;
+  bool? get lowStock => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  int? get limit => throw _privateConstructorUsedError;
+  int? get offset => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemQuery to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemQueryCopyWith<FoodItemQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemQueryCopyWith<$Res> {
+  factory $FoodItemQueryCopyWith(
+    FoodItemQuery value,
+    $Res Function(FoodItemQuery) then,
+  ) = _$FoodItemQueryCopyWithImpl<$Res, FoodItemQuery>;
+  @useResult
+  $Res call({
+    String? categoryId,
+    bool? expired,
+    bool? expiringSoon,
+    bool? lowStock,
+    String? locationId,
+    int? limit,
+    int? offset,
+  });
+}
+
+/// @nodoc
+class _$FoodItemQueryCopyWithImpl<$Res, $Val extends FoodItemQuery>
+    implements $FoodItemQueryCopyWith<$Res> {
+  _$FoodItemQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = freezed,
+    Object? expired = freezed,
+    Object? expiringSoon = freezed,
+    Object? lowStock = freezed,
+    Object? locationId = freezed,
+    Object? limit = freezed,
+    Object? offset = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            expired: freezed == expired
+                ? _value.expired
+                : expired // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            expiringSoon: freezed == expiringSoon
+                ? _value.expiringSoon
+                : expiringSoon // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            lowStock: freezed == lowStock
+                ? _value.lowStock
+                : lowStock // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            limit: freezed == limit
+                ? _value.limit
+                : limit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            offset: freezed == offset
+                ? _value.offset
+                : offset // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemQueryImplCopyWith<$Res>
+    implements $FoodItemQueryCopyWith<$Res> {
+  factory _$$FoodItemQueryImplCopyWith(
+    _$FoodItemQueryImpl value,
+    $Res Function(_$FoodItemQueryImpl) then,
+  ) = __$$FoodItemQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? categoryId,
+    bool? expired,
+    bool? expiringSoon,
+    bool? lowStock,
+    String? locationId,
+    int? limit,
+    int? offset,
+  });
+}
+
+/// @nodoc
+class __$$FoodItemQueryImplCopyWithImpl<$Res>
+    extends _$FoodItemQueryCopyWithImpl<$Res, _$FoodItemQueryImpl>
+    implements _$$FoodItemQueryImplCopyWith<$Res> {
+  __$$FoodItemQueryImplCopyWithImpl(
+    _$FoodItemQueryImpl _value,
+    $Res Function(_$FoodItemQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = freezed,
+    Object? expired = freezed,
+    Object? expiringSoon = freezed,
+    Object? lowStock = freezed,
+    Object? locationId = freezed,
+    Object? limit = freezed,
+    Object? offset = freezed,
+  }) {
+    return _then(
+      _$FoodItemQueryImpl(
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        expired: freezed == expired
+            ? _value.expired
+            : expired // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        expiringSoon: freezed == expiringSoon
+            ? _value.expiringSoon
+            : expiringSoon // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        lowStock: freezed == lowStock
+            ? _value.lowStock
+            : lowStock // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        limit: freezed == limit
+            ? _value.limit
+            : limit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        offset: freezed == offset
+            ? _value.offset
+            : offset // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodItemQueryImpl extends _FoodItemQuery {
+  const _$FoodItemQueryImpl({
+    this.categoryId,
+    this.expired,
+    this.expiringSoon,
+    this.lowStock,
+    this.locationId,
+    this.limit,
+    this.offset,
+  }) : super._();
+
+  factory _$FoodItemQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemQueryImplFromJson(json);
+
+  @override
+  final String? categoryId;
+  @override
+  final bool? expired;
+  @override
+  final bool? expiringSoon;
+  @override
+  final bool? lowStock;
+  @override
+  final String? locationId;
+  @override
+  final int? limit;
+  @override
+  final int? offset;
+
+  @override
+  String toString() {
+    return 'FoodItemQuery(categoryId: $categoryId, expired: $expired, expiringSoon: $expiringSoon, lowStock: $lowStock, locationId: $locationId, limit: $limit, offset: $offset)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemQueryImpl &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.expired, expired) || other.expired == expired) &&
+            (identical(other.expiringSoon, expiringSoon) ||
+                other.expiringSoon == expiringSoon) &&
+            (identical(other.lowStock, lowStock) ||
+                other.lowStock == lowStock) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.limit, limit) || other.limit == limit) &&
+            (identical(other.offset, offset) || other.offset == offset));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    categoryId,
+    expired,
+    expiringSoon,
+    lowStock,
+    locationId,
+    limit,
+    offset,
+  );
+
+  /// Create a copy of FoodItemQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemQueryImplCopyWith<_$FoodItemQueryImpl> get copyWith =>
+      __$$FoodItemQueryImplCopyWithImpl<_$FoodItemQueryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemQueryImplToJson(this);
+  }
+}
+
+abstract class _FoodItemQuery extends FoodItemQuery {
+  const factory _FoodItemQuery({
+    final String? categoryId,
+    final bool? expired,
+    final bool? expiringSoon,
+    final bool? lowStock,
+    final String? locationId,
+    final int? limit,
+    final int? offset,
+  }) = _$FoodItemQueryImpl;
+  const _FoodItemQuery._() : super._();
+
+  factory _FoodItemQuery.fromJson(Map<String, dynamic> json) =
+      _$FoodItemQueryImpl.fromJson;
+
+  @override
+  String? get categoryId;
+  @override
+  bool? get expired;
+  @override
+  bool? get expiringSoon;
+  @override
+  bool? get lowStock;
+  @override
+  String? get locationId;
+  @override
+  int? get limit;
+  @override
+  int? get offset;
+
+  /// Create a copy of FoodItemQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemQueryImplCopyWith<_$FoodItemQueryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodItemPaginatedResult _$FoodItemPaginatedResultFromJson(
+  Map<String, dynamic> json,
+) {
+  return _FoodItemPaginatedResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodItemPaginatedResult {
+  List<FoodItemOut> get items => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodItemPaginatedResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodItemPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodItemPaginatedResultCopyWith<FoodItemPaginatedResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodItemPaginatedResultCopyWith<$Res> {
+  factory $FoodItemPaginatedResultCopyWith(
+    FoodItemPaginatedResult value,
+    $Res Function(FoodItemPaginatedResult) then,
+  ) = _$FoodItemPaginatedResultCopyWithImpl<$Res, FoodItemPaginatedResult>;
+  @useResult
+  $Res call({List<FoodItemOut> items, int total});
+}
+
+/// @nodoc
+class _$FoodItemPaginatedResultCopyWithImpl<
+  $Res,
+  $Val extends FoodItemPaginatedResult
+>
+    implements $FoodItemPaginatedResultCopyWith<$Res> {
+  _$FoodItemPaginatedResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodItemPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? total = null}) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<FoodItemOut>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodItemPaginatedResultImplCopyWith<$Res>
+    implements $FoodItemPaginatedResultCopyWith<$Res> {
+  factory _$$FoodItemPaginatedResultImplCopyWith(
+    _$FoodItemPaginatedResultImpl value,
+    $Res Function(_$FoodItemPaginatedResultImpl) then,
+  ) = __$$FoodItemPaginatedResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<FoodItemOut> items, int total});
+}
+
+/// @nodoc
+class __$$FoodItemPaginatedResultImplCopyWithImpl<$Res>
+    extends
+        _$FoodItemPaginatedResultCopyWithImpl<
+          $Res,
+          _$FoodItemPaginatedResultImpl
+        >
+    implements _$$FoodItemPaginatedResultImplCopyWith<$Res> {
+  __$$FoodItemPaginatedResultImplCopyWithImpl(
+    _$FoodItemPaginatedResultImpl _value,
+    $Res Function(_$FoodItemPaginatedResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodItemPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null, Object? total = null}) {
+    return _then(
+      _$FoodItemPaginatedResultImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<FoodItemOut>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodItemPaginatedResultImpl implements _FoodItemPaginatedResult {
+  const _$FoodItemPaginatedResultImpl({
+    required final List<FoodItemOut> items,
+    required this.total,
+  }) : _items = items;
+
+  factory _$FoodItemPaginatedResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodItemPaginatedResultImplFromJson(json);
+
+  final List<FoodItemOut> _items;
+  @override
+  List<FoodItemOut> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  final int total;
+
+  @override
+  String toString() {
+    return 'FoodItemPaginatedResult(items: $items, total: $total)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodItemPaginatedResultImpl &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+  );
+
+  /// Create a copy of FoodItemPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodItemPaginatedResultImplCopyWith<_$FoodItemPaginatedResultImpl>
+  get copyWith =>
+      __$$FoodItemPaginatedResultImplCopyWithImpl<
+        _$FoodItemPaginatedResultImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodItemPaginatedResultImplToJson(this);
+  }
+}
+
+abstract class _FoodItemPaginatedResult implements FoodItemPaginatedResult {
+  const factory _FoodItemPaginatedResult({
+    required final List<FoodItemOut> items,
+    required final int total,
+  }) = _$FoodItemPaginatedResultImpl;
+
+  factory _FoodItemPaginatedResult.fromJson(Map<String, dynamic> json) =
+      _$FoodItemPaginatedResultImpl.fromJson;
+
+  @override
+  List<FoodItemOut> get items;
+  @override
+  int get total;
+
+  /// Create a copy of FoodItemPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodItemPaginatedResultImplCopyWith<_$FoodItemPaginatedResultImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ConsumeRequest _$ConsumeRequestFromJson(Map<String, dynamic> json) {
+  return _ConsumeRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ConsumeRequest {
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+
+  /// Serializes this ConsumeRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ConsumeRequestCopyWith<ConsumeRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ConsumeRequestCopyWith<$Res> {
+  factory $ConsumeRequestCopyWith(
+    ConsumeRequest value,
+    $Res Function(ConsumeRequest) then,
+  ) = _$ConsumeRequestCopyWithImpl<$Res, ConsumeRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+  });
+}
+
+/// @nodoc
+class _$ConsumeRequestCopyWithImpl<$Res, $Val extends ConsumeRequest>
+    implements $ConsumeRequestCopyWith<$Res> {
+  _$ConsumeRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quantity = null}) {
+    return _then(
+      _value.copyWith(
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ConsumeRequestImplCopyWith<$Res>
+    implements $ConsumeRequestCopyWith<$Res> {
+  factory _$$ConsumeRequestImplCopyWith(
+    _$ConsumeRequestImpl value,
+    $Res Function(_$ConsumeRequestImpl) then,
+  ) = __$$ConsumeRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+  });
+}
+
+/// @nodoc
+class __$$ConsumeRequestImplCopyWithImpl<$Res>
+    extends _$ConsumeRequestCopyWithImpl<$Res, _$ConsumeRequestImpl>
+    implements _$$ConsumeRequestImplCopyWith<$Res> {
+  __$$ConsumeRequestImplCopyWithImpl(
+    _$ConsumeRequestImpl _value,
+    $Res Function(_$ConsumeRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? quantity = null}) {
+    return _then(
+      _$ConsumeRequestImpl(
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ConsumeRequestImpl implements _ConsumeRequest {
+  const _$ConsumeRequestImpl({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) required this.quantity,
+  });
+
+  factory _$ConsumeRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ConsumeRequestImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+
+  @override
+  String toString() {
+    return 'ConsumeRequest(quantity: $quantity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ConsumeRequestImpl &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, quantity);
+
+  /// Create a copy of ConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ConsumeRequestImplCopyWith<_$ConsumeRequestImpl> get copyWith =>
+      __$$ConsumeRequestImplCopyWithImpl<_$ConsumeRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ConsumeRequestImplToJson(this);
+  }
+}
+
+abstract class _ConsumeRequest implements ConsumeRequest {
+  const factory _ConsumeRequest({
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+    required final num quantity,
+  }) = _$ConsumeRequestImpl;
+
+  factory _ConsumeRequest.fromJson(Map<String, dynamic> json) =
+      _$ConsumeRequestImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+
+  /// Create a copy of ConsumeRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ConsumeRequestImplCopyWith<_$ConsumeRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodWarningOut _$FoodWarningOutFromJson(Map<String, dynamic> json) {
+  return _FoodWarningOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodWarningOut {
+  String get id => throw _privateConstructorUsedError;
+  String get warningId => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get publishedDate => throw _privateConstructorUsedError;
+  String get detailUrl => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodWarningOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodWarningOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodWarningOutCopyWith<FoodWarningOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodWarningOutCopyWith<$Res> {
+  factory $FoodWarningOutCopyWith(
+    FoodWarningOut value,
+    $Res Function(FoodWarningOut) then,
+  ) = _$FoodWarningOutCopyWithImpl<$Res, FoodWarningOut>;
+  @useResult
+  $Res call({
+    String id,
+    String warningId,
+    String title,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? publishedDate,
+    String detailUrl,
+  });
+}
+
+/// @nodoc
+class _$FoodWarningOutCopyWithImpl<$Res, $Val extends FoodWarningOut>
+    implements $FoodWarningOutCopyWith<$Res> {
+  _$FoodWarningOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodWarningOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? warningId = null,
+    Object? title = null,
+    Object? publishedDate = freezed,
+    Object? detailUrl = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            warningId: null == warningId
+                ? _value.warningId
+                : warningId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            title: null == title
+                ? _value.title
+                : title // ignore: cast_nullable_to_non_nullable
+                      as String,
+            publishedDate: freezed == publishedDate
+                ? _value.publishedDate
+                : publishedDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            detailUrl: null == detailUrl
+                ? _value.detailUrl
+                : detailUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodWarningOutImplCopyWith<$Res>
+    implements $FoodWarningOutCopyWith<$Res> {
+  factory _$$FoodWarningOutImplCopyWith(
+    _$FoodWarningOutImpl value,
+    $Res Function(_$FoodWarningOutImpl) then,
+  ) = __$$FoodWarningOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String warningId,
+    String title,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? publishedDate,
+    String detailUrl,
+  });
+}
+
+/// @nodoc
+class __$$FoodWarningOutImplCopyWithImpl<$Res>
+    extends _$FoodWarningOutCopyWithImpl<$Res, _$FoodWarningOutImpl>
+    implements _$$FoodWarningOutImplCopyWith<$Res> {
+  __$$FoodWarningOutImplCopyWithImpl(
+    _$FoodWarningOutImpl _value,
+    $Res Function(_$FoodWarningOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodWarningOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? warningId = null,
+    Object? title = null,
+    Object? publishedDate = freezed,
+    Object? detailUrl = null,
+  }) {
+    return _then(
+      _$FoodWarningOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        warningId: null == warningId
+            ? _value.warningId
+            : warningId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        title: null == title
+            ? _value.title
+            : title // ignore: cast_nullable_to_non_nullable
+                  as String,
+        publishedDate: freezed == publishedDate
+            ? _value.publishedDate
+            : publishedDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        detailUrl: null == detailUrl
+            ? _value.detailUrl
+            : detailUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodWarningOutImpl implements _FoodWarningOut {
+  const _$FoodWarningOutImpl({
+    required this.id,
+    required this.warningId,
+    required this.title,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.publishedDate,
+    required this.detailUrl,
+  });
+
+  factory _$FoodWarningOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodWarningOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String warningId;
+  @override
+  final String title;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? publishedDate;
+  @override
+  final String detailUrl;
+
+  @override
+  String toString() {
+    return 'FoodWarningOut(id: $id, warningId: $warningId, title: $title, publishedDate: $publishedDate, detailUrl: $detailUrl)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodWarningOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.warningId, warningId) ||
+                other.warningId == warningId) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.publishedDate, publishedDate) ||
+                other.publishedDate == publishedDate) &&
+            (identical(other.detailUrl, detailUrl) ||
+                other.detailUrl == detailUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, warningId, title, publishedDate, detailUrl);
+
+  /// Create a copy of FoodWarningOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodWarningOutImplCopyWith<_$FoodWarningOutImpl> get copyWith =>
+      __$$FoodWarningOutImplCopyWithImpl<_$FoodWarningOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodWarningOutImplToJson(this);
+  }
+}
+
+abstract class _FoodWarningOut implements FoodWarningOut {
+  const factory _FoodWarningOut({
+    required final String id,
+    required final String warningId,
+    required final String title,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? publishedDate,
+    required final String detailUrl,
+  }) = _$FoodWarningOutImpl;
+
+  factory _FoodWarningOut.fromJson(Map<String, dynamic> json) =
+      _$FoodWarningOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get warningId;
+  @override
+  String get title;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get publishedDate;
+  @override
+  String get detailUrl;
+
+  /// Create a copy of FoodWarningOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodWarningOutImplCopyWith<_$FoodWarningOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodStats _$FoodStatsFromJson(Map<String, dynamic> json) {
+  return _FoodStats.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodStats {
+  int get totalItems => throw _privateConstructorUsedError;
+  int get expiringSoon => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get stockValue => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get healthScore => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodStats to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodStatsCopyWith<FoodStats> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodStatsCopyWith<$Res> {
+  factory $FoodStatsCopyWith(FoodStats value, $Res Function(FoodStats) then) =
+      _$FoodStatsCopyWithImpl<$Res, FoodStats>;
+  @useResult
+  $Res call({
+    int totalItems,
+    int expiringSoon,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num stockValue,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num healthScore,
+  });
+}
+
+/// @nodoc
+class _$FoodStatsCopyWithImpl<$Res, $Val extends FoodStats>
+    implements $FoodStatsCopyWith<$Res> {
+  _$FoodStatsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalItems = null,
+    Object? expiringSoon = null,
+    Object? stockValue = null,
+    Object? healthScore = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            totalItems: null == totalItems
+                ? _value.totalItems
+                : totalItems // ignore: cast_nullable_to_non_nullable
+                      as int,
+            expiringSoon: null == expiringSoon
+                ? _value.expiringSoon
+                : expiringSoon // ignore: cast_nullable_to_non_nullable
+                      as int,
+            stockValue: null == stockValue
+                ? _value.stockValue
+                : stockValue // ignore: cast_nullable_to_non_nullable
+                      as num,
+            healthScore: null == healthScore
+                ? _value.healthScore
+                : healthScore // ignore: cast_nullable_to_non_nullable
+                      as num,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodStatsImplCopyWith<$Res>
+    implements $FoodStatsCopyWith<$Res> {
+  factory _$$FoodStatsImplCopyWith(
+    _$FoodStatsImpl value,
+    $Res Function(_$FoodStatsImpl) then,
+  ) = __$$FoodStatsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int totalItems,
+    int expiringSoon,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num stockValue,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num healthScore,
+  });
+}
+
+/// @nodoc
+class __$$FoodStatsImplCopyWithImpl<$Res>
+    extends _$FoodStatsCopyWithImpl<$Res, _$FoodStatsImpl>
+    implements _$$FoodStatsImplCopyWith<$Res> {
+  __$$FoodStatsImplCopyWithImpl(
+    _$FoodStatsImpl _value,
+    $Res Function(_$FoodStatsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? totalItems = null,
+    Object? expiringSoon = null,
+    Object? stockValue = null,
+    Object? healthScore = null,
+  }) {
+    return _then(
+      _$FoodStatsImpl(
+        totalItems: null == totalItems
+            ? _value.totalItems
+            : totalItems // ignore: cast_nullable_to_non_nullable
+                  as int,
+        expiringSoon: null == expiringSoon
+            ? _value.expiringSoon
+            : expiringSoon // ignore: cast_nullable_to_non_nullable
+                  as int,
+        stockValue: null == stockValue
+            ? _value.stockValue
+            : stockValue // ignore: cast_nullable_to_non_nullable
+                  as num,
+        healthScore: null == healthScore
+            ? _value.healthScore
+            : healthScore // ignore: cast_nullable_to_non_nullable
+                  as num,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodStatsImpl implements _FoodStats {
+  const _$FoodStatsImpl({
+    required this.totalItems,
+    required this.expiringSoon,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.stockValue = 0,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.healthScore = 0,
+  });
+
+  factory _$FoodStatsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodStatsImplFromJson(json);
+
+  @override
+  final int totalItems;
+  @override
+  final int expiringSoon;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num stockValue;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num healthScore;
+
+  @override
+  String toString() {
+    return 'FoodStats(totalItems: $totalItems, expiringSoon: $expiringSoon, stockValue: $stockValue, healthScore: $healthScore)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodStatsImpl &&
+            (identical(other.totalItems, totalItems) ||
+                other.totalItems == totalItems) &&
+            (identical(other.expiringSoon, expiringSoon) ||
+                other.expiringSoon == expiringSoon) &&
+            (identical(other.stockValue, stockValue) ||
+                other.stockValue == stockValue) &&
+            (identical(other.healthScore, healthScore) ||
+                other.healthScore == healthScore));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    totalItems,
+    expiringSoon,
+    stockValue,
+    healthScore,
+  );
+
+  /// Create a copy of FoodStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodStatsImplCopyWith<_$FoodStatsImpl> get copyWith =>
+      __$$FoodStatsImplCopyWithImpl<_$FoodStatsImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodStatsImplToJson(this);
+  }
+}
+
+abstract class _FoodStats implements FoodStats {
+  const factory _FoodStats({
+    required final int totalItems,
+    required final int expiringSoon,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num stockValue,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num healthScore,
+  }) = _$FoodStatsImpl;
+
+  factory _FoodStats.fromJson(Map<String, dynamic> json) =
+      _$FoodStatsImpl.fromJson;
+
+  @override
+  int get totalItems;
+  @override
+  int get expiringSoon;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get stockValue;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get healthScore;
+
+  /// Create a copy of FoodStats
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodStatsImplCopyWith<_$FoodStatsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+LocationCount _$LocationCountFromJson(Map<String, dynamic> json) {
+  return _LocationCount.fromJson(json);
+}
+
+/// @nodoc
+mixin _$LocationCount {
+  String get locationId => throw _privateConstructorUsedError;
+  String get locationName => throw _privateConstructorUsedError;
+  int get count => throw _privateConstructorUsedError;
+
+  /// Serializes this LocationCount to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of LocationCount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LocationCountCopyWith<LocationCount> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $LocationCountCopyWith<$Res> {
+  factory $LocationCountCopyWith(
+    LocationCount value,
+    $Res Function(LocationCount) then,
+  ) = _$LocationCountCopyWithImpl<$Res, LocationCount>;
+  @useResult
+  $Res call({String locationId, String locationName, int count});
+}
+
+/// @nodoc
+class _$LocationCountCopyWithImpl<$Res, $Val extends LocationCount>
+    implements $LocationCountCopyWith<$Res> {
+  _$LocationCountCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of LocationCount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? locationId = null,
+    Object? locationName = null,
+    Object? count = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            locationId: null == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationName: null == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            count: null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$LocationCountImplCopyWith<$Res>
+    implements $LocationCountCopyWith<$Res> {
+  factory _$$LocationCountImplCopyWith(
+    _$LocationCountImpl value,
+    $Res Function(_$LocationCountImpl) then,
+  ) = __$$LocationCountImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String locationId, String locationName, int count});
+}
+
+/// @nodoc
+class __$$LocationCountImplCopyWithImpl<$Res>
+    extends _$LocationCountCopyWithImpl<$Res, _$LocationCountImpl>
+    implements _$$LocationCountImplCopyWith<$Res> {
+  __$$LocationCountImplCopyWithImpl(
+    _$LocationCountImpl _value,
+    $Res Function(_$LocationCountImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of LocationCount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? locationId = null,
+    Object? locationName = null,
+    Object? count = null,
+  }) {
+    return _then(
+      _$LocationCountImpl(
+        locationId: null == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationName: null == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        count: null == count
+            ? _value.count
+            : count // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$LocationCountImpl implements _LocationCount {
+  const _$LocationCountImpl({
+    required this.locationId,
+    required this.locationName,
+    required this.count,
+  });
+
+  factory _$LocationCountImpl.fromJson(Map<String, dynamic> json) =>
+      _$$LocationCountImplFromJson(json);
+
+  @override
+  final String locationId;
+  @override
+  final String locationName;
+  @override
+  final int count;
+
+  @override
+  String toString() {
+    return 'LocationCount(locationId: $locationId, locationName: $locationName, count: $count)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$LocationCountImpl &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.count, count) || other.count == count));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, locationId, locationName, count);
+
+  /// Create a copy of LocationCount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LocationCountImplCopyWith<_$LocationCountImpl> get copyWith =>
+      __$$LocationCountImplCopyWithImpl<_$LocationCountImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$LocationCountImplToJson(this);
+  }
+}
+
+abstract class _LocationCount implements LocationCount {
+  const factory _LocationCount({
+    required final String locationId,
+    required final String locationName,
+    required final int count,
+  }) = _$LocationCountImpl;
+
+  factory _LocationCount.fromJson(Map<String, dynamic> json) =
+      _$LocationCountImpl.fromJson;
+
+  @override
+  String get locationId;
+  @override
+  String get locationName;
+  @override
+  int get count;
+
+  /// Create a copy of LocationCount
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LocationCountImplCopyWith<_$LocationCountImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodLocationSummary _$FoodLocationSummaryFromJson(Map<String, dynamic> json) {
+  return _FoodLocationSummary.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodLocationSummary {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodLocationSummary to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodLocationSummaryCopyWith<FoodLocationSummary> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodLocationSummaryCopyWith<$Res> {
+  factory $FoodLocationSummaryCopyWith(
+    FoodLocationSummary value,
+    $Res Function(FoodLocationSummary) then,
+  ) = _$FoodLocationSummaryCopyWithImpl<$Res, FoodLocationSummary>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$FoodLocationSummaryCopyWithImpl<$Res, $Val extends FoodLocationSummary>
+    implements $FoodLocationSummaryCopyWith<$Res> {
+  _$FoodLocationSummaryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodLocationSummaryImplCopyWith<$Res>
+    implements $FoodLocationSummaryCopyWith<$Res> {
+  factory _$$FoodLocationSummaryImplCopyWith(
+    _$FoodLocationSummaryImpl value,
+    $Res Function(_$FoodLocationSummaryImpl) then,
+  ) = __$$FoodLocationSummaryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$FoodLocationSummaryImplCopyWithImpl<$Res>
+    extends _$FoodLocationSummaryCopyWithImpl<$Res, _$FoodLocationSummaryImpl>
+    implements _$$FoodLocationSummaryImplCopyWith<$Res> {
+  __$$FoodLocationSummaryImplCopyWithImpl(
+    _$FoodLocationSummaryImpl _value,
+    $Res Function(_$FoodLocationSummaryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$FoodLocationSummaryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodLocationSummaryImpl implements _FoodLocationSummary {
+  const _$FoodLocationSummaryImpl({
+    required this.id,
+    required this.name,
+    required this.description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$FoodLocationSummaryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodLocationSummaryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'FoodLocationSummary(id: $id, name: $name, description: $description, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodLocationSummaryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, description, createdAt, updatedAt);
+
+  /// Create a copy of FoodLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodLocationSummaryImplCopyWith<_$FoodLocationSummaryImpl> get copyWith =>
+      __$$FoodLocationSummaryImplCopyWithImpl<_$FoodLocationSummaryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodLocationSummaryImplToJson(this);
+  }
+}
+
+abstract class _FoodLocationSummary implements FoodLocationSummary {
+  const factory _FoodLocationSummary({
+    required final String id,
+    required final String name,
+    required final String description,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$FoodLocationSummaryImpl;
+
+  factory _FoodLocationSummary.fromJson(Map<String, dynamic> json) =
+      _$FoodLocationSummaryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of FoodLocationSummary
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodLocationSummaryImplCopyWith<_$FoodLocationSummaryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodAuditLogOut _$FoodAuditLogOutFromJson(Map<String, dynamic> json) {
+  return _FoodAuditLogOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodAuditLogOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  String? get foodItemId => throw _privateConstructorUsedError;
+  String get itemName => throw _privateConstructorUsedError;
+  String get categoryName => throw _privateConstructorUsedError;
+  String get locationName => throw _privateConstructorUsedError;
+  String get action => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodAuditLogOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodAuditLogOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodAuditLogOutCopyWith<FoodAuditLogOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodAuditLogOutCopyWith<$Res> {
+  factory $FoodAuditLogOutCopyWith(
+    FoodAuditLogOut value,
+    $Res Function(FoodAuditLogOut) then,
+  ) = _$FoodAuditLogOutCopyWithImpl<$Res, FoodAuditLogOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    String? foodItemId,
+    String itemName,
+    String categoryName,
+    String locationName,
+    String action,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+  });
+}
+
+/// @nodoc
+class _$FoodAuditLogOutCopyWithImpl<$Res, $Val extends FoodAuditLogOut>
+    implements $FoodAuditLogOutCopyWith<$Res> {
+  _$FoodAuditLogOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodAuditLogOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? foodItemId = freezed,
+    Object? itemName = null,
+    Object? categoryName = null,
+    Object? locationName = null,
+    Object? action = null,
+    Object? quantity = null,
+    Object? unit = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            foodItemId: freezed == foodItemId
+                ? _value.foodItemId
+                : foodItemId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            itemName: null == itemName
+                ? _value.itemName
+                : itemName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryName: null == categoryName
+                ? _value.categoryName
+                : categoryName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationName: null == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as num,
+            unit: null == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as PantryUnit,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodAuditLogOutImplCopyWith<$Res>
+    implements $FoodAuditLogOutCopyWith<$Res> {
+  factory _$$FoodAuditLogOutImplCopyWith(
+    _$FoodAuditLogOutImpl value,
+    $Res Function(_$FoodAuditLogOutImpl) then,
+  ) = __$$FoodAuditLogOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    String? foodItemId,
+    String itemName,
+    String categoryName,
+    String locationName,
+    String action,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    PantryUnit unit,
+  });
+}
+
+/// @nodoc
+class __$$FoodAuditLogOutImplCopyWithImpl<$Res>
+    extends _$FoodAuditLogOutCopyWithImpl<$Res, _$FoodAuditLogOutImpl>
+    implements _$$FoodAuditLogOutImplCopyWith<$Res> {
+  __$$FoodAuditLogOutImplCopyWithImpl(
+    _$FoodAuditLogOutImpl _value,
+    $Res Function(_$FoodAuditLogOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodAuditLogOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? foodItemId = freezed,
+    Object? itemName = null,
+    Object? categoryName = null,
+    Object? locationName = null,
+    Object? action = null,
+    Object? quantity = null,
+    Object? unit = null,
+  }) {
+    return _then(
+      _$FoodAuditLogOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        foodItemId: freezed == foodItemId
+            ? _value.foodItemId
+            : foodItemId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        itemName: null == itemName
+            ? _value.itemName
+            : itemName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryName: null == categoryName
+            ? _value.categoryName
+            : categoryName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationName: null == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as num,
+        unit: null == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as PantryUnit,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodAuditLogOutImpl implements _FoodAuditLogOut {
+  const _$FoodAuditLogOutImpl({
+    required this.id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    this.foodItemId,
+    required this.itemName,
+    required this.categoryName,
+    required this.locationName,
+    required this.action,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.quantity = 0,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required this.unit,
+  });
+
+  factory _$FoodAuditLogOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodAuditLogOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  final String? foodItemId;
+  @override
+  final String itemName;
+  @override
+  final String categoryName;
+  @override
+  final String locationName;
+  @override
+  final String action;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  final num quantity;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  final PantryUnit unit;
+
+  @override
+  String toString() {
+    return 'FoodAuditLogOut(id: $id, createdAt: $createdAt, foodItemId: $foodItemId, itemName: $itemName, categoryName: $categoryName, locationName: $locationName, action: $action, quantity: $quantity, unit: $unit)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodAuditLogOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.foodItemId, foodItemId) ||
+                other.foodItemId == foodItemId) &&
+            (identical(other.itemName, itemName) ||
+                other.itemName == itemName) &&
+            (identical(other.categoryName, categoryName) ||
+                other.categoryName == categoryName) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.action, action) || other.action == action) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.unit, unit) || other.unit == unit));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    createdAt,
+    foodItemId,
+    itemName,
+    categoryName,
+    locationName,
+    action,
+    quantity,
+    unit,
+  );
+
+  /// Create a copy of FoodAuditLogOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodAuditLogOutImplCopyWith<_$FoodAuditLogOutImpl> get copyWith =>
+      __$$FoodAuditLogOutImplCopyWithImpl<_$FoodAuditLogOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodAuditLogOutImplToJson(this);
+  }
+}
+
+abstract class _FoodAuditLogOut implements FoodAuditLogOut {
+  const factory _FoodAuditLogOut({
+    required final String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    final String? foodItemId,
+    required final String itemName,
+    required final String categoryName,
+    required final String locationName,
+    required final String action,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num quantity,
+    @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+    required final PantryUnit unit,
+  }) = _$FoodAuditLogOutImpl;
+
+  factory _FoodAuditLogOut.fromJson(Map<String, dynamic> json) =
+      _$FoodAuditLogOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  String? get foodItemId;
+  @override
+  String get itemName;
+  @override
+  String get categoryName;
+  @override
+  String get locationName;
+  @override
+  String get action;
+  @override
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  num get quantity;
+  @override
+  @JsonKey(fromJson: PantryUnit.fromJson, toJson: _pantryUnitToJson)
+  PantryUnit get unit;
+
+  /// Create a copy of FoodAuditLogOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodAuditLogOutImplCopyWith<_$FoodAuditLogOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodAuditLogPaginatedResult _$FoodAuditLogPaginatedResultFromJson(
+  Map<String, dynamic> json,
+) {
+  return _FoodAuditLogPaginatedResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodAuditLogPaginatedResult {
+  List<FoodAuditLogOut> get entries => throw _privateConstructorUsedError;
+  int get total => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodAuditLogPaginatedResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodAuditLogPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodAuditLogPaginatedResultCopyWith<FoodAuditLogPaginatedResult>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodAuditLogPaginatedResultCopyWith<$Res> {
+  factory $FoodAuditLogPaginatedResultCopyWith(
+    FoodAuditLogPaginatedResult value,
+    $Res Function(FoodAuditLogPaginatedResult) then,
+  ) =
+      _$FoodAuditLogPaginatedResultCopyWithImpl<
+        $Res,
+        FoodAuditLogPaginatedResult
+      >;
+  @useResult
+  $Res call({List<FoodAuditLogOut> entries, int total});
+}
+
+/// @nodoc
+class _$FoodAuditLogPaginatedResultCopyWithImpl<
+  $Res,
+  $Val extends FoodAuditLogPaginatedResult
+>
+    implements $FoodAuditLogPaginatedResultCopyWith<$Res> {
+  _$FoodAuditLogPaginatedResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodAuditLogPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? entries = null, Object? total = null}) {
+    return _then(
+      _value.copyWith(
+            entries: null == entries
+                ? _value.entries
+                : entries // ignore: cast_nullable_to_non_nullable
+                      as List<FoodAuditLogOut>,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodAuditLogPaginatedResultImplCopyWith<$Res>
+    implements $FoodAuditLogPaginatedResultCopyWith<$Res> {
+  factory _$$FoodAuditLogPaginatedResultImplCopyWith(
+    _$FoodAuditLogPaginatedResultImpl value,
+    $Res Function(_$FoodAuditLogPaginatedResultImpl) then,
+  ) = __$$FoodAuditLogPaginatedResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<FoodAuditLogOut> entries, int total});
+}
+
+/// @nodoc
+class __$$FoodAuditLogPaginatedResultImplCopyWithImpl<$Res>
+    extends
+        _$FoodAuditLogPaginatedResultCopyWithImpl<
+          $Res,
+          _$FoodAuditLogPaginatedResultImpl
+        >
+    implements _$$FoodAuditLogPaginatedResultImplCopyWith<$Res> {
+  __$$FoodAuditLogPaginatedResultImplCopyWithImpl(
+    _$FoodAuditLogPaginatedResultImpl _value,
+    $Res Function(_$FoodAuditLogPaginatedResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodAuditLogPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? entries = null, Object? total = null}) {
+    return _then(
+      _$FoodAuditLogPaginatedResultImpl(
+        entries: null == entries
+            ? _value._entries
+            : entries // ignore: cast_nullable_to_non_nullable
+                  as List<FoodAuditLogOut>,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodAuditLogPaginatedResultImpl
+    implements _FoodAuditLogPaginatedResult {
+  const _$FoodAuditLogPaginatedResultImpl({
+    required final List<FoodAuditLogOut> entries,
+    required this.total,
+  }) : _entries = entries;
+
+  factory _$FoodAuditLogPaginatedResultImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$FoodAuditLogPaginatedResultImplFromJson(json);
+
+  final List<FoodAuditLogOut> _entries;
+  @override
+  List<FoodAuditLogOut> get entries {
+    if (_entries is EqualUnmodifiableListView) return _entries;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_entries);
+  }
+
+  @override
+  final int total;
+
+  @override
+  String toString() {
+    return 'FoodAuditLogPaginatedResult(entries: $entries, total: $total)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodAuditLogPaginatedResultImpl &&
+            const DeepCollectionEquality().equals(other._entries, _entries) &&
+            (identical(other.total, total) || other.total == total));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_entries),
+    total,
+  );
+
+  /// Create a copy of FoodAuditLogPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodAuditLogPaginatedResultImplCopyWith<_$FoodAuditLogPaginatedResultImpl>
+  get copyWith =>
+      __$$FoodAuditLogPaginatedResultImplCopyWithImpl<
+        _$FoodAuditLogPaginatedResultImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodAuditLogPaginatedResultImplToJson(this);
+  }
+}
+
+abstract class _FoodAuditLogPaginatedResult
+    implements FoodAuditLogPaginatedResult {
+  const factory _FoodAuditLogPaginatedResult({
+    required final List<FoodAuditLogOut> entries,
+    required final int total,
+  }) = _$FoodAuditLogPaginatedResultImpl;
+
+  factory _FoodAuditLogPaginatedResult.fromJson(Map<String, dynamic> json) =
+      _$FoodAuditLogPaginatedResultImpl.fromJson;
+
+  @override
+  List<FoodAuditLogOut> get entries;
+  @override
+  int get total;
+
+  /// Create a copy of FoodAuditLogPaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodAuditLogPaginatedResultImplCopyWith<_$FoodAuditLogPaginatedResultImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+FoodAuditLogQuery _$FoodAuditLogQueryFromJson(Map<String, dynamic> json) {
+  return _FoodAuditLogQuery.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodAuditLogQuery {
+  int? get limit => throw _privateConstructorUsedError;
+  int? get offset => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodAuditLogQuery to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodAuditLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodAuditLogQueryCopyWith<FoodAuditLogQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodAuditLogQueryCopyWith<$Res> {
+  factory $FoodAuditLogQueryCopyWith(
+    FoodAuditLogQuery value,
+    $Res Function(FoodAuditLogQuery) then,
+  ) = _$FoodAuditLogQueryCopyWithImpl<$Res, FoodAuditLogQuery>;
+  @useResult
+  $Res call({int? limit, int? offset});
+}
+
+/// @nodoc
+class _$FoodAuditLogQueryCopyWithImpl<$Res, $Val extends FoodAuditLogQuery>
+    implements $FoodAuditLogQueryCopyWith<$Res> {
+  _$FoodAuditLogQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodAuditLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? limit = freezed, Object? offset = freezed}) {
+    return _then(
+      _value.copyWith(
+            limit: freezed == limit
+                ? _value.limit
+                : limit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            offset: freezed == offset
+                ? _value.offset
+                : offset // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodAuditLogQueryImplCopyWith<$Res>
+    implements $FoodAuditLogQueryCopyWith<$Res> {
+  factory _$$FoodAuditLogQueryImplCopyWith(
+    _$FoodAuditLogQueryImpl value,
+    $Res Function(_$FoodAuditLogQueryImpl) then,
+  ) = __$$FoodAuditLogQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int? limit, int? offset});
+}
+
+/// @nodoc
+class __$$FoodAuditLogQueryImplCopyWithImpl<$Res>
+    extends _$FoodAuditLogQueryCopyWithImpl<$Res, _$FoodAuditLogQueryImpl>
+    implements _$$FoodAuditLogQueryImplCopyWith<$Res> {
+  __$$FoodAuditLogQueryImplCopyWithImpl(
+    _$FoodAuditLogQueryImpl _value,
+    $Res Function(_$FoodAuditLogQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodAuditLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? limit = freezed, Object? offset = freezed}) {
+    return _then(
+      _$FoodAuditLogQueryImpl(
+        limit: freezed == limit
+            ? _value.limit
+            : limit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        offset: freezed == offset
+            ? _value.offset
+            : offset // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodAuditLogQueryImpl extends _FoodAuditLogQuery {
+  const _$FoodAuditLogQueryImpl({this.limit, this.offset}) : super._();
+
+  factory _$FoodAuditLogQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodAuditLogQueryImplFromJson(json);
+
+  @override
+  final int? limit;
+  @override
+  final int? offset;
+
+  @override
+  String toString() {
+    return 'FoodAuditLogQuery(limit: $limit, offset: $offset)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodAuditLogQueryImpl &&
+            (identical(other.limit, limit) || other.limit == limit) &&
+            (identical(other.offset, offset) || other.offset == offset));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, limit, offset);
+
+  /// Create a copy of FoodAuditLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodAuditLogQueryImplCopyWith<_$FoodAuditLogQueryImpl> get copyWith =>
+      __$$FoodAuditLogQueryImplCopyWithImpl<_$FoodAuditLogQueryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodAuditLogQueryImplToJson(this);
+  }
+}
+
+abstract class _FoodAuditLogQuery extends FoodAuditLogQuery {
+  const factory _FoodAuditLogQuery({final int? limit, final int? offset}) =
+      _$FoodAuditLogQueryImpl;
+  const _FoodAuditLogQuery._() : super._();
+
+  factory _FoodAuditLogQuery.fromJson(Map<String, dynamic> json) =
+      _$FoodAuditLogQueryImpl.fromJson;
+
+  @override
+  int? get limit;
+  @override
+  int? get offset;
+
+  /// Create a copy of FoodAuditLogQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodAuditLogQueryImplCopyWith<_$FoodAuditLogQueryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+FoodBarcodeResult _$FoodBarcodeResultFromJson(Map<String, dynamic> json) {
+  return _FoodBarcodeResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodBarcodeResult {
+  String get barcode => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String get brand => throw _privateConstructorUsedError;
+  String get quantity => throw _privateConstructorUsedError;
+  String get imageURL => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodBarcodeResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodBarcodeResultCopyWith<FoodBarcodeResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodBarcodeResultCopyWith<$Res> {
+  factory $FoodBarcodeResultCopyWith(
+    FoodBarcodeResult value,
+    $Res Function(FoodBarcodeResult) then,
+  ) = _$FoodBarcodeResultCopyWithImpl<$Res, FoodBarcodeResult>;
+  @useResult
+  $Res call({
+    String barcode,
+    String name,
+    String description,
+    String brand,
+    String quantity,
+    String imageURL,
+  });
+}
+
+/// @nodoc
+class _$FoodBarcodeResultCopyWithImpl<$Res, $Val extends FoodBarcodeResult>
+    implements $FoodBarcodeResultCopyWith<$Res> {
+  _$FoodBarcodeResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? barcode = null,
+    Object? name = null,
+    Object? description = null,
+    Object? brand = null,
+    Object? quantity = null,
+    Object? imageURL = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            barcode: null == barcode
+                ? _value.barcode
+                : barcode // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            brand: null == brand
+                ? _value.brand
+                : brand // ignore: cast_nullable_to_non_nullable
+                      as String,
+            quantity: null == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as String,
+            imageURL: null == imageURL
+                ? _value.imageURL
+                : imageURL // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodBarcodeResultImplCopyWith<$Res>
+    implements $FoodBarcodeResultCopyWith<$Res> {
+  factory _$$FoodBarcodeResultImplCopyWith(
+    _$FoodBarcodeResultImpl value,
+    $Res Function(_$FoodBarcodeResultImpl) then,
+  ) = __$$FoodBarcodeResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String barcode,
+    String name,
+    String description,
+    String brand,
+    String quantity,
+    String imageURL,
+  });
+}
+
+/// @nodoc
+class __$$FoodBarcodeResultImplCopyWithImpl<$Res>
+    extends _$FoodBarcodeResultCopyWithImpl<$Res, _$FoodBarcodeResultImpl>
+    implements _$$FoodBarcodeResultImplCopyWith<$Res> {
+  __$$FoodBarcodeResultImplCopyWithImpl(
+    _$FoodBarcodeResultImpl _value,
+    $Res Function(_$FoodBarcodeResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? barcode = null,
+    Object? name = null,
+    Object? description = null,
+    Object? brand = null,
+    Object? quantity = null,
+    Object? imageURL = null,
+  }) {
+    return _then(
+      _$FoodBarcodeResultImpl(
+        barcode: null == barcode
+            ? _value.barcode
+            : barcode // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        brand: null == brand
+            ? _value.brand
+            : brand // ignore: cast_nullable_to_non_nullable
+                  as String,
+        quantity: null == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as String,
+        imageURL: null == imageURL
+            ? _value.imageURL
+            : imageURL // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodBarcodeResultImpl implements _FoodBarcodeResult {
+  const _$FoodBarcodeResultImpl({
+    required this.barcode,
+    required this.name,
+    required this.description,
+    required this.brand,
+    required this.quantity,
+    required this.imageURL,
+  });
+
+  factory _$FoodBarcodeResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodBarcodeResultImplFromJson(json);
+
+  @override
+  final String barcode;
+  @override
+  final String name;
+  @override
+  final String description;
+  @override
+  final String brand;
+  @override
+  final String quantity;
+  @override
+  final String imageURL;
+
+  @override
+  String toString() {
+    return 'FoodBarcodeResult(barcode: $barcode, name: $name, description: $description, brand: $brand, quantity: $quantity, imageURL: $imageURL)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodBarcodeResultImpl &&
+            (identical(other.barcode, barcode) || other.barcode == barcode) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.brand, brand) || other.brand == brand) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
+            (identical(other.imageURL, imageURL) ||
+                other.imageURL == imageURL));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    barcode,
+    name,
+    description,
+    brand,
+    quantity,
+    imageURL,
+  );
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodBarcodeResultImplCopyWith<_$FoodBarcodeResultImpl> get copyWith =>
+      __$$FoodBarcodeResultImplCopyWithImpl<_$FoodBarcodeResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodBarcodeResultImplToJson(this);
+  }
+}
+
+abstract class _FoodBarcodeResult implements FoodBarcodeResult {
+  const factory _FoodBarcodeResult({
+    required final String barcode,
+    required final String name,
+    required final String description,
+    required final String brand,
+    required final String quantity,
+    required final String imageURL,
+  }) = _$FoodBarcodeResultImpl;
+
+  factory _FoodBarcodeResult.fromJson(Map<String, dynamic> json) =
+      _$FoodBarcodeResultImpl.fromJson;
+
+  @override
+  String get barcode;
+  @override
+  String get name;
+  @override
+  String get description;
+  @override
+  String get brand;
+  @override
+  String get quantity;
+  @override
+  String get imageURL;
+
+  /// Create a copy of FoodBarcodeResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodBarcodeResultImplCopyWith<_$FoodBarcodeResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
