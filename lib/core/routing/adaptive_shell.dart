@@ -492,7 +492,7 @@ class _NotchedBottomBar extends StatelessWidget {
             right: 0,
             child: Center(
               child: GestureDetector(
-                onTap: () => context.go(AppRoutes.scan),
+                onTap: () => context.push(AppRoutes.scan),
                 child: Container(
                   width: _buttonSize,
                   height: _buttonSize,

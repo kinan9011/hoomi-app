@@ -83,12 +83,18 @@ class MaintenanceAlert with _$MaintenanceAlert {
     )
     DateTime? completedDate,
     String? description,
-    @Default(0) num cost,
+    @Default(0) @JsonKey(fromJson: _numFromJson) num cost,
     @Default(0) int recurringIntervalDays,
   }) = _MaintenanceAlert;
 
   factory MaintenanceAlert.fromJson(Map<String, dynamic> json) =>
       _$MaintenanceAlertFromJson(json);
+}
+
+num _numFromJson(dynamic value) {
+  if (value == null) return 0;
+  if (value is num) return value;
+  return num.tryParse(value.toString()) ?? 0;
 }
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

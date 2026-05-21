@@ -22,12 +22,26 @@ class NotificationsRepository {
     required int pageSize,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<dynamic>(
         '/api/v1/notifications',
         queryParameters: {'page': page, 'pageSize': pageSize},
       ),
     );
-    return PaginatedNotifications.fromJson(response.data ?? const {});
+    final data = response.data;
+    if (data is List) {
+      final items = data
+          .whereType<Map<String, dynamic>>()
+          .map(AppNotification.fromJson)
+          .toList();
+      return PaginatedNotifications(
+        items: items,
+        total: items.length,
+        page: page,
+        pageSize: pageSize,
+      );
+    }
+    return PaginatedNotifications.fromJson(
+        (data as Map<String, dynamic>?) ?? const {});
   }
 
   /// Fetches the count of unread notifications.

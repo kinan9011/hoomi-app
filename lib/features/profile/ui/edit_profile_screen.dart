@@ -26,6 +26,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     super.initState();
     _nameController = TextEditingController();
     _emailController = TextEditingController();
+    // ref.listen only fires on changes — seed immediately if provider already has data
+    // (happens on 2nd+ visit when the non-autoDispose provider is still alive).
+    final user = ref.read(profileControllerProvider).valueOrNull;
+    if (user != null) {
+      _nameController.text = user.name;
+      _emailController.text = user.email;
+      _didSeedForm = true;
+    }
   }
 
   @override

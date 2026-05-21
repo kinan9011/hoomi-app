@@ -11,10 +11,12 @@ class HomePulseCard extends StatelessWidget {
     super.key,
     required this.stats,
     required this.maintenanceCount,
+    required this.currency,
   });
 
   final GroupStatistics? stats;
   final int maintenanceCount;
+  final String currency;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class HomePulseCard extends StatelessWidget {
         ? NumberFormat.decimalPattern(locale).format(maintenanceCount)
         : NumberFormat.compactCurrency(
             locale: locale,
-            symbol: '\$',
+            name: currency,
             decimalDigits: 0,
           ).format(stats!.totalItemPrice);
 

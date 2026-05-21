@@ -195,7 +195,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 
   void _onPageChanged(DateTime focusedDay) {
-    _focusedDay = focusedDay; // no setState — avoids unnecessary rebuild
+    setState(() {
+      _focusedDay = focusedDay;
+    });
     ref.read(calendarControllerProvider.notifier).loadMonth(focusedDay);
   }
 

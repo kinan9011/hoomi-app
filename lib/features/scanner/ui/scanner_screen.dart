@@ -78,7 +78,10 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
 
     if (_isDesktop) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.scanTitle)),
+        appBar: AppBar(
+          title: Text(l10n.scanTitle),
+          leading: BackButton(onPressed: () => context.pop()),
+        ),
         body: DesktopScannerFallback(onLookup: _handleManualLookup),
       );
     }

@@ -44,17 +44,19 @@ class DashboardRepository {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/maintenance',
-        queryParameters: {'status': 'scheduled'},
+        queryParameters: {
+          'status': 'scheduled',
+          'page': 1,
+          'pageSize': limit,
+        },
       ),
     );
 
-    final alerts = (response.data ?? const <dynamic>[])
+    final rawItems = response.data ?? <dynamic>[];
+    return rawItems
         .whereType<Map<String, dynamic>>()
         .map(MaintenanceAlert.fromJson)
-        .take(limit)
         .toList(growable: false);
-
-    return alerts;
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
@@ -62,11 +64,6 @@ class DashboardRepository {
       return await request();
     } on DioException catch (error) {
       printError(error, error.stackTrace, '[DashboardRepository] request failed');
-      final mapped = error.error;
-      if (mapped is Exception) {
-        throw mapped;
-      }
-
       throw ApiErrorMapper.map(error);
     }
   }

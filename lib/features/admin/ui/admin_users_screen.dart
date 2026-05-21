@@ -28,6 +28,12 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
   void initState() {
     super.initState();
     _scrollController = ScrollController()..addListener(_onScroll);
+    final current = ref.read(usersControllerProvider).users;
+    if (current is AsyncError) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(usersControllerProvider.notifier).load();
+      });
+    }
   }
 
   @override

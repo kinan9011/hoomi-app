@@ -105,6 +105,7 @@ class WebSocketService {
   void _onData(dynamic data) {
     try {
       final json = jsonDecode(data as String) as Map<String, dynamic>;
+      if (json['runtimeType'] == null) return;
       final event = WsEvent.fromJson(json);
       _eventController.add(event);
     } catch (e) {

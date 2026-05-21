@@ -107,7 +107,7 @@ _$MaintenanceAlertImpl _$$MaintenanceAlertImplFromJson(
   scheduledDate: _nullableDateTimeFromJson(json['scheduledDate']),
   completedDate: _nullableDateTimeFromJson(json['completedDate']),
   description: json['description'] as String?,
-  cost: json['cost'] as num? ?? 0,
+  cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
 );
 

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../data/reports_repository.dart';
@@ -58,6 +59,14 @@ class BomReportController extends StateNotifier<BomReportState> {
   }
 
   Future<void> _shareBytes(Uint8List bytes, String filename) async {
+    if (Platform.isLinux) {
+      final dir =
+          await getDownloadsDirectory() ?? await getTemporaryDirectory();
+      final file = File('${dir.path}/$filename');
+      await file.writeAsBytes(bytes);
+      await launchUrl(Uri.file(file.path));
+      return;
+    }
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/$filename');
     await file.writeAsBytes(bytes);

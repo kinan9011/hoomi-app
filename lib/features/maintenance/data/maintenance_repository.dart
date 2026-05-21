@@ -21,7 +21,7 @@ class MaintenanceRepository {
     int pageSize = 25,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<dynamic>(
         '/api/v1/maintenance',
         queryParameters: {
           'status': status,
@@ -31,8 +31,23 @@ class MaintenanceRepository {
       ),
     );
     try {
-      return MaintenancePage.fromJson(
-          response.data ?? const <String, dynamic>{});
+      final data = response.data;
+      if (data is Map<String, dynamic>) {
+        return MaintenancePage.fromJson(data);
+      }
+      if (data is List<dynamic>) {
+        final items = data
+            .whereType<Map<String, dynamic>>()
+            .map(MaintenanceEntrySummary.fromJson)
+            .toList(growable: false);
+        return MaintenancePage(
+          items: items,
+          total: items.length,
+          page: page,
+          pageSize: pageSize,
+        );
+      }
+      return const MaintenancePage();
     } catch (e) {
       printLog('[MaintenanceRepository] parse failed: $e');
       throw Exception('Failed to parse maintenance response');

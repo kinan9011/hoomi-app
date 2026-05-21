@@ -102,6 +102,10 @@ class InsuranceReportController
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/$filename');
     await file.writeAsBytes(bytes);
-    await Share.shareXFiles([XFile(file.path)]);
+    if (Platform.isLinux) {
+      await Process.run('xdg-open', [file.path]);
+    } else {
+      await Share.shareXFiles([XFile(file.path)]);
+    }
   }
 }

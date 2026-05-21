@@ -1155,6 +1155,7 @@ mixin _$MaintenanceAlert {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get completedDate => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _numFromJson)
   num get cost => throw _privateConstructorUsedError;
   int get recurringIntervalDays => throw _privateConstructorUsedError;
 
@@ -1191,7 +1192,7 @@ abstract class $MaintenanceAlertCopyWith<$Res> {
     )
     DateTime? completedDate,
     String? description,
-    num cost,
+    @JsonKey(fromJson: _numFromJson) num cost,
     int recurringIntervalDays,
   });
 }
@@ -1290,7 +1291,7 @@ abstract class _$$MaintenanceAlertImplCopyWith<$Res>
     )
     DateTime? completedDate,
     String? description,
-    num cost,
+    @JsonKey(fromJson: _numFromJson) num cost,
     int recurringIntervalDays,
   });
 }
@@ -1381,7 +1382,7 @@ class _$MaintenanceAlertImpl implements _MaintenanceAlert {
     )
     this.completedDate,
     this.description,
-    this.cost = 0,
+    @JsonKey(fromJson: _numFromJson) this.cost = 0,
     this.recurringIntervalDays = 0,
   });
 
@@ -1405,7 +1406,7 @@ class _$MaintenanceAlertImpl implements _MaintenanceAlert {
   @override
   final String? description;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _numFromJson)
   final num cost;
   @override
   @JsonKey()
@@ -1486,7 +1487,7 @@ abstract class _MaintenanceAlert implements MaintenanceAlert {
     )
     final DateTime? completedDate,
     final String? description,
-    final num cost,
+    @JsonKey(fromJson: _numFromJson) final num cost,
     final int recurringIntervalDays,
   }) = _$MaintenanceAlertImpl;
 
@@ -1510,6 +1511,7 @@ abstract class _MaintenanceAlert implements MaintenanceAlert {
   @override
   String? get description;
   @override
+  @JsonKey(fromJson: _numFromJson)
   num get cost;
   @override
   int get recurringIntervalDays;

@@ -9,11 +9,29 @@ import '../../auth/ui/auth_error_banner.dart';
 import '../controllers/members_controller.dart';
 import 'widgets/member_list_tile.dart';
 
-class MembersScreen extends ConsumerWidget {
+class MembersScreen extends ConsumerStatefulWidget {
   const MembersScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MembersScreen> createState() => _MembersScreenState();
+}
+
+class _MembersScreenState extends ConsumerState<MembersScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Non-autoDispose provider retains stale error state across navigations.
+    // Trigger a fresh load after the first frame so the screen never opens stuck on error.
+    final current = ref.read(membersControllerProvider).members;
+    if (current is AsyncError) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(membersControllerProvider.notifier).load();
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;

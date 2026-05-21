@@ -34,6 +34,20 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    // ref.listen only fires on changes — seed immediately if provider already has data
+    // (happens on 2nd+ visit when the non-autoDispose provider is still alive).
+    final groupInfo =
+        ref.read(collectionControllerProvider).groupInfo.valueOrNull;
+    if (groupInfo != null) {
+      _nameController.text = groupInfo.name;
+      _warrantyDaysController.text = groupInfo.warrantyAlertDays.toString();
+      _selectedCurrency = groupInfo.currency;
+    }
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
     _warrantyDaysController.dispose();

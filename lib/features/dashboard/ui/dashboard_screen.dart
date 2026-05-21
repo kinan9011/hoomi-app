@@ -120,6 +120,7 @@ class DashboardScreen extends ConsumerWidget {
                           stats: state.stats.data,
                           maintenanceCount:
                               state.maintenanceAlerts.data?.length ?? 0,
+                          currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
                         ),
                         const SizedBox(height: HoomiSpacing.lg),
                         const SectionHeader(label: 'Inventory Snapshot'),
@@ -129,6 +130,7 @@ class DashboardScreen extends ConsumerWidget {
                           maintenanceCount:
                               state.maintenanceAlerts.data?.length ?? 0,
                           onRetry: controller.reloadStats,
+                          currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
                         ),
                         SizedBox(height: density.gap),
                         const GatedStatsSection(),

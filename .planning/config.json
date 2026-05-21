@@ -46,7 +46,6 @@
   "agent_skills": {},
   "mode": "yolo",
   "granularity": "fine",
-  "branching_strategy": "none",
   "quick_branch_template": null,
   "resolve_model_ids": "omit",
   "graphify": {

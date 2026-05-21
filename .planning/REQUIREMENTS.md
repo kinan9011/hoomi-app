@@ -113,6 +113,74 @@ Requirements derived from systematic comparison of every web frontend page, comp
 
 ---
 
+---
+
+## v4.0 Requirements — Pantry Module
+
+Requirements derived from the pantry module backend API (78 REST endpoints across 4 domains) and Vue frontend (50+ pages/components). Source: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/pantry`.
+
+### PINF — Pantry Shared Infrastructure
+
+- [ ] **PINF-01**: Shared pantry enums (PantryUnit, MealSlot, ShoppingListStatus, RecipeReadinessStatus), API path constants, and WebSocket event variants are defined and usable by all pantry sub-features
+- [ ] **PINF-02**: Pantry sub-routes are registered in GoRouter with AppRoutes constants for all food/supplies/shopping/recipes detail/create/category screens
+
+### FOOD — Food Inventory
+
+- [ ] **FOOD-01**: User can view food dashboard with stats (total items, expiring soon, stock value, health score), quick filters, and recent items list
+- [ ] **FOOD-02**: User can browse all food items with pagination, category/location/status filters (expired, expiring, low stock), and pull-to-refresh
+- [ ] **FOOD-03**: User can create a food item with name, description, category, location, unit, low-stock threshold, barcode, notes, icon, image, and first batch (quantity + expiry + price)
+- [ ] **FOOD-04**: User can view food item detail showing aggregated quantity/expiry/price from batches, warnings, and price history
+- [ ] **FOOD-05**: User can consume food (FEFO across batches) and mark items fully consumed
+- [ ] **FOOD-06**: User can CRUD food batches per item (add, edit quantity/expiry/price, delete)
+- [ ] **FOOD-07**: User can CRUD food categories with item counts displayed
+- [ ] **FOOD-08**: User can scan a barcode to look up food item info from OpenFoodFacts
+- [ ] **FOOD-09**: User can view food safety warnings matched to their items
+- [ ] **FOOD-10**: User can view food audit log (added/consumed/restocked/deleted history)
+
+### SUPP — Supplies (Non-Food Consumables)
+
+- [ ] **SUPP-01**: User can browse supplies items with pagination and category filters
+- [ ] **SUPP-02**: User can create/edit/delete supplies items with name, description, category, location, unit, low-stock threshold, notes
+- [ ] **SUPP-03**: User can restock supplies items and CRUD batches per item
+- [ ] **SUPP-04**: User can CRUD supplies categories with item counts displayed
+
+### SHOP — Shopping Lists
+
+- [ ] **SHOP-01**: User can view shopping lists grouped by status (active/completed/archived) with create action
+- [ ] **SHOP-02**: User can view shopping list detail with items checklist, toggle check, add items, and budget progress
+- [ ] **SHOP-03**: User can complete a shopping list with per-item actions (add new food/supplies, link to existing, skip)
+- [ ] **SHOP-04**: User can save a list as template and create new lists from templates
+- [ ] **SHOP-05**: User can CRUD stores with address, color, logo, aisle management, and category-aisle mapping
+- [ ] **SHOP-06**: User can view store-optimized shopping trip (items grouped by aisle, check-off mode)
+- [ ] **SHOP-07**: User can view shopping analytics: spending overview, frequency table, seasonal suggestions
+- [ ] **SHOP-08**: Shopping list detail updates in real-time via SSE when another user modifies the list
+- [ ] **SHOP-09**: Shopping items auto-link to food/supplies items by name when created
+
+### RECP — Recipes
+
+- [ ] **RECP-01**: User can browse recipes with search, category/tag/favorites filters, and readiness indicators
+- [ ] **RECP-02**: User can create a recipe manually (name, description, servings, prep/cook time, cuisine, calories, nutrition, instructions) or import from URL via web scraper
+- [ ] **RECP-03**: User can CRUD recipe ingredients with quantity, unit, optional flag, and link to food/supplies items
+- [ ] **RECP-04**: User can CRUD recipe steps with title, body, position, duration, sub-steps, and step photos; reorder steps
+- [ ] **RECP-05**: User can manage recipe photo gallery: upload, reorder, set cover, delete
+- [ ] **RECP-06**: User can CRUD recipe tags and attach/detach tags from recipes
+- [ ] **RECP-07**: User can toggle recipe as favorite and add recipe ingredients to a shopping list
+- [ ] **RECP-08**: User can view recipe readiness status (ready/partial/missing/needs-linking) computed from pantry stock
+- [ ] **RECP-09**: User can link related recipes to each other
+
+### MEAL — Meal Planning
+
+- [ ] **MEAL-01**: User can view meal plan calendar (day/week view) with recipes assigned to meal slots (breakfast/lunch/dinner/snack)
+- [ ] **MEAL-02**: User can create and delete meal plan entries (date + slot + recipe)
+
+### PINT — Pantry Cross-Domain Integration
+
+- [ ] **PINT-01**: Dashboard shows food expiry widget (expiring-soon items with count) and active shopping list widget (progress indicator)
+- [ ] **PINT-02**: Cross-domain search returns results from food items, supplies items, recipes, and shopping lists in a unified view
+- [ ] **PINT-03**: WebSocket events for pantry mutations invalidate relevant controllers (food changes refresh recipe readiness, etc.)
+
+---
+
 ## Future Requirements (deferred)
 
 - Animated onboarding illustrations (Lottie or Rive)
@@ -169,6 +237,20 @@ Requirements derived from systematic comparison of every web frontend page, comp
 
 **v3.0 coverage:** 52 requirements across 13 categories | 52/52 mapped to Phases 41-48
 
+### v4.0 Requirements
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| PINF-01, PINF-02 | Phase 49 | Pending |
+| FOOD-01 – FOOD-10 | Phases 50-52 | Pending |
+| SUPP-01 – SUPP-04 | Phases 53-54 | Pending |
+| SHOP-01 – SHOP-09 | Phases 55-57 | Pending |
+| RECP-01 – RECP-09 | Phases 58-60 | Pending |
+| MEAL-01, MEAL-02 | Phases 58-60 | Pending |
+| PINT-01 – PINT-03 | Phase 61 | Pending |
+
+**v4.0 coverage:** 38 requirements across 7 categories | 38/38 mapped to Phases 49-61
+
 ---
 *Requirements defined: 2026-05-20*
-*Last updated: 2026-05-20 — traceability updated after roadmap creation*
+*Last updated: 2026-05-20 — v4.0 pantry module requirements added*

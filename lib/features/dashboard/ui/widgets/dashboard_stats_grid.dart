@@ -15,11 +15,13 @@ class DashboardStatsGrid extends ConsumerWidget {
     required this.statsSection,
     required this.maintenanceCount,
     required this.onRetry,
+    required this.currency,
   });
 
   final DashboardSection statsSection;
   final int maintenanceCount;
   final VoidCallback onRetry;
+  final String currency;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,7 +38,7 @@ class DashboardStatsGrid extends ConsumerWidget {
         ? null
         : NumberFormat.compactCurrency(
             locale: locale,
-            symbol: '\$',
+            name: currency,
             decimalDigits: 0,
           ).format(stats?.totalItemPrice ?? 0);
     String? totalLocations = isLoading
