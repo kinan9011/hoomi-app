@@ -512,7 +512,10 @@ Plans:
   1. Models for stores, lists (with status/budget/template), items (with food/supplies linking), and queries are defined
   2. Analytics models cover spending, frequency, and seasonal data shapes
   3. SSE event model defined for real-time list updates
-**Plans:** TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 55-01-PLAN.md — Add ShoppingItemStatus + ShoppingSSEEventType enums to pantry_enums.dart; scaffold lib/features/shopping/ dirs
+- [ ] 55-02-PLAN.md — Create shopping_models.dart with all 26 Freezed classes + run build_runner
 **UI hint**: no
 
 ### Phase 56: Shopping Data + SSE
