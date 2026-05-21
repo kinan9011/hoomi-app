@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Pantry Module
 status: completed
-last_updated: "2026-05-21T14:00:00.000Z"
-last_activity: 2026-05-21 — Phase 54 complete (supplies list/detail/create/categories screens + shared batch widgets)
+last_updated: "2026-05-21T18:00:00.000Z"
+last_activity: 2026-05-21 — Phase 55 plan 02 complete (26 Freezed shopping models + build_runner codegen)
 progress:
   total_phases: 29
   completed_phases: 19
@@ -130,7 +130,7 @@ Known deferred items at close: 7 (see above)
 | 52 | Food UI Screens | FOOD-01–10 | Complete ✓ |
 | 53 | Supplies Models + Data | (supports SUPP-01–04) | Complete ✓ |
 | 54 | Supplies UI Screens | SUPP-01–04 | Complete ✓ |
-| 55 | Shopping Models | (supports SHOP-01–09) | Not started |
+| 55 | Shopping Models | (supports SHOP-01–09) | In progress (2/2 plans complete) |
 | 56 | Shopping Data + SSE | (supports SHOP-01–09) | Not started |
 | 57 | Shopping UI Screens | SHOP-01–09 | Not started |
 | 58 | Recipe Models | (supports RECP-01–09, MEAL-01–02) | Not started |
