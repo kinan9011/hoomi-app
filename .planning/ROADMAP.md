@@ -603,7 +603,14 @@ Plans:
   3. Create screen supports manual entry and URL import with scrape preview
   4. Tags screen has CRUD; meal plan shows calendar with slot assignment
   5. `/recipes` route loads RecipesScreen
-**Plans:** TBD
+**Plans:** 6 plans
+Plans:
+- [ ] 60-01-PLAN.md — Display widget library (RecipeCard, ReadinessBadge, FilterSheet, IngredientRow, StepRow, GalleryStrip, TagChip, TagRow)
+- [ ] 60-02-PLAN.md — Interactive widgets (RecipeAddToListSheet, RecipeCreateForm, RecipeScrapePreview, MealPlanDaySheet)
+- [ ] 60-03-PLAN.md — RecipesScreen + RecipeDetailScreen
+- [ ] 60-04-PLAN.md — RecipeCreateScreen + RecipeTagsScreen
+- [ ] 60-05-PLAN.md — MealPlanCalendarScreen
+- [ ] 60-06-PLAN.md — Router wiring + flutter analyze sweep
 **UI hint**: yes
 
 ### Phase 61: Cross-Domain Integration
@@ -691,7 +698,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 57. Shopping UI Screens | 0/TBD | Not started | - |
 | 58. Recipe Models | 1/1 | Complete | 2026-05-21 |
 | 59. Recipe Data + Controllers | 5/5 | Complete | 2026-05-21 |
-| 60. Recipe UI Screens | 0/TBD | Not started | - |
+| 60. Recipe UI Screens | 0/6 | Not started | - |
 | 61. Cross-Domain Integration | 0/TBD | Not started | - |
 
 ## Coverage: v2.0 Requirements
