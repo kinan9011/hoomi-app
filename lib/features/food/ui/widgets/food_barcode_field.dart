@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/routing/app_router.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -23,7 +24,7 @@ class _FoodBarcodeFieldState extends State<FoodBarcodeField> {
   Future<void> _scanBarcode() async {
     // Route literal — AppRoutes.foodBarcodeScan constant is added in plan 52-06.
     // Plan 52-06 registers this route and replaces this literal with the constant.
-    final result = await context.push<String>('/pantry/food/barcode-scan');
+    final result = await context.push<String>(AppRoutes.foodBarcodeScan);
     if (result != null && mounted) widget.onScanned(result);
   }
 

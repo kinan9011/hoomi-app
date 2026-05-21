@@ -49,6 +49,12 @@ import '../../features/payments/ui/screens/self_host_purchase_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/profile/ui/security_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
+import '../../features/food/ui/food_dashboard_screen.dart';
+import '../../features/food/ui/food_item_create_screen.dart';
+import '../../features/food/ui/food_item_detail_screen.dart';
+import '../../features/food/ui/food_items_list_screen.dart';
+import '../../features/food/ui/food_categories_screen.dart';
+import '../../features/food/ui/food_barcode_scan_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -263,18 +269,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.pantry,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.pantry),
+                builder: (context, state) => const FoodDashboardScreen(),
                 routes: [
                   GoRoute(
                     path: 'food',
-                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFood),
+                    builder: (c, s) => const FoodItemsListScreen(),
                     routes: [
-                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFoodNew)),
-                      GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantryFoodCategories)),
+                      GoRoute(
+                        path: 'new',
+                        builder: (c, s) => const FoodItemCreateScreen(),
+                      ),
+                      GoRoute(
+                        path: 'categories',
+                        builder: (c, s) => const FoodCategoriesScreen(),
+                      ),
+                      GoRoute(
+                        path: 'barcode-scan',
+                        builder: (c, s) => const FoodBarcodeScanScreen(),
+                      ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id'),
+                        builder: (c, s) => FoodItemDetailScreen(itemId: s.pathParameters['id']!),
                         routes: [
                           GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id/batches')),
                         ],
@@ -633,6 +648,7 @@ abstract final class AppRoutes {
   static const String pantryFood = '/pantry/food';
   static const String pantryFoodNew = '/pantry/food/new';
   static const String pantryFoodCategories = '/pantry/food/categories';
+  static const String foodBarcodeScan = '/pantry/food/barcode-scan';
   static const String pantrySupplies = '/pantry/supplies';
   static const String pantrySuppliesNew = '/pantry/supplies/new';
   static const String pantrySuppliesCategories = '/pantry/supplies/categories';
