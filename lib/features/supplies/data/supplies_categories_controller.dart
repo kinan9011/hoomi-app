@@ -1,0 +1,197 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/logging/logs.dart';
+import '../models/supplies_models.dart';
+import 'supplies_repository.dart';
+
+enum SuppliesCategoriesStatus { initial, loading, loaded, empty, failure }
+
+enum SuppliesCategoryMutationStatus { idle, submitting, success, failure }
+
+class SuppliesCategoriesState {
+  const SuppliesCategoriesState({
+    required this.categories,
+    required this.status,
+    this.error,
+    required this.mutationStatus,
+    this.mutationError,
+  });
+
+  const SuppliesCategoriesState.initial()
+    : categories = const [],
+      status = SuppliesCategoriesStatus.initial,
+      error = null,
+      mutationStatus = SuppliesCategoryMutationStatus.idle,
+      mutationError = null;
+
+  final List<SupplyCategoryOut> categories;
+  final SuppliesCategoriesStatus status;
+  final Object? error;
+  final SuppliesCategoryMutationStatus mutationStatus;
+  final Object? mutationError;
+
+  SuppliesCategoriesState copyWith({
+    List<SupplyCategoryOut>? categories,
+    SuppliesCategoriesStatus? status,
+    Object? error,
+    bool clearError = false,
+    SuppliesCategoryMutationStatus? mutationStatus,
+    Object? mutationError,
+    bool clearMutationError = false,
+  }) {
+    return SuppliesCategoriesState(
+      categories: categories ?? this.categories,
+      status: status ?? this.status,
+      error: clearError ? null : (error ?? this.error),
+      mutationStatus: mutationStatus ?? this.mutationStatus,
+      mutationError:
+          clearMutationError ? null : (mutationError ?? this.mutationError),
+    );
+  }
+}
+
+final suppliesCategoriesControllerProvider =
+    StateNotifierProvider<SuppliesCategoriesController,
+        SuppliesCategoriesState>((ref) {
+  return SuppliesCategoriesController(
+    repository: ref.read(suppliesRepositoryProvider),
+  )..load();
+});
+
+class SuppliesCategoriesController
+    extends StateNotifier<SuppliesCategoriesState> {
+  SuppliesCategoriesController({required SuppliesRepository repository})
+    : _repository = repository,
+      super(const SuppliesCategoriesState.initial());
+
+  final SuppliesRepository _repository;
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: SuppliesCategoriesStatus.loading,
+      clearError: true,
+    );
+    try {
+      final result = await _repository.fetchCategories();
+      if (!mounted) return;
+      state = state.copyWith(
+        categories: result,
+        status: result.isEmpty
+            ? SuppliesCategoriesStatus.empty
+            : SuppliesCategoriesStatus.loaded,
+        clearError: true,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[SuppliesCategoriesController] load failed');
+      state = state.copyWith(
+        status: SuppliesCategoriesStatus.failure,
+        error: error,
+      );
+    }
+  }
+
+  Future<void> retry() => load();
+
+  Future<void> createCategory(SupplyCategoryCreate request) async {
+    state = state.copyWith(
+      mutationStatus: SuppliesCategoryMutationStatus.submitting,
+      clearMutationError: true,
+    );
+    try {
+      await _repository.createCategory(request);
+      await _reload();
+      if (!mounted) return;
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.success,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] createCategory failed',
+      );
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: error,
+      );
+    }
+  }
+
+  Future<void> updateCategory(String id, SupplyCategoryUpdate request) async {
+    state = state.copyWith(
+      mutationStatus: SuppliesCategoryMutationStatus.submitting,
+      clearMutationError: true,
+    );
+    try {
+      await _repository.updateCategory(id, request);
+      await _reload();
+      if (!mounted) return;
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.success,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] updateCategory failed',
+      );
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: error,
+      );
+    }
+  }
+
+  Future<void> deleteCategory(String id) async {
+    state = state.copyWith(
+      mutationStatus: SuppliesCategoryMutationStatus.submitting,
+      clearMutationError: true,
+    );
+    try {
+      await _repository.deleteCategory(id);
+      await _reload();
+      if (!mounted) return;
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.success,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[SuppliesCategoriesController] deleteCategory failed',
+      );
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: error,
+      );
+    }
+  }
+
+  void clearMutationFeedback() {
+    state = state.copyWith(
+      mutationStatus: SuppliesCategoryMutationStatus.idle,
+      clearMutationError: true,
+    );
+  }
+
+  Future<void> _reload() async {
+    try {
+      final result = await _repository.fetchCategories();
+      if (!mounted) return;
+      state = state.copyWith(
+        categories: result,
+        status: result.isEmpty
+            ? SuppliesCategoriesStatus.empty
+            : SuppliesCategoriesStatus.loaded,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[SuppliesCategoriesController] _reload failed');
+      // Keep current status — only update the list if successful
+    }
+  }
+}

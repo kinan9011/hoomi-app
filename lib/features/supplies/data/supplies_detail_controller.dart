@@ -1,0 +1,292 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
+import '../models/supplies_models.dart';
+import 'supplies_repository.dart';
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum SuppliesDetailStatus { initial, loading, loaded, notFound, failure }
+
+enum SuppliesMutationStatus { idle, submitting, success, failure }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+
+class SuppliesDetailState {
+  const SuppliesDetailState({
+    required this.itemId,
+    required this.status,
+    this.detail,
+    required this.isRefreshing,
+    this.error,
+    required this.deleteStatus,
+    this.deleteError,
+    required this.batchStatus,
+    this.batchError,
+    required this.restockStatus,
+    this.restockError,
+  });
+
+  const SuppliesDetailState.initial(this.itemId)
+    : status = SuppliesDetailStatus.initial,
+      detail = null,
+      isRefreshing = false,
+      error = null,
+      deleteStatus = SuppliesMutationStatus.idle,
+      deleteError = null,
+      batchStatus = SuppliesMutationStatus.idle,
+      batchError = null,
+      restockStatus = SuppliesMutationStatus.idle,
+      restockError = null;
+
+  final String itemId;
+  final SuppliesDetailStatus status;
+  final SupplyItemOut? detail;
+  final bool isRefreshing;
+  final Object? error;
+  final SuppliesMutationStatus deleteStatus;
+  final Object? deleteError;
+  final SuppliesMutationStatus batchStatus;
+  final Object? batchError;
+  final SuppliesMutationStatus restockStatus;
+  final Object? restockError;
+
+  bool get hasLoadedDetail => detail != null;
+
+  SuppliesDetailState copyWith({
+    SuppliesDetailStatus? status,
+    SupplyItemOut? detail,
+    bool clearDetail = false,
+    bool? isRefreshing,
+    Object? error,
+    bool clearError = false,
+    SuppliesMutationStatus? deleteStatus,
+    Object? deleteError,
+    bool clearDeleteError = false,
+    SuppliesMutationStatus? batchStatus,
+    Object? batchError,
+    bool clearBatchError = false,
+    SuppliesMutationStatus? restockStatus,
+    Object? restockError,
+    bool clearRestockError = false,
+  }) {
+    return SuppliesDetailState(
+      itemId: itemId,
+      status: status ?? this.status,
+      detail: clearDetail ? null : (detail ?? this.detail),
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      error: clearError ? null : (error ?? this.error),
+      deleteStatus: deleteStatus ?? this.deleteStatus,
+      deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
+      batchStatus: batchStatus ?? this.batchStatus,
+      batchError: clearBatchError ? null : (batchError ?? this.batchError),
+      restockStatus: restockStatus ?? this.restockStatus,
+      restockError:
+          clearRestockError ? null : (restockError ?? this.restockError),
+    );
+  }
+}
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+
+final suppliesDetailControllerProvider = StateNotifierProvider.family<
+    SuppliesDetailController,
+    SuppliesDetailState,
+    String>((ref, itemId) {
+  return SuppliesDetailController(
+    itemId: itemId,
+    repository: ref.read(suppliesRepositoryProvider),
+  )..load();
+});
+
+// ─── Controller ───────────────────────────────────────────────────────────────
+
+class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
+  SuppliesDetailController({
+    required String itemId,
+    required SuppliesRepository repository,
+  }) : _repository = repository,
+       super(SuppliesDetailState.initial(itemId));
+
+  final SuppliesRepository _repository;
+
+  // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: state.detail == null
+          ? SuppliesDetailStatus.loading
+          : state.status,
+      clearError: true,
+    );
+    await _loadDetail(refreshing: false);
+  }
+
+  Future<void> refresh() async {
+    state = state.copyWith(isRefreshing: true, clearError: true);
+    try {
+      await _loadDetail(refreshing: true);
+    } finally {
+      if (mounted) {
+        state = state.copyWith(isRefreshing: false);
+      }
+    }
+  }
+
+  Future<void> retry() => load();
+
+  // ─── Delete Item ─────────────────────────────────────────────────────────────
+
+  Future<void> deleteItem() async {
+    state = state.copyWith(
+      deleteStatus: SuppliesMutationStatus.submitting,
+      clearDeleteError: true,
+    );
+
+    try {
+      await _repository.deleteSupplyItem(state.itemId);
+      state = state.copyWith(
+        deleteStatus: SuppliesMutationStatus.success,
+        clearDetail: true,
+      );
+    } catch (error) {
+      printError(error, null, '[SuppliesDetailController] deleteItem failed');
+      state = state.copyWith(
+        deleteStatus: SuppliesMutationStatus.failure,
+        deleteError: error,
+      );
+    }
+  }
+
+  void clearDeleteFeedback() {
+    state = state.copyWith(
+      deleteStatus: SuppliesMutationStatus.idle,
+      clearDeleteError: true,
+    );
+  }
+
+  // ─── Restock ─────────────────────────────────────────────────────────────────
+
+  Future<void> restockItem(SupplyRestockRequest request) async {
+    state = state.copyWith(
+      restockStatus: SuppliesMutationStatus.submitting,
+      clearRestockError: true,
+    );
+
+    try {
+      await _repository.restockSupplyItem(state.itemId, request);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != SuppliesDetailStatus.failure) {
+        state = state.copyWith(restockStatus: SuppliesMutationStatus.success);
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[SuppliesDetailController] restockItem failed');
+      state = state.copyWith(
+        restockStatus: SuppliesMutationStatus.failure,
+        restockError: error,
+      );
+    }
+  }
+
+  void clearRestockFeedback() {
+    state = state.copyWith(
+      restockStatus: SuppliesMutationStatus.idle,
+      clearRestockError: true,
+    );
+  }
+
+  // ─── Batch CRUD ───────────────────────────────────────────────────────────────
+
+  Future<void> addBatch(SupplyItemBatchCreate request) =>
+      _runBatchMutation(
+        () => _repository.createSupplyItemBatch(state.itemId, request),
+      );
+
+  Future<void> updateBatch(String batchId, SupplyItemBatchUpdate request) =>
+      _runBatchMutation(
+        () => _repository.updateSupplyItemBatch(
+          state.itemId,
+          batchId,
+          request,
+        ),
+      );
+
+  Future<void> deleteBatch(String batchId) =>
+      _runBatchMutation(
+        () => _repository.deleteSupplyItemBatch(state.itemId, batchId),
+      );
+
+  void clearBatchFeedback() {
+    state = state.copyWith(
+      batchStatus: SuppliesMutationStatus.idle,
+      clearBatchError: true,
+    );
+  }
+
+  // ─── Private helpers ─────────────────────────────────────────────────────────
+
+  Future<void> _loadDetail({required bool refreshing}) async {
+    try {
+      final detail = await _repository.fetchSupplyItem(state.itemId);
+      if (!mounted) return;
+      state = state.copyWith(
+        status: SuppliesDetailStatus.loaded,
+        detail: detail,
+        isRefreshing: false,
+        clearError: true,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[SuppliesDetailController] _loadDetail failed',
+      );
+      if (error is NotFoundException) {
+        state = state.copyWith(
+          status: SuppliesDetailStatus.notFound,
+          isRefreshing: false,
+          error: error,
+        );
+        return;
+      }
+      state = state.copyWith(
+        status: state.detail == null
+            ? SuppliesDetailStatus.failure
+            : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+
+  Future<void> _runBatchMutation(Future<void> Function() action) async {
+    state = state.copyWith(
+      batchStatus: SuppliesMutationStatus.submitting,
+      clearBatchError: true,
+    );
+
+    try {
+      await action();
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != SuppliesDetailStatus.failure) {
+        state = state.copyWith(batchStatus: SuppliesMutationStatus.success);
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[SuppliesDetailController] _runBatchMutation failed',
+      );
+      state = state.copyWith(
+        batchStatus: SuppliesMutationStatus.failure,
+        batchError: error,
+      );
+    }
+  }
+}
