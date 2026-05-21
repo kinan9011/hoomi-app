@@ -565,7 +565,9 @@ Plans:
   2. Ingredient models include availability status and food/supplies item links
   3. Meal plan models with date, slot, and recipe reference are defined
   4. Import/scrape request/response models match backend shapes
-**Plans:** TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 58-01-PLAN.md — Fix pantry_enums bug + author all 27 recipe/meal-plan Freezed models + build_runner
 **UI hint**: no
 
 ### Phase 59: Recipe Data + Controllers
