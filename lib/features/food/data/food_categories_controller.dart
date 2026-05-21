@@ -99,9 +99,9 @@ class FoodCategoriesController
     );
     try {
       await _repository.createCategory(request);
+      await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
-      await _reload();
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -123,9 +123,9 @@ class FoodCategoriesController
     );
     try {
       await _repository.updateCategory(id, request);
+      await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
-      await _reload();
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -147,9 +147,9 @@ class FoodCategoriesController
     );
     try {
       await _repository.deleteCategory(id);
+      await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
-      await _reload();
     } catch (error) {
       if (!mounted) return;
       printError(
