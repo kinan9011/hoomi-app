@@ -21,7 +21,7 @@ abstract final class PantryApiPaths {
   static const String foodBarcodeSearch = '/api/v1/pantry/food/barcode';
 
   /// Aggregate food stats for the group.
-  static const String foodStats = '/api/v1/pantry/food/stats';
+  static const String foodStats = '/api/v1/pantry/food/items/stats';
 
   /// GET / PATCH / DELETE a single food item.
   static String foodItem(String id) => '/api/v1/pantry/food/items/$id';
