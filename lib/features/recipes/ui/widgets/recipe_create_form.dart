@@ -49,6 +49,15 @@ class RecipeCreateFormState extends ConsumerState<RecipeCreateForm> {
     super.dispose();
   }
 
+  void prefill(RecipeOut detail) {
+    _nameCtrl.text = detail.name;
+    _descCtrl.text = detail.description;
+    _prepTimeCtrl.text = detail.prepTime > 0 ? '${detail.prepTime}' : '';
+    _cookTimeCtrl.text = detail.cookTime > 0 ? '${detail.cookTime}' : '';
+    _servingsCtrl.text = detail.servings > 0 ? '${detail.servings}' : '';
+    if (detail.notes != null) _notesCtrl.text = detail.notes!;
+  }
+
   Future<void> submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
