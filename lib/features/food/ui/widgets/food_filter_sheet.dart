@@ -173,10 +173,19 @@ class _FoodFilterSheetState extends ConsumerState<FoodFilterSheet> {
     Navigator.of(context).pop();
   }
 
-  void _reset() => setState(() {
-        _categoryId = null;
-        _expired = null;
-        _expiringSoon = null;
-        _lowStock = null;
-      });
+  Future<void> _reset() async {
+    setState(() {
+      _categoryId = null;
+      _expired = null;
+      _expiringSoon = null;
+      _lowStock = null;
+    });
+    await widget.onApply(
+      categoryId: null,
+      expired: null,
+      expiringSoon: null,
+      lowStock: null,
+    );
+    if (mounted) Navigator.of(context).pop();
+  }
 }
