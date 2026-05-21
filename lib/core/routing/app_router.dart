@@ -66,6 +66,11 @@ import '../../features/shopping/ui/shopping_store_detail_screen.dart';
 import '../../features/shopping/ui/shopping_stores_screen.dart';
 import '../../features/shopping/ui/shopping_templates_screen.dart';
 import '../../features/shopping/ui/shopping_trip_screen.dart';
+import '../../features/recipes/ui/recipes_screen.dart';
+import '../../features/recipes/ui/recipe_detail_screen.dart';
+import '../../features/recipes/ui/recipe_create_screen.dart';
+import '../../features/recipes/ui/recipe_tags_screen.dart';
+import '../../features/recipes/ui/meal_plan_calendar_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -372,14 +377,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.recipes,
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.recipes),
+                builder: (context, state) => const RecipesScreen(),
                 routes: [
-                  GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesNew)),
+                  GoRoute(path: 'new', builder: (c, s) => const RecipeCreateScreen()),
                   GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesCategories)),
-                  GoRoute(path: 'tags', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesTags)),
-                  GoRoute(path: 'meal-plan', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.mealPlan)),
-                  GoRoute(path: ':id', builder: (c, s) => _buildPlaceholderScreen(c, '/recipes/:id')),
+                  GoRoute(path: 'tags', builder: (c, s) => const RecipeTagsScreen()),
+                  GoRoute(path: 'meal-plan', builder: (c, s) => const MealPlanCalendarScreen()),
+                  GoRoute(
+                    path: ':id',
+                    builder: (c, s) => RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
                 ],
               ),
               GoRoute(
