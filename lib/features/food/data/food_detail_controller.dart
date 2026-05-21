@@ -1,0 +1,263 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
+import '../models/food_models.dart';
+import 'food_repository.dart';
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum FoodDetailStatus { initial, loading, loaded, notFound, failure }
+
+enum FoodMutationStatus { idle, submitting, success, failure }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+
+class FoodDetailState {
+  const FoodDetailState({
+    required this.itemId,
+    required this.status,
+    this.detail,
+    required this.isRefreshing,
+    this.error,
+    required this.deleteStatus,
+    this.deleteError,
+    required this.batchStatus,
+    this.batchError,
+    required this.consumeStatus,
+    this.consumeError,
+  });
+
+
+  const FoodDetailState.initial(this.itemId)
+    : status = FoodDetailStatus.initial,
+      detail = null,
+      isRefreshing = false,
+      error = null,
+      deleteStatus = FoodMutationStatus.idle,
+      deleteError = null,
+      batchStatus = FoodMutationStatus.idle,
+      batchError = null,
+      consumeStatus = FoodMutationStatus.idle,
+      consumeError = null;
+
+  final String itemId;
+  final FoodDetailStatus status;
+  final FoodItemOut? detail;
+  final bool isRefreshing;
+  final Object? error;
+  final FoodMutationStatus deleteStatus;
+  final Object? deleteError;
+  final FoodMutationStatus batchStatus;
+  final Object? batchError;
+  final FoodMutationStatus consumeStatus;
+  final Object? consumeError;
+
+  bool get hasLoadedDetail => detail != null;
+
+  FoodDetailState copyWith({
+    FoodDetailStatus? status,
+    FoodItemOut? detail,
+    bool? isRefreshing,
+    Object? error,
+    bool clearError = false,
+    FoodMutationStatus? deleteStatus,
+    Object? deleteError,
+    bool clearDeleteError = false,
+    FoodMutationStatus? batchStatus,
+    Object? batchError,
+    bool clearBatchError = false,
+    FoodMutationStatus? consumeStatus,
+    Object? consumeError,
+    bool clearConsumeError = false,
+  }) {
+    return FoodDetailState(
+      itemId: itemId,
+      status: status ?? this.status,
+      detail: detail ?? this.detail,
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      error: clearError ? null : (error ?? this.error),
+      deleteStatus: deleteStatus ?? this.deleteStatus,
+      deleteError: clearDeleteError ? null : (deleteError ?? this.deleteError),
+      batchStatus: batchStatus ?? this.batchStatus,
+      batchError: clearBatchError ? null : (batchError ?? this.batchError),
+      consumeStatus: consumeStatus ?? this.consumeStatus,
+      consumeError:
+          clearConsumeError ? null : (consumeError ?? this.consumeError),
+    );
+  }
+}
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+
+final foodDetailControllerProvider = StateNotifierProvider.family<
+    FoodDetailController,
+    FoodDetailState,
+    String>((ref, itemId) {
+  return FoodDetailController(
+    itemId: itemId,
+    repository: ref.read(foodRepositoryProvider),
+  )..load();
+});
+
+// ─── Controller ───────────────────────────────────────────────────────────────
+
+class FoodDetailController extends StateNotifier<FoodDetailState> {
+  FoodDetailController({
+    required String itemId,
+    required FoodRepository repository,
+  }) : _repository = repository,
+       super(FoodDetailState.initial(itemId));
+
+  final FoodRepository _repository;
+
+  // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status:
+          state.detail == null ? FoodDetailStatus.loading : state.status,
+      clearError: true,
+    );
+    await _loadDetail(refreshing: false);
+  }
+
+  Future<void> refresh() async {
+    state = state.copyWith(isRefreshing: true, clearError: true);
+    try {
+      await _loadDetail(refreshing: true);
+    } finally {
+      if (mounted) {
+        state = state.copyWith(isRefreshing: false);
+      }
+    }
+  }
+
+  Future<void> retry() => load();
+
+  // ─── Delete Item ─────────────────────────────────────────────────────────────
+
+  Future<void> deleteItem() async {
+    state = state.copyWith(
+      deleteStatus: FoodMutationStatus.submitting,
+      clearDeleteError: true,
+    );
+
+    try {
+      await _repository.deleteFoodItem(state.itemId);
+      state = state.copyWith(deleteStatus: FoodMutationStatus.success);
+    } catch (error) {
+      printError(error, null, '[FoodDetailController] deleteItem failed');
+      state = state.copyWith(
+        deleteStatus: FoodMutationStatus.failure,
+        deleteError: error,
+      );
+    }
+  }
+
+  void clearDeleteFeedback() {
+    state = state.copyWith(
+      deleteStatus: FoodMutationStatus.idle,
+      clearDeleteError: true,
+    );
+  }
+
+  // ─── Consume ─────────────────────────────────────────────────────────────────
+
+  Future<void> consumeItem(ConsumeRequest request) async {
+    state = state.copyWith(
+      consumeStatus: FoodMutationStatus.submitting,
+      clearConsumeError: true,
+    );
+
+    try {
+      await _repository.consumeFoodItem(state.itemId, request);
+      state = state.copyWith(consumeStatus: FoodMutationStatus.success);
+      await _loadDetail(refreshing: true);
+    } catch (error) {
+      printError(error, null, '[FoodDetailController] consumeItem failed');
+      state = state.copyWith(
+        consumeStatus: FoodMutationStatus.failure,
+        consumeError: error,
+      );
+    }
+  }
+
+  void clearConsumeFeedback() {
+    state = state.copyWith(
+      consumeStatus: FoodMutationStatus.idle,
+      clearConsumeError: true,
+    );
+  }
+
+  // ─── Batch CRUD ───────────────────────────────────────────────────────────────
+
+  Future<void> addBatch(FoodItemBatchCreate request) =>
+      _runBatchMutation(() => _repository.createBatch(state.itemId, request));
+
+  Future<void> updateBatch(String batchId, FoodItemBatchUpdate request) =>
+      _runBatchMutation(
+        () => _repository.updateBatch(state.itemId, batchId, request),
+      );
+
+  Future<void> deleteBatch(String batchId) =>
+      _runBatchMutation(
+        () => _repository.deleteBatch(state.itemId, batchId),
+      );
+
+  void clearBatchFeedback() {
+    state = state.copyWith(
+      batchStatus: FoodMutationStatus.idle,
+      clearBatchError: true,
+    );
+  }
+
+  // ─── Private helpers ─────────────────────────────────────────────────────────
+
+  Future<void> _loadDetail({required bool refreshing}) async {
+    try {
+      final detail = await _repository.fetchFoodItem(state.itemId);
+      state = state.copyWith(
+        status: FoodDetailStatus.loaded,
+        detail: detail,
+        isRefreshing: false,
+        clearError: true,
+      );
+    } catch (error) {
+      printError(error, null, '[FoodDetailController] _loadDetail failed');
+      if (error is NotFoundException) {
+        state = state.copyWith(
+          status: FoodDetailStatus.notFound,
+          isRefreshing: false,
+          error: error,
+        );
+        return;
+      }
+      state = state.copyWith(
+        status:
+            state.detail == null ? FoodDetailStatus.failure : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+
+  Future<void> _runBatchMutation(Future<void> Function() action) async {
+    state = state.copyWith(
+      batchStatus: FoodMutationStatus.submitting,
+      clearBatchError: true,
+    );
+
+    try {
+      await action();
+      state = state.copyWith(batchStatus: FoodMutationStatus.success);
+      await _loadDetail(refreshing: true);
+    } catch (error) {
+      printError(error, null, '[FoodDetailController] _runBatchMutation failed');
+      state = state.copyWith(
+        batchStatus: FoodMutationStatus.failure,
+        batchError: error,
+      );
+    }
+  }
+}
