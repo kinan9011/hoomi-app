@@ -1,0 +1,235 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/logging/logs.dart';
+import '../models/food_models.dart';
+import 'food_repository.dart';
+
+// ─── Status Enum ─────────────────────────────────────────────────────────────
+
+enum FoodStatus { initial, loading, loaded, empty, failure }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+
+class FoodState {
+  const FoodState({
+    required this.query,
+    required this.items,
+    required this.total,
+    required this.status,
+    required this.isRefreshing,
+    required this.isLoadingMore,
+    this.error,
+    this.appendError,
+  });
+
+  const FoodState.initial()
+    : query = const FoodItemQuery(),
+      items = const <FoodItemOut>[],
+      total = 0,
+      status = FoodStatus.initial,
+      isRefreshing = false,
+      isLoadingMore = false,
+      error = null,
+      appendError = null;
+
+  final FoodItemQuery query;
+  final List<FoodItemOut> items;
+  final int total;
+  final FoodStatus status;
+  final bool isRefreshing;
+  final bool isLoadingMore;
+  final Object? error;
+  final Object? appendError;
+
+  bool get hasMore => items.length < total;
+
+  FoodState copyWith({
+    FoodItemQuery? query,
+    List<FoodItemOut>? items,
+    int? total,
+    FoodStatus? status,
+    bool? isRefreshing,
+    bool? isLoadingMore,
+    Object? error,
+    bool clearError = false,
+    Object? appendError,
+    bool clearAppendError = false,
+  }) {
+    return FoodState(
+      query: query ?? this.query,
+      items: items ?? this.items,
+      total: total ?? this.total,
+      status: status ?? this.status,
+      isRefreshing: isRefreshing ?? this.isRefreshing,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      error: clearError ? null : (error ?? this.error),
+      appendError: clearAppendError ? null : (appendError ?? this.appendError),
+    );
+  }
+}
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+
+final foodControllerProvider =
+    StateNotifierProvider<FoodController, FoodState>((ref) {
+      return FoodController(repository: ref.read(foodRepositoryProvider))
+        ..load();
+    });
+
+// ─── Controller ───────────────────────────────────────────────────────────────
+
+class FoodController extends StateNotifier<FoodState> {
+  FoodController({required FoodRepository repository})
+    : _repository = repository,
+      super(const FoodState.initial());
+
+  final FoodRepository _repository;
+  Timer? _searchDebounce;
+  int _requestId = 0;
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    super.dispose();
+  }
+
+  Future<void> load() async {
+    await _loadPage(
+      query: state.query.copyWith(offset: 0),
+      showLoadingState: true,
+      refreshing: false,
+    );
+  }
+
+  Future<void> refresh() async {
+    state = state.copyWith(
+      isRefreshing: true,
+      clearError: true,
+      clearAppendError: true,
+    );
+
+    try {
+      await _loadPage(
+        query: state.query.copyWith(offset: 0),
+        showLoadingState: state.items.isEmpty,
+        refreshing: true,
+      );
+    } finally {
+      state = state.copyWith(isRefreshing: false);
+    }
+  }
+
+  Future<void> retry() => load();
+
+  Future<void> loadMore() async {
+    if (state.isLoadingMore || !state.hasMore) {
+      return;
+    }
+
+    state = state.copyWith(isLoadingMore: true, clearAppendError: true);
+    try {
+      final nextOffset = state.items.length;
+      final nextQuery = state.query.copyWith(
+        offset: nextOffset,
+        limit: state.query.limit ?? 25,
+      );
+      final page = await _repository.fetchFoodItems(nextQuery);
+      final combined = [...state.items, ...page.items];
+      state = state.copyWith(
+        query: nextQuery,
+        items: combined,
+        total: page.total,
+        status: combined.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
+        isLoadingMore: false,
+      );
+    } catch (error) {
+      printError(error, null, '[FoodController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, appendError: error);
+    }
+  }
+
+  Future<void> applyFilters({
+    String? categoryId,
+    String? locationId,
+    bool? expired,
+    bool? expiringSoon,
+    bool? lowStock,
+    int? limit,
+  }) {
+    return _applyQuery(
+      state.query.copyWith(
+        categoryId: categoryId ?? state.query.categoryId,
+        locationId: locationId ?? state.query.locationId,
+        expired: expired ?? state.query.expired,
+        expiringSoon: expiringSoon ?? state.query.expiringSoon,
+        lowStock: lowStock ?? state.query.lowStock,
+        limit: limit ?? state.query.limit,
+        offset: 0,
+      ),
+    );
+  }
+
+  Future<void> clearFilters() {
+    return _applyQuery(const FoodItemQuery());
+  }
+
+  Future<void> _applyQuery(FoodItemQuery query) async {
+    _searchDebounce?.cancel();
+    await _loadPage(query: query, showLoadingState: true, refreshing: false);
+  }
+
+  Future<void> _loadPage({
+    required FoodItemQuery query,
+    required bool showLoadingState,
+    required bool refreshing,
+  }) async {
+    final requestId = ++_requestId;
+    final previousItems = state.items;
+
+    if (showLoadingState) {
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? FoodStatus.loading : state.status,
+        clearError: true,
+        clearAppendError: true,
+      );
+    } else {
+      state = state.copyWith(
+        query: query,
+        clearError: true,
+        clearAppendError: true,
+      );
+    }
+
+    try {
+      final page = await _repository.fetchFoodItems(query);
+      if (requestId != _requestId) {
+        return;
+      }
+
+      state = state.copyWith(
+        query: query,
+        items: page.items,
+        total: page.total,
+        status: page.items.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
+        isRefreshing: refreshing ? false : state.isRefreshing,
+        clearError: true,
+        clearAppendError: true,
+      );
+    } catch (error) {
+      if (requestId != _requestId) {
+        return;
+      }
+
+      printError(error, null, '[FoodController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? FoodStatus.failure : state.status,
+        error: error,
+        isRefreshing: false,
+      );
+    }
+  }
+}
