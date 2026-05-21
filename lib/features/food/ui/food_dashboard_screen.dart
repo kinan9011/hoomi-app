@@ -55,6 +55,7 @@ class FoodDashboardScreen extends ConsumerWidget {
     // State guard 3: empty pantry
     if (state.status == FoodStatus.empty) {
       return Scaffold(
+        appBar: AppBar(title: Text(l10n.foodDashboardTitle)),
         body: EmptyStateView(
           icon: Icons.set_meal_outlined,
           title: l10n.foodDashboardEmpty,
