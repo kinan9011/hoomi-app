@@ -433,8 +433,33 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.threeDPrinting,
+                redirect: (context, state) {
+                  final container = ProviderScope.containerOf(context, listen: false);
+                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
                 builder: (context, state) =>
                     _buildPlaceholderScreen(context, AppRoutes.threeDPrinting),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.threeDPrintingCreate),
+                  ),
+                  GoRoute(
+                    path: 'materials',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.threeDPrintingMaterials),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (c, s) => _buildPlaceholderScreen(
+                        c, AppRoutes.threeDPrintingDetail(s.pathParameters['id']!)),
+                  ),
+                ],
               ),
               GoRoute(
                 path: AppRoutes.subscriptions,
@@ -760,6 +785,9 @@ abstract final class AppRoutes {
   static String shoppingStoreDetail(String id) => '/shopping/stores/$id';
   static String recipeDetail(String id) => '/recipes/$id';
   static const threeDPrinting = '/3d-printing';
+  static const threeDPrintingCreate = '/3d-printing/create';
+  static const threeDPrintingMaterials = '/3d-printing/materials';
+  static String threeDPrintingDetail(String id) => '/3d-printing/$id';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
@@ -910,7 +938,8 @@ bool _isProtectedPath(String path) {
       path.startsWith('${AppRoutes.admin}/') ||
       path.startsWith('${AppRoutes.pantry}/') ||
       path.startsWith('${AppRoutes.shopping}/') ||
-      path.startsWith('${AppRoutes.recipes}/');
+      path.startsWith('${AppRoutes.recipes}/') ||
+      path.startsWith('${AppRoutes.threeDPrinting}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {
