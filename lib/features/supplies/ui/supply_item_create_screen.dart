@@ -1,0 +1,307 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/pantry/pantry_enums.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/supplies_categories_controller.dart';
+import '../data/supplies_controller.dart';
+import '../data/supplies_detail_controller.dart';
+import '../models/supplies_models.dart';
+import 'widgets/supplies_category_picker_sheet.dart';
+
+class SupplyItemCreateScreen extends ConsumerStatefulWidget {
+  const SupplyItemCreateScreen({super.key});
+
+  @override
+  ConsumerState<SupplyItemCreateScreen> createState() =>
+      _SupplyItemCreateScreenState();
+}
+
+class _SupplyItemCreateScreenState
+    extends ConsumerState<SupplyItemCreateScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _descCtrl;
+  late final TextEditingController _notesCtrl;
+  late final TextEditingController _lowStockCtrl;
+  late final TextEditingController _batchQtyCtrl;
+
+  PantryUnit _selectedUnit = PantryUnit.piece;
+  String? _selectedCategoryId;
+  String? _selectedLocationId;
+  DateTime? _batchPurchaseDate;
+  bool _batchExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController();
+    _descCtrl = TextEditingController();
+    _notesCtrl = TextEditingController();
+    _lowStockCtrl = TextEditingController(text: '0');
+    _batchQtyCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _descCtrl.dispose();
+    _notesCtrl.dispose();
+    _lowStockCtrl.dispose();
+    _batchQtyCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    // Category name lookup for display
+    final categoryName = _selectedCategoryId == null
+        ? l10n.pantrySuppliesTotalCategoryNone
+        : (ref
+                .watch(suppliesCategoriesControllerProvider)
+                .categories
+                .where((c) => c.id == _selectedCategoryId)
+                .firstOrNull
+                ?.name ??
+            l10n.pantrySuppliesTotalCategoryNone);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.pantrySuppliesCreateTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.pop(),
+        ),
+      ),
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _nameCtrl,
+                decoration:
+                    InputDecoration(labelText: l10n.pantrySuppliesNameLabel),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? l10n.pantrySuppliesNameRequired
+                    : null,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _descCtrl,
+                decoration: InputDecoration(
+                    labelText: l10n.pantrySuppliesDescriptionLabel),
+                maxLines: 2,
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              InkWell(
+                onTap: _showCategoryPicker,
+                child: InputDecorator(
+                  decoration: InputDecoration(
+                      labelText: l10n.pantrySuppliesCategoryLabel),
+                  child: Text(
+                    categoryName,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              // Location field: no picker implemented yet — shown as disabled display.
+              // _selectedLocationId remains null; a future plan will wire a real picker.
+              InputDecorator(
+                decoration: InputDecoration(
+                    labelText: l10n.pantrySuppliesLocationLabel),
+                child: Text(
+                  l10n.pantrySuppliesTotalCategoryNone,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: Theme.of(context).disabledColor,
+                      ),
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              DropdownButtonFormField<PantryUnit>(
+                value: _selectedUnit,
+                items: PantryUnit.values
+                    .map(
+                      (u) => DropdownMenuItem(
+                        value: u,
+                        child: Text(u.name),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (v) => setState(() => _selectedUnit = v!),
+                decoration:
+                    InputDecoration(labelText: l10n.pantrySuppliesUnitLabel),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _lowStockCtrl,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                    labelText: l10n.pantrySuppliesLowStockThresholdLabel),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              TextFormField(
+                controller: _notesCtrl,
+                decoration:
+                    InputDecoration(labelText: l10n.pantrySuppliesNotesLabel),
+                maxLines: 3,
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+              ExpansionTile(
+                title: Text(l10n.pantrySuppliesCreateBatchSection),
+                initiallyExpanded: _batchExpanded,
+                onExpansionChanged: (v) =>
+                    setState(() => _batchExpanded = v),
+                children: [_buildInitialBatchFields(context, l10n)],
+              ),
+              const SizedBox(height: HoomiSpacing.xl2),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: SizedBox(
+          height: 64,
+          child: Consumer(
+            builder: (context, ref, _) {
+              final isSubmitting = ref.watch(
+                suppliesControllerProvider.select(
+                  (s) =>
+                      s.createStatus == SuppliesMutationStatus.submitting,
+                ),
+              );
+              return FilledButton(
+                onPressed: isSubmitting ? null : _doSubmit,
+                child: isSubmitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.pantrySuppliesCreateCta),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInitialBatchFields(
+      BuildContext context, AppLocalizations l10n) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _batchQtyCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration:
+                InputDecoration(labelText: l10n.pantryBatchQtyLabel),
+            validator: (v) {
+              if (!_batchExpanded || v == null || v.isEmpty) return null;
+              final qty = num.tryParse(v);
+              if (qty == null || qty <= 0) {
+                return l10n.pantryBatchQtyMustBePositive;
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+          ListTile(
+            title: Text(l10n.pantryBatchPurchaseDateLabel),
+            subtitle: Text(
+              _batchPurchaseDate == null
+                  ? l10n.pantryBatchPurchaseDateNotSet
+                  : DateFormat('MMM d, y').format(_batchPurchaseDate!),
+            ),
+            trailing: const Icon(Icons.calendar_month_outlined),
+            onTap: () async {
+              final d = await showDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                firstDate: DateTime(2000),
+                lastDate: DateTime.now(),
+              );
+              if (d != null) setState(() => _batchPurchaseDate = d);
+            },
+          ),
+          const SizedBox(height: HoomiSpacing.md),
+        ],
+      ),
+    );
+  }
+
+  void _showCategoryPicker() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => SuppliesCategoryPickerSheet(
+        selectedCategoryId: _selectedCategoryId,
+        onSelected: (id) => setState(() => _selectedCategoryId = id),
+      ),
+    );
+  }
+
+  Future<void> _doSubmit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final l10n = AppLocalizations.of(context)!;
+
+    // NOTE: Initial stock expansion tile data is NOT sent in the create request.
+    // The Supplies backend does not support firstBatch on create (unlike Food).
+    // Batches are added from the detail screen after item creation.
+    // The ExpansionTile fields are shown in the UI per UI-SPEC but data is ignored here.
+    final request = SupplyItemCreate(
+      name: _nameCtrl.text.trim(),
+      description: _descCtrl.text.trim(),
+      categoryId: _selectedCategoryId,
+      locationId: _selectedLocationId,
+      unit: _selectedUnit,
+      lowStockThreshold: int.tryParse(_lowStockCtrl.text) ?? 0,
+      notes: _notesCtrl.text.trim(),
+      icon: '',
+      imageURL: '',
+    );
+
+    await ref.read(suppliesControllerProvider.notifier).createItem(request);
+    if (!mounted) return;
+
+    final state = ref.read(suppliesControllerProvider);
+    if (state.createStatus == SuppliesMutationStatus.failure) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.pantrySuppliesCreateError)),
+        );
+      return;
+    }
+
+    // PITFALL-04: refresh list so new item appears
+    ref.read(suppliesControllerProvider.notifier).refresh();
+    ref.read(suppliesControllerProvider.notifier).clearCreateFeedback();
+    if (mounted) {
+      context.pop();
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.pantrySuppliesCreateSuccess)),
+        );
+    }
+  }
+}
