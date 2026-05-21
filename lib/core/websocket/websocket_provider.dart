@@ -64,6 +64,10 @@ final wsEventListenerProvider = Provider.autoDispose<void>((ref) {
               .read(notificationsControllerProvider.notifier)
               .fetchUnreadCount();
         },
+        foodMutated: (_) {},
+        suppliesMutated: (_) {},
+        shoppingMutated: (_) {},
+        recipeMutated: (_) {},
       );
     });
   });

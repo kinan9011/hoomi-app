@@ -55,6 +55,10 @@ import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
 import '../../features/food/ui/food_categories_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
+import '../../features/supplies/ui/supplies_list_screen.dart';
+import '../../features/supplies/ui/supply_item_create_screen.dart';
+import '../../features/supplies/ui/supply_item_detail_screen.dart';
+import '../../features/supplies/ui/supplies_categories_screen.dart';
 import '../../features/shell/ui/more_menu_screen.dart';
 import '../../features/settings/ui/appearance_screen.dart';
 import '../../features/profile/ui/edit_profile_screen.dart';
@@ -294,13 +298,21 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'supplies',
-                    builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySupplies),
+                    builder: (c, s) => const SuppliesListScreen(),
                     routes: [
-                      GoRoute(path: 'new', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySuppliesNew)),
-                      GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.pantrySuppliesCategories)),
+                      GoRoute(
+                        path: 'new',
+                        builder: (c, s) => const SupplyItemCreateScreen(),
+                      ),
+                      GoRoute(
+                        path: 'categories',
+                        builder: (c, s) => const SuppliesCategoriesScreen(),
+                      ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/supplies/:id'),
+                        builder: (c, s) => SupplyItemDetailScreen(
+                          itemId: s.pathParameters['id']!,
+                        ),
                         routes: [
                           GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/supplies/:id/batches')),
                         ],
