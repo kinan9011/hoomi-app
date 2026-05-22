@@ -437,6 +437,41 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     _buildPlaceholderScreen(context, AppRoutes.threeDPrinting),
               ),
               GoRoute(
+                path: AppRoutes.subscriptionTracker,
+                redirect: (context, state) {
+                  final container = ProviderScope.containerOf(context, listen: false);
+                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
+                builder: (context, state) =>
+                    _buildPlaceholderScreen(context, AppRoutes.subscriptionTracker),
+                routes: [
+                  GoRoute(
+                    path: 'all',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerAll),
+                  ),
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerCreate),
+                  ),
+                  GoRoute(
+                    path: 'expenses',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerExpenses),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, '/subscription-tracker/:id'),
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -760,6 +795,11 @@ abstract final class AppRoutes {
   static String shoppingStoreDetail(String id) => '/shopping/stores/$id';
   static String recipeDetail(String id) => '/recipes/$id';
   static const threeDPrinting = '/3d-printing';
+  static const subscriptionTracker = '/subscription-tracker';
+  static const subscriptionTrackerAll = '/subscription-tracker/all';
+  static const subscriptionTrackerCreate = '/subscription-tracker/create';
+  static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
+  static String subscriptionTrackerDetail(String id) => '/subscription-tracker/$id';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
@@ -857,6 +897,10 @@ const _protectedPaths = <String>{
   AppRoutes.recipesTags,
   AppRoutes.mealPlan,
   AppRoutes.threeDPrinting,
+  AppRoutes.subscriptionTracker,
+  AppRoutes.subscriptionTrackerAll,
+  AppRoutes.subscriptionTrackerCreate,
+  AppRoutes.subscriptionTrackerExpenses,
   AppRoutes.subscriptions,
   AppRoutes.chores,
   AppRoutes.equipment,
@@ -910,7 +954,8 @@ bool _isProtectedPath(String path) {
       path.startsWith('${AppRoutes.admin}/') ||
       path.startsWith('${AppRoutes.pantry}/') ||
       path.startsWith('${AppRoutes.shopping}/') ||
-      path.startsWith('${AppRoutes.recipes}/');
+      path.startsWith('${AppRoutes.recipes}/') ||
+      path.startsWith('${AppRoutes.subscriptionTracker}/');
 }
 
 Widget _buildPlaceholderScreen(BuildContext context, String route) {
