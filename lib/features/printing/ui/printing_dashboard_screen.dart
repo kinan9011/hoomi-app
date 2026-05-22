@@ -95,6 +95,7 @@ class PrintingDashboardScreen extends ConsumerWidget {
     // Extract chart data from analytics state
     final consumptionData = analyticsState.consumption?.months ?? [];
     final materialData = analyticsState.breakdown?.byMaterial ?? [];
+    final spendData = analyticsState.breakdown?.spendByQuarter ?? [];
 
     // Derive AsyncValue<AnalyticsSummary> for PrintingStatsGrid
     final AsyncValue<AnalyticsSummary> analyticsStatsAsync = switch (
@@ -177,9 +178,9 @@ class PrintingDashboardScreen extends ConsumerWidget {
                         PrintingConsumptionChart(data: consumptionData),
                         SizedBox(height: density.gap),
 
-                        // Spend chart (empty list → SizedBox.shrink internally)
+                        // Spend chart — real quarterly spend data from analytics
                         SectionHeader(label: l10n.printingSpendSection),
-                        const PrintingSpendChart(data: []),
+                        PrintingSpendChart(data: spendData),
                         SizedBox(height: density.gap),
 
                         // Material donut
