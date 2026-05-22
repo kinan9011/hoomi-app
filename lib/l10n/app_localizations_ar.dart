@@ -904,180 +904,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get threeDPrintingModule => 'الطباعة ثلاثية الأبعاد';
 
   @override
-  String get printingAdjustWeight => 'تعديل الوزن';
-
-  @override
-  String get printingAddJob => 'إضافة مهمة طباعة';
-
-  @override
-  String get printingAnalytics => 'التحليلات';
-
-  @override
-  String get printingBedTempMax => 'أقصى حرارة السرير (°م)';
-
-  @override
-  String get printingBedTempMin => 'أدنى حرارة السرير (°م)';
-
-  @override
-  String get printingBottomExposureTime => 'تعريض القاعدة (ث)';
-
-  @override
-  String get printingCompletedJobs => 'مكتملة';
-
-  @override
-  String get printingConsumption => 'الاستهلاك';
-
-  @override
-  String get printingCreateSpool => 'إضافة بكرة';
-
-  @override
-  String get printingDashboard => 'لوحة الطباعة';
-
-  @override
-  String get printingExposureTime => 'وقت التعريض (ث)';
-
-  @override
-  String get printingFailedJobs => 'فاشلة';
-
-  @override
-  String get printingFilamentColor => 'اللون';
-
-  @override
-  String get printingFilamentColorHex => 'كود اللون';
-
-  @override
-  String get printingFilamentDensity => 'الكثافة (غ/سم3)';
-
-  @override
-  String get printingFilamentDiameter => 'القطر (مم)';
-
-  @override
-  String get printingFilamentManufacturer => 'الشركة المصنعة';
-
-  @override
-  String get printingFilamentMaterial => 'نوع المادة';
-
-  @override
-  String get printingFilamentName => 'اسم المادة';
-
-  @override
-  String get printingFilamentType => 'النوع';
-
-  @override
-  String get printingFilamentTypeFilament => 'فيلامنت';
-
-  @override
-  String get printingFilamentTypeResin => 'راتنج';
-
-  @override
-  String get printingJobDuration => 'المدة (دقيقة)';
-
-  @override
-  String get printingJobName => 'اسم المهمة';
-
-  @override
-  String get printingJobPrintedAt => 'طُبعت في';
-
-  @override
-  String get printingJobPrinterName => 'اسم الطابعة';
-
-  @override
-  String get printingJobStatus => 'الحالة';
-
-  @override
-  String get printingJobStatusCancelled => 'ملغاة';
-
-  @override
-  String get printingJobStatusCompleted => 'مكتملة';
-
-  @override
-  String get printingJobStatusFailed => 'فاشلة';
-
-  @override
-  String get printingJobWeight => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingJobs => 'مهام الطباعة';
-
-  @override
-  String get printingMaterialBreakdown => 'تفصيل المواد';
-
-  @override
-  String get printingMaterials => 'المواد';
-
-  @override
-  String get printingPrintLabel => 'طباعة الملصق';
-
-  @override
-  String get printingPrintTempMax => 'أقصى حرارة طباعة (°م)';
-
-  @override
-  String get printingPrintTempMin => 'أدنى حرارة طباعة (°م)';
-
-  @override
-  String get printingSpendByQuarter => 'الإنفاق بالربع';
-
-  @override
-  String get printingSpoolArchived => 'مؤرشفة';
-
-  @override
-  String get printingSpoolDetail => 'تفاصيل البكرة';
-
-  @override
-  String get printingSpoolLocation => 'الموقع';
-
-  @override
-  String get printingSpoolLotNumber => 'رقم الدفعة';
-
-  @override
-  String get printingSpoolLowStock => 'مخزون منخفض';
-
-  @override
-  String get printingSpoolNotes => 'ملاحظات';
-
-  @override
-  String get printingSpoolOpenedAt => 'تاريخ الفتح';
-
-  @override
-  String get printingSpoolPercentRemaining => 'المتبقي';
-
-  @override
-  String get printingSpoolPrice => 'السعر';
-
-  @override
-  String get printingSpoolPurchaseDate => 'تاريخ الشراء';
-
-  @override
-  String get printingSpoolVolume => 'الحجم (مل)';
-
-  @override
-  String get printingSpoolWeight => 'الوزن الإجمالي (غ)';
-
-  @override
-  String get printingSpoolWeightRemaining => 'الوزن المتبقي (غ)';
-
-  @override
-  String get printingSpoolWeightUsed => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingSpools => 'البكرات';
-
-  @override
-  String get printingSuccessRate => 'نسبة النجاح';
-
-  @override
-  String get printingTotalJobs => 'إجمالي المهام';
-
-  @override
-  String get printingTotalSpend => 'إجمالي الإنفاق';
-
-  @override
-  String get printingViscosity => 'اللزوجة';
-
-  @override
-  String get printingWavelength => 'الطول الموجي (نم)';
-
-  @override
   String get subscriptionsModule => 'الاشتراكات';
 
   @override
@@ -4694,355 +4520,163 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activeShoppingListEmpty => 'No active shopping list';
 
   @override
-  String get printingDashboardTitle => 'طباعة ثلاثية الأبعاد';
+  String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override
-  String get printingMaterialsTooltip => 'المواد';
+  String get subTrackerDashboardTitle => 'الاشتراكات';
 
   @override
-  String get printingAddSpoolTooltip => 'إضافة بكرة';
+  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
 
   @override
-  String get printingFabTooltip => 'إضافة بكرة';
+  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
 
   @override
-  String get printingActiveSpoolsSection => 'البكرات النشطة';
+  String get subTrackerLastMonthTotal => 'الشهر الماضي';
 
   @override
-  String get printingSeeAll => 'عرض الكل';
+  String get subTrackerActiveCount => 'نشط';
 
   @override
-  String get printingConsumptionSection => 'الاستهلاك';
+  String get subTrackerCancelledCount => 'ملغي';
 
   @override
-  String get printingSpendSection => 'الإنفاق';
+  String get subTrackerUpcoming => 'التجديدات القادمة';
 
   @override
-  String get printingByMaterialSection => 'حسب المادة';
+  String get subTrackerNoUpcoming => 'لا توجد تجديدات قادمة';
 
   @override
-  String get printingLowStockSection => 'تنبيهات المخزون المنخفض';
+  String get subTrackerSpendByCategory => 'الإنفاق حسب الفئة';
 
   @override
-  String get printingLoadingSpools => 'جارٍ تحميل البكرات...';
+  String get subTrackerByCurrency => 'حسب العملة';
 
   @override
-  String get printingEmptyHeading => 'لا توجد بكرات بعد';
+  String get subTrackerMonthlyHistory => 'السجل الشهري';
 
   @override
-  String get printingEmptyBody => 'أضف أول بكرة لبدء تتبع استخدام الفتيل.';
+  String get subTrackerViewAll => 'عرض الكل';
 
   @override
-  String get printingEmptyCta => 'إضافة بكرة';
+  String get subTrackerAllSubscriptions => 'جميع الاشتراكات';
 
   @override
-  String get printingErrorState =>
-      'تعذّر تحميل بيانات الطباعة. اسحب لإعادة المحاولة.';
+  String get subTrackerSearchHint => 'البحث في الاشتراكات...';
 
   @override
-  String get printingNewSpoolTitle => 'بكرة جديدة';
+  String get subTrackerFilterAll => 'الكل';
 
   @override
-  String get printingSaveSpoolAction => 'حفظ البكرة';
+  String get subTrackerFilterActive => 'نشط';
 
   @override
-  String get printingMaterialFieldLabel => 'المادة / الفتيل';
+  String get subTrackerFilterCancelled => 'ملغي';
 
   @override
-  String get printingInitialWeightLabel => 'الوزن الأولي (غ)';
+  String get subTrackerFilterPaused => 'متوقف';
 
   @override
-  String get printingRemainingWeightLabel => 'الوزن المتبقي (غ)';
+  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
 
   @override
-  String get printingRemainingWeightHint => 'للتحقق فقط — لا يُحفظ بشكل منفصل';
+  String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
 
   @override
-  String get printingPriceFieldLabel => 'السعر (اختياري)';
+  String get subTrackerCreateTitle => 'إضافة اشتراك';
 
   @override
-  String get printingPurchasedFieldLabel => 'تاريخ الشراء';
+  String get subTrackerEditTitle => 'تعديل الاشتراك';
 
   @override
-  String get printingOpenedFieldLabel => 'تاريخ الفتح';
+  String get subTrackerName => 'الاسم';
 
   @override
-  String get printingLocationFieldLabel => 'الموقع (اختياري)';
+  String get subTrackerProvider => 'المزود';
 
   @override
-  String get printingNotesFieldLabel => 'ملاحظات (اختياري)';
+  String get subTrackerUrl => 'رابط الموقع';
 
   @override
-  String get printingValidationNoMaterial => 'اختر فتيلاً';
+  String get subTrackerCategory => 'الفئة';
 
   @override
-  String get printingValidationNoWeight => 'أدخل الوزن الأولي';
+  String get subTrackerAmount => 'المبلغ';
 
   @override
-  String get printingValidationWeightExceeds => 'يجب ألا يتجاوز الوزن الأولي';
+  String get subTrackerCurrency => 'العملة';
 
   @override
-  String get printingSpoolAddedSnackbar => 'تمت إضافة البكرة';
+  String get subTrackerBillingCycle => 'دورة الفوترة';
 
   @override
-  String get printingSpoolSaveErrorSnackbar => 'تعذّر حفظ البكرة. حاول مجدداً.';
+  String get subTrackerNextBilling => 'تاريخ الفاتورة التالية';
 
   @override
-  String get printingSpoolDetailFallbackTitle => 'تفاصيل البكرة';
+  String get subTrackerStartedAt => 'تاريخ البدء';
 
   @override
-  String get printingAdjustWeightTooltip => 'ضبط الوزن';
+  String get subTrackerPaymentMethod => 'طريقة الدفع';
 
   @override
-  String get printingEditSpoolTooltip => 'تعديل البكرة';
+  String get subTrackerNotes => 'ملاحظات';
 
   @override
-  String get printingDeleteSpoolMenu => 'حذف البكرة';
+  String get subTrackerAutoRenew => 'تجديد تلقائي';
 
   @override
-  String get printingLoadingSpool => 'جارٍ تحميل البكرة...';
+  String get subTrackerCancelBy => 'إلغاء قبل';
 
   @override
-  String get printingSpoolNotFound => 'البكرة غير موجودة.';
+  String get subTrackerContractDuration => 'مدة العقد';
 
   @override
-  String get printingSpoolNotFoundAction => 'الرجوع';
+  String get subTrackerCycleWeekly => 'أسبوعي';
 
   @override
-  String get printingPrintJobsSection => 'مهام الطباعة';
+  String get subTrackerCycleMonthly => 'شهري';
 
   @override
-  String get printingAddJobTooltip => 'إضافة مهمة';
+  String get subTrackerCycleQuarterly => 'ربع سنوي';
 
   @override
-  String get printingEmptyJobs => 'لا توجد مهام بعد. اضغط + للإضافة.';
+  String get subTrackerCycleYearly => 'سنوي';
 
   @override
-  String get printingDeleteSpoolConfirm =>
-      'حذف هذه البكرة؟ لا يمكن التراجع عن هذا الإجراء.';
+  String get subTrackerCycleCustom => 'مخصص';
 
   @override
-  String get printingSpoolDeletedSnackbar => 'تم حذف البكرة';
+  String get subTrackerCancel => 'إلغاء الاشتراك';
 
   @override
-  String get printingDetailInitial => 'الأولي';
+  String get subTrackerReactivate => 'إعادة تفعيل';
 
   @override
-  String get printingDetailRemaining => 'المتبقي';
+  String get subTrackerPause => 'إيقاف الاشتراك';
 
   @override
-  String get printingDetailPrice => 'السعر';
+  String get subTrackerResume => 'استئناف';
 
   @override
-  String get printingDetailLocation => 'الموقع';
+  String get subTrackerDelete => 'حذف الاشتراك';
 
   @override
-  String get printingDetailPurchased => 'تاريخ الشراء';
+  String get subTrackerPauseUntil => 'إيقاف حتى';
 
   @override
-  String get printingDetailOpened => 'تاريخ الفتح';
+  String get subTrackerConfirmCancel =>
+      'هل أنت متأكد من رغبتك في إلغاء هذا الاشتراك؟';
 
   @override
-  String get printingMaterialsTitle => 'المواد';
+  String get subTrackerConfirmDelete =>
+      'هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟';
 
   @override
-  String get printingAddMaterialTooltip => 'إضافة مادة';
+  String get subTrackerDetailTitle => 'تفاصيل الاشتراك';
 
   @override
-  String get printingAddMaterialFabTooltip => 'إضافة مادة';
+  String get subTrackerPerMonth => '/شهر';
 
   @override
-  String get printingLoadingMaterials => 'جارٍ تحميل المواد...';
-
-  @override
-  String get printingMaterialsEmptyHeading => 'لا توجد مواد بعد';
-
-  @override
-  String get printingMaterialsEmptyBody =>
-      'أضف الفتائل والراتنجات للاستخدام عند إنشاء البكرات.';
-
-  @override
-  String get printingMaterialsEmptyCta => 'إضافة مادة';
-
-  @override
-  String get printingMaterialsErrorState => 'تعذّر تحميل المواد. حاول مجدداً.';
-
-  @override
-  String printingWeightGaugeSemantics(String remaining, String initial) {
-    return 'مقياس الوزن: $remainingغ من $initialغ متبقٍ';
-  }
-
-  @override
-  String get printingWeightRemaining => 'الوزن المتبقي';
-
-  @override
-  String get printingWeightAdjustTitle => 'ضبط الوزن';
-
-  @override
-  String get printingWeightAdjustFieldLabel => 'الوزن الجديد (غ)';
-
-  @override
-  String get printingWeightAdjustNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingWeightAdjustDismiss => 'إغلاق';
-
-  @override
-  String get printingWeightAdjustSave => 'حفظ الوزن';
-
-  @override
-  String get printingWeightAdjustSuccess => 'تم تحديث الوزن';
-
-  @override
-  String get printingWeightAdjustError => 'تعذّر تحديث الوزن. حاول مجدداً.';
-
-  @override
-  String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
-
-  @override
-  String get printingJobFormTitleEdit => 'تعديل المهمة';
-
-  @override
-  String get printingJobFormNameLabel => 'اسم المهمة';
-
-  @override
-  String get printingJobFormWeightLabel => 'الوزن المستخدم (غ)';
-
-  @override
-  String get printingJobFormDurationLabel => 'المدة (دقائق)';
-
-  @override
-  String get printingJobFormNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingJobFormDismiss => 'إغلاق';
-
-  @override
-  String get printingJobFormCtaCreate => 'إضافة مهمة';
-
-  @override
-  String get printingJobFormCtaEdit => 'حفظ المهمة';
-
-  @override
-  String get printingJobFormSuccessCreate => 'تمت إضافة المهمة';
-
-  @override
-  String get printingJobFormSuccessEdit => 'تم تحديث المهمة';
-
-  @override
-  String get printingJobFormError => 'تعذّر حفظ المهمة. حاول مجدداً.';
-
-  @override
-  String get printingJobDeleteMenu => 'حذف المهمة';
-
-  @override
-  String get printingJobEditMenu => 'تعديل المهمة';
-
-  @override
-  String get printingJobDeleteConfirm =>
-      'حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get printingJobDeletedSnackbar => 'تم حذف المهمة';
-
-  @override
-  String get printingFilamentFormTitleCreate => 'مادة جديدة';
-
-  @override
-  String get printingFilamentFormTitleEdit => 'تعديل المادة';
-
-  @override
-  String get printingFilamentFormNameLabel => 'الاسم';
-
-  @override
-  String get printingFilamentFormTypeFilament => 'فتيل';
-
-  @override
-  String get printingFilamentFormTypeResin => 'راتنج';
-
-  @override
-  String get printingFilamentFormManufacturerLabel =>
-      'الشركة المصنعة (اختياري)';
-
-  @override
-  String get printingFilamentFormMaterialLabel => 'نوع المادة (مثال: PLA, ABS)';
-
-  @override
-  String get printingFilamentFormColorLabel => 'اللون (اختياري)';
-
-  @override
-  String get printingFilamentFormNotesLabel => 'ملاحظات (اختياري)';
-
-  @override
-  String get printingFilamentFormCancel => 'إغلاق';
-
-  @override
-  String get printingFilamentFormCtaCreate => 'إنشاء مادة';
-
-  @override
-  String get printingFilamentFormCtaEdit => 'حفظ المادة';
-
-  @override
-  String get printingFilamentFormSuccessCreate => 'تمت إضافة المادة';
-
-  @override
-  String get printingFilamentFormSuccessEdit => 'تم تحديث المادة';
-
-  @override
-  String get printingFilamentFormError => 'تعذّر حفظ المادة. حاول مجدداً.';
-
-  @override
-  String printingDeleteFilamentConfirm(String name) {
-    return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا الإجراء.';
-  }
-
-  @override
-  String get printingFilamentDeletedSnackbar => 'تم حذف المادة';
-
-  @override
-  String get printingFilamentPickerTitle => 'اختر فتيلاً';
-
-  @override
-  String get printingFilamentPickerSearchHint => 'ابحث عن فتائل…';
-
-  @override
-  String get printingConsumptionChartTitle => 'الاستهلاك الشهري (غ)';
-
-  @override
-  String get printingConsumptionChartSemantics =>
-      'مخطط شريطي للاستهلاك الشهري للفتيل';
-
-  @override
-  String get printingSpendChartTitle => 'الإنفاق الفصلي';
-
-  @override
-  String get printingSpendChartSemantics => 'مخطط خطي للإنفاق الفصلي';
-
-  @override
-  String get printingMaterialDonutSemantics =>
-      'مخطط دائري للاستخدام حسب نوع المادة';
-
-  @override
-  String get printingSpoolsWidgetHeader => 'طباعة ثلاثية الأبعاد';
-
-  @override
-  String get printingSpoolsWidgetViewAll => 'عرض الكل';
-
-  @override
-  String get printingSpoolsWidgetEmpty => 'لا توجد بكرات نشطة.';
-
-  @override
-  String get printingStatsTotalSpools => 'إجمالي البكرات';
-
-  @override
-  String get printingStatsActive => 'نشط';
-
-  @override
-  String get printingStatsTotalSpend => 'إجمالي الإنفاق';
-
-  @override
-  String get printingStatsWeightUsed => 'الوزن المستخدم';
-
-  @override
-  String get printingStatsSuccessRate => 'معدل النجاح';
+  String get subTrackerExpenses => 'المصاريف';
 }

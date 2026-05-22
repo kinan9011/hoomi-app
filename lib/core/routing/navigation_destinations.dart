@@ -152,13 +152,14 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     requiresPremium: true,
   ),
   HoomiNavigationDestination(
-    id: 'subscriptions',
-    route: '/subscriptions',
+    id: 'subscriptionTracker',
+    route: '/subscription-tracker',
     icon: Icons.receipt_long_outlined,
     section: HoomiDestinationSection.allModules,
-    labelBuilder: _subscriptionsModuleLabel,
+    labelBuilder: _subscriptionTrackerModuleLabel,
     placeholderTitleBuilder: _modulePlaceholderTitle,
     placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
   ),
   HoomiNavigationDestination(
     id: 'chores',
@@ -286,6 +287,8 @@ String _threeDPrintingModuleLabel(AppLocalizations l10n) =>
     l10n.threeDPrintingModule;
 String _subscriptionsModuleLabel(AppLocalizations l10n) =>
     l10n.subscriptionsModule;
+String _subscriptionTrackerModuleLabel(AppLocalizations l10n) =>
+    l10n.subTrackerModule;
 String _choresModuleLabel(AppLocalizations l10n) => l10n.choresModule;
 String _equipmentModuleLabel(AppLocalizations l10n) => l10n.equipmentModule;
 String _backupsModuleLabel(AppLocalizations l10n) => l10n.backupsModule;
