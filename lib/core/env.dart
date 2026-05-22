@@ -1,74 +1,105 @@
-/// Central environment constants for the Hoomi app.
-/// All app-wide constants are defined here — never hardcode values in feature code.
-class Env {
-  Env._();
-
-  /// Default backend URL. Defaults to localhost for local dev.
-  /// Inject a real URL at build time via --dart-define=DEFAULT_BASE_URL=https://api.example.com
-  /// so production builds never fall back to localhost over plain HTTP.
-  static const String defaultBaseUrl = String.fromEnvironment(
+// ignore_for_file: prefer_single_quotes
+/// Central environment configuration for the Hoomi app.
+/// All app-wide constants live here — never hardcode values in feature code.
+final Map<String, dynamic> environment = {
+  // ── Server / API ──────────────────────────────────────────────────────────
+  /// Default backend URL. Override at build time:
+  ///   --dart-define=DEFAULT_BASE_URL=https://api.hoomi.app
+  'DEFAULT_BASE_URL': const String.fromEnvironment(
     'DEFAULT_BASE_URL',
-    defaultValue: 'http://localhost:7745',
-  );
+    defaultValue: 'http://192.168.8.221:7745',
+  ),
 
-  /// App display name.
-  static const String appName = 'Hoomi';
+  'REQUEST_TIMEOUT_SECONDS': 30,
+  'WS_MAX_BACKOFF_SECONDS': 30,
 
-  /// Current app version — keep in sync with pubspec.yaml.
-  static const String appVersion = '1.0.0';
+  // ── App identity ──────────────────────────────────────────────────────────
+  'APP_NAME': 'Hoomi',
+  'APP_VERSION': '1.0.0',
+  'APP_BUILD_NUMBER': '1',
+  'APP_PACKAGE_NAME': 'com.swovo.hoomi',
 
-  /// SharedPreferences key for the user's custom server URL.
-  static const String customServerUrlKey = 'custom_server_url';
+  // ── App store / distribution ──────────────────────────────────────────────
+  'APP_STORE_URL_IOS': 'https://apps.apple.com/app/hoomi/id000000000',
+  'APP_STORE_URL_ANDROID':
+      'https://play.google.com/store/apps/details?id=com.swovo.hoomi',
 
-  /// SharedPreferences key for the user's preferred theme mode.
-  /// Values: 'light', 'dark', 'system' (default when absent).
-  static const String themeModeKey = 'theme_mode';
+  // ── Legal / support ───────────────────────────────────────────────────────
+  'PRIVACY_POLICY_URL': 'https://hoomi.swovo.de/privacy',
+  'TERMS_OF_SERVICE_URL': 'https://hoomi.swovo.de/terms',
+  'SUPPORT_EMAIL': 'support@hoomi.swovo.de',
+  'WEBSITE_URL': 'https://hoomi.swovo.de',
 
-  /// SharedPreferences key for the user's preferred accent palette.
-  /// Values: 'terracotta' (default), 'forest', 'indigo', 'graphite', 'tan'.
-  static const String accentPaletteKey = 'accent_palette';
+  // ── Social links ──────────────────────────────────────────────────────────
+  'SOCIAL_GITHUB_URL': '',
+  'SOCIAL_TWITTER_URL': '',
+  'SOCIAL_DISCORD_URL': '',
 
-  /// SharedPreferences key for the user's preferred UI density.
-  /// Values: 'compact', 'comfortable' (default), 'cozy'.
-  static const String densityKey = 'density';
+  // ── Deep links ────────────────────────────────────────────────────────────
+  'DEEP_LINK_SCHEME': 'hoomi',
+  'DEEP_LINK_HOST': 'subscription',
 
-  /// SharedPreferences key for the user's preferred card style.
-  /// Values: 'flat', 'outlined', 'elevated' (default).
-  static const String cardStyleKey = 'card_style';
+  // ── Feature flags ─────────────────────────────────────────────────────────
+  'ENABLE_ONBOARDING': true,
+  'ENABLE_ANALYTICS': false,
+  'ENABLE_CRASH_REPORTING': false,
+  'ENABLE_SCANNER': true,
+  'ENABLE_RECIPES': true,
+  'ENABLE_SHOPPING': true,
+  'ENABLE_FOOD_TRACKING': true,
+  'ENABLE_SUBSCRIPTION_TRACKER': true,
+  'ENABLE_MAINTENANCE': true,
+  'ENABLE_PRINTING': true,
+  'ENABLE_CALENDAR': true,
+  'ENABLE_REPORTS': true,
+  'ENABLE_ADMIN_PANEL': true,
+  'ENABLE_SELF_HOST': true,
 
-  /// SharedPreferences key for the user's preferred app locale.
-  /// Values: 'en', 'ar' (null/absent = device default).
-  static const String appLocaleKey = 'app_locale';
+  // ── Auth settings ─────────────────────────────────────────────────────────
+  'AUTH_TOKEN_EXPIRY_DAYS': 30,
+  'AUTH_ALLOW_GUEST_MODE': false,
 
-  /// SharedPreferences key for the notifications enabled preference.
-  /// Value: 'true' or 'false'.
-  static const String notificationsEnabledKey = 'notifications_enabled';
+  // ── Notification defaults ─────────────────────────────────────────────────
+  'NOTIFICATIONS_ENABLED_DEFAULT': true,
 
-  /// SharedPreferences key for items list view mode. Values: 'grid' (default), 'table'.
-  static const String itemsViewModeKey = 'items_view_mode';
+  // ── Search ────────────────────────────────────────────────────────────────
+  'SEARCH_MIN_CHARS': 2,
+  'SEARCH_DEBOUNCE_MSEC': 400,
+  'GLOBAL_SEARCH_DEBOUNCE_MSEC': 300,
+  'RECENT_SEARCHES_MAX': 5,
 
-  /// SharedPreferences key for the locations show-items toggle.
-  /// Value: true = show items as tree nodes; false (default) = hide items from tree.
-  static const String showItemsKey = 'locations_show_items';
+  // ── UI / theme defaults ───────────────────────────────────────────────────
+  /// Values: 'light', 'dark', 'system'
+  'DEFAULT_THEME_MODE': 'system',
+  /// Values: 'terracotta', 'forest', 'indigo', 'graphite', 'tan'
+  'DEFAULT_ACCENT_PALETTE': 'terracotta',
+  /// Values: 'compact', 'comfortable', 'cozy'
+  'DEFAULT_DENSITY': 'comfortable',
+  /// Values: 'flat', 'outlined', 'elevated'
+  'DEFAULT_CARD_STYLE': 'elevated',
+  /// null = device default. Values: 'en', 'ar'
+  'DEFAULT_LOCALE': null,
+  /// Values: 'grid', 'table'
+  'DEFAULT_ITEMS_VIEW_MODE': 'grid',
+  'DEFAULT_SHOW_ITEMS': false,
 
-  /// SecureStorage key for the auth token.
-  static const String authTokenKey = 'auth_token';
+  // ── Splash / onboarding ───────────────────────────────────────────────────
+  'SPLASH_DURATION_MSEC': 1500,
+  'ONBOARDING_SLIDE_COUNT': 3,
 
-  /// HTTP request timeout duration in seconds.
-  static const int requestTimeoutSeconds = 30;
+  // ── SharedPreferences keys ────────────────────────────────────────────────
+  'KEY_CUSTOM_SERVER_URL': 'custom_server_url',
+  'KEY_THEME_MODE': 'theme_mode',
+  'KEY_ACCENT_PALETTE': 'accent_palette',
+  'KEY_DENSITY': 'density',
+  'KEY_CARD_STYLE': 'card_style',
+  'KEY_APP_LOCALE': 'app_locale',
+  'KEY_NOTIFICATIONS_ENABLED': 'notifications_enabled',
+  'KEY_ITEMS_VIEW_MODE': 'items_view_mode',
+  'KEY_SHOW_ITEMS': 'locations_show_items',
+  'KEY_RECENT_SEARCHES': 'recent_searches',
+  'KEY_ONBOARDING_COMPLETE': 'onboarding_complete',
 
-  /// Minimum characters required for search input.
-  static const int searchMinChars = 2;
-
-  /// Debounce duration for search input in milliseconds.
-  static const int searchDebounceMsec = 400;
-
-  /// SharedPreferences key for persisted recent search queries.
-  static const String recentSearchesKey = 'recent_searches';
-
-  /// Debounce duration for global search input in milliseconds.
-  static const int globalSearchDebounceMsec = 300;
-
-  /// Maximum exponential back-off cap for WebSocket reconnection in seconds.
-  static const int wsMaxBackoffSeconds = 30;
-}
+  // ── SecureStorage keys ────────────────────────────────────────────────────
+  'KEY_AUTH_TOKEN': 'auth_token',
+};

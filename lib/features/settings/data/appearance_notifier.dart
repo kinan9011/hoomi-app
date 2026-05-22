@@ -57,10 +57,10 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
   /// Keeps defaults for missing or corrupt values — T-33-03 compliance.
   Future<void> load() async {
     try {
-      final palette = await _prefs.getString(Env.accentPaletteKey);
-      final density = await _prefs.getString(Env.densityKey);
-      final cardStyle = await _prefs.getString(Env.cardStyleKey);
-      final themeMode = await _prefs.getString(Env.themeModeKey);
+      final palette = await _prefs.getString(environment['KEY_ACCENT_PALETTE'] as String);
+      final density = await _prefs.getString(environment['KEY_DENSITY'] as String);
+      final cardStyle = await _prefs.getString(environment['KEY_CARD_STYLE'] as String);
+      final themeMode = await _prefs.getString(environment['KEY_THEME_MODE'] as String);
       state = AppearanceState(
         accentPalette: _parsePalette(palette),
         density: _parseDensity(density),
@@ -74,25 +74,25 @@ class AppearanceNotifier extends StateNotifier<AppearanceState> {
 
   /// Persists the accent palette selection and updates state immediately.
   Future<void> setAccentPalette(HoomiAccentPalette p) async {
-    await _prefs.setString(Env.accentPaletteKey, p.name);
+    await _prefs.setString(environment['KEY_ACCENT_PALETTE'] as String, p.name);
     state = state.copyWith(accentPalette: p);
   }
 
   /// Persists the density selection and updates state immediately.
   Future<void> setDensity(HoomiDensity d) async {
-    await _prefs.setString(Env.densityKey, d.name);
+    await _prefs.setString(environment['KEY_DENSITY'] as String, d.name);
     state = state.copyWith(density: d);
   }
 
   /// Persists the card style selection and updates state immediately.
   Future<void> setCardStyle(HoomiCardStyle s) async {
-    await _prefs.setString(Env.cardStyleKey, s.name);
+    await _prefs.setString(environment['KEY_CARD_STYLE'] as String, s.name);
     state = state.copyWith(cardStyle: s);
   }
 
   /// Persists the theme mode selection and updates state immediately.
   Future<void> setThemeMode(ThemeMode m) async {
-    await _prefs.setString(Env.themeModeKey, _serializeThemeMode(m));
+    await _prefs.setString(environment['KEY_THEME_MODE'] as String, _serializeThemeMode(m));
     state = state.copyWith(themeMode: m);
   }
 

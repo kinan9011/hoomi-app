@@ -22,7 +22,7 @@ class RecentSearchesStore {
   /// Loads the persisted recent search list. Returns an empty list when
   /// nothing has been stored yet.
   Future<List<String>> load() async {
-    final raw = await _prefs.getString(Env.recentSearchesKey);
+    final raw = await _prefs.getString(environment['KEY_RECENT_SEARCHES'] as String);
     if (raw == null || raw.isEmpty) return <String>[];
     final decoded = jsonDecode(raw);
     return (decoded as List<dynamic>).cast<String>();
@@ -37,11 +37,11 @@ class RecentSearchesStore {
     if (current.length > _maxRecent) {
       current.removeRange(_maxRecent, current.length);
     }
-    await _prefs.setString(Env.recentSearchesKey, jsonEncode(current));
+    await _prefs.setString(environment['KEY_RECENT_SEARCHES'] as String, jsonEncode(current));
   }
 
   /// Clears all persisted recent searches.
   Future<void> clear() async {
-    await _prefs.remove(Env.recentSearchesKey);
+    await _prefs.remove(environment['KEY_RECENT_SEARCHES'] as String);
   }
 }

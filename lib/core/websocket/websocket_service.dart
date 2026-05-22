@@ -23,7 +23,7 @@ enum WsConnectionState { disconnected, connecting, connected, reconnecting }
 /// Features:
 /// - Connects with auth token via the protocols array.
 /// - Auto-reconnects with exponential backoff capped at
-///   [Env.wsMaxBackoffSeconds] seconds.
+///   [environment['WS_MAX_BACKOFF_SECONDS'] as int] seconds.
 /// - Exposes [connectionState] as a [ValueNotifier] for UI consumption
 ///   (e.g. a reconnection banner).
 class WebSocketService {
@@ -129,7 +129,7 @@ class WebSocketService {
 
   /// Schedule a reconnection attempt with exponential backoff.
   ///
-  /// Delay = min(2^attempts, [Env.wsMaxBackoffSeconds]) seconds.
+  /// Delay = min(2^attempts, [environment['WS_MAX_BACKOFF_SECONDS'] as int]) seconds.
   /// T-31-02-03: Capped backoff prevents reconnection storm.
   void _scheduleReconnect() {
     if (_disposed) return;
@@ -138,7 +138,7 @@ class WebSocketService {
     _reconnectTimer?.cancel();
 
     final delaySec =
-        min(pow(2, _reconnectAttempts).toInt(), Env.wsMaxBackoffSeconds);
+        min(pow(2, _reconnectAttempts).toInt(), environment['WS_MAX_BACKOFF_SECONDS'] as int);
     _reconnectAttempts++;
     printLog('[WebSocket] reconnect in ${delaySec}s (attempt $_reconnectAttempts)');
 

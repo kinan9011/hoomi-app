@@ -1,0 +1,208 @@
+<h2>Design Proposal — Notched Bottom Bar</h2>
+<p class="subtitle">A2 · Full-screen scanner · Remove FAB · Custom painted bar</p>
+
+<style>
+/* ── Phone mockup ── */
+.phone {
+  background: #0d0d1a;
+  border: 2px solid #2a2a3e;
+  border-radius: 32px;
+  padding: 14px 10px 10px;
+  width: 280px;
+  margin: 0 auto;
+}
+.screen {
+  background: #12121f;
+  border-radius: 20px;
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.app-bar {
+  height: 48px;
+  background: #1a1a2e;
+  display: flex; align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  border-bottom: 1px solid #222;
+  flex-shrink: 0;
+}
+.app-bar-title {
+  flex: 1; font-size: 13px; color: #ccc; font-weight: 600;
+}
+.app-bar-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #2a2a3e;
+}
+.screen-content {
+  flex: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; padding: 10px;
+  align-content: start;
+}
+.content-card {
+  background: #1e1e2e;
+  border-radius: 10px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: center;
+}
+.content-card-icon {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: rgba(167,139,250,0.2);
+}
+
+/* ── Notched bar ── */
+.bar-wrap {
+  position: relative;
+  height: 70px;
+  flex-shrink: 0;
+}
+.bar-canvas {
+  position: absolute; inset: 0;
+}
+.bar-tabs {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end;
+  padding-bottom: 4px;
+}
+.tab {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  padding: 0 4px 4px;
+  color: #666; font-size: 9px; cursor: pointer;
+}
+.tab.active { color: #a78bfa; }
+.tab svg { width: 18px; height: 18px; }
+.center-slot { width: 72px; flex-shrink: 0; }
+.scan-btn {
+  position: absolute;
+  top: -2px;
+  left: 50%; transform: translateX(-50%);
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, #b49bff, #7c5cfc);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(124,92,252,0.55), 0 0 0 3px #0d0d1a;
+  z-index: 5;
+}
+.scan-label {
+  position: absolute;
+  bottom: 6px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; color: #a78bfa; white-space: nowrap; z-index: 5;
+}
+
+/* ── Spec table ── */
+.spec-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+.spec-table th { text-align: left; color: #888; font-weight: 500; padding: 6px 8px; border-bottom: 1px solid #2a2a3e; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+.spec-table td { padding: 6px 8px; color: #ccc; border-bottom: 1px solid #1e1e2e; vertical-align: top; }
+.spec-table td:first-child { color: #888; width: 38%; }
+.tag { display: inline-block; background: #2a2a3e; border-radius: 6px; padding: 2px 7px; font-size: 10px; color: #aaa; }
+.tag.accent { background: rgba(167,139,250,0.2); color: #a78bfa; }
+</style>
+
+<div class="section">
+  <h3>Final Mockup</h3>
+  <div class="phone">
+    <div class="screen">
+      <div class="app-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span class="app-bar-title">My Home</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="screen-content">
+        <div class="content-card"><div class="content-card-icon"></div></div>
+        <div class="content-card"><div class="content-card-icon"></div></div>
+        <div class="content-card"><div class="content-card-icon"></div></div>
+        <div class="content-card"><div class="content-card-icon"></div></div>
+        <div class="content-card" style="grid-column: 1/-1; height: 36px;"><div class="content-card-icon"></div></div>
+      </div>
+      <!-- NOTCHED BAR -->
+      <div class="bar-wrap">
+        <svg class="bar-canvas" viewBox="0 0 280 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bar shape with curved notch -->
+          <path d="M0,18 L94,18 Q104,18 108,8 A32,32 0 0,0 172,8 Q176,18 186,18 L280,18 L280,70 L0,70 Z"
+            fill="#1e1e2e"/>
+          <path d="M0,18 L94,18 Q104,18 108,8 A32,32 0 0,0 172,8 Q176,18 186,18 L280,18"
+            fill="none" stroke="#333" stroke-width="0.8"/>
+        </svg>
+        <!-- Tabs -->
+        <div class="bar-tabs">
+          <div class="tab active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Home
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            Items
+          </div>
+          <div class="center-slot"></div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Analytics
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            More
+          </div>
+        </div>
+        <!-- Scan button -->
+        <div class="scan-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-5v5M16 16h.01M21 21h.01"/></svg>
+        </div>
+        <div class="scan-label">Scan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>Implementation Spec</h3>
+  <table class="spec-table">
+    <tr><th>Concern</th><th>Decision</th></tr>
+    <tr>
+      <td>New widget</td>
+      <td><code>_NotchedBottomBar</code> — custom StatelessWidget in <code>adaptive_shell.dart</code></td>
+    </tr>
+    <tr>
+      <td>Bar shape</td>
+      <td><code>CustomPainter</code> draws bar + curved arch. <code>Stack</code> layers tabs + scan button on top.</td>
+    </tr>
+    <tr>
+      <td>Arch geometry</td>
+      <td>Two cubic bezier curves forming symmetric arch, 32px radius circle clearance</td>
+    </tr>
+    <tr>
+      <td>Scan button</td>
+      <td>50×50px circle, <code>hoomiColors.accent</code> fill, 3px ring matching screen bg, shadow. Taps → <code>context.go(AppRoutes.scan)</code></td>
+    </tr>
+    <tr>
+      <td>"Scan" label</td>
+      <td>9sp text inside arch, <code>hoomiColors.accent</code> color, centered below button</td>
+    </tr>
+    <tr>
+      <td>Tabs</td>
+      <td>4 existing tabs (Home, Items, Analytics, More) via custom <code>InkWell</code> + icon/label. Selected: accent color. Unselected: onSurfaceVariant.</td>
+    </tr>
+    <tr>
+      <td>FAB removal</td>
+      <td>Delete <code>floatingActionButton</code> and <code>floatingActionButtonLocation</code> from compact scaffold</td>
+    </tr>
+    <tr>
+      <td>Safe area</td>
+      <td>Bar height = fixed 68px + <code>MediaQuery.paddingOf(context).bottom</code> for home indicator</td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td>Compact layout only (<code>LayoutBreakpoint.compact</code>). Medium/expanded layouts unchanged.</td>
+    </tr>
+    <tr>
+      <td>Files changed</td>
+      <td><code>lib/core/routing/adaptive_shell.dart</code> only</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section" style="margin-top: 16px;">
+  <p style="color: #888; font-size: 12px;">Does this design look right? Reply to approve or request changes.</p>
+</div>

@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('AboutScreen', () {
     test(
-      'displays Env.appVersion string',
+      "displays environment['APP_VERSION'] string",
       () {
-        // TODO Wave 3: pump AboutScreen, verify finds Text(Env.appVersion)
+        // TODO Wave 3: pump AboutScreen, verify finds Text(environment['APP_VERSION'])
       },
       skip: 'Wave 0 stub',
     );

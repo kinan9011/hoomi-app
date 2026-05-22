@@ -271,7 +271,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
   Future<void> toggleShowItems() async {
     final next = !state.showItems;
     state = state.copyWith(showItems: next);
-    await _prefs.setBool(Env.showItemsKey, next);
+    await _prefs.setBool(environment['KEY_SHOW_ITEMS'] as String, next);
     await _reloadData();
   }
 
@@ -298,7 +298,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
 
   Future<void> _loadShowItems() async {
     try {
-      final stored = await _prefs.getBool(Env.showItemsKey) ?? false;
+      final stored = await _prefs.getBool(environment['KEY_SHOW_ITEMS'] as String) ?? false;
       state = state.copyWith(showItems: stored);
     } catch (e) {
       printLog('[TaxonomyController] _loadShowItems failed: $e');

@@ -1,4 +1,4 @@
-package com.swovo.hoomi.hoomi_app
+package com.swovo.hoomi
 
 import io.flutter.embedding.android.FlutterActivity
 

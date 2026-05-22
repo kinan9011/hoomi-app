@@ -15,7 +15,7 @@ final activeAuthTokenProvider = StateProvider<String?>((ref) => null);
 final dioProvider = Provider<Dio>((ref) {
   final baseUrl = ref.watch(currentBaseUrlProvider);
   final tokenStore = ref.watch(authTokenStoreProvider);
-  final timeout = Duration(seconds: Env.requestTimeoutSeconds);
+  final timeout = Duration(seconds: environment['REQUEST_TIMEOUT_SECONDS'] as int);
 
   final dio = Dio(
     BaseOptions(

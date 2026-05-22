@@ -8,7 +8,7 @@
 PRODUCT_NAME = hoomi_app
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.swovo.hoomi.hoomiApp
+PRODUCT_BUNDLE_IDENTIFIER = com.swovo.hoomi
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.swovo.hoomi. All rights reserved.

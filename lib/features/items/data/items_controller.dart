@@ -384,7 +384,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> _loadViewMode() async {
     try {
-      final stored = await _prefs.getString(Env.itemsViewModeKey);
+      final stored = await _prefs.getString(environment['KEY_ITEMS_VIEW_MODE'] as String);
       if (stored == 'table') {
         state = state.copyWith(viewMode: ItemsViewMode.table);
       }
@@ -396,7 +396,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> setViewMode(ItemsViewMode mode) async {
     state = state.copyWith(viewMode: mode);
-    await _prefs.setString(Env.itemsViewModeKey, mode.name);
+    await _prefs.setString(environment['KEY_ITEMS_VIEW_MODE'] as String, mode.name);
   }
 
   // Phase 15: Import / Export / Asset-ID lookup

@@ -1,0 +1,251 @@
+<h2>Bottom Bar + QR Scanner: 3 Approaches</h2>
+<p class="subtitle">Current: FAB floats separately above nav bar. Goal: integrate QR as part of the bar.</p>
+
+<style>
+.nav-bar {
+  display: flex;
+  align-items: center;
+  background: #1e1e2e;
+  border-top: 1px solid #333;
+  border-radius: 16px;
+  padding: 8px 4px;
+  width: 100%;
+  position: relative;
+}
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 10px;
+}
+.nav-tab.active { color: #a78bfa; }
+.nav-tab svg { width: 22px; height: 22px; }
+.nav-tab.active svg { stroke: #a78bfa; }
+
+/* Option A: Notch */
+.notch-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  flex-shrink: 0;
+}
+.notch-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: #a78bfa;
+  display: flex; align-items: center; justify-content: center;
+  position: absolute;
+  top: -28px;
+  box-shadow: 0 4px 16px rgba(167,139,250,0.5);
+  z-index: 2;
+}
+.notch-spacer { height: 32px; width: 64px; }
+.notch-label { font-size: 10px; color: #a78bfa; margin-top: 2px; }
+
+/* Option B: 5-tab with center accent */
+.center-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+}
+.center-icon-pill {
+  background: #a78bfa;
+  border-radius: 20px;
+  padding: 6px 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.center-icon-pill svg { width: 22px; height: 22px; stroke: white; }
+.center-tab span { font-size: 10px; color: #a78bfa; }
+
+/* Option C: Pill button right-embedded */
+.nav-bar-c {
+  display: flex;
+  align-items: center;
+  background: #1e1e2e;
+  border-top: 1px solid #333;
+  border-radius: 16px;
+  padding: 8px 4px;
+  width: 100%;
+}
+.qr-pill-right {
+  background: #a78bfa;
+  border-radius: 20px;
+  padding: 8px 16px;
+  display: flex; align-items: center; gap: 6px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.qr-pill-right svg { width: 18px; height: 18px; stroke: white; }
+.qr-pill-right span { font-size: 11px; color: white; font-weight: 600; }
+
+.phone-frame {
+  background: #0d0d1a;
+  border: 2px solid #2a2a3e;
+  border-radius: 28px;
+  padding: 12px 8px 8px;
+  width: 260px;
+  margin: 0 auto;
+}
+.phone-screen {
+  background: #12121f;
+  border-radius: 18px;
+  height: 80px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #555;
+  font-size: 11px;
+}
+
+.badge {
+  display: inline-block;
+  background: #2a2a3e;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #888;
+  margin: 4px 2px;
+}
+.badge.pro { background: rgba(167,139,250,0.2); color: #a78bfa; }
+</style>
+
+<div class="cards">
+
+  <!-- Option A -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px 0 8px;">
+      <div class="phone-frame">
+        <div class="phone-screen">App content</div>
+        <div class="nav-bar" style="position:relative; overflow: visible;">
+          <div class="nav-tab active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Home
+          </div>
+          <div class="nav-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            Items
+          </div>
+          <div class="notch-wrap">
+            <div class="notch-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="26" height="26"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-5v5M16 16h.01M21 21h.01"/></svg>
+            </div>
+            <div class="notch-spacer"></div>
+            <div class="notch-label">Scan</div>
+          </div>
+          <div class="nav-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Analytics
+          </div>
+          <div class="nav-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            More
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Raised Notch Button</h3>
+      <p>QR button rises above the nav bar with a drop shadow. 2 tabs · scan · 2 tabs layout. Requires custom widget — Flutter's NavigationBar doesn't support this natively.</p>
+      <div>
+        <span class="badge">Most prominent</span>
+        <span class="badge">Custom widget needed</span>
+        <span class="badge pro">Highest visual impact</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px 0 8px;">
+      <div class="phone-frame">
+        <div class="phone-screen">App content</div>
+        <div class="nav-bar">
+          <div class="nav-tab active" style="font-size:9px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Home
+          </div>
+          <div class="nav-tab" style="font-size:9px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+            Items
+          </div>
+          <div class="center-tab">
+            <div class="center-icon-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-5v5M16 16h.01M21 21h.01"/></svg>
+            </div>
+            <span>Scan</span>
+          </div>
+          <div class="nav-tab" style="font-size:9px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Analytics
+          </div>
+          <div class="nav-tab" style="font-size:9px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            More
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — 5-Tab with Accent Center</h3>
+      <p>Scan added as middle destination with pill/accent styling. Stays flat in the bar. Simplest to implement — just add a NavigationDestination with custom icon styling.</p>
+      <div>
+        <span class="badge">Easiest to build</span>
+        <span class="badge">Uses Flutter NavigationBar</span>
+        <span class="badge pro">No custom widgets</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 16px 0 8px;">
+      <div class="phone-frame">
+        <div class="phone-screen">App content</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; align-items:center; justify-content:center; padding: 0 4px;">
+            <div class="qr-pill-right">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-5v5M16 16h.01M21 21h.01"/></svg>
+              <span>Scan Item</span>
+            </div>
+          </div>
+          <div class="nav-bar">
+            <div class="nav-tab active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              Home
+            </div>
+            <div class="nav-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+              Items
+            </div>
+            <div class="nav-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Analytics
+            </div>
+            <div class="nav-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              More
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Scan Pill Above Nav Bar</h3>
+      <p>A labeled accent pill sits just above the nav tabs, spanning the full width. QR stays an action (not a tab), clearly separated but visually grouped with the nav. Moderate implementation effort.</p>
+      <div>
+        <span class="badge">Action, not tab</span>
+        <span class="badge">Full-width pill</span>
+        <span class="badge pro">Clean separation</span>
+      </div>
+    </div>
+  </div>
+
+</div>

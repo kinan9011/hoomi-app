@@ -56,7 +56,6 @@ final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
   (ref) {
     return AuthController(
       read: ref.read,
-      repository: ref.read(authRepositoryProvider),
       tokenStore: ref.read(authTokenStoreProvider),
     )..checkSession();
   },
@@ -65,14 +64,11 @@ final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
 class AuthController extends StateNotifier<AuthState> {
   AuthController({
     required this.read,
-    required AuthRepository repository,
     required AuthTokenStore tokenStore,
-  }) : _repository = repository,
-       _tokenStore = tokenStore,
+  }) : _tokenStore = tokenStore,
        super(const AuthState(status: AuthStatus.checkingSession));
 
   final T Function<T>(ProviderListenable<T> provider) read;
-  final AuthRepository _repository;
   final AuthTokenStore _tokenStore;
 
   String? _pendingToken;
@@ -90,7 +86,7 @@ class AuthController extends StateNotifier<AuthState> {
 
     try {
       read(activeAuthTokenProvider.notifier).state = storedToken;
-      final user = await _repository.currentUser();
+      final user = await read(authRepositoryProvider).currentUser();
       if (user.isBlocked) {
         state = AuthState(
           status: AuthStatus.blocked,
@@ -128,7 +124,7 @@ class AuthController extends StateNotifier<AuthState> {
     );
 
     try {
-      final response = await _repository.login(
+      final response = await read(authRepositoryProvider).login(
         email: email,
         password: password,
         stayLoggedIn: keepSignedIn,
@@ -170,7 +166,7 @@ class AuthController extends StateNotifier<AuthState> {
     );
 
     try {
-      await _repository.register(request);
+      await read(authRepositoryProvider).register(request);
       state = AuthState(
         status: AuthStatus.unauthenticated,
         pendingEmail: request.email,
@@ -200,7 +196,7 @@ class AuthController extends StateNotifier<AuthState> {
     state = state.copyWith(status: AuthStatus.authenticating, clearError: true);
 
     try {
-      final response = await _repository.verifyTwoFactor(
+      final response = await read(authRepositoryProvider).verifyTwoFactor(
         pendingToken: pendingToken,
         method: method,
         code: code,
@@ -225,7 +221,7 @@ class AuthController extends StateNotifier<AuthState> {
 
   Future<void> logout() async {
     try {
-      await _repository.logout();
+      await read(authRepositoryProvider).logout();
     } catch (e) {
       // Local logout still wins even if the backend call fails.
       printLog('[AuthController] logout backend call failed: $e');
@@ -251,7 +247,7 @@ class AuthController extends StateNotifier<AuthState> {
     _userFetchRetryTimer = Timer(const Duration(seconds: 10), () async {
       if (!mounted) return;
       try {
-        final user = await _repository.currentUser();
+        final user = await read(authRepositoryProvider).currentUser();
         if (mounted) state = state.copyWith(user: user);
       } catch (e) {
         // Still offline — leave state as-is.
@@ -278,7 +274,7 @@ class AuthController extends StateNotifier<AuthState> {
       } else {
         await _tokenStore.clearToken();
       }
-      final user = await _repository.currentUser();
+      final user = await read(authRepositoryProvider).currentUser();
       if (user.isBlocked) {
         state = AuthState(
           status: AuthStatus.blocked,

@@ -82,7 +82,7 @@ final currentBaseUrlProvider = Provider<String>((ref) {
       .watch(serverConfigControllerProvider)
       .maybeWhen(
         data: (state) => state.currentBaseUrl,
-        orElse: () => Env.defaultBaseUrl,
+        orElse: () => environment['DEFAULT_BASE_URL'] as String,
       );
 });
 
@@ -93,7 +93,7 @@ final currentServerUrlValidationProvider = Provider<ServerUrlValidationResult>((
       .watch(serverConfigControllerProvider)
       .maybeWhen(
         data: (state) => state.validation,
-        orElse: () => validateServerUrl(Env.defaultBaseUrl),
+        orElse: () => validateServerUrl(environment['DEFAULT_BASE_URL'] as String),
       );
 });
 
@@ -107,9 +107,9 @@ class ServerConfigController
 
   Future<void> _load() async {
     try {
-      final customUrl = await _preferences.getString(Env.customServerUrlKey);
+      final customUrl = await _preferences.getString(environment['KEY_CUSTOM_SERVER_URL'] as String);
       final resolvedUrl = (customUrl == null || customUrl.trim().isEmpty)
-          ? Env.defaultBaseUrl
+          ? environment['DEFAULT_BASE_URL'] as String
           : normalizeServerUrl(customUrl);
 
       state = AsyncData(
@@ -132,19 +132,19 @@ class ServerConfigController
     }
 
     final normalized = result.normalizedValue!;
-    if (normalized == Env.defaultBaseUrl) {
-      await _preferences.remove(Env.customServerUrlKey);
+    if (normalized == environment['DEFAULT_BASE_URL'] as String) {
+      await _preferences.remove(environment['KEY_CUSTOM_SERVER_URL'] as String);
       state = AsyncData(
         ServerConfigState(
-          currentBaseUrl: Env.defaultBaseUrl,
-          validation: validateServerUrl(Env.defaultBaseUrl),
+          currentBaseUrl: environment['DEFAULT_BASE_URL'] as String,
+          validation: validateServerUrl(environment['DEFAULT_BASE_URL'] as String),
           usesCustomUrl: false,
         ),
       );
       return;
     }
 
-    await _preferences.setString(Env.customServerUrlKey, normalized);
+    await _preferences.setString(environment['KEY_CUSTOM_SERVER_URL'] as String, normalized);
     state = AsyncData(
       ServerConfigState(
         currentBaseUrl: normalized,
