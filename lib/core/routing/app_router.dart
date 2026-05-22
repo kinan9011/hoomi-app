@@ -95,6 +95,8 @@ import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -491,12 +493,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'expenses',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerExpenses),
+                        const SubscriptionTrackerExpensesScreen(),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) =>
-                        _buildPlaceholderScreen(c, '/subscription-tracker/:id'),
+                    builder: (c, s) => SubscriptionTrackerDetailScreen(
+                        subscriptionId: s.pathParameters['id']!),
                     routes: [
                       GoRoute(
                         path: 'edit',
