@@ -219,6 +219,7 @@ class SubscriptionTrackerListController
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.success,
       );
+      if (!mounted) return;
       await load();
     } catch (error) {
       if (!mounted) return;
