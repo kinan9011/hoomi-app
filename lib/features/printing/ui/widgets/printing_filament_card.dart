@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/hoomi_colors.dart';
+import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_card.dart';
+import '../../../settings/data/appearance_notifier.dart';
+import '../../models/printing_models.dart';
+
+/// Tappable card displaying a filament's color swatch, name, type badge, and manufacturer.
+///
+/// Hex string is parsed defensively; falls back to [HoomiColors.info] on error.
+class PrintingFilamentCard extends ConsumerWidget {
+  const PrintingFilamentCard({
+    super.key,
+    required this.filament,
+    required this.onTap,
+  });
+
+  final FilamentOut filament;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final density = ref.watch(appearanceNotifierProvider).density;
+
+    // PITFALL-06: Defensive hex color parsing
+    Color swatchColor = colors.info;
+    if (filament.colorHex.isNotEmpty) {
+      try {
+        swatchColor = Color(
+            int.parse(filament.colorHex.replaceAll('#', '0xFF')));
+      } catch (_) {}
+    }
+
+    final hasManufacturer = filament.manufacturer.isNotEmpty;
+
+    return Semantics(
+      label: '${filament.name}, ${filament.type}',
+      child: HoomiCard(
+        onTap: onTap,
+        padding: EdgeInsets.all(density.cardPad),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: swatchColor,
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    filament.name,
+                    style: Theme.of(context).textTheme.titleLarge,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Row(
+                    children: [
+                      _typeBadge(filament.type, colors),
+                      if (hasManufacturer) ...[
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            filament.manufacturer,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: colors.inkMuted,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: HoomiSpacing.xs),
+            Icon(Icons.chevron_right, color: colors.inkMuted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget _typeBadge(String type, HoomiColors colors) {
+  final isResin = type.toLowerCase() == 'resin';
+  return Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: HoomiSpacing.sm,
+      vertical: HoomiSpacing.xs,
+    ),
+    decoration: BoxDecoration(
+      color: isResin
+          ? colors.info.withValues(alpha: 0.12)
+          : colors.surfaceAlt,
+      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+    ),
+    child: Text(
+      isResin ? 'Resin' : 'Filament',
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: isResin ? colors.info : colors.inkSoft,
+      ),
+    ),
+  );
+}
