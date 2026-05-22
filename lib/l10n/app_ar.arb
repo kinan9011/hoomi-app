@@ -1826,5 +1826,82 @@
   "subTrackerConfirmDelete": "هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟",
   "subTrackerDetailTitle": "تفاصيل الاشتراك",
   "subTrackerPerMonth": "/شهر",
-  "subTrackerExpenses": "المصاريف"
+  "subTrackerExpenses": "المصاريف",
+  "subTrackerSaveSubscription": "حفظ الاشتراك",
+  "subTrackerAddSubscription": "إضافة اشتراك",
+  "subTrackerListTooltip": "كل الاشتراكات",
+  "subTrackerExpensesTooltip": "المصاريف",
+  "subTrackerLoadingSubscriptions": "جارٍ تحميل الاشتراكات...",
+  "subTrackerLoadingExpenses": "جارٍ تحميل المصاريف...",
+  "subTrackerLoadingDetail": "جارٍ تحميل الاشتراك...",
+  "subTrackerEmptyBody": "تتبّع مدفوعاتك المتكررة في مكان واحد.",
+  "subTrackerEmptyBodyList": "أضف اشتراكك الأول للبدء.",
+  "subTrackerEmptyBodyFiltered": "حاول تعديل الفلاتر.",
+  "subTrackerEmptyExpensesTitle": "لا توجد بيانات مصاريف بعد",
+  "subTrackerEmptyExpensesBody": "أضف اشتراكات نشطة لعرض سجل إنفاقك.",
+  "subTrackerErrorDashboard": "تعذّر تحميل الاشتراكات. اسحب للتحديث.",
+  "subTrackerErrorList": "تعذّر تحميل الاشتراكات. حاول مجدداً.",
+  "subTrackerErrorExpenses": "تعذّر تحميل المصاريف. حاول مجدداً.",
+  "subTrackerErrorDetail": "تعذّر تحميل الاشتراك. حاول مجدداً.",
+  "subTrackerSortName": "الاسم أ–ي",
+  "subTrackerSortNextBilling": "الفوترة التالية (الأقرب)",
+  "subTrackerSortAmount": "المبلغ (الأعلى)",
+  "subTrackerActionsHeader": "الإجراءات",
+  "subTrackerStatusActive": "نشط",
+  "subTrackerStatusPaused": "موقوف مؤقتاً",
+  "subTrackerStatusCancelled": "ملغى",
+  "subTrackerSavedCreate": "تمت إضافة الاشتراك",
+  "subTrackerSavedEdit": "تم تحديث الاشتراك",
+  "subTrackerSaveError": "تعذّر حفظ الاشتراك. حاول مجدداً.",
+  "subTrackerDeletedSuccess": "تم حذف الاشتراك",
+  "subTrackerCancelledSuccess": "تم إلغاء الاشتراك",
+  "subTrackerResumedSuccess": "تم استئناف الاشتراك",
+  "subTrackerReactivatedSuccess": "تم إعادة تفعيل الاشتراك",
+  "subTrackerNameLabel": "اسم الاشتراك",
+  "subTrackerNameHint": "مثال: Netflix",
+  "subTrackerProviderOptional": "المزوّد (اختياري)",
+  "subTrackerProviderHint": "مثال: Netflix Inc.",
+  "subTrackerNotesOptional": "ملاحظات (اختياري)",
+  "subTrackerContractDurationOptional": "مدة العقد (اختياري)",
+  "subTrackerResumeButton": "استئناف الاشتراك",
+  "subTrackerReactivateButton": "إعادة تفعيل الاشتراك",
+  "subTrackerCancelConfirmBody": "سيُعلَّم الاشتراك بأنه ملغى. يمكنك إعادة تفعيله لاحقاً.",
+  "subTrackerCancelConfirmCta": "إلغاء الاشتراك",
+  "subTrackerPauseSubtitle": "الإيقاف المؤقت يوقف تذكيرات الفوترة.",
+  "subTrackerPauseUntilToggle": "إيقاف مؤقت حتى تاريخ",
+  "subTrackerResumeDate": "الاستئناف في",
+  "subTrackerDismiss": "تجاهل",
+  "subTrackerPauseCta": "إيقاف الاشتراك مؤقتاً",
+  "subTrackerPauseSuccess": "تم إيقاف الاشتراك مؤقتاً",
+  "subTrackerPauseError": "تعذّر إيقاف الاشتراك مؤقتاً. حاول مجدداً.",
+  "subTrackerAnnualProjection": "التوقع السنوي:",
+  "subTrackerNextPaymentLabel": "التالي:",
+  "subTrackerLastMonthsChart": "آخر 12 شهراً",
+  "subTrackerEditTooltip": "تعديل",
+  "subTrackerDeleteTooltip": "حذف",
+  "subTrackerOpenTooltip": "فتح",
+  "subTrackerMonthlyExpensesHeader": "المصاريف الشهرية",
+  "subTrackerSubscriptionsHeader": "الاشتراكات",
+  "subTrackerExportCsv": "تصدير CSV",
+  "subTrackerExportJson": "تصدير JSON",
+  "subTrackerExportPdf": "تصدير PDF",
+  "subTrackerExportTooltip": "تصدير",
+  "subTrackerPerMonthFull": "/ شهر",
+  "subTrackerWidgetTitle": "الاشتراكات",
+  "subTrackerCancelConfirmTitleParam": "إلغاء \"{name}\"؟",
+  "@subTrackerCancelConfirmTitleParam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrackerDeleteConfirmTitleParam": "حذف \"{name}\"؟ لا يمكن التراجع عن هذا.",
+  "@subTrackerDeleteConfirmTitleParam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
