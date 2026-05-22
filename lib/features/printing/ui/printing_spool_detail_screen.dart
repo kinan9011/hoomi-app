@@ -271,14 +271,18 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
       ),
       builder: (_) => ConfirmDeleteSheet(
         icon: Icons.delete_outline,
-        title: l10n.printingDeleteSpoolMenu,
-        description: l10n.printingDeleteSpoolConfirm,
-        destructiveLabel: l10n.printingDeleteSpoolMenu,
+        title: l10n.printingJobDeleteMenu,
+        description: l10n.printingJobDeleteConfirm,
+        destructiveLabel: l10n.printingJobDeleteMenu,
         keepLabel: l10n.printingSpoolNotFoundAction,
-        onConfirm: () {
-          ref
+        onConfirm: () async {
+          await ref
               .read(printingSpoolDetailControllerProvider(spoolId).notifier)
               .deleteJob(jobId);
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.printingJobDeletedSnackbar)),
+          );
         },
       ),
     );
