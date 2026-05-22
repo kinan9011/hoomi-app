@@ -1,32 +1,32 @@
 ---
 gsd_state_version: 1.0
-milestone: v4.0
-milestone_name: Pantry Module
+milestone: v5.0
+milestone_name: Extended Modules
 status: completed
-last_updated: "2026-05-21T15:30:25.571Z"
-last_activity: 2026-05-21 — Phase 61 complete (Cross-Domain Integration — dashboard pantry widgets, cross-domain search, WS invalidation, premium gate, deep links verified) (Recipe UI Screens — 5 screens, 12 widgets, all routes wired, flutter analyze 0 issues)
+last_updated: "2026-05-21T22:53:45.243Z"
+last_activity: 2026-05-22 — v5.0 milestone created
 progress:
-  total_phases: 29
-  completed_phases: 25
-  total_plans: 118
-  completed_plans: 119
-  percent: 86
+  total_phases: 33
+  completed_phases: 27
+  total_plans: 130
+  completed_plans: 128
+  percent: 82
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-05-20)
+See: .planning/PROJECT.md (updated 2026-05-22)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Milestone v3.0 — Complete Web Frontend Parity (Phases 41-48)
+**Current focus:** Milestone v5.0 — Extended Modules (Phases 62-65)
 
 ## Current Position
 
-Phase: Phase 61 (Cross-Domain Integration) — COMPLETE
-Status: v4.0 in progress
-Last activity: 2026-05-21 — Phase 61 complete (Cross-Domain Integration)
+Phase: Phase 64 (Subscription Tracker Models & Data) — NOT STARTED
+Status: v5.0 in progress
+Last activity: 2026-05-22 — Phase 63 complete
 
 ## Milestone v2.0 — COMPLETE
 
@@ -116,9 +116,9 @@ Known deferred items at close: 7 (see above)
 
 ## Next Command
 
-`/gsd:autonomous --from 61` — continue v4.0 Pantry Module
+`/gsd:autonomous --from 62` — start v5.0 Extended Modules
 
-## Milestone v4.0 — IN PROGRESS
+## Milestone v4.0 — COMPLETE
 
 ### Phase Structure
 
@@ -139,3 +139,30 @@ Known deferred items at close: 7 (see above)
 | 61 | Cross-Domain Integration | PINT-01–03 | Complete ✓ |
 
 **Total v4.0:** 38 requirements, 13 phases, 100% complete (13/13 phases done)
+
+## Milestone v5.0 — IN PROGRESS
+
+### Phase Structure
+
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 62 | 3D Printing Models & Data | PRNT-01–04 | Complete ✓ |
+| 63 | 3D Printing UI Screens | PRNT-05–07 | Complete ✓ |
+| 64 | Subscription Tracker Models & Data | SUBT-01–04 | Not Started |
+| 65 | Subscription Tracker UI Screens | SUBT-05–07 | Not Started |
+
+**Total v5.0:** 14 requirements, 4 phases, 50% complete (2/4 phases done)
+
+### Dependency Graph
+
+```
+Phase 62 ──→ Phase 63 (printing UI depends on printing data)
+Phase 64 ──→ Phase 65 (sub tracker UI depends on sub tracker data)
+Phase 62 ∥ Phase 64 (both data phases run in parallel)
+Phase 63 ∥ Phase 65 (both UI phases run in parallel)
+```
+
+### Reference Modules
+
+- 3D Printing: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/printing`
+- Subscription Tracker: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/subscriptions`
