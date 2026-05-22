@@ -89,6 +89,10 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
+import '../../features/printing/ui/printing_dashboard_screen.dart';
+import '../../features/printing/ui/printing_materials_screen.dart';
+import '../../features/printing/ui/printing_spool_create_screen.dart';
+import '../../features/printing/ui/printing_spool_detail_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
@@ -441,23 +445,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   }
                   return null;
                 },
-                builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.threeDPrinting),
+                builder: (context, state) => const PrintingDashboardScreen(),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.threeDPrintingCreate),
+                    builder: (c, s) => const PrintingSpoolCreateScreen(),
                   ),
                   GoRoute(
                     path: 'materials',
-                    builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.threeDPrintingMaterials),
+                    builder: (c, s) => const PrintingMaterialsScreen(),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => _buildPlaceholderScreen(
-                        c, AppRoutes.threeDPrintingDetail(s.pathParameters['id']!)),
+                    builder: (c, s) => PrintingSpoolDetailScreen(
+                        spoolId: s.pathParameters['id']!),
                   ),
                 ],
               ),
