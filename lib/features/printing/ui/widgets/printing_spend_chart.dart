@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
 
 /// Renders a LineChart with area fill for quarterly spending.
@@ -23,6 +24,7 @@ class PrintingSpendChart extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
+    final l10n = AppLocalizations.of(context)!;
 
     final spots = data
         .asMap()
@@ -31,7 +33,7 @@ class PrintingSpendChart extends StatelessWidget {
         .toList();
 
     return Semantics(
-      label: 'Quarterly spend line chart',
+      label: l10n.printingSpendChartSemantics,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           HoomiSpacing.md,

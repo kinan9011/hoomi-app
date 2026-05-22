@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
 
 /// Renders a donut PieChart + legend for material usage by type.
@@ -23,13 +24,14 @@ class PrintingMaterialDonut extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toString();
+    final l10n = AppLocalizations.of(context)!;
 
     final grandTotal = data.fold<double>(0, (sum, e) => sum + e.weightG);
     final totalFormatted =
         NumberFormat.compact(locale: locale).format(grandTotal);
 
     return Semantics(
-      label: 'Usage by material type donut chart',
+      label: l10n.printingMaterialDonutSemantics,
       child: Column(
         children: [
           SizedBox(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
 
 /// Renders a BarChart of monthly filament consumption.
@@ -22,8 +23,10 @@ class PrintingConsumptionChart extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
 
+    final l10n = AppLocalizations.of(context)!;
+
     return Semantics(
-      label: 'Monthly filament consumption bar chart',
+      label: l10n.printingConsumptionChartSemantics,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           HoomiSpacing.md,
