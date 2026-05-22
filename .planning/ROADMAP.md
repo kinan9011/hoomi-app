@@ -8,7 +8,8 @@
 - [x] **v1.0 MVP** — Phases 1-31 (shipped 2026-05-17)
 - [x] **v2.0 UI Redesign** — Phases 33-40 (shipped 2026-05-20)
 - [x] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (shipped 2026-05-21) — [archive](.planning/milestones/v3.0-ROADMAP.md)
-- [ ] **v4.0 Pantry Module** — Phases 49-61 (planned)
+- [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
+- [ ] **v5.0 Extended Modules** — Phases 62-65 (planned)
 
 ## Phases
 
@@ -101,6 +102,13 @@
 - [x] **Phase 59: Recipe Data + Controllers** — RecipesRepository (27 endpoints), MealPlanRepository, all controllers
 - [x] **Phase 60: Recipe UI Screens** — Recipes list, detail, create/import, tags, meal plan calendar
 - [x] **Phase 61: Cross-Domain Integration** — Dashboard widgets, cross-domain search, WebSocket invalidation, deep links, premium gate
+
+### v5.0 Extended Modules (Phases 62-65)
+
+- [ ] **Phase 62: 3D Printing Models & Data** — API paths, Freezed models (Filament/Spool/PrintJob + analytics DTOs), repository (22 endpoints), 5 controllers, route wiring
+- [ ] **Phase 63: 3D Printing UI Screens** — Dashboard (5 KPI cards + 3 charts), spool create/detail, materials library, 12 widgets, dashboard integration
+- [ ] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring
+- [ ] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration
 
 ---
 
@@ -631,6 +639,69 @@ Plans:
 - [ ] 61-03-PLAN.md — Cross-domain search extension (GlobalSearchOverlay parallel pantry searches)
 **UI hint**: yes
 
+### Phase 62: 3D Printing Models & Data
+**Goal:** Complete data layer for 3D Printing module — API paths, Freezed models, repository, controllers, and route wiring. No UI.
+**Depends on:** Nothing (independent of v4.0)
+**Requirements:** PRNT-01, PRNT-02, PRNT-03, PRNT-04
+**Success Criteria:**
+  1. `printing_models.dart` defines all Freezed models (Filament, Spool, PrintJob + analytics DTOs) with correct JSON serialization matching Go backend
+  2. `printing_repository.dart` provides typed methods for all 22+ printing API endpoints with `_guard()` error handling
+  3. 5 Riverpod controllers (spools list, spool detail, filaments, analytics, stats provider) compile and manage state correctly
+  4. GoRouter routes registered for `/3d-printing` with nested routes and premium subscription gate
+  5. `flutter analyze` reports 0 errors after `build_runner`
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 63: 3D Printing UI Screens
+**Goal:** All 4 printing screens functional with charts, forms, and dashboard widget.
+**Depends on:** Phase 62
+**Requirements:** PRNT-05, PRNT-06, PRNT-07
+**Success Criteria:**
+  1. Dashboard screen shows 5 KPI stat cards, consumption chart, spend chart, material donut, spool list, and low stock alerts
+  2. Create screen form submits valid spools with material selector, weight, price, and location
+  3. Detail screen shows spool info with weight gauge, edit fields, and print job CRUD
+  4. Materials screen provides full CRUD for filament/resin definitions
+  5. Dashboard integration widget shows top 4 active spools with weight gauges
+  6. All screens navigable and `flutter analyze` reports 0 errors
+**Plans:** 6 plans
+Plans:
+- [ ] 63-01-PLAN.md — L10n keys + PrintingWeightGauge + PrintingStatsGrid (PRNT-05)
+- [ ] 63-02-PLAN.md — Chart widgets + spool/filament card widgets (PRNT-05, PRNT-07)
+- [ ] 63-03-PLAN.md — Modal sheets + PrintingJobTile + FilamentFormDialog (PRNT-06, PRNT-07)
+- [ ] 63-04-PLAN.md — PrintingDashboardScreen (PRNT-05)
+- [ ] 63-05-PLAN.md — PrintingSpoolCreateScreen + PrintingSpoolDetailScreen (PRNT-06)
+- [ ] 63-06-PLAN.md — PrintingMaterialsScreen + PrintingSpoolsWidget + dashboard integration (PRNT-07)
+**UI hint**: yes
+
+### Phase 64: Subscription Tracker Models & Data
+**Goal:** Complete data layer for Subscription Tracker module — API paths, Freezed models, repository, controllers, and route wiring. No UI.
+**Depends on:** Nothing (independent, runs parallel with Phase 62)
+**Requirements:** SUBT-01, SUBT-02, SUBT-03, SUBT-04
+**Success Criteria:**
+  1. `subscription_tracker_models.dart` defines all Freezed models (TrackedSubscription + stats DTOs) with correct JSON serialization
+  2. `subscription_tracker_repository.dart` provides typed methods for all 13+ endpoints including lifecycle actions
+  3. 3 Riverpod controllers (list, detail with lifecycle, stats providers) compile and manage state correctly
+  4. GoRouter routes registered for `/subscription-tracker` with nested routes and premium gate
+  5. Navigation destination updated from paywall to subscription tracker in module drawer
+  6. `flutter analyze` reports 0 errors after `build_runner`
+**Plans:** TBD
+**UI hint**: no
+
+### Phase 65: Subscription Tracker UI Screens
+**Goal:** All 5 tracker screens functional with lifecycle management and dashboard widget.
+**Depends on:** Phase 64
+**Requirements:** SUBT-05, SUBT-06, SUBT-07
+**Success Criteria:**
+  1. Dashboard screen shows 4 stat cards, spend-by-category chart, multi-currency breakdown, upcoming renewals
+  2. List screen provides searchable, filterable table with category and status chips
+  3. Create/edit screen handles full subscription form with dynamic category creation and billing cycle selection
+  4. Detail screen shows status banner with conditional lifecycle actions (pause/resume/cancel/reactivate)
+  5. Expenses screen shows 12-month bar chart and subscriptions table with monthly amounts
+  6. Dashboard integration widget shows monthly total with trend indicator
+  7. All screens navigable and `flutter analyze` reports 0 errors
+**Plans:** TBD
+**UI hint**: yes
+
 ---
 
 ## Dependency Graph
@@ -653,9 +724,15 @@ v3.0 Complete (Phase 48)
         ├── Phase 55 → 56 → 57: Shopping (Models → Data+SSE → UI)
         ├── Phase 58 → 59 → 60: Recipes (Models → Data → UI)
         └── All → Phase 61: Cross-Domain Integration
+
+v4.0 Complete (Phase 61)
+  ├── Phase 62 → Phase 63: 3D Printing (Data → UI)
+  └── Phase 64 → Phase 65: Subscription Tracker (Data → UI)
+  (Phase 62 ∥ Phase 64, Phase 63 ∥ Phase 65)
 ```
 
 Phases 42-48 are mostly independent and can execute in parallel after Phase 41 completes. Phase 41 is foundational because auth forms and flows underpin all other screens.
+Phases 62+64 (data layers) run in parallel. Phases 63+65 (UI layers) run in parallel after their respective data phases.
 
 ---
 
@@ -752,5 +829,18 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 
 ---
 
+## Coverage: v5.0 Requirements
+
+**Total:** 14 requirements mapped to 4 phases — 0 unmapped
+
+| Phase | Requirements | Count |
+|-------|-------------|-------|
+| 62 | PRNT-01, PRNT-02, PRNT-03, PRNT-04 | 4 |
+| 63 | PRNT-05, PRNT-06, PRNT-07 | 3 |
+| 64 | SUBT-01, SUBT-02, SUBT-03, SUBT-04 | 4 |
+| 65 | SUBT-05, SUBT-06, SUBT-07 | 3 |
+
+---
+
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-20 — v4.0 pantry module milestone added (Phases 49-61)*
+*Last updated: 2026-05-22 — v5.0 extended modules milestone added (Phases 62-65)*
