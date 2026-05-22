@@ -93,6 +93,11 @@ import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
@@ -473,27 +478,34 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   return null;
                 },
                 builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.subscriptionTracker),
+                    const SubscriptionTrackerDashboardScreen(),
                 routes: [
                   GoRoute(
                     path: 'all',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerAll),
+                        const SubscriptionTrackerListScreen(),
                   ),
                   GoRoute(
                     path: 'create',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerCreate),
+                        const SubscriptionTrackerCreateScreen(),
                   ),
                   GoRoute(
                     path: 'expenses',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerExpenses),
+                        const SubscriptionTrackerExpensesScreen(),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) =>
-                        _buildPlaceholderScreen(c, '/subscription-tracker/:id'),
+                    builder: (c, s) => SubscriptionTrackerDetailScreen(
+                        subscriptionId: s.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => SubscriptionTrackerCreateScreen(
+                            subscriptionId: s.pathParameters['id']!),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -829,6 +841,7 @@ abstract final class AppRoutes {
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
   static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
   static String subscriptionTrackerDetail(String id) => '/subscription-tracker/$id';
+  static String subscriptionTrackerEdit(String id) => '/subscription-tracker/$id/edit';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';

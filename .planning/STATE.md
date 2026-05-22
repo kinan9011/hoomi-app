@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v5.0
 milestone_name: Extended Modules
-status: completed
-last_updated: "2026-05-22T12:00:00.000Z"
-last_activity: 2026-05-22 — Phase 64 complete
+status: complete
+last_updated: "2026-05-22T13:30:00.000Z"
+last_activity: 2026-05-22 -- Phase 65 complete — v5.0 milestone complete
 progress:
   total_phases: 33
-  completed_phases: 29
-  total_plans: 139
-  completed_plans: 137
-  percent: 88
+  completed_phases: 33
+  total_plans: 155
+  completed_plans: 155
+  percent: 100
 ---
 
 # Project State: Hoomi Flutter App
@@ -20,13 +20,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-22)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** Milestone v5.0 — Extended Modules (Phases 62-65)
+**Current focus:** v5.0 Extended Modules — COMPLETE
 
 ## Current Position
 
-Phase: Phase 65 (Subscription Tracker UI Screens) — NOT STARTED
-Status: v5.0 in progress
-Last activity: 2026-05-22 — Phase 64 complete
+Phase: 65 (Subscription Tracker UI Screens) — COMPLETE
+Status: All phases complete — v5.0 milestone complete
+Last activity: 2026-05-22 -- Phase 65 complete — v5.0 milestone complete
 
 ## Milestone v2.0 — COMPLETE
 
@@ -45,7 +45,7 @@ Last activity: 2026-05-22 — Phase 64 complete
 
 ### Phase 32: UI Completeness Audit Against Design Handoff
 
-- **Status:** Complete (all 8 sections audited)
+- **Status:** Executing Phase 65
 - **Plans:** 9 (8 parallel audits + 1 consolidation)
 - **Key Finding:** 63% overall UI coverage (325/518 items)
 - **Gaps:** 34 Critical, 54 Major, 58 Minor (146 total)
@@ -140,7 +140,10 @@ Known deferred items at close: 7 (see above)
 
 **Total v4.0:** 38 requirements, 13 phases, 100% complete (13/13 phases done)
 
-## Milestone v5.0 — IN PROGRESS
+## Milestone v5.0 — COMPLETE
+
+- **Shipped:** 2026-05-22
+- **Phases:** 4 (Phases 62–65, all complete)
 
 ### Phase Structure
 
@@ -149,9 +152,9 @@ Known deferred items at close: 7 (see above)
 | 62 | 3D Printing Models & Data | PRNT-01–04 | Complete ✓ |
 | 63 | 3D Printing UI Screens | PRNT-05–07 | Complete ✓ |
 | 64 | Subscription Tracker Models & Data | SUBT-01–04 | Complete ✓ |
-| 65 | Subscription Tracker UI Screens | SUBT-05–07 | Not Started |
+| 65 | Subscription Tracker UI Screens | SUBT-05–07 | Complete ✓ |
 
-**Total v5.0:** 14 requirements, 4 phases, 75% complete (3/4 phases done)
+**Total v5.0:** 14 requirements, 4 phases, 100% complete (4/4 phases done)
 
 ### Dependency Graph
 

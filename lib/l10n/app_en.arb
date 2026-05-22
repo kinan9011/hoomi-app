@@ -2302,5 +2302,82 @@
   "subTrackerConfirmDelete": "Are you sure you want to delete this subscription?",
   "subTrackerDetailTitle": "Subscription Details",
   "subTrackerPerMonth": "/mo",
-  "subTrackerExpenses": "Expenses"
+  "subTrackerExpenses": "Expenses",
+  "subTrackerSaveSubscription": "Save Subscription",
+  "subTrackerAddSubscription": "Add subscription",
+  "subTrackerListTooltip": "All subscriptions",
+  "subTrackerExpensesTooltip": "Expenses",
+  "subTrackerLoadingSubscriptions": "Loading subscriptions...",
+  "subTrackerLoadingExpenses": "Loading expenses...",
+  "subTrackerLoadingDetail": "Loading subscription...",
+  "subTrackerEmptyBody": "Track your recurring payments in one place.",
+  "subTrackerEmptyBodyList": "Add your first subscription to get started.",
+  "subTrackerEmptyBodyFiltered": "Try adjusting your filters.",
+  "subTrackerEmptyExpensesTitle": "No expense data yet",
+  "subTrackerEmptyExpensesBody": "Add active subscriptions to see your spending history.",
+  "subTrackerErrorDashboard": "Could not load subscriptions. Pull to refresh.",
+  "subTrackerErrorList": "Could not load subscriptions. Try again.",
+  "subTrackerErrorExpenses": "Could not load expenses. Try again.",
+  "subTrackerErrorDetail": "Could not load subscription. Try again.",
+  "subTrackerSortName": "Name A–Z",
+  "subTrackerSortNextBilling": "Next billing (soonest)",
+  "subTrackerSortAmount": "Amount (highest)",
+  "subTrackerActionsHeader": "Actions",
+  "subTrackerStatusActive": "Active",
+  "subTrackerStatusPaused": "Paused",
+  "subTrackerStatusCancelled": "Cancelled",
+  "subTrackerSavedCreate": "Subscription added",
+  "subTrackerSavedEdit": "Subscription updated",
+  "subTrackerSaveError": "Could not save subscription. Try again.",
+  "subTrackerDeletedSuccess": "Subscription deleted",
+  "subTrackerCancelledSuccess": "Subscription cancelled",
+  "subTrackerResumedSuccess": "Subscription resumed",
+  "subTrackerReactivatedSuccess": "Subscription reactivated",
+  "subTrackerNameLabel": "Subscription name",
+  "subTrackerNameHint": "e.g. Netflix",
+  "subTrackerProviderOptional": "Provider (optional)",
+  "subTrackerProviderHint": "e.g. Netflix Inc.",
+  "subTrackerNotesOptional": "Notes (optional)",
+  "subTrackerContractDurationOptional": "Contract duration (optional)",
+  "subTrackerResumeButton": "Resume Subscription",
+  "subTrackerReactivateButton": "Reactivate Subscription",
+  "subTrackerCancelConfirmBody": "This marks the subscription as cancelled. You can reactivate it later.",
+  "subTrackerCancelConfirmCta": "Cancel subscription",
+  "subTrackerPauseSubtitle": "Pausing stops billing reminders.",
+  "subTrackerPauseUntilToggle": "Pause until a date",
+  "subTrackerResumeDate": "Resume on",
+  "subTrackerDismiss": "Dismiss",
+  "subTrackerPauseCta": "Pause subscription",
+  "subTrackerPauseSuccess": "Subscription paused",
+  "subTrackerPauseError": "Could not pause subscription. Try again.",
+  "subTrackerAnnualProjection": "Annual projection:",
+  "subTrackerNextPaymentLabel": "Next:",
+  "subTrackerLastMonthsChart": "Last 12 months",
+  "subTrackerEditTooltip": "Edit",
+  "subTrackerDeleteTooltip": "Delete",
+  "subTrackerOpenTooltip": "Open",
+  "subTrackerMonthlyExpensesHeader": "Monthly Expenses",
+  "subTrackerSubscriptionsHeader": "Subscriptions",
+  "subTrackerExportCsv": "Export CSV",
+  "subTrackerExportJson": "Export JSON",
+  "subTrackerExportPdf": "Export PDF",
+  "subTrackerExportTooltip": "Export",
+  "subTrackerPerMonthFull": "/ month",
+  "subTrackerWidgetTitle": "Subscriptions",
+  "subTrackerCancelConfirmTitleParam": "Cancel \"{name}\"?",
+  "@subTrackerCancelConfirmTitleParam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subTrackerDeleteConfirmTitleParam": "Delete \"{name}\"? This cannot be undone.",
+  "@subTrackerDeleteConfirmTitleParam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
