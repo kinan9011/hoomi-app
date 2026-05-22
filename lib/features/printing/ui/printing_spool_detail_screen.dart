@@ -1,0 +1,437 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/printing_spool_detail_controller.dart';
+import '../data/printing_spools_controller.dart';
+import '../models/printing_models.dart';
+import 'widgets/printing_job_form_sheet.dart';
+import 'widgets/printing_job_tile.dart';
+import 'widgets/printing_weight_adjust_sheet.dart';
+import 'widgets/printing_weight_gauge.dart';
+
+/// Displays full details for a single filament spool including weight gauge
+/// and print job list. Supports adjust weight, add/edit/delete jobs,
+/// and delete spool.
+class PrintingSpoolDetailScreen extends ConsumerWidget {
+  const PrintingSpoolDetailScreen({super.key, required this.spoolId});
+
+  final String spoolId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final state = ref.watch(printingSpoolDetailControllerProvider(spoolId));
+
+    // ── State guards ─────────────────────────────────────────────────────────
+
+    if (state.status == PrintingSpoolDetailStatus.loading &&
+        state.spool == null) {
+      return Scaffold(
+        body: LoadingView(
+          message: l10n.printingLoadingSpool,
+          semanticsLabel: l10n.printingLoadingSpool,
+        ),
+      );
+    }
+
+    if (state.status == PrintingSpoolDetailStatus.notFound) {
+      return Scaffold(
+        body: Center(
+          child: ErrorView(
+            message: l10n.printingSpoolNotFound,
+            retryLabel: l10n.printingSpoolNotFoundAction,
+            onRetry: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+      );
+    }
+
+    if (state.status == PrintingSpoolDetailStatus.failure &&
+        state.spool == null) {
+      return Scaffold(
+        body: ErrorView(
+          message: l10n.printingSpoolNotFound,
+          retryLabel: l10n.printingSpoolNotFoundAction,
+          onRetry: () => Navigator.of(context).maybePop(),
+        ),
+      );
+    }
+
+    final spool = state.spool!;
+    final jobs = state.jobs;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          spool.filament?.name ?? l10n.printingSpoolDetailFallbackTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: [
+          // Adjust weight icon
+          IconButton(
+            icon: const Icon(Icons.scale_outlined),
+            tooltip: l10n.printingAdjustWeightTooltip,
+            onPressed: () => _showWeightAdjustSheet(context, spool),
+          ),
+          // Popup delete menu
+          PopupMenuButton<String>(
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'delete',
+                child: ListTile(
+                  leading: Icon(Icons.delete_outline, color: colors.danger),
+                  title: Text(
+                    l10n.printingDeleteSpoolMenu,
+                    style: TextStyle(color: colors.danger),
+                  ),
+                  dense: true,
+                ),
+              ),
+            ],
+            onSelected: (v) {
+              if (v == 'delete') _showDeleteConfirm(context, ref, l10n);
+            },
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh:
+            ref.read(printingSpoolDetailControllerProvider(spoolId).notifier).refresh,
+        child: CustomScrollView(
+          slivers: [
+            // Spool header with color swatch, weight gauge, detail grid
+            SliverToBoxAdapter(
+              child: _SpoolHeaderSection(spool: spool),
+            ),
+
+            // Print jobs section header with add button
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  HoomiSpacing.md,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: SectionHeader(label: l10n.printingPrintJobsSection),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.add),
+                      tooltip: l10n.printingAddJobTooltip,
+                      onPressed: () => _showAddJobSheet(context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Empty state
+            if (jobs.isEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                    vertical: HoomiSpacing.sm,
+                  ),
+                  child: Text(
+                    l10n.printingEmptyJobs,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.inkMuted,
+                        ),
+                  ),
+                ),
+              ),
+
+            // Jobs list
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (ctx, i) => PrintingJobTile(
+                  job: jobs[i],
+                  onEdit: () => _showEditJobSheet(context, jobs[i]),
+                  onDelete: () =>
+                      _showDeleteJobConfirm(context, ref, l10n, jobs[i].id),
+                ),
+                childCount: jobs.length,
+              ),
+            ),
+
+            const SliverToBoxAdapter(
+              child: SizedBox(height: HoomiSpacing.xl2),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ── Sheet helpers ──────────────────────────────────────────────────────────
+
+  void _showWeightAdjustSheet(BuildContext context, SpoolOut spool) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingWeightAdjustSheet(
+        spoolId: spoolId,
+        currentWeight: spool.weightRemaining,
+      ),
+    );
+  }
+
+  void _showAddJobSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingJobFormSheet(spoolId: spoolId),
+    );
+  }
+
+  void _showEditJobSheet(BuildContext context, PrintJobOut job) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => PrintingJobFormSheet(spoolId: spoolId, existingJob: job),
+    );
+  }
+
+  void _showDeleteConfirm(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.printingDeleteSpoolMenu,
+        description: l10n.printingDeleteSpoolConfirm,
+        destructiveLabel: l10n.printingDeleteSpoolMenu,
+        keepLabel: l10n.printingSpoolNotFoundAction,
+        onConfirm: () async {
+          await ref
+              .read(printingSpoolsControllerProvider.notifier)
+              .deleteSpool(spoolId);
+          if (!context.mounted) return;
+          context.pop();
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(content: Text(l10n.printingSpoolDeletedSnackbar)),
+            );
+        },
+      ),
+    );
+  }
+
+  void _showDeleteJobConfirm(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    String jobId,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.printingDeleteSpoolMenu,
+        description: l10n.printingDeleteSpoolConfirm,
+        destructiveLabel: l10n.printingDeleteSpoolMenu,
+        keepLabel: l10n.printingSpoolNotFoundAction,
+        onConfirm: () {
+          ref
+              .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+              .deleteJob(jobId);
+        },
+      ),
+    );
+  }
+}
+
+// ─── Spool Header Section ─────────────────────────────────────────────────────
+
+class _SpoolHeaderSection extends StatelessWidget {
+  const _SpoolHeaderSection({required this.spool});
+
+  final SpoolOut spool;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+
+    // Defensive hex color parsing (PITFALL-06)
+    Color swatchColor = colors.info;
+    final colorHex = spool.filament?.colorHex;
+    if (colorHex != null && colorHex.isNotEmpty) {
+      try {
+        swatchColor = Color(int.parse(colorHex.replaceAll('#', '0xFF')));
+      } catch (_) {}
+    }
+
+    final filamentName = spool.filament?.name ?? '—';
+    final materialType = spool.filament?.material ?? '—';
+
+    return Card(
+      margin: const EdgeInsets.all(HoomiSpacing.md),
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Color swatch + filament name row
+            Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: swatchColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: HoomiSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(filamentName, style: textTheme.titleLarge),
+                      Text(
+                        materialType,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.inkSoft,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+
+            // Weight gauge
+            PrintingWeightGauge(
+              remaining: spool.weightRemaining,
+              initial: spool.weightTotal,
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+
+            // Detail grid
+            _DetailGrid(spool: spool),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Detail Grid ──────────────────────────────────────────────────────────────
+
+class _DetailGrid extends StatelessWidget {
+  const _DetailGrid({required this.spool});
+
+  final SpoolOut spool;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    final rows = [
+      _GridRow(
+        label: l10n.printingSpoolWeight,
+        value: '${spool.weightTotal.toStringAsFixed(0)}g',
+      ),
+      _GridRow(
+        label: l10n.printingSpoolWeightRemaining,
+        value: '${spool.weightRemaining.toStringAsFixed(0)}g',
+      ),
+      _GridRow(
+        label: l10n.printingSpoolPrice,
+        value: spool.price > 0 ? spool.price.toStringAsFixed(2) : '—',
+      ),
+      _GridRow(
+        label: l10n.printingSpoolLocation,
+        value: spool.locationId ?? '—',
+      ),
+      _GridRow(
+        label: l10n.printingSpoolPurchaseDate,
+        value: spool.purchaseDate != null
+            ? DateFormat('MMM d, y').format(spool.purchaseDate!)
+            : '—',
+      ),
+      _GridRow(
+        label: l10n.printingSpoolOpenedAt,
+        value: spool.openedAt != null
+            ? DateFormat('MMM d, y').format(spool.openedAt!)
+            : '—',
+      ),
+    ];
+
+    return Column(
+      children: rows
+          .map(
+            (r) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    r.label,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                  Text(r.value, style: textTheme.bodySmall),
+                ],
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
+}
+
+class _GridRow {
+  const _GridRow({required this.label, required this.value});
+  final String label;
+  final String value;
+}
