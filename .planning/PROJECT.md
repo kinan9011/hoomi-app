@@ -12,17 +12,17 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ## Current State
 
-**Shipped:** v3.0 Complete Web Frontend Parity (2026-05-21)  
-**Codebase:** ~184,000 LOC Dart (estimated post-v3.0, ~440 files) + design system + l10n  
+**Shipped:** v4.0 Pantry Module (2026-05-21)  
+**Codebase:** ~200,000+ LOC Dart (estimated post-v4.0, ~500 files) + design system + l10n  
 **Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar  
-**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 20+ product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search, shared-links, templates, subscriptions)
+**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 24+ product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search, shared-links, templates, subscriptions, food, supplies, shopping, recipes, onboarding)
 
-## Next Milestone: v4.0 Pantry Module
+## Next Milestone: v5.0 Extended Modules
 
-**Goal:** Implement the full Pantry module — Food inventory, Supplies, Shopping Lists with real-time SSE, and Recipes/Meal Planning — backed by 78 REST endpoints across 4 domains.
+**Goal:** Implement the 3D Printing and Subscription Tracker modules — filament/spool management with analytics, and household recurring expense tracking with lifecycle management (pause/resume/cancel) — backed by ~35 REST endpoints across 2 domains.
 
-**Phases:** 49–61 (13 phases)  
-**Requirements:** 38 (PINF-01–02, FOOD-01–10, SUPP-01–04, SHOP-01–09, RECP-01–09, MEAL-01–02, PINT-01–03)
+**Phases:** 62–65 (4 phases)  
+**Requirements:** 14 (PRNT-01–07, SUBT-01–07)
 
 ## Requirements
 

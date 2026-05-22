@@ -251,6 +251,39 @@ Requirements derived from the pantry module backend API (78 REST endpoints acros
 
 **v4.0 coverage:** 38 requirements across 7 categories | 38/38 mapped to Phases 49-61
 
+### v5.0 Requirements — Extended Modules
+
+#### PRNT — 3D Printing Module
+
+- [ ] **PRNT-01**: App defines all Freezed models for the 3D Printing domain (Filament, Spool, PrintJob, analytics DTOs) matching backend Go schemas with correct JSON serialization
+- [ ] **PRNT-02**: App provides a PrintingRepository with typed methods for all 22+ printing API endpoints (filament CRUD, spool CRUD, job CRUD, stats, analytics, label)
+- [ ] **PRNT-03**: App provides Riverpod controllers for spools list (paginated, filterable), spool detail (family), filaments list, and analytics state
+- [ ] **PRNT-04**: Routes registered in GoRouter — `/3d-printing` (dashboard), `/3d-printing/create`, `/3d-printing/materials`, `/3d-printing/:id` — with premium subscription gate
+- [ ] **PRNT-05**: User can view 3D printing dashboard showing 5 KPI stat cards, consumption/spend/material-type charts, spool list, and low stock alerts
+- [ ] **PRNT-06**: User can create/view/edit/delete spools and print jobs, with weight gauge visualization and manual weight adjustment
+- [ ] **PRNT-07**: User can manage material/filament library (CRUD) with filament vs resin type toggle, and printing module appears as dashboard widget showing top active spools
+
+#### SUBT — Subscription Tracker Module
+
+- [ ] **SUBT-01**: App defines all Freezed models for subscription tracking (TrackedSubscription, stats DTOs, CategoryTotal, CurrencyTotal, MonthlySpend) matching backend schemas
+- [ ] **SUBT-02**: App provides a SubscriptionTrackerRepository with typed methods for all 13+ subscription tracker API endpoints (CRUD, lifecycle actions, stats, categories, monthly history)
+- [ ] **SUBT-03**: App provides Riverpod controllers for subscription list (filterable by category/status), subscription detail (family, lifecycle actions), and stats FutureProviders
+- [ ] **SUBT-04**: Routes registered in GoRouter — `/subscription-tracker` (dashboard), `/subscription-tracker/all`, `/subscription-tracker/create`, `/subscription-tracker/expenses`, `/subscription-tracker/:id` — with premium gate
+- [ ] **SUBT-05**: User can view subscription tracker dashboard showing 4 stat cards, spend-by-category chart, multi-currency breakdown, and upcoming renewals grid
+- [ ] **SUBT-06**: User can create/view/edit/delete tracked subscriptions with full lifecycle management (pause/resume/cancel/reactivate) and status visualization
+- [ ] **SUBT-07**: User can view 12-month expense history with chart and table, and subscription tracker appears as dashboard widget showing monthly total with trend indicator
+
+#### v5.0 Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| PRNT-01 – PRNT-04 | Phase 62 | Pending |
+| PRNT-05 – PRNT-07 | Phase 63 | Pending |
+| SUBT-01 – SUBT-04 | Phase 64 | Pending |
+| SUBT-05 – SUBT-07 | Phase 65 | Pending |
+
+**v5.0 coverage:** 14 requirements across 2 categories | 14/14 mapped to Phases 62-65
+
 ---
 *Requirements defined: 2026-05-20*
-*Last updated: 2026-05-20 — v4.0 pantry module requirements added*
+*Last updated: 2026-05-22 — v5.0 extended modules requirements added*
