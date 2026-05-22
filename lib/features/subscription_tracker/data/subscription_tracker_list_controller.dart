@@ -252,11 +252,8 @@ class SubscriptionTrackerListController
           .toList(growable: false);
     }
 
-    state = state.copyWith(
-      filteredSubscriptions: items,
-      status: items.isEmpty
-          ? SubscriptionTrackerListStatus.empty
-          : SubscriptionTrackerListStatus.loaded,
-    );
+    // Do NOT touch status here — status reflects the last server fetch outcome.
+    // UI should derive empty-state display from filteredSubscriptions.isEmpty.
+    state = state.copyWith(filteredSubscriptions: items);
   }
 }
