@@ -196,6 +196,13 @@ class SubscriptionTrackerListController
     await load();
   }
 
+  /// Explicitly sets the [pausedOnly] client-side filter without triggering
+  /// a server refetch. Parallel to [applyFilters] for server-side filters.
+  void setPausedOnly(bool value) {
+    state = state.copyWith(pausedOnly: value);
+    _applyLocalFilters();
+  }
+
   // ─── Create ──────────────────────────────────────────────────────────────────
 
   Future<void> createSubscription(TrackedSubscriptionCreate request) async {
