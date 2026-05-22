@@ -89,13 +89,19 @@ class _SpoolMiniRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // PITFALL-06: Defensive hex color parsing
+    // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.info;
     final colorHex = spool.filament?.colorHex;
     if (colorHex != null && colorHex.isNotEmpty) {
-      try {
-        swatchColor = Color(int.parse(colorHex.replaceAll('#', '0xFF')));
-      } catch (_) {}
+      final h = colorHex.trim().startsWith('#')
+          ? colorHex.trim().substring(1)
+          : colorHex.trim();
+      if (h.length == 6 || h.length == 8) {
+        try {
+          swatchColor = Color(
+              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+        } catch (_) {}
+      }
     }
 
     final filamentName = spool.filament?.name ?? 'Unknown filament';

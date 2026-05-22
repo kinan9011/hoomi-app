@@ -113,14 +113,19 @@ class _ColorSwatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.inkMuted;
     if (colorHex.isNotEmpty) {
-      try {
-        swatchColor = Color(
-          int.parse(colorHex.replaceAll('#', '0xFF')),
-        );
-      } catch (_) {
-        swatchColor = colors.inkMuted;
+      final h = colorHex.trim().startsWith('#')
+          ? colorHex.trim().substring(1)
+          : colorHex.trim();
+      if (h.length == 6 || h.length == 8) {
+        try {
+          swatchColor = Color(
+              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+        } catch (_) {
+          swatchColor = colors.inkMuted;
+        }
       }
     }
 

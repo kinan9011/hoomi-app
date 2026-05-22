@@ -25,13 +25,18 @@ class PrintingFilamentCard extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final density = ref.watch(appearanceNotifierProvider).density;
 
-    // PITFALL-06: Defensive hex color parsing
+    // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.info;
     if (filament.colorHex.isNotEmpty) {
-      try {
-        swatchColor = Color(
-            int.parse(filament.colorHex.replaceAll('#', '0xFF')));
-      } catch (_) {}
+      final h = filament.colorHex.trim().startsWith('#')
+          ? filament.colorHex.trim().substring(1)
+          : filament.colorHex.trim();
+      if (h.length == 6 || h.length == 8) {
+        try {
+          swatchColor = Color(
+              int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
+        } catch (_) {}
+      }
     }
 
     final hasManufacturer = filament.manufacturer.isNotEmpty;
