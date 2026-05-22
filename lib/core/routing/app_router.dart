@@ -494,6 +494,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (c, s) =>
                         _buildPlaceholderScreen(c, '/subscription-tracker/:id'),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) =>
+                            _buildPlaceholderScreen(c, '/subscription-tracker/:id/edit'),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -829,6 +836,7 @@ abstract final class AppRoutes {
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
   static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
   static String subscriptionTrackerDetail(String id) => '/subscription-tracker/$id';
+  static String subscriptionTrackerEdit(String id) => '/subscription-tracker/$id/edit';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
