@@ -684,7 +684,11 @@ Plans:
   4. GoRouter routes registered for `/subscription-tracker` with nested routes and premium gate
   5. Navigation destination updated from paywall to subscription tracker in module drawer
   6. `flutter analyze` reports 0 errors after `build_runner`
-**Plans:** TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 64-01-PLAN.md — API paths + Freezed models (TrackedSubscription + stats DTOs) + codegen
+- [ ] 64-02-PLAN.md — Repository (13 endpoints) + list/detail controllers + stats providers
+- [ ] 64-03-PLAN.md — GoRouter route wiring + navigation destination + l10n keys
 **UI hint**: no
 
 ### Phase 65: Subscription Tracker UI Screens
