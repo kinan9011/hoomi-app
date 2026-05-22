@@ -8491,6 +8491,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active shopping list'**
   String get activeShoppingListEmpty;
+
+  /// No description provided for @subTrackerModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Tracker'**
+  String get subTrackerModule;
+
+  /// No description provided for @subTrackerDashboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subTrackerDashboardTitle;
+
+  /// No description provided for @subTrackerMonthlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Total'**
+  String get subTrackerMonthlyTotal;
+
+  /// No description provided for @subTrackerYearlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Total'**
+  String get subTrackerYearlyTotal;
+
+  /// No description provided for @subTrackerLastMonthTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Month'**
+  String get subTrackerLastMonthTotal;
+
+  /// No description provided for @subTrackerActiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subTrackerActiveCount;
+
+  /// No description provided for @subTrackerCancelledCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subTrackerCancelledCount;
+
+  /// No description provided for @subTrackerUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Renewals'**
+  String get subTrackerUpcoming;
+
+  /// No description provided for @subTrackerNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming renewals'**
+  String get subTrackerNoUpcoming;
+
+  /// No description provided for @subTrackerSpendByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend by Category'**
+  String get subTrackerSpendByCategory;
+
+  /// No description provided for @subTrackerByCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'By Currency'**
+  String get subTrackerByCurrency;
+
+  /// No description provided for @subTrackerMonthlyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly History'**
+  String get subTrackerMonthlyHistory;
+
+  /// No description provided for @subTrackerViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get subTrackerViewAll;
+
+  /// No description provided for @subTrackerAllSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'All Subscriptions'**
+  String get subTrackerAllSubscriptions;
+
+  /// No description provided for @subTrackerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search subscriptions...'**
+  String get subTrackerSearchHint;
+
+  /// No description provided for @subTrackerFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get subTrackerFilterAll;
+
+  /// No description provided for @subTrackerFilterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subTrackerFilterActive;
+
+  /// No description provided for @subTrackerFilterCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subTrackerFilterCancelled;
+
+  /// No description provided for @subTrackerFilterPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get subTrackerFilterPaused;
+
+  /// No description provided for @subTrackerNoSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions yet'**
+  String get subTrackerNoSubscriptions;
+
+  /// No description provided for @subTrackerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching subscriptions'**
+  String get subTrackerNoResults;
+
+  /// No description provided for @subTrackerCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Subscription'**
+  String get subTrackerCreateTitle;
+
+  /// No description provided for @subTrackerEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Subscription'**
+  String get subTrackerEditTitle;
+
+  /// No description provided for @subTrackerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get subTrackerName;
+
+  /// No description provided for @subTrackerProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get subTrackerProvider;
+
+  /// No description provided for @subTrackerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Website URL'**
+  String get subTrackerUrl;
+
+  /// No description provided for @subTrackerCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get subTrackerCategory;
+
+  /// No description provided for @subTrackerAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get subTrackerAmount;
+
+  /// No description provided for @subTrackerCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get subTrackerCurrency;
+
+  /// No description provided for @subTrackerBillingCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Cycle'**
+  String get subTrackerBillingCycle;
+
+  /// No description provided for @subTrackerNextBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Billing Date'**
+  String get subTrackerNextBilling;
+
+  /// No description provided for @subTrackerStartedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Started Date'**
+  String get subTrackerStartedAt;
+
+  /// No description provided for @subTrackerPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get subTrackerPaymentMethod;
+
+  /// No description provided for @subTrackerNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get subTrackerNotes;
+
+  /// No description provided for @subTrackerAutoRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Renew'**
+  String get subTrackerAutoRenew;
+
+  /// No description provided for @subTrackerCancelBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel By'**
+  String get subTrackerCancelBy;
+
+  /// No description provided for @subTrackerContractDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract Duration'**
+  String get subTrackerContractDuration;
+
+  /// No description provided for @subTrackerCycleWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get subTrackerCycleWeekly;
+
+  /// No description provided for @subTrackerCycleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get subTrackerCycleMonthly;
+
+  /// No description provided for @subTrackerCycleQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get subTrackerCycleQuarterly;
+
+  /// No description provided for @subTrackerCycleYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get subTrackerCycleYearly;
+
+  /// No description provided for @subTrackerCycleCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get subTrackerCycleCustom;
+
+  /// No description provided for @subTrackerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subTrackerCancel;
+
+  /// No description provided for @subTrackerReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get subTrackerReactivate;
+
+  /// No description provided for @subTrackerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Subscription'**
+  String get subTrackerPause;
+
+  /// No description provided for @subTrackerResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get subTrackerResume;
+
+  /// No description provided for @subTrackerDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Subscription'**
+  String get subTrackerDelete;
+
+  /// No description provided for @subTrackerPauseUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause Until'**
+  String get subTrackerPauseUntil;
+
+  /// No description provided for @subTrackerConfirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this subscription?'**
+  String get subTrackerConfirmCancel;
+
+  /// No description provided for @subTrackerConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this subscription?'**
+  String get subTrackerConfirmDelete;
+
+  /// No description provided for @subTrackerDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Details'**
+  String get subTrackerDetailTitle;
+
+  /// No description provided for @subTrackerPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'/mo'**
+  String get subTrackerPerMonth;
+
+  /// No description provided for @subTrackerExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get subTrackerExpenses;
 }
 
 class _AppLocalizationsDelegate

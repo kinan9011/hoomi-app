@@ -4518,4 +4518,165 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activeShoppingListEmpty => 'No active shopping list';
+
+  @override
+  String get subTrackerModule => 'تتبع الاشتراكات';
+
+  @override
+  String get subTrackerDashboardTitle => 'الاشتراكات';
+
+  @override
+  String get subTrackerMonthlyTotal => 'الإجمالي الشهري';
+
+  @override
+  String get subTrackerYearlyTotal => 'الإجمالي السنوي';
+
+  @override
+  String get subTrackerLastMonthTotal => 'الشهر الماضي';
+
+  @override
+  String get subTrackerActiveCount => 'نشط';
+
+  @override
+  String get subTrackerCancelledCount => 'ملغي';
+
+  @override
+  String get subTrackerUpcoming => 'التجديدات القادمة';
+
+  @override
+  String get subTrackerNoUpcoming => 'لا توجد تجديدات قادمة';
+
+  @override
+  String get subTrackerSpendByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String get subTrackerByCurrency => 'حسب العملة';
+
+  @override
+  String get subTrackerMonthlyHistory => 'السجل الشهري';
+
+  @override
+  String get subTrackerViewAll => 'عرض الكل';
+
+  @override
+  String get subTrackerAllSubscriptions => 'جميع الاشتراكات';
+
+  @override
+  String get subTrackerSearchHint => 'البحث في الاشتراكات...';
+
+  @override
+  String get subTrackerFilterAll => 'الكل';
+
+  @override
+  String get subTrackerFilterActive => 'نشط';
+
+  @override
+  String get subTrackerFilterCancelled => 'ملغي';
+
+  @override
+  String get subTrackerFilterPaused => 'متوقف';
+
+  @override
+  String get subTrackerNoSubscriptions => 'لا توجد اشتراكات بعد';
+
+  @override
+  String get subTrackerNoResults => 'لا توجد اشتراكات مطابقة';
+
+  @override
+  String get subTrackerCreateTitle => 'إضافة اشتراك';
+
+  @override
+  String get subTrackerEditTitle => 'تعديل الاشتراك';
+
+  @override
+  String get subTrackerName => 'الاسم';
+
+  @override
+  String get subTrackerProvider => 'المزود';
+
+  @override
+  String get subTrackerUrl => 'رابط الموقع';
+
+  @override
+  String get subTrackerCategory => 'الفئة';
+
+  @override
+  String get subTrackerAmount => 'المبلغ';
+
+  @override
+  String get subTrackerCurrency => 'العملة';
+
+  @override
+  String get subTrackerBillingCycle => 'دورة الفوترة';
+
+  @override
+  String get subTrackerNextBilling => 'تاريخ الفاتورة التالية';
+
+  @override
+  String get subTrackerStartedAt => 'تاريخ البدء';
+
+  @override
+  String get subTrackerPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get subTrackerNotes => 'ملاحظات';
+
+  @override
+  String get subTrackerAutoRenew => 'تجديد تلقائي';
+
+  @override
+  String get subTrackerCancelBy => 'إلغاء قبل';
+
+  @override
+  String get subTrackerContractDuration => 'مدة العقد';
+
+  @override
+  String get subTrackerCycleWeekly => 'أسبوعي';
+
+  @override
+  String get subTrackerCycleMonthly => 'شهري';
+
+  @override
+  String get subTrackerCycleQuarterly => 'ربع سنوي';
+
+  @override
+  String get subTrackerCycleYearly => 'سنوي';
+
+  @override
+  String get subTrackerCycleCustom => 'مخصص';
+
+  @override
+  String get subTrackerCancel => 'إلغاء الاشتراك';
+
+  @override
+  String get subTrackerReactivate => 'إعادة تفعيل';
+
+  @override
+  String get subTrackerPause => 'إيقاف الاشتراك';
+
+  @override
+  String get subTrackerResume => 'استئناف';
+
+  @override
+  String get subTrackerDelete => 'حذف الاشتراك';
+
+  @override
+  String get subTrackerPauseUntil => 'إيقاف حتى';
+
+  @override
+  String get subTrackerConfirmCancel =>
+      'هل أنت متأكد من رغبتك في إلغاء هذا الاشتراك؟';
+
+  @override
+  String get subTrackerConfirmDelete =>
+      'هل أنت متأكد من رغبتك في حذف هذا الاشتراك؟';
+
+  @override
+  String get subTrackerDetailTitle => 'تفاصيل الاشتراك';
+
+  @override
+  String get subTrackerPerMonth => '/شهر';
+
+  @override
+  String get subTrackerExpenses => 'المصاريف';
 }
