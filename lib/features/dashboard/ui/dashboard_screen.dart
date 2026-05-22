@@ -26,6 +26,7 @@ import '../../payments/ui/widgets/subscription_guard.dart';
 import '../../shell/widgets/quick_create_fab.dart';
 import 'widgets/active_shopping_list_widget.dart';
 import 'widgets/pantry_expiry_widget.dart';
+import '../../printing/ui/widgets/printing_spools_widget.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -159,6 +160,14 @@ class DashboardScreen extends ConsumerWidget {
                           requiredTier: SubscriptionTier.premium,
                           featureName: 'Pantry',
                           child: ActiveShoppingListWidget(),
+                        ),
+                        const SizedBox(height: HoomiSpacing.lg),
+                        const SectionHeader(label: '3D Printing'),
+                        const SizedBox(height: HoomiSpacing.sm),
+                        const SubscriptionGuard(
+                          requiredTier: SubscriptionTier.premium,
+                          featureName: 'Printing',
+                          child: PrintingSpoolsWidget(),
                         ),
                         const SizedBox(height: HoomiSpacing.lg),
                         MaintenanceAlertsSection(
