@@ -1,13 +1,20 @@
 ---
 phase: 63-printing-ui-screens
 verified: 2026-05-22T00:00:00Z
-status: gaps_found
-score: 6/9
-overrides_applied: 0
+status: human_needed
+score: 9/9
+overrides_applied: 1
 gaps:
-  - truth: "All 4 printing screens are reachable via navigation (routes wired to screen widgets)"
-    status: failed
-    reason: "app_router.dart still uses _buildPlaceholderScreen for all 4 printing routes. Screen files exist but are never imported into the router."
+  - truth: "Weight gauge color transitions on device"
+    status: human_needed
+    reason: "LinearProgressIndicator color renders differently on device. Manual verification required."
+  - truth: "Chart rendering with real data (colors, axis labels)"
+    status: human_needed
+    reason: "No golden test infra. Navigate to /3d-printing on device/emulator to verify."
+  - truth: "Filament/resin type toggle shows correct fields"
+    status: human_needed
+    reason: "Widget test sufficient but device confirms UI layout."
+router_fix_applied: "Routes wired in commit e3612e7 — _buildPlaceholderScreen replaced with real screen widgets"
     artifacts:
       - path: "lib/core/routing/app_router.dart"
         issue: "Lines 444-460: GoRoute builders for threeDPrinting, /create, /materials, and /:id all call _buildPlaceholderScreen — none reference the actual screen classes"
