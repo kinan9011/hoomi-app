@@ -93,6 +93,9 @@ import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
@@ -473,17 +476,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   return null;
                 },
                 builder: (context, state) =>
-                    _buildPlaceholderScreen(context, AppRoutes.subscriptionTracker),
+                    const SubscriptionTrackerDashboardScreen(),
                 routes: [
                   GoRoute(
                     path: 'all',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerAll),
+                        const SubscriptionTrackerListScreen(),
                   ),
                   GoRoute(
                     path: 'create',
                     builder: (c, s) =>
-                        _buildPlaceholderScreen(c, AppRoutes.subscriptionTrackerCreate),
+                        const SubscriptionTrackerCreateScreen(),
                   ),
                   GoRoute(
                     path: 'expenses',
@@ -497,8 +500,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) =>
-                            _buildPlaceholderScreen(c, '/subscription-tracker/:id/edit'),
+                        builder: (c, s) => SubscriptionTrackerCreateScreen(
+                            subscriptionId: s.pathParameters['id']!),
                       ),
                     ],
                   ),
