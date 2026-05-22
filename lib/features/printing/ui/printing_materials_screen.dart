@@ -100,7 +100,7 @@ class PrintingMaterialsScreen extends ConsumerWidget {
     AppLocalizations l10n,
     List<FilamentOut> filaments,
     PrintingFilamentsController notifier,
-    dynamic density,
+    HoomiDensity density,
   ) {
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
