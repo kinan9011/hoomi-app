@@ -108,7 +108,7 @@
 - [ ] **Phase 62: 3D Printing Models & Data** — API paths, Freezed models (Filament/Spool/PrintJob + analytics DTOs), repository (22 endpoints), 5 controllers, route wiring
 - [ ] **Phase 63: 3D Printing UI Screens** — Dashboard (5 KPI cards + 3 charts), spool create/detail, materials library, 12 widgets, dashboard integration
 - [x] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring — completed 2026-05-22
-- [ ] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration
+- [x] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration (completed 2026-05-22)
 
 ---
 
@@ -857,30 +857,30 @@ Plans:
   6. Dashboard integration widget shows monthly total with trend indicator
   7. All screens navigable and `flutter analyze` reports 0 errors
 
-**Plans:** 8 plans
+**Plans:** 8/8 plans complete
 Plans:
 **Wave 1**
 
-- [ ] 65-01-PLAN.md — L10n keys audit + route gap fix (AppRoutes.subscriptionTrackerEdit + :id/edit GoRoute)
+- [x] 65-01-PLAN.md — L10n keys audit + route gap fix (AppRoutes.subscriptionTrackerEdit + :id/edit GoRoute)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 65-02-PLAN.md — CategoryBadge + BillingCycleBadge + SubscriptionTrackerStatsGrid + SpendBreakdownChart widgets
-- [ ] 65-03-PLAN.md — MonthlyExpenseChart (fl_chart BarChart) + SubscriptionCard widgets
+- [x] 65-02-PLAN.md — CategoryBadge + BillingCycleBadge + SubscriptionTrackerStatsGrid + SpendBreakdownChart widgets
+- [x] 65-03-PLAN.md — MonthlyExpenseChart (fl_chart BarChart) + SubscriptionCard widgets
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 65-04-PLAN.md — PauseSubscriptionSheet + SubscriptionTrackerDashboardScreen
-- [ ] 65-05-PLAN.md — SubscriptionTrackerListScreen + SubscriptionTrackerExpensesScreen
+- [x] 65-04-PLAN.md — PauseSubscriptionSheet + SubscriptionTrackerDashboardScreen
+- [x] 65-05-PLAN.md — SubscriptionTrackerListScreen + SubscriptionTrackerExpensesScreen
 
 **Wave 4** *(blocked on Wave 3 completion)*
 
-- [ ] 65-06-PLAN.md — SubscriptionTrackerCreateScreen (create + edit, D-06)
-- [ ] 65-07-PLAN.md — SubscriptionTrackerDetailScreen (status banner + lifecycle actions, D-02/D-03)
+- [x] 65-06-PLAN.md — SubscriptionTrackerCreateScreen (create + edit, D-06)
+- [x] 65-07-PLAN.md — SubscriptionTrackerDetailScreen (status banner + lifecycle actions, D-02/D-03)
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 65-08-PLAN.md — SubscriptionTrackerWidget + dashboard integration (D-05) + router wiring sweep
+- [x] 65-08-PLAN.md — SubscriptionTrackerWidget + dashboard integration (D-05) + router wiring sweep
 
 **UI hint**: yes
 
@@ -953,7 +953,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 62. 3D Printing Models & Data | 3/3 | Complete | 2026-05-22 |
 | 63. 3D Printing UI Screens | 5/5 | Complete | 2026-05-22 |
 | 64. Subscription Tracker Models & Data | 3/3 | Complete | 2026-05-22 |
-| 65. Subscription Tracker UI Screens | TBD | Not Started | — |
+| 65. Subscription Tracker UI Screens | 8/8 | Complete   | 2026-05-22 |
 
 ### v4.0 Progress
 
