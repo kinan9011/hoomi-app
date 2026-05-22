@@ -57,7 +57,7 @@ Exceptions:
 - Density-aware card padding: use `density.cardPad` from `HoomiDensityTokens` (12/16/20dp)
 - Density-aware row padding: use `density.rowPad` (10/14/18dp)
 - Density-aware gaps: use `density.gap` (10/14/18dp)
-- Touch targets for lifecycle action buttons (Pause/Resume/Cancel/Reactivate): minimum 44dp height
+- Touch targets for lifecycle action buttons (Pause Subscription/Resume Subscription/Cancel Subscription/Reactivate Subscription): minimum 44dp height
 
 Source: hoomi_spacing.dart — all values confirmed via codebase scan.
 
@@ -96,7 +96,7 @@ All tokens from `Theme.of(context).extension<HoomiColors>()!`. Never use raw hex
 | Dominant raised | `colors.bgRaised` | App bar background |
 | Secondary (30%) | `colors.surface` | Card backgrounds (SubscriptionCard, stat cards, expense table rows) |
 | Secondary alt | `colors.surfaceAlt` | Status chip background, filter chip background, section header bg, billing cycle badge bg |
-| Accent (10%) | `colors.accent` | FAB (create subscription), "Save subscription" primary CTA, active tab indicator, spend breakdown bar fill |
+| Accent (10%) | `colors.accent` | FAB (create subscription), "Save Subscription" primary CTA, active tab indicator, spend breakdown bar fill |
 | Accent soft | `colors.accentSoft` | Active filter chip background |
 | Accent ink | `colors.accentInk` | Text on accent-colored surfaces (FAB label, filled button text) |
 | Accent deep | `colors.accentDeep` | Pressed state on accent elements |
@@ -112,7 +112,7 @@ Semantic state tokens:
 |-------|---------------------|
 | `colors.success` | "Active" status chip text + bg tint |
 | `colors.warning` | "Paused" status chip text + bg tint |
-| `colors.danger` | "Cancel" action button, "Cancelled" status chip, ConfirmDeleteSheet button, cancel confirmation |
+| `colors.danger` | "Cancel Subscription" action button, "Cancelled" status chip, ConfirmDeleteSheet button, cancel confirmation |
 | `colors.info` | Dashboard widget trend indicator (when spend is down vs last month) |
 
 Semantic soft backgrounds:
@@ -133,9 +133,9 @@ Semantic soft backgrounds:
 
 Category badge uses `color.withValues(alpha: 0.15)` for background, `color` at full opacity for text. These are system Material Colors, not HoomiColors tokens — acceptable for hardcoded category encoding per D-01.
 
-**Accent reserved for:** FAB (create subscription), "Save subscription" primary CTA, "Use" action buttons, spend breakdown bar fill (SpendBreakdownChart), active tab indicator. Nothing else.
+**Accent reserved for:** FAB (create subscription), "Save Subscription" primary CTA, "Use" action buttons, spend breakdown bar fill (SpendBreakdownChart), active tab indicator. Nothing else.
 
-**Danger reserved for:** Cancel action button (detail screen), ConfirmDeleteSheet confirm button, Cancelled status chip background/text.
+**Danger reserved for:** Cancel Subscription action button (detail screen), ConfirmDeleteSheet confirm button, Cancelled status chip background/text.
 
 Source: hoomi_colors.dart + CONTEXT.md D-01.
 
@@ -255,7 +255,7 @@ Scaffold
   appBar: AppBar(
     title: isEditing ? "Edit Subscription" : "New Subscription",
     actions: [
-      TextButton("Save", onPressed: _submit)   ← primary CTA in AppBar (D-06)
+      TextButton("Save Subscription", onPressed: _submit)   ← primary CTA in AppBar (D-06)
     ]
   )
   body: SingleChildScrollView
@@ -290,7 +290,7 @@ Scaffold
         └── SizedBox(height: HoomiSpacing.xl2)   ← bottom scroll clearance
 ```
 
-**Submit loading state:** AppBar "Save" TextButton shows `SizedBox(16,16, CircularProgressIndicator(strokeWidth:2))` replacing text while in-flight. Button disabled.
+**Submit loading state:** AppBar "Save Subscription" TextButton shows `SizedBox(16,16, CircularProgressIndicator(strokeWidth:2))` replacing text while in-flight. Button disabled.
 
 ---
 
@@ -354,26 +354,26 @@ Container(
 // Active state:
 Row(spacing: HoomiSpacing.sm)
   ├── OutlinedButton.icon(
-  │     icon: Icons.pause_outlined, label: "Pause",
+  │     icon: Icons.pause_outlined, label: "Pause Subscription",
   │     onPressed: → showModalBottomSheet(PauseSubscriptionSheet))  ← D-03
   └── OutlinedButton.icon(
-        icon: Icons.cancel_outlined, label: "Cancel",
+        icon: Icons.cancel_outlined, label: "Cancel Subscription",
         style: outlined danger color,
         onPressed: → showModalBottomSheet(ConfirmCancelSheet))
 
 // Paused state:
 Row(spacing: HoomiSpacing.sm)
   ├── FilledButton.icon(
-  │     icon: Icons.play_arrow_outlined, label: "Resume",
+  │     icon: Icons.play_arrow_outlined, label: "Resume Subscription",
   │     onPressed: → resumeSubscription())
   └── OutlinedButton.icon(
-        icon: Icons.cancel_outlined, label: "Cancel",
+        icon: Icons.cancel_outlined, label: "Cancel Subscription",
         style: outlined danger color,
         onPressed: → showModalBottomSheet(ConfirmCancelSheet))
 
 // Cancelled state:
 FilledButton.icon(
-  icon: Icons.refresh_outlined, label: "Reactivate",
+  icon: Icons.refresh_outlined, label: "Reactivate Subscription",
   onPressed: → reactivateSubscription())
 ```
 
@@ -652,7 +652,7 @@ All user-visible strings via `AppLocalizations.of(context)!`. L10n keys prefixed
 | SubscriptionTrackerListScreen | Loading message | "Loading subscriptions..." |
 | SubscriptionTrackerListScreen | Empty (no subscriptions) heading | "No subscriptions yet" |
 | SubscriptionTrackerListScreen | Empty (no subscriptions) body | "Add your first subscription to get started." |
-| SubscriptionTrackerListScreen | Empty (filtered) heading | "No results" |
+| SubscriptionTrackerListScreen | Empty (filtered) heading | "No matching subscriptions" |
 | SubscriptionTrackerListScreen | Empty (filtered) body | "Try adjusting your filters." |
 | SubscriptionTrackerListScreen | Error state | "Could not load subscriptions. Try again." |
 | SubscriptionTrackerListScreen | Sort: name | "Name A–Z" |
@@ -660,7 +660,7 @@ All user-visible strings via `AppLocalizations.of(context)!`. L10n keys prefixed
 | SubscriptionTrackerListScreen | Sort: amount | "Amount (highest)" |
 | SubscriptionTrackerCreateScreen | AppBar title (create) | "New Subscription" |
 | SubscriptionTrackerCreateScreen | AppBar title (edit) | "Edit Subscription" |
-| SubscriptionTrackerCreateScreen | AppBar CTA | "Save" |
+| SubscriptionTrackerCreateScreen | AppBar CTA | "Save Subscription" |
 | SubscriptionTrackerCreateScreen | Name field label | "Subscription name" |
 | SubscriptionTrackerCreateScreen | Name field hint | "e.g. Netflix" |
 | SubscriptionTrackerCreateScreen | Provider field label | "Provider (optional)" |
@@ -681,10 +681,10 @@ All user-visible strings via `AppLocalizations.of(context)!`. L10n keys prefixed
 | SubscriptionTrackerDetailScreen | Loading message | "Loading subscription..." |
 | SubscriptionTrackerDetailScreen | Error state | "Could not load subscription. Try again." |
 | SubscriptionTrackerDetailScreen | Actions section header | "Actions" |
-| SubscriptionTrackerDetailScreen | Pause button label | "Pause" |
-| SubscriptionTrackerDetailScreen | Resume button label | "Resume" |
-| SubscriptionTrackerDetailScreen | Cancel button label | "Cancel" |
-| SubscriptionTrackerDetailScreen | Reactivate button label | "Reactivate" |
+| SubscriptionTrackerDetailScreen | Pause button label | "Pause Subscription" |
+| SubscriptionTrackerDetailScreen | Resume button label | "Resume Subscription" |
+| SubscriptionTrackerDetailScreen | Cancel button label | "Cancel Subscription" |
+| SubscriptionTrackerDetailScreen | Reactivate button label | "Reactivate Subscription" |
 | SubscriptionTrackerDetailScreen | Delete confirmation | "Delete \"{name}\"? This cannot be undone." |
 | SubscriptionTrackerDetailScreen | Delete success snackbar | "Subscription deleted" |
 | SubscriptionTrackerDetailScreen | Cancel confirmation heading | "Cancel \"{name}\"?" |
@@ -741,10 +741,10 @@ All user-visible strings via `AppLocalizations.of(context)!`. L10n keys prefixed
 | Expenses icon in dashboard AppBar | `context.push(AppRoutes.subscriptionTrackerExpenses)` |
 | Edit icon in detail AppBar | `context.push(AppRoutes.subscriptionTrackerEdit(id))` |
 | Delete icon in detail AppBar | `showModalBottomSheet(ConfirmDeleteSheet)` |
-| Pause button (active state) | `showModalBottomSheet(PauseSubscriptionSheet)` |
-| Cancel button (active/paused) | `showModalBottomSheet(ConfirmCancelSheet)` |
-| Resume button (paused state) | `ref.read(provider.notifier).resumeSubscription()` directly (no sheet) |
-| Reactivate button (cancelled) | `ref.read(provider.notifier).reactivateSubscription()` directly (no sheet) |
+| Pause Subscription button (active state) | `showModalBottomSheet(PauseSubscriptionSheet)` |
+| Cancel Subscription button (active/paused) | `showModalBottomSheet(ConfirmCancelSheet)` |
+| Resume Subscription button (paused state) | `ref.read(provider.notifier).resumeSubscription()` directly (no sheet) |
+| Reactivate Subscription button (cancelled) | `ref.read(provider.notifier).reactivateSubscription()` directly (no sheet) |
 | Open icon on dashboard widget | `context.push(AppRoutes.subscriptionTracker)` |
 | Delete confirmed | navigate back to list + SnackBar |
 
@@ -767,7 +767,7 @@ Routes registered in Phase 64. No new routes needed. Screens wire to existing ro
 |-----------|-------------------|--------------|------------|
 | Initial screen load | Full-screen `LoadingView` | Show content or empty state | Full-screen `ErrorView` + retry |
 | Pull-to-refresh | `RefreshIndicator` spinner | Replace content | `SnackBar` error |
-| Create/edit submit | AppBar Save button shows 16dp `CircularProgressIndicator(strokeWidth:2)`, disabled | Navigate back + SnackBar | SnackBar error, form stays open |
+| Create/edit submit | AppBar "Save Subscription" button shows 16dp `CircularProgressIndicator(strokeWidth:2)`, disabled | Navigate back + SnackBar | SnackBar error, form stays open |
 | Pause submit | Sheet button `CircularProgressIndicator`, disabled | Sheet closes + SnackBar + detail refreshes | SnackBar, sheet stays open |
 | Cancel confirm | Sheet button `CircularProgressIndicator`, disabled | Sheet closes + SnackBar + detail refreshes | SnackBar, sheet stays open |
 | Resume / Reactivate | Button shows inline `CircularProgressIndicator(strokeWidth:2)`, disabled | SnackBar + detail refreshes | SnackBar, button re-enabled |
