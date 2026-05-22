@@ -900,6 +900,180 @@ class AppLocalizationsEn extends AppLocalizations {
   String get threeDPrintingModule => '3D Printing';
 
   @override
+  String get printingAdjustWeight => 'Adjust Weight';
+
+  @override
+  String get printingAddJob => 'Add Print Job';
+
+  @override
+  String get printingAnalytics => 'Analytics';
+
+  @override
+  String get printingBedTempMax => 'Max Bed Temp (C)';
+
+  @override
+  String get printingBedTempMin => 'Min Bed Temp (C)';
+
+  @override
+  String get printingBottomExposureTime => 'Bottom Exposure (s)';
+
+  @override
+  String get printingCompletedJobs => 'Completed';
+
+  @override
+  String get printingConsumption => 'Consumption';
+
+  @override
+  String get printingCreateSpool => 'Add Spool';
+
+  @override
+  String get printingDashboard => 'Printing Dashboard';
+
+  @override
+  String get printingExposureTime => 'Exposure Time (s)';
+
+  @override
+  String get printingFailedJobs => 'Failed';
+
+  @override
+  String get printingFilamentColor => 'Color';
+
+  @override
+  String get printingFilamentColorHex => 'Color Hex';
+
+  @override
+  String get printingFilamentDensity => 'Density (g/cm3)';
+
+  @override
+  String get printingFilamentDiameter => 'Diameter (mm)';
+
+  @override
+  String get printingFilamentManufacturer => 'Manufacturer';
+
+  @override
+  String get printingFilamentMaterial => 'Material Type';
+
+  @override
+  String get printingFilamentName => 'Material Name';
+
+  @override
+  String get printingFilamentType => 'Type';
+
+  @override
+  String get printingFilamentTypeFilament => 'Filament';
+
+  @override
+  String get printingFilamentTypeResin => 'Resin';
+
+  @override
+  String get printingJobDuration => 'Duration (min)';
+
+  @override
+  String get printingJobName => 'Job Name';
+
+  @override
+  String get printingJobPrintedAt => 'Printed At';
+
+  @override
+  String get printingJobPrinterName => 'Printer Name';
+
+  @override
+  String get printingJobStatus => 'Status';
+
+  @override
+  String get printingJobStatusCancelled => 'Cancelled';
+
+  @override
+  String get printingJobStatusCompleted => 'Completed';
+
+  @override
+  String get printingJobStatusFailed => 'Failed';
+
+  @override
+  String get printingJobWeight => 'Weight Used (g)';
+
+  @override
+  String get printingJobs => 'Print Jobs';
+
+  @override
+  String get printingMaterialBreakdown => 'Material Breakdown';
+
+  @override
+  String get printingMaterials => 'Materials';
+
+  @override
+  String get printingPrintLabel => 'Print Label';
+
+  @override
+  String get printingPrintTempMax => 'Max Print Temp (C)';
+
+  @override
+  String get printingPrintTempMin => 'Min Print Temp (C)';
+
+  @override
+  String get printingSpendByQuarter => 'Spend by Quarter';
+
+  @override
+  String get printingSpoolArchived => 'Archived';
+
+  @override
+  String get printingSpoolDetail => 'Spool Details';
+
+  @override
+  String get printingSpoolLocation => 'Location';
+
+  @override
+  String get printingSpoolLotNumber => 'Lot Number';
+
+  @override
+  String get printingSpoolLowStock => 'Low Stock';
+
+  @override
+  String get printingSpoolNotes => 'Notes';
+
+  @override
+  String get printingSpoolOpenedAt => 'Opened Date';
+
+  @override
+  String get printingSpoolPercentRemaining => 'Remaining';
+
+  @override
+  String get printingSpoolPrice => 'Price';
+
+  @override
+  String get printingSpoolPurchaseDate => 'Purchase Date';
+
+  @override
+  String get printingSpoolVolume => 'Volume (ml)';
+
+  @override
+  String get printingSpoolWeight => 'Total Weight (g)';
+
+  @override
+  String get printingSpoolWeightRemaining => 'Weight Remaining (g)';
+
+  @override
+  String get printingSpoolWeightUsed => 'Weight Used (g)';
+
+  @override
+  String get printingSpools => 'Spools';
+
+  @override
+  String get printingSuccessRate => 'Success Rate';
+
+  @override
+  String get printingTotalJobs => 'Total Jobs';
+
+  @override
+  String get printingTotalSpend => 'Total Spend';
+
+  @override
+  String get printingViscosity => 'Viscosity';
+
+  @override
+  String get printingWavelength => 'Wavelength (nm)';
+
+  @override
   String get subscriptionsModule => 'Subscriptions';
 
   @override
@@ -4520,4 +4694,358 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activeShoppingListEmpty => 'No active shopping list';
+
+  @override
+  String get printingDashboardTitle => '3D Printing';
+
+  @override
+  String get printingMaterialsTooltip => 'Materials';
+
+  @override
+  String get printingAddSpoolTooltip => 'Add spool';
+
+  @override
+  String get printingFabTooltip => 'Add spool';
+
+  @override
+  String get printingActiveSpoolsSection => 'Active Spools';
+
+  @override
+  String get printingSeeAll => 'See all';
+
+  @override
+  String get printingConsumptionSection => 'Consumption';
+
+  @override
+  String get printingSpendSection => 'Spend';
+
+  @override
+  String get printingByMaterialSection => 'By Material';
+
+  @override
+  String get printingLowStockSection => 'Low Stock Alerts';
+
+  @override
+  String get printingLoadingSpools => 'Loading spools...';
+
+  @override
+  String get printingEmptyHeading => 'No spools yet';
+
+  @override
+  String get printingEmptyBody =>
+      'Add your first spool to start tracking filament usage.';
+
+  @override
+  String get printingEmptyCta => 'Add spool';
+
+  @override
+  String get printingErrorState =>
+      'Could not load printing data. Pull to refresh.';
+
+  @override
+  String get printingNewSpoolTitle => 'New Spool';
+
+  @override
+  String get printingSaveSpoolAction => 'Save Spool';
+
+  @override
+  String get printingMaterialFieldLabel => 'Material / Filament';
+
+  @override
+  String get printingInitialWeightLabel => 'Initial weight (g)';
+
+  @override
+  String get printingRemainingWeightLabel => 'Remaining weight (g)';
+
+  @override
+  String get printingPriceFieldLabel => 'Price (optional)';
+
+  @override
+  String get printingPurchasedFieldLabel => 'Purchased';
+
+  @override
+  String get printingOpenedFieldLabel => 'Opened';
+
+  @override
+  String get printingLocationFieldLabel => 'Location (optional)';
+
+  @override
+  String get printingNotesFieldLabel => 'Notes (optional)';
+
+  @override
+  String get printingValidationNoMaterial => 'Select a filament';
+
+  @override
+  String get printingValidationNoWeight => 'Enter initial weight';
+
+  @override
+  String get printingValidationWeightExceeds =>
+      'Must not exceed initial weight';
+
+  @override
+  String get printingSpoolAddedSnackbar => 'Spool added';
+
+  @override
+  String get printingSpoolSaveErrorSnackbar =>
+      'Could not save spool. Try again.';
+
+  @override
+  String get printingSpoolDetailFallbackTitle => 'Spool Detail';
+
+  @override
+  String get printingAdjustWeightTooltip => 'Adjust weight';
+
+  @override
+  String get printingEditSpoolTooltip => 'Edit spool';
+
+  @override
+  String get printingDeleteSpoolMenu => 'Delete spool';
+
+  @override
+  String get printingLoadingSpool => 'Loading spool...';
+
+  @override
+  String get printingSpoolNotFound => 'Spool not found.';
+
+  @override
+  String get printingSpoolNotFoundAction => 'Go back';
+
+  @override
+  String get printingPrintJobsSection => 'Print Jobs';
+
+  @override
+  String get printingAddJobTooltip => 'Add job';
+
+  @override
+  String get printingEmptyJobs => 'No jobs yet. Tap + to add.';
+
+  @override
+  String get printingDeleteSpoolConfirm =>
+      'Delete this spool? This cannot be undone.';
+
+  @override
+  String get printingSpoolDeletedSnackbar => 'Spool deleted';
+
+  @override
+  String get printingDetailInitial => 'Initial';
+
+  @override
+  String get printingDetailRemaining => 'Remaining';
+
+  @override
+  String get printingDetailPrice => 'Price';
+
+  @override
+  String get printingDetailLocation => 'Location';
+
+  @override
+  String get printingDetailPurchased => 'Purchased';
+
+  @override
+  String get printingDetailOpened => 'Opened';
+
+  @override
+  String get printingMaterialsTitle => 'Materials';
+
+  @override
+  String get printingAddMaterialTooltip => 'Add material';
+
+  @override
+  String get printingAddMaterialFabTooltip => 'Add material';
+
+  @override
+  String get printingLoadingMaterials => 'Loading materials...';
+
+  @override
+  String get printingMaterialsEmptyHeading => 'No materials yet';
+
+  @override
+  String get printingMaterialsEmptyBody =>
+      'Add filaments and resins to use when creating spools.';
+
+  @override
+  String get printingMaterialsEmptyCta => 'Add material';
+
+  @override
+  String get printingMaterialsErrorState =>
+      'Could not load materials. Try again.';
+
+  @override
+  String printingWeightGaugeSemantics(String remaining, String initial) {
+    return 'Weight gauge: ${remaining}g of ${initial}g remaining';
+  }
+
+  @override
+  String get printingWeightRemaining => 'Weight remaining';
+
+  @override
+  String get printingWeightAdjustTitle => 'Adjust Weight';
+
+  @override
+  String get printingWeightAdjustFieldLabel => 'New weight (g)';
+
+  @override
+  String get printingWeightAdjustNotesLabel => 'Notes (optional)';
+
+  @override
+  String get printingWeightAdjustDismiss => 'Dismiss';
+
+  @override
+  String get printingWeightAdjustSave => 'Save weight';
+
+  @override
+  String get printingWeightAdjustSuccess => 'Weight updated';
+
+  @override
+  String get printingWeightAdjustError => 'Could not update weight. Try again.';
+
+  @override
+  String get printingJobFormTitleCreate => 'New Print Job';
+
+  @override
+  String get printingJobFormTitleEdit => 'Edit Job';
+
+  @override
+  String get printingJobFormNameLabel => 'Job name';
+
+  @override
+  String get printingJobFormWeightLabel => 'Weight used (g)';
+
+  @override
+  String get printingJobFormDurationLabel => 'Duration (minutes)';
+
+  @override
+  String get printingJobFormNotesLabel => 'Notes (optional)';
+
+  @override
+  String get printingJobFormDismiss => 'Dismiss';
+
+  @override
+  String get printingJobFormCtaCreate => 'Add job';
+
+  @override
+  String get printingJobFormCtaEdit => 'Save job';
+
+  @override
+  String get printingJobFormSuccessCreate => 'Job added';
+
+  @override
+  String get printingJobFormSuccessEdit => 'Job updated';
+
+  @override
+  String get printingJobFormError => 'Could not save job. Try again.';
+
+  @override
+  String get printingJobDeleteMenu => 'Delete job';
+
+  @override
+  String get printingJobEditMenu => 'Edit job';
+
+  @override
+  String get printingJobDeleteConfirm =>
+      'Delete this job? This cannot be undone.';
+
+  @override
+  String get printingJobDeletedSnackbar => 'Job deleted';
+
+  @override
+  String get printingFilamentFormTitleCreate => 'New Material';
+
+  @override
+  String get printingFilamentFormTitleEdit => 'Edit Material';
+
+  @override
+  String get printingFilamentFormNameLabel => 'Name';
+
+  @override
+  String get printingFilamentFormTypeFilament => 'Filament';
+
+  @override
+  String get printingFilamentFormTypeResin => 'Resin';
+
+  @override
+  String get printingFilamentFormManufacturerLabel => 'Manufacturer (optional)';
+
+  @override
+  String get printingFilamentFormMaterialLabel =>
+      'Material type (e.g. PLA, ABS)';
+
+  @override
+  String get printingFilamentFormColorLabel => 'Color (optional)';
+
+  @override
+  String get printingFilamentFormNotesLabel => 'Notes (optional)';
+
+  @override
+  String get printingFilamentFormCancel => 'Dismiss';
+
+  @override
+  String get printingFilamentFormCtaCreate => 'Create Material';
+
+  @override
+  String get printingFilamentFormCtaEdit => 'Save Material';
+
+  @override
+  String get printingFilamentFormSuccessCreate => 'Material added';
+
+  @override
+  String get printingFilamentFormSuccessEdit => 'Material updated';
+
+  @override
+  String get printingFilamentFormError => 'Could not save material. Try again.';
+
+  @override
+  String printingDeleteFilamentConfirm(String name) {
+    return 'Delete \"$name\"? This cannot be undone.';
+  }
+
+  @override
+  String get printingFilamentDeletedSnackbar => 'Material deleted';
+
+  @override
+  String get printingFilamentPickerTitle => 'Select Filament';
+
+  @override
+  String get printingFilamentPickerSearchHint => 'Search filaments…';
+
+  @override
+  String get printingConsumptionChartTitle => 'Monthly Consumption (g)';
+
+  @override
+  String get printingConsumptionChartSemantics =>
+      'Monthly filament consumption bar chart';
+
+  @override
+  String get printingSpendChartTitle => 'Quarterly Spend';
+
+  @override
+  String get printingSpendChartSemantics => 'Quarterly spend line chart';
+
+  @override
+  String get printingMaterialDonutSemantics =>
+      'Usage by material type donut chart';
+
+  @override
+  String get printingSpoolsWidgetHeader => '3D Printing';
+
+  @override
+  String get printingSpoolsWidgetViewAll => 'View all';
+
+  @override
+  String get printingSpoolsWidgetEmpty => 'No active spools.';
+
+  @override
+  String get printingStatsTotalSpools => 'Total Spools';
+
+  @override
+  String get printingStatsActive => 'Active';
+
+  @override
+  String get printingStatsTotalSpend => 'Total Spend';
+
+  @override
+  String get printingStatsWeightUsed => 'Weight Used';
+
+  @override
+  String get printingStatsSuccessRate => 'Success Rate';
 }
