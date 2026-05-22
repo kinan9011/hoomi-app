@@ -1724,6 +1724,354 @@ abstract class AppLocalizations {
   /// **'3D Printing'**
   String get threeDPrintingModule;
 
+  /// No description provided for @printingAdjustWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust Weight'**
+  String get printingAdjustWeight;
+
+  /// No description provided for @printingAddJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Print Job'**
+  String get printingAddJob;
+
+  /// No description provided for @printingAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get printingAnalytics;
+
+  /// No description provided for @printingBedTempMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Bed Temp (C)'**
+  String get printingBedTempMax;
+
+  /// No description provided for @printingBedTempMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Bed Temp (C)'**
+  String get printingBedTempMin;
+
+  /// No description provided for @printingBottomExposureTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom Exposure (s)'**
+  String get printingBottomExposureTime;
+
+  /// No description provided for @printingCompletedJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get printingCompletedJobs;
+
+  /// No description provided for @printingConsumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption'**
+  String get printingConsumption;
+
+  /// No description provided for @printingCreateSpool.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Spool'**
+  String get printingCreateSpool;
+
+  /// No description provided for @printingDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Printing Dashboard'**
+  String get printingDashboard;
+
+  /// No description provided for @printingExposureTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure Time (s)'**
+  String get printingExposureTime;
+
+  /// No description provided for @printingFailedJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get printingFailedJobs;
+
+  /// No description provided for @printingFilamentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get printingFilamentColor;
+
+  /// No description provided for @printingFilamentColorHex.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Hex'**
+  String get printingFilamentColorHex;
+
+  /// No description provided for @printingFilamentDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density (g/cm3)'**
+  String get printingFilamentDensity;
+
+  /// No description provided for @printingFilamentDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Diameter (mm)'**
+  String get printingFilamentDiameter;
+
+  /// No description provided for @printingFilamentManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get printingFilamentManufacturer;
+
+  /// No description provided for @printingFilamentMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material Type'**
+  String get printingFilamentMaterial;
+
+  /// No description provided for @printingFilamentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Material Name'**
+  String get printingFilamentName;
+
+  /// No description provided for @printingFilamentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get printingFilamentType;
+
+  /// No description provided for @printingFilamentTypeFilament.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament'**
+  String get printingFilamentTypeFilament;
+
+  /// No description provided for @printingFilamentTypeResin.
+  ///
+  /// In en, this message translates to:
+  /// **'Resin'**
+  String get printingFilamentTypeResin;
+
+  /// No description provided for @printingJobDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (min)'**
+  String get printingJobDuration;
+
+  /// No description provided for @printingJobName.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Name'**
+  String get printingJobName;
+
+  /// No description provided for @printingJobPrintedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed At'**
+  String get printingJobPrintedAt;
+
+  /// No description provided for @printingJobPrinterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer Name'**
+  String get printingJobPrinterName;
+
+  /// No description provided for @printingJobStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get printingJobStatus;
+
+  /// No description provided for @printingJobStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get printingJobStatusCancelled;
+
+  /// No description provided for @printingJobStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get printingJobStatusCompleted;
+
+  /// No description provided for @printingJobStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get printingJobStatusFailed;
+
+  /// No description provided for @printingJobWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Used (g)'**
+  String get printingJobWeight;
+
+  /// No description provided for @printingJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Jobs'**
+  String get printingJobs;
+
+  /// No description provided for @printingMaterialBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Material Breakdown'**
+  String get printingMaterialBreakdown;
+
+  /// No description provided for @printingMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get printingMaterials;
+
+  /// No description provided for @printingPrintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Label'**
+  String get printingPrintLabel;
+
+  /// No description provided for @printingPrintTempMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Print Temp (C)'**
+  String get printingPrintTempMax;
+
+  /// No description provided for @printingPrintTempMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Print Temp (C)'**
+  String get printingPrintTempMin;
+
+  /// No description provided for @printingSpendByQuarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend by Quarter'**
+  String get printingSpendByQuarter;
+
+  /// No description provided for @printingSpoolArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get printingSpoolArchived;
+
+  /// No description provided for @printingSpoolDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Spool Details'**
+  String get printingSpoolDetail;
+
+  /// No description provided for @printingSpoolLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get printingSpoolLocation;
+
+  /// No description provided for @printingSpoolLotNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Lot Number'**
+  String get printingSpoolLotNumber;
+
+  /// No description provided for @printingSpoolLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get printingSpoolLowStock;
+
+  /// No description provided for @printingSpoolNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get printingSpoolNotes;
+
+  /// No description provided for @printingSpoolOpenedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened Date'**
+  String get printingSpoolOpenedAt;
+
+  /// No description provided for @printingSpoolPercentRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get printingSpoolPercentRemaining;
+
+  /// No description provided for @printingSpoolPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get printingSpoolPrice;
+
+  /// No description provided for @printingSpoolPurchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date'**
+  String get printingSpoolPurchaseDate;
+
+  /// No description provided for @printingSpoolVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume (ml)'**
+  String get printingSpoolVolume;
+
+  /// No description provided for @printingSpoolWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Weight (g)'**
+  String get printingSpoolWeight;
+
+  /// No description provided for @printingSpoolWeightRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Remaining (g)'**
+  String get printingSpoolWeightRemaining;
+
+  /// No description provided for @printingSpoolWeightUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Used (g)'**
+  String get printingSpoolWeightUsed;
+
+  /// No description provided for @printingSpools.
+  ///
+  /// In en, this message translates to:
+  /// **'Spools'**
+  String get printingSpools;
+
+  /// No description provided for @printingSuccessRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Success Rate'**
+  String get printingSuccessRate;
+
+  /// No description provided for @printingTotalJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Jobs'**
+  String get printingTotalJobs;
+
+  /// No description provided for @printingTotalSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Spend'**
+  String get printingTotalSpend;
+
+  /// No description provided for @printingViscosity.
+  ///
+  /// In en, this message translates to:
+  /// **'Viscosity'**
+  String get printingViscosity;
+
+  /// No description provided for @printingWavelength.
+  ///
+  /// In en, this message translates to:
+  /// **'Wavelength (nm)'**
+  String get printingWavelength;
+
   /// No description provided for @subscriptionsModule.
   ///
   /// In en, this message translates to:
@@ -8492,6 +8840,690 @@ abstract class AppLocalizations {
   /// **'No active shopping list'**
   String get activeShoppingListEmpty;
 
+  /// AppBar title for the Printing Dashboard screen
+  ///
+  /// In en, this message translates to:
+  /// **'3D Printing'**
+  String get printingDashboardTitle;
+
+  /// Tooltip for the Materials icon button in Printing Dashboard AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get printingMaterialsTooltip;
+
+  /// Tooltip for the Add spool icon button in Printing Dashboard AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Add spool'**
+  String get printingAddSpoolTooltip;
+
+  /// Tooltip for the FAB on Printing Dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Add spool'**
+  String get printingFabTooltip;
+
+  /// Section header for active spools on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Active Spools'**
+  String get printingActiveSpoolsSection;
+
+  /// See all action label in Active Spools section
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get printingSeeAll;
+
+  /// Section header for consumption chart
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption'**
+  String get printingConsumptionSection;
+
+  /// Section header for spend chart
+  ///
+  /// In en, this message translates to:
+  /// **'Spend'**
+  String get printingSpendSection;
+
+  /// Section header for material donut chart
+  ///
+  /// In en, this message translates to:
+  /// **'By Material'**
+  String get printingByMaterialSection;
+
+  /// Section header for low stock rows
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock Alerts'**
+  String get printingLowStockSection;
+
+  /// Loading message for spool list
+  ///
+  /// In en, this message translates to:
+  /// **'Loading spools...'**
+  String get printingLoadingSpools;
+
+  /// Empty state heading when no spools exist
+  ///
+  /// In en, this message translates to:
+  /// **'No spools yet'**
+  String get printingEmptyHeading;
+
+  /// Empty state body when no spools exist
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first spool to start tracking filament usage.'**
+  String get printingEmptyBody;
+
+  /// Empty state CTA button label
+  ///
+  /// In en, this message translates to:
+  /// **'Add spool'**
+  String get printingEmptyCta;
+
+  /// Error state message on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load printing data. Pull to refresh.'**
+  String get printingErrorState;
+
+  /// AppBar title for Create Spool screen
+  ///
+  /// In en, this message translates to:
+  /// **'New Spool'**
+  String get printingNewSpoolTitle;
+
+  /// Save action button on Create Spool screen
+  ///
+  /// In en, this message translates to:
+  /// **'Save Spool'**
+  String get printingSaveSpoolAction;
+
+  /// Material field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Material / Filament'**
+  String get printingMaterialFieldLabel;
+
+  /// Initial weight field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Initial weight (g)'**
+  String get printingInitialWeightLabel;
+
+  /// Remaining weight field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining weight (g)'**
+  String get printingRemainingWeightLabel;
+
+  /// Helper text clarifying remaining weight field is informational only
+  ///
+  /// In en, this message translates to:
+  /// **'Used to verify entry — not stored separately'**
+  String get printingRemainingWeightHint;
+
+  /// Price field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Price (optional)'**
+  String get printingPriceFieldLabel;
+
+  /// Purchased date field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get printingPurchasedFieldLabel;
+
+  /// Opened date field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get printingOpenedFieldLabel;
+
+  /// Location field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Location (optional)'**
+  String get printingLocationFieldLabel;
+
+  /// Notes field label on spool create screen
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get printingNotesFieldLabel;
+
+  /// Validation error when no material selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select a filament'**
+  String get printingValidationNoMaterial;
+
+  /// Validation error when no weight entered
+  ///
+  /// In en, this message translates to:
+  /// **'Enter initial weight'**
+  String get printingValidationNoWeight;
+
+  /// Validation error when remaining weight exceeds initial
+  ///
+  /// In en, this message translates to:
+  /// **'Must not exceed initial weight'**
+  String get printingValidationWeightExceeds;
+
+  /// Success snackbar after spool is added
+  ///
+  /// In en, this message translates to:
+  /// **'Spool added'**
+  String get printingSpoolAddedSnackbar;
+
+  /// Error snackbar when spool save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save spool. Try again.'**
+  String get printingSpoolSaveErrorSnackbar;
+
+  /// Fallback AppBar title for Spool Detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Spool Detail'**
+  String get printingSpoolDetailFallbackTitle;
+
+  /// Tooltip for adjust weight icon in Spool Detail AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust weight'**
+  String get printingAdjustWeightTooltip;
+
+  /// Tooltip for edit spool icon in Spool Detail AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Edit spool'**
+  String get printingEditSpoolTooltip;
+
+  /// Delete spool option in popup menu
+  ///
+  /// In en, this message translates to:
+  /// **'Delete spool'**
+  String get printingDeleteSpoolMenu;
+
+  /// Loading message for spool detail
+  ///
+  /// In en, this message translates to:
+  /// **'Loading spool...'**
+  String get printingLoadingSpool;
+
+  /// Error message when spool not found
+  ///
+  /// In en, this message translates to:
+  /// **'Spool not found.'**
+  String get printingSpoolNotFound;
+
+  /// Action button when spool not found
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get printingSpoolNotFoundAction;
+
+  /// Section header for print jobs on spool detail
+  ///
+  /// In en, this message translates to:
+  /// **'Print Jobs'**
+  String get printingPrintJobsSection;
+
+  /// Tooltip for add job icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Add job'**
+  String get printingAddJobTooltip;
+
+  /// Empty state for print jobs list
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs yet. Tap + to add.'**
+  String get printingEmptyJobs;
+
+  /// Confirmation message for spool deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this spool? This cannot be undone.'**
+  String get printingDeleteSpoolConfirm;
+
+  /// Success snackbar after spool deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Spool deleted'**
+  String get printingSpoolDeletedSnackbar;
+
+  /// Detail field label for initial weight
+  ///
+  /// In en, this message translates to:
+  /// **'Initial'**
+  String get printingDetailInitial;
+
+  /// Detail field label for remaining weight
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get printingDetailRemaining;
+
+  /// Detail field label for price
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get printingDetailPrice;
+
+  /// Detail field label for location
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get printingDetailLocation;
+
+  /// Detail field label for purchase date
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get printingDetailPurchased;
+
+  /// Detail field label for opened date
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get printingDetailOpened;
+
+  /// AppBar title for Materials screen
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get printingMaterialsTitle;
+
+  /// Tooltip for add material icon button in AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Add material'**
+  String get printingAddMaterialTooltip;
+
+  /// Tooltip for FAB on Materials screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add material'**
+  String get printingAddMaterialFabTooltip;
+
+  /// Loading message for materials list
+  ///
+  /// In en, this message translates to:
+  /// **'Loading materials...'**
+  String get printingLoadingMaterials;
+
+  /// Empty state heading for materials
+  ///
+  /// In en, this message translates to:
+  /// **'No materials yet'**
+  String get printingMaterialsEmptyHeading;
+
+  /// Empty state body for materials
+  ///
+  /// In en, this message translates to:
+  /// **'Add filaments and resins to use when creating spools.'**
+  String get printingMaterialsEmptyBody;
+
+  /// Empty state CTA for materials
+  ///
+  /// In en, this message translates to:
+  /// **'Add material'**
+  String get printingMaterialsEmptyCta;
+
+  /// Error state message on materials screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load materials. Try again.'**
+  String get printingMaterialsErrorState;
+
+  /// Semantics label for weight gauge widget
+  ///
+  /// In en, this message translates to:
+  /// **'Weight gauge: {remaining}g of {initial}g remaining'**
+  String printingWeightGaugeSemantics(String remaining, String initial);
+
+  /// Label for weight remaining row in weight gauge
+  ///
+  /// In en, this message translates to:
+  /// **'Weight remaining'**
+  String get printingWeightRemaining;
+
+  /// Sheet title for weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust Weight'**
+  String get printingWeightAdjustTitle;
+
+  /// Field label for weight in weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'New weight (g)'**
+  String get printingWeightAdjustFieldLabel;
+
+  /// Notes field label in weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get printingWeightAdjustNotesLabel;
+
+  /// Dismiss button in weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get printingWeightAdjustDismiss;
+
+  /// Save button in weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Save weight'**
+  String get printingWeightAdjustSave;
+
+  /// Success snackbar after weight adjustment
+  ///
+  /// In en, this message translates to:
+  /// **'Weight updated'**
+  String get printingWeightAdjustSuccess;
+
+  /// Error snackbar when weight adjustment fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update weight. Try again.'**
+  String get printingWeightAdjustError;
+
+  /// Sheet title for job form (create mode)
+  ///
+  /// In en, this message translates to:
+  /// **'New Print Job'**
+  String get printingJobFormTitleCreate;
+
+  /// Sheet title for job form (edit mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Job'**
+  String get printingJobFormTitleEdit;
+
+  /// Job name field label in job form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Job name'**
+  String get printingJobFormNameLabel;
+
+  /// Weight field label in job form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Weight used (g)'**
+  String get printingJobFormWeightLabel;
+
+  /// Duration field label in job form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Duration (minutes)'**
+  String get printingJobFormDurationLabel;
+
+  /// Notes field label in job form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get printingJobFormNotesLabel;
+
+  /// Dismiss button in job form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get printingJobFormDismiss;
+
+  /// Primary CTA in job form sheet (create mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Add job'**
+  String get printingJobFormCtaCreate;
+
+  /// Primary CTA in job form sheet (edit mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Save job'**
+  String get printingJobFormCtaEdit;
+
+  /// Success snackbar after job creation
+  ///
+  /// In en, this message translates to:
+  /// **'Job added'**
+  String get printingJobFormSuccessCreate;
+
+  /// Success snackbar after job edit
+  ///
+  /// In en, this message translates to:
+  /// **'Job updated'**
+  String get printingJobFormSuccessEdit;
+
+  /// Error snackbar when job save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save job. Try again.'**
+  String get printingJobFormError;
+
+  /// Delete job option in job tile popup menu
+  ///
+  /// In en, this message translates to:
+  /// **'Delete job'**
+  String get printingJobDeleteMenu;
+
+  /// Edit job option in job tile popup menu
+  ///
+  /// In en, this message translates to:
+  /// **'Edit job'**
+  String get printingJobEditMenu;
+
+  /// Confirmation message for job deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this job? This cannot be undone.'**
+  String get printingJobDeleteConfirm;
+
+  /// Success snackbar after job deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Job deleted'**
+  String get printingJobDeletedSnackbar;
+
+  /// Dialog title for filament form (create mode)
+  ///
+  /// In en, this message translates to:
+  /// **'New Material'**
+  String get printingFilamentFormTitleCreate;
+
+  /// Dialog title for filament form (edit mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Material'**
+  String get printingFilamentFormTitleEdit;
+
+  /// Name field label in filament form dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingFilamentFormNameLabel;
+
+  /// Type toggle label for filament in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Filament'**
+  String get printingFilamentFormTypeFilament;
+
+  /// Type toggle label for resin in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Resin'**
+  String get printingFilamentFormTypeResin;
+
+  /// Manufacturer field label in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer (optional)'**
+  String get printingFilamentFormManufacturerLabel;
+
+  /// Material type field label in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Material type (e.g. PLA, ABS)'**
+  String get printingFilamentFormMaterialLabel;
+
+  /// Color field label in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Color (optional)'**
+  String get printingFilamentFormColorLabel;
+
+  /// Notes field label in filament form
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get printingFilamentFormNotesLabel;
+
+  /// Cancel/dismiss action in filament form dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get printingFilamentFormCancel;
+
+  /// Primary CTA in filament form dialog (create mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Create Material'**
+  String get printingFilamentFormCtaCreate;
+
+  /// Primary CTA in filament form dialog (edit mode)
+  ///
+  /// In en, this message translates to:
+  /// **'Save Material'**
+  String get printingFilamentFormCtaEdit;
+
+  /// Success snackbar after material creation
+  ///
+  /// In en, this message translates to:
+  /// **'Material added'**
+  String get printingFilamentFormSuccessCreate;
+
+  /// Success snackbar after material edit
+  ///
+  /// In en, this message translates to:
+  /// **'Material updated'**
+  String get printingFilamentFormSuccessEdit;
+
+  /// Error snackbar when material save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save material. Try again.'**
+  String get printingFilamentFormError;
+
+  /// Confirmation message for filament deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? This cannot be undone.'**
+  String printingDeleteFilamentConfirm(String name);
+
+  /// Success snackbar after filament deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Material deleted'**
+  String get printingFilamentDeletedSnackbar;
+
+  /// Sheet title for filament picker
+  ///
+  /// In en, this message translates to:
+  /// **'Select Filament'**
+  String get printingFilamentPickerTitle;
+
+  /// Search hint in filament picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Search filaments…'**
+  String get printingFilamentPickerSearchHint;
+
+  /// Title for monthly consumption bar chart
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Consumption (g)'**
+  String get printingConsumptionChartTitle;
+
+  /// Semantics label for consumption chart
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly filament consumption bar chart'**
+  String get printingConsumptionChartSemantics;
+
+  /// Title for quarterly spend line chart
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly Spend'**
+  String get printingSpendChartTitle;
+
+  /// Semantics label for spend chart
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly spend line chart'**
+  String get printingSpendChartSemantics;
+
+  /// Semantics label for material donut chart
+  ///
+  /// In en, this message translates to:
+  /// **'Usage by material type donut chart'**
+  String get printingMaterialDonutSemantics;
+
+  /// Header for PrintingSpoolsWidget on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'3D Printing'**
+  String get printingSpoolsWidgetHeader;
+
+  /// View all action in PrintingSpoolsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get printingSpoolsWidgetViewAll;
+
+  /// Empty state for PrintingSpoolsWidget
+  ///
+  /// In en, this message translates to:
+  /// **'No active spools.'**
+  String get printingSpoolsWidgetEmpty;
+
+  /// Stat card label for total spools count
+  ///
+  /// In en, this message translates to:
+  /// **'Total Spools'**
+  String get printingStatsTotalSpools;
+
+  /// Stat card label for active spools count
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get printingStatsActive;
+
+  /// Stat card label for total spend
+  ///
+  /// In en, this message translates to:
+  /// **'Total Spend'**
+  String get printingStatsTotalSpend;
+
+  /// Stat card label for total weight used
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Used'**
+  String get printingStatsWeightUsed;
+
+  /// Stat card label for print job success rate
+  ///
+  /// In en, this message translates to:
+  /// **'Success Rate'**
+  String get printingStatsSuccessRate;
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:
@@ -8809,6 +9841,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expenses'**
   String get subTrackerExpenses;
+
+  /// No description provided for @subTrackerSaveSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Subscription'**
+  String get subTrackerSaveSubscription;
+
+  /// No description provided for @subTrackerAddSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subscription'**
+  String get subTrackerAddSubscription;
+
+  /// No description provided for @subTrackerListTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'All subscriptions'**
+  String get subTrackerListTooltip;
+
+  /// No description provided for @subTrackerExpensesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get subTrackerExpensesTooltip;
+
+  /// No description provided for @subTrackerLoadingSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading subscriptions...'**
+  String get subTrackerLoadingSubscriptions;
+
+  /// No description provided for @subTrackerLoadingExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading expenses...'**
+  String get subTrackerLoadingExpenses;
+
+  /// No description provided for @subTrackerLoadingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading subscription...'**
+  String get subTrackerLoadingDetail;
+
+  /// No description provided for @subTrackerEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your recurring payments in one place.'**
+  String get subTrackerEmptyBody;
+
+  /// No description provided for @subTrackerEmptyBodyList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first subscription to get started.'**
+  String get subTrackerEmptyBodyList;
+
+  /// No description provided for @subTrackerEmptyBodyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your filters.'**
+  String get subTrackerEmptyBodyFiltered;
+
+  /// No description provided for @subTrackerEmptyExpensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense data yet'**
+  String get subTrackerEmptyExpensesTitle;
+
+  /// No description provided for @subTrackerEmptyExpensesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add active subscriptions to see your spending history.'**
+  String get subTrackerEmptyExpensesBody;
+
+  /// No description provided for @subTrackerErrorDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load subscriptions. Pull to refresh.'**
+  String get subTrackerErrorDashboard;
+
+  /// No description provided for @subTrackerErrorList.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load subscriptions. Try again.'**
+  String get subTrackerErrorList;
+
+  /// No description provided for @subTrackerErrorExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load expenses. Try again.'**
+  String get subTrackerErrorExpenses;
+
+  /// No description provided for @subTrackerErrorDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load subscription. Try again.'**
+  String get subTrackerErrorDetail;
+
+  /// No description provided for @subTrackerSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A–Z'**
+  String get subTrackerSortName;
+
+  /// No description provided for @subTrackerSortNextBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Next billing (soonest)'**
+  String get subTrackerSortNextBilling;
+
+  /// No description provided for @subTrackerSortAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (highest)'**
+  String get subTrackerSortAmount;
+
+  /// No description provided for @subTrackerActionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get subTrackerActionsHeader;
+
+  /// No description provided for @subTrackerStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subTrackerStatusActive;
+
+  /// No description provided for @subTrackerStatusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get subTrackerStatusPaused;
+
+  /// No description provided for @subTrackerStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subTrackerStatusCancelled;
+
+  /// No description provided for @subTrackerSavedCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription added'**
+  String get subTrackerSavedCreate;
+
+  /// No description provided for @subTrackerSavedEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription updated'**
+  String get subTrackerSavedEdit;
+
+  /// No description provided for @subTrackerSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save subscription. Try again.'**
+  String get subTrackerSaveError;
+
+  /// No description provided for @subTrackerDeletedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription deleted'**
+  String get subTrackerDeletedSuccess;
+
+  /// No description provided for @subTrackerCancelledSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled'**
+  String get subTrackerCancelledSuccess;
+
+  /// No description provided for @subTrackerResumedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription resumed'**
+  String get subTrackerResumedSuccess;
+
+  /// No description provided for @subTrackerReactivatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription reactivated'**
+  String get subTrackerReactivatedSuccess;
+
+  /// No description provided for @subTrackerNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription name'**
+  String get subTrackerNameLabel;
+
+  /// No description provided for @subTrackerNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Netflix'**
+  String get subTrackerNameHint;
+
+  /// No description provided for @subTrackerProviderOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider (optional)'**
+  String get subTrackerProviderOptional;
+
+  /// No description provided for @subTrackerProviderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Netflix Inc.'**
+  String get subTrackerProviderHint;
+
+  /// No description provided for @subTrackerNotesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get subTrackerNotesOptional;
+
+  /// No description provided for @subTrackerContractDurationOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract duration (optional)'**
+  String get subTrackerContractDurationOptional;
+
+  /// No description provided for @subTrackerResumeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume Subscription'**
+  String get subTrackerResumeButton;
+
+  /// No description provided for @subTrackerReactivateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate Subscription'**
+  String get subTrackerReactivateButton;
+
+  /// No description provided for @subTrackerCancelConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This marks the subscription as cancelled. You can reactivate it later.'**
+  String get subTrackerCancelConfirmBody;
+
+  /// No description provided for @subTrackerCancelConfirmCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel subscription'**
+  String get subTrackerCancelConfirmCta;
+
+  /// No description provided for @subTrackerPauseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing stops billing reminders.'**
+  String get subTrackerPauseSubtitle;
+
+  /// No description provided for @subTrackerPauseUntilToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause until a date'**
+  String get subTrackerPauseUntilToggle;
+
+  /// No description provided for @subTrackerResumeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume on'**
+  String get subTrackerResumeDate;
+
+  /// No description provided for @subTrackerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get subTrackerDismiss;
+
+  /// No description provided for @subTrackerPauseCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause subscription'**
+  String get subTrackerPauseCta;
+
+  /// No description provided for @subTrackerPauseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription paused'**
+  String get subTrackerPauseSuccess;
+
+  /// No description provided for @subTrackerPauseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pause subscription. Try again.'**
+  String get subTrackerPauseError;
+
+  /// No description provided for @subTrackerAnnualProjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual projection:'**
+  String get subTrackerAnnualProjection;
+
+  /// No description provided for @subTrackerNextPaymentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next:'**
+  String get subTrackerNextPaymentLabel;
+
+  /// No description provided for @subTrackerLastMonthsChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get subTrackerLastMonthsChart;
+
+  /// No description provided for @subTrackerEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get subTrackerEditTooltip;
+
+  /// No description provided for @subTrackerDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get subTrackerDeleteTooltip;
+
+  /// No description provided for @subTrackerOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get subTrackerOpenTooltip;
+
+  /// No description provided for @subTrackerMonthlyExpensesHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Expenses'**
+  String get subTrackerMonthlyExpensesHeader;
+
+  /// No description provided for @subTrackerSubscriptionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subTrackerSubscriptionsHeader;
+
+  /// No description provided for @subTrackerExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get subTrackerExportCsv;
+
+  /// No description provided for @subTrackerExportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get subTrackerExportJson;
+
+  /// No description provided for @subTrackerExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get subTrackerExportPdf;
+
+  /// No description provided for @subTrackerExportTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get subTrackerExportTooltip;
+
+  /// No description provided for @subTrackerPerMonthFull.
+  ///
+  /// In en, this message translates to:
+  /// **'/ month'**
+  String get subTrackerPerMonthFull;
+
+  /// No description provided for @subTrackerWidgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subTrackerWidgetTitle;
+
+  /// No description provided for @subTrackerCancelConfirmTitleParam.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel \"{name}\"?'**
+  String subTrackerCancelConfirmTitleParam(String name);
+
+  /// No description provided for @subTrackerDeleteConfirmTitleParam.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? This cannot be undone.'**
+  String subTrackerDeleteConfirmTitleParam(String name);
 }
 
 class _AppLocalizationsDelegate

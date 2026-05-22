@@ -5052,4 +5052,364 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingStatsSuccessRate => 'Success Rate';
+
+  @override
+  String get subTrackerModule => 'Subscription Tracker';
+
+  @override
+  String get subTrackerDashboardTitle => 'Subscriptions';
+
+  @override
+  String get subTrackerMonthlyTotal => 'Monthly Total';
+
+  @override
+  String get subTrackerYearlyTotal => 'Yearly Total';
+
+  @override
+  String get subTrackerLastMonthTotal => 'Last Month';
+
+  @override
+  String get subTrackerActiveCount => 'Active';
+
+  @override
+  String get subTrackerCancelledCount => 'Cancelled';
+
+  @override
+  String get subTrackerUpcoming => 'Upcoming Renewals';
+
+  @override
+  String get subTrackerNoUpcoming => 'No upcoming renewals';
+
+  @override
+  String get subTrackerSpendByCategory => 'Spend by Category';
+
+  @override
+  String get subTrackerByCurrency => 'By Currency';
+
+  @override
+  String get subTrackerMonthlyHistory => 'Monthly History';
+
+  @override
+  String get subTrackerViewAll => 'View All';
+
+  @override
+  String get subTrackerAllSubscriptions => 'All Subscriptions';
+
+  @override
+  String get subTrackerSearchHint => 'Search subscriptions...';
+
+  @override
+  String get subTrackerFilterAll => 'All';
+
+  @override
+  String get subTrackerFilterActive => 'Active';
+
+  @override
+  String get subTrackerFilterCancelled => 'Cancelled';
+
+  @override
+  String get subTrackerFilterPaused => 'Paused';
+
+  @override
+  String get subTrackerNoSubscriptions => 'No subscriptions yet';
+
+  @override
+  String get subTrackerNoResults => 'No matching subscriptions';
+
+  @override
+  String get subTrackerCreateTitle => 'Add Subscription';
+
+  @override
+  String get subTrackerEditTitle => 'Edit Subscription';
+
+  @override
+  String get subTrackerName => 'Name';
+
+  @override
+  String get subTrackerProvider => 'Provider';
+
+  @override
+  String get subTrackerUrl => 'Website URL';
+
+  @override
+  String get subTrackerCategory => 'Category';
+
+  @override
+  String get subTrackerAmount => 'Amount';
+
+  @override
+  String get subTrackerCurrency => 'Currency';
+
+  @override
+  String get subTrackerBillingCycle => 'Billing Cycle';
+
+  @override
+  String get subTrackerNextBilling => 'Next Billing Date';
+
+  @override
+  String get subTrackerStartedAt => 'Started Date';
+
+  @override
+  String get subTrackerPaymentMethod => 'Payment Method';
+
+  @override
+  String get subTrackerNotes => 'Notes';
+
+  @override
+  String get subTrackerAutoRenew => 'Auto Renew';
+
+  @override
+  String get subTrackerCancelBy => 'Cancel By';
+
+  @override
+  String get subTrackerContractDuration => 'Contract Duration';
+
+  @override
+  String get subTrackerCycleWeekly => 'Weekly';
+
+  @override
+  String get subTrackerCycleMonthly => 'Monthly';
+
+  @override
+  String get subTrackerCycleQuarterly => 'Quarterly';
+
+  @override
+  String get subTrackerCycleYearly => 'Yearly';
+
+  @override
+  String get subTrackerCycleCustom => 'Custom';
+
+  @override
+  String get subTrackerCancel => 'Cancel Subscription';
+
+  @override
+  String get subTrackerReactivate => 'Reactivate';
+
+  @override
+  String get subTrackerPause => 'Pause Subscription';
+
+  @override
+  String get subTrackerResume => 'Resume';
+
+  @override
+  String get subTrackerDelete => 'Delete Subscription';
+
+  @override
+  String get subTrackerPauseUntil => 'Pause Until';
+
+  @override
+  String get subTrackerConfirmCancel =>
+      'Are you sure you want to cancel this subscription?';
+
+  @override
+  String get subTrackerConfirmDelete =>
+      'Are you sure you want to delete this subscription?';
+
+  @override
+  String get subTrackerDetailTitle => 'Subscription Details';
+
+  @override
+  String get subTrackerPerMonth => '/mo';
+
+  @override
+  String get subTrackerExpenses => 'Expenses';
+
+  @override
+  String get subTrackerSaveSubscription => 'Save Subscription';
+
+  @override
+  String get subTrackerAddSubscription => 'Add subscription';
+
+  @override
+  String get subTrackerListTooltip => 'All subscriptions';
+
+  @override
+  String get subTrackerExpensesTooltip => 'Expenses';
+
+  @override
+  String get subTrackerLoadingSubscriptions => 'Loading subscriptions...';
+
+  @override
+  String get subTrackerLoadingExpenses => 'Loading expenses...';
+
+  @override
+  String get subTrackerLoadingDetail => 'Loading subscription...';
+
+  @override
+  String get subTrackerEmptyBody =>
+      'Track your recurring payments in one place.';
+
+  @override
+  String get subTrackerEmptyBodyList =>
+      'Add your first subscription to get started.';
+
+  @override
+  String get subTrackerEmptyBodyFiltered => 'Try adjusting your filters.';
+
+  @override
+  String get subTrackerEmptyExpensesTitle => 'No expense data yet';
+
+  @override
+  String get subTrackerEmptyExpensesBody =>
+      'Add active subscriptions to see your spending history.';
+
+  @override
+  String get subTrackerErrorDashboard =>
+      'Could not load subscriptions. Pull to refresh.';
+
+  @override
+  String get subTrackerErrorList => 'Could not load subscriptions. Try again.';
+
+  @override
+  String get subTrackerErrorExpenses => 'Could not load expenses. Try again.';
+
+  @override
+  String get subTrackerErrorDetail => 'Could not load subscription. Try again.';
+
+  @override
+  String get subTrackerSortName => 'Name A–Z';
+
+  @override
+  String get subTrackerSortNextBilling => 'Next billing (soonest)';
+
+  @override
+  String get subTrackerSortAmount => 'Amount (highest)';
+
+  @override
+  String get subTrackerActionsHeader => 'Actions';
+
+  @override
+  String get subTrackerStatusActive => 'Active';
+
+  @override
+  String get subTrackerStatusPaused => 'Paused';
+
+  @override
+  String get subTrackerStatusCancelled => 'Cancelled';
+
+  @override
+  String get subTrackerSavedCreate => 'Subscription added';
+
+  @override
+  String get subTrackerSavedEdit => 'Subscription updated';
+
+  @override
+  String get subTrackerSaveError => 'Could not save subscription. Try again.';
+
+  @override
+  String get subTrackerDeletedSuccess => 'Subscription deleted';
+
+  @override
+  String get subTrackerCancelledSuccess => 'Subscription cancelled';
+
+  @override
+  String get subTrackerResumedSuccess => 'Subscription resumed';
+
+  @override
+  String get subTrackerReactivatedSuccess => 'Subscription reactivated';
+
+  @override
+  String get subTrackerNameLabel => 'Subscription name';
+
+  @override
+  String get subTrackerNameHint => 'e.g. Netflix';
+
+  @override
+  String get subTrackerProviderOptional => 'Provider (optional)';
+
+  @override
+  String get subTrackerProviderHint => 'e.g. Netflix Inc.';
+
+  @override
+  String get subTrackerNotesOptional => 'Notes (optional)';
+
+  @override
+  String get subTrackerContractDurationOptional =>
+      'Contract duration (optional)';
+
+  @override
+  String get subTrackerResumeButton => 'Resume Subscription';
+
+  @override
+  String get subTrackerReactivateButton => 'Reactivate Subscription';
+
+  @override
+  String get subTrackerCancelConfirmBody =>
+      'This marks the subscription as cancelled. You can reactivate it later.';
+
+  @override
+  String get subTrackerCancelConfirmCta => 'Cancel subscription';
+
+  @override
+  String get subTrackerPauseSubtitle => 'Pausing stops billing reminders.';
+
+  @override
+  String get subTrackerPauseUntilToggle => 'Pause until a date';
+
+  @override
+  String get subTrackerResumeDate => 'Resume on';
+
+  @override
+  String get subTrackerDismiss => 'Dismiss';
+
+  @override
+  String get subTrackerPauseCta => 'Pause subscription';
+
+  @override
+  String get subTrackerPauseSuccess => 'Subscription paused';
+
+  @override
+  String get subTrackerPauseError => 'Could not pause subscription. Try again.';
+
+  @override
+  String get subTrackerAnnualProjection => 'Annual projection:';
+
+  @override
+  String get subTrackerNextPaymentLabel => 'Next:';
+
+  @override
+  String get subTrackerLastMonthsChart => 'Last 12 months';
+
+  @override
+  String get subTrackerEditTooltip => 'Edit';
+
+  @override
+  String get subTrackerDeleteTooltip => 'Delete';
+
+  @override
+  String get subTrackerOpenTooltip => 'Open';
+
+  @override
+  String get subTrackerMonthlyExpensesHeader => 'Monthly Expenses';
+
+  @override
+  String get subTrackerSubscriptionsHeader => 'Subscriptions';
+
+  @override
+  String get subTrackerExportCsv => 'Export CSV';
+
+  @override
+  String get subTrackerExportJson => 'Export JSON';
+
+  @override
+  String get subTrackerExportPdf => 'Export PDF';
+
+  @override
+  String get subTrackerExportTooltip => 'Export';
+
+  @override
+  String get subTrackerPerMonthFull => '/ month';
+
+  @override
+  String get subTrackerWidgetTitle => 'Subscriptions';
+
+  @override
+  String subTrackerCancelConfirmTitleParam(String name) {
+    return 'Cancel \"$name\"?';
+  }
+
+  @override
+  String subTrackerDeleteConfirmTitleParam(String name) {
+    return 'Delete \"$name\"? This cannot be undone.';
+  }
 }
