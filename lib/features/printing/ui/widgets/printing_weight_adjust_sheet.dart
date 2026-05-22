@@ -61,15 +61,27 @@ class _PrintingWeightAdjustSheetState
 
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
-    final newWeight = double.parse(_weightCtrl.text.trim());
+    final newRemaining = double.parse(_weightCtrl.text.trim());
 
     setState(() => _submitting = true);
 
+    // CR-01: The user enters the *new remaining* weight. WeightAdjustment.weightUsed
+    // expects the *consumed* amount. Compute consumed = old remaining - new remaining.
+    final spoolState =
+        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final currentRemaining =
+        spoolState.spool?.weightRemaining ?? widget.currentWeight;
+    final consumed =
+        (currentRemaining - newRemaining).clamp(0.0, double.infinity);
+
     await ref
         .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
-        .adjustWeight(WeightAdjustment(weightUsed: newWeight));
+        .adjustWeight(WeightAdjustment(weightUsed: consumed));
 
-    if (!mounted) return;
+    if (!mounted) {
+      _submitting = false; // WR-04: reset before early return
+      return;
+    }
 
     final state = ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
     setState(() => _submitting = false);
