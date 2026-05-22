@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/subscription_tracker_detail_controller.dart';
 
 /// Modal bottom sheet for pausing a subscription with an optional
@@ -58,14 +59,15 @@ class _PauseSubscriptionSheetState
       setState(() => _isLoading = false);
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Subscription paused')),
+        SnackBar(
+            content: Text(AppLocalizations.of(context)!.subTrackerPauseSuccess)),
       );
     } catch (_) {
       if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not pause subscription. Try again.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.subTrackerPauseError),
         ),
       );
     }
@@ -74,6 +76,7 @@ class _PauseSubscriptionSheetState
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -101,7 +104,7 @@ class _PauseSubscriptionSheetState
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Pause Subscription',
+              l10n.subTrackerPause,
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
@@ -117,7 +120,7 @@ class _PauseSubscriptionSheetState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Pausing stops billing reminders.',
+                l10n.subTrackerPauseSubtitle,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 13,
                       fontWeight: FontWeight.w400,
@@ -125,7 +128,7 @@ class _PauseSubscriptionSheetState
               ),
               const SizedBox(height: HoomiSpacing.md),
               SwitchListTile(
-                title: const Text('Pause until a date'),
+                title: Text(l10n.subTrackerPauseUntilToggle),
                 value: _hasPauseUntil,
                 onChanged: (v) => setState(() {
                   _hasPauseUntil = v;
@@ -144,9 +147,9 @@ class _PauseSubscriptionSheetState
                             ? DateFormat('MMM d, y').format(_pauseUntilDate!)
                             : '',
                       ),
-                      decoration: const InputDecoration(
-                        label: Text('Resume on'),
-                        suffixIcon: Icon(Icons.calendar_today_outlined),
+                      decoration: InputDecoration(
+                        label: Text(l10n.subTrackerResumeDate),
+                        suffixIcon: const Icon(Icons.calendar_today_outlined),
                       ),
                     ),
                   ),
@@ -163,7 +166,7 @@ class _PauseSubscriptionSheetState
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Dismiss'),
+                  child: Text(l10n.subTrackerDismiss),
                 ),
               ),
               const SizedBox(width: HoomiSpacing.sm),
@@ -179,7 +182,7 @@ class _PauseSubscriptionSheetState
                             color: colors.accentInk,
                           ),
                         )
-                      : const Text('Pause subscription'),
+                      : Text(l10n.subTrackerPauseCta),
                 ),
               ),
             ],

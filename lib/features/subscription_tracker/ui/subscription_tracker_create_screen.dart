@@ -72,6 +72,7 @@ class _SubscriptionTrackerCreateScreenState
   String? _contractDuration;
   DateTime _nextBilling = DateTime.now().add(const Duration(days: 30));
   bool _isSubmitting = false;
+  bool _populated = false;
 
   bool get _isEditing => widget.subscriptionId != null;
 
@@ -84,7 +85,27 @@ class _SubscriptionTrackerCreateScreenState
     _notesController = TextEditingController();
 
     if (_isEditing) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _populateForm());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final detail = ref
+            .read(subscriptionTrackerDetailControllerProvider(
+                widget.subscriptionId!))
+            .detail;
+        if (detail != null) {
+          _populated = true;
+          _populateForm();
+        } else {
+          ref.listenManual(
+            subscriptionTrackerDetailControllerProvider(widget.subscriptionId!),
+            (_, next) {
+              if (next.detail != null && !_populated && mounted) {
+                _populated = true;
+                _populateForm();
+              }
+            },
+          );
+        }
+      });
     }
   }
 
@@ -148,7 +169,12 @@ class _SubscriptionTrackerCreateScreenState
 
     setState(() => _isSubmitting = true);
     try {
-      final amountValue = double.tryParse(_amountController.text.trim()) ?? 0.0;
+      final amountStr = _amountController.text.trim();
+      final amountValue = double.tryParse(amountStr);
+      if (amountValue == null) {
+        setState(() => _isSubmitting = false);
+        return;
+      }
 
       if (_isEditing) {
         await ref
@@ -169,6 +195,7 @@ class _SubscriptionTrackerCreateScreenState
               ),
             );
         if (mounted) {
+          setState(() => _isSubmitting = false);
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
             ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSavedEdit)));
@@ -192,6 +219,7 @@ class _SubscriptionTrackerCreateScreenState
               ),
             );
         if (mounted) {
+          setState(() => _isSubmitting = false);
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
             ..showSnackBar(SnackBar(content: Text(l10n.subTrackerSavedCreate)));
@@ -250,7 +278,7 @@ class _SubscriptionTrackerCreateScreenState
                 decoration: InputDecoration(labelText: l10n.subTrackerName),
                 textInputAction: TextInputAction.next,
                 validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? l10n.subTrackerName : null,
+                    (v == null || v.trim().isEmpty) ? 'Required' : null,
               ),
               const SizedBox(height: HoomiSpacing.md),
 
@@ -280,10 +308,10 @@ class _SubscriptionTrackerCreateScreenState
                       textInputAction: TextInputAction.next,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) {
-                          return l10n.subTrackerAmount;
+                          return 'Required';
                         }
                         if (double.tryParse(v.trim()) == null) {
-                          return l10n.subTrackerAmount;
+                          return 'Enter a valid number';
                         }
                         return null;
                       },

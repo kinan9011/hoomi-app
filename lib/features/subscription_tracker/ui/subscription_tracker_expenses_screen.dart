@@ -99,7 +99,7 @@ class SubscriptionTrackerExpensesScreen extends ConsumerWidget {
                   SectionHeader(label: l10n.subTrackerSubscriptionsHeader),
                   const SizedBox(height: HoomiSpacing.sm),
                   _ExpenseTable(
-                    subscriptions: listState.filteredSubscriptions,
+                    subscriptions: listState.allSubscriptions,
                     colors: colors,
                   ),
                   const SizedBox(height: HoomiSpacing.xl2),
