@@ -703,7 +703,16 @@ Plans:
   5. Expenses screen shows 12-month bar chart and subscriptions table with monthly amounts
   6. Dashboard integration widget shows monthly total with trend indicator
   7. All screens navigable and `flutter analyze` reports 0 errors
-**Plans:** TBD
+**Plans:** 8 plans
+Plans:
+- [ ] 65-01-PLAN.md — L10n keys audit + route gap fix (AppRoutes.subscriptionTrackerEdit + :id/edit GoRoute)
+- [ ] 65-02-PLAN.md — CategoryBadge + BillingCycleBadge + SubscriptionTrackerStatsGrid + SpendBreakdownChart widgets
+- [ ] 65-03-PLAN.md — MonthlyExpenseChart (fl_chart BarChart) + SubscriptionCard widgets
+- [ ] 65-04-PLAN.md — PauseSubscriptionSheet + SubscriptionTrackerDashboardScreen
+- [ ] 65-05-PLAN.md — SubscriptionTrackerListScreen + SubscriptionTrackerExpensesScreen
+- [ ] 65-06-PLAN.md — SubscriptionTrackerCreateScreen (create + edit, D-06)
+- [ ] 65-07-PLAN.md — SubscriptionTrackerDetailScreen (status banner + lifecycle actions, D-02/D-03)
+- [ ] 65-08-PLAN.md — SubscriptionTrackerWidget + dashboard integration (D-05) + router wiring sweep
 **UI hint**: yes
 
 ---
