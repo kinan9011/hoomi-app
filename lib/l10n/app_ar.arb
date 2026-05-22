@@ -1654,6 +1654,7 @@
   "printingMaterialFieldLabel": "المادة / الفتيل",
   "printingInitialWeightLabel": "الوزن الأولي (غ)",
   "printingRemainingWeightLabel": "الوزن المتبقي (غ)",
+  "printingRemainingWeightHint": "للتحقق فقط — لا يُحفظ بشكل منفصل",
   "printingPriceFieldLabel": "السعر (اختياري)",
   "printingPurchasedFieldLabel": "تاريخ الشراء",
   "printingOpenedFieldLabel": "تاريخ الفتح",

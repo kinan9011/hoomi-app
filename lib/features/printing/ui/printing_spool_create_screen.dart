@@ -209,6 +209,9 @@ class _PrintingSpoolCreateScreenState
               const SizedBox(height: HoomiSpacing.md),
 
               // 3. Remaining weight (UX validation only — not sent to API)
+              // WR-05: SpoolCreate has no weightRemaining field; this field validates
+              // that the user hasn't entered remaining > initial. Show a helper text
+              // so users understand the value is not independently persisted.
               TextFormField(
                 controller: _remainingWeightCtrl,
                 keyboardType: const TextInputType.numberWithOptions(
@@ -216,6 +219,7 @@ class _PrintingSpoolCreateScreenState
                 ),
                 decoration: InputDecoration(
                   labelText: l10n.printingRemainingWeightLabel,
+                  helperText: l10n.printingRemainingWeightHint,
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) return null;

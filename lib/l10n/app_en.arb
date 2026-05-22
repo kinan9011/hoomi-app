@@ -2038,6 +2038,8 @@
   "@printingInitialWeightLabel": {"description": "Initial weight field label on spool create screen"},
   "printingRemainingWeightLabel": "Remaining weight (g)",
   "@printingRemainingWeightLabel": {"description": "Remaining weight field label on spool create screen"},
+  "printingRemainingWeightHint": "Used to verify entry — not stored separately",
+  "@printingRemainingWeightHint": {"description": "Helper text clarifying remaining weight field is informational only"},
   "printingPriceFieldLabel": "Price (optional)",
   "@printingPriceFieldLabel": {"description": "Price field label on spool create screen"},
   "printingPurchasedFieldLabel": "Purchased",
