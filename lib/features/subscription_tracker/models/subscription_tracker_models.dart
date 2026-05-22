@@ -132,8 +132,12 @@ class SubscriptionTrackerStats with _$SubscriptionTrackerStats {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyTotal,
-    @Default(0) double yearlyTotal,
-    @Default(0) double lastMonthTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double yearlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double lastMonthTotal,
     TrackedSubscriptionOut? nextPayment,
     @Default(<CategoryTotal>[]) List<CategoryTotal> byCategory,
     @Default(<CurrencyTotal>[]) List<CurrencyTotal> byCurrency,
