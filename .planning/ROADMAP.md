@@ -107,7 +107,7 @@
 
 - [ ] **Phase 62: 3D Printing Models & Data** — API paths, Freezed models (Filament/Spool/PrintJob + analytics DTOs), repository (22 endpoints), 5 controllers, route wiring
 - [ ] **Phase 63: 3D Printing UI Screens** — Dashboard (5 KPI cards + 3 charts), spool create/detail, materials library, 12 widgets, dashboard integration
-- [ ] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring
+- [x] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring — completed 2026-05-22
 - [ ] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration
 
 ---
@@ -686,9 +686,9 @@ Plans:
   6. `flutter analyze` reports 0 errors after `build_runner`
 **Plans:** 3 plans
 Plans:
-- [ ] 64-01-PLAN.md — API paths + Freezed models (TrackedSubscription + stats DTOs) + codegen
-- [ ] 64-02-PLAN.md — Repository (13 endpoints) + list/detail controllers + stats providers
-- [ ] 64-03-PLAN.md — GoRouter route wiring + navigation destination + l10n keys
+- [x] 64-01-PLAN.md — API paths + Freezed models (TrackedSubscription + stats DTOs) + codegen
+- [x] 64-02-PLAN.md — Repository (13 endpoints) + list/detail controllers + stats providers
+- [x] 64-03-PLAN.md — GoRouter route wiring + navigation destination + l10n keys
 **UI hint**: no
 
 ### Phase 65: Subscription Tracker UI Screens
@@ -767,6 +767,15 @@ Phases 62+64 (data layers) run in parallel. Phases 63+65 (UI layers) run in para
 All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milestones/v3.0-ROADMAP.md`
 
 ---
+
+### v5.0 Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 62. 3D Printing Models & Data | 3/3 | Complete | 2026-05-22 |
+| 63. 3D Printing UI Screens | 5/5 | Complete | 2026-05-22 |
+| 64. Subscription Tracker Models & Data | 3/3 | Complete | 2026-05-22 |
+| 65. Subscription Tracker UI Screens | TBD | Not Started | — |
 
 ### v4.0 Progress
 
@@ -847,4 +856,4 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-22 — v5.0 extended modules milestone added (Phases 62-65)*
+*Last updated: 2026-05-22 — Phase 64 complete*
