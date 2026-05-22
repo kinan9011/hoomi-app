@@ -19,6 +19,10 @@ findings:
   info: 2
   total: 6
 status: issues_found
+fixes_applied:
+  fixed: 4
+  skipped: 0
+  fix_report: 64-REVIEW-FIX.md
 ---
 
 # Phase 64: Code Review Report
