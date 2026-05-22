@@ -4755,6 +4755,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingRemainingWeightLabel => 'الوزن المتبقي (غ)';
 
   @override
+  String get printingRemainingWeightHint => 'للتحقق فقط — لا يُحفظ بشكل منفصل';
+
+  @override
   String get printingPriceFieldLabel => 'السعر (اختياري)';
 
   @override

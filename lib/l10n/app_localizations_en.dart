@@ -4758,6 +4758,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingRemainingWeightLabel => 'Remaining weight (g)';
 
   @override
+  String get printingRemainingWeightHint => 'Used to verify entry — not stored separately';
+
+  @override
   String get printingPriceFieldLabel => 'Price (optional)';
 
   @override

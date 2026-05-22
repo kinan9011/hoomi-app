@@ -8960,6 +8960,12 @@ abstract class AppLocalizations {
   /// **'Remaining weight (g)'**
   String get printingRemainingWeightLabel;
 
+  /// Helper text clarifying remaining weight field is informational only
+  ///
+  /// In en, this message translates to:
+  /// **'Used to verify entry — not stored separately'**
+  String get printingRemainingWeightHint;
+
   /// Price field label on spool create screen
   ///
   /// In en, this message translates to:
