@@ -116,7 +116,7 @@
 **Milestone Goal:** Remediate all audit findings to bring the app from development-phase quality to production-ready. Every phase delivers verifiable security, reliability, or operational improvements.
 
 - [x] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler — completed 2026-06-13
-- [ ] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header
+- [x] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header — completed 2026-06-13
 - [ ] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern
 - [ ] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
 - [ ] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant
@@ -942,7 +942,12 @@ Plans:
   3. `dioProvider` watches `serverConfigProvider`; changing the server URL in Settings causes subsequent API calls to use the new base URL without app restart (ARCH-03)
   4. WebSocket event routing dispatches through the event bus interface rather than calling feature controllers directly (ARCH-04)
   5. Router redirect callbacks use `RouterNotifier` pattern — no `ProviderScope.containerOf` call exists in `lib/core/routing/` (ARCH-05)
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+
+- [ ] 68-01-PLAN.md — Router redirect ref fix (ARCH-05) + Dio verify (ARCH-03)
+- [ ] 68-02-PLAN.md — Add autoDispose to all 20 family providers (ARCH-02)
+- [ ] 68-03-PLAN.md — EventBus interface + WS decoupling + appearance_notifier move + app.dart move (ARCH-01, ARCH-04)
 
 ### Phase 69: Bug Fixes & Reliability
 
@@ -1175,8 +1180,8 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 66. Critical Release Blockers | 1/1 | Complete | 2026-06-13 |
-| 67. Security Hardening | 0/TBD | Not started | - |
-| 68. Architecture & Memory | 0/TBD | Not started | - |
+| 67. Security Hardening | 1/1 | Complete | 2026-06-13 |
+| 68. Architecture & Memory | 0/3 | In progress | - |
 | 69. Bug Fixes & Reliability | 0/TBD | Not started | - |
 | 70. Performance | 0/TBD | Not started | - |
 | 71. CI/CD & Environment | 0/TBD | Not started | - |
