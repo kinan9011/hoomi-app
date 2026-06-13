@@ -960,7 +960,9 @@ Plans:
   3. A Dio interceptor catches HTTP 401 globally and calls `authControllerProvider.notifier.logout()` before re-throwing — no screen-level 401 handling is needed (BUG-03)
   4. `grep -r '!' lib/` finds no forced unwraps on `state.detail`, `repaintKey.currentContext`, or `byteData` — all replaced with null-safe alternatives (BUG-04)
   5. `_scheduleUserFetchRetry` uses exponential backoff: 5 s → 10 s → 20 s → 40 s → max 120 s (BUG-05)
-**Plans**: TBD
+**Plans**: 2 plans
+- [ ] 69-01-PLAN.md — Runtime lifecycle bugs: WS connected-state race (BUG-01), IAP subscription leak (BUG-02), auth retry backoff (BUG-05)
+- [ ] 69-02-PLAN.md — Defensive coding: 401 interceptor chain (BUG-03), forced unwrap crashes (BUG-04)
 
 ### Phase 70: Performance
 
