@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../features/settings/data/appearance_notifier.dart';
+import 'appearance_notifier.dart';
 import 'hoomi_colors.dart';
 import 'hoomi_spacing.dart';
 import 'hoomi_typography.dart';

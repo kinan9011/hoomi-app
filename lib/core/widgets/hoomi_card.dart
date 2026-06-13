@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_shadows.dart';
 import '../theme/hoomi_spacing.dart';
-import '../../features/settings/data/appearance_notifier.dart';
+import '../theme/appearance_notifier.dart';
 
 export '../theme/hoomi_spacing.dart' show HoomiCardStyle;
 

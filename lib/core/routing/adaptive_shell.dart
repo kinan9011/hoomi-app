@@ -16,7 +16,6 @@ import '../theme/breakpoints.dart';
 import '../theme/hoomi_colors.dart';
 import '../theme/hoomi_spacing.dart';
 import 'app_router.dart';
-import '../websocket/websocket_provider.dart';
 import '../websocket/websocket_service.dart';
 import 'module_drawer.dart';
 import 'navigation_destinations.dart';
@@ -53,9 +52,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
 
   @override
   Widget build(BuildContext context) {
-    // Keep WS event listener alive while shell is mounted.
-    ref.watch(wsEventListenerProvider);
-
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
