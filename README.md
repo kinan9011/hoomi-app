@@ -1,5 +1,7 @@
 # hoomi_app
 
+[![CI](https://github.com/kinan9011/hoomi_app/actions/workflows/ci.yml/badge.svg)](https://github.com/kinan9011/hoomi_app/actions/workflows/ci.yml)
+
 Hoomi App
 
 ## Getting Started

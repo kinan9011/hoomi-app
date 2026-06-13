@@ -5,7 +5,7 @@ milestone_name: Production Hardening
 status: planning
 stopped_at: context exhaustion at 83% (2026-06-13)
 last_updated: "2026-06-14T00:05:00.000Z"
-last_activity: 2026-06-13 — Phase 69 complete (BUG-01..05); Phase 70 next
+last_activity: 2026-06-14 — Phase 71 complete (TEST-02, PROD-04, PROD-05); Phase 72 next
 progress:
   total_phases: 45
   completed_phases: 34
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 
 ## Current Position
 
-Phase: 70 of 77 (Performance)
+Phase: 72 of 77 (Testing Coverage)
 Plan: —
 Status: Ready to plan
-Last activity: 2026-06-13 — Phase 69 complete (BUG-01..05 WS race, IAP leak, 401 chain, unwraps, backoff); Phase 70 next
+Last activity: 2026-06-14 — Phase 71 complete (ci.yml, release build, run_*.sh flavor scripts, CI badge); Phase 72 next
 
-Progress: [████░░░░░░] 33% (4/12 phases complete)
+Progress: [██████░░░░] 50% (6/12 phases complete)
 
 ## Milestone v6.0 — IN PROGRESS
 
@@ -42,8 +42,8 @@ Progress: [████░░░░░░] 33% (4/12 phases complete)
 | 67 | Security Hardening | SEC-03, SEC-05, SEC-06, SEC-07, SEC-08, SEC-09 | ✅ Complete 2026-06-13 |
 | 68 | Architecture & Memory | ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05 | ✅ Complete 2026-06-13 |
 | 69 | Bug Fixes & Reliability | BUG-01, BUG-02, BUG-03, BUG-04, BUG-05 | ✅ Complete 2026-06-13 |
-| 70 | Performance | PERF-01, PERF-02, PERF-03, PERF-04 | Not started |
-| 71 | CI/CD & Environment | TEST-02, PROD-04, PROD-05 | Not started |
+| 70 | Performance | PERF-01, PERF-02, PERF-03, PERF-04 | ✅ Complete 2026-06-14 |
+| 71 | CI/CD & Environment | TEST-02, PROD-04, PROD-05 | ✅ Complete 2026-06-14 |
 | 72 | Testing Coverage | TEST-01, TEST-03 | Not started |
 | 73 | Input Validation & Security | SEC-10–15, SEC-20 | Not started |
 | 74 | Code Quality & L10n | CQ-01–06 | Not started |
@@ -113,4 +113,4 @@ Resume file: None
 
 ## Next Command
 
-`/gsd:autonomous --from 70 --auto`
+`/gsd:autonomous --from 72 --auto`
