@@ -12,6 +12,6 @@ class ErrorInterceptor extends Interceptor {
       '[ErrorInterceptor] ${err.requestOptions.method} ${err.requestOptions.uri} -> ${err.response?.statusCode}',
     );
     final mappedError = ApiErrorMapper.map(err);
-    handler.reject(err.copyWith(error: mappedError));
+    handler.next(err.copyWith(error: mappedError));
   }
 }
