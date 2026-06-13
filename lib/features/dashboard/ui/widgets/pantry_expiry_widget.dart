@@ -16,14 +16,14 @@ class PantryExpiryWidget extends ConsumerWidget {
 
     final now = DateTime.now();
     final expiring = (state.items
-            .where(
-              (i) =>
-                  i.expiryDate != null &&
-                  i.expiryDate!.difference(now).inDays <= 7,
-            )
+            .where((i) {
+              final expiry = i.expiryDate;
+              return expiry != null && expiry.difference(now).inDays <= 7;
+            })
             .toList()
           ..sort(
-            (a, b) => a.expiryDate!.compareTo(b.expiryDate!),
+            (a, b) => (a.expiryDate ?? DateTime(0))
+                .compareTo(b.expiryDate ?? DateTime(0)),
           ))
         .take(3)
         .toList();
