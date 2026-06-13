@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../settings/data/appearance_notifier.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 
 class StatCard extends ConsumerWidget {
   const StatCard({

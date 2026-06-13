@@ -11,7 +11,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/food_controller.dart';
 import '../data/food_stats_provider.dart';
 import 'widgets/food_expiry_alert_row.dart';

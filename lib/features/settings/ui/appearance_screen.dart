@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import 'widgets/language_selector_tile.dart';
 import 'widgets/theme_selector_tile.dart';
 

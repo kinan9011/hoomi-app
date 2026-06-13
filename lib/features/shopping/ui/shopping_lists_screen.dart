@@ -9,7 +9,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
-import '../../../features/settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../data/shopping_lists_controller.dart';
 import '../models/shopping_models.dart';

@@ -7,7 +7,7 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/hoomi_typography.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../settings/data/appearance_notifier.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/subscription_tracker_models.dart';
 
 /// 2x2 KPI stat card grid for the Subscription Tracker dashboard.

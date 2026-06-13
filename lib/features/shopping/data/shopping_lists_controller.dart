@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../models/shopping_models.dart';
 import 'shopping_repository.dart';
@@ -99,9 +101,19 @@ class ShoppingListsState {
 
 final shoppingListsControllerProvider =
     StateNotifierProvider<ShoppingListsController, ShoppingListsState>((ref) {
-      return ShoppingListsController(
-          repository: ref.read(shoppingRepositoryProvider),)
-        ..load();
+      final controller = ShoppingListsController(
+        repository: ref.read(shoppingRepositoryProvider),
+      )..load();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            shoppingMutated: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────

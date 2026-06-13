@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../data/notifications_repository.dart';
 import '../models/notification_models.dart';
 
@@ -58,9 +60,19 @@ class NotificationsState {
 
 final notificationsControllerProvider =
     StateNotifierProvider<NotificationsController, NotificationsState>((ref) {
-  return NotificationsController(
+  final controller = NotificationsController(
     repository: ref.read(notificationsRepositoryProvider),
   )..load();
+
+  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+    next.whenData((event) {
+      event.mapOrNull(
+        notificationReceived: (_) => controller.fetchUnreadCount(),
+      );
+    });
+  });
+
+  return controller;
 });
 
 class NotificationsController extends StateNotifier<NotificationsState> {

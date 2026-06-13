@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../../items/models/item_models.dart';
 import 'calendar_repository.dart';
 
@@ -58,9 +60,21 @@ class CalendarState {
 // CRITICAL: No ..load() call — CalendarScreen initState triggers load via
 // addPostFrameCallback (same pattern as MaintenanceController).
 final calendarControllerProvider =
-    StateNotifierProvider<CalendarController, CalendarState>(
-  (ref) => CalendarController(repository: ref.read(calendarRepositoryProvider)),
-);
+    StateNotifierProvider<CalendarController, CalendarState>((ref) {
+  final controller = CalendarController(
+    repository: ref.read(calendarRepositoryProvider),
+  );
+
+  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+    next.whenData((event) {
+      event.mapOrNull(
+        maintenanceMutated: (_) => ref.invalidateSelf(),
+      );
+    });
+  });
+
+  return controller;
+});
 
 class CalendarController extends StateNotifier<CalendarState> {
   CalendarController({required CalendarRepository repository})

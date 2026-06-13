@@ -6,7 +6,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/printing_filaments_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_filament_card.dart';

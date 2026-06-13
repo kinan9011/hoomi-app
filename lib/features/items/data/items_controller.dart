@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
 
@@ -120,9 +122,23 @@ class ItemsState {
 
 final itemsControllerProvider =
     StateNotifierProvider<ItemsController, ItemsState>((ref) {
-      return ItemsController(repository: ref.read(itemsRepositoryProvider))
+      final controller = ItemsController(
+        repository: ref.read(itemsRepositoryProvider),
+      )
         ..load()
         .._loadViewMode();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            itemCreated: (_) => ref.invalidateSelf(),
+            itemUpdated: (_) => ref.invalidateSelf(),
+            itemDeleted: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 class ItemsController extends StateNotifier<ItemsState> {

@@ -5,15 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 
-import '../features/payments/data/payment_repository.dart';
-import '../features/payments/data/subscription_status_notifier.dart';
-import '../features/payments/models/subscription_models.dart';
-import 'logging/logs.dart';
-import 'routing/app_router.dart';
-import '../features/settings/data/locale_notifier.dart';
-import '../features/settings/data/appearance_notifier.dart';
-import '../l10n/app_localizations.dart';
-import 'theme/app_theme.dart';
+import 'features/payments/data/payment_repository.dart';
+import 'features/payments/data/subscription_status_notifier.dart';
+import 'features/payments/models/subscription_models.dart';
+import 'core/logging/logs.dart';
+import 'core/routing/app_router.dart';
+import 'features/settings/data/locale_notifier.dart';
+import 'core/theme/appearance_notifier.dart';
+import 'l10n/app_localizations.dart';
+import 'core/theme/app_theme.dart';
 
 class HoomiApp extends ConsumerStatefulWidget {
   const HoomiApp({super.key});

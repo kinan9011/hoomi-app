@@ -5,5 +5,5 @@
 //
 // This file re-exports the symbols previously declared here so that existing
 // imports continue to compile without changes.
-export 'appearance_notifier.dart'
+export '../../../core/theme/appearance_notifier.dart'
     show themeModeNotifierProvider, appPreferencesStoreProvider;

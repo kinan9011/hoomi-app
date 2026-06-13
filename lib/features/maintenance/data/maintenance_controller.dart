@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../../items/models/item_models.dart';
 import 'maintenance_repository.dart';
 
@@ -79,11 +81,21 @@ class MaintenanceState {
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final maintenanceControllerProvider =
-    StateNotifierProvider<MaintenanceController, MaintenanceState>(
-  (ref) => MaintenanceController(
+    StateNotifierProvider<MaintenanceController, MaintenanceState>((ref) {
+  final controller = MaintenanceController(
     repository: ref.read(maintenanceRepositoryProvider),
-  ),
-);
+  );
+
+  ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+    next.whenData((event) {
+      event.mapOrNull(
+        maintenanceMutated: (_) => ref.invalidateSelf(),
+      );
+    });
+  });
+
+  return controller;
+});
 
 class MaintenanceController extends StateNotifier<MaintenanceState> {
   MaintenanceController({required MaintenanceRepository repository})

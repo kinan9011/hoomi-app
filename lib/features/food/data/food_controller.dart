@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/food_models.dart';
 import 'food_detail_controller.dart';
 import 'food_repository.dart';
@@ -86,8 +88,19 @@ class FoodState {
 
 final foodControllerProvider =
     StateNotifierProvider<FoodController, FoodState>((ref) {
-      return FoodController(repository: ref.read(foodRepositoryProvider))
-        ..load();
+      final controller = FoodController(
+        repository: ref.read(foodRepositoryProvider),
+      )..load();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            foodMutated: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────

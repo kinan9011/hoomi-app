@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
-import '../../../settings/data/appearance_notifier.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 import 'stat_card.dart';
 
 /// Renders the 7 subscription-gated stat cards, each with a locked overlay.

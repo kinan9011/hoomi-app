@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../../tags/data/tags_repository.dart';
 import '../../tags/models/tag_models.dart';
 import '../models/location_models.dart';
@@ -127,10 +129,21 @@ class TaxonomyState {
 
 final taxonomyControllerProvider =
     StateNotifierProvider<TaxonomyController, TaxonomyState>((ref) {
-      return TaxonomyController(
+      final controller = TaxonomyController(
         locationsRepository: ref.read(locationsRepositoryProvider),
         tagsRepository: ref.read(tagsRepositoryProvider),
       )..load().._loadShowItems();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            locationMutated: (_) => ref.invalidateSelf(),
+            tagMutated: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 class TaxonomyController extends StateNotifier<TaxonomyState> {

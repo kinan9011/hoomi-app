@@ -6,7 +6,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
-import '../../settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/shopping_analytics_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_frequency_table.dart';

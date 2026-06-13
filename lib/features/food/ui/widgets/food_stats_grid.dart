@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/ui/widgets/stat_card.dart';
-import '../../../settings/data/appearance_notifier.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 import '../../models/food_models.dart';
 
 class FoodStatsGrid extends ConsumerWidget {

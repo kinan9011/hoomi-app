@@ -9,7 +9,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/subscription_tracker_list_controller.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/subscription_card.dart';

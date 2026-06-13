@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../settings/data/appearance_notifier.dart';
+import '../../../../core/theme/appearance_notifier.dart';
 import '../../data/dashboard_controller.dart';
 import 'dashboard_inline_error.dart';
 import 'stat_card.dart';

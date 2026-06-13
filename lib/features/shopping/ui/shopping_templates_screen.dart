@@ -6,7 +6,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
-import '../../../features/settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/shopping_lists_controller.dart';
 import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';

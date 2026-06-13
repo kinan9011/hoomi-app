@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/supplies_models.dart';
 import 'supplies_detail_controller.dart';
 import 'supplies_repository.dart';
@@ -86,8 +88,19 @@ class SuppliesState {
 
 final suppliesControllerProvider =
     StateNotifierProvider<SuppliesController, SuppliesState>((ref) {
-      return SuppliesController(repository: ref.read(suppliesRepositoryProvider))
-        ..load();
+      final controller = SuppliesController(
+        repository: ref.read(suppliesRepositoryProvider),
+      )..load();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            suppliesMutated: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────

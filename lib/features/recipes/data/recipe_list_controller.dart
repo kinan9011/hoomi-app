@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/recipe_models.dart';
 import 'recipes_repository.dart';
 
@@ -54,8 +56,20 @@ class RecipeListState {
 
 final recipeListControllerProvider =
     StateNotifierProvider<RecipeListController, RecipeListState>((ref) {
-      return RecipeListController(repository: ref.read(recipesRepositoryProvider))
-        ..load();
+      final controller = RecipeListController(
+        repository: ref.read(recipesRepositoryProvider),
+      )..load();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            foodMutated: (_) => ref.invalidateSelf(),
+            recipeMutated: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/websocket/websocket_event.dart';
+import '../../../core/websocket/websocket_provider.dart';
 import '../models/dashboard_models.dart';
 import 'dashboard_repository.dart';
 
@@ -121,9 +123,21 @@ class DashboardState {
 
 final dashboardControllerProvider =
     StateNotifierProvider<DashboardController, DashboardState>((ref) {
-      return DashboardController(
+      final controller = DashboardController(
         repository: ref.read(dashboardRepositoryProvider),
       )..load();
+
+      ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
+        next.whenData((event) {
+          event.mapOrNull(
+            itemCreated: (_) => ref.invalidateSelf(),
+            itemUpdated: (_) => ref.invalidateSelf(),
+            itemDeleted: (_) => ref.invalidateSelf(),
+          );
+        });
+      });
+
+      return controller;
     });
 
 class DashboardController extends StateNotifier<DashboardState> {

@@ -12,7 +12,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../../settings/controllers/collection_controller.dart';
-import '../../settings/data/appearance_notifier.dart';
+import '../../../core/theme/appearance_notifier.dart';
 import '../data/dashboard_controller.dart';
 import 'no_collections_screen.dart';
 import 'widgets/dashboard_header.dart';
