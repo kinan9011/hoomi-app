@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_single_quotes
+import 'package:flutter/foundation.dart';
+
 /// Central environment configuration for the Hoomi app.
 /// All app-wide constants live here — never hardcode values in feature code.
 final Map<String, dynamic> environment = {
@@ -7,11 +9,18 @@ final Map<String, dynamic> environment = {
   ///   --dart-define=DEFAULT_BASE_URL=https://api.hoomi.app
   'DEFAULT_BASE_URL': const String.fromEnvironment(
     'DEFAULT_BASE_URL',
-    defaultValue: 'http://192.168.8.221:7745',
+    defaultValue: 'https://api.hoomi.app',
   ),
 
   'REQUEST_TIMEOUT_SECONDS': 30,
   'WS_MAX_BACKOFF_SECONDS': 30,
+
+  // ── Crash reporting / environment ─────────────────────────────────────────
+  /// Sentry DSN. Pass via --dart-define=SENTRY_DSN=https://...
+  /// Empty string = crash reporting disabled (safe for local dev).
+  'SENTRY_DSN': const String.fromEnvironment('SENTRY_DSN', defaultValue: ''),
+  /// Runtime environment tag sent to Sentry. Values: dev, staging, prod.
+  'APP_ENV': const String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
 
   // ── App identity ──────────────────────────────────────────────────────────
   'APP_NAME': 'Hoomi',
@@ -103,3 +112,17 @@ final Map<String, dynamic> environment = {
   // ── SecureStorage keys ────────────────────────────────────────────────────
   'KEY_AUTH_TOKEN': 'auth_token',
 };
+
+/// Throws [StateError] if the app is running in release mode with a non-HTTPS
+/// API URL. Call once from [main] before [runApp].
+void assertHttpsInRelease() {
+  if (kReleaseMode) {
+    final url = environment['DEFAULT_BASE_URL'] as String;
+    if (!url.startsWith('https://')) {
+      throw StateError(
+        'Release build requires HTTPS API URL. '
+        'Got: $url. Pass --dart-define=DEFAULT_BASE_URL=https://...',
+      );
+    }
+  }
+}
