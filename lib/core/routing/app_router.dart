@@ -303,8 +303,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.pantry,
                 redirect: (context, state) {
-                  final container = ProviderScope.containerOf(context, listen: false);
-                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
                   if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
@@ -365,8 +364,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.shopping,
                 redirect: (context, state) {
-                  final container = ProviderScope.containerOf(context, listen: false);
-                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
                   if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
@@ -415,8 +413,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.recipes,
                 redirect: (context, state) {
-                  final container = ProviderScope.containerOf(context, listen: false);
-                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
                   if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
@@ -443,8 +440,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.threeDPrinting,
                 redirect: (context, state) {
-                  final container = ProviderScope.containerOf(context, listen: false);
-                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
                   if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
@@ -470,8 +466,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.subscriptionTracker,
                 redirect: (context, state) {
-                  final container = ProviderScope.containerOf(context, listen: false);
-                  final tier = container.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
                   if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
