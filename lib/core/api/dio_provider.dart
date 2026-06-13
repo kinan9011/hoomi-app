@@ -14,7 +14,7 @@ import '../../features/auth/data/auth_repository.dart';
 
 final activeAuthTokenProvider = StateProvider<String?>((ref) => null);
 
-final dioProvider = Provider<Dio>((ref) {
+final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   final baseUrl = ref.watch(currentBaseUrlProvider);
   final tokenStore = ref.watch(authTokenStoreProvider);
   final timeout = Duration(seconds: environment['REQUEST_TIMEOUT_SECONDS'] as int);

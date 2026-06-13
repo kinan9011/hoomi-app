@@ -6,7 +6,7 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../models/auth_models.dart';
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
+final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(ref.read(dioProvider));
 });
 
