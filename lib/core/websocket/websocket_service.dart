@@ -76,15 +76,14 @@ class WebSocketService {
     final wsUri = httpUri.replace(
       scheme: wsScheme,
       path: '/api/v1/ws/events',
-      queryParameters: {'access_token': token},
     );
 
     printLog('[WebSocket] connecting to $wsUri');
     try {
       if (channelFactory != null) {
-        _channel = channelFactory!(wsUri, null);
+        _channel = channelFactory!(wsUri, [token]);
       } else {
-        _channel = WebSocketChannel.connect(wsUri);
+        _channel = WebSocketChannel.connect(wsUri, protocols: [token]);
       }
 
       connectionState.value = WsConnectionState.connected;
