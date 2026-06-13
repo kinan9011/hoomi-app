@@ -915,7 +915,7 @@ Plans:
   3. `lib/core/env.dart` default API URL is `https://api.hoomi.app`; a release-mode assertion throws if the URL scheme is not `https` (SEC-04)
   4. `main.dart` wraps `runApp` in `runZonedGuarded` with `FlutterError.onError` and `PlatformDispatcher.instance.onError` both forwarding to crash reporter (OPS-01)
   5. `pubspec.yaml` includes `sentry_flutter`; `SentryFlutter.init` wraps `runApp`; Sentry DSN is injected via `--dart-define=SENTRY_DSN` (PROD-01)
-**Plans**: TBD
+**Plans**: [66-PLAN.md](.planning/phases/66-critical-release-blockers/66-PLAN.md) — 4 tasks, planned 2026-06-13
 
 ### Phase 67: Security Hardening
 
