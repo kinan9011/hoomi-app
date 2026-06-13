@@ -51,7 +51,7 @@ class TemplateDetailState {
 // Provider
 // ---------------------------------------------------------------------------
 
-final templateDetailControllerProvider = StateNotifierProvider.family<
+final templateDetailControllerProvider = StateNotifierProvider.autoDispose.family<
   TemplateDetailController,
   TemplateDetailState,
   String

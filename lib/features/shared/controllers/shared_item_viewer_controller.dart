@@ -5,7 +5,7 @@ import '../../../core/logging/logs.dart';
 import '../data/shared_view_repository.dart';
 import '../models/shared_item.dart';
 
-final sharedItemViewerControllerProvider = StateNotifierProvider.family<
+final sharedItemViewerControllerProvider = StateNotifierProvider.autoDispose.family<
     SharedItemViewerController,
     AsyncValue<List<SharedItem>>,
     String>((ref, token) => SharedItemViewerController(ref, token));

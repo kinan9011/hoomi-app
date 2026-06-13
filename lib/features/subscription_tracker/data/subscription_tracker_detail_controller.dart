@@ -64,7 +64,7 @@ class SubscriptionTrackerDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final subscriptionTrackerDetailControllerProvider = StateNotifierProvider.family<
+final subscriptionTrackerDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     SubscriptionTrackerDetailController,
     SubscriptionTrackerDetailState,
     String>((ref, subscriptionId) {

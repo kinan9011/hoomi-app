@@ -158,7 +158,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
 // Provider
 // ---------------------------------------------------------------------------
 
-final tagDetailControllerProvider = StateNotifierProvider.family<
+final tagDetailControllerProvider = StateNotifierProvider.autoDispose.family<
   TagDetailController,
   TagDetailState,
   String

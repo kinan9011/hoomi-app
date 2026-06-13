@@ -54,7 +54,7 @@ class LendingTabState {
 }
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
-final lendingTabControllerProvider = StateNotifierProvider.family<
+final lendingTabControllerProvider = StateNotifierProvider.autoDispose.family<
     LendingTabController, LendingTabState, String>((ref, itemId) {
   return LendingTabController(
     itemId: itemId,

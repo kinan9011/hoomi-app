@@ -76,7 +76,7 @@ class LocationDetailState {
   }
 }
 
-final locationDetailControllerProvider = StateNotifierProvider.family<
+final locationDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     LocationDetailController, LocationDetailState, String>((ref, locationId) {
   return LocationDetailController(
     locationId: locationId,

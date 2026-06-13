@@ -179,8 +179,8 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   }
 }
 
-final floorPlanControllerProvider = StateNotifierProvider.family
-    .autoDispose<FloorPlanController, FloorPlanState, String>(
+final floorPlanControllerProvider = StateNotifierProvider.autoDispose.family<
+    FloorPlanController, FloorPlanState, String>(
   (ref, locationId) => FloorPlanController(
     repository: ref.read(locationsRepositoryProvider),
     locationId: locationId,

@@ -429,7 +429,7 @@ class ItemFormState {
 }
 
 final itemFormControllerProvider =
-    StateNotifierProvider.family<
+    StateNotifierProvider.autoDispose.family<
       ItemFormController,
       ItemFormState,
       ItemFormArgs

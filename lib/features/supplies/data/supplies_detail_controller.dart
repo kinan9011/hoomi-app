@@ -90,7 +90,7 @@ class SuppliesDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final suppliesDetailControllerProvider = StateNotifierProvider.family<
+final suppliesDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     SuppliesDetailController,
     SuppliesDetailState,
     String>((ref, itemId) {

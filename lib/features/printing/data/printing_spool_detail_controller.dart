@@ -59,7 +59,7 @@ class PrintingSpoolDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final printingSpoolDetailControllerProvider = StateNotifierProvider.family<
+final printingSpoolDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     PrintingSpoolDetailController,
     PrintingSpoolDetailState,
     String>((ref, spoolId) {

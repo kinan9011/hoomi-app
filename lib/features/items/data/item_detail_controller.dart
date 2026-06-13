@@ -110,7 +110,7 @@ class ItemDetailState {
   }
 }
 
-final itemDetailControllerProvider = StateNotifierProvider.family
+final itemDetailControllerProvider = StateNotifierProvider.autoDispose.family
     <ItemDetailController, ItemDetailState, String>((ref, itemId) {
       return ItemDetailController(
         itemId: itemId,

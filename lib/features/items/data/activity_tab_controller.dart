@@ -76,7 +76,7 @@ class ActivityTabState {
 /// Provider — does NOT call ..load().
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState (D-05).
 final activityTabControllerProvider =
-    StateNotifierProvider.family<ActivityTabController, ActivityTabState, String>(
+    StateNotifierProvider.autoDispose.family<ActivityTabController, ActivityTabState, String>(
   (ref, itemId) {
     return ActivityTabController(
       itemId: itemId,

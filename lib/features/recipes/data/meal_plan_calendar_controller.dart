@@ -71,7 +71,7 @@ class MealPlanCalendarState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final mealPlanCalendarControllerProvider = StateNotifierProvider.family<
+final mealPlanCalendarControllerProvider = StateNotifierProvider.autoDispose.family<
     MealPlanCalendarController,
     MealPlanCalendarState,
     String>((ref, rangeKey) {

@@ -151,7 +151,7 @@ class RecipeDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final recipeDetailControllerProvider = StateNotifierProvider.family<
+final recipeDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     RecipeDetailController,
     RecipeDetailState,
     String>((ref, recipeId) {

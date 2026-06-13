@@ -91,7 +91,7 @@ class FoodDetailState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final foodDetailControllerProvider = StateNotifierProvider.family<
+final foodDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     FoodDetailController,
     FoodDetailState,
     String>((ref, itemId) {

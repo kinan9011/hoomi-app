@@ -56,7 +56,7 @@ class MaintenanceTabState {
 }
 
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
-final maintenanceTabControllerProvider = StateNotifierProvider.family<
+final maintenanceTabControllerProvider = StateNotifierProvider.autoDispose.family<
     MaintenanceTabController, MaintenanceTabState, String>((ref, itemId) {
   return MaintenanceTabController(
     itemId: itemId,

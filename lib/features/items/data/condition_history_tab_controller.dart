@@ -43,7 +43,7 @@ class ConditionHistoryTabState {
 /// Provider — does NOT call ..load().
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState (D-05).
 final conditionHistoryTabControllerProvider =
-    StateNotifierProvider.family<ConditionHistoryTabController, ConditionHistoryTabState, String>(
+    StateNotifierProvider.autoDispose.family<ConditionHistoryTabController, ConditionHistoryTabState, String>(
   (ref, itemId) {
     return ConditionHistoryTabController(
       itemId: itemId,

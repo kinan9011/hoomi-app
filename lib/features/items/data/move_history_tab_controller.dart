@@ -56,7 +56,7 @@ class MoveHistoryTabState {
 /// Provider — does NOT call ..load().
 /// Lazy load is triggered by the widget via addPostFrameCallback in initState.
 final itemMoveHistoryProvider =
-    StateNotifierProvider.family<ItemMoveHistoryNotifier, MoveHistoryTabState, String>(
+    StateNotifierProvider.autoDispose.family<ItemMoveHistoryNotifier, MoveHistoryTabState, String>(
   (ref, itemId) {
     return ItemMoveHistoryNotifier(
       itemId: itemId,
