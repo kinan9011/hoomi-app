@@ -73,6 +73,7 @@ class AuthController extends StateNotifier<AuthState> {
 
   String? _pendingToken;
   Timer? _userFetchRetryTimer;
+  int _userFetchRetryCount = 0;
 
   Future<void> checkSession() async {
     state = const AuthState(status: AuthStatus.checkingSession);
@@ -244,11 +245,20 @@ class AuthController extends StateNotifier<AuthState> {
 
   void _scheduleUserFetchRetry(String token) {
     _userFetchRetryTimer?.cancel();
-    _userFetchRetryTimer = Timer(const Duration(seconds: 10), () async {
+    if (_userFetchRetryCount >= 5) {
+      printLog('[AuthController] _scheduleUserFetchRetry: max retries reached, giving up');
+      return;
+    }
+    final delaySec = (2 * (1 << _userFetchRetryCount.clamp(0, 5))).clamp(2, 64);
+    _userFetchRetryCount++;
+    _userFetchRetryTimer = Timer(Duration(seconds: delaySec), () async {
       if (!mounted) return;
       try {
         final user = await read(authRepositoryProvider).currentUser();
-        if (mounted) state = state.copyWith(user: user);
+        if (mounted) {
+          _userFetchRetryCount = 0;
+          state = state.copyWith(user: user);
+        }
       } catch (e) {
         // Still offline — leave state as-is.
         printLog('[AuthController] _scheduleUserFetchRetry still offline: $e');
@@ -259,6 +269,7 @@ class AuthController extends StateNotifier<AuthState> {
   @override
   void dispose() {
     _userFetchRetryTimer?.cancel();
+    _userFetchRetryCount = 0;
     super.dispose();
   }
 

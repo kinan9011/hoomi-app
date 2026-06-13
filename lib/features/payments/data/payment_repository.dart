@@ -17,14 +17,16 @@ const kPremiumProductId = 'com.swovo.hoomi.premium';
 const kSelfHostProductId = 'com.swovo.hoomi.selfhost.onetime';
 
 final paymentRepositoryProvider = Provider<PaymentRepository>((ref) {
-  return PaymentRepository(ref.read(dioProvider));
+  final repo = PaymentRepository(ref.read(dioProvider));
+  ref.onDispose(repo.dispose);
+  return repo;
 });
 
 class PaymentRepository {
-  const PaymentRepository(this._dio);
+  PaymentRepository(this._dio);
 
   final Dio _dio;
-  static StreamSubscription<List<PurchaseDetails>>? _iapSub;
+  StreamSubscription<List<PurchaseDetails>>? _iapSub;
 
   void initIAP(SubscriptionStatusNotifier notifier) {
     if (_iapSub != null) {
