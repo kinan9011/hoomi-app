@@ -87,9 +87,13 @@ class WebSocketService {
         _channel = WebSocketChannel.connect(wsUri);
       }
 
-      connectionState.value = WsConnectionState.connected;
-      _reconnectAttempts = 0;
-      printLog('[WebSocket] connected');
+      (_channel as WebSocketChannel).ready.then((_) {
+        if (!_disposed) {
+          connectionState.value = WsConnectionState.connected;
+          _reconnectAttempts = 0;
+          printLog('[WebSocket] connected');
+        }
+      }).catchError((_) {});
 
       _streamSubscription = (_channel.stream as Stream<dynamic>).listen(
         _onData,
