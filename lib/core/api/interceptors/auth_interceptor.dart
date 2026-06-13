@@ -21,7 +21,7 @@ class AuthInterceptor extends QueuedInterceptor {
     final storedToken = inMemoryToken ?? await _tokenStore.readToken();
 
     if (storedToken != null && storedToken.isNotEmpty) {
-      options.headers['Authorization'] = storedToken;
+      options.headers['Authorization'] = 'Bearer $storedToken';
     }
 
     handler.next(options);
