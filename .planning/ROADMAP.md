@@ -118,7 +118,7 @@
 - [x] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler — completed 2026-06-13
 - [x] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header — completed 2026-06-13
 - [x] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern — completed 2026-06-13
-- [ ] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
+- [x] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff — completed 2026-06-13
 - [ ] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant
 - [ ] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline
 - [ ] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests
@@ -1184,7 +1184,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 66. Critical Release Blockers | 1/1 | Complete | 2026-06-13 |
 | 67. Security Hardening | 1/1 | Complete | 2026-06-13 |
 | 68. Architecture & Memory | 3/3 | Complete | 2026-06-13 |
-| 69. Bug Fixes & Reliability | 0/TBD | Not started | - |
+| 69. Bug Fixes & Reliability | 2/2 | Complete | 2026-06-13 |
 | 70. Performance | 0/TBD | Not started | - |
 | 71. CI/CD & Environment | 0/TBD | Not started | - |
 | 72. Testing Coverage | 0/TBD | Not started | - |
