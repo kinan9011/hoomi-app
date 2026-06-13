@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/env.dart';
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -47,7 +48,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
 
   void _onSearchChanged(String v) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 350), () => _load(v));
+    _debounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () => _load(v));
   }
 
   Future<void> _load(String query) async {

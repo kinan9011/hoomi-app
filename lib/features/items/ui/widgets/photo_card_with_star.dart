@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
@@ -27,10 +28,12 @@ class PhotoCardWithStar extends StatelessWidget {
           width: 80,
           height: 80,
           child: attachment.thumbnail != null
-              ? Image.network(
-                  attachment.thumbnail!.path,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stack) => const _PlaceholderPhoto(),
+              ? HoomiNetworkImage(
+                  url: attachment.thumbnail!.path,
+                  width: 80,
+                  height: 80,
+                  thumbWidth: 160,
+                  errorWidget: const _PlaceholderPhoto(),
                 )
               : const _PlaceholderPhoto(),
         ),

@@ -216,7 +216,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   void updateSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 350), () {
+    _searchDebounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
       unawaited(
         _applyQuery(state.query.copyWith(search: value.trim(), page: 1)),
       );

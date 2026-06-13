@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
+import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 
 class RecipeStepRow extends StatelessWidget {
@@ -56,13 +57,11 @@ class RecipeStepRow extends StatelessWidget {
             ClipRRect(
               borderRadius:
                   BorderRadius.circular(HoomiSpacing.radiusMd),
-              child: Image.network(
-                step.imagePath,
+              child: HoomiNetworkImage(
+                url: step.imagePath,
                 width: 48,
                 height: 48,
-                fit: BoxFit.cover,
-                errorBuilder: (ctx, e, s) =>
-                    const SizedBox(width: 48, height: 48),
+                thumbWidth: 96,
               ),
             ),
         ],

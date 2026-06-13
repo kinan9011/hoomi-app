@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../models/item_models.dart';
 
 class ItemDetailHeader extends ConsumerWidget {
@@ -22,32 +23,11 @@ class ItemDetailHeader extends ConsumerWidget {
       height: 220,
       width: double.infinity,
       child: primaryPhoto != null
-          ? Image.network(
-              primaryPhoto.path,
+          ? HoomiNetworkImage(
+              url: primaryPhoto.path,
               fit: BoxFit.cover,
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
-                return Container(
-                  color: colors.surfaceVariant,
-                  child: Center(
-                    child: Icon(
-                      Icons.image_outlined,
-                      color: colors.onSurfaceVariant,
-                      size: 48,
-                    ),
-                  ),
-                );
-              },
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: colors.surfaceVariant,
-                child: Center(
-                  child: Icon(
-                    Icons.image_outlined,
-                    color: colors.onSurfaceVariant,
-                    size: 48,
-                  ),
-                ),
-              ),
+              thumbWidth: 800,
+              thumbQuality: 90,
             )
           : Container(
               color: colors.surfaceVariant,

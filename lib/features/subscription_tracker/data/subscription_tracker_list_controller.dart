@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../models/subscription_tracker_models.dart';
 import 'subscription_tracker_repository.dart';
@@ -173,7 +174,7 @@ class SubscriptionTrackerListController
 
   void setSearchQuery(String query) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+    _searchDebounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
       if (!mounted) return;
       state = state.copyWith(searchQuery: query);
       _applyLocalFilters();

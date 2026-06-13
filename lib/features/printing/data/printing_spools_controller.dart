@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 import 'printing_repository.dart';
@@ -135,7 +136,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
 
   void setSearchQuery(String query) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+    _searchDebounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
       if (!mounted) return;
       state = state.copyWith(searchQuery: query);
       _applyFilters();

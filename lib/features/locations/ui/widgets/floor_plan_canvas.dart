@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../models/location_models.dart';
 
 class FloorPlanCanvas extends StatelessWidget {
@@ -62,7 +63,12 @@ class FloorPlanCanvas extends StatelessWidget {
         },
         child: Stack(
           children: [
-            Image.network(floorPlan.imageUrl, fit: BoxFit.contain),
+            HoomiNetworkImage(
+              url: floorPlan.imageUrl,
+              fit: BoxFit.contain,
+              thumbWidth: 1200,
+              thumbQuality: 85,
+            ),
             if (imageSize != null)
               for (final marker in floorPlan.markers)
                 Positioned(

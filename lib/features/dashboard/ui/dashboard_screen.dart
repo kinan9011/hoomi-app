@@ -114,76 +114,84 @@ class DashboardScreen extends ConsumerWidget {
                       horizontalPadding,
                       HoomiSpacing.xl,
                     ),
-                    sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                        if (state.isRefreshing) ...[
-                          const LinearProgressIndicator(),
+                    sliver: Builder(
+                      builder: (context) {
+                        final sections = <Widget>[
+                          if (state.isRefreshing) ...[
+                            const LinearProgressIndicator(),
+                            const SizedBox(height: HoomiSpacing.md),
+                          ],
+                          DashboardHeader(firstName: firstName),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          HomePulseCard(
+                            stats: state.stats.data,
+                            maintenanceCount:
+                                state.maintenanceAlerts.data?.length ?? 0,
+                            currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          const SectionHeader(label: 'Inventory Snapshot'),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          DashboardStatsGrid(
+                            statsSection: state.stats,
+                            maintenanceCount:
+                                state.maintenanceAlerts.data?.length ?? 0,
+                            onRetry: controller.reloadStats,
+                            currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
+                          ),
+                          SizedBox(height: density.gap),
+                          const GatedStatsSection(),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          RecentItemsSection(
+                            section: state.recentItems,
+                            onRetry: controller.reloadRecentItems,
+                            onOpenItem: (itemId) =>
+                                context.go(AppRoutes.itemDetail(itemId)),
+                            onSeeAll: () => context.go(AppRoutes.items),
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          const SectionHeader(label: 'Pantry Snapshot'),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          const SubscriptionGuard(
+                            requiredTier: SubscriptionTier.premium,
+                            featureName: 'Pantry',
+                            child: PantryExpiryWidget(),
+                          ),
                           const SizedBox(height: HoomiSpacing.md),
-                        ],
-                        DashboardHeader(firstName: firstName),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        HomePulseCard(
-                          stats: state.stats.data,
-                          maintenanceCount:
-                              state.maintenanceAlerts.data?.length ?? 0,
-                          currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
-                        ),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        const SectionHeader(label: 'Inventory Snapshot'),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        DashboardStatsGrid(
-                          statsSection: state.stats,
-                          maintenanceCount:
-                              state.maintenanceAlerts.data?.length ?? 0,
-                          onRetry: controller.reloadStats,
-                          currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
-                        ),
-                        SizedBox(height: density.gap),
-                        const GatedStatsSection(),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        RecentItemsSection(
-                          section: state.recentItems,
-                          onRetry: controller.reloadRecentItems,
-                          onOpenItem: (itemId) =>
-                              context.go(AppRoutes.itemDetail(itemId)),
-                          onSeeAll: () => context.go(AppRoutes.items),
-                        ),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        const SectionHeader(label: 'Pantry Snapshot'),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        const SubscriptionGuard(
-                          requiredTier: SubscriptionTier.premium,
-                          featureName: 'Pantry',
-                          child: PantryExpiryWidget(),
-                        ),
-                        const SizedBox(height: HoomiSpacing.md),
-                        const SubscriptionGuard(
-                          requiredTier: SubscriptionTier.premium,
-                          featureName: 'Pantry',
-                          child: ActiveShoppingListWidget(),
-                        ),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        const SectionHeader(label: '3D Printing'),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        const SubscriptionGuard(
-                          requiredTier: SubscriptionTier.premium,
-                          featureName: 'Printing',
-                          child: PrintingSpoolsWidget(),
-                        ),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        SectionHeader(label: l10n.subTrackerModule),
-                        const SizedBox(height: HoomiSpacing.sm),
-                        const SubscriptionGuard(
-                          requiredTier: SubscriptionTier.premium,
-                          featureName: 'Subscriptions',
-                          child: SubscriptionTrackerWidget(),
-                        ),
-                        const SizedBox(height: HoomiSpacing.lg),
-                        MaintenanceAlertsSection(
-                          section: state.maintenanceAlerts,
-                          onRetry: controller.reloadMaintenanceAlerts,
-                        ),
-                      ]),
+                          const SubscriptionGuard(
+                            requiredTier: SubscriptionTier.premium,
+                            featureName: 'Pantry',
+                            child: ActiveShoppingListWidget(),
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          const SectionHeader(label: '3D Printing'),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          const SubscriptionGuard(
+                            requiredTier: SubscriptionTier.premium,
+                            featureName: 'Printing',
+                            child: PrintingSpoolsWidget(),
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          SectionHeader(label: l10n.subTrackerModule),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          const SubscriptionGuard(
+                            requiredTier: SubscriptionTier.premium,
+                            featureName: 'Subscriptions',
+                            child: SubscriptionTrackerWidget(),
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          MaintenanceAlertsSection(
+                            section: state.maintenanceAlerts,
+                            onRetry: controller.reloadMaintenanceAlerts,
+                          ),
+                        ];
+                        return SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) => sections[index],
+                            childCount: sections.length,
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],

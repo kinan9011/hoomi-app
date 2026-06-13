@@ -6,6 +6,7 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
+import '../../../core/widgets/hoomi_network_image.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
@@ -191,7 +192,11 @@ class RecipeDetailScreen extends ConsumerWidget {
           child: recipe.coverUrl != null
               ? AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: Image.network(recipe.coverUrl!, fit: BoxFit.cover),
+                  child: HoomiNetworkImage(
+                    url: recipe.coverUrl!,
+                    thumbWidth: 800,
+                    thumbQuality: 90,
+                  ),
                 )
               : AspectRatio(
                   aspectRatio: 16 / 9,

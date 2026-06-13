@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../models/recipe_models.dart';
 
 class RecipeScrapePreview extends StatelessWidget {
@@ -55,12 +56,11 @@ class RecipeScrapePreview extends StatelessWidget {
             if (scrapeResult.imageUrl.isNotEmpty)
               ClipRRect(
                 borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                child: Image.network(
-                  scrapeResult.imageUrl,
+                child: HoomiNetworkImage(
+                  url: scrapeResult.imageUrl,
                   width: 80,
                   height: 80,
-                  fit: BoxFit.cover,
-                  errorBuilder: _imageFallback,
+                  thumbWidth: 160,
                 ),
               )
             else

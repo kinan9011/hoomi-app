@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
@@ -129,10 +130,12 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
                   height: 48,
                   child: widget.attachment.isPhoto &&
                           widget.attachment.thumbnail?.path != null
-                      ? Image.network(
-                          widget.attachment.thumbnail!.path,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context2, e, s) => Icon(
+                      ? HoomiNetworkImage(
+                          url: widget.attachment.thumbnail!.path,
+                          width: 48,
+                          height: 48,
+                          thumbWidth: 96,
+                          errorWidget: Icon(
                             Icons.insert_drive_file_outlined,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

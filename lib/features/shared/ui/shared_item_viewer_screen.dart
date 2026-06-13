@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/hoomi_network_image.dart';
 import '../controllers/shared_item_viewer_controller.dart';
 import '../models/shared_item.dart';
 
@@ -151,13 +152,12 @@ class _SharedItemCard extends StatelessWidget {
             ? ClipRRect(
                 borderRadius:
                     BorderRadius.circular(HoomiSpacing.radiusMd),
-                child: Image.network(
-                  item.primaryPhotoUrl!,
+                child: HoomiNetworkImage(
+                  url: item.primaryPhotoUrl!,
                   width: 48,
                   height: 48,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      _placeholder(colors),
+                  thumbWidth: 96,
+                  errorWidget: _placeholder(colors),
                 ),
               )
             : _placeholder(colors),

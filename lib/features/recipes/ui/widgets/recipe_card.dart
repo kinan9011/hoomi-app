@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart' show HoomiColors;
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/hoomi_card.dart';
+import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 import 'package:hoomi_app/features/recipes/ui/widgets/recipe_readiness_badge.dart';
 
@@ -40,11 +41,10 @@ class RecipeCard extends StatelessWidget {
                       topRight: Radius.circular(HoomiSpacing.radiusMd),
                     ),
                     child: recipe.coverUrl != null
-                        ? Image.network(
-                            recipe.coverUrl!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (ctx, e, s) =>
-                                _imageFallback(ctx),
+                        ? HoomiNetworkImage(
+                            url: recipe.coverUrl!,
+                            thumbWidth: 600,
+                            thumbQuality: 85,
                           )
                         : _imageFallback(context),
                   ),
