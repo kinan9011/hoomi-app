@@ -71,6 +71,13 @@ class AuthRepository {
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
+  Future<TokenResponse> refreshToken() async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/api-token/refresh'),
+    );
+    return TokenResponse.fromJson(response.data ?? const {});
+  }
+
   Future<void> logout() async {
     await _guard(() => _dio.post<void>('/api/v1/users/logout'));
   }

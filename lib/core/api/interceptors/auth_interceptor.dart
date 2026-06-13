@@ -4,13 +4,22 @@ import '../auth_token_store.dart';
 
 class AuthInterceptor extends QueuedInterceptor {
   AuthInterceptor({
+    required Dio dio,
     required AuthTokenStore tokenStore,
     required Future<String?> Function() readActiveToken,
-  }) : _tokenStore = tokenStore,
-       _readActiveToken = readActiveToken;
+    required Future<String?> Function() refreshToken,
+    required Future<void> Function() onLogout,
+  })  : _dio = dio,
+        _tokenStore = tokenStore,
+        _readActiveToken = readActiveToken,
+        _refreshToken = refreshToken,
+        _onLogout = onLogout;
 
+  final Dio _dio;
   final AuthTokenStore _tokenStore;
   final Future<String?> Function() _readActiveToken;
+  final Future<String?> Function() _refreshToken;
+  final Future<void> Function() _onLogout;
 
   @override
   Future<void> onRequest(
@@ -25,5 +34,38 @@ class AuthInterceptor extends QueuedInterceptor {
     }
 
     handler.next(options);
+  }
+
+  @override
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    if (err.response?.statusCode != 401) {
+      handler.next(err);
+      return;
+    }
+
+    try {
+      final newToken = await _refreshToken();
+      if (newToken == null || newToken.isEmpty) {
+        await _onLogout();
+        handler.next(err);
+        return;
+      }
+
+      // Retry original request with the refreshed token
+      final retryOptions = err.requestOptions.copyWith(
+        headers: {
+          ...err.requestOptions.headers,
+          'Authorization': 'Bearer $newToken',
+        },
+      );
+      final response = await _dio.fetch<dynamic>(retryOptions);
+      handler.resolve(response);
+    } catch (_) {
+      await _onLogout();
+      handler.next(err);
+    }
   }
 }

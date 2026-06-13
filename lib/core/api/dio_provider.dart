@@ -9,6 +9,8 @@ import 'interceptors/group_header_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
 import '../../features/settings/controllers/active_group_notifier.dart';
 import 'server_config_provider.dart';
+import '../../features/auth/auth_controller.dart';
+import '../../features/auth/data/auth_repository.dart';
 
 final activeAuthTokenProvider = StateProvider<String?>((ref) => null);
 
@@ -32,8 +34,28 @@ final dioProvider = Provider<Dio>((ref) {
 
   dio.interceptors.add(
     AuthInterceptor(
+      dio: dio,
       tokenStore: tokenStore,
       readActiveToken: () async => ref.read(activeAuthTokenProvider),
+      refreshToken: () async {
+        try {
+          final response = await ref.read(authRepositoryProvider).refreshToken();
+          final newToken = response.token;
+          ref.read(activeAuthTokenProvider.notifier).state = newToken;
+          await tokenStore.writeToken(newToken);
+          return newToken;
+        } catch (_) {
+          return null;
+        }
+      },
+      onLogout: () async {
+        try {
+          await ref.read(authControllerProvider.notifier).logout();
+        } catch (_) {
+          ref.read(activeAuthTokenProvider.notifier).state = null;
+          await tokenStore.clearToken();
+        }
+      },
     ),
   );
   dio.interceptors.add(
