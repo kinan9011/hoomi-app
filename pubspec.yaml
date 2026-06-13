@@ -53,6 +53,7 @@ dependencies:
   cached_network_image: ^3.4.1
   connectivity_plus: ^6.1.4
   web_socket_channel: ^3.0.3
+  sentry_flutter: ^8.13.2
 
 dev_dependencies:
   flutter_test:
