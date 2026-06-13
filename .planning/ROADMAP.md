@@ -955,11 +955,11 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** BUG-01, BUG-02, BUG-03, BUG-04, BUG-05
 **Success Criteria** (what must be TRUE):
-  1. `websocket_service.dart` sets `connectionState` to `connected` only inside the first successful `onData` callback — not before the stream opens (BUG-01)
+  1. `websocket_service.dart` sets `connectionState` to `connected` only after `_channel.ready` resolves (WS handshake complete), not before — `_channel.ready.then((_) { if (!_disposed) connectionState.value = WsConnectionState.connected; })` (BUG-01)
   2. `PaymentRepository` has no `static` subscription field; IAP subscription is an instance field cleaned up in `ref.onDispose` (BUG-02)
   3. A Dio interceptor catches HTTP 401 globally and calls `authControllerProvider.notifier.logout()` before re-throwing — no screen-level 401 handling is needed (BUG-03)
   4. `grep -r '!' lib/` finds no forced unwraps on `state.detail`, `repaintKey.currentContext`, or `byteData` — all replaced with null-safe alternatives (BUG-04)
-  5. `_scheduleUserFetchRetry` uses exponential backoff: 5 s → 10 s → 20 s → 40 s → max 120 s (BUG-05)
+  5. `_scheduleUserFetchRetry` uses exponential backoff: 2 s → 4 s → 8 s → 16 s → 32 s → max 64 s (5 retries max, reset on success) (BUG-05)
 **Plans**: 2 plans
 - [ ] 69-01-PLAN.md — Runtime lifecycle bugs: WS connected-state race (BUG-01), IAP subscription leak (BUG-02), auth retry backoff (BUG-05)
 - [ ] 69-02-PLAN.md — Defensive coding: 401 interceptor chain (BUG-03), forced unwrap crashes (BUG-04)
