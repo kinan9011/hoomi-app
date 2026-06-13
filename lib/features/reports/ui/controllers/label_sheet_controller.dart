@@ -125,11 +125,15 @@ class LabelSheetController extends StateNotifier<LabelSheetState> {
     state = state.copyWith(isLoading: true, error: null);
     try {
       final boundary =
-          repaintKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+          context.findRenderObject() as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 3.0);
       final byteData =
           await image.toByteData(format: ui.ImageByteFormat.png);
-      final pngBytes = byteData!.buffer.asUint8List();
+      if (byteData == null) {
+        state = state.copyWith(isLoading: false, error: 'Failed to generate image');
+        return;
+      }
+      final pngBytes = byteData.buffer.asUint8List();
       await _shareBytes(pngBytes, 'label_sheet.png');
     } catch (error) {
       printError(error, null, '[LabelSheetController] generate failed');

@@ -247,14 +247,15 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
   Future<void> setPrimaryPhoto(String attachmentId) async {
     if (state.detail == null) return;
+    final detail = state.detail!;
 
-    final previousAttachments = state.detail!.attachments;
+    final previousAttachments = detail.attachments;
     final optimisticList = previousAttachments
         .map((a) => a.copyWith(primary: a.id == attachmentId))
         .toList(growable: false);
 
     state = state.copyWith(
-      detail: state.detail!.copyWith(attachments: optimisticList),
+      detail: detail.copyWith(attachments: optimisticList),
       primaryPhotoStatus: ItemPrimaryPhotoStatus.submitting,
     );
 
@@ -274,7 +275,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     } catch (error) {
       printError(error, null, '[ItemDetailController] setPrimaryPhoto failed');
       state = state.copyWith(
-        detail: state.detail!.copyWith(attachments: previousAttachments),
+        detail: detail.copyWith(attachments: previousAttachments),
         primaryPhotoStatus: ItemPrimaryPhotoStatus.failure,
         primaryPhotoError: error,
       );
@@ -285,14 +286,15 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
   Future<void> patchQuantity(int delta) async {
     if (state.detail == null) return;
-    final current = state.detail!.quantity;
+    final detail = state.detail!;
+    final current = detail.quantity;
     final newQty = (current + delta).clamp(1, 9999);
-    state = state.copyWith(detail: state.detail!.copyWith(quantity: newQty));
+    state = state.copyWith(detail: detail.copyWith(quantity: newQty));
     try {
       await _repository.patchItem(state.itemId, ItemPatchRequest(quantity: newQty));
     } catch (e) {
       printLog('[ItemDetailController] patchQuantity: $e');
-      state = state.copyWith(detail: state.detail!.copyWith(quantity: current));
+      state = state.copyWith(detail: detail.copyWith(quantity: current));
     }
   }
 
