@@ -115,7 +115,7 @@
 
 **Milestone Goal:** Remediate all audit findings to bring the app from development-phase quality to production-ready. Every phase delivers verifiable security, reliability, or operational improvements.
 
-- [ ] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler
+- [x] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler — completed 2026-06-13
 - [ ] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header
 - [ ] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern
 - [ ] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
@@ -929,7 +929,7 @@ Plans:
   4. `android/app/src/main/res/xml/network_security_config.xml` exists with cleartext blocked; `AndroidManifest.xml` references it via `android:networkSecurityConfig` (SEC-07)
   5. `android/app/build.gradle.kts` release block has `isMinifyEnabled = true` and `isShrinkResources = true` with a ProGuard rules file present (SEC-08)
   6. `lib/core/api/interceptors/auth_interceptor.dart` sends `Authorization: Bearer $token` (RFC 6750) — no bare token without `Bearer ` prefix (SEC-09)
-**Plans**: TBD
+**Plans**: [67-PLAN.md](.planning/phases/67-security-hardening/67-PLAN.md) — 6 tasks, planned 2026-06-13
 
 ### Phase 68: Architecture & Memory
 
@@ -1174,7 +1174,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 66. Critical Release Blockers | 0/TBD | Not started | - |
+| 66. Critical Release Blockers | 1/1 | Complete | 2026-06-13 |
 | 67. Security Hardening | 0/TBD | Not started | - |
 | 68. Architecture & Memory | 0/TBD | Not started | - |
 | 69. Bug Fixes & Reliability | 0/TBD | Not started | - |

@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v6.0
 milestone_name: Production Hardening
-status: ready_to_plan
-last_updated: "2026-06-13T22:00:00.000Z"
-last_activity: 2026-06-13 -- v6.0 roadmap created (Phases 66-77)
+status: in_progress
+last_updated: "2026-06-13T22:20:00.000Z"
+last_activity: 2026-06-13 -- Phase 66 complete (SEC-01, SEC-02, SEC-04, OPS-01, PROD-01)
 progress:
   total_phases: 12
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 1
+  total_plans: 1
+  completed_plans: 1
+  percent: 8
 ---
 
 # Project State: Hoomi Flutter App
@@ -20,16 +20,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-13)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v6.0 Production Hardening — Phase 66 ready to plan
+**Current focus:** v6.0 Production Hardening — Phase 67 next (Security Hardening)
 
 ## Current Position
 
-Phase: 66 of 77 (Critical Release Blockers)
-Plan: 66-PLAN.md (4 tasks — SEC-01, SEC-02, SEC-04, OPS-01, PROD-01)
-Status: Ready to execute
-Last activity: 2026-06-13 — Phase 66 planned, executing now
+Phase: 67 of 77 (Security Hardening)
+Plan: —
+Status: Ready to plan
+Last activity: 2026-06-13 — Phase 66 complete; Phase 67 next
 
-Progress: [░░░░░░░░░░] 0% (0/12 phases complete)
+Progress: [█░░░░░░░░░] 8% (1/12 phases complete)
 
 ## Milestone v6.0 — IN PROGRESS
 
@@ -37,7 +37,7 @@ Progress: [░░░░░░░░░░] 0% (0/12 phases complete)
 
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
-| 66 | Critical Release Blockers | SEC-01, SEC-02, SEC-04, OPS-01, PROD-01 | Not started |
+| 66 | Critical Release Blockers | SEC-01, SEC-02, SEC-04, OPS-01, PROD-01 | ✅ Complete 2026-06-13 |
 | 67 | Security Hardening | SEC-03, SEC-05, SEC-06, SEC-07, SEC-08, SEC-09 | Not started |
 | 68 | Architecture & Memory | ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05 | Not started |
 | 69 | Bug Fixes & Reliability | BUG-01, BUG-02, BUG-03, BUG-04, BUG-05 | Not started |
@@ -50,7 +50,7 @@ Progress: [░░░░░░░░░░] 0% (0/12 phases complete)
 | 76 | Accessibility | A11Y-01–04 | Not started |
 | 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | Not started |
 
-**Dependency order:** Phase 66 first (global error handler). Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
+**Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
 
 ## Milestone v5.0 — COMPLETE
 
@@ -81,9 +81,10 @@ Progress: [░░░░░░░░░░] 0% (0/12 phases complete)
 
 ### Decisions
 
-- Phase 66 must run before all other v6.0 phases — provides `runZonedGuarded` + crash reporter infrastructure
+- Phase 66 must run before all other v6.0 phases — provides `runZonedGuarded` + crash reporter infrastructure ✅ DONE
 - SEC-18 (SQLite encryption) is documentation-only — Drift not yet active; implement when local DB is enabled
 - Phase 71 (CI/CD) must complete before Phase 72 (Testing) so tests run in CI pipeline
+- Phase 66 human verification deferred: WS server sub-protocol auth, APK cert fingerprint, Sentry end-to-end (requires production infrastructure)
 
 ### Pending Todos
 
@@ -91,7 +92,7 @@ None.
 
 ### Blockers/Concerns
 
-None at roadmap stage.
+None.
 
 ## Deferred Items
 
@@ -101,13 +102,14 @@ None at roadmap stage.
 | verification | Phase 34: 34-VERIFICATION.md | human_needed | v2.0 close |
 | verification | Phase 38: 38-VERIFICATION.md | human_needed | v2.0 close |
 | uat | Phase 43: 43-HUMAN-UAT.md | partial — 9 pending device test scenarios | v3.0 close |
+| verification | Phase 66: WS sub-protocol server check, APK cert fingerprint, Sentry DSN test | human_needed | v6.0 phase 66 |
 
 ## Session Continuity
 
-Last session: 2026-06-13 22:00
-Stopped at: v6.0 roadmap written — ROADMAP.md and STATE.md created
+Last session: 2026-06-13 22:20
+Stopped at: Phase 66 complete — Phase 67 Security Hardening next
 Resume file: None
 
 ## Next Command
 
-`/gsd:plan-phase 66`
+`/gsd:plan-phase 67`
