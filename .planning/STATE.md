@@ -1,32 +1,38 @@
 ---
 gsd_state_version: 1.0
-milestone: v5.0
-milestone_name: Extended Modules
-status: complete
-last_updated: "2026-05-22T13:30:00.000Z"
-last_activity: 2026-05-22 -- Phase 65 complete — v5.0 milestone complete
+milestone: v6.0
+milestone_name: Production Hardening
+status: planning
+last_updated: "2026-06-13T21:47:00.000Z"
+last_activity: 2026-06-13 -- Milestone v6.0 started
 progress:
-  total_phases: 33
-  completed_phases: 33
-  total_plans: 155
-  completed_plans: 155
-  percent: 100
+  total_phases: 12
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-05-22)
+See: .planning/PROJECT.md (updated 2026-06-13)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v5.0 Extended Modules — COMPLETE
+**Current focus:** v6.0 Production Hardening — defining requirements
 
 ## Current Position
 
-Phase: 65 (Subscription Tracker UI Screens) — COMPLETE
-Status: All phases complete — v5.0 milestone complete
-Last activity: 2026-05-22 -- Phase 65 complete — v5.0 milestone complete
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-06-13 — Milestone v6.0 started
+
+## Milestone v5.0 — COMPLETE
+
+- **Shipped:** 2026-05-22
+- **Phases:** 4 (Phases 62–65, all complete)
 
 ## Milestone v2.0 — COMPLETE
 

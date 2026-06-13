@@ -17,12 +17,26 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar  
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 24+ product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search, shared-links, templates, subscriptions, food, supplies, shopping, recipes, onboarding)
 
-## Next Milestone: v5.0 Extended Modules
+## Current Milestone: v6.0 Production Hardening
 
-**Goal:** Implement the 3D Printing and Subscription Tracker modules — filament/spool management with analytics, and household recurring expense tracking with lifecycle management (pause/resume/cancel) — backed by ~35 REST endpoints across 2 domains.
+**Goal:** Remediate all 56 audit findings to bring the app from development-phase quality (4.5/10) to production-ready.
 
-**Phases:** 62–65 (4 phases)  
-**Requirements:** 14 (PRNT-01–07, SUBT-01–07)
+**Target features:**
+- Critical release blockers: WebSocket token security, release signing, HTTPS enforcement, global error handling, crash reporting
+- Security hardening: token refresh, encrypted storage, network security config, R8 obfuscation, Bearer header
+- Architecture & memory: event bus interface, 18× autoDispose, Dio URL-watch, RouterNotifier
+- Bug fixes: WebSocket race, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
+- Performance: cached images, lazy dashboard, image resize, search debounce constant
+- CI/CD: GitHub Actions, dev/staging/prod flavors, release pipeline
+- Testing: 7 untested features, integration & E2E tests
+- Input validation & medium security: cert pinning, backup disable, password/email validation, upload validation
+- Code quality & L10n: 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env
+- Production features: analytics, push notifications, force-update, offline detection, CancelToken
+- Accessibility: Semantics pass, text scaling, chart labels, scanner fallback
+- Long-term polish: session timeout, biometric lock, SQLite encryption, login rate limit, background tasks
+
+**Phases:** 66–77 (12 phases)  
+**Requirements:** 60 (SEC-01–20, ARCH-01–05, PERF-01–04, BUG-01–05, CQ-01–06, TEST-01–03, A11Y-01–04, PROD-01–09, OPS-01–04)
 
 ## Requirements
 
@@ -49,7 +63,7 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ### Active
 
-- [ ] Complete Web Frontend Parity: systematically audit and implement all missing/incorrect features vs Nuxt web frontend — v3.0
+- [ ] Remediate all 56 audit findings to achieve production readiness — v6.0
 
 ### Out of Scope
 
@@ -108,4 +122,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-05-20 after v3.0 milestone start*
+*Last updated: 2026-06-13 after v6.0 milestone start*
