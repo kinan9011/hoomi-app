@@ -9,7 +9,8 @@
 - [x] **v2.0 UI Redesign** — Phases 33-40 (shipped 2026-05-20)
 - [x] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (shipped 2026-05-21) — [archive](.planning/milestones/v3.0-ROADMAP.md)
 - [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
-- [ ] **v5.0 Extended Modules** — Phases 62-65 (planned)
+- [x] **v5.0 Extended Modules** — Phases 62-65 (shipped 2026-05-22)
+- [ ] **v6.0 Production Hardening** — Phases 66-77 (in progress)
 
 ## Phases
 
@@ -105,10 +106,27 @@
 
 ### v5.0 Extended Modules (Phases 62-65)
 
-- [ ] **Phase 62: 3D Printing Models & Data** — API paths, Freezed models (Filament/Spool/PrintJob + analytics DTOs), repository (22 endpoints), 5 controllers, route wiring
-- [ ] **Phase 63: 3D Printing UI Screens** — Dashboard (5 KPI cards + 3 charts), spool create/detail, materials library, 12 widgets, dashboard integration
+- [x] **Phase 62: 3D Printing Models & Data** — API paths, Freezed models (Filament/Spool/PrintJob + analytics DTOs), repository (22 endpoints), 5 controllers, route wiring
+- [x] **Phase 63: 3D Printing UI Screens** — Dashboard (5 KPI cards + 3 charts), spool create/detail, materials library, 12 widgets, dashboard integration
 - [x] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring — completed 2026-05-22
 - [x] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration (completed 2026-05-22)
+
+### v6.0 Production Hardening (Phases 66-77)
+
+**Milestone Goal:** Remediate all audit findings to bring the app from development-phase quality to production-ready. Every phase delivers verifiable security, reliability, or operational improvements.
+
+- [ ] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler
+- [ ] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header
+- [ ] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern
+- [ ] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
+- [ ] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant
+- [ ] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline
+- [ ] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests
+- [ ] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check
+- [ ] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging
+- [ ] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs
+- [ ] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback
+- [ ] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
 
 ---
 
@@ -886,6 +904,167 @@ Plans:
 
 ---
 
+### Phase 66: Critical Release Blockers
+
+**Goal:** The app is safe to submit to production stores — auth tokens are never logged, the release build is signed with a production keystore, all API traffic uses HTTPS, and every unhandled error reaches a crash reporter.
+**Depends on:** Nothing (must run first — provides global error infrastructure all subsequent phases depend on)
+**Requirements:** SEC-01, SEC-02, SEC-04, OPS-01, PROD-01
+**Success Criteria** (what must be TRUE):
+  1. WebSocket connection URI logged during debug shows no `token=` query parameter (SEC-01)
+  2. Release APK/AAB is signed with the production keystore — `apksigner verify --print-certs` shows the production certificate fingerprint, not the debug one (SEC-02)
+  3. `lib/core/env.dart` default API URL is `https://api.hoomi.app`; a release-mode assertion throws if the URL scheme is not `https` (SEC-04)
+  4. `main.dart` wraps `runApp` in `runZonedGuarded` with `FlutterError.onError` and `PlatformDispatcher.instance.onError` both forwarding to crash reporter (OPS-01)
+  5. `pubspec.yaml` includes `sentry_flutter`; `SentryFlutter.init` wraps `runApp`; Sentry DSN is injected via `--dart-define=SENTRY_DSN` (PROD-01)
+**Plans**: TBD
+
+### Phase 67: Security Hardening
+
+**Goal:** The app's network layer and data storage are hardened against token interception and unauthorized data access — token refresh works silently, stored credentials are encrypted, cleartext traffic is blocked at the OS level, and the release binary is obfuscated.
+**Depends on:** Phase 66 (builds on OPS-01 global error handler)
+**Requirements:** SEC-03, SEC-05, SEC-06, SEC-07, SEC-08, SEC-09
+**Success Criteria** (what must be TRUE):
+  1. A 401 response from any API endpoint silently refreshes the token and retries the original request; only if refresh itself fails does the app log out (SEC-03)
+  2. No WebSocket URI containing query parameters appears in any log output — the logged URI shows path only (SEC-05)
+  3. `flutter_secure_storage` is initialized with `AndroidOptions(encryptedSharedPreferences: true)` and `IOSOptions(accessibility: first_unlock)` — verified by reading the `AndroidManifest.xml` for encrypted-shared-prefs flag (SEC-06)
+  4. `android/app/src/main/res/xml/network_security_config.xml` exists with cleartext blocked; `AndroidManifest.xml` references it via `android:networkSecurityConfig` (SEC-07)
+  5. `android/app/build.gradle.kts` release block has `isMinifyEnabled = true` and `isShrinkResources = true` with a ProGuard rules file present (SEC-08)
+  6. `lib/core/api/interceptors/auth_interceptor.dart` sends `Authorization: Bearer $token` (RFC 6750) — no bare token without `Bearer ` prefix (SEC-09)
+**Plans**: TBD
+
+### Phase 68: Architecture & Memory
+
+**Goal:** The core architecture eliminates illegal cross-layer dependencies and provider memory leaks — feature controllers no longer import core internals, detail-screen providers dispose on navigation, and the router uses a proper notifier pattern.
+**Depends on:** Phase 66
+**Requirements:** ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05
+**Success Criteria** (what must be TRUE):
+  1. `lib/core/events/` directory exists with an abstract `EventBus` interface; `websocket_provider.dart` emits typed events through it; no `core/` file imports from `features/` (ARCH-01)
+  2. All 18 family providers (detail screens, tab controllers, floor plan, meal plan, shared viewer) have `.autoDispose` modifier — verified by grep finding zero `.family` providers without `.autoDispose` in `lib/features/` (ARCH-02)
+  3. `dioProvider` watches `serverConfigProvider`; changing the server URL in Settings causes subsequent API calls to use the new base URL without app restart (ARCH-03)
+  4. WebSocket event routing dispatches through the event bus interface rather than calling feature controllers directly (ARCH-04)
+  5. Router redirect callbacks use `RouterNotifier` pattern — no `ProviderScope.containerOf` call exists in `lib/core/routing/` (ARCH-05)
+**Plans**: TBD
+
+### Phase 69: Bug Fixes & Reliability
+
+**Goal:** Five confirmed runtime bugs are fixed — the WebSocket race condition, the static IAP subscription leak, the missing global 401 handler, forced unwrap crashes, and the fixed-interval retry that burns battery.
+**Depends on:** Phase 66
+**Requirements:** BUG-01, BUG-02, BUG-03, BUG-04, BUG-05
+**Success Criteria** (what must be TRUE):
+  1. `websocket_service.dart` sets `connectionState` to `connected` only inside the first successful `onData` callback — not before the stream opens (BUG-01)
+  2. `PaymentRepository` has no `static` subscription field; IAP subscription is an instance field cleaned up in `ref.onDispose` (BUG-02)
+  3. A Dio interceptor catches HTTP 401 globally and calls `authControllerProvider.notifier.logout()` before re-throwing — no screen-level 401 handling is needed (BUG-03)
+  4. `grep -r '!' lib/` finds no forced unwraps on `state.detail`, `repaintKey.currentContext`, or `byteData` — all replaced with null-safe alternatives (BUG-04)
+  5. `_scheduleUserFetchRetry` uses exponential backoff: 5 s → 10 s → 20 s → 40 s → max 120 s (BUG-05)
+**Plans**: TBD
+
+### Phase 70: Performance
+
+**Goal:** The app loads images efficiently and the dashboard does not build all widgets eagerly — image caching with shimmer placeholders is universal, dashboard uses lazy builders, and search has a single shared debounce constant.
+**Depends on:** Phase 66
+**Requirements:** PERF-01, PERF-02, PERF-03, PERF-04
+**Success Criteria** (what must be TRUE):
+  1. No `Image.network` calls exist anywhere in `lib/` — all replaced with `CachedNetworkImage` with shimmer placeholder and error widget (PERF-01)
+  2. Dashboard `SliverChildListDelegate` is replaced with `SliverChildBuilderDelegate` or individual `SliverToBoxAdapter` widgets — verified in `lib/features/dashboard/` (PERF-02)
+  3. Image URLs served to `CachedNetworkImage` include resize/quality query parameters when the backend supports thumbnails (PERF-03)
+  4. A single `Env.SEARCH_DEBOUNCE_MSEC` constant exists in `lib/core/env.dart`; no hardcoded debounce millisecond literals remain in `lib/` (PERF-04)
+**Plans**: TBD
+
+### Phase 71: CI/CD & Environment
+
+**Goal:** Every push to the repository automatically runs analysis and tests, build flavors enforce per-environment configuration, and the release pipeline produces a signed distributable without manual steps.
+**Depends on:** Phase 66
+**Requirements:** TEST-02, PROD-04, PROD-05
+**Success Criteria** (what must be TRUE):
+  1. `.github/workflows/ci.yml` exists and passes on push — runs `flutter pub get`, `flutter analyze`, and `flutter test` (TEST-02)
+  2. Three build flavor scripts (`run_dev.sh`, `run_staging.sh`, `run_prod.sh`) exist at repo root; each passes the correct `--dart-define` presets for its environment (PROD-05)
+  3. CI pipeline includes a release build job that runs `flutter build appbundle --release` with signing config injected from repository secrets (PROD-04)
+  4. A passing CI badge is visible in the repository (green workflow run exists) (TEST-02)
+**Plans**: TBD
+
+### Phase 72: Testing Coverage
+
+**Goal:** The seven untested feature modules have controller unit tests and repository mock tests, and integration tests cover the three critical user journeys end-to-end.
+**Depends on:** Phase 71 (tests run in CI)
+**Requirements:** TEST-01, TEST-03
+**Success Criteria** (what must be TRUE):
+  1. `test/features/` contains test files for all 7 previously untested modules: `food`, `onboarding`, `recipes`, `shared`, `shopping`, `subscription_tracker`, `supplies` (TEST-01)
+  2. `flutter test` passes with 0 failures across all new test files (TEST-01)
+  3. `integration_test/` directory exists with at minimum: `auth_flow_test.dart`, `items_crud_test.dart`, `admin_access_test.dart` (TEST-03)
+  4. Integration tests are wired into the CI pipeline and pass (TEST-03)
+**Plans**: TBD
+
+### Phase 73: Input Validation & Security
+
+**Goal:** The app validates all user inputs before sending them to the backend, deep links are narrowed to prevent hijacking, and certificate pinning protects production API traffic.
+**Depends on:** Phase 66
+**Requirements:** SEC-10, SEC-11, SEC-12, SEC-13, SEC-14, SEC-15, SEC-20
+**Success Criteria** (what must be TRUE):
+  1. Production API requests fail with a certificate error if the server certificate does not match the pinned SHA-256 fingerprint (SEC-10)
+  2. `AndroidManifest.xml` has `android:allowBackup="false"` or a `backup_rules.xml` that excludes shared preferences and databases (SEC-11)
+  3. The `hoomi://` deep link intent filter has `android:host="subscription"` — no broad unscoped handler remains (SEC-12)
+  4. Register and change-password screens reject passwords shorter than 8 characters with an inline error message (SEC-13)
+  5. Email fields validate against `^[^@\s]+@[^@\s]+\.[^@\s]+$` — submitting `user@` or `user` shows an inline error (SEC-14)
+  6. File upload dialogs reject files over 25 MB (attachments) or 5 MB (CSV) and show an error before constructing `FormData` (SEC-15)
+  7. Deep link handler extracts `subscriptionId` and rejects it with an error state if it does not match UUID format `[0-9a-f]{8}-[0-9a-f]{4}-...` (SEC-20)
+**Plans**: TBD
+
+### Phase 74: Code Quality & L10n
+
+**Goal:** All hardcoded UI strings are localized, magic style values are replaced with theme tokens, unused dependencies are removed, and `env.dart` is a typed class — the codebase is clean and maintainable.
+**Depends on:** Phase 66
+**Requirements:** CQ-01, CQ-02, CQ-03, CQ-04, CQ-05, CQ-06
+**Success Criteria** (what must be TRUE):
+  1. `grep -r '"[A-Z]' lib/` finds no hardcoded Title-case UI strings outside of ARB files — all 50+ strings are in `app_en.arb` and `app_ar.arb` (CQ-01)
+  2. No hardcoded `fontSize` or `fontWeight` literals exist in widget files — all replaced with named `TextTheme` styles from `HoomiColors`/`AppTheme` (CQ-02)
+  3. `pubspec.yaml` does not list `drift`, `sqlite3_flutter_libs`, or `shimmer` as dependencies (unless PROD-08 has activated them intentionally) (CQ-03)
+  4. `lib/core/env.dart` is a typed `Env` class with `String.fromEnvironment` getters — no `Map<String, dynamic>` pattern (CQ-04)
+  5. The `/tags` route either renders a `TagsListScreen` or redirects — no stub/blank screen remains (CQ-05)
+  6. No empty `catch (_) {}` blocks remain in `lib/features/` — each catch logs at minimum `printLog('error: $e')` (CQ-06)
+**Plans**: TBD
+
+### Phase 75: Production Features
+
+**Goal:** The app supports production-grade operations — analytics tracks key user actions, push notifications deliver alerts, a force-update gate prevents stale clients, offline state is surfaced to the user, and all Dio calls can be cancelled cleanly.
+**Depends on:** Phase 66
+**Requirements:** PROD-02, PROD-03, PROD-06, PROD-08, OPS-02, OPS-03, OPS-04
+**Success Criteria** (what must be TRUE):
+  1. Analytics SDK is initialized behind `ENABLE_ANALYTICS` flag; screen views and key actions (login, item create, scan) are tracked — verified by checking event logs in debug mode (PROD-02)
+  2. App requests push notification permission on first launch; FCM token is registered with the backend on login; a test notification sent from the backend appears in the notification tray (PROD-03)
+  3. App fetches `/api/v1/app/min-version` on startup; if the current version is below minimum, a non-dismissible upgrade dialog appears with a store link (PROD-06)
+  4. A persistent "No internet connection" banner appears when the device goes offline and disappears when connectivity is restored; cached GET responses are served on connectivity loss (PROD-08, OPS-03)
+  5. Every Dio call has a `CancelToken`; navigating away from a screen cancels all in-flight requests for that screen (OPS-02)
+  6. App Store and Play Store URLs in settings point to real `apps.apple.com` and `play.google.com` URLs, not placeholder `id000000000` values (OPS-04)
+**Plans**: TBD
+
+### Phase 76: Accessibility
+
+**Goal:** The app is navigable by screen readers, respects system text scaling, provides meaningful chart descriptions, and never leaves users without a barcode entry alternative.
+**Depends on:** Phase 66
+**Requirements:** A11Y-01, A11Y-02, A11Y-03, A11Y-04
+**Success Criteria** (what must be TRUE):
+  1. TalkBack/VoiceOver announces a meaningful label for every interactive `GestureDetector`, `InkWell`, and `IconButton` in food, shopping, recipes, supplies, subscription tracker, analytics, notifications, and admin modules (A11Y-01)
+  2. Setting system font size to "Largest" does not clip or overflow any text in the app — all text uses `Theme.of(context).textTheme` styles with no hardcoded `fontSize` (A11Y-02)
+  3. Every `fl_chart` widget is wrapped in a `Semantics` widget with a label describing the data shown (e.g. "Bar chart: monthly expenses, January $45, February $62") (A11Y-03)
+  4. Scanner screen always shows a manual barcode/ISBN text entry field alongside the camera view — users without a camera or with accessibility needs can enter codes manually (A11Y-04)
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 77: Long-Term Polish
+
+**Goal:** The app has session security, biometric protection, a documented SQLite encryption path, login rate limiting, background delivery of time-sensitive alerts, and full deep link coverage for all entity types.
+**Depends on:** Phase 66
+**Requirements:** SEC-16, SEC-17, SEC-18, SEC-19, PROD-07, PROD-09
+**Success Criteria** (what must be TRUE):
+  1. App tracks last-active timestamp; after 15 minutes in background, re-opening requires re-authentication (SEC-16)
+  2. Admin and API key screens prompt for biometric or device PIN via `local_auth` before revealing sensitive data (SEC-17)
+  3. `docs/` or `lib/core/db/` contains a documented migration plan for replacing `sqlite3_flutter_libs` with `sqlcipher_flutter_libs` including key derivation strategy (SEC-18)
+  4. Login button is disabled with exponential delay after 3 consecutive failures (5 s), 5 failures (10 s), and 10 failures (30 s) — UI shows countdown (SEC-19)
+  5. `workmanager` periodic task runs daily; users with expiring pantry items or upcoming subscription renewals receive a local notification without opening the app (PROD-07)
+  6. Deep links `hoomi://items/{id}`, `hoomi://locations/{id}`, and `hoomi://shared/{token}` navigate to the correct screen; Universal Links (iOS) / App Links (Android) are configured in `apple-app-site-association` / `assetlinks.json` (PROD-09)
+**Plans**: TBD
+
+---
+
 ## Dependency Graph
 
 ```
@@ -911,10 +1090,25 @@ v4.0 Complete (Phase 61)
   ├── Phase 62 → Phase 63: 3D Printing (Data → UI)
   └── Phase 64 → Phase 65: Subscription Tracker (Data → UI)
   (Phase 62 ∥ Phase 64, Phase 63 ∥ Phase 65)
+
+v5.0 Complete (Phase 65)
+  └── Phase 66: Critical Release Blockers (must run first)
+        ├── Phase 67: Security Hardening
+        ├── Phase 68: Architecture & Memory
+        ├── Phase 69: Bug Fixes & Reliability
+        ├── Phase 70: Performance
+        ├── Phase 71: CI/CD & Environment → Phase 72: Testing Coverage
+        ├── Phase 73: Input Validation & Security
+        ├── Phase 74: Code Quality & L10n
+        ├── Phase 75: Production Features
+        ├── Phase 76: Accessibility
+        └── Phase 77: Long-Term Polish
 ```
 
 Phases 42-48 are mostly independent and can execute in parallel after Phase 41 completes. Phase 41 is foundational because auth forms and flows underpin all other screens.
 Phases 62+64 (data layers) run in parallel. Phases 63+65 (UI layers) run in parallel after their respective data phases.
+Phase 66 must complete before any other v6.0 phase — it provides the global error handler and crash reporter that all subsequent phases depend on.
+Phases 67-77 are all independent of each other (run in parallel after Phase 66); the only sequential constraint is Phase 71 before Phase 72 (CI must exist before tests run in CI).
 
 ---
 
@@ -925,7 +1119,10 @@ Phases 62+64 (data layers) run in parallel. Phases 63+65 (UI layers) run in para
 | v1.0 MVP | 31 | 186 | Complete | 2026-05-17 |
 | Post-v1.0 QA | 1 | 9 | Complete | 2026-05-18 |
 | v2.0 UI Redesign | 8 | 42 | Complete | 2026-05-20 |
-| v3.0 Web Frontend Parity | 8 | TBD | In progress | - |
+| v3.0 Web Frontend Parity | 8 | TBD | Complete | 2026-05-21 |
+| v4.0 Pantry Module | 13 | TBD | Complete | 2026-05-21 |
+| v5.0 Extended Modules | 4 | TBD | Complete | 2026-05-22 |
+| v6.0 Production Hardening | 12 | TBD | In progress | - |
 
 ### v2.0 Progress (complete)
 
@@ -972,6 +1169,23 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 59. Recipe Data + Controllers | 5/5 | Complete | 2026-05-21 |
 | 60. Recipe UI Screens | 6/6 | Complete | 2026-05-21 |
 | 61. Cross-Domain Integration | 3/3 | Complete | 2026-05-21 |
+
+### v6.0 Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 66. Critical Release Blockers | 0/TBD | Not started | - |
+| 67. Security Hardening | 0/TBD | Not started | - |
+| 68. Architecture & Memory | 0/TBD | Not started | - |
+| 69. Bug Fixes & Reliability | 0/TBD | Not started | - |
+| 70. Performance | 0/TBD | Not started | - |
+| 71. CI/CD & Environment | 0/TBD | Not started | - |
+| 72. Testing Coverage | 0/TBD | Not started | - |
+| 73. Input Validation & Security | 0/TBD | Not started | - |
+| 74. Code Quality & L10n | 0/TBD | Not started | - |
+| 75. Production Features | 0/TBD | Not started | - |
+| 76. Accessibility | 0/TBD | Not started | - |
+| 77. Long-Term Polish | 0/TBD | Not started | - |
 
 ## Coverage: v2.0 Requirements
 
@@ -1033,5 +1247,26 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 
 ---
 
+## Coverage: v6.0 Requirements
+
+**Total:** 60 requirements mapped to 12 phases — 0 unmapped
+
+| Phase | Requirements | Count |
+|-------|-------------|-------|
+| 66 | SEC-01, SEC-02, SEC-04, OPS-01, PROD-01 | 5 |
+| 67 | SEC-03, SEC-05, SEC-06, SEC-07, SEC-08, SEC-09 | 6 |
+| 68 | ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05 | 5 |
+| 69 | BUG-01, BUG-02, BUG-03, BUG-04, BUG-05 | 5 |
+| 70 | PERF-01, PERF-02, PERF-03, PERF-04 | 4 |
+| 71 | TEST-02, PROD-04, PROD-05 | 3 |
+| 72 | TEST-01, TEST-03 | 2 |
+| 73 | SEC-10, SEC-11, SEC-12, SEC-13, SEC-14, SEC-15, SEC-20 | 7 |
+| 74 | CQ-01, CQ-02, CQ-03, CQ-04, CQ-05, CQ-06 | 6 |
+| 75 | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02, OPS-03, OPS-04 | 7 |
+| 76 | A11Y-01, A11Y-02, A11Y-03, A11Y-04 | 4 |
+| 77 | SEC-16, SEC-17, SEC-18, SEC-19, PROD-07, PROD-09 | 6 |
+
+---
+
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-05-22 — Phase 64 complete*
+*Last updated: 2026-06-13 — v6.0 Production Hardening roadmap added (Phases 66-77)*
