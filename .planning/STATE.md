@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 ## Current Position
 
 Phase: 77 of 77 (Long-Term Polish) — IN PROGRESS
-Plan: 02 of 6 complete
-Status: Phase 77 plan 03 next
-Last activity: 2026-06-14 — Phase 77-02 complete (SEC-17: BiometricGate wraps admin instance settings body; local_auth, FlutterFragmentActivity, platform permissions)
+Plan: 06 of 6 complete
+Status: Phase 77 complete — all 6 plans done
+Last activity: 2026-06-14 — Phase 77-06 complete (PROD-09: Deep Link Expansion — items/locations/shared hosts, 3 SEC-12 intent-filters, iOS/Android App Links templates)
 
 Progress: [██████████] 92% (11/12 phases complete)
 
@@ -49,7 +49,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 | 74 | Code Quality & L10n | CQ-01–06 | ✅ Complete 2026-06-14 |
 | 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
 | 76 | Accessibility | A11Y-01–04 | ✅ Complete 2026-06-14 |
-| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | In progress (2/6 plans done) |
+| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | ✅ Complete 2026-06-14 |
 
 **Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
 
@@ -113,8 +113,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T13:58:00.000Z
-Stopped at: Completed 77-02-PLAN.md (biometric gate SEC-17)
+Last session: 2026-06-14T13:51:00.000Z
+Stopped at: Completed 77-06-PLAN.md (Deep Link Expansion PROD-09)
 Resume file: None
 
 ## Next Command
