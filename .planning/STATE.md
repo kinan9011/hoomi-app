@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v6.0
 milestone_name: Production Hardening
 status: planning
-stopped_at: context exhaustion at 76% (2026-06-14)
-last_updated: "2026-06-14T09:38:44Z"
-last_activity: "2026-06-14 — Phase 75 Plan 02 complete: FCM push notifications — NotificationService, foreground/background/terminated, post-login token registration"
+stopped_at: ""
+last_updated: "2026-06-14T12:05:00.000Z"
+last_activity: "2026-06-14 — Phase 75 complete (PROD-02/03/06/08, OPS-02/03/04: analytics, FCM notifications, force-update, connectivity, Dio cache, CancelToken sweep, APP_STORE_ID_IOS)"
 progress:
   total_phases: 45
-  completed_phases: 36
+  completed_phases: 38
   total_plans: 171
-  completed_plans: 164
-  percent: 80
+  completed_plans: 173
+  percent: 84
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 
 ## Current Position
 
-Phase: 74 of 77 (Code Quality & L10n)
+Phase: 75 of 77 (Production Features) — COMPLETE
 Plan: —
-Status: Ready to plan
-Last activity: 2026-06-14 — Phase 73 complete (SEC-10..15, SEC-20: cert pinning, manifest hardening, input validation, file size guards, UUID deep link); Phase 74 next
+Status: Phase 76 (Accessibility) next
+Last activity: 2026-06-14 — Phase 75 complete (PROD-02/03/06/08, OPS-02/03/04: analytics, FCM notifications, force-update, connectivity, Dio cache, CancelToken sweep, APP_STORE_ID_IOS)
 
-Progress: [████████░░] 67% (8/12 phases complete)
+Progress: [█████████░] 83% (10/12 phases complete)
 
 ## Milestone v6.0 — IN PROGRESS
 
@@ -46,8 +46,8 @@ Progress: [████████░░] 67% (8/12 phases complete)
 | 71 | CI/CD & Environment | TEST-02, PROD-04, PROD-05 | ✅ Complete 2026-06-14 |
 | 72 | Testing Coverage | TEST-01, TEST-03 | ✅ Complete 2026-06-14 |
 | 73 | Input Validation & Security | SEC-10–15, SEC-20 | ✅ Complete 2026-06-14 |
-| 74 | Code Quality & L10n | CQ-01–06 | Not started |
-| 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | Not started |
+| 74 | Code Quality & L10n | CQ-01–06 | ✅ Complete 2026-06-14 |
+| 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
 | 76 | Accessibility | A11Y-01–04 | Not started |
 | 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | Not started |
 
@@ -111,8 +111,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T09:38:44Z
-Stopped at: Completed 75-02-PLAN.md
+Last session: 2026-06-14T11:51:07.560Z
+Stopped at: context exhaustion at 79% (2026-06-14)
 Resume file: None
 
 ## Next Command
