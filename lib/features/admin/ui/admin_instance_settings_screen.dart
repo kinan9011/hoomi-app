@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/biometric/biometric_gate.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../auth/ui/auth_error_banner.dart';
@@ -147,11 +148,12 @@ class _AdminInstanceSettingsScreenState
 
     return Scaffold(
       appBar: AppBar(title: const Text('Instance Settings')),
-      body: Column(
-        children: [
-          if (_error != null) AuthErrorBanner(message: _error!),
-          Expanded(
-            child: SingleChildScrollView(
+      body: BiometricGate(
+        child: Column(
+          children: [
+            if (_error != null) AuthErrorBanner(message: _error!),
+            Expanded(
+              child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.md,
                 vertical: HoomiSpacing.lg,
@@ -297,6 +299,7 @@ class _AdminInstanceSettingsScreenState
             ),
           ),
         ],
+        ),
       ),
     );
   }
