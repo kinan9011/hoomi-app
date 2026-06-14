@@ -298,28 +298,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Checkbox(
-                      value: _keepSignedIn,
-                      onChanged: isSubmitting
-                          ? null
-                          : (v) => setState(() => _keepSignedIn = v ?? false),
-                      fillColor: WidgetStateProperty.resolveWith(
-                        (states) => states.contains(WidgetState.selected)
-                            ? colors.accent
-                            : null,
+                Flexible(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Checkbox(
+                        value: _keepSignedIn,
+                        onChanged: isSubmitting
+                            ? null
+                            : (v) => setState(() => _keepSignedIn = v ?? false),
+                        fillColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? colors.accent
+                              : null,
+                        ),
                       ),
-                    ),
-                    Text(
-                      l10n.keepMeSignedIn,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkSoft,
+                      Flexible(
+                        child: Text(
+                          l10n.keepMeSignedIn,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: colors.inkSoft,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 TextButton(
                   onPressed: widget.onResetPassword,

@@ -153,7 +153,8 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   final ItemsRepository _repository;
   final CancelToken _cancelToken;
-  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
+  SharedPreferencesAsync? _prefsInst;
+  SharedPreferencesAsync get _prefs => _prefsInst ??= SharedPreferencesAsync();
 
   Timer? _searchDebounce;
   int _requestId = 0;

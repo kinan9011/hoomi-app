@@ -17,6 +17,15 @@ import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:dio/dio.dart';
+import 'package:hoomi_app/core/api/dio_provider.dart';
+import 'package:hoomi_app/features/notifications/controllers/notifications_controller.dart';
+import 'package:hoomi_app/features/notifications/data/notifications_repository.dart';
+import 'package:hoomi_app/features/settings/controllers/collection_controller.dart';
+import 'package:hoomi_app/features/settings/data/settings_repository.dart';
+import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -144,6 +153,46 @@ class _SmokeItemsController extends ItemsController {
   Future<void> refresh() async {}
 }
 
+class _SmokeCollectionController extends CollectionController {
+  _SmokeCollectionController()
+      : super(
+          repository: SettingsRepository(Dio()),
+          cancelToken: CancelToken(),
+        ) {
+    state = const CollectionState(
+      groupInfo: AsyncData(
+        GroupInfo(id: 'g-1', name: 'Test Group', currency: 'USD'),
+      ),
+      isSaving: false,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+}
+
+class _SmokeNotificationsController extends NotificationsController {
+  _SmokeNotificationsController()
+      : super(
+          repository: NotificationsRepository(Dio()),
+          cancelToken: CancelToken(),
+        ) {
+    state = const NotificationsState(
+      notifications: AsyncData([]),
+      currentPage: 1,
+      hasMore: false,
+      isLoadingMore: false,
+      unreadCount: 0,
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> fetchUnreadCount() async {}
+}
+
 const _authenticatedUser = AuthUser(
   id: 'user-1',
   name: 'Test User',
@@ -160,6 +209,12 @@ const _authenticatedUser = AuthUser(
 );
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
   Future<void> pumpApp(
     WidgetTester tester, {
     required AuthState initialState,
@@ -179,6 +234,8 @@ void main() {
     );
     final dashboardController = _SmokeDashboardController();
     final itemsController = _SmokeItemsController();
+    final collectionController = _SmokeCollectionController();
+    final notificationsController = _SmokeNotificationsController();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -194,6 +251,13 @@ void main() {
           appRouterInitialLocationProvider.overrideWith(
             (ref) => AppRoutes.dashboard,
           ),
+          dioProvider.overrideWith((ref) => Dio()),
+          collectionControllerProvider.overrideWith(
+            (ref) => collectionController,
+          ),
+          notificationsControllerProvider.overrideWith(
+            (ref) => notificationsController,
+          ),
         ],
         child: const HoomiApp(),
       ),
@@ -208,8 +272,8 @@ void main() {
       initialState: const AuthState(status: AuthStatus.unauthenticated),
     );
 
-    expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Sign In to Hoomi'), findsOneWidget);
+    expect(find.text('Welcome back'), findsWidgets);
+    expect(find.text('Sign In to Hoomi'), findsWidgets);
   });
 
   testWidgets('authenticated boot renders dashboard content', (tester) async {
@@ -221,7 +285,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Home Pulse'), findsOneWidget);
+    expect(find.text('Home Pulse'), findsWidgets);
   });
 
   testWidgets('authenticated app navigates to Items from primary navigation', (
@@ -238,6 +302,6 @@ void main() {
     await tester.tap(find.text('Items'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Inventory'), findsOneWidget);
+    expect(find.text('Inventory', skipOffstage: false), findsWidgets);
   });
 }

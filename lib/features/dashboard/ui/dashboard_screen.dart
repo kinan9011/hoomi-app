@@ -99,7 +99,7 @@ class DashboardScreen extends ConsumerWidget {
                     pinned: true,
                     backgroundColor: colors.bgRaised,
                     title: Text(
-                      'Home',
+                      l10n.dashboardHomePulse,
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                             color: colors.ink,
