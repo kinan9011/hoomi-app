@@ -1,12 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
-import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
@@ -24,22 +25,8 @@ import 'package:hoomi_app/features/locations/ui/locations_screen.dart';
 import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/features/tags/models/tag_models.dart';
 
-class _MemoryStorage {
-  String? token;
-
-  Future<String?> read({required String key}) async => token;
-
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(const FlutterSecureStorage());
 }
 
 class _FakeRepository extends AuthRepository {
@@ -54,7 +41,7 @@ class _FakeItemsRepository extends ItemsRepository {
   _FakeItemsRepository() : super(Dio());
 
   @override
-  Future<ItemDetail> fetchItem(String id) async {
+  Future<ItemDetail> fetchItem(String id, {CancelToken? cancelToken}) async {
     return ItemDetail(
       id: id,
       assetId: 'A-100',
@@ -67,7 +54,7 @@ class _FakeItemsRepository extends ItemsRepository {
   }
 
   @override
-  Future<List<ItemPathEntry>> fetchItemPath(String id) async {
+  Future<List<ItemPathEntry>> fetchItemPath(String id, {CancelToken? cancelToken}) async {
     return [
       const ItemPathEntry(
         type: ItemPathEntryType.location,
@@ -83,7 +70,7 @@ class _FakeItemsRepository extends ItemsRepository {
   }
 
   @override
-  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id) async {
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id, {CancelToken? cancelToken}) async {
     return const [
       MaintenanceEntrySummary(
         id: 'maint-1',
@@ -135,7 +122,6 @@ class _TestServerConfigController extends ServerConfigController {
 class _RouterTestController extends AuthController {
   _RouterTestController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
     required AuthState initialState,
   }) {
@@ -147,7 +133,7 @@ class _RouterTestController extends AuthController {
 }
 
 class _RouterDashboardController extends DashboardController {
-  _RouterDashboardController() : super(repository: _FakeDashboardRepository()) {
+  _RouterDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -192,17 +178,8 @@ class _RouterDashboardController extends DashboardController {
 }
 
 class _RouterItemsController extends ItemsController {
-  _RouterItemsController() : super(repository: _FakeItemsRepository()) {
-    state = ItemsState(
-      query: const ItemsQuery(),
-      items: const <ItemSummary>[],
-      total: 0,
-      status: ItemsStatus.empty,
-      isRefreshing: false,
-      isLoadingMore: false,
-      selectedItemIds: const <String>{},
-      bulkEditStatus: BulkEditStatus.idle,
-    );
+  _RouterItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
+    state = const ItemsState.initial();
   }
 
   @override
@@ -217,6 +194,7 @@ class _RouterTaxonomyController extends TaxonomyController {
     : super(
         locationsRepository: _FakeLocationsRepository(),
         tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = TaxonomyState(
       locationTree: const <LocationTreeNode>[],
@@ -270,7 +248,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _RouterTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
       initialState: initialState,
     );
@@ -399,7 +376,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _RouterTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
       initialState: const AuthState(status: AuthStatus.checkingSession),
     );

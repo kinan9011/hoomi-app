@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -42,18 +43,25 @@ final notificationLogControllerProvider =
     StateNotifierProvider<NotificationLogController, NotificationLogState>((
       ref,
     ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return NotificationLogController(
         repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class NotificationLogController
     extends StateNotifier<NotificationLogState> {
-  NotificationLogController({required SettingsRepository repository})
-    : _repository = repository,
-      super(const NotificationLogState.initial());
+  NotificationLogController({
+    required SettingsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const NotificationLogState.initial());
 
   final SettingsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(entries: const AsyncLoading());
@@ -62,9 +70,11 @@ class NotificationLogController
         topic: state.topicFilter,
         status: state.statusFilter,
         limit: 100,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(entries: AsyncData(result));
     } catch (e, st) {
+      if (e is DioException && e.type == DioExceptionType.cancel) return;
       printError(e, st, '[NotificationLogController] load failed');
       state = state.copyWith(entries: AsyncError(e, st));
     }
@@ -83,12 +93,13 @@ class NotificationLogController
   Future<void> clearLog() async {
     state = state.copyWith(isClearing: true);
     try {
-      await _repository.clearNotificationLog();
+      await _repository.clearNotificationLog(cancelToken: _cancelToken);
       state = state.copyWith(
         isClearing: false,
         entries: const AsyncData([]),
       );
     } catch (e, st) {
+      if (e is DioException && e.type == DioExceptionType.cancel) return;
       printError(e, st, '[NotificationLogController] clearLog failed');
       state = state.copyWith(isClearing: false, entries: AsyncError(e, st));
     }

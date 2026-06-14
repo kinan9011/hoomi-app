@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -37,24 +38,32 @@ class CollectionState {
 
 final collectionControllerProvider =
     StateNotifierProvider<CollectionController, CollectionState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return CollectionController(
         repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class CollectionController extends StateNotifier<CollectionState> {
-  CollectionController({required SettingsRepository repository})
-    : _repository = repository,
-      super(const CollectionState.initial());
+  CollectionController({
+    required SettingsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const CollectionState.initial());
 
   final SettingsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(groupInfo: const AsyncLoading());
     try {
-      final data = await _repository.fetchGroup();
+      final data = await _repository.fetchGroup(cancelToken: _cancelToken);
       state = state.copyWith(groupInfo: AsyncData(data));
     } catch (error, stack) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, stack, '[CollectionController] load failed');
       state = state.copyWith(groupInfo: AsyncError(error, stack));
     }
@@ -71,10 +80,12 @@ class CollectionController extends StateNotifier<CollectionState> {
         name: name,
         currency: currency,
         warrantyAlertDays: warrantyAlertDays,
+        cancelToken: _cancelToken,
       );
       await load();
       state = state.copyWith(isSaving: false);
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, null, '[CollectionController] save failed');
       state = state.copyWith(isSaving: false, sectionError: error.toString());
     }

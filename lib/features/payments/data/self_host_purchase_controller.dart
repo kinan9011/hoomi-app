@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/server_config_provider.dart';
@@ -45,13 +46,18 @@ final selfHostPurchaseControllerProvider =
       SelfHostPurchaseController,
       SelfHostWizardState
     >((ref) {
-      return SelfHostPurchaseController(ref.read(paymentRepositoryProvider));
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return SelfHostPurchaseController(ref.read(paymentRepositoryProvider), cancelToken: cancelToken);
     });
 
 class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
-  SelfHostPurchaseController(this._repo) : super(const SelfHostWizardState());
+  SelfHostPurchaseController(this._repo, {required CancelToken cancelToken})
+      : _cancelToken = cancelToken,
+        super(const SelfHostWizardState());
 
   final PaymentRepository _repo;
+  final CancelToken _cancelToken;
 
   void setError(String? error) {
     state = state.copyWith(error: error, isLoading: false);
@@ -84,7 +90,7 @@ class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
       healthCheckPassed: null,
     );
 
-    final ok = await _repo.checkServerHealth(url);
+    final ok = await _repo.checkServerHealth(url, cancelToken: _cancelToken);
     if (ok) {
       state = state.copyWith(
         step: 2,

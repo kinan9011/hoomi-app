@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -88,8 +89,11 @@ class FoodState {
 
 final foodControllerProvider =
     StateNotifierProvider<FoodController, FoodState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = FoodController(
         repository: ref.read(foodRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -106,11 +110,13 @@ final foodControllerProvider =
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class FoodController extends StateNotifier<FoodState> {
-  FoodController({required FoodRepository repository})
+  FoodController({required FoodRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const FoodState.initial());
 
   final FoodRepository _repository;
+  final CancelToken _cancelToken;
   Timer? _searchDebounce;
   int _requestId = 0;
 
@@ -161,7 +167,7 @@ class FoodController extends StateNotifier<FoodState> {
         offset: nextOffset,
         limit: state.query.limit ?? 25,
       );
-      final page = await _repository.fetchFoodItems(nextQuery);
+      final page = await _repository.fetchFoodItems(nextQuery, cancelToken: _cancelToken);
       if (requestId != _requestId) return;
       final combined = [...state.items, ...page.items];
       state = state.copyWith(
@@ -171,6 +177,11 @@ class FoodController extends StateNotifier<FoodState> {
         status: combined.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[FoodController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, appendError: e);
     } catch (error) {
       if (requestId != _requestId) return;
       printError(error, null, '[FoodController] loadMore failed');
@@ -213,8 +224,12 @@ class FoodController extends StateNotifier<FoodState> {
     if (state.createStatus == FoodMutationStatus.submitting) return;
     state = state.copyWith(createStatus: FoodMutationStatus.submitting, clearCreateError: true);
     try {
-      await _repository.createFoodItem(request);
+      await _repository.createFoodItem(request, cancelToken: _cancelToken);
       state = state.copyWith(createStatus: FoodMutationStatus.success);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FoodController] createItem failed');
+      state = state.copyWith(createStatus: FoodMutationStatus.failure, createError: e);
     } catch (error) {
       printError(error, null, '[FoodController] createItem failed');
       state = state.copyWith(createStatus: FoodMutationStatus.failure, createError: error);
@@ -254,7 +269,7 @@ class FoodController extends StateNotifier<FoodState> {
     }
 
     try {
-      final page = await _repository.fetchFoodItems(query);
+      final page = await _repository.fetchFoodItems(query, cancelToken: _cancelToken);
       if (requestId != _requestId) {
         return;
       }
@@ -266,6 +281,16 @@ class FoodController extends StateNotifier<FoodState> {
         status: page.items.isEmpty ? FoodStatus.empty : FoodStatus.loaded,
         clearError: true,
         clearAppendError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[FoodController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: state.items.isEmpty ? FoodStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (requestId != _requestId) {

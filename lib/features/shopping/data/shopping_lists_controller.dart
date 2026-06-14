@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -101,8 +102,11 @@ class ShoppingListsState {
 
 final shoppingListsControllerProvider =
     StateNotifierProvider<ShoppingListsController, ShoppingListsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = ShoppingListsController(
         repository: ref.read(shoppingRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -119,11 +123,15 @@ final shoppingListsControllerProvider =
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class ShoppingListsController extends StateNotifier<ShoppingListsState> {
-  ShoppingListsController({required ShoppingRepository repository})
-    : _repository = repository,
-      super(const ShoppingListsState.initial());
+  ShoppingListsController({
+    required ShoppingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const ShoppingListsState.initial());
 
   final ShoppingRepository _repository;
+  final CancelToken _cancelToken;
   Timer? _searchDebounce;
   int _requestId = 0;
 
@@ -173,7 +181,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
         page: nextPage,
         pageSize: state.query.pageSize ?? 25,
       );
-      final page = await _repository.fetchLists(nextQuery);
+      final page = await _repository.fetchLists(nextQuery, cancelToken: _cancelToken);
       if (requestId != _requestId) return;
       final combined = [...state.items, ...page.items];
       state = state.copyWith(
@@ -185,6 +193,11 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
             : ShoppingListsStatus.loaded,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[ShoppingListsController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, appendError: e);
     } catch (error) {
       if (requestId != _requestId) return;
       printError(error, null, '[ShoppingListsController] loadMore failed');
@@ -222,9 +235,16 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       clearCreateError: true,
     );
     try {
-      await _repository.createList(request);
+      await _repository.createList(request, cancelToken: _cancelToken);
       state = state.copyWith(createStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query.copyWith(page: 1));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] createList failed');
+      state = state.copyWith(
+        createStatus: ShoppingMutationStatus.failure,
+        createError: e,
+      );
     } catch (error) {
       printError(error, null, '[ShoppingListsController] createList failed');
       state = state.copyWith(
@@ -241,9 +261,16 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       clearCreateError: true,
     );
     try {
-      await _repository.createListFromTemplate(templateId);
+      await _repository.createListFromTemplate(templateId, cancelToken: _cancelToken);
       state = state.copyWith(createStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query.copyWith(page: 1));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] createListFromTemplate failed');
+      state = state.copyWith(
+        createStatus: ShoppingMutationStatus.failure,
+        createError: e,
+      );
     } catch (error) {
       printError(
         error,
@@ -264,9 +291,16 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       clearDeleteError: true,
     );
     try {
-      await _repository.deleteList(id);
+      await _repository.deleteList(id, cancelToken: _cancelToken);
       state = state.copyWith(deleteStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query.copyWith(page: 1));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] deleteList failed');
+      state = state.copyWith(
+        deleteStatus: ShoppingMutationStatus.failure,
+        deleteError: e,
+      );
     } catch (error) {
       printError(error, null, '[ShoppingListsController] deleteList failed');
       state = state.copyWith(
@@ -283,9 +317,16 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
       clearDeleteError: true,
     );
     try {
-      await _repository.completeList(id);
+      await _repository.completeList(id, cancelToken: _cancelToken);
       state = state.copyWith(deleteStatus: ShoppingMutationStatus.success);
       await _applyQuery(state.query.copyWith(page: 1));
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ShoppingListsController] completeList failed');
+      state = state.copyWith(
+        deleteStatus: ShoppingMutationStatus.failure,
+        deleteError: e,
+      );
     } catch (error) {
       printError(error, null, '[ShoppingListsController] completeList failed');
       state = state.copyWith(
@@ -340,7 +381,7 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
     }
 
     try {
-      final page = await _repository.fetchLists(query);
+      final page = await _repository.fetchLists(query, cancelToken: _cancelToken);
       if (requestId != _requestId) return;
 
       state = state.copyWith(
@@ -352,6 +393,17 @@ class ShoppingListsController extends StateNotifier<ShoppingListsState> {
             : ShoppingListsStatus.loaded,
         clearError: true,
         clearAppendError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+
+      printError(e, null, '[ShoppingListsController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? ShoppingListsStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (requestId != _requestId) return;

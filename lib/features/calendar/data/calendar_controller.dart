@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -61,8 +62,11 @@ class CalendarState {
 // addPostFrameCallback (same pattern as MaintenanceController).
 final calendarControllerProvider =
     StateNotifierProvider<CalendarController, CalendarState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   final controller = CalendarController(
     repository: ref.read(calendarRepositoryProvider),
+    cancelToken: cancelToken,
   );
 
   ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -77,11 +81,13 @@ final calendarControllerProvider =
 });
 
 class CalendarController extends StateNotifier<CalendarState> {
-  CalendarController({required CalendarRepository repository})
+  CalendarController({required CalendarRepository repository, required CancelToken cancelToken})
       : _repository = repository,
+        _cancelToken = cancelToken,
         super(const CalendarState.initial());
 
   final CalendarRepository _repository;
+  final CancelToken _cancelToken;
 
   /// Load events for [month]. Skips fetch if month is already cached.
   ///
@@ -100,7 +106,7 @@ class CalendarController extends StateNotifier<CalendarState> {
     );
 
     try {
-      final newEvents = await _repository.fetchMonthEvents(month);
+      final newEvents = await _repository.fetchMonthEvents(month, cancelToken: _cancelToken);
 
       // Merge new events into existing eventsByDay map.
       final merged = Map<DateTime, List<MaintenanceEntrySummary>>.from(
@@ -111,6 +117,13 @@ class CalendarController extends StateNotifier<CalendarState> {
         status: CalendarLoadStatus.loaded,
         eventsByDay: merged,
         loadedMonths: {...state.loadedMonths, key},
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[CalendarController] loadMonth failed');
+      state = state.copyWith(
+        status: CalendarLoadStatus.failure,
+        error: e,
       );
     } catch (e) {
       printError(e, null, '[CalendarController] loadMonth failed');

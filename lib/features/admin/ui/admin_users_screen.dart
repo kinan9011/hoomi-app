@@ -53,7 +53,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
 
   void _onSearchChanged(String q) {
     _debounce?.cancel();
-    _debounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
+    _debounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
       ref.read(usersControllerProvider.notifier).setSearchQuery(q);
     });
   }

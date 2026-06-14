@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -42,23 +43,34 @@ class AuthProvidersState {
 
 final authProvidersControllerProvider =
     StateNotifierProvider<AuthProvidersController, AuthProvidersState>(
-      (ref) => AuthProvidersController(
-        repository: ref.read(adminRepositoryProvider),
-      )..load(),
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return AuthProvidersController(
+          repository: ref.read(adminRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
     );
 
 class AuthProvidersController extends StateNotifier<AuthProvidersState> {
-  AuthProvidersController({required AdminRepository repository})
+  AuthProvidersController({required AdminRepository repository, required CancelToken cancelToken})
       : _repository = repository,
+        _cancelToken = cancelToken,
         super(const AuthProvidersState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(providers: const AsyncLoading());
     try {
-      final data = await _repository.fetchAuthProviders();
+      final data = await _repository.fetchAuthProviders(cancelToken: _cancelToken);
       state = state.copyWith(providers: AsyncData(data));
+    } on DioException catch (e, stack) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, stack, '[AuthProvidersController] load failed');
+      state = state.copyWith(providers: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[AuthProvidersController] load failed');
       state = state.copyWith(providers: AsyncError(error, stack));
@@ -68,8 +80,13 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
   Future<void> createProvider(AuthProviderInput input) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.createAuthProvider(input);
+      await _repository.createAuthProvider(input, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AuthProvidersController] createProvider failed');
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      return;
     } catch (error) {
       printError(error, null, '[AuthProvidersController] createProvider failed');
       state = state.copyWith(isSubmitting: false, sectionError: error.toString());
@@ -81,8 +98,13 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
   Future<void> updateProvider(String id, AuthProviderInput input) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.updateAuthProvider(id, input);
+      await _repository.updateAuthProvider(id, input, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AuthProvidersController] updateProvider failed');
+      state = state.copyWith(isSubmitting: false, sectionError: e.toString());
+      return;
     } catch (error) {
       printError(error, null, '[AuthProvidersController] updateProvider failed');
       state = state.copyWith(isSubmitting: false, sectionError: error.toString());
@@ -95,8 +117,13 @@ class AuthProvidersController extends StateNotifier<AuthProvidersState> {
     if (state.deletingId == id) return;
     state = state.copyWith(deletingId: id, clearSectionError: true);
     try {
-      await _repository.deleteAuthProvider(id);
+      await _repository.deleteAuthProvider(id, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AuthProvidersController] deleteProvider failed');
+      state = state.copyWith(clearDeletingId: true, sectionError: e.toString());
+      return;
     } catch (error) {
       printError(error, null, '[AuthProvidersController] deleteProvider failed');
       state = state.copyWith(clearDeletingId: true, sectionError: error.toString());

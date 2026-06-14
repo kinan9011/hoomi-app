@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
@@ -94,9 +95,12 @@ final suppliesDetailControllerProvider = StateNotifierProvider.autoDispose.famil
     SuppliesDetailController,
     SuppliesDetailState,
     String>((ref, itemId) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return SuppliesDetailController(
     itemId: itemId,
     repository: ref.read(suppliesRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -106,10 +110,13 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
   SuppliesDetailController({
     required String itemId,
     required SuppliesRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(SuppliesDetailState.initial(itemId));
 
   final SuppliesRepository _repository;
+  final CancelToken _cancelToken;
 
   // ─── Load / Refresh / Retry ─────────────────────────────────────────────────
 
@@ -145,10 +152,17 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.deleteSupplyItem(state.itemId);
+      await _repository.deleteSupplyItem(state.itemId, cancelToken: _cancelToken);
       state = state.copyWith(
         deleteStatus: SuppliesMutationStatus.success,
         clearDetail: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[SuppliesDetailController] deleteItem failed');
+      state = state.copyWith(
+        deleteStatus: SuppliesMutationStatus.failure,
+        deleteError: e,
       );
     } catch (error) {
       printError(error, null, '[SuppliesDetailController] deleteItem failed');
@@ -175,12 +189,20 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
     );
 
     try {
-      await _repository.restockSupplyItem(state.itemId, request);
+      await _repository.restockSupplyItem(state.itemId, request, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != SuppliesDetailStatus.failure) {
         state = state.copyWith(restockStatus: SuppliesMutationStatus.success);
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesDetailController] restockItem failed');
+      state = state.copyWith(
+        restockStatus: SuppliesMutationStatus.failure,
+        restockError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[SuppliesDetailController] restockItem failed');
@@ -202,7 +224,7 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   Future<void> addBatch(SupplyItemBatchCreate request) =>
       _runBatchMutation(
-        () => _repository.createSupplyItemBatch(state.itemId, request),
+        () => _repository.createSupplyItemBatch(state.itemId, request, cancelToken: _cancelToken),
       );
 
   Future<void> updateBatch(String batchId, SupplyItemBatchUpdate request) =>
@@ -211,12 +233,13 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
           state.itemId,
           batchId,
           request,
+          cancelToken: _cancelToken,
         ),
       );
 
   Future<void> deleteBatch(String batchId) =>
       _runBatchMutation(
-        () => _repository.deleteSupplyItemBatch(state.itemId, batchId),
+        () => _repository.deleteSupplyItemBatch(state.itemId, batchId, cancelToken: _cancelToken),
       );
 
   void clearBatchFeedback() {
@@ -230,7 +253,7 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
 
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchSupplyItem(state.itemId);
+      final detail = await _repository.fetchSupplyItem(state.itemId, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         status: SuppliesDetailStatus.loaded,
@@ -238,13 +261,20 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
         isRefreshing: false,
         clearError: true,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesDetailController] _loadDetail failed');
+      state = state.copyWith(
+        status: state.detail == null
+            ? SuppliesDetailStatus.failure
+            : state.status,
+        error: e,
+        isRefreshing: false,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SuppliesDetailController] _loadDetail failed',
-      );
+      printError(error, null, '[SuppliesDetailController] _loadDetail failed');
       if (error is NotFoundException) {
         state = state.copyWith(
           status: SuppliesDetailStatus.notFound,
@@ -276,13 +306,17 @@ class SuppliesDetailController extends StateNotifier<SuppliesDetailState> {
       if (state.status != SuppliesDetailStatus.failure) {
         state = state.copyWith(batchStatus: SuppliesMutationStatus.success);
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesDetailController] _runBatchMutation failed');
+      state = state.copyWith(
+        batchStatus: SuppliesMutationStatus.failure,
+        batchError: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SuppliesDetailController] _runBatchMutation failed',
-      );
+      printError(error, null, '[SuppliesDetailController] _runBatchMutation failed');
       state = state.copyWith(
         batchStatus: SuppliesMutationStatus.failure,
         batchError: error,

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -58,26 +59,43 @@ class AdminSupportLinksState {
 final adminSupportLinksControllerProvider =
     StateNotifierProvider<AdminSupportLinksController, AdminSupportLinksState>(
         (ref) {
-  return AdminSupportLinksController(ref.read(adminRepositoryProvider))..load();
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
+  return AdminSupportLinksController(
+    repository: ref.read(adminRepositoryProvider),
+    cancelToken: cancelToken,
+  )..load();
 });
 
 class AdminSupportLinksController
     extends StateNotifier<AdminSupportLinksState> {
-  AdminSupportLinksController(this._adminRepository)
-    : super(const AdminSupportLinksState.initial());
+  AdminSupportLinksController({
+    required AdminRepository repository,
+    required CancelToken cancelToken,
+  }) : _adminRepository = repository,
+       _cancelToken = cancelToken,
+       super(const AdminSupportLinksState.initial());
 
   final AdminRepository _adminRepository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(isLoading: true, clearSectionError: true);
     try {
-      final settings = await _adminRepository.fetchBranding();
+      final settings = await _adminRepository.fetchBranding(cancelToken: _cancelToken);
       state = state.copyWith(
         isLoading: false,
         docsUrl: settings.helpLinks?.documentation ?? '',
         bugUrl: settings.helpLinks?.reportBug ?? '',
         featureUrl: settings.helpLinks?.requestFeature ?? '',
         supportLinks: settings.supportLinks,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AdminSupportLinksController] load failed');
+      state = state.copyWith(
+        isLoading: false,
+        sectionError: e.toString(),
       );
     } catch (e) {
       printError(e, null, '[AdminSupportLinksController] load failed');
@@ -154,10 +172,17 @@ class AdminSupportLinksController
           )
           .toList();
       await Future.wait([
-        _adminRepository.updateHelpLinks(helpLinks),
-        _adminRepository.updateSupportLinks(filteredLinks),
+        _adminRepository.updateHelpLinks(helpLinks, cancelToken: _cancelToken),
+        _adminRepository.updateSupportLinks(filteredLinks, cancelToken: _cancelToken),
       ]);
       state = state.copyWith(isSaving: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AdminSupportLinksController] save failed');
+      state = state.copyWith(
+        isSaving: false,
+        sectionError: e.toString(),
+      );
     } catch (e) {
       printError(e, null, '[AdminSupportLinksController] save failed');
       state = state.copyWith(

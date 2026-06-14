@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -119,17 +120,22 @@ class AnalyticsState {
 
 final analyticsControllerProvider =
     StateNotifierProvider<AnalyticsController, AnalyticsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return AnalyticsController(
         repository: ref.read(analyticsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class AnalyticsController extends StateNotifier<AnalyticsState> {
-  AnalyticsController({required AnalyticsRepository repository})
+  AnalyticsController({required AnalyticsRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const AnalyticsState.initial());
 
   final AnalyticsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -251,11 +257,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadTagStats() async {
     try {
-      final data = await _repository.fetchTagStats();
+      final data = await _repository.fetchTagStats(cancelToken: _cancelToken);
       state = state.copyWith(
         tagStats: data.isEmpty
             ? DashboardSection<List<TagStat>>.empty(data: data)
             : DashboardSection<List<TagStat>>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadTagStats failed');
+      state = state.copyWith(
+        tagStats: DashboardSection<List<TagStat>>.failure(
+          e,
+          previousData: state.tagStats.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadTagStats failed');
@@ -270,11 +285,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadLocationStats() async {
     try {
-      final data = await _repository.fetchLocationStats();
+      final data = await _repository.fetchLocationStats(cancelToken: _cancelToken);
       state = state.copyWith(
         locationStats: data.isEmpty
             ? DashboardSection<List<LocationStat>>.empty(data: data)
             : DashboardSection<List<LocationStat>>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadLocationStats failed');
+      state = state.copyWith(
+        locationStats: DashboardSection<List<LocationStat>>.failure(
+          e,
+          previousData: state.locationStats.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadLocationStats failed');
@@ -289,11 +313,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadMostExpensive() async {
     try {
-      final data = await _repository.fetchMostExpensive();
+      final data = await _repository.fetchMostExpensive(cancelToken: _cancelToken);
       state = state.copyWith(
         mostExpensive: data.isEmpty
             ? DashboardSection<List<ItemSummary>>.empty(data: data)
             : DashboardSection<List<ItemSummary>>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadMostExpensive failed');
+      state = state.copyWith(
+        mostExpensive: DashboardSection<List<ItemSummary>>.failure(
+          e,
+          previousData: state.mostExpensive.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadMostExpensive failed');
@@ -308,11 +341,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadWarrantyExpiring() async {
     try {
-      final data = await _repository.fetchWarrantyExpiring();
+      final data = await _repository.fetchWarrantyExpiring(cancelToken: _cancelToken);
       state = state.copyWith(
         warrantyExpiring: data.isEmpty
             ? DashboardSection<List<ItemSummary>>.empty(data: data)
             : DashboardSection<List<ItemSummary>>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadWarrantyExpiring failed');
+      state = state.copyWith(
+        warrantyExpiring: DashboardSection<List<ItemSummary>>.failure(
+          e,
+          previousData: state.warrantyExpiring.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadWarrantyExpiring failed');
@@ -327,11 +369,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadActiveLending() async {
     try {
-      final data = await _repository.fetchActiveLending();
+      final data = await _repository.fetchActiveLending(cancelToken: _cancelToken);
       state = state.copyWith(
         activeLending: data.count == 0
             ? DashboardSection<ActiveLendingResponse>.empty(data: data)
             : DashboardSection<ActiveLendingResponse>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadActiveLending failed');
+      state = state.copyWith(
+        activeLending: DashboardSection<ActiveLendingResponse>.failure(
+          e,
+          previousData: state.activeLending.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadActiveLending failed');
@@ -346,11 +397,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
 
   Future<void> _loadMaintenanceCosts() async {
     try {
-      final data = await _repository.fetchMaintenanceCosts();
+      final data = await _repository.fetchMaintenanceCosts(cancelToken: _cancelToken);
       state = state.copyWith(
         maintenanceCosts: data.isEmpty
             ? DashboardSection<List<MaintenanceCostByPeriod>>.empty(data: data)
             : DashboardSection<List<MaintenanceCostByPeriod>>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadMaintenanceCosts failed');
+      state = state.copyWith(
+        maintenanceCosts: DashboardSection<List<MaintenanceCostByPeriod>>.failure(
+          e,
+          previousData: state.maintenanceCosts.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadMaintenanceCosts failed');
@@ -366,11 +426,20 @@ class AnalyticsController extends StateNotifier<AnalyticsState> {
   Future<void> _loadValueOverTime() async {
     try {
       final (start, end) = state.period.toDateRange();
-      final data = await _repository.fetchPurchasePrice(start: start, end: end);
+      final data = await _repository.fetchPurchasePrice(start: start, end: end, cancelToken: _cancelToken);
       state = state.copyWith(
         valueOverTime: data.entries.isEmpty
             ? DashboardSection<ValueOverTime>.empty(data: data)
             : DashboardSection<ValueOverTime>.loaded(data),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[AnalyticsController] _loadValueOverTime failed');
+      state = state.copyWith(
+        valueOverTime: DashboardSection<ValueOverTime>.failure(
+          e,
+          previousData: state.valueOverTime.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[AnalyticsController] _loadValueOverTime failed');

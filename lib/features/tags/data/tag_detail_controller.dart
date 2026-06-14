@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -82,19 +83,23 @@ class TagDetailController extends StateNotifier<TagDetailState> {
     required String tagId,
     required TagsRepository tagsRepository,
     required ItemsRepository itemsRepository,
+    required CancelToken cancelToken,
   }) : _tagsRepo = tagsRepository,
        _itemsRepo = itemsRepository,
+       _cancelToken = cancelToken,
        super(TagDetailState.initial(tagId));
 
   final TagsRepository _tagsRepo;
   final ItemsRepository _itemsRepo;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(status: TagDetailStatus.loading, clearError: true);
     try {
-      final tag = await _tagsRepo.getTag(state.tagId);
+      final tag = await _tagsRepo.getTag(state.tagId, cancelToken: _cancelToken);
       final page = await _itemsRepo.fetchItems(
         ItemsQuery(tagIds: [state.tagId], page: 1, pageSize: 25),
+        cancelToken: _cancelToken,
       );
       if (mounted) {
         state = state.copyWith(
@@ -105,6 +110,12 @@ class TagDetailController extends StateNotifier<TagDetailState> {
           total: page.total,
           page: 1,
         );
+      }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TagDetailController] load failed');
+      if (mounted) {
+        state = state.copyWith(status: TagDetailStatus.failure, error: e);
       }
     } catch (error) {
       printError(error, null, '[TagDetailController] load failed');
@@ -121,6 +132,7 @@ class TagDetailController extends StateNotifier<TagDetailState> {
       final nextPage = state.page + 1;
       final page = await _itemsRepo.fetchItems(
         ItemsQuery(tagIds: [state.tagId], page: nextPage, pageSize: 25),
+        cancelToken: _cancelToken,
       );
       if (mounted) {
         state = state.copyWith(
@@ -129,6 +141,12 @@ class TagDetailController extends StateNotifier<TagDetailState> {
           page: nextPage,
           isLoadingMore: false,
         );
+      }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TagDetailController] loadMore failed');
+      if (mounted) {
+        state = state.copyWith(isLoadingMore: false, error: e);
       }
     } catch (error) {
       printError(error, null, '[TagDetailController] loadMore failed');
@@ -140,8 +158,12 @@ class TagDetailController extends StateNotifier<TagDetailState> {
 
   Future<void> deleteTag(BuildContext context) async {
     try {
-      await _tagsRepo.deleteTag(state.tagId);
+      await _tagsRepo.deleteTag(state.tagId, cancelToken: _cancelToken);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TagDetailController] deleteTag failed');
+      if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[TagDetailController] deleteTag failed');
       if (mounted) state = state.copyWith(status: TagDetailStatus.failure, error: error);
@@ -163,9 +185,12 @@ final tagDetailControllerProvider = StateNotifierProvider.autoDispose.family<
   TagDetailState,
   String
 >((ref, tagId) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return TagDetailController(
     tagId: tagId,
     tagsRepository: ref.read(tagsRepositoryProvider),
     itemsRepository: ref.read(itemsRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });

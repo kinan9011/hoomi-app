@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -123,8 +124,11 @@ class DashboardState {
 
 final dashboardControllerProvider =
     StateNotifierProvider<DashboardController, DashboardState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = DashboardController(
         repository: ref.read(dashboardRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -141,11 +145,13 @@ final dashboardControllerProvider =
     });
 
 class DashboardController extends StateNotifier<DashboardState> {
-  DashboardController({required DashboardRepository repository})
+  DashboardController({required DashboardRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const DashboardState.initial());
 
   final DashboardRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -205,9 +211,18 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadStats() async {
     try {
-      final stats = await _repository.fetchStatistics();
+      final stats = await _repository.fetchStatistics(cancelToken: _cancelToken);
       state = state.copyWith(
         stats: DashboardSection<GroupStatistics>.loaded(stats),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[DashboardController] _loadStats failed');
+      state = state.copyWith(
+        stats: DashboardSection<GroupStatistics>.failure(
+          e,
+          previousData: state.stats.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[DashboardController] _loadStats failed');
@@ -222,12 +237,21 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadRecentItems() async {
     try {
-      final page = await _repository.fetchRecentItems();
+      final page = await _repository.fetchRecentItems(cancelToken: _cancelToken);
       final items = page.items;
       state = state.copyWith(
         recentItems: items.isEmpty
             ? DashboardSection<List<RecentDashboardItem>>.empty(data: items)
             : DashboardSection<List<RecentDashboardItem>>.loaded(items),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[DashboardController] _loadRecentItems failed');
+      state = state.copyWith(
+        recentItems: DashboardSection<List<RecentDashboardItem>>.failure(
+          e,
+          previousData: state.recentItems.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[DashboardController] _loadRecentItems failed');
@@ -242,11 +266,20 @@ class DashboardController extends StateNotifier<DashboardState> {
 
   Future<void> _loadMaintenanceAlerts() async {
     try {
-      final alerts = await _repository.fetchMaintenanceAlerts();
+      final alerts = await _repository.fetchMaintenanceAlerts(cancelToken: _cancelToken);
       state = state.copyWith(
         maintenanceAlerts: alerts.isEmpty
             ? DashboardSection<List<MaintenanceAlert>>.empty(data: alerts)
             : DashboardSection<List<MaintenanceAlert>>.loaded(alerts),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[DashboardController] _loadMaintenanceAlerts failed');
+      state = state.copyWith(
+        maintenanceAlerts: DashboardSection<List<MaintenanceAlert>>.failure(
+          e,
+          previousData: state.maintenanceAlerts.data,
+        ),
       );
     } catch (error) {
       printError(error, null, '[DashboardController] _loadMaintenanceAlerts failed');

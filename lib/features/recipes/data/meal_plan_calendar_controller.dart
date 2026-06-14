@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -75,6 +76,8 @@ final mealPlanCalendarControllerProvider = StateNotifierProvider.autoDispose.fam
     MealPlanCalendarController,
     MealPlanCalendarState,
     String>((ref, rangeKey) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   final parts = rangeKey.split(',');
   final query = MealPlanQuery(
     from: parts.isNotEmpty ? parts[0] : '',
@@ -83,6 +86,7 @@ final mealPlanCalendarControllerProvider = StateNotifierProvider.autoDispose.fam
   return MealPlanCalendarController(
     query: query,
     repository: ref.read(mealPlanRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -92,10 +96,13 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
   MealPlanCalendarController({
     required MealPlanQuery query,
     required MealPlanRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(MealPlanCalendarState.initial().copyWith(query: query));
 
   final MealPlanRepository _repository;
+  final CancelToken _cancelToken;
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
@@ -105,7 +112,7 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
       clearError: true,
     );
     try {
-      final results = await _repository.fetchMealPlans(state.query);
+      final results = await _repository.fetchMealPlans(state.query, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         entries: results,
@@ -115,6 +122,15 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
             : MealPlanCalendarStatus.loaded,
         isRefreshing: false,
         clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[MealPlanCalendarController] load failed');
+      state = state.copyWith(
+        status: MealPlanCalendarStatus.failure,
+        error: error,
+        isRefreshing: false,
       );
     } catch (error) {
       if (!mounted) return;
@@ -148,10 +164,22 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
       clearMutationError: true,
     );
     try {
-      await _repository.createMealPlan(request);
+      await _repository.createMealPlan(request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: MealPlanMutationStatus.success);
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[MealPlanCalendarController] createEntry failed',
+      );
+      state = state.copyWith(
+        mutationStatus: MealPlanMutationStatus.failure,
+        mutationError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -172,10 +200,22 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
       clearMutationError: true,
     );
     try {
-      await _repository.deleteMealPlan(id);
+      await _repository.deleteMealPlan(id, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: MealPlanMutationStatus.success);
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[MealPlanCalendarController] deleteEntry failed',
+      );
+      state = state.copyWith(
+        mutationStatus: MealPlanMutationStatus.failure,
+        mutationError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -201,7 +241,7 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
 
   Future<void> _reload() async {
     try {
-      final results = await _repository.fetchMealPlans(state.query);
+      final results = await _repository.fetchMealPlans(state.query, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         entries: results,
@@ -210,6 +250,10 @@ class MealPlanCalendarController extends StateNotifier<MealPlanCalendarState> {
             ? MealPlanCalendarStatus.empty
             : MealPlanCalendarStatus.loaded,
       );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[MealPlanCalendarController] _reload failed');
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[MealPlanCalendarController] _reload failed');

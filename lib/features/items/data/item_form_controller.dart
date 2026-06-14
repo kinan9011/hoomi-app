@@ -435,9 +435,12 @@ final itemFormControllerProvider =
       ItemFormState,
       ItemFormArgs
     >((ref, args) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return ItemFormController(
         args: args,
         repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
@@ -445,10 +448,13 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   ItemFormController({
     required ItemFormArgs args,
     required ItemsRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(ItemFormState.initial(args));
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
 
   // Undo support for deleted saved attachments.
   // Keyed by attachmentId so that sequential deletes each preserve the
@@ -464,8 +470,12 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     state = state.copyWith(status: ItemFormStatus.loading, clearError: true);
 
     try {
-      final detail = await _repository.fetchItem(state.args.itemId!);
+      final detail = await _repository.fetchItem(state.args.itemId!, cancelToken: _cancelToken);
       state = _stateFromDetail(detail);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ItemFormController] load failed');
+      state = state.copyWith(status: ItemFormStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[ItemFormController] load failed');
       state = state.copyWith(status: ItemFormStatus.failure, error: error);
@@ -655,6 +665,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       itemId,
       attachmentId,
       ItemAttachmentUpdateRequest(type: att.type, title: newTitle),
+      cancelToken: _cancelToken,
     );
     // updateAttachment returns the updated ItemDetail; extract updated attachment
     final updatedAtt = detail.attachments.firstWhere(
@@ -677,7 +688,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     if (index < 0) return;
     // Capture index only after the network call succeeds so that a failed
     // delete does not poison the undo index for a subsequent undo.
-    await _repository.deleteAttachment(itemId, attachmentId);
+    await _repository.deleteAttachment(itemId, attachmentId, cancelToken: _cancelToken);
     _deletedAttachmentIndices[attachmentId] = index;
     final updated = List<ItemAttachment>.from(list)..removeAt(index);
     state = state.copyWith(savedAttachments: updated);
@@ -697,7 +708,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   /// purchasePrice/vendor/purchaseDate fields and stores pre-fill snapshots.
   Future<void> _ocrReceiptSilent(String itemId, String attachmentId) async {
     try {
-      final result = await _repository.ocrReceipt(itemId, attachmentId);
+      final result = await _repository.ocrReceipt(itemId, attachmentId, cancelToken: _cancelToken);
 
       // purchasePrice: always overwrite if OCR has a value (receipt is authoritative)
       // vendor/purchaseDate: only fill if currently empty (T-14-04 guard)
@@ -856,11 +867,13 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
         parentId: state.parentId,
       ),
+      cancelToken: _cancelToken,
     );
 
     final updated = await _repository.updateItem(
       created.id,
       _buildUpdateRequest(itemId: created.id, assetId: created.assetId),
+      cancelToken: _cancelToken,
     );
 
     await _uploadQueuedMedia(updated.id);
@@ -876,6 +889,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     final updated = await _repository.updateItem(
       itemId,
       _buildUpdateRequest(itemId: itemId),
+      cancelToken: _cancelToken,
     );
 
     await _uploadQueuedMedia(updated.id);
@@ -946,7 +960,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         );
       }
       try {
-        final detail = await _repository.uploadAttachment(itemId, draft);
+        final detail = await _repository.uploadAttachment(itemId, draft, cancelToken: _cancelToken);
         // After successful receipt upload, trigger OCR silently
         if (draft.type == 'receipt') {
           final uploadedAtt = detail.attachments

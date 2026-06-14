@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -58,9 +59,12 @@ class MoveHistoryTabState {
 final itemMoveHistoryProvider =
     StateNotifierProvider.autoDispose.family<ItemMoveHistoryNotifier, MoveHistoryTabState, String>(
   (ref, itemId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
     return ItemMoveHistoryNotifier(
       itemId: itemId,
       repository: ref.read(itemsRepositoryProvider),
+      cancelToken: cancelToken,
     );
     // NO ..load() — widget initState triggers load
   },
@@ -70,10 +74,13 @@ class ItemMoveHistoryNotifier extends StateNotifier<MoveHistoryTabState> {
   ItemMoveHistoryNotifier({
     required String itemId,
     required ItemsRepository repository,
+    required CancelToken cancelToken,
   })  : _repository = repository,
+        _cancelToken = cancelToken,
         super(MoveHistoryTabState.initial(itemId));
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -85,12 +92,20 @@ class ItemMoveHistoryNotifier extends StateNotifier<MoveHistoryTabState> {
     try {
       final page = await _repository.fetchMoveHistory(
         state.itemId,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         status: MoveHistoryTabStatus.loaded,
         items: page.items,
         nextCursor: page.nextCursor,
         clearNextCursor: page.nextCursor == null,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MoveHistoryTabController] load failed');
+      state = state.copyWith(
+        status: MoveHistoryTabStatus.failure,
+        error: e,
       );
     } catch (error, stack) {
       printError(error, stack, '[MoveHistoryTabController] load failed');
@@ -109,12 +124,20 @@ class ItemMoveHistoryNotifier extends StateNotifier<MoveHistoryTabState> {
       final page = await _repository.fetchMoveHistory(
         state.itemId,
         cursor: state.nextCursor,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         items: [...state.items, ...page.items],
         nextCursor: page.nextCursor,
         clearNextCursor: page.nextCursor == null,
         isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MoveHistoryTabController] loadMore failed');
+      state = state.copyWith(
+        isLoadingMore: false,
+        error: e,
       );
     } catch (error, stack) {
       printError(error, stack, '[MoveHistoryTabController] loadMore failed');

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -45,9 +46,12 @@ class ConditionHistoryTabState {
 final conditionHistoryTabControllerProvider =
     StateNotifierProvider.autoDispose.family<ConditionHistoryTabController, ConditionHistoryTabState, String>(
   (ref, itemId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
     return ConditionHistoryTabController(
       itemId: itemId,
       repository: ref.read(itemsRepositoryProvider),
+      cancelToken: cancelToken,
     );
     // NO ..load() — widget initState triggers load
   },
@@ -57,10 +61,13 @@ class ConditionHistoryTabController extends StateNotifier<ConditionHistoryTabSta
   ConditionHistoryTabController({
     required String itemId,
     required ItemsRepository repository,
+    required CancelToken cancelToken,
   })  : _repository = repository,
+        _cancelToken = cancelToken,
         super(ConditionHistoryTabState.initial(itemId));
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -68,10 +75,17 @@ class ConditionHistoryTabController extends StateNotifier<ConditionHistoryTabSta
       clearError: true,
     );
     try {
-      final entries = await _repository.fetchConditionEntries(state.itemId);
+      final entries = await _repository.fetchConditionEntries(state.itemId, cancelToken: _cancelToken);
       state = state.copyWith(
         status: ConditionHistoryTabStatus.loaded,
         entries: entries,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ConditionHistoryTabController] load failed');
+      state = state.copyWith(
+        status: ConditionHistoryTabStatus.failure,
+        error: e,
       );
     } catch (error) {
       printError(error, null, '[ConditionHistoryTabController] load failed');

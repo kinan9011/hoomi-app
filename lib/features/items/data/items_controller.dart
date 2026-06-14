@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -122,8 +123,11 @@ class ItemsState {
 
 final itemsControllerProvider =
     StateNotifierProvider<ItemsController, ItemsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = ItemsController(
         repository: ref.read(itemsRepositoryProvider),
+        cancelToken: cancelToken,
       )
         ..load()
         .._loadViewMode();
@@ -142,11 +146,13 @@ final itemsControllerProvider =
     });
 
 class ItemsController extends StateNotifier<ItemsState> {
-  ItemsController({required ItemsRepository repository})
+  ItemsController({required ItemsRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const ItemsState.initial());
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
   final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
 
   Timer? _searchDebounce;
@@ -194,7 +200,7 @@ class ItemsController extends StateNotifier<ItemsState> {
     state = state.copyWith(isLoadingMore: true, clearAppendError: true);
     try {
       final nextQuery = state.query.copyWith(page: state.query.page + 1);
-      final page = await _repository.fetchItems(nextQuery);
+      final page = await _repository.fetchItems(nextQuery, cancelToken: _cancelToken);
       final combined = _sortItems([
         ...state.items,
         ...page.items,
@@ -206,6 +212,10 @@ class ItemsController extends StateNotifier<ItemsState> {
         status: combined.isEmpty ? ItemsStatus.empty : ItemsStatus.loaded,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ItemsController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, appendError: e);
     } catch (error) {
       printError(error, null, '[ItemsController] loadMore failed');
       state = state.copyWith(isLoadingMore: false, appendError: error);
@@ -296,7 +306,7 @@ class ItemsController extends StateNotifier<ItemsState> {
     );
 
     try {
-      final page = await _repository.fetchItems(query);
+      final page = await _repository.fetchItems(query, cancelToken: _cancelToken);
       if (requestId != _requestId) {
         return;
       }
@@ -316,6 +326,16 @@ class ItemsController extends StateNotifier<ItemsState> {
         selectedItemIds: selectedItemIds,
         clearError: true,
         clearAppendError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[ItemsController] refreshAfterItemMutation failed');
+      state = state.copyWith(
+        query: query,
+        status: state.items.isEmpty ? ItemsStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (requestId != _requestId) {
@@ -362,6 +382,7 @@ class ItemsController extends StateNotifier<ItemsState> {
           action: action,
           value: normalizedValue,
         ),
+        cancelToken: _cancelToken,
       );
 
       final bulkStatus = result.errors.isEmpty
@@ -417,19 +438,23 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   // Phase 15: Import / Export / Asset-ID lookup
 
-  Future<int> importItems(File csvFile) => _repository.importItems(csvFile);
+  Future<int> importItems(File csvFile) => _repository.importItems(csvFile, cancelToken: _cancelToken);
 
-  Future<Uint8List> exportItems() => _repository.exportItems();
+  Future<Uint8List> exportItems() => _repository.exportItems(cancelToken: _cancelToken);
 
   Future<Uint8List> exportSelected() {
     final ids = state.selectedItemIds.toList(growable: false);
-    return _repository.exportItems(itemIds: ids);
+    return _repository.exportItems(itemIds: ids, cancelToken: _cancelToken);
   }
 
   Future<bool> saveAsTemplate(String itemId) async {
     try {
-      await _repository.saveAsTemplate(itemId);
+      await _repository.saveAsTemplate(itemId, cancelToken: _cancelToken);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printLog('[ItemsController] saveAsTemplate: $e');
+      return false;
     } catch (e) {
       printLog('[ItemsController] saveAsTemplate: $e');
       return false;
@@ -437,7 +462,7 @@ class ItemsController extends StateNotifier<ItemsState> {
   }
 
   Future<ItemSummary?> lookupByAssetId(String assetId) =>
-      _repository.getItemByAssetId(assetId);
+      _repository.getItemByAssetId(assetId, cancelToken: _cancelToken);
 
   Future<void> _applyQuery(ItemsQuery query) async {
     _searchDebounce?.cancel();
@@ -468,7 +493,7 @@ class ItemsController extends StateNotifier<ItemsState> {
     }
 
     try {
-      final page = await _repository.fetchItems(query);
+      final page = await _repository.fetchItems(query, cancelToken: _cancelToken);
       if (requestId != _requestId) {
         return;
       }
@@ -482,6 +507,16 @@ class ItemsController extends StateNotifier<ItemsState> {
         isRefreshing: refreshing ? false : state.isRefreshing,
         clearError: true,
         clearAppendError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[ItemsController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: state.items.isEmpty ? ItemsStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (requestId != _requestId) {

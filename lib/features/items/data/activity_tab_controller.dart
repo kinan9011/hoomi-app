@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -78,9 +79,12 @@ class ActivityTabState {
 final activityTabControllerProvider =
     StateNotifierProvider.autoDispose.family<ActivityTabController, ActivityTabState, String>(
   (ref, itemId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
     return ActivityTabController(
       itemId: itemId,
       repository: ref.read(itemsRepositoryProvider),
+      cancelToken: cancelToken,
     );
     // NO ..load() — widget initState triggers load
   },
@@ -90,10 +94,13 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
   ActivityTabController({
     required String itemId,
     required ItemsRepository repository,
+    required CancelToken cancelToken,
   })  : _repository = repository,
+        _cancelToken = cancelToken,
         super(ActivityTabState.initial(itemId));
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
 
   /// Load page 1 with the currently selected filter.
   Future<void> load() async {
@@ -107,12 +114,20 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         page: 1,
         pageSize: state.pageSize,
         eventType: state.selectedFilter,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         status: ActivityTabStatus.loaded,
         entries: page.items,
         currentPage: 1,
         totalCount: page.total,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ActivityTabController] load failed');
+      state = state.copyWith(
+        status: ActivityTabStatus.failure,
+        error: e,
       );
     } catch (error) {
       printError(error, null, '[ActivityTabController] load failed');
@@ -154,12 +169,21 @@ class ActivityTabController extends StateNotifier<ActivityTabState> {
         page: nextPage,
         pageSize: state.pageSize,
         eventType: state.selectedFilter,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         entries: [...state.entries, ...page.items], // D-13: append, not replace
         currentPage: nextPage,
         totalCount: page.total,
         isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ActivityTabController] loadMore failed');
+      state = state.copyWith(
+        isLoadingMore: false,
+        isLoadingMoreError: true,
+        error: e,
       );
     } catch (error) {
       printError(error, null, '[ActivityTabController] loadMore failed');

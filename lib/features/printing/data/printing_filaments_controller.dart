@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -52,8 +53,11 @@ class PrintingFilamentsState {
 final printingFilamentsControllerProvider = StateNotifierProvider<
     PrintingFilamentsController,
     PrintingFilamentsState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return PrintingFilamentsController(
     repository: ref.read(printingRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -61,11 +65,15 @@ final printingFilamentsControllerProvider = StateNotifierProvider<
 
 class PrintingFilamentsController
     extends StateNotifier<PrintingFilamentsState> {
-  PrintingFilamentsController({required PrintingRepository repository})
-    : _repository = repository,
-      super(const PrintingFilamentsState.initial());
+  PrintingFilamentsController({
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingFilamentsState.initial());
 
   final PrintingRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -76,7 +84,7 @@ class PrintingFilamentsController
     );
 
     try {
-      final filaments = await _repository.fetchFilaments();
+      final filaments = await _repository.fetchFilaments(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         status: filaments.isEmpty
@@ -84,6 +92,16 @@ class PrintingFilamentsController
             : PrintingFilamentsStatus.loaded,
         filaments: filaments,
         clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[PrintingFilamentsController] load failed');
+      state = state.copyWith(
+        status: state.filaments.isEmpty
+            ? PrintingFilamentsStatus.failure
+            : state.status,
+        error: error,
       );
     } catch (error) {
       if (!mounted) return;
@@ -105,7 +123,7 @@ class PrintingFilamentsController
       clearError: true,
     );
     try {
-      final filament = await _repository.createFilament(request);
+      final filament = await _repository.createFilament(request, cancelToken: _cancelToken);
       await load();
       if (mounted) {
         state = state.copyWith(
@@ -113,6 +131,19 @@ class PrintingFilamentsController
         );
       }
       return filament;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingFilamentsController] createFilament failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingFilamentMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
     } catch (error) {
       if (!mounted) rethrow;
       printError(
@@ -137,7 +168,7 @@ class PrintingFilamentsController
       clearError: true,
     );
     try {
-      final filament = await _repository.updateFilament(id, request);
+      final filament = await _repository.updateFilament(id, request, cancelToken: _cancelToken);
       await load();
       if (mounted) {
         state = state.copyWith(
@@ -145,6 +176,19 @@ class PrintingFilamentsController
         );
       }
       return filament;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingFilamentsController] updateFilament failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingFilamentMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
     } catch (error) {
       if (!mounted) rethrow;
       printError(
@@ -166,13 +210,25 @@ class PrintingFilamentsController
       clearError: true,
     );
     try {
-      await _repository.deleteFilament(id);
+      await _repository.deleteFilament(id, cancelToken: _cancelToken);
       await load();
       if (mounted) {
         state = state.copyWith(
           mutationStatus: PrintingFilamentMutationStatus.success,
         );
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingFilamentsController] deleteFilament failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingFilamentMutationStatus.failure,
+        error: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(

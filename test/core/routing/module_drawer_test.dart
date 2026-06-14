@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/routing/module_drawer.dart';
@@ -10,22 +11,8 @@ import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-class _MemoryStorage {
-  String? token;
-
-  Future<String?> read({required String key}) async => token;
-
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(const FlutterSecureStorage());
 }
 
 class _FakeRepository extends AuthRepository {
@@ -39,7 +26,7 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -53,7 +40,6 @@ class _FakePaymentRepository extends PaymentRepository {
 class _DrawerTestController extends AuthController {
   _DrawerTestController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
   }) {
     state = const AuthState(status: AuthStatus.unauthenticated);
@@ -93,7 +79,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _DrawerTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
 
@@ -120,7 +105,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _DrawerTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
 

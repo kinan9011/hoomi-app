@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -129,9 +130,12 @@ class TaxonomyState {
 
 final taxonomyControllerProvider =
     StateNotifierProvider<TaxonomyController, TaxonomyState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = TaxonomyController(
         locationsRepository: ref.read(locationsRepositoryProvider),
         tagsRepository: ref.read(tagsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load().._loadShowItems();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -150,14 +154,17 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
   TaxonomyController({
     required LocationsRepository locationsRepository,
     required TagsRepository tagsRepository,
+    required CancelToken cancelToken,
     SharedPreferencesAsync? prefs,
   }) : _locationsRepository = locationsRepository,
        _tagsRepository = tagsRepository,
+       _cancelToken = cancelToken,
        _prefs = prefs ?? SharedPreferencesAsync(),
        super(const TaxonomyState.initial());
 
   final LocationsRepository _locationsRepository;
   final TagsRepository _tagsRepository;
+  final CancelToken _cancelToken;
   final SharedPreferencesAsync _prefs;
 
   Future<void> load() async {
@@ -326,14 +333,22 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     Object? tagsError;
 
     try {
-      nextLocationTree = await _locationsRepository.fetchLocationTree(withItems: state.showItems);
+      nextLocationTree = await _locationsRepository.fetchLocationTree(withItems: state.showItems, cancelToken: _cancelToken);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TaxonomyController] fetchLocationTree failed');
+      locationsError = e;
     } catch (error) {
       printError(error, null, '[TaxonomyController] fetchLocationTree failed');
       locationsError = error;
     }
 
     try {
-      nextTags = await _tagsRepository.fetchTags();
+      nextTags = await _tagsRepository.fetchTags(cancelToken: _cancelToken);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TaxonomyController] fetchTags failed');
+      tagsError = e;
     } catch (error) {
       printError(error, null, '[TaxonomyController] fetchTags failed');
       tagsError = error;

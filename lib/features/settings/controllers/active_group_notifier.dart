@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,14 +21,20 @@ final activeGroupIdProvider = StateProvider<String?>((ref) => null);
 /// - [init] restores the persisted group ID on app startup.
 final activeGroupNotifierProvider =
     StateNotifierProvider<ActiveGroupNotifier, GroupInfo?>((ref) {
-  final notifier = ActiveGroupNotifier();
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
+  final notifier = ActiveGroupNotifier(cancelToken: cancelToken);
   notifier._ref = ref;
   notifier.init();
   return notifier;
 });
 
 class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
-  ActiveGroupNotifier() : super(null);
+  ActiveGroupNotifier({CancelToken? cancelToken})
+      : _cancelToken = cancelToken ?? CancelToken(),
+        super(null);
+
+  final CancelToken _cancelToken;
 
   /// Set by the production provider; null in tests.
   Ref? _ref;
@@ -47,7 +54,7 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
     try {
       final repo = _ref?.read(settingsRepositoryProvider);
       if (repo != null && mounted) {
-        final group = await repo.fetchGroup();
+        final group = await repo.fetchGroup(cancelToken: _cancelToken);
         if (mounted) {
           state = group;
           _ref?.read(activeGroupIdProvider.notifier).state = group.id;
@@ -55,6 +62,7 @@ class ActiveGroupNotifier extends StateNotifier<GroupInfo?> {
         }
       }
     } catch (e) {
+      if (e is DioException && e.type == DioExceptionType.cancel) return;
       printLog('[ActiveGroupNotifier] init fetchGroup: $e');
     }
   }

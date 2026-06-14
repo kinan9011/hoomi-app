@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_exception.dart';
@@ -93,9 +94,12 @@ class ShoppingDetailState {
 final shoppingDetailControllerProvider = StateNotifierProvider.autoDispose
     .family<ShoppingDetailController, ShoppingDetailState, String>(
   (ref, listId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
     final controller = ShoppingDetailController(
       listId: listId,
       repository: ref.read(shoppingRepositoryProvider),
+      cancelToken: cancelToken,
     )..load();
 
     // Subscribe to SSE events — re-fetch on mutations.
@@ -116,10 +120,13 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   ShoppingDetailController({
     required String listId,
     required ShoppingRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(ShoppingDetailState.initial(listId));
 
   final ShoppingRepository _repository;
+  final CancelToken _cancelToken;
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
@@ -156,7 +163,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.addItem(state.listId, request);
+      await _repository.addItem(state.listId, request, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -164,6 +171,14 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           itemMutationStatus: ShoppingMutationStatus.success,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] addItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingDetailController] addItem failed');
@@ -182,7 +197,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.updateItem(state.listId, itemId, request);
+      await _repository.updateItem(state.listId, itemId, request, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -190,6 +205,14 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           itemMutationStatus: ShoppingMutationStatus.success,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] updateItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingDetailController] updateItem failed');
@@ -217,7 +240,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.toggleItem(state.listId, itemId);
+      await _repository.toggleItem(state.listId, itemId, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -225,6 +248,17 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           itemMutationStatus: ShoppingMutationStatus.success,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] toggleItemChecked failed');
+      // Revert optimistic update by reloading from server.
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -250,7 +284,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.deleteItem(state.listId, itemId);
+      await _repository.deleteItem(state.listId, itemId, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -258,6 +292,14 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           itemMutationStatus: ShoppingMutationStatus.success,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] removeItem failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingDetailController] removeItem failed');
@@ -280,7 +322,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.uploadItemPhoto(state.listId, itemId, bytes, filename);
+      await _repository.uploadItemPhoto(state.listId, itemId, bytes, filename, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -288,6 +330,14 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
           itemMutationStatus: ShoppingMutationStatus.success,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] uploadItemPhoto failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -319,11 +369,19 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.deleteList(state.listId);
+      await _repository.deleteList(state.listId, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         deleteStatus: ShoppingMutationStatus.success,
         clearList: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] deleteList failed');
+      state = state.copyWith(
+        deleteStatus: ShoppingMutationStatus.failure,
+        deleteError: e,
       );
     } catch (error) {
       if (!mounted) return;
@@ -367,8 +425,8 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
       final results = await Future.wait([
-        _repository.fetchList(state.listId),
-        _repository.fetchItems(state.listId),
+        _repository.fetchList(state.listId, cancelToken: _cancelToken),
+        _repository.fetchItems(state.listId, cancelToken: _cancelToken),
       ]);
       if (!mounted) return;
       final detail = results[0] as ShoppingListOut;
@@ -379,6 +437,17 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         items: items,
         isRefreshing: false,
         clearError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] _loadDetail failed');
+      state = state.copyWith(
+        status: state.list == null
+            ? ShoppingDetailStatus.failure
+            : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (!mounted) return;

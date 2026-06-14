@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -34,24 +35,35 @@ class BomReportState {
 
 final bomReportControllerProvider =
     StateNotifierProvider<BomReportController, BomReportState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return BomReportController(
     repository: ref.read(reportsRepositoryProvider),
+    cancelToken: cancelToken,
   );
 });
 
 class BomReportController extends StateNotifier<BomReportState> {
-  BomReportController({required ReportsRepository repository})
-      : _repository = repository,
-        super(const BomReportState());
+  BomReportController({
+    required ReportsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const BomReportState());
 
   final ReportsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> download() async {
     state = state.copyWith(isLoading: true, error: null);
     try {
-      final bytes = await _repository.getBomCsv();
+      final bytes = await _repository.getBomCsv(cancelToken: _cancelToken);
       await _shareBytes(bytes, 'bill_of_materials.csv');
       state = state.copyWith(isLoading: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[BomReportController] download failed');
+      state = state.copyWith(isLoading: false, error: e);
     } catch (error) {
       printError(error, null, '[BomReportController] download failed');
       state = state.copyWith(isLoading: false, error: error);

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -59,17 +60,22 @@ class UsersState {
 
 final usersControllerProvider =
     StateNotifierProvider<UsersController, UsersState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return UsersController(
         repository: ref.read(adminRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class UsersController extends StateNotifier<UsersState> {
-  UsersController({required AdminRepository repository})
+  UsersController({required AdminRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const UsersState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
   static const _pageSize = 20;
 
   Future<void> load() async {
@@ -83,11 +89,16 @@ class UsersController extends StateNotifier<UsersState> {
         page: 1,
         pageSize: _pageSize,
         query: state.searchQuery,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         users: AsyncData(result.items),
         currentPage: 1,
       );
+    } on DioException catch (e, st) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, st, '[UsersController] load failed');
+      state = state.copyWith(users: AsyncError(e, st));
     } catch (e, st) {
       printError(e, st, '[UsersController] load failed');
       state = state.copyWith(users: AsyncError(e, st));
@@ -105,12 +116,20 @@ class UsersController extends StateNotifier<UsersState> {
         page: nextPage,
         pageSize: _pageSize,
         query: state.searchQuery,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         users: AsyncData([...existingItems, ...result.items]),
         currentPage: nextPage,
         hasMore: result.items.length == _pageSize,
         isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UsersController] loadMore failed');
+      state = state.copyWith(
+        isLoadingMore: false,
+        sectionError: e.toString(),
       );
     } catch (e) {
       printError(e, null, '[UsersController] loadMore failed');
@@ -129,8 +148,12 @@ class UsersController extends StateNotifier<UsersState> {
   Future<void> blockUser(String userId) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.blockUser(userId);
+      await _repository.blockUser(userId, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UsersController] blockUser failed');
+      state = state.copyWith(sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UsersController] blockUser failed');
       state = state.copyWith(sectionError: e.toString());
@@ -140,8 +163,12 @@ class UsersController extends StateNotifier<UsersState> {
   Future<void> unblockUser(String userId) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.unblockUser(userId);
+      await _repository.unblockUser(userId, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UsersController] unblockUser failed');
+      state = state.copyWith(sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UsersController] unblockUser failed');
       state = state.copyWith(sectionError: e.toString());
@@ -151,8 +178,12 @@ class UsersController extends StateNotifier<UsersState> {
   Future<void> deleteUser(String userId) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.deleteUser(userId);
+      await _repository.deleteUser(userId, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UsersController] deleteUser failed');
+      state = state.copyWith(sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UsersController] deleteUser failed');
       state = state.copyWith(sectionError: e.toString());
@@ -162,8 +193,12 @@ class UsersController extends StateNotifier<UsersState> {
   Future<void> assignRole(String userId, String role) async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.assignRole(userId, role);
+      await _repository.assignRole(userId, role, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UsersController] assignRole failed');
+      state = state.copyWith(sectionError: e.toString());
     } catch (e) {
       printError(e, null, '[UsersController] assignRole failed');
       state = state.copyWith(sectionError: e.toString());

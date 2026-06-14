@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,9 +57,12 @@ final templateDetailControllerProvider = StateNotifierProvider.autoDispose.famil
   TemplateDetailState,
   String
 >((ref, templateId) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return TemplateDetailController(
     templateId: templateId,
     repository: ref.read(templatesRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -70,21 +74,28 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
   TemplateDetailController({
     required String templateId,
     required TemplatesRepository repository,
+    required CancelToken cancelToken,
   })  : _repository = repository,
+        _cancelToken = cancelToken,
         super(TemplateDetailState.initial(templateId));
 
   final TemplatesRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(status: TemplateDetailStatus.loading, clearError: true);
     try {
-      final template = await _repository.fetchTemplate(state.templateId);
+      final template = await _repository.fetchTemplate(state.templateId, cancelToken: _cancelToken);
       if (mounted) {
         state = state.copyWith(
           status: TemplateDetailStatus.loaded,
           template: template,
         );
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplateDetailController] load failed');
+      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
     } on NotFoundException {
       if (mounted) state = state.copyWith(status: TemplateDetailStatus.notFound);
     } catch (error) {
@@ -95,8 +106,12 @@ class TemplateDetailController extends StateNotifier<TemplateDetailState> {
 
   Future<void> deleteTemplate(BuildContext context) async {
     try {
-      await _repository.deleteTemplate(state.templateId);
+      await _repository.deleteTemplate(state.templateId, cancelToken: _cancelToken);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplateDetailController] deleteTemplate failed');
+      if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[TemplateDetailController] deleteTemplate failed');
       if (mounted) state = state.copyWith(status: TemplateDetailStatus.failure, error: error);

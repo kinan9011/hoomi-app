@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/env.dart';
@@ -96,8 +97,11 @@ class SubscriptionTrackerListState {
 final subscriptionTrackerListControllerProvider = StateNotifierProvider<
     SubscriptionTrackerListController,
     SubscriptionTrackerListState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return SubscriptionTrackerListController(
     repository: ref.read(subscriptionTrackerRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -107,10 +111,13 @@ class SubscriptionTrackerListController
     extends StateNotifier<SubscriptionTrackerListState> {
   SubscriptionTrackerListController({
     required SubscriptionTrackerRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(const SubscriptionTrackerListState.initial());
 
   final SubscriptionTrackerRepository _repository;
+  final CancelToken _cancelToken;
   Timer? _searchDebounce;
 
   @override
@@ -133,6 +140,7 @@ class SubscriptionTrackerListController
       final subscriptions = await _repository.fetchSubscriptions(
         category: state.categoryFilter,
         active: state.activeFilter,
+        cancelToken: _cancelToken,
       );
       if (!mounted) return;
       state = state.copyWith(
@@ -143,13 +151,19 @@ class SubscriptionTrackerListController
         clearError: true,
       );
       _applyLocalFilters();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SubscriptionTrackerListController] load failed');
+      state = state.copyWith(
+        status: state.allSubscriptions.isEmpty
+            ? SubscriptionTrackerListStatus.failure
+            : state.status,
+        error: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SubscriptionTrackerListController] load failed',
-      );
+      printError(error, null, '[SubscriptionTrackerListController] load failed');
       state = state.copyWith(
         status: state.allSubscriptions.isEmpty
             ? SubscriptionTrackerListStatus.failure
@@ -215,20 +229,24 @@ class SubscriptionTrackerListController
       clearCreateError: true,
     );
     try {
-      await _repository.createSubscription(request);
+      await _repository.createSubscription(request, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.success,
       );
       if (!mounted) return;
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SubscriptionTrackerListController] createSubscription failed');
+      state = state.copyWith(
+        createStatus: SubscriptionTrackerMutationStatus.failure,
+        createError: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SubscriptionTrackerListController] createSubscription failed',
-      );
+      printError(error, null, '[SubscriptionTrackerListController] createSubscription failed');
       state = state.copyWith(
         createStatus: SubscriptionTrackerMutationStatus.failure,
         createError: error,

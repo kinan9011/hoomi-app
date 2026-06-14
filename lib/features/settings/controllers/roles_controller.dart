@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -48,30 +49,38 @@ class RolesState {
 
 final rolesControllerProvider =
     StateNotifierProvider<RolesController, RolesState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return RolesController(
         repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class RolesController extends StateNotifier<RolesState> {
-  RolesController({required SettingsRepository repository})
-    : _repository = repository,
-      super(const RolesState.initial());
+  RolesController({
+    required SettingsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const RolesState.initial());
 
   final SettingsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(roles: const AsyncLoading());
     try {
       final results = await Future.wait([
-        _repository.fetchRoles(),
-        _repository.fetchPermissions(),
+        _repository.fetchRoles(cancelToken: _cancelToken),
+        _repository.fetchPermissions(cancelToken: _cancelToken),
       ]);
       state = state.copyWith(
         roles: AsyncData(results[0] as List<GroupRole>),
         permissions: results[1] as List<RolePermissionCategory>,
       );
     } catch (error, stack) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, stack, '[RolesController] load failed');
       state = state.copyWith(roles: AsyncError(error, stack));
     }
@@ -85,13 +94,14 @@ class RolesController extends StateNotifier<RolesState> {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
       final newRole =
-          await _repository.createRole(name, description, permissions);
+          await _repository.createRole(name, description, permissions, cancelToken: _cancelToken);
       final current = state.roles.valueOrNull ?? [];
       state = state.copyWith(
         roles: AsyncData([newRole, ...current]),
         isSubmitting: false,
       );
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, null, '[RolesController] createRole failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
@@ -106,7 +116,7 @@ class RolesController extends StateNotifier<RolesState> {
   ) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.updateRole(id, name, description, permissions);
+      await _repository.updateRole(id, name, description, permissions, cancelToken: _cancelToken);
       final current = state.roles.valueOrNull ?? [];
       final updated = current
           .map(
@@ -121,6 +131,7 @@ class RolesController extends StateNotifier<RolesState> {
           .toList();
       state = state.copyWith(roles: AsyncData(updated), isSubmitting: false);
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, null, '[RolesController] updateRole failed');
       state =
           state.copyWith(isSubmitting: false, sectionError: error.toString());
@@ -130,13 +141,14 @@ class RolesController extends StateNotifier<RolesState> {
   Future<void> deleteRole(String id) async {
     state = state.copyWith(deletingId: id, clearSectionError: true);
     try {
-      await _repository.deleteRole(id);
+      await _repository.deleteRole(id, cancelToken: _cancelToken);
       final current = state.roles.valueOrNull ?? [];
       state = state.copyWith(
         roles: AsyncData(current.where((r) => r.id != id).toList()),
         clearDeletingId: true,
       );
     } catch (error) {
+      if (error is DioException && error.type == DioExceptionType.cancel) return;
       printError(error, null, '[RolesController] deleteRole failed');
       state = state.copyWith(
         clearDeletingId: true,

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -52,18 +53,23 @@ class FoodCategoriesState {
 
 final foodCategoriesControllerProvider =
     StateNotifierProvider<FoodCategoriesController, FoodCategoriesState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return FoodCategoriesController(
     repository: ref.read(foodRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
 class FoodCategoriesController
     extends StateNotifier<FoodCategoriesState> {
-  FoodCategoriesController({required FoodRepository repository})
+  FoodCategoriesController({required FoodRepository repository, required CancelToken cancelToken})
       : _repository = repository,
+        _cancelToken = cancelToken,
         super(const FoodCategoriesState.initial());
 
   final FoodRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -71,7 +77,7 @@ class FoodCategoriesController
       clearError: true,
     );
     try {
-      final result = await _repository.fetchCategories();
+      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         categories: result,
@@ -79,6 +85,14 @@ class FoodCategoriesController
             ? FoodCategoriesStatus.empty
             : FoodCategoriesStatus.loaded,
         clearError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[FoodCategoriesController] load failed');
+      state = state.copyWith(
+        status: FoodCategoriesStatus.failure,
+        error: e,
       );
     } catch (error) {
       if (!mounted) return;
@@ -98,7 +112,7 @@ class FoodCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.createCategory(request);
+      await _repository.createCategory(request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
@@ -122,7 +136,7 @@ class FoodCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.updateCategory(id, request);
+      await _repository.updateCategory(id, request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
@@ -146,7 +160,7 @@ class FoodCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.deleteCategory(id);
+      await _repository.deleteCategory(id, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: FoodCategoryMutationStatus.success);
@@ -173,7 +187,7 @@ class FoodCategoriesController
 
   Future<void> _reload() async {
     try {
-      final result = await _repository.fetchCategories();
+      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         categories: result,

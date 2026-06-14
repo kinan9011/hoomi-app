@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -83,17 +84,26 @@ class TemplatesState {
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final templatesControllerProvider =
     StateNotifierProvider<TemplatesController, TemplatesState>(
-  (ref) => TemplatesController(
-    repository: ref.read(templatesRepositoryProvider),
-  ),
+  (ref) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
+    return TemplatesController(
+      repository: ref.read(templatesRepositoryProvider),
+      cancelToken: cancelToken,
+    );
+  },
 );
 
 class TemplatesController extends StateNotifier<TemplatesState> {
-  TemplatesController({required TemplatesRepository repository})
-      : _repository = repository,
-        super(const TemplatesState.initial());
+  TemplatesController({
+    required TemplatesRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const TemplatesState.initial());
 
   final TemplatesRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -107,12 +117,20 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       final page = await _repository.fetchTemplates(
         page: 1,
         pageSize: 25,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         status: TemplatesLoadStatus.loaded,
         templates: page.items,
         currentPage: 1,
         hasMore: page.total > page.items.length,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplatesController] load failed');
+      state = state.copyWith(
+        status: TemplatesLoadStatus.failure,
+        error: e,
       );
     } catch (error) {
       printError(error, null, '[TemplatesController] load failed');
@@ -137,6 +155,7 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       final page = await _repository.fetchTemplates(
         page: nextPage,
         pageSize: 25,
+        cancelToken: _cancelToken,
       );
       final allTemplates = [...state.templates, ...page.items];
       state = state.copyWith(
@@ -145,6 +164,11 @@ class TemplatesController extends StateNotifier<TemplatesState> {
         hasMore: page.total > allTemplates.length,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplatesController] loadMore failed');
+      // Pagination failures go to appendError, not mutationError.
+      state = state.copyWith(isLoadingMore: false, appendError: e);
     } catch (error) {
       printError(error, null, '[TemplatesController] loadMore failed');
       // Pagination failures go to appendError, not mutationError.
@@ -168,10 +192,15 @@ class TemplatesController extends StateNotifier<TemplatesState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.createTemplate(body);
+      await _repository.createTemplate(body, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[TemplatesController] createTemplate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
+      return false;
     } catch (error) {
       printError(error, null, '[TemplatesController] createTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -184,10 +213,15 @@ class TemplatesController extends StateNotifier<TemplatesState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.updateTemplate(id, body);
+      await _repository.updateTemplate(id, body, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[TemplatesController] updateTemplate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
+      return false;
     } catch (error) {
       printError(error, null, '[TemplatesController] updateTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -199,9 +233,13 @@ class TemplatesController extends StateNotifier<TemplatesState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.deleteTemplate(id);
+      await _repository.deleteTemplate(id, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplatesController] deleteTemplate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
     } catch (error) {
       printError(error, null, '[TemplatesController] deleteTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -212,9 +250,13 @@ class TemplatesController extends StateNotifier<TemplatesState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.duplicateTemplate(id);
+      await _repository.duplicateTemplate(id, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[TemplatesController] duplicateTemplate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
     } catch (error) {
       printError(error, null, '[TemplatesController] duplicateTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -233,9 +275,15 @@ class TemplatesController extends StateNotifier<TemplatesState> {
       final item = await _repository.createItemFromTemplate(
         id,
         locationId: locationId,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(isSubmitting: false);
       return item;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return null;
+      printError(e, null, '[TemplatesController] createItemFromTemplate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
+      return null;
     } catch (error) {
       printError(error, null, '[TemplatesController] createItemFromTemplate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);

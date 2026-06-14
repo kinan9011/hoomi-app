@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -62,19 +63,26 @@ class ShoppingStoresState {
 
 final shoppingStoresControllerProvider =
     StateNotifierProvider<ShoppingStoresController, ShoppingStoresState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return ShoppingStoresController(
         repository: ref.read(shoppingRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
-  ShoppingStoresController({required ShoppingRepository repository})
-    : _repository = repository,
-      super(const ShoppingStoresState.initial());
+  ShoppingStoresController({
+    required ShoppingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const ShoppingStoresState.initial());
 
   final ShoppingRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -83,6 +91,14 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
     );
     try {
       await _reload();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] load failed');
+      state = state.copyWith(
+        status: ShoppingStoresStatus.failure,
+        error: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingStoresController] load failed');
@@ -96,15 +112,15 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
   Future<void> retry() => load();
 
   Future<void> createStore(StoreCreate request) async {
-    await _runMutation(() => _repository.createStore(request));
+    await _runMutation(() => _repository.createStore(request, cancelToken: _cancelToken));
   }
 
   Future<void> updateStore(String id, StoreUpdate request) async {
-    await _runMutation(() => _repository.updateStore(id, request));
+    await _runMutation(() => _repository.updateStore(id, request, cancelToken: _cancelToken));
   }
 
   Future<void> deleteStore(String id) async {
-    await _runMutation(() => _repository.deleteStore(id));
+    await _runMutation(() => _repository.deleteStore(id, cancelToken: _cancelToken));
   }
 
   Future<void> loadAisles(String storeId, {bool forceRefresh = false}) async {
@@ -114,11 +130,15 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
       return;
     }
     try {
-      final result = await _repository.fetchAisles(storeId);
+      final result = await _repository.fetchAisles(storeId, cancelToken: _cancelToken);
       if (!mounted) return;
       final updated = Map<String, List<AisleOut>>.of(state.aislesCache)
         ..[storeId] = result;
       state = state.copyWith(aislesCache: updated);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] loadAisles failed for $storeId');
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -130,7 +150,7 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
   }
 
   Future<void> createAisle(String storeId, AisleCreate request) async {
-    await _runMutation(() => _repository.createAisle(storeId, request));
+    await _runMutation(() => _repository.createAisle(storeId, request, cancelToken: _cancelToken));
     await loadAisles(storeId, forceRefresh: true);
   }
 
@@ -140,13 +160,13 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
     AisleUpdate request,
   ) async {
     await _runMutation(
-      () => _repository.updateAisle(storeId, aisleId, request),
+      () => _repository.updateAisle(storeId, aisleId, request, cancelToken: _cancelToken),
     );
     await loadAisles(storeId, forceRefresh: true);
   }
 
   Future<void> deleteAisle(String storeId, String aisleId) async {
-    await _runMutation(() => _repository.deleteAisle(storeId, aisleId));
+    await _runMutation(() => _repository.deleteAisle(storeId, aisleId, cancelToken: _cancelToken));
     await loadAisles(storeId, forceRefresh: true);
   }
 
@@ -159,7 +179,7 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
 
   Future<void> _reload() async {
     try {
-      final result = await _repository.fetchStores();
+      final result = await _repository.fetchStores(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         stores: result,
@@ -167,6 +187,16 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
             ? ShoppingStoresStatus.empty
             : ShoppingStoresStatus.loaded,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] _reload failed');
+      if (state.status == ShoppingStoresStatus.loading) {
+        state = state.copyWith(
+          status: ShoppingStoresStatus.failure,
+          error: e,
+        );
+      }
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingStoresController] _reload failed');
@@ -190,6 +220,14 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
       await _reload();
       if (!mounted) return;
       state = state.copyWith(mutationStatus: ShoppingMutationStatus.success);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] mutation failed');
+      state = state.copyWith(
+        mutationStatus: ShoppingMutationStatus.failure,
+        mutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[ShoppingStoresController] mutation failed');

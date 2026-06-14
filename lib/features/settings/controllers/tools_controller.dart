@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -39,26 +40,41 @@ class ToolsState {
 
 final toolsControllerProvider =
     StateNotifierProvider<ToolsController, ToolsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return ToolsController(
         repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
       );
     });
 
 class ToolsController extends StateNotifier<ToolsState> {
-  ToolsController({required SettingsRepository repository})
-    : _repository = repository,
-      super(const ToolsState.initial());
+  ToolsController({
+    required SettingsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const ToolsState.initial());
 
   final SettingsRepository _repository;
+  final CancelToken _cancelToken;
 
   /// Exports a backup of the specified modules and returns the bytes.
   /// Returns null on error (sectionError is set).
   Future<Uint8List?> exportBackup(List<String> modules) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      final bytes = await _repository.exportBackup(modules);
+      final bytes = await _repository.exportBackup(modules, cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       return bytes;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return null;
+      printError(e, null, '[ToolsController] exportBackup failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return null;
     } catch (error) {
       printError(error, null, '[ToolsController] exportBackup failed');
       state = state.copyWith(
@@ -73,9 +89,17 @@ class ToolsController extends StateNotifier<ToolsState> {
   Future<bool> importBackup(File file, String strategy) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.importBackup(file, strategy);
+      await _repository.importBackup(file, strategy, cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[ToolsController] importBackup failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return false;
     } catch (error) {
       printError(error, null, '[ToolsController] importBackup failed');
       state = state.copyWith(
@@ -90,9 +114,17 @@ class ToolsController extends StateNotifier<ToolsState> {
   Future<bool> runUtility(String action) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.runUtility(action);
+      await _repository.runUtility(action, cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[ToolsController] runUtility failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return false;
     } catch (error) {
       printError(error, null, '[ToolsController] runUtility failed');
       state = state.copyWith(
@@ -109,9 +141,17 @@ class ToolsController extends StateNotifier<ToolsState> {
     if (confirmation != 'DELETE') return false;
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.wipeInventory();
+      await _repository.wipeInventory(cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       return true;
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return false;
+      printError(e, null, '[ToolsController] wipeInventory failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return false;
     } catch (error) {
       printError(error, null, '[ToolsController] wipeInventory failed');
       state = state.copyWith(

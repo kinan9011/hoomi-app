@@ -155,9 +155,12 @@ final recipeDetailControllerProvider = StateNotifierProvider.autoDispose.family<
     RecipeDetailController,
     RecipeDetailState,
     String>((ref, recipeId) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return RecipeDetailController(
     recipeId: recipeId,
     repository: ref.read(recipesRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -167,10 +170,13 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
   RecipeDetailController({
     required String recipeId,
     required RecipesRepository repository,
+    required CancelToken cancelToken,
   }) : _repository = repository,
+       _cancelToken = cancelToken,
        super(RecipeDetailState.initial(recipeId));
 
   final RecipesRepository _repository;
+  final CancelToken _cancelToken;
 
   // ─── Load / Refresh / Retry ──────────────────────────────────────────────────
 
@@ -205,10 +211,18 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       clearDeleteError: true,
     );
     try {
-      await _repository.deleteRecipe(state.recipeId);
+      await _repository.deleteRecipe(state.recipeId, cancelToken: _cancelToken);
       state = state.copyWith(
         deleteStatus: RecipeMutationStatus.success,
         clearDetail: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] deleteRecipe failed');
+      state = state.copyWith(
+        deleteStatus: RecipeMutationStatus.failure,
+        deleteError: error,
       );
     } catch (error) {
       if (!mounted) return;
@@ -231,17 +245,17 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
 
   Future<void> addIngredient(RecipeIngredientCreate request) =>
       _runIngredientMutation(
-        () => _repository.addIngredient(state.recipeId, request),
+        () => _repository.addIngredient(state.recipeId, request, cancelToken: _cancelToken),
       );
 
   Future<void> updateIngredient(String id, RecipeIngredientUpdate request) =>
       _runIngredientMutation(
-        () => _repository.updateIngredient(state.recipeId, id, request),
+        () => _repository.updateIngredient(state.recipeId, id, request, cancelToken: _cancelToken),
       );
 
   Future<void> deleteIngredient(String id) =>
       _runIngredientMutation(
-        () => _repository.deleteIngredient(state.recipeId, id),
+        () => _repository.deleteIngredient(state.recipeId, id, cancelToken: _cancelToken),
       );
 
   void clearIngredientFeedback() {
@@ -255,23 +269,23 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
 
   Future<void> createStep(RecipeStepCreate request) =>
       _runStepMutation(
-        () => _repository.createStep(state.recipeId, request),
+        () => _repository.createStep(state.recipeId, request, cancelToken: _cancelToken),
       );
 
   Future<void> updateStep(String stepId, RecipeStepUpdate request) =>
       _runStepMutation(
-        () => _repository.updateStep(state.recipeId, stepId, request),
+        () => _repository.updateStep(state.recipeId, stepId, request, cancelToken: _cancelToken),
       );
 
   Future<void> deleteStep(String stepId) =>
-      _runStepMutation(() => _repository.deleteStep(state.recipeId, stepId));
+      _runStepMutation(() => _repository.deleteStep(state.recipeId, stepId, cancelToken: _cancelToken));
 
   Future<void> reorderSteps(List<String> stepIds) =>
-      _runStepMutation(() => _repository.reorderSteps(state.recipeId, stepIds));
+      _runStepMutation(() => _repository.reorderSteps(state.recipeId, stepIds, cancelToken: _cancelToken));
 
   Future<void> uploadStepPhoto(String stepId, FormData formData) =>
       _runStepMutation(
-        () => _repository.uploadStepPhoto(state.recipeId, stepId, formData),
+        () => _repository.uploadStepPhoto(state.recipeId, stepId, formData, cancelToken: _cancelToken),
       );
 
   void clearStepFeedback() {
@@ -285,22 +299,22 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
 
   Future<void> uploadPhoto(FormData formData) =>
       _runPhotoMutation(
-        () => _repository.uploadPhoto(state.recipeId, formData),
+        () => _repository.uploadPhoto(state.recipeId, formData, cancelToken: _cancelToken),
       );
 
   Future<void> updatePhoto(String photoId, RecipePhotoUpdate request) =>
       _runPhotoMutation(
-        () => _repository.updatePhoto(state.recipeId, photoId, request),
+        () => _repository.updatePhoto(state.recipeId, photoId, request, cancelToken: _cancelToken),
       );
 
   Future<void> deletePhoto(String photoId) =>
       _runPhotoMutation(
-        () => _repository.deletePhoto(state.recipeId, photoId),
+        () => _repository.deletePhoto(state.recipeId, photoId, cancelToken: _cancelToken),
       );
 
   Future<void> setPhotoCover(String photoId) =>
       _runPhotoMutation(
-        () => _repository.setPhotoCover(state.recipeId, photoId),
+        () => _repository.setPhotoCover(state.recipeId, photoId, cancelToken: _cancelToken),
       );
 
   void clearPhotoFeedback() {
@@ -313,10 +327,10 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
   // ─── Tag Mutations ────────────────────────────────────────────────────────────
 
   Future<void> attachTag(String tagId) =>
-      _runTagMutation(() => _repository.attachTag(state.recipeId, tagId));
+      _runTagMutation(() => _repository.attachTag(state.recipeId, tagId, cancelToken: _cancelToken));
 
   Future<void> detachTag(String tagId) =>
-      _runTagMutation(() => _repository.detachTag(state.recipeId, tagId));
+      _runTagMutation(() => _repository.detachTag(state.recipeId, tagId, cancelToken: _cancelToken));
 
   void clearTagFeedback() {
     state = state.copyWith(
@@ -333,12 +347,20 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       clearFavoriteError: true,
     );
     try {
-      await _repository.toggleFavorite(state.recipeId);
+      await _repository.toggleFavorite(state.recipeId, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != RecipeDetailStatus.failure) {
         state = state.copyWith(favoriteStatus: RecipeMutationStatus.success);
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] toggleFavorite failed');
+      state = state.copyWith(
+        favoriteStatus: RecipeMutationStatus.failure,
+        favoriteError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[RecipeDetailController] toggleFavorite failed');
@@ -366,11 +388,23 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
     );
     try {
       final result =
-          await _repository.addToShoppingList(state.recipeId, request);
+          await _repository.addToShoppingList(state.recipeId, request, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         addToListStatus: RecipeMutationStatus.success,
         addToListResult: result,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] addToShoppingList failed',
+      );
+      state = state.copyWith(
+        addToListStatus: RecipeMutationStatus.failure,
+        addToListError: error,
       );
     } catch (error) {
       if (!mounted) return;
@@ -398,13 +432,24 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
 
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchRecipe(state.recipeId);
+      final detail = await _repository.fetchRecipe(state.recipeId, cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         status: RecipeDetailStatus.loaded,
         detail: detail,
         isRefreshing: false,
         clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] _loadDetail failed');
+      state = state.copyWith(
+        status: state.detail == null
+            ? RecipeDetailStatus.failure
+            : state.status,
+        error: error,
+        isRefreshing: false,
       );
     } catch (error) {
       if (!mounted) return;
@@ -439,6 +484,18 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       if (state.status != RecipeDetailStatus.failure) {
         state = state.copyWith(ingredientStatus: RecipeMutationStatus.success);
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] ingredient mutation failed',
+      );
+      state = state.copyWith(
+        ingredientStatus: RecipeMutationStatus.failure,
+        ingredientError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -465,6 +522,18 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       if (state.status != RecipeDetailStatus.failure) {
         state = state.copyWith(stepStatus: RecipeMutationStatus.success);
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] step mutation failed',
+      );
+      state = state.copyWith(
+        stepStatus: RecipeMutationStatus.failure,
+        stepError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -491,6 +560,18 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       if (state.status != RecipeDetailStatus.failure) {
         state = state.copyWith(photoStatus: RecipeMutationStatus.success);
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] photo mutation failed',
+      );
+      state = state.copyWith(
+        photoStatus: RecipeMutationStatus.failure,
+        photoError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(
@@ -517,6 +598,18 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       if (state.status != RecipeDetailStatus.failure) {
         state = state.copyWith(tagStatus: RecipeMutationStatus.success);
       }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] tag mutation failed',
+      );
+      state = state.copyWith(
+        tagStatus: RecipeMutationStatus.failure,
+        tagError: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(

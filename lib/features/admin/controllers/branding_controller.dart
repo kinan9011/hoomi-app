@@ -1,5 +1,6 @@
 // ignore_for_file: unused_import
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -47,23 +48,34 @@ class BrandingState {
 
 final brandingControllerProvider =
     StateNotifierProvider<BrandingController, BrandingState>(
-      (ref) => BrandingController(
-        repository: ref.read(adminRepositoryProvider),
-      )..load(),
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return BrandingController(
+          repository: ref.read(adminRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
     );
 
 class BrandingController extends StateNotifier<BrandingState> {
-  BrandingController({required AdminRepository repository})
+  BrandingController({required AdminRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const BrandingState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(branding: const AsyncLoading());
     try {
-      final data = await _repository.fetchBranding();
+      final data = await _repository.fetchBranding(cancelToken: _cancelToken);
       state = state.copyWith(branding: AsyncData(data));
+    } on DioException catch (e, stack) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, stack, '[BrandingController] load failed');
+      state = state.copyWith(branding: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[BrandingController] load failed');
       state = state.copyWith(branding: AsyncError(error, stack));
@@ -73,11 +85,19 @@ class BrandingController extends StateNotifier<BrandingState> {
   Future<void> save(BrandingInput input) async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.saveBranding(input);
+      await _repository.saveBranding(input, cancelToken: _cancelToken);
       if (state.pendingLogoPath != null) {
         try {
-          await _repository.uploadLogo(state.pendingLogoPath!);
+          await _repository.uploadLogo(state.pendingLogoPath!, cancelToken: _cancelToken);
           state = state.copyWith(clearPendingLogoPath: true);
+        } on DioException catch (e) {
+          if (e.type == DioExceptionType.cancel) return;
+          printError(e, null, '[BrandingController] uploadLogo failed');
+          state = state.copyWith(
+            isSubmitting: false,
+            sectionError: 'Logo upload failed: ${e.toString()}',
+          );
+          return;
         } catch (error) {
           printError(error, null, '[BrandingController] uploadLogo failed');
           state = state.copyWith(
@@ -88,6 +108,14 @@ class BrandingController extends StateNotifier<BrandingState> {
         }
       }
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[BrandingController] save failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (error) {
       printError(error, null, '[BrandingController] save failed');
       state = state.copyWith(
@@ -106,8 +134,12 @@ class BrandingController extends StateNotifier<BrandingState> {
   Future<void> deleteLogo() async {
     state = state.copyWith(clearSectionError: true);
     try {
-      await _repository.deleteLogo();
+      await _repository.deleteLogo(cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[BrandingController] deleteLogo failed');
+      state = state.copyWith(sectionError: e.toString());
     } catch (error) {
       printError(error, null, '[BrandingController] deleteLogo failed');
       state = state.copyWith(sectionError: error.toString());

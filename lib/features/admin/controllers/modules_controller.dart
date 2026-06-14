@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -33,23 +34,34 @@ class ModulesState {
 
 final modulesControllerProvider =
     StateNotifierProvider<ModulesController, ModulesState>(
-      (ref) => ModulesController(
-        repository: ref.read(adminRepositoryProvider),
-      )..load(),
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return ModulesController(
+          repository: ref.read(adminRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
     );
 
 class ModulesController extends StateNotifier<ModulesState> {
-  ModulesController({required AdminRepository repository})
+  ModulesController({required AdminRepository repository, required CancelToken cancelToken})
       : _repository = repository,
+        _cancelToken = cancelToken,
         super(const ModulesState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(modules: const AsyncLoading());
     try {
-      final data = await _repository.fetchModules();
+      final data = await _repository.fetchModules(cancelToken: _cancelToken);
       state = state.copyWith(modules: AsyncData(data));
+    } on DioException catch (e, stack) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, stack, '[ModulesController] load failed');
+      state = state.copyWith(modules: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[ModulesController] load failed');
       state = state.copyWith(modules: AsyncError(error, stack));
@@ -60,8 +72,13 @@ class ModulesController extends StateNotifier<ModulesState> {
     if (state.actionId == id) return;
     state = state.copyWith(actionId: id, clearSectionError: true);
     try {
-      await _repository.toggleModule(id, enabled);
+      await _repository.toggleModule(id, enabled, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[ModulesController] toggleModule failed');
+      state = state.copyWith(clearActionId: true, sectionError: e.toString());
+      return;
     } catch (error) {
       printError(error, null, '[ModulesController] toggleModule failed');
       state = state.copyWith(clearActionId: true, sectionError: error.toString());

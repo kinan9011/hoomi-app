@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -57,9 +58,12 @@ class NotificationPreferencesState {
 final notificationPreferencesControllerProvider =
     StateNotifierProvider<NotificationPreferencesController,
         NotificationPreferencesState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return NotificationPreferencesController(
     notifRepo: ref.read(notificationsRepositoryProvider),
     settingsRepo: ref.read(settingsRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -68,20 +72,23 @@ class NotificationPreferencesController
   NotificationPreferencesController({
     required NotificationsRepository notifRepo,
     required SettingsRepository settingsRepo,
+    required CancelToken cancelToken,
   }) : _notifRepo = notifRepo,
        _settingsRepo = settingsRepo,
+       _cancelToken = cancelToken,
        super(const NotificationPreferencesState.initial());
 
   final NotificationsRepository _notifRepo;
   final SettingsRepository _settingsRepo;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(preferences: const AsyncLoading());
     try {
       final results = await Future.wait([
-        _notifRepo.fetchPreferencesList(),
-        _settingsRepo.fetchNotifiers(),
-        _notifRepo.fetchTriggers(),
+        _notifRepo.fetchPreferencesList(cancelToken: _cancelToken),
+        _settingsRepo.fetchNotifiers(cancelToken: _cancelToken),
+        _notifRepo.fetchTriggers(cancelToken: _cancelToken),
       ]);
       final prefs = results[0] as List<NotificationPreference>;
       final notifiers = results[1] as List<GroupNotifier>;
@@ -98,6 +105,10 @@ class NotificationPreferencesController
         notifiers: notifiers,
         triggers: triggerMap,
       );
+    } on DioException catch (e, st) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, st, '[NotificationPreferencesController] load failed');
+      state = state.copyWith(preferences: AsyncError(e, st));
     } catch (e, st) {
       printError(e, st, '[NotificationPreferencesController] load failed');
       state = state.copyWith(preferences: AsyncError(e, st));
@@ -152,10 +163,14 @@ class NotificationPreferencesController
         }
       }
       await Future.wait([
-        _notifRepo.updatePreferencesList(state.preferences.value ?? []),
-        _notifRepo.updateTriggers(triggerList),
+        _notifRepo.updatePreferencesList(state.preferences.value ?? [], cancelToken: _cancelToken),
+        _notifRepo.updateTriggers(triggerList, cancelToken: _cancelToken),
       ]);
       state = state.copyWith(isSubmitting: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[NotificationPreferencesController] save failed');
+      state = state.copyWith(isSubmitting: false, saveError: e.toString());
     } catch (e) {
       // Store error in state so the UI can surface it via ref.listen.
       printError(e, null, '[NotificationPreferencesController] save failed');

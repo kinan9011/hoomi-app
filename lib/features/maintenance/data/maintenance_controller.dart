@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -82,8 +83,11 @@ class MaintenanceState {
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final maintenanceControllerProvider =
     StateNotifierProvider<MaintenanceController, MaintenanceState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   final controller = MaintenanceController(
     repository: ref.read(maintenanceRepositoryProvider),
+    cancelToken: cancelToken,
   );
 
   ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -98,11 +102,13 @@ final maintenanceControllerProvider =
 });
 
 class MaintenanceController extends StateNotifier<MaintenanceState> {
-  MaintenanceController({required MaintenanceRepository repository})
+  MaintenanceController({required MaintenanceRepository repository, required CancelToken cancelToken})
       : _repository = repository,
+        _cancelToken = cancelToken,
         super(const MaintenanceState.initial());
 
   final MaintenanceRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -117,6 +123,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         status: state.activeTab.name,
         page: 1,
         pageSize: 25,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         status: MaintenanceLoadStatus.loaded,
@@ -124,6 +131,14 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         currentPage: 1,
         hasMore: page.total > page.items.length,
         isLoadingMore: false, // defensive reset in case load() is called while loadMore is in-flight
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MaintenanceController] load failed');
+      state = state.copyWith(
+        status: MaintenanceLoadStatus.failure,
+        error: e,
+        isLoadingMore: false,
       );
     } catch (error) {
       printError(error, null, '[MaintenanceController] load failed');
@@ -149,6 +164,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         status: state.activeTab.name,
         page: nextPage,
         pageSize: 25,
+        cancelToken: _cancelToken,
       );
       final allEntries = [...state.entries, ...page.items];
       state = state.copyWith(
@@ -157,6 +173,10 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         hasMore: page.total > allEntries.length,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MaintenanceController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, mutationError: e);
     } catch (error) {
       printError(error, null, '[MaintenanceController] loadMore failed');
       state = state.copyWith(isLoadingMore: false, mutationError: error);
@@ -179,7 +199,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.markComplete(entry.id, name: entry.name);
+      await _repository.markComplete(entry.id, name: entry.name, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -201,9 +221,14 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         entry.id,
         name: entry.name,
         newScheduledDate: newDate,
+        cancelToken: _cancelToken,
       );
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MaintenanceController] snooze failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
     } catch (error) {
       printError(error, null, '[MaintenanceController] snooze failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -224,9 +249,14 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
         entry.id,
         name: entry.name,
         newScheduledDate: newScheduledDate,
+        cancelToken: _cancelToken,
       );
       await load();
       state = state.copyWith(isSubmitting: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MaintenanceController] snoozeToDate failed');
+      state = state.copyWith(isSubmitting: false, mutationError: e);
     } catch (error) {
       printError(error, null, '[MaintenanceController] snoozeToDate failed');
       state = state.copyWith(isSubmitting: false, mutationError: error);
@@ -237,7 +267,7 @@ class MaintenanceController extends StateNotifier<MaintenanceState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.deleteEntry(entryId);
+      await _repository.deleteEntry(entryId, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {

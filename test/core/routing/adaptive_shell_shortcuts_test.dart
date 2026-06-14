@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
-import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/websocket/websocket_provider.dart';
 import 'package:hoomi_app/core/websocket/websocket_service.dart';
@@ -53,7 +53,7 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -68,10 +68,10 @@ class _FakeSettingsRepository extends SettingsRepository {
   _FakeSettingsRepository() : super(Dio());
 
   @override
-  Future<AuthUser> fetchProfile() async => _authenticatedUser;
+  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async => _authenticatedUser;
 
   @override
-  Future<AuthUser> updateProfile(UserUpdateRequest request) async {
+  Future<AuthUser> updateProfile(UserUpdateRequest request, {CancelToken? cancelToken}) async {
     return _authenticatedUser;
   }
 }
@@ -109,7 +109,6 @@ class _TestServerConfigController extends ServerConfigController {
 class _ShellTestController extends AuthController {
   _ShellTestController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
   }) {
     state = const AuthState(
@@ -124,7 +123,7 @@ class _ShellTestController extends AuthController {
 
 class _ShellDashboardController extends DashboardController {
   _ShellDashboardController()
-    : super(repository: _FakeDashboardRepository()) {
+    : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -162,7 +161,7 @@ class _ShellDashboardController extends DashboardController {
 }
 
 class _ShellItemsController extends ItemsController {
-  _ShellItemsController() : super(repository: _FakeItemsRepository()) {
+  _ShellItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],
@@ -228,7 +227,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _ShellTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
     final dashboardController = _ShellDashboardController();
@@ -256,7 +254,6 @@ void main() {
             (ref) => initialLocation,
           ),
           webSocketServiceProvider.overrideWithValue(fakeWsService),
-          wsEventListenerProvider.overrideWithValue(null),
         ],
         child: const HoomiApp(),
       ),

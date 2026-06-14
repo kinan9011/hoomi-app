@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -60,22 +61,29 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   FloorPlanController({
     required LocationsRepository repository,
     required String locationId,
+    required CancelToken cancelToken,
   }) : _repository = repository,
        _locationId = locationId,
+       _cancelToken = cancelToken,
        super(const FloorPlanState.initial());
 
   final LocationsRepository _repository;
   final String _locationId;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(loadStatus: FloorPlanLoadStatus.loading);
     try {
-      final plan = await _repository.fetchFloorPlan(_locationId);
+      final plan = await _repository.fetchFloorPlan(_locationId, cancelToken: _cancelToken);
       if (plan == null) {
         state = state.copyWith(loadStatus: FloorPlanLoadStatus.empty);
       } else {
         state = state.copyWith(loadStatus: FloorPlanLoadStatus.loaded, floorPlan: plan);
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FloorPlanController] load failed');
+      state = state.copyWith(loadStatus: FloorPlanLoadStatus.failure, error: e);
     } catch (error) {
       printError(error, null, '[FloorPlanController] load failed');
       state = state.copyWith(loadStatus: FloorPlanLoadStatus.failure, error: error);
@@ -85,11 +93,18 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   Future<void> uploadFloorPlan(String filePath) async {
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.uploading);
     try {
-      final result = await _repository.uploadFloorPlan(_locationId, filePath);
+      final result = await _repository.uploadFloorPlan(_locationId, filePath, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: result,
         loadStatus: FloorPlanLoadStatus.loaded,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FloorPlanController] uploadFloorPlan failed');
+      state = state.copyWith(
+        mutationStatus: FloorPlanMutationStatus.failure,
+        mutationError: e,
       );
     } catch (error) {
       printError(error, null, '[FloorPlanController] uploadFloorPlan failed');
@@ -116,10 +131,17 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final updatedMarkers = [...existing, newMarker];
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      final result = await _repository.updateFloorPlanMarkers(_locationId, updatedMarkers);
+      final result = await _repository.updateFloorPlanMarkers(_locationId, updatedMarkers, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: result,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FloorPlanController] addMarker failed');
+      state = state.copyWith(
+        mutationStatus: FloorPlanMutationStatus.failure,
+        mutationError: e,
       );
     } catch (error) {
       printError(error, null, '[FloorPlanController] addMarker failed');
@@ -135,10 +157,17 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final filteredMarkers = existing.where((m) => m.id != markerId).toList(growable: false);
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      final result = await _repository.updateFloorPlanMarkers(_locationId, filteredMarkers);
+      final result = await _repository.updateFloorPlanMarkers(_locationId, filteredMarkers, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         floorPlan: result,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FloorPlanController] deleteMarker failed');
+      state = state.copyWith(
+        mutationStatus: FloorPlanMutationStatus.failure,
+        mutationError: e,
       );
     } catch (error) {
       printError(error, null, '[FloorPlanController] deleteMarker failed');
@@ -152,11 +181,18 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
   Future<void> deleteFloorPlan() async {
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.deleting);
     try {
-      await _repository.deleteFloorPlan(_locationId);
+      await _repository.deleteFloorPlan(_locationId, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
         clearFloorPlan: true,
         loadStatus: FloorPlanLoadStatus.empty,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[FloorPlanController] deleteFloorPlan failed');
+      state = state.copyWith(
+        mutationStatus: FloorPlanMutationStatus.failure,
+        mutationError: e,
       );
     } catch (error) {
       printError(error, null, '[FloorPlanController] deleteFloorPlan failed');
@@ -181,8 +217,13 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
 
 final floorPlanControllerProvider = StateNotifierProvider.autoDispose.family<
     FloorPlanController, FloorPlanState, String>(
-  (ref, locationId) => FloorPlanController(
-    repository: ref.read(locationsRepositoryProvider),
-    locationId: locationId,
-  )..load(),
+  (ref, locationId) {
+    final cancelToken = CancelToken();
+    ref.onDispose(cancelToken.cancel);
+    return FloorPlanController(
+      repository: ref.read(locationsRepositoryProvider),
+      locationId: locationId,
+      cancelToken: cancelToken,
+    )..load();
+  },
 );

@@ -140,7 +140,7 @@ class PaymentRepository {
     await InAppPurchase.instance.restorePurchases();
   }
 
-  Future<bool> checkServerHealth(String url) async {
+  Future<bool> checkServerHealth(String url, {CancelToken? cancelToken}) async {
     final bareDio = Dio(
       BaseOptions(
         connectTimeout: const Duration(seconds: 10),
@@ -149,7 +149,7 @@ class PaymentRepository {
     );
 
     try {
-      final response = await bareDio.getUri<void>(Uri.parse(url));
+      final response = await bareDio.getUri<void>(Uri.parse(url), cancelToken: cancelToken);
       return response.statusCode != null &&
           response.statusCode! >= 200 &&
           response.statusCode! < 300;

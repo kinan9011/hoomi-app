@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -56,8 +57,11 @@ class RecipeListState {
 
 final recipeListControllerProvider =
     StateNotifierProvider<RecipeListController, RecipeListState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = RecipeListController(
         repository: ref.read(recipesRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -75,11 +79,15 @@ final recipeListControllerProvider =
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class RecipeListController extends StateNotifier<RecipeListState> {
-  RecipeListController({required RecipesRepository repository})
-    : _repository = repository,
-      super(const RecipeListState.initial());
+  RecipeListController({
+    required RecipesRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const RecipeListState.initial());
 
   final RecipesRepository _repository;
+  final CancelToken _cancelToken;
   int _requestId = 0;
 
   Future<void> load() async {
@@ -133,7 +141,7 @@ class RecipeListController extends StateNotifier<RecipeListState> {
     }
 
     try {
-      final results = await _repository.fetchRecipes(query);
+      final results = await _repository.fetchRecipes(query, cancelToken: _cancelToken);
       if (requestId != _requestId) return;
 
       state = state.copyWith(
@@ -142,6 +150,17 @@ class RecipeListController extends StateNotifier<RecipeListState> {
         status: results.isEmpty ? RecipeListStatus.empty : RecipeListStatus.loaded,
         clearError: true,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[RecipeListController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? RecipeListStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
+      );
+      return;
     } catch (error) {
       if (requestId != _requestId) return;
 

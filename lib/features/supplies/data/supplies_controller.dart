@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -88,8 +89,11 @@ class SuppliesState {
 
 final suppliesControllerProvider =
     StateNotifierProvider<SuppliesController, SuppliesState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       final controller = SuppliesController(
         repository: ref.read(suppliesRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -106,11 +110,15 @@ final suppliesControllerProvider =
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class SuppliesController extends StateNotifier<SuppliesState> {
-  SuppliesController({required SuppliesRepository repository})
-    : _repository = repository,
-      super(const SuppliesState.initial());
+  SuppliesController({
+    required SuppliesRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const SuppliesState.initial());
 
   final SuppliesRepository _repository;
+  final CancelToken _cancelToken;
   Timer? _searchDebounce;
   int _requestId = 0;
 
@@ -162,7 +170,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
         page: nextPage,
         pageSize: pageSize,
       );
-      final page = await _repository.fetchSupplyItems(nextQuery);
+      final page = await _repository.fetchSupplyItems(nextQuery, cancelToken: _cancelToken);
       if (requestId != _requestId) return;
       final combined = [...state.items, ...page.items];
       state = state.copyWith(
@@ -173,6 +181,11 @@ class SuppliesController extends StateNotifier<SuppliesState> {
             combined.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
         isLoadingMore: false,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
+      printError(e, null, '[SuppliesController] loadMore failed');
+      state = state.copyWith(isLoadingMore: false, appendError: e);
     } catch (error) {
       if (requestId != _requestId) return;
       printError(error, null, '[SuppliesController] loadMore failed');
@@ -214,8 +227,15 @@ class SuppliesController extends StateNotifier<SuppliesState> {
       clearCreateError: true,
     );
     try {
-      await _repository.createSupplyItem(request);
+      await _repository.createSupplyItem(request, cancelToken: _cancelToken);
       state = state.copyWith(createStatus: SuppliesMutationStatus.success);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[SuppliesController] createItem failed');
+      state = state.copyWith(
+        createStatus: SuppliesMutationStatus.failure,
+        createError: e,
+      );
     } catch (error) {
       printError(error, null, '[SuppliesController] createItem failed');
       state = state.copyWith(
@@ -262,7 +282,7 @@ class SuppliesController extends StateNotifier<SuppliesState> {
     }
 
     try {
-      final page = await _repository.fetchSupplyItems(query);
+      final page = await _repository.fetchSupplyItems(query, cancelToken: _cancelToken);
       if (requestId != _requestId) {
         return;
       }
@@ -275,6 +295,19 @@ class SuppliesController extends StateNotifier<SuppliesState> {
             page.items.isEmpty ? SuppliesStatus.empty : SuppliesStatus.loaded,
         clearError: true,
         clearAppendError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) {
+        return;
+      }
+
+      printError(e, null, '[SuppliesController] _loadPage failed');
+      state = state.copyWith(
+        query: query,
+        status: previousItems.isEmpty ? SuppliesStatus.failure : state.status,
+        error: e,
+        isRefreshing: false,
       );
     } catch (error) {
       if (requestId != _requestId) {

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -60,8 +61,11 @@ class NotificationsState {
 
 final notificationsControllerProvider =
     StateNotifierProvider<NotificationsController, NotificationsState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   final controller = NotificationsController(
     repository: ref.read(notificationsRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 
   ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
@@ -76,11 +80,15 @@ final notificationsControllerProvider =
 });
 
 class NotificationsController extends StateNotifier<NotificationsState> {
-  NotificationsController({required NotificationsRepository repository})
-    : _repository = repository,
-      super(const NotificationsState.initial());
+  NotificationsController({
+    required NotificationsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const NotificationsState.initial());
 
   final NotificationsRepository _repository;
+  final CancelToken _cancelToken;
   static const _pageSize = 20;
 
   Future<void> load() async {
@@ -94,11 +102,16 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       final result = await _repository.fetchNotifications(
         page: 1,
         pageSize: _pageSize,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         notifications: AsyncData(result.items),
         currentPage: 1,
       );
+    } on DioException catch (e, st) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, st, '[NotificationsController] load failed');
+      state = state.copyWith(notifications: AsyncError(e, st));
     } catch (e, st) {
       printError(e, st, '[NotificationsController] load failed');
       state = state.copyWith(notifications: AsyncError(e, st));
@@ -116,12 +129,20 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       final result = await _repository.fetchNotifications(
         page: nextPage,
         pageSize: _pageSize,
+        cancelToken: _cancelToken,
       );
       state = state.copyWith(
         notifications: AsyncData([...existing, ...result.items]),
         currentPage: nextPage,
         hasMore: result.items.length == _pageSize,
         isLoadingMore: false,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[NotificationsController] loadMore failed');
+      state = state.copyWith(
+        isLoadingMore: false,
+        sectionError: e.toString(),
       );
     } catch (e) {
       printError(e, null, '[NotificationsController] loadMore failed');
@@ -141,7 +162,13 @@ class NotificationsController extends StateNotifier<NotificationsState> {
       notifications: AsyncData(current.where((n) => n.id != id).toList()),
     );
     try {
-      await _repository.deleteNotification(id);
+      await _repository.deleteNotification(id, cancelToken: _cancelToken);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[NotificationsController] deleteNotification failed');
+      // Restore original list on failure
+      await load();
+      rethrow;
     } catch (e) {
       printError(e, null, '[NotificationsController] deleteNotification failed');
       // Restore original list on failure
@@ -151,7 +178,7 @@ class NotificationsController extends StateNotifier<NotificationsState> {
   }
 
   Future<void> markAllRead() async {
-    await _repository.markAllRead();
+    await _repository.markAllRead(cancelToken: _cancelToken);
     await fetchUnreadCount();
     // Update in-memory list so tiles reflect read state immediately.
     final current = state.notifications.value;
@@ -173,10 +200,13 @@ class NotificationsController extends StateNotifier<NotificationsState> {
 
   Future<void> fetchUnreadCount() async {
     try {
-      final count = await _repository.fetchUnreadCount();
+      final count = await _repository.fetchUnreadCount(cancelToken: _cancelToken);
       if (mounted) {
         state = state.copyWith(unreadCount: count);
       }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printLog('[NotificationsController] fetchUnreadCount failed: $e');
     } catch (e) {
       printLog('[NotificationsController] fetchUnreadCount failed: $e');
     }

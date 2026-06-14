@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -60,8 +61,11 @@ class PrintingAnalyticsState {
 final printingAnalyticsControllerProvider = StateNotifierProvider<
     PrintingAnalyticsController,
     PrintingAnalyticsState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return PrintingAnalyticsController(
     repository: ref.read(printingRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
@@ -69,11 +73,15 @@ final printingAnalyticsControllerProvider = StateNotifierProvider<
 
 class PrintingAnalyticsController
     extends StateNotifier<PrintingAnalyticsState> {
-  PrintingAnalyticsController({required PrintingRepository repository})
-    : _repository = repository,
-      super(const PrintingAnalyticsState.initial());
+  PrintingAnalyticsController({
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingAnalyticsState.initial());
 
   final PrintingRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -85,9 +93,9 @@ class PrintingAnalyticsController
 
     try {
       final results = await Future.wait([
-        _repository.fetchAnalyticsSummary(),
-        _repository.fetchConsumption(months: state.consumptionMonths),
-        _repository.fetchBreakdown(),
+        _repository.fetchAnalyticsSummary(cancelToken: _cancelToken),
+        _repository.fetchConsumption(months: state.consumptionMonths, cancelToken: _cancelToken),
+        _repository.fetchBreakdown(cancelToken: _cancelToken),
       ]);
       if (!mounted) return;
       state = state.copyWith(
@@ -96,6 +104,20 @@ class PrintingAnalyticsController
         consumption: results[1] as ConsumptionResponse,
         breakdown: results[2] as BreakdownResponse,
         clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingAnalyticsController] load failed',
+      );
+      state = state.copyWith(
+        status: state.summary == null
+            ? PrintingAnalyticsStatus.failure
+            : state.status,
+        error: error,
       );
     } catch (error) {
       if (!mounted) return;

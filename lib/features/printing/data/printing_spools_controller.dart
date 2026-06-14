@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/env.dart';
@@ -69,19 +70,26 @@ class PrintingSpoolsState {
 
 final printingSpoolsControllerProvider =
     StateNotifierProvider<PrintingSpoolsController, PrintingSpoolsState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return PrintingSpoolsController(
         repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
-  PrintingSpoolsController({required PrintingRepository repository})
-    : _repository = repository,
-      super(const PrintingSpoolsState.initial());
+  PrintingSpoolsController({
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingSpoolsState.initial());
 
   final PrintingRepository _repository;
+  final CancelToken _cancelToken;
   Timer? _searchDebounce;
 
   @override
@@ -101,6 +109,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
     try {
       final spools = await _repository.fetchSpools(
         archived: state.archivedFilter,
+        cancelToken: _cancelToken,
       );
       if (!mounted) return;
       state = state.copyWith(
@@ -111,6 +120,16 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
         clearError: true,
       );
       _applyFilters();
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[PrintingSpoolsController] load failed');
+      state = state.copyWith(
+        status: state.allSpools.isEmpty
+            ? PrintingSpoolsStatus.failure
+            : state.status,
+        error: error,
+      );
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[PrintingSpoolsController] load failed');
@@ -153,13 +172,13 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
   }
 
   Future<SpoolOut> createSpool(SpoolCreate request) async {
-    final spool = await _repository.createSpool(request);
+    final spool = await _repository.createSpool(request, cancelToken: _cancelToken);
     await load();
     return spool;
   }
 
   Future<void> deleteSpool(String id) async {
-    await _repository.deleteSpool(id);
+    await _repository.deleteSpool(id, cancelToken: _cancelToken);
     await load();
   }
 

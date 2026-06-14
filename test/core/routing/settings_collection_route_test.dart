@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
-import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
@@ -31,7 +31,6 @@ class _StubAuthController extends AuthController {
     required super.read,
     required AuthState initialState,
   }) : super(
-         repository: _MockAuthRepository(),
          tokenStore: _MockAuthTokenStore(),
        ) {
     state = initialState;
@@ -46,7 +45,7 @@ class _NullDashboardRepository extends DashboardRepository {
 }
 
 class _StubDashboardController extends DashboardController {
-  _StubDashboardController() : super(repository: _NullDashboardRepository()) {
+  _StubDashboardController() : super(repository: _NullDashboardRepository(), cancelToken: CancelToken()) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -76,7 +75,7 @@ class _NullItemsRepositoryImpl extends ItemsRepository {
 }
 
 class _StubItemsController extends ItemsController {
-  _StubItemsController() : super(repository: _NullItemsRepositoryImpl()) {
+  _StubItemsController() : super(repository: _NullItemsRepositoryImpl(), cancelToken: CancelToken()) {
     state = const ItemsState.initial();
   }
 
@@ -100,6 +99,7 @@ class _StubTaxonomyController extends TaxonomyController {
     : super(
         locationsRepository: _NullLocationsRepository(),
         tagsRepository: _NullTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = TaxonomyState(
       locationTree: const <LocationTreeNode>[],

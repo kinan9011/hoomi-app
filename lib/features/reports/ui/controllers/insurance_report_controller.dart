@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -45,18 +46,25 @@ class InsuranceReportState {
 
 final insuranceReportControllerProvider = StateNotifierProvider<
     InsuranceReportController, InsuranceReportState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return InsuranceReportController(
     repository: ref.read(reportsRepositoryProvider),
+    cancelToken: cancelToken,
   );
 });
 
 class InsuranceReportController
     extends StateNotifier<InsuranceReportState> {
-  InsuranceReportController({required ReportsRepository repository})
-      : _repository = repository,
-        super(const InsuranceReportState());
+  InsuranceReportController({
+    required ReportsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const InsuranceReportState());
 
   final ReportsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> generate() async {
     state = state.copyWith(isLoading: true, error: null);
@@ -65,9 +73,14 @@ class InsuranceReportController
         locationIds: state.selectedLocationIds,
         tagIds: state.selectedTagIds,
         insuredOnly: state.insuredOnly,
+        cancelToken: _cancelToken,
       );
       await _shareBytes(bytes, 'insurance_report.pdf');
       state = state.copyWith(isLoading: false);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[InsuranceReportController] generate failed');
+      state = state.copyWith(isLoading: false, error: e);
     } catch (error) {
       printError(error, null, '[InsuranceReportController] generate failed');
       state = state.copyWith(isLoading: false, error: error);

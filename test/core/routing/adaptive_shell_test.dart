@@ -1,12 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
-import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
 import 'package:hoomi_app/features/auth/data/auth_repository.dart';
@@ -22,22 +23,8 @@ import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
 
-class _MemoryStorage {
-  String? token;
-
-  Future<String?> read({required String key}) async => token;
-
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(const FlutterSecureStorage());
 }
 
 class _FakeRepository extends AuthRepository {
@@ -59,7 +46,7 @@ class _FakePaymentRepository extends PaymentRepository {
   void initIAP(dynamic notifier) {}
 
   @override
-  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
     return const SubscriptionStatus(
       tier: SubscriptionTier.premium,
       isActive: true,
@@ -74,10 +61,10 @@ class _FakeSettingsRepository extends SettingsRepository {
   _FakeSettingsRepository() : super(Dio());
 
   @override
-  Future<AuthUser> fetchProfile() async => _authenticatedUser;
+  Future<AuthUser> fetchProfile({CancelToken? cancelToken}) async => _authenticatedUser;
 
   @override
-  Future<AuthUser> updateProfile(UserUpdateRequest request) async {
+  Future<AuthUser> updateProfile(UserUpdateRequest request, {CancelToken? cancelToken}) async {
     return _authenticatedUser;
   }
 }
@@ -115,7 +102,6 @@ class _TestServerConfigController extends ServerConfigController {
 class _ShellTestController extends AuthController {
   _ShellTestController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
   }) {
     state = const AuthState(
@@ -129,7 +115,7 @@ class _ShellTestController extends AuthController {
 }
 
 class _ShellDashboardController extends DashboardController {
-  _ShellDashboardController() : super(repository: _FakeDashboardRepository()) {
+  _ShellDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -174,7 +160,7 @@ class _ShellDashboardController extends DashboardController {
 }
 
 class _ShellItemsController extends ItemsController {
-  _ShellItemsController() : super(repository: _FakeItemsRepository()) {
+  _ShellItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],
@@ -184,6 +170,7 @@ class _ShellItemsController extends ItemsController {
       isLoadingMore: false,
       selectedItemIds: const <String>{},
       bulkEditStatus: BulkEditStatus.idle,
+      viewMode: ItemsViewMode.grid,
     );
   }
 
@@ -224,7 +211,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _ShellTestController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
     );
     final dashboardController = _ShellDashboardController();

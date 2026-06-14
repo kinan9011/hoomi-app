@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -40,23 +41,34 @@ class UnblockRequestsState {
 
 final unblockRequestsControllerProvider =
     StateNotifierProvider<UnblockRequestsController, UnblockRequestsState>(
-      (ref) => UnblockRequestsController(
-        repository: ref.read(adminRepositoryProvider),
-      )..load(),
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return UnblockRequestsController(
+          repository: ref.read(adminRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
     );
 
 class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
-  UnblockRequestsController({required AdminRepository repository})
+  UnblockRequestsController({required AdminRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const UnblockRequestsState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(requests: const AsyncLoading());
     try {
-      final data = await _repository.fetchUnblockRequests();
+      final data = await _repository.fetchUnblockRequests(cancelToken: _cancelToken);
       state = state.copyWith(requests: AsyncData(data));
+    } on DioException catch (e, stack) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, stack, '[UnblockRequestsController] load failed');
+      state = state.copyWith(requests: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[UnblockRequestsController] load failed');
       state = state.copyWith(requests: AsyncError(error, stack));
@@ -69,8 +81,16 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       clearSectionError: true,
     );
     try {
-      await _repository.approveUnblockRequest(requestId);
+      await _repository.approveUnblockRequest(requestId, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UnblockRequestsController] approveRequest failed');
+      state = state.copyWith(
+        clearActionRequestId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (error) {
       printError(error, null, '[UnblockRequestsController] approveRequest failed');
       state = state.copyWith(
@@ -88,8 +108,16 @@ class UnblockRequestsController extends StateNotifier<UnblockRequestsState> {
       clearSectionError: true,
     );
     try {
-      await _repository.denyUnblockRequest(requestId, reason);
+      await _repository.denyUnblockRequest(requestId, reason, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[UnblockRequestsController] denyRequest failed');
+      state = state.copyWith(
+        clearActionRequestId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (error) {
       printError(error, null, '[UnblockRequestsController] denyRequest failed');
       state = state.copyWith(

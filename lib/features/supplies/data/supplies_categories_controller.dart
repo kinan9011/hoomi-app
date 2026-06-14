@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -53,18 +54,25 @@ class SuppliesCategoriesState {
 final suppliesCategoriesControllerProvider =
     StateNotifierProvider<SuppliesCategoriesController,
         SuppliesCategoriesState>((ref) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return SuppliesCategoriesController(
     repository: ref.read(suppliesRepositoryProvider),
+    cancelToken: cancelToken,
   )..load();
 });
 
 class SuppliesCategoriesController
     extends StateNotifier<SuppliesCategoriesState> {
-  SuppliesCategoriesController({required SuppliesRepository repository})
-    : _repository = repository,
-      super(const SuppliesCategoriesState.initial());
+  SuppliesCategoriesController({
+    required SuppliesRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const SuppliesCategoriesState.initial());
 
   final SuppliesRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -72,7 +80,7 @@ class SuppliesCategoriesController
       clearError: true,
     );
     try {
-      final result = await _repository.fetchCategories();
+      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         categories: result,
@@ -80,6 +88,14 @@ class SuppliesCategoriesController
             ? SuppliesCategoriesStatus.empty
             : SuppliesCategoriesStatus.loaded,
         clearError: true,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesCategoriesController] load failed');
+      state = state.copyWith(
+        status: SuppliesCategoriesStatus.failure,
+        error: e,
       );
     } catch (error) {
       if (!mounted) return;
@@ -99,19 +115,23 @@ class SuppliesCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.createCategory(request);
+      await _repository.createCategory(request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.success,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesCategoriesController] createCategory failed');
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SuppliesCategoriesController] createCategory failed',
-      );
+      printError(error, null, '[SuppliesCategoriesController] createCategory failed');
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -125,19 +145,23 @@ class SuppliesCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.updateCategory(id, request);
+      await _repository.updateCategory(id, request, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.success,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesCategoriesController] updateCategory failed');
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SuppliesCategoriesController] updateCategory failed',
-      );
+      printError(error, null, '[SuppliesCategoriesController] updateCategory failed');
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -151,19 +175,23 @@ class SuppliesCategoriesController
       clearMutationError: true,
     );
     try {
-      await _repository.deleteCategory(id);
+      await _repository.deleteCategory(id, cancelToken: _cancelToken);
       await _reload();
       if (!mounted) return;
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.success,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesCategoriesController] deleteCategory failed');
+      state = state.copyWith(
+        mutationStatus: SuppliesCategoryMutationStatus.failure,
+        mutationError: e,
+      );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[SuppliesCategoriesController] deleteCategory failed',
-      );
+      printError(error, null, '[SuppliesCategoriesController] deleteCategory failed');
       state = state.copyWith(
         mutationStatus: SuppliesCategoryMutationStatus.failure,
         mutationError: error,
@@ -180,7 +208,7 @@ class SuppliesCategoriesController
 
   Future<void> _reload() async {
     try {
-      final result = await _repository.fetchCategories();
+      final result = await _repository.fetchCategories(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
         categories: result,
@@ -188,6 +216,11 @@ class SuppliesCategoriesController
             ? SuppliesCategoriesStatus.empty
             : SuppliesCategoriesStatus.loaded,
       );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[SuppliesCategoriesController] _reload failed');
+      // Keep current status — only update the list if successful
     } catch (error) {
       if (!mounted) return;
       printError(error, null, '[SuppliesCategoriesController] _reload failed');

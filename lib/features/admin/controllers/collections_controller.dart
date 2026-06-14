@@ -1,5 +1,6 @@
 // ignore_for_file: unused_import
 
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -40,23 +41,34 @@ class CollectionsState {
 
 final collectionsControllerProvider =
     StateNotifierProvider<CollectionsController, CollectionsState>(
-      (ref) => CollectionsController(
-        repository: ref.read(adminRepositoryProvider),
-      )..load(),
+      (ref) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return CollectionsController(
+          repository: ref.read(adminRepositoryProvider),
+          cancelToken: cancelToken,
+        )..load();
+      },
     );
 
 class CollectionsController extends StateNotifier<CollectionsState> {
-  CollectionsController({required AdminRepository repository})
+  CollectionsController({required AdminRepository repository, required CancelToken cancelToken})
     : _repository = repository,
+      _cancelToken = cancelToken,
       super(const CollectionsState.initial());
 
   final AdminRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(collections: const AsyncLoading());
     try {
-      final data = await _repository.fetchCollections();
+      final data = await _repository.fetchCollections(cancelToken: _cancelToken);
       state = state.copyWith(collections: AsyncData(data));
+    } on DioException catch (e, stack) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, stack, '[CollectionsController] load failed');
+      state = state.copyWith(collections: AsyncError(e, stack));
     } catch (error, stack) {
       printError(error, stack, '[CollectionsController] load failed');
       state = state.copyWith(collections: AsyncError(error, stack));
@@ -66,8 +78,16 @@ class CollectionsController extends StateNotifier<CollectionsState> {
   Future<void> deleteCollection(String collectionId) async {
     state = state.copyWith(deletingId: collectionId, clearSectionError: true);
     try {
-      await _repository.deleteCollection(collectionId);
+      await _repository.deleteCollection(collectionId, cancelToken: _cancelToken);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[CollectionsController] deleteCollection failed');
+      state = state.copyWith(
+        clearDeletingId: true,
+        sectionError: e.toString(),
+      );
+      return;
     } catch (error) {
       printError(error, null, '[CollectionsController] deleteCollection failed');
       state = state.copyWith(

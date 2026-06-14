@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -47,17 +48,24 @@ class SubscriptionState {
 
 final subscriptionControllerProvider =
     StateNotifierProvider<SubscriptionController, SubscriptionState>((ref) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
       return SubscriptionController(
         repository: ref.read(settingsRepositoryProvider),
+        cancelToken: cancelToken,
       )..load();
     });
 
 class SubscriptionController extends StateNotifier<SubscriptionState> {
-  SubscriptionController({required SettingsRepository repository})
-    : _repository = repository,
-      super(const SubscriptionState.initial());
+  SubscriptionController({
+    required SettingsRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const SubscriptionState.initial());
 
   final SettingsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -68,15 +76,24 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
     );
     try {
       final results = await Future.wait([
-        _repository.fetchSubscriptionDetail(),
-        _repository.fetchUsage(),
-        _repository.fetchPayments(),
+        _repository.fetchSubscriptionDetail(cancelToken: _cancelToken),
+        _repository.fetchUsage(cancelToken: _cancelToken),
+        _repository.fetchPayments(cancelToken: _cancelToken),
       ]);
       state = state.copyWith(
         subscriptionData:
             AsyncData(results[0] as UserSubscriptionDetail),
         usageData: AsyncData(results[1] as UserUsage),
         paymentsData: AsyncData(results[2] as List<PaymentEntry>),
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[SubscriptionController] load failed');
+      state = state.copyWith(
+        subscriptionData: AsyncError(e, StackTrace.current),
+        usageData: AsyncError(e, StackTrace.current),
+        paymentsData: AsyncError(e, StackTrace.current),
+        sectionError: e.toString(),
       );
     } catch (error, stack) {
       printError(error, stack, '[SubscriptionController] load failed');
@@ -92,9 +109,16 @@ class SubscriptionController extends StateNotifier<SubscriptionState> {
   Future<void> cancelSubscription() async {
     state = state.copyWith(isSubmitting: true, clearSectionError: true);
     try {
-      await _repository.cancelSubscription();
+      await _repository.cancelSubscription(cancelToken: _cancelToken);
       state = state.copyWith(isSubmitting: false);
       await load();
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[SubscriptionController] cancelSubscription failed');
+      state = state.copyWith(
+        isSubmitting: false,
+        sectionError: e.toString(),
+      );
     } catch (error) {
       printError(error, null, '[SubscriptionController] cancelSubscription failed');
       state = state.copyWith(

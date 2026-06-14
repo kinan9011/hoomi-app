@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hoomi_app/core/app.dart';
+import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
 import 'package:hoomi_app/core/api/server_url.dart';
@@ -17,20 +18,8 @@ import 'package:hoomi_app/features/items/data/items_repository.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:dio/dio.dart';
 
-class _MemoryStorage {
-  String? token;
-  Future<String?> read({required String key}) async => token;
-  Future<void> write({required String key, required String value}) async {
-    token = value;
-  }
-
-  Future<void> delete({required String key}) async {
-    token = null;
-  }
-}
-
 class _FakeTokenStore extends AuthTokenStore {
-  _FakeTokenStore() : super(_MemoryStorage());
+  _FakeTokenStore() : super(const FlutterSecureStorage());
 }
 
 class _FakeRepository extends AuthRepository {
@@ -78,7 +67,6 @@ class _TestServerConfigController extends ServerConfigController {
 class _SmokeAuthController extends AuthController {
   _SmokeAuthController({
     required super.read,
-    required super.repository,
     required super.tokenStore,
     required AuthState initialState,
   }) {
@@ -90,7 +78,7 @@ class _SmokeAuthController extends AuthController {
 }
 
 class _SmokeDashboardController extends DashboardController {
-  _SmokeDashboardController() : super(repository: _FakeDashboardRepository()) {
+  _SmokeDashboardController() : super(repository: _FakeDashboardRepository(), cancelToken: CancelToken()) {
     state = DashboardState(
       stats: DashboardSection<GroupStatistics>.loaded(
         GroupStatistics(
@@ -135,7 +123,7 @@ class _SmokeDashboardController extends DashboardController {
 }
 
 class _SmokeItemsController extends ItemsController {
-  _SmokeItemsController() : super(repository: _FakeItemsRepository()) {
+  _SmokeItemsController() : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = ItemsState(
       query: const ItemsQuery(),
       items: const <ItemSummary>[],
@@ -145,6 +133,7 @@ class _SmokeItemsController extends ItemsController {
       isLoadingMore: false,
       selectedItemIds: const <String>{},
       bulkEditStatus: BulkEditStatus.idle,
+      viewMode: ItemsViewMode.grid,
     );
   }
 
@@ -185,7 +174,6 @@ void main() {
     addTearDown(container.dispose);
     final controller = _SmokeAuthController(
       read: container.read,
-      repository: _FakeRepository(),
       tokenStore: _FakeTokenStore(),
       initialState: initialState,
     );

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
@@ -58,9 +59,12 @@ class MaintenanceTabState {
 // CRITICAL: No ..load() — widget initState triggers load via addPostFrameCallback
 final maintenanceTabControllerProvider = StateNotifierProvider.autoDispose.family<
     MaintenanceTabController, MaintenanceTabState, String>((ref, itemId) {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel);
   return MaintenanceTabController(
     itemId: itemId,
     repository: ref.read(itemsRepositoryProvider),
+    cancelToken: cancelToken,
   );
 });
 
@@ -68,9 +72,13 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
   MaintenanceTabController({
     required String itemId,
     required ItemsRepository repository,
-  }) : _repository = repository, super(MaintenanceTabState.initial(itemId));
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(MaintenanceTabState.initial(itemId));
 
   final ItemsRepository _repository;
+  final CancelToken _cancelToken;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -81,10 +89,17 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     );
 
     try {
-      final entries = await _repository.fetchItemMaintenance(state.itemId);
+      final entries = await _repository.fetchItemMaintenance(state.itemId, cancelToken: _cancelToken);
       state = state.copyWith(
         status: MaintenanceTabStatus.loaded,
         entries: entries,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      printError(e, null, '[MaintenanceTabController] load failed');
+      state = state.copyWith(
+        status: MaintenanceTabStatus.failure,
+        error: e,
       );
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] load failed');
@@ -99,7 +114,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.createMaintenanceEntry(state.itemId, request);
+      await _repository.createMaintenanceEntry(state.itemId, request, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -112,7 +127,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.updateMaintenanceEntry(entryId, request);
+      await _repository.updateMaintenanceEntry(entryId, request, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
@@ -125,7 +140,7 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     state = state.copyWith(isSubmitting: true, clearMutationError: true);
 
     try {
-      await _repository.deleteMaintenanceEntry(entryId);
+      await _repository.deleteMaintenanceEntry(entryId, cancelToken: _cancelToken);
       await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
