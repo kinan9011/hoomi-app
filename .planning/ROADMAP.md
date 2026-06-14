@@ -1027,7 +1027,14 @@ Plans:
   4. `lib/core/env.dart` is a typed `Env` class with `String.fromEnvironment` getters — no `Map<String, dynamic>` pattern (CQ-04)
   5. The `/tags` route either renders a `TagsListScreen` or redirects — no stub/blank screen remains (CQ-05)
   6. No empty `catch (_) {}` blocks remain in `lib/features/` — each catch logs at minimum `printLog('error: $e')` (CQ-06)
-**Plans**: TBD
+**Plans**: 6 plans
+Plans:
+- [ ] 74-01-PLAN.md — Env typed class refactor (CQ-04)
+- [ ] 74-02-PLAN.md — Remove unused dependencies (CQ-03)
+- [ ] 74-03-PLAN.md — Hardcoded string localization (CQ-01)
+- [ ] 74-04-PLAN.md — Tags list screen and route (CQ-05)
+- [ ] 74-05-PLAN.md — Empty catch block logging (CQ-06)
+- [ ] 74-06-PLAN.md — Font literal TextTheme sweep (CQ-02)
 
 ### Phase 75: Production Features
 
