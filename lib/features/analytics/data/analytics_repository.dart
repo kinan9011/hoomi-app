@@ -16,9 +16,9 @@ class AnalyticsRepository {
 
   final Dio _dio;
 
-  Future<List<TagStat>> fetchTagStats() async {
+  Future<List<TagStat>> fetchTagStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/tags'),
+      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/tags', cancelToken: cancelToken),
     );
     final data = response.data ?? [];
     return data
@@ -27,9 +27,9 @@ class AnalyticsRepository {
         .toList();
   }
 
-  Future<List<LocationStat>> fetchLocationStats() async {
+  Future<List<LocationStat>> fetchLocationStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/locations'),
+      () => _dio.get<List<dynamic>>('/api/v1/groups/statistics/locations', cancelToken: cancelToken),
     );
     final data = response.data ?? [];
     return data
@@ -38,11 +38,12 @@ class AnalyticsRepository {
         .toList();
   }
 
-  Future<List<ItemSummary>> fetchMostExpensive() async {
+  Future<List<ItemSummary>> fetchMostExpensive({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/groups/statistics/most-expensive',
         queryParameters: {'limit': 10},
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? [];
@@ -52,11 +53,12 @@ class AnalyticsRepository {
         .toList();
   }
 
-  Future<List<ItemSummary>> fetchWarrantyExpiring() async {
+  Future<List<ItemSummary>> fetchWarrantyExpiring({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/groups/statistics/warranty-expiring',
         queryParameters: {'days': 30},
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? [];
@@ -66,18 +68,19 @@ class AnalyticsRepository {
         .toList();
   }
 
-  Future<ActiveLendingResponse> fetchActiveLending() async {
+  Future<ActiveLendingResponse> fetchActiveLending({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/lending/active-count'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/lending/active-count', cancelToken: cancelToken),
     );
     return ActiveLendingResponse.fromJson(response.data!);
   }
 
-  Future<List<MaintenanceCostByPeriod>> fetchMaintenanceCosts() async {
+  Future<List<MaintenanceCostByPeriod>> fetchMaintenanceCosts({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/groups/statistics/maintenance-costs',
         queryParameters: {'months': 12},
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? [];
@@ -90,11 +93,13 @@ class AnalyticsRepository {
   Future<ValueOverTime> fetchPurchasePrice({
     required String start,
     required String end,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         '/api/v1/groups/statistics/purchase-price',
         queryParameters: {'start': start, 'end': end},
+        cancelToken: cancelToken,
       ),
     );
     return ValueOverTime.fromJson(response.data!);
@@ -104,6 +109,7 @@ class AnalyticsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[AnalyticsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) throw mapped;

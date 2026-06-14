@@ -2167,7 +2167,9 @@ SubscriptionTrackerStats _$SubscriptionTrackerStatsFromJson(
 mixin _$SubscriptionTrackerStats {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get yearlyTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get lastMonthTotal => throw _privateConstructorUsedError;
   TrackedSubscriptionOut? get nextPayment => throw _privateConstructorUsedError;
   List<CategoryTotal> get byCategory => throw _privateConstructorUsedError;
@@ -2195,7 +2197,9 @@ abstract class $SubscriptionTrackerStatsCopyWith<$Res> {
   $Res call({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double yearlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double lastMonthTotal,
     TrackedSubscriptionOut? nextPayment,
     List<CategoryTotal> byCategory,
@@ -2300,7 +2304,9 @@ abstract class _$$SubscriptionTrackerStatsImplCopyWith<$Res>
   $Res call({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double monthlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double yearlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double lastMonthTotal,
     TrackedSubscriptionOut? nextPayment,
     List<CategoryTotal> byCategory,
@@ -2386,7 +2392,9 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
   const _$SubscriptionTrackerStatsImpl({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.monthlyTotal = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.yearlyTotal = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.lastMonthTotal = 0,
     this.nextPayment,
     final List<CategoryTotal> byCategory = const <CategoryTotal>[],
@@ -2403,10 +2411,10 @@ class _$SubscriptionTrackerStatsImpl implements _SubscriptionTrackerStats {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double monthlyTotal;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double yearlyTotal;
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double lastMonthTotal;
   @override
   final TrackedSubscriptionOut? nextPayment;
@@ -2502,7 +2510,9 @@ abstract class _SubscriptionTrackerStats implements SubscriptionTrackerStats {
   const factory _SubscriptionTrackerStats({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double monthlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double yearlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double lastMonthTotal,
     final TrackedSubscriptionOut? nextPayment,
     final List<CategoryTotal> byCategory,
@@ -2518,8 +2528,10 @@ abstract class _SubscriptionTrackerStats implements SubscriptionTrackerStats {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get monthlyTotal;
   @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get yearlyTotal;
   @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get lastMonthTotal;
   @override
   TrackedSubscriptionOut? get nextPayment;

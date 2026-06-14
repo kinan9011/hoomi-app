@@ -19,6 +19,7 @@ class ReportsRepository {
     List<String> locationIds = const [],
     List<String> tagIds = const [],
     bool insuredOnly = false,
+  CancelToken? cancelToken,
   }) async {
     final queryParameters = <String, dynamic>{};
     if (locationIds.isNotEmpty) queryParameters['location_id'] = locationIds.join(',');
@@ -30,16 +31,18 @@ class ReportsRepository {
         '/api/v1/reporting/insurance',
         queryParameters: queryParameters,
         options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       ),
     );
     return Uint8List.fromList(resp.data!);
   }
 
-  Future<Uint8List> getBomCsv() async {
+  Future<Uint8List> getBomCsv({CancelToken? cancelToken}) async {
     final resp = await _guard(
       () => _dio.get<List<int>>(
         '/api/v1/reporting/bill-of-materials',
         options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       ),
     );
     return Uint8List.fromList(resp.data!);
@@ -49,6 +52,7 @@ class ReportsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[ReportsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) throw mapped;

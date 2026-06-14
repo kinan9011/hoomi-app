@@ -136,7 +136,7 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
 
   void setSearchQuery(String query) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
+    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
       if (!mounted) return;
       state = state.copyWith(searchQuery: query);
       _applyFilters();

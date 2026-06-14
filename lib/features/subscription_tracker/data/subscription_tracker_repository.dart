@@ -22,6 +22,7 @@ class SubscriptionTrackerRepository {
   Future<List<TrackedSubscriptionOut>> fetchSubscriptions({
     String? category,
     bool? active,
+  CancelToken? cancelToken,
   }) async {
     final queryParameters = <String, dynamic>{};
     if (category != null) queryParameters['category'] = category;
@@ -31,6 +32,7 @@ class SubscriptionTrackerRepository {
       () => _dio.get<List<dynamic>>(
         SubscriptionTrackerApiPaths.subscriptions,
         queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? const <dynamic>[];
@@ -42,11 +44,12 @@ class SubscriptionTrackerRepository {
 
   Future<TrackedSubscriptionOut> createSubscription(
     TrackedSubscriptionCreate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.subscriptions,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
@@ -54,10 +57,11 @@ class SubscriptionTrackerRepository {
 
   // ─── Subscription (Single) ───────────────────────────────────────────────────
 
-  Future<TrackedSubscriptionOut> fetchSubscription(String id) async {
+  Future<TrackedSubscriptionOut> fetchSubscription(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.subscription(id),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
@@ -66,37 +70,40 @@ class SubscriptionTrackerRepository {
   Future<TrackedSubscriptionOut> updateSubscription(
     String id,
     TrackedSubscriptionUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.subscription(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSubscription(String id) async {
+  Future<void> deleteSubscription(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(SubscriptionTrackerApiPaths.subscription(id)),
+      () => _dio.delete<void>(SubscriptionTrackerApiPaths.subscription(id), cancelToken: cancelToken)
     );
   }
 
   // ─── Lifecycle Actions ───────────────────────────────────────────────────────
 
-  Future<TrackedSubscriptionOut> cancelSubscription(String id) async {
+  Future<TrackedSubscriptionOut> cancelSubscription(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.cancel(id),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
   }
 
-  Future<TrackedSubscriptionOut> reactivateSubscription(String id) async {
+  Future<TrackedSubscriptionOut> reactivateSubscription(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.reactivate(id),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
@@ -105,6 +112,7 @@ class SubscriptionTrackerRepository {
   Future<TrackedSubscriptionOut> pauseSubscription(
     String id, {
     DateTime? pauseUntil,
+  CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
@@ -112,15 +120,17 @@ class SubscriptionTrackerRepository {
         data: pauseUntil != null
             ? TrackedSubscriptionPauseInput(pauseUntil: pauseUntil).toJson()
             : null,
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
   }
 
-  Future<TrackedSubscriptionOut> resumeSubscription(String id) async {
+  Future<TrackedSubscriptionOut> resumeSubscription(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         SubscriptionTrackerApiPaths.resume(id),
+        cancelToken: cancelToken,
       ),
     );
     return TrackedSubscriptionOut.fromJson(response.data ?? const {});
@@ -128,24 +138,24 @@ class SubscriptionTrackerRepository {
 
   // ─── Read-Only Aggregates ────────────────────────────────────────────────────
 
-  Future<List<String>> fetchCategories() async {
+  Future<List<String>> fetchCategories({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.categories),
+      () => _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.categories, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data.whereType<String>().toList(growable: false);
   }
 
-  Future<SubscriptionTrackerStats> fetchStats() async {
+  Future<SubscriptionTrackerStats> fetchStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(SubscriptionTrackerApiPaths.stats),
+      () => _dio.get<Map<String, dynamic>>(SubscriptionTrackerApiPaths.stats, cancelToken: cancelToken)
     );
     return SubscriptionTrackerStats.fromJson(response.data ?? const {});
   }
 
-  Future<List<TrackedSubscriptionOut>> fetchUpcoming() async {
+  Future<List<TrackedSubscriptionOut>> fetchUpcoming({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.upcoming),
+      () => _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.upcoming, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -154,10 +164,10 @@ class SubscriptionTrackerRepository {
         .toList(growable: false);
   }
 
-  Future<List<MonthlySpend>> fetchMonthlyHistory() async {
+  Future<List<MonthlySpend>> fetchMonthlyHistory({CancelToken? cancelToken}) async {
     final response = await _guard(
       () =>
-          _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.monthlyHistory),
+          _dio.get<List<dynamic>>(SubscriptionTrackerApiPaths.monthlyHistory, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -172,6 +182,7 @@ class SubscriptionTrackerRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(
         error,
         error.stackTrace,

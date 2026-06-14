@@ -16,44 +16,46 @@ class SecurityRepository {
   final Dio _dio;
 
   /// GET /api/v1/users/self/2fa/status → TwoFactorStatus (direct JSON object)
-  Future<TwoFactorStatus> fetch2FAStatus() async {
+  Future<TwoFactorStatus> fetch2FAStatus({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/2fa/status'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/2fa/status', cancelToken: cancelToken),
     );
     return TwoFactorStatus.fromJson(r.data ?? const {});
   }
 
   /// POST /api/v1/users/self/totp/setup → TotpSetupResponse (direct JSON object)
-  Future<TotpSetupResponse> setupTotp() async {
+  Future<TotpSetupResponse> setupTotp({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/totp/setup'),
+      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/totp/setup', cancelToken: cancelToken),
     );
     return TotpSetupResponse.fromJson(r.data ?? const {});
   }
 
   /// POST /api/v1/users/self/totp/verify → recovery codes list
   /// [CRITICAL: key is 'recoveryCodes' — different from regenerateRecoveryCodes which uses 'codes']
-  Future<List<String>> verifyTotp(String code) async {
+  Future<List<String>> verifyTotp(String code, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/users/self/totp/verify',
         data: {'code': code},
+        cancelToken: cancelToken,
       ),
     );
     return (r.data?['recoveryCodes'] as List? ?? []).cast<String>();
   }
 
   /// DELETE /api/v1/users/self/totp → 204 No Content
-  Future<void> disableTotp() async {
-    await _guard(() => _dio.delete<void>('/api/v1/users/self/totp'));
+  Future<void> disableTotp({CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/users/self/totp', cancelToken: cancelToken));
   }
 
   /// POST /api/v1/users/self/2fa/recovery-codes/regenerate → codes list
   /// [CRITICAL: key is 'codes' — different from verifyTotp which uses 'recoveryCodes']
-  Future<List<String>> regenerateRecoveryCodes() async {
+  Future<List<String>> regenerateRecoveryCodes({CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/users/self/2fa/recovery-codes/regenerate',
+        cancelToken: cancelToken,
       ),
     );
     return (r.data?['codes'] as List? ?? []).cast<String>();
@@ -61,9 +63,9 @@ class SecurityRepository {
 
   /// GET /api/v1/users/self/auth-links → List of AuthLink
   /// [CRITICAL: backend returns Results wrapper = {"items": [...]} — must decode items]
-  Future<List<AuthLink>> fetchAuthLinks() async {
+  Future<List<AuthLink>> fetchAuthLinks({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/auth-links'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/auth-links', cancelToken: cancelToken),
     );
     final items = r.data?['items'] as List? ?? [];
     return items
@@ -72,16 +74,16 @@ class SecurityRepository {
   }
 
   /// DELETE /api/v1/users/self/auth-links/{id} → 204 No Content
-  Future<void> deleteAuthLink(String id) async {
+  Future<void> deleteAuthLink(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/users/self/auth-links/$id'),
+      () => _dio.delete<void>('/api/v1/users/self/auth-links/$id', cancelToken: cancelToken),
     );
   }
 
   /// POST /api/v1/users/self/auth-links/{slug} → 302 redirect to OAuth provider
   /// [CRITICAL: uses followRedirects: false — captures Location header for url_launcher]
   /// Returns the redirect URL string, or null if no Location header.
-  Future<String?> initiateAuthLink(String slug) async {
+  Future<String?> initiateAuthLink(String slug, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<void>(
         '/api/v1/users/self/auth-links/$slug',
@@ -89,6 +91,7 @@ class SecurityRepository {
           followRedirects: false,
           validateStatus: (s) => s != null && s < 400,
         ),
+        cancelToken: cancelToken,
       ),
     );
     return r.headers.value('location');
@@ -97,14 +100,15 @@ class SecurityRepository {
   /// DELETE /api/v1/users/self → 204 No Content
   /// After success, caller must invoke authController.logout() to clear tokens
   /// and trigger GoRouter redirect to /login (see RESEARCH.md Pitfall 7).
-  Future<void> deleteSelf() async {
-    await _guard(() => _dio.delete<void>('/api/v1/users/self'));
+  Future<void> deleteSelf({CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/users/self', cancelToken: cancelToken));
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
     } on DioException catch (de) {
+      if (de.type == DioExceptionType.cancel) rethrow;
       printError(de, de.stackTrace, '[SecurityRepository] request failed');
       // If an interceptor already mapped the error to a typed exception, re-throw it.
       final inner = de.error;

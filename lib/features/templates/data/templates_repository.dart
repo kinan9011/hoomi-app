@@ -18,10 +18,12 @@ class TemplatesRepository {
   Future<TemplatesPage> fetchTemplates({
     int page = 1,
     int pageSize = 25,
+  CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/templates',
+        cancelToken: cancelToken,
       ),
     );
     final list = response.data ?? const [];
@@ -32,18 +34,19 @@ class TemplatesRepository {
     return TemplatesPage(items: items, total: items.length, page: 1, pageSize: items.length);
   }
 
-  Future<ItemTemplateOut> fetchTemplate(String id) async {
+  Future<ItemTemplateOut> fetchTemplate(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/templates/$id'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/templates/$id', cancelToken: cancelToken)
     );
     return ItemTemplateOut.fromJson(response.data ?? const {});
   }
 
-  Future<ItemTemplateOut> createTemplate(TemplateCreateBody body) async {
+  Future<ItemTemplateOut> createTemplate(TemplateCreateBody body, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/templates',
         data: body.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ItemTemplateOut.fromJson(response.data ?? const {});
@@ -52,23 +55,24 @@ class TemplatesRepository {
   Future<ItemTemplateOut> updateTemplate(
     String id,
     TemplateUpdateBody body,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         '/api/v1/templates/$id',
         data: body.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ItemTemplateOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteTemplate(String id) async {
-    await _guard(() => _dio.delete<void>('/api/v1/templates/$id'));
+  Future<void> deleteTemplate(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/templates/$id', cancelToken: cancelToken));
   }
 
-  Future<void> duplicateTemplate(String id) async {
+  Future<void> duplicateTemplate(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/templates/$id/duplicate'),
+      () => _dio.post<void>('/api/v1/templates/$id/duplicate', cancelToken: cancelToken)
     );
   }
 
@@ -78,11 +82,13 @@ class TemplatesRepository {
   Future<ItemSummary> createItemFromTemplate(
     String id, {
     String? locationId,
+  CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/templates/$id/create-item',
         data: locationId != null ? {'locationId': locationId} : const <String, dynamic>{},
+        cancelToken: cancelToken,
       ),
     );
     return ItemSummary.fromJson(response.data ?? const {});
@@ -92,6 +98,7 @@ class TemplatesRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[TemplatesRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {

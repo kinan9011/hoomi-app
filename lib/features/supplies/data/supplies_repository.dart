@@ -20,28 +20,30 @@ class SuppliesRepository {
 
   Future<SupplyItemPaginatedResult> fetchSupplyItems(
     SupplyItemQuery query,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.suppliesItems,
         queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemPaginatedResult.fromJson(response.data ?? const {});
   }
 
-  Future<SupplyItemOut> fetchSupplyItem(String id) async {
+  Future<SupplyItemOut> fetchSupplyItem(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.suppliesItem(id)),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.suppliesItem(id), cancelToken: cancelToken)
     );
     return SupplyItemOut.fromJson(response.data ?? const {});
   }
 
-  Future<SupplyItemOut> createSupplyItem(SupplyItemCreate request) async {
+  Future<SupplyItemOut> createSupplyItem(SupplyItemCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.suppliesItems,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemOut.fromJson(response.data ?? const {});
@@ -50,18 +52,19 @@ class SuppliesRepository {
   Future<SupplyItemOut> updateSupplyItem(
     String id,
     SupplyItemUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.suppliesItem(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSupplyItem(String id) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.suppliesItem(id)));
+  Future<void> deleteSupplyItem(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PantryApiPaths.suppliesItem(id), cancelToken: cancelToken));
   }
 
   // ─── Restock ──────────────────────────────────────────────────────────────────
@@ -69,11 +72,12 @@ class SuppliesRepository {
   Future<SupplyItemOut> restockSupplyItem(
     String id,
     SupplyRestockRequest request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.suppliesItemRestock(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemOut.fromJson(response.data ?? const {});
@@ -83,10 +87,10 @@ class SuppliesRepository {
 
   Future<List<SupplyItemBatchOut>> fetchSupplyItemBatches(
     String itemId,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () =>
-          _dio.get<List<dynamic>>(PantryApiPaths.suppliesItemBatches(itemId)),
+          _dio.get<List<dynamic>>(PantryApiPaths.suppliesItemBatches(itemId), cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -98,11 +102,12 @@ class SuppliesRepository {
   Future<SupplyItemBatchOut> createSupplyItemBatch(
     String itemId,
     SupplyItemBatchCreate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.suppliesItemBatches(itemId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemBatchOut.fromJson(response.data ?? const {});
@@ -112,29 +117,31 @@ class SuppliesRepository {
     String itemId,
     String batchId,
     SupplyItemBatchUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.suppliesItemBatch(itemId, batchId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyItemBatchOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSupplyItemBatch(String itemId, String batchId) async {
+  Future<void> deleteSupplyItemBatch(String itemId, String batchId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         PantryApiPaths.suppliesItemBatch(itemId, batchId),
+        cancelToken: cancelToken,
       ),
     );
   }
 
   // ─── Categories ───────────────────────────────────────────────────────────────
 
-  Future<List<SupplyCategoryOut>> fetchCategories() async {
+  Future<List<SupplyCategoryOut>> fetchCategories({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.suppliesCategories),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.suppliesCategories, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -145,11 +152,12 @@ class SuppliesRepository {
 
   Future<SupplyCategoryOut> createCategory(
     SupplyCategoryCreate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.suppliesCategories,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyCategoryOut.fromJson(response.data ?? const {});
@@ -158,34 +166,35 @@ class SuppliesRepository {
   Future<SupplyCategoryOut> updateCategory(
     String id,
     SupplyCategoryUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.suppliesCategory(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SupplyCategoryOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteCategory(String id) async {
+  Future<void> deleteCategory(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(PantryApiPaths.suppliesCategory(id)),
+      () => _dio.delete<void>(PantryApiPaths.suppliesCategory(id), cancelToken: cancelToken)
     );
   }
 
   // ─── Stats + Low Stock ────────────────────────────────────────────────────────
 
-  Future<SupplyStats> fetchStats() async {
+  Future<SupplyStats> fetchStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.suppliesStats),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.suppliesStats, cancelToken: cancelToken)
     );
     return SupplyStats.fromJson(response.data ?? const {});
   }
 
-  Future<List<SupplyItemOut>> fetchLowStock() async {
+  Future<List<SupplyItemOut>> fetchLowStock({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.suppliesLowStock),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.suppliesLowStock, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -200,6 +209,7 @@ class SuppliesRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[SuppliesRepository] request failed');
       throw ApiErrorMapper.map(error);
     }

@@ -20,9 +20,9 @@ class PrintingRepository {
 
   // ─── Filaments ──────────────────────────────────────────────────────────────
 
-  Future<List<FilamentOut>> fetchFilaments() async {
+  Future<List<FilamentOut>> fetchFilaments({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.filaments),
+      () => _dio.get<List<dynamic>>(PrintingApiPaths.filaments, cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -31,40 +31,42 @@ class PrintingRepository {
         .toList(growable: false);
   }
 
-  Future<FilamentOut> createFilament(FilamentCreate request) async {
+  Future<FilamentOut> createFilament(FilamentCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.filaments,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  Future<FilamentOut> fetchFilament(String id) async {
+  Future<FilamentOut> fetchFilament(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.filament(id)),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.filament(id), cancelToken: cancelToken),
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  Future<FilamentOut> updateFilament(String id, FilamentUpdate request) async {
+  Future<FilamentOut> updateFilament(String id, FilamentUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.filament(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteFilament(String id) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.filament(id)));
+  Future<void> deleteFilament(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PrintingApiPaths.filament(id), cancelToken: cancelToken));
   }
 
   // ─── Spools ─────────────────────────────────────────────────────────────────
 
-  Future<List<SpoolOut>> fetchSpools({bool? archived}) async {
+  Future<List<SpoolOut>> fetchSpools({bool? archived, CancelToken? cancelToken}) async {
     final queryParameters = <String, dynamic>{};
     if (archived != null) {
       queryParameters['archived'] = archived;
@@ -73,6 +75,7 @@ class PrintingRepository {
       () => _dio.get<List<dynamic>>(
         PrintingApiPaths.spools,
         queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? const <dynamic>[];
@@ -82,19 +85,20 @@ class PrintingRepository {
         .toList(growable: false);
   }
 
-  Future<SpoolOut> createSpool(SpoolCreate request) async {
+  Future<SpoolOut> createSpool(SpoolCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.spools,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
-  Future<List<SpoolOut>> fetchLowStockSpools() async {
+  Future<List<SpoolOut>> fetchLowStockSpools({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolsLow),
+      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolsLow, cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -103,35 +107,38 @@ class PrintingRepository {
         .toList(growable: false);
   }
 
-  Future<SpoolOut> fetchSpool(String id) async {
+  Future<SpoolOut> fetchSpool(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.spool(id)),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.spool(id), cancelToken: cancelToken),
     );
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
-  Future<SpoolOut> updateSpool(String id, SpoolUpdate request) async {
+  Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.spool(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteSpool(String id) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.spool(id)));
+  Future<void> deleteSpool(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PrintingApiPaths.spool(id), cancelToken: cancelToken));
   }
 
   Future<SpoolOut> adjustSpoolWeight(
     String id,
-    WeightAdjustment request,
-  ) async {
+    WeightAdjustment request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PrintingApiPaths.spoolAdjustWeight(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return SpoolOut.fromJson(response.data ?? const {});
@@ -139,9 +146,9 @@ class PrintingRepository {
 
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
-  Future<List<PrintJobOut>> fetchSpoolJobs(String spoolId) async {
+  Future<List<PrintJobOut>> fetchSpoolJobs(String spoolId, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolJobs(spoolId)),
+      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolJobs(spoolId), cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -152,81 +159,87 @@ class PrintingRepository {
 
   Future<PrintJobOut> createPrintJob(
     String spoolId,
-    PrintJobCreate request,
-  ) async {
+    PrintJobCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.spoolJobs(spoolId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return PrintJobOut.fromJson(response.data ?? const {});
   }
 
-  Future<PrintJobOut> fetchPrintJob(String id) async {
+  Future<PrintJobOut> fetchPrintJob(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.printJob(id)),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.printJob(id), cancelToken: cancelToken),
     );
     return PrintJobOut.fromJson(response.data ?? const {});
   }
 
   Future<PrintJobOut> updatePrintJob(
     String id,
-    PrintJobUpdate request,
-  ) async {
+    PrintJobUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.printJob(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return PrintJobOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deletePrintJob(String id) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.printJob(id)));
+  Future<void> deletePrintJob(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PrintingApiPaths.printJob(id), cancelToken: cancelToken));
   }
 
   // ─── Stats & Analytics ──────────────────────────────────────────────────────
 
-  Future<PrintingStats> fetchStats() async {
+  Future<PrintingStats> fetchStats({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.stats),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.stats, cancelToken: cancelToken),
     );
     return PrintingStats.fromJson(response.data ?? const {});
   }
 
-  Future<AnalyticsSummary> fetchAnalyticsSummary() async {
+  Future<AnalyticsSummary> fetchAnalyticsSummary({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsSummary),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsSummary, cancelToken: cancelToken),
     );
     return AnalyticsSummary.fromJson(response.data ?? const {});
   }
 
-  Future<ConsumptionResponse> fetchConsumption({int months = 6}) async {
+  Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PrintingApiPaths.analyticsConsumption,
         queryParameters: {'months': months},
+        cancelToken: cancelToken,
       ),
     );
     return ConsumptionResponse.fromJson(response.data ?? const {});
   }
 
-  Future<BreakdownResponse> fetchBreakdown() async {
+  Future<BreakdownResponse> fetchBreakdown({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsBreakdown),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.analyticsBreakdown, cancelToken: cancelToken),
     );
     return BreakdownResponse.fromJson(response.data ?? const {});
   }
 
   // ─── Label ──────────────────────────────────────────────────────────────────
 
-  Future<Uint8List> fetchSpoolLabel(String id) async {
+  Future<Uint8List> fetchSpoolLabel(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         PrintingApiPaths.spoolLabel(id),
         options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       ),
     );
     return Uint8List.fromList(response.data ?? const []);
@@ -238,6 +251,7 @@ class PrintingRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(
         error,
         error.stackTrace,

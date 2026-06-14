@@ -1912,5 +1912,6 @@
   "couldNotLoadTemplate": "تعذّر تحميل القالب.",
   "replaceLabelBrandingHint": "استبدل كلمة 'Hoomi' فقط",
   "couldNotLoadCalendarEvents": "تعذّر تحميل أحداث التقويم",
-  "couldNotLoadLocation": "تعذّر تحميل الموقع."
+  "couldNotLoadLocation": "تعذّر تحميل الموقع.",
+  "couldNotLoadTags": "تعذّر تحميل العلامات."
 }

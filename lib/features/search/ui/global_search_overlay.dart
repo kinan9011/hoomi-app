@@ -96,7 +96,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
   void _onSearchChanged(String value) {
     _debounce?.cancel();
     final trimmed = value.trim();
-    if (trimmed.length < (environment['SEARCH_MIN_CHARS'] as int)) {
+    if (trimmed.length < Env.searchMinChars) {
       setState(() {
         _results = [];
         _foodResults = [];
@@ -107,7 +107,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
       return;
     }
     _debounce = Timer(
-      Duration(milliseconds: environment['GLOBAL_SEARCH_DEBOUNCE_MSEC'] as int),
+      const Duration(milliseconds: Env.globalSearchDebounceMsec),
       () => _executeSearch(trimmed),
     );
   }
@@ -256,7 +256,7 @@ class _GlobalSearchOverlayState extends ConsumerState<GlobalSearchOverlay> {
         _shoppingResults.isNotEmpty;
 
     // No results.
-    if (!hasAnyResults && queryText.length >= (environment['SEARCH_MIN_CHARS'] as int)) {
+    if (!hasAnyResults && queryText.length >= Env.searchMinChars) {
       return EmptyStateView(
         icon: Icons.search_off,
         title: l10n.globalSearchNoResults,

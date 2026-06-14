@@ -21,8 +21,8 @@ class SharedViewRepository {
 
   final Dio _dio;
 
-  Future<List<SharedItem>> fetchSharedItems(String token) async {
-    final response = await _dio.get<dynamic>('/api/v1/shared/$token');
+  Future<List<SharedItem>> fetchSharedItems(String token, {CancelToken? cancelToken}) async {
+    final response = await _dio.get<dynamic>('/api/v1/shared/$token', cancelToken: cancelToken);
     final data = response.data;
     if (data is List) {
       return data

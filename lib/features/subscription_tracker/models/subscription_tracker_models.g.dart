@@ -178,8 +178,12 @@ _$SubscriptionTrackerStatsImpl _$$SubscriptionTrackerStatsImplFromJson(
   monthlyTotal: json['monthlyTotal'] == null
       ? 0
       : _doubleFromJson(json['monthlyTotal']),
-  yearlyTotal: (json['yearlyTotal'] as num?)?.toDouble() ?? 0,
-  lastMonthTotal: (json['lastMonthTotal'] as num?)?.toDouble() ?? 0,
+  yearlyTotal: json['yearlyTotal'] == null
+      ? 0
+      : _doubleFromJson(json['yearlyTotal']),
+  lastMonthTotal: json['lastMonthTotal'] == null
+      ? 0
+      : _doubleFromJson(json['lastMonthTotal']),
   nextPayment: json['nextPayment'] == null
       ? null
       : TrackedSubscriptionOut.fromJson(
@@ -203,8 +207,8 @@ Map<String, dynamic> _$$SubscriptionTrackerStatsImplToJson(
   _$SubscriptionTrackerStatsImpl instance,
 ) => <String, dynamic>{
   'monthlyTotal': _doubleToJson(instance.monthlyTotal),
-  'yearlyTotal': instance.yearlyTotal,
-  'lastMonthTotal': instance.lastMonthTotal,
+  'yearlyTotal': _doubleToJson(instance.yearlyTotal),
+  'lastMonthTotal': _doubleToJson(instance.lastMonthTotal),
   'nextPayment': instance.nextPayment?.toJson(),
   'byCategory': instance.byCategory.map((e) => e.toJson()).toList(),
   'byCurrency': instance.byCurrency.map((e) => e.toJson()).toList(),

@@ -20,11 +20,12 @@ class ShoppingRepository {
 
   Future<ShoppingListPaginatedResult> fetchLists(
     ShoppingListQuery query,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         PantryApiPaths.shoppingLists,
         queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
       ),
     );
     final items = (response.data ?? const <dynamic>[])
@@ -39,18 +40,19 @@ class ShoppingRepository {
     );
   }
 
-  Future<ShoppingListOut> fetchList(String id) async {
+  Future<ShoppingListOut> fetchList(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingList(id)),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingList(id), cancelToken: cancelToken)
     );
     return ShoppingListOut.fromJson(response.data ?? const {});
   }
 
-  Future<ShoppingListOut> createList(ShoppingListCreate request) async {
+  Future<ShoppingListOut> createList(ShoppingListCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingLists,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingListOut.fromJson(response.data ?? const {});
@@ -59,24 +61,26 @@ class ShoppingRepository {
   Future<ShoppingListOut> updateList(
     String id,
     ShoppingListUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingList(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingListOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteList(String id) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.shoppingList(id)));
+  Future<void> deleteList(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PantryApiPaths.shoppingList(id), cancelToken: cancelToken));
   }
 
-  Future<ShoppingListOut> completeList(String id) async {
+  Future<ShoppingListOut> completeList(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListComplete(id),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingListOut.fromJson(response.data ?? const {});
@@ -84,9 +88,9 @@ class ShoppingRepository {
 
   // ─── Items ────────────────────────────────────────────────────────────────────
 
-  Future<List<ShoppingItemOut>> fetchItems(String listId) async {
+  Future<List<ShoppingItemOut>> fetchItems(String listId, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingListItems(listId)),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingListItems(listId), cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -95,10 +99,11 @@ class ShoppingRepository {
         .toList(growable: false);
   }
 
-  Future<ShoppingItemOut> fetchItem(String listId, String itemId) async {
+  Future<ShoppingItemOut> fetchItem(String listId, String itemId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItem(listId, itemId),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingItemOut.fromJson(response.data ?? const {});
@@ -107,11 +112,12 @@ class ShoppingRepository {
   Future<ShoppingItemOut> addItem(
     String listId,
     ShoppingItemCreate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItems(listId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingItemOut.fromJson(response.data ?? const {});
@@ -121,28 +127,31 @@ class ShoppingRepository {
     String listId,
     String itemId,
     ShoppingItemUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItem(listId, itemId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingItemOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteItem(String listId, String itemId) async {
+  Future<void> deleteItem(String listId, String itemId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         PantryApiPaths.shoppingListItem(listId, itemId),
+        cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<ShoppingItemOut> toggleItem(String listId, String itemId) async {
+  Future<ShoppingItemOut> toggleItem(String listId, String itemId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItemToggle(listId, itemId),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingItemOut.fromJson(response.data ?? const {});
@@ -153,13 +162,14 @@ class ShoppingRepository {
     String itemId,
     List<int> bytes,
     String filename,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingListItem(listId, itemId),
         data: FormData.fromMap({
           'file': MultipartFile.fromBytes(bytes, filename: filename),
         }),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingItemOut.fromJson(response.data ?? const {});
@@ -167,9 +177,9 @@ class ShoppingRepository {
 
   // ─── Templates ────────────────────────────────────────────────────────────────
 
-  Future<List<ShoppingTemplateOut>> fetchTemplates() async {
+  Future<List<ShoppingTemplateOut>> fetchTemplates({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingTemplates),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingTemplates, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -178,21 +188,22 @@ class ShoppingRepository {
         .toList(growable: false);
   }
 
-  Future<ShoppingTemplateOut> fetchTemplate(String id) async {
+  Future<ShoppingTemplateOut> fetchTemplate(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () =>
-          _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingTemplate(id)),
+          _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingTemplate(id), cancelToken: cancelToken)
     );
     return ShoppingTemplateOut.fromJson(response.data ?? const {});
   }
 
   Future<ShoppingTemplateOut> createTemplate(
     ShoppingTemplateCreate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingTemplates,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingTemplateOut.fromJson(response.data ?? const {});
@@ -201,35 +212,38 @@ class ShoppingRepository {
   Future<ShoppingTemplateOut> updateTemplate(
     String id,
     ShoppingTemplateUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingTemplate(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingTemplateOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteTemplate(String id) async {
+  Future<void> deleteTemplate(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>(PantryApiPaths.shoppingTemplate(id)),
+      () => _dio.delete<void>(PantryApiPaths.shoppingTemplate(id), cancelToken: cancelToken)
     );
   }
 
-  Future<ShoppingListOut> createListFromTemplate(String templateId) async {
+  Future<ShoppingListOut> createListFromTemplate(String templateId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingListFromTemplate(templateId),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingListOut.fromJson(response.data ?? const {});
   }
 
-  Future<ShoppingTemplateOut> saveListAsTemplate(String listId) async {
+  Future<ShoppingTemplateOut> saveListAsTemplate(String listId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingListSaveAsTemplate(listId),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingTemplateOut.fromJson(response.data ?? const {});
@@ -240,10 +254,11 @@ class ShoppingRepository {
   Future<ShoppingTripOut> fetchTripView(
     String listId,
     String storeId,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.shoppingListTrip(listId, storeId),
+        cancelToken: cancelToken,
       ),
     );
     return ShoppingTripOut.fromJson(response.data ?? const {});
@@ -251,9 +266,9 @@ class ShoppingRepository {
 
   // ─── Stores ───────────────────────────────────────────────────────────────────
 
-  Future<List<StoreOut>> fetchStores() async {
+  Future<List<StoreOut>> fetchStores({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingStores),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.shoppingStores, cancelToken: cancelToken)
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -262,43 +277,46 @@ class ShoppingRepository {
         .toList(growable: false);
   }
 
-  Future<StoreOut> fetchStore(String id) async {
+  Future<StoreOut> fetchStore(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingStore(id)),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingStore(id), cancelToken: cancelToken)
     );
     return StoreOut.fromJson(response.data ?? const {});
   }
 
-  Future<StoreOut> createStore(StoreCreate request) async {
+  Future<StoreOut> createStore(StoreCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingStores,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return StoreOut.fromJson(response.data ?? const {});
   }
 
-  Future<StoreOut> updateStore(String id, StoreUpdate request) async {
+  Future<StoreOut> updateStore(String id, StoreUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingStore(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return StoreOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteStore(String id) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.shoppingStore(id)));
+  Future<void> deleteStore(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PantryApiPaths.shoppingStore(id), cancelToken: cancelToken));
   }
 
   // ─── Aisles ───────────────────────────────────────────────────────────────────
 
-  Future<List<AisleOut>> fetchAisles(String storeId) async {
+  Future<List<AisleOut>> fetchAisles(String storeId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         PantryApiPaths.shoppingStoreAisles(storeId),
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? const <dynamic>[];
@@ -308,11 +326,12 @@ class ShoppingRepository {
         .toList(growable: false);
   }
 
-  Future<AisleOut> createAisle(String storeId, AisleCreate request) async {
+  Future<AisleOut> createAisle(String storeId, AisleCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.shoppingStoreAisles(storeId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return AisleOut.fromJson(response.data ?? const {});
@@ -322,28 +341,31 @@ class ShoppingRepository {
     String storeId,
     String aisleId,
     AisleUpdate request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingStoreAisle(storeId, aisleId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return AisleOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteAisle(String storeId, String aisleId) async {
+  Future<void> deleteAisle(String storeId, String aisleId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         PantryApiPaths.shoppingStoreAisle(storeId, aisleId),
+        cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<StoreCategoryMapping> fetchAisleMapping(String storeId) async {
+  Future<StoreCategoryMapping> fetchAisleMapping(String storeId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.shoppingStoreAisleMapping(storeId),
+        cancelToken: cancelToken,
       ),
     );
     return StoreCategoryMapping.fromJson(response.data ?? const {});
@@ -352,11 +374,12 @@ class ShoppingRepository {
   Future<StoreCategoryMapping> updateAisleMapping(
     String storeId,
     StoreCategoryMapping request,
-  ) async {
+  {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.shoppingStoreAisleMapping(storeId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return StoreCategoryMapping.fromJson(response.data ?? const {});
@@ -368,6 +391,7 @@ class ShoppingRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[ShoppingRepository] request failed');
       throw ApiErrorMapper.map(error);
     }

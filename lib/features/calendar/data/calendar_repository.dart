@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../items/models/item_models.dart';
@@ -22,11 +23,12 @@ class CalendarRepository {
   /// Throws if either parallel fetch fails — CalendarController catches and sets
   /// failure state.
   Future<Map<DateTime, List<MaintenanceEntrySummary>>> fetchMonthEvents(
-    DateTime month,
-  ) async {
+    DateTime month, {
+    CancelToken? cancelToken,
+  }) async {
     final results = await Future.wait([
-      _fetchAllPages('scheduled'),
-      _fetchAllPages('completed'),
+      _fetchAllPages('scheduled', cancelToken: cancelToken),
+      _fetchAllPages('completed', cancelToken: cancelToken),
     ]);
 
     final allEntries = [...results[0], ...results[1]];
@@ -47,7 +49,7 @@ class CalendarRepository {
     return map;
   }
 
-  Future<List<MaintenanceEntrySummary>> _fetchAllPages(String status) async {
+  Future<List<MaintenanceEntrySummary>> _fetchAllPages(String status, {CancelToken? cancelToken}) async {
     final allItems = <MaintenanceEntrySummary>[];
     int page = 1;
     const pageSize = 50;
@@ -56,6 +58,7 @@ class CalendarRepository {
         status: status,
         page: page,
         pageSize: pageSize,
+        cancelToken: cancelToken,
       );
       allItems.addAll(result.items);
       if (allItems.length >= result.total) break;

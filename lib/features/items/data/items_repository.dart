@@ -18,97 +18,104 @@ class ItemsRepository {
 
   final Dio _dio;
 
-  Future<ItemsPage> fetchItems(ItemsQuery query) async {
+  Future<ItemsPage> fetchItems(ItemsQuery query, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         '/api/v1/items',
         queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
       ),
     );
 
     return ItemsPage.fromJson(response.data ?? const {});
   }
 
-  Future<BulkEditResult> bulkEdit(BulkEditRequest request) async {
+  Future<BulkEditResult> bulkEdit(BulkEditRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items/bulk-edit',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return BulkEditResult.fromJson(response.data ?? const {});
   }
 
-  Future<ItemDetail> fetchItem(String id) async {
+  Future<ItemDetail> fetchItem(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/items/$id'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/items/$id', cancelToken: cancelToken),
     );
 
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<ItemSummary> createItem(ItemCreateRequest request) async {
+  Future<ItemSummary> createItem(ItemCreateRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return ItemSummary.fromJson(response.data ?? const {});
   }
 
-  Future<ItemDetail> updateItem(String id, ItemUpdateRequest request) async {
+  Future<ItemDetail> updateItem(String id, ItemUpdateRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         '/api/v1/items/$id',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<ItemDetail> patchItem(String id, ItemPatchRequest request) async {
+  Future<ItemDetail> patchItem(String id, ItemPatchRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         '/api/v1/items/$id',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteItem(String id) async {
-    await _guard(() => _dio.delete<void>('/api/v1/items/$id'));
+  Future<void> deleteItem(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/items/$id', cancelToken: cancelToken));
   }
 
   // Phase 12: Actions
 
-  Future<ItemDetail> duplicateItem(String id, ItemDuplicateRequest request) async {
+  Future<ItemDetail> duplicateItem(String id, ItemDuplicateRequest request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items/$id/duplicate',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<void> saveAsTemplate(String itemId) async {
+  Future<void> saveAsTemplate(String itemId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
         '/api/v1/templates',
         data: {'itemId': itemId},
+        cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<List<ItemPathEntry>> fetchItemPath(String id) async {
+  Future<List<ItemPathEntry>> fetchItemPath(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/items/$id/path'),
+      () => _dio.get<List<dynamic>>('/api/v1/items/$id/path', cancelToken: cancelToken),
     );
 
     final data = response.data ?? const <dynamic>[];
@@ -118,9 +125,9 @@ class ItemsRepository {
         .toList(growable: false);
   }
 
-  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id) async {
+  Future<List<MaintenanceEntrySummary>> fetchItemMaintenance(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/items/$id/maintenance'),
+      () => _dio.get<List<dynamic>>('/api/v1/items/$id/maintenance', cancelToken: cancelToken),
     );
 
     final data = response.data ?? const <dynamic>[];
@@ -132,8 +139,9 @@ class ItemsRepository {
 
   Future<ItemDetail> uploadAttachment(
     String itemId,
-    ItemMediaUploadDraft draft,
-  ) async {
+    ItemMediaUploadDraft draft, {
+    CancelToken? cancelToken,
+  }) async {
     final multipartFile = draft.bytes != null
         ? MultipartFile.fromBytes(draft.bytes!, filename: draft.name)
         : await MultipartFile.fromFile(draft.filePath, filename: draft.name);
@@ -147,6 +155,7 @@ class ItemsRepository {
           'type': draft.type,
           'primary': draft.primary.toString(),
         }),
+        cancelToken: cancelToken,
       ),
     );
 
@@ -156,21 +165,23 @@ class ItemsRepository {
   Future<ItemDetail> updateAttachment(
     String itemId,
     String attachmentId,
-    ItemAttachmentUpdateRequest request,
-  ) async {
+    ItemAttachmentUpdateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         '/api/v1/items/$itemId/attachments/$attachmentId',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return ItemDetail.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteAttachment(String itemId, String attachmentId) async {
+  Future<void> deleteAttachment(String itemId, String attachmentId, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/items/$itemId/attachments/$attachmentId'),
+      () => _dio.delete<void>('/api/v1/items/$itemId/attachments/$attachmentId', cancelToken: cancelToken),
     );
   }
 
@@ -178,12 +189,14 @@ class ItemsRepository {
 
   Future<OcrReceiptResult> ocrReceipt(
     String itemId,
-    String attachmentId,
-  ) async {
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/ocr/receipt',
         data: {'itemId': itemId, 'attachmentId': attachmentId},
+        cancelToken: cancelToken,
       ),
     );
     return OcrReceiptResult.fromJson(response.data ?? const {});
@@ -191,7 +204,7 @@ class ItemsRepository {
 
   // Phase 15: Import / Export / Asset-ID lookup
 
-  Future<int> importItems(File csvFile) async {
+  Future<int> importItems(File csvFile, {CancelToken? cancelToken}) async {
     final multipartFile = await MultipartFile.fromFile(
       csvFile.path,
       filename: csvFile.path.split('/').last,
@@ -200,12 +213,13 @@ class ItemsRepository {
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items/import',
         data: FormData.fromMap({'file': multipartFile}),
+        cancelToken: cancelToken,
       ),
     );
     return (response.data?['count'] as int?) ?? 0;
   }
 
-  Future<Uint8List> exportItems({List<String>? itemIds}) async {
+  Future<Uint8List> exportItems({List<String>? itemIds, CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<int>>(
         '/api/v1/items/export',
@@ -213,25 +227,27 @@ class ItemsRepository {
             ? {'itemIds': itemIds.join(',')}
             : null,
         options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       ),
     );
     return Uint8List.fromList(response.data ?? const []);
   }
 
-  Future<List<String>> fetchCustomFieldNames() async {
+  Future<List<String>> fetchCustomFieldNames({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/items/fields'),
+      () => _dio.get<List<dynamic>>('/api/v1/items/fields', cancelToken: cancelToken),
     );
     return (response.data ?? const <dynamic>[])
         .whereType<String>()
         .toList(growable: false);
   }
 
-  Future<ItemSummary?> getItemByAssetId(String assetId) async {
+  Future<ItemSummary?> getItemByAssetId(String assetId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         '/api/v1/items',
         queryParameters: {'assetId': assetId, 'pageSize': 1},
+        cancelToken: cancelToken,
       ),
     );
     final page = ItemsPage.fromJson(response.data ?? const {});
@@ -240,9 +256,9 @@ class ItemsRepository {
 
   // Phase 11: Lending
 
-  Future<List<LendingRecord>> fetchLendingRecords(String itemId) async {
+  Future<List<LendingRecord>> fetchLendingRecords(String itemId, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/lending'),
+      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/lending', cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -253,12 +269,14 @@ class ItemsRepository {
 
   Future<LendingRecord> createLendingRecord(
     String itemId,
-    LendingRecordCreate request,
-  ) async {
+    LendingRecordCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items/$itemId/lending',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return LendingRecord.fromJson(response.data ?? const {});
@@ -266,19 +284,21 @@ class ItemsRepository {
 
   Future<LendingRecord> markLendingReturned(
     String recordId,
-    LendingReturnBody body,
-  ) async {
+    LendingReturnBody body, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         '/api/v1/lending/$recordId/return',
         data: body.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return LendingRecord.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteLendingRecord(String recordId) async {
-    await _guard(() => _dio.delete<void>('/api/v1/lending/$recordId'));
+  Future<void> deleteLendingRecord(String recordId, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/lending/$recordId', cancelToken: cancelToken));
   }
 
   // Phase 11: Activity
@@ -288,6 +308,7 @@ class ItemsRepository {
     int page = 1,
     int pageSize = 25,
     String? eventType,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -297,6 +318,7 @@ class ItemsRepository {
           'pageSize': pageSize,
           'eventType': eventType,
         }..removeWhere((_, v) => v == null),
+        cancelToken: cancelToken,
       ),
     );
     return ActivityLogPage.fromJson(response.data ?? const {});
@@ -308,6 +330,7 @@ class ItemsRepository {
     String itemId, {
     String? cursor,
     int limit = 25,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
@@ -316,6 +339,7 @@ class ItemsRepository {
           'limit': limit,
           'cursor': cursor,
         }..removeWhere((_, v) => v == null),
+        cancelToken: cancelToken,
       ),
     );
     return ItemMovesPage.fromJson(response.data ?? const {});
@@ -323,9 +347,9 @@ class ItemsRepository {
 
   // Phase 11: Condition History
 
-  Future<List<ConditionEntry>> fetchConditionEntries(String itemId) async {
+  Future<List<ConditionEntry>> fetchConditionEntries(String itemId, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/condition-entries'),
+      () => _dio.get<List<dynamic>>('/api/v1/items/$itemId/condition-entries', cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -338,12 +362,14 @@ class ItemsRepository {
 
   Future<MaintenanceEntrySummary> createMaintenanceEntry(
     String itemId,
-    MaintenanceEntryCreate request,
-  ) async {
+    MaintenanceEntryCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/items/$itemId/maintenance',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
@@ -351,29 +377,33 @@ class ItemsRepository {
 
   Future<MaintenanceEntrySummary> updateMaintenanceEntry(
     String entryId,
-    MaintenanceEntryUpdate request,
-  ) async {
+    MaintenanceEntryUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         '/api/v1/maintenance/$entryId',
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteMaintenanceEntry(String entryId) async {
-    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId'));
+  Future<void> deleteMaintenanceEntry(String entryId, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId', cancelToken: cancelToken));
   }
 
   Future<Response<List<int>>> downloadAttachment(
     String itemId,
-    String attachmentId,
-  ) {
+    String attachmentId, {
+    CancelToken? cancelToken,
+  }) {
     return _guard(
       () => _dio.get<List<int>>(
         '/api/v1/items/$itemId/attachments/$attachmentId',
         options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
       ),
     );
   }
@@ -382,6 +412,7 @@ class ItemsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[ItemsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {

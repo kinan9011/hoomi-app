@@ -5411,8 +5411,28 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fileTooLargeAttachment => 'الملف كبير جداً — الحد الأقصى 25 ميغابايت للمرفقات';
+  String get fileTooLargeAttachment =>
+      'الملف كبير جداً — الحد الأقصى 25 ميغابايت للمرفقات';
 
   @override
-  String get fileTooLargeCsv => 'الملف كبير جداً — الحد الأقصى 5 ميغابايت لاستيراد CSV';
+  String get fileTooLargeCsv =>
+      'الملف كبير جداً — الحد الأقصى 5 ميغابايت لاستيراد CSV';
+
+  @override
+  String get invalidDeepLink => 'رابط غير صالح — تنسيق معرف الاشتراك غير معروف';
+
+  @override
+  String get couldNotLoadTemplate => 'تعذّر تحميل القالب.';
+
+  @override
+  String get replaceLabelBrandingHint => 'استبدل كلمة \'Hoomi\' فقط';
+
+  @override
+  String get couldNotLoadCalendarEvents => 'تعذّر تحميل أحداث التقويم';
+
+  @override
+  String get couldNotLoadLocation => 'تعذّر تحميل الموقع.';
+
+  @override
+  String get couldNotLoadTags => 'تعذّر تحميل العلامات.';
 }

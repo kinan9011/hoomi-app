@@ -90,11 +90,12 @@ class PaymentRepository {
     }
   }
 
-  Future<String> fetchStripeCheckoutUrl(String tier) async {
+  Future<String> fetchStripeCheckoutUrl(String tier, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/subscription/checkout',
         data: {'tier': tier},
+        cancelToken: cancelToken,
       ),
     );
 
@@ -106,9 +107,9 @@ class PaymentRepository {
     return url;
   }
 
-  Future<SubscriptionStatus> fetchSubscriptionStatus() async {
+  Future<SubscriptionStatus> fetchSubscriptionStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/subscription/status'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/subscription/status', cancelToken: cancelToken),
     );
     return SubscriptionStatus.fromJson(response.data ?? const {});
   }
@@ -164,6 +165,7 @@ class PaymentRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       final inner = error.error;
       if (inner is Exception) {
         throw inner;

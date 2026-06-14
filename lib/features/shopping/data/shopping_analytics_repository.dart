@@ -18,9 +18,9 @@ class ShoppingAnalyticsRepository {
   final Dio _dio;
 
   /// Fetch shopping analytics dashboard data.
-  Future<ShoppingAnalyticsOut> fetchAnalytics() async {
+  Future<ShoppingAnalyticsOut> fetchAnalytics({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingAnalytics),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.shoppingAnalytics, cancelToken: cancelToken)
     );
     return ShoppingAnalyticsOut.fromJson(response.data ?? const {});
   }
@@ -31,6 +31,7 @@ class ShoppingAnalyticsRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(
         error,
         error.stackTrace,

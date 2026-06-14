@@ -15,9 +15,9 @@ class AuthRepository {
 
   final Dio _dio;
 
-  Future<bool> checkServerStatus() async {
+  Future<bool> checkServerStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/status'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/status', cancelToken: cancelToken),
     );
     return response.statusCode == 200;
   }
@@ -26,6 +26,7 @@ class AuthRepository {
     required String email,
     required String password,
     required bool stayLoggedIn,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
@@ -35,21 +36,22 @@ class AuthRepository {
           password: password,
           stayLoggedIn: stayLoggedIn,
         ).toJson(),
+        cancelToken: cancelToken,
       ),
     );
 
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
-  Future<void> register(RegisterRequest request) async {
+  Future<void> register(RegisterRequest request, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/users/register', data: request.toJson()),
+      () => _dio.post<void>('/api/v1/users/register', data: request.toJson(), cancelToken: cancelToken),
     );
   }
 
-  Future<AuthUser> currentUser() async {
+  Future<AuthUser> currentUser({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self', cancelToken: cancelToken),
     );
 
     return WrappedAuthUser.fromJson(response.data ?? const {}).item;
@@ -59,27 +61,29 @@ class AuthRepository {
     required String pendingToken,
     required String method,
     required String code,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/users/self/2fa/verify',
         data: TwoFactorVerifyRequest(method: method, code: code).toJson(),
         options: Options(headers: {'Authorization': pendingToken}),
+        cancelToken: cancelToken,
       ),
     );
 
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
-  Future<TokenResponse> refreshToken() async {
+  Future<TokenResponse> refreshToken({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/api-token/refresh'),
+      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/api-token/refresh', cancelToken: cancelToken),
     );
     return TokenResponse.fromJson(response.data ?? const {});
   }
 
-  Future<void> logout() async {
-    await _guard(() => _dio.post<void>('/api/v1/users/logout'));
+  Future<void> logout({CancelToken? cancelToken}) async {
+    await _guard(() => _dio.post<void>('/api/v1/users/logout', cancelToken: cancelToken));
   }
 
   Future<List<OidcProvider>> fetchOidcProviders() async {
@@ -102,29 +106,32 @@ class AuthRepository {
     }
   }
 
-  Future<void> forgotPassword(String email) async {
+  Future<void> forgotPassword(String email, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
         '/api/v1/users/forgot-password',
         data: {'email': email},
+        cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<void> submitUnblockRequest(String reason) async {
+  Future<void> submitUnblockRequest(String reason, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.post<void>(
         '/api/v1/users/self/unblock-request',
         data: {'reason': reason},
+        cancelToken: cancelToken,
       ),
     );
   }
 
-  Future<UnblockRequest?> fetchUnblockRequest() async {
+  Future<UnblockRequest?> fetchUnblockRequest({CancelToken? cancelToken}) async {
     try {
       final r = await _guard(
         () => _dio.get<Map<String, dynamic>>(
           '/api/v1/users/self/unblock-request',
+          cancelToken: cancelToken,
         ),
       );
       return UnblockRequest.fromJson(r.data ?? const {});
@@ -138,6 +145,7 @@ class AuthRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       final mapped = error.error;
       if (mapped is Exception) {
         throw mapped;

@@ -14,14 +14,14 @@ class AuthTokenStore {
   final FlutterSecureStorage _storage;
 
   Future<String?> readToken() {
-    return _storage.read(key: environment['KEY_AUTH_TOKEN'] as String);
+    return _storage.read(key: Env.keyAuthToken);
   }
 
   Future<void> writeToken(String token) {
-    return _storage.write(key: environment['KEY_AUTH_TOKEN'] as String, value: token);
+    return _storage.write(key: Env.keyAuthToken, value: token);
   }
 
   Future<void> clearToken() {
-    return _storage.delete(key: environment['KEY_AUTH_TOKEN'] as String);
+    return _storage.delete(key: Env.keyAuthToken);
   }
 }

@@ -216,7 +216,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   void updateSearch(String value) {
     _searchDebounce?.cancel();
-    _searchDebounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () {
+    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
       unawaited(
         _applyQuery(state.query.copyWith(search: value.trim(), page: 1)),
       );
@@ -400,7 +400,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> _loadViewMode() async {
     try {
-      final stored = await _prefs.getString(environment['KEY_ITEMS_VIEW_MODE'] as String);
+      final stored = await _prefs.getString(Env.keyItemsViewMode);
       if (stored == 'table') {
         state = state.copyWith(viewMode: ItemsViewMode.table);
       }
@@ -412,7 +412,7 @@ class ItemsController extends StateNotifier<ItemsState> {
 
   Future<void> setViewMode(ItemsViewMode mode) async {
     state = state.copyWith(viewMode: mode);
-    await _prefs.setString(environment['KEY_ITEMS_VIEW_MODE'] as String, mode.name);
+    await _prefs.setString(Env.keyItemsViewMode, mode.name);
   }
 
   // Phase 15: Import / Export / Asset-ID lookup

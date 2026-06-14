@@ -15,8 +15,8 @@ class TagsRepository {
 
   final Dio _dio;
 
-  Future<List<InventoryTag>> fetchTags() async {
-    final response = await _guard(() => _dio.get<List<dynamic>>('/api/v1/tags'));
+  Future<List<InventoryTag>> fetchTags({CancelToken? cancelToken}) async {
+    final response = await _guard(() => _dio.get<List<dynamic>>('/api/v1/tags', cancelToken: cancelToken));
 
     return (response.data ?? const <dynamic>[])
         .whereType<Map<String, dynamic>>()
@@ -24,7 +24,7 @@ class TagsRepository {
         .toList(growable: false);
   }
 
-  Future<InventoryTag> createTag(TagCreateInput input) async {
+  Future<InventoryTag> createTag(TagCreateInput input, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         '/api/v1/tags',
@@ -33,13 +33,14 @@ class TagsRepository {
           'description': input.description,
           'color': input.color,
         },
+        cancelToken: cancelToken,
       ),
     );
 
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
-  Future<InventoryTag> updateTag(String id, TagUpdateInput input) async {
+  Future<InventoryTag> updateTag(String id, TagUpdateInput input, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         '/api/v1/tags/$id',
@@ -48,27 +49,29 @@ class TagsRepository {
           'description': input.description,
           'color': input.color,
         },
+        cancelToken: cancelToken,
       ),
     );
 
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
-  Future<InventoryTag> getTag(String id) async {
+  Future<InventoryTag> getTag(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/tags/$id'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/tags/$id', cancelToken: cancelToken)
     );
     return InventoryTag.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteTag(String id) async {
-    await _guard(() => _dio.delete<void>('/api/v1/tags/$id'));
+  Future<void> deleteTag(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/tags/$id', cancelToken: cancelToken));
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(error, error.stackTrace, '[TagsRepository] request failed');
       final mapped = error.error;
       if (mapped is Exception) {

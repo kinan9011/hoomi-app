@@ -48,7 +48,7 @@ class _ItemParentPickerState extends ConsumerState<ItemParentPicker> {
 
   void _onSearchChanged(String v) {
     _debounce?.cancel();
-    _debounce = Timer(Duration(milliseconds: environment['SEARCH_DEBOUNCE_MSEC'] as int), () => _load(v));
+    _debounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () => _load(v));
   }
 
   Future<void> _load(String query) async {

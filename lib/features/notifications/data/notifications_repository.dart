@@ -20,11 +20,13 @@ class NotificationsRepository {
   Future<PaginatedNotifications> fetchNotifications({
     required int page,
     required int pageSize,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
         '/api/v1/notifications',
         queryParameters: {'page': page, 'pageSize': pageSize},
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data;
@@ -45,32 +47,32 @@ class NotificationsRepository {
   }
 
   /// Fetches the count of unread notifications.
-  Future<int> fetchUnreadCount() async {
+  Future<int> fetchUnreadCount({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/notifications/unread-count'),
+      () => _dio.get<Map<String, dynamic>>('/api/v1/notifications/unread-count', cancelToken: cancelToken),
     );
     return (response.data?['count'] as int?) ?? 0;
   }
 
   /// Deletes a single notification by [id].
-  Future<void> deleteNotification(String id) async {
+  Future<void> deleteNotification(String id, {CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/notifications/$id'),
+      () => _dio.delete<void>('/api/v1/notifications/$id', cancelToken: cancelToken),
     );
   }
 
   /// Marks all notifications as read.
-  Future<void> markAllRead() async {
+  Future<void> markAllRead({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/notifications/mark-all-read', data: {}),
+      () => _dio.post<void>('/api/v1/notifications/mark-all-read', data: {}, cancelToken: cancelToken),
     );
   }
 
   /// Fetches the list of per-topic notification preferences.
   /// GET /api/v1/notifications/preferences → JSON array of NotificationPreference.
-  Future<List<NotificationPreference>> fetchPreferencesList() async {
+  Future<List<NotificationPreference>> fetchPreferencesList({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>('/api/v1/notifications/preferences'),
+      () => _dio.get<dynamic>('/api/v1/notifications/preferences', cancelToken: cancelToken),
     );
     final data = response.data;
     final items = data is List
@@ -83,7 +85,7 @@ class NotificationsRepository {
 
   /// Updates the list of per-topic notification preferences.
   /// PUT /api/v1/notifications/preferences with body {"preferences": [...]}.
-  Future<void> updatePreferencesList(List<NotificationPreference> prefs) async {
+  Future<void> updatePreferencesList(List<NotificationPreference> prefs, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
         '/api/v1/notifications/preferences',
@@ -97,15 +99,16 @@ class NotificationsRepository {
                   })
               .toList(),
         },
+        cancelToken: cancelToken,
       ),
     );
   }
 
   /// Fetches the list of per-notifier notification triggers.
   /// GET /api/v1/notifications/triggers → JSON array of NotificationTrigger.
-  Future<List<NotificationTrigger>> fetchTriggers() async {
+  Future<List<NotificationTrigger>> fetchTriggers({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<dynamic>('/api/v1/notifications/triggers'),
+      () => _dio.get<dynamic>('/api/v1/notifications/triggers', cancelToken: cancelToken),
     );
     final data = response.data;
     final items = data is List
@@ -118,7 +121,7 @@ class NotificationsRepository {
 
   /// Updates the list of per-notifier notification triggers.
   /// PUT /api/v1/notifications/triggers with body {"triggers": [...]}.
-  Future<void> updateTriggers(List<NotificationTrigger> triggers) async {
+  Future<void> updateTriggers(List<NotificationTrigger> triggers, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.put<void>(
         '/api/v1/notifications/triggers',
@@ -131,6 +134,7 @@ class NotificationsRepository {
                   })
               .toList(),
         },
+        cancelToken: cancelToken,
       ),
     );
   }
@@ -139,6 +143,7 @@ class NotificationsRepository {
     try {
       return await request();
     } on DioException catch (de) {
+      if (de.type == DioExceptionType.cancel) rethrow;
       printError(de, de.stackTrace, '[NotificationsRepository] request failed');
       // If an interceptor already mapped the error to a typed exception, re-throw it.
       final inner = de.error;

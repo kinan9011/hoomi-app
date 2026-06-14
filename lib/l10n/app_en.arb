@@ -2399,5 +2399,6 @@
   "couldNotLoadTemplate": "Couldn't load template.",
   "replaceLabelBrandingHint": "Replace only 'Hoomi'",
   "couldNotLoadCalendarEvents": "Couldn't load calendar events",
-  "couldNotLoadLocation": "Couldn't load location."
+  "couldNotLoadLocation": "Couldn't load location.",
+  "couldNotLoadTags": "Couldn't load tags."
 }

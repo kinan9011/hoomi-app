@@ -18,11 +18,12 @@ class MealPlanRepository {
 
   // ─── Meal Plans CRUD ──────────────────────────────────────────────────────────
 
-  Future<List<MealPlanOut>> fetchMealPlans(MealPlanQuery query) async {
+  Future<List<MealPlanOut>> fetchMealPlans(MealPlanQuery query, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         PantryApiPaths.mealPlans,
         queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? const <dynamic>[];
@@ -32,42 +33,44 @@ class MealPlanRepository {
         .toList(growable: false);
   }
 
-  Future<MealPlanOut> createMealPlan(MealPlanCreate request) async {
+  Future<MealPlanOut> createMealPlan(MealPlanCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.mealPlans,
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
   }
 
-  Future<MealPlanOut> fetchMealPlan(String id) async {
+  Future<MealPlanOut> fetchMealPlan(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.mealPlan(id)),
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.mealPlan(id), cancelToken: cancelToken),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
   }
 
-  Future<MealPlanOut> updateMealPlan(String id, MealPlanCreate request) async {
+  Future<MealPlanOut> updateMealPlan(String id, MealPlanCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.mealPlan(id),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteMealPlan(String id) async {
-    await _guard(() => _dio.delete<void>(PantryApiPaths.mealPlan(id)));
+  Future<void> deleteMealPlan(String id, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>(PantryApiPaths.mealPlan(id), cancelToken: cancelToken));
   }
 
   // ─── Meal Plan Entries CRUD ───────────────────────────────────────────────────
 
-  Future<List<MealPlanOut>> fetchMealPlanEntries(String planId) async {
+  Future<List<MealPlanOut>> fetchMealPlanEntries(String planId, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PantryApiPaths.mealPlanEntries(planId)),
+      () => _dio.get<List<dynamic>>(PantryApiPaths.mealPlanEntries(planId), cancelToken: cancelToken),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -78,12 +81,14 @@ class MealPlanRepository {
 
   Future<MealPlanOut> createMealPlanEntry(
     String planId,
-    MealPlanCreate request,
-  ) async {
+    MealPlanCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.mealPlanEntries(planId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
@@ -91,11 +96,13 @@ class MealPlanRepository {
 
   Future<MealPlanOut> fetchMealPlanEntry(
     String planId,
-    String entryId,
-  ) async {
+    String entryId, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.mealPlanEntry(planId, entryId),
+        cancelToken: cancelToken,
       ),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
@@ -104,32 +111,36 @@ class MealPlanRepository {
   Future<MealPlanOut> updateMealPlanEntry(
     String planId,
     String entryId,
-    MealPlanCreate request,
-  ) async {
+    MealPlanCreate request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
         PantryApiPaths.mealPlanEntry(planId, entryId),
         data: request.toJson(),
+        cancelToken: cancelToken,
       ),
     );
     return MealPlanOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteMealPlanEntry(String planId, String entryId) async {
+  Future<void> deleteMealPlanEntry(String planId, String entryId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         PantryApiPaths.mealPlanEntry(planId, entryId),
+        cancelToken: cancelToken,
       ),
     );
   }
 
   // ─── Shopping List Generation ─────────────────────────────────────────────────
 
-  Future<Map<String, dynamic>> generateShoppingList(String planId) async {
+  Future<Map<String, dynamic>> generateShoppingList(String planId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PantryApiPaths.mealPlanToShoppingList(planId),
         data: {},
+        cancelToken: cancelToken,
       ),
     );
     return response.data ?? const {};
@@ -137,10 +148,11 @@ class MealPlanRepository {
 
   // ─── Nutrition ────────────────────────────────────────────────────────────────
 
-  Future<NutritionInfo> fetchNutrition(String planId) async {
+  Future<NutritionInfo> fetchNutrition(String planId, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PantryApiPaths.mealPlanNutrition(planId),
+        cancelToken: cancelToken,
       ),
     );
     return NutritionInfo.fromJson(response.data ?? const {});
@@ -152,6 +164,7 @@ class MealPlanRepository {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       printError(
         error,
         error.stackTrace,

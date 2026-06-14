@@ -5420,8 +5420,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fileTooLargeAttachment => 'File too large — maximum 25 MB for attachments';
+  String get fileTooLargeAttachment =>
+      'File too large — maximum 25 MB for attachments';
 
   @override
   String get fileTooLargeCsv => 'File too large — maximum 5 MB for CSV imports';
+
+  @override
+  String get invalidDeepLink =>
+      'Invalid link — subscription ID format not recognized';
+
+  @override
+  String get couldNotLoadTemplate => 'Couldn\'t load template.';
+
+  @override
+  String get replaceLabelBrandingHint => 'Replace only \'Hoomi\'';
+
+  @override
+  String get couldNotLoadCalendarEvents => 'Couldn\'t load calendar events';
+
+  @override
+  String get couldNotLoadLocation => 'Couldn\'t load location.';
+
+  @override
+  String get couldNotLoadTags => 'Couldn\'t load tags.';
 }

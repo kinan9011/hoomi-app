@@ -111,6 +111,6 @@ class SelfHostPurchaseController extends StateNotifier<SelfHostWizardState> {
       return;
     }
 
-    await store.setString(environment['KEY_CUSTOM_SERVER_URL'] as String, serverUrl);
+    await store.setString(Env.keyCustomServerUrl, serverUrl);
   }
 }

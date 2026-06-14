@@ -10232,17 +10232,53 @@ abstract class AppLocalizations {
   /// **'Delete \"{name}\"? This cannot be undone.'**
   String subTrackerDeleteConfirmTitleParam(String name);
 
-  /// Error when an attachment exceeds 25 MB.
+  /// Error when an attachment exceeds 25 MB
   ///
   /// In en, this message translates to:
   /// **'File too large — maximum 25 MB for attachments'**
   String get fileTooLargeAttachment;
 
-  /// Error when a CSV import file exceeds 5 MB.
+  /// Error when a CSV import file exceeds 5 MB
   ///
   /// In en, this message translates to:
   /// **'File too large — maximum 5 MB for CSV imports'**
   String get fileTooLargeCsv;
+
+  /// Error shown when deep link subscription ID is not a valid UUID
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid link — subscription ID format not recognized'**
+  String get invalidDeepLink;
+
+  /// No description provided for @couldNotLoadTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load template.'**
+  String get couldNotLoadTemplate;
+
+  /// No description provided for @replaceLabelBrandingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace only \'Hoomi\''**
+  String get replaceLabelBrandingHint;
+
+  /// No description provided for @couldNotLoadCalendarEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load calendar events'**
+  String get couldNotLoadCalendarEvents;
+
+  /// No description provided for @couldNotLoadLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load location.'**
+  String get couldNotLoadLocation;
+
+  /// No description provided for @couldNotLoadTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load tags.'**
+  String get couldNotLoadTags;
 }
 
 class _AppLocalizationsDelegate

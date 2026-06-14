@@ -19,6 +19,7 @@ class MaintenanceRepository {
     required String status,
     int page = 1,
     int pageSize = 25,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<dynamic>(
@@ -28,6 +29,7 @@ class MaintenanceRepository {
           'page': page,
           'pageSize': pageSize,
         },
+        cancelToken: cancelToken,
       ),
     );
     try {
@@ -57,6 +59,7 @@ class MaintenanceRepository {
   Future<MaintenanceEntrySummary> markComplete(
     String entryId, {
     required String name,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
@@ -65,6 +68,7 @@ class MaintenanceRepository {
           'name': name,
           'completedDate': DateTime.now().toUtc().toIso8601String(),
         },
+        cancelToken: cancelToken,
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
@@ -74,6 +78,7 @@ class MaintenanceRepository {
     String entryId, {
     required String name,
     required DateTime newScheduledDate,
+    CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
@@ -82,19 +87,21 @@ class MaintenanceRepository {
           'name': name,
           'scheduledDate': newScheduledDate.toUtc().toIso8601String(),
         },
+        cancelToken: cancelToken,
       ),
     );
     return MaintenanceEntrySummary.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteEntry(String entryId) async {
-    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId'));
+  Future<void> deleteEntry(String entryId, {CancelToken? cancelToken}) async {
+    await _guard(() => _dio.delete<void>('/api/v1/maintenance/$entryId', cancelToken: cancelToken));
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
     } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
       throw ApiErrorMapper.map(error);
     }
   }
