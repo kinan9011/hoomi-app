@@ -1,7 +1,13 @@
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
+import 'app_exception.dart';
 import 'auth_token_store.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
@@ -66,5 +72,31 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(LoggingInterceptor());
   dio.interceptors.add(ErrorInterceptor());
 
+  final pinnedFingerprint = environment['PINNED_CERT_SHA256'] as String;
+  final shouldPin = kReleaseMode &&
+      pinnedFingerprint.isNotEmpty &&
+      pinnedFingerprint != 'REPLACE_WITH_PRODUCTION_CERT_SHA256';
+
+  if (shouldPin) {
+    dio.httpClientAdapter = IOHttpClientAdapter(
+      createHttpClient: () {
+        final client = HttpClient();
+        client.badCertificateCallback = (cert, host, port) {
+          final digest = _sha256Hex(cert.der);
+          if (digest == pinnedFingerprint.toLowerCase()) {
+            return false; // fingerprint matches — allow
+          }
+          throw NetworkException(
+            code: 'certificate_pinning_failed',
+            message: 'Certificate fingerprint mismatch for $host:$port',
+          );
+        };
+        return client;
+      },
+    );
+  }
+
   return dio;
 });
+
+String _sha256Hex(List<int> bytes) => sha256.convert(bytes).toString();

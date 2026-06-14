@@ -24,6 +24,7 @@ dependencies:
   riverpod_annotation: ^2.6.1
   go_router: ^14.8.1
   dio: ^5.7.0
+  crypto: ^3.0.3
   drift: ^2.22.1
   sqlite3_flutter_libs: ^0.5.28
   path_provider: ^2.1.5
