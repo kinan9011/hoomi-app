@@ -119,10 +119,10 @@
 - [x] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header — completed 2026-06-13
 - [x] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern — completed 2026-06-13
 - [x] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff — completed 2026-06-13
-- [ ] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant
-- [ ] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline
-- [ ] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests
-- [ ] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check
+- [x] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant — completed 2026-06-14
+- [x] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline — completed 2026-06-14
+- [x] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests — completed 2026-06-14
+- [x] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check — completed 2026-06-14
 - [ ] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging
 - [ ] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs
 - [ ] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback
@@ -1185,10 +1185,10 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 67. Security Hardening | 1/1 | Complete | 2026-06-13 |
 | 68. Architecture & Memory | 3/3 | Complete | 2026-06-13 |
 | 69. Bug Fixes & Reliability | 2/2 | Complete | 2026-06-13 |
-| 70. Performance | 0/TBD | Not started | - |
-| 71. CI/CD & Environment | 0/TBD | Not started | - |
-| 72. Testing Coverage | 0/TBD | Not started | - |
-| 73. Input Validation & Security | 0/TBD | Not started | - |
+| 70. Performance | 4/4 | Complete | 2026-06-14 |
+| 71. CI/CD & Environment | 3/3 | Complete | 2026-06-14 |
+| 72. Testing Coverage | 2/2 | Complete | 2026-06-14 |
+| 73. Input Validation & Security | 5/5 | Complete | 2026-06-14 |
 | 74. Code Quality & L10n | 0/TBD | Not started | - |
 | 75. Production Features | 0/TBD | Not started | - |
 | 76. Accessibility | 0/TBD | Not started | - |
