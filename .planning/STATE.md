@@ -2,26 +2,26 @@
 gsd_state_version: 1.0
 milestone: v6.0
 milestone_name: Production Hardening
-status: complete
-stopped_at: ""
-last_updated: "2026-06-14T16:00:00.000Z"
-last_activity: "2026-06-14 — Phase 77 complete (all 12 v6.0 phases done — 18/18 automated checks passed)"
+status: archived
+stopped_at: milestone archived 2026-06-14
+last_updated: "2026-06-14T16:10:00.000Z"
+last_activity: 2026-06-14 — v6.0 milestone archived (60/60 requirements, 12/12 phases, git tag v6.0)
 progress:
-  total_phases: 45
-  completed_phases: 38
-  total_plans: 171
-  completed_plans: 174
-  percent: 84
+  total_phases: 12
+  completed_phases: 12
+  total_plans: 43
+  completed_plans: 43
+  percent: 100
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-13)
+See: .planning/PROJECT.md (updated 2026-06-14)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v6.0 Production Hardening — COMPLETE (all 12 phases done)
+**Current focus:** v6.0 ARCHIVED — ready for /gsd:new-milestone (v7.0)
 
 ## Current Position
 
@@ -114,8 +114,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T13:51:00.000Z
-Stopped at: Completed 77-06-PLAN.md (Deep Link Expansion PROD-09)
+Last session: 2026-06-14T14:05:32.126Z
+Stopped at: context exhaustion at 75% (2026-06-14)
 Resume file: None
 
 ## Next Command

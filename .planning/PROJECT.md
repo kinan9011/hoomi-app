@@ -12,36 +12,26 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ## Current State
 
-**Shipped:** v4.0 Pantry Module (2026-05-21)  
-**Codebase:** ~200,000+ LOC Dart (estimated post-v4.0, ~500 files) + design system + l10n  
-**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar  
-**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure and `features/` for 24+ product modules (auth, dashboard, items, locations, scanner, settings, profile, maintenance, calendar, analytics, reports, admin, notifications, search, shared-links, templates, subscriptions, food, supplies, shopping, recipes, onboarding)
+**Shipped:** v6.0 Production Hardening (2026-06-14)  
+**Codebase:** ~200,000+ LOC Dart (~500 files) + design system + l10n  
+**Tech stack:** Flutter 3.x, Riverpod (StateNotifier), GoRouter, Dio, Freezed + json_serializable, fl_chart, mobile_scanner, qr_flutter, in_app_purchase, file_picker, table_calendar, sentry_flutter, firebase_analytics, firebase_messaging, flutter_local_notifications, workmanager, local_auth, connectivity_plus  
+**Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
+**Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v6.0 Production Hardening
+## Planning Next Milestone
 
-**Goal:** Remediate all 56 audit findings to bring the app from development-phase quality (4.5/10) to production-ready.
-
-**Target features:**
-- Critical release blockers: WebSocket token security, release signing, HTTPS enforcement, global error handling, crash reporting
-- Security hardening: token refresh, encrypted storage, network security config, R8 obfuscation, Bearer header
-- Architecture & memory: event bus interface, 18× autoDispose, Dio URL-watch, RouterNotifier
-- Bug fixes: WebSocket race, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff
-- Performance: cached images, lazy dashboard, image resize, search debounce constant
-- CI/CD: GitHub Actions, dev/staging/prod flavors, release pipeline
-- Testing: 7 untested features, integration & E2E tests
-- Input validation & medium security: cert pinning, backup disable, password/email validation, upload validation
-- Code quality & L10n: 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env
-- Production features: analytics, push notifications, force-update, offline detection, CancelToken
-- Accessibility: Semantics pass, text scaling, chart labels, scanner fallback
-- Long-term polish: session timeout, biometric lock, SQLite encryption, login rate limit, background tasks
-
-**Phases:** 66–77 (12 phases)  
-**Requirements:** 60 (SEC-01–20, ARCH-01–05, PERF-01–04, BUG-01–05, CQ-01–06, TEST-01–03, A11Y-01–04, PROD-01–09, OPS-01–04)
+**Ready for:** `/gsd:new-milestone`  
+**Suggested focus:** v7.0 — Feature completion and store release (close remaining v3.0 web-parity gaps, submit to App Store / Play Store)
 
 ## Requirements
 
 ### Validated
 
+- ✓ Remediate all 60 audit findings to achieve production readiness — v6.0
+- ✓ Security hardened: token security, encrypted storage, network config, R8 obfuscation, cert pinning, session timeout, biometric gate, login rate limiting — v6.0
+- ✓ Production infrastructure: Sentry crash reporting, Firebase Analytics, push notifications (FCM), CI/CD (GitHub Actions), build flavors, force-update gate, offline detection — v6.0
+- ✓ Accessibility: Semantics on all interactive widgets, theme-aware text scaling, chart semantic labels, scanner manual entry — v6.0
+- ✓ Architecture: EventBus interface, .autoDispose on all family providers, RouterNotifier pattern, WebSocket race fixed — v6.0
 - ✓ Design System v2: multi-accent palette switching, new token names, updated typography and spacing — v2.0
 - ✓ New screens: Splash, Onboarding (3), NoCollections, LocationDetail, TagDetail, ConfirmDelete, AppearanceScreen — v2.0
 - ✓ Shell redesign: More menu screen, Scan FAB variant, Dashboard→Home rename — v2.0
@@ -63,7 +53,8 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ### Active
 
-- [ ] Remediate all 56 audit findings to achieve production readiness — v6.0
+- [ ] Close remaining v3.0 web-parity gaps (Phases 41-48 partially complete) — v7.0
+- [ ] Submit to App Store and Play Store — v7.0
 
 ### Out of Scope
 
@@ -122,4 +113,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-06-13 after v6.0 milestone start*
+*Last updated: 2026-06-14 after v6.0 milestone completion*

@@ -10,7 +10,7 @@
 - [x] **v3.0 Complete Web Frontend Parity** — Phases 41-48 (shipped 2026-05-21) — [archive](.planning/milestones/v3.0-ROADMAP.md)
 - [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
 - [x] **v5.0 Extended Modules** — Phases 62-65 (shipped 2026-05-22)
-- [ ] **v6.0 Production Hardening** — Phases 66-77 (in progress)
+- [x] **v6.0 Production Hardening** — Phases 66-77 (shipped 2026-06-14) — [archive](.planning/milestones/v6.0-ROADMAP.md)
 
 ## Phases
 
@@ -111,22 +111,25 @@
 - [x] **Phase 64: Subscription Tracker Models & Data** — API paths, Freezed models (TrackedSubscription + stats DTOs), repository (13 endpoints), 3 controllers, route wiring — completed 2026-05-22
 - [x] **Phase 65: Subscription Tracker UI Screens** — Overview dashboard, list/filter, create/edit, detail with lifecycle actions, expenses history, 6 widgets, dashboard integration (completed 2026-05-22)
 
-### v6.0 Production Hardening (Phases 66-77)
+<details>
+<summary>✅ v6.0 Production Hardening (Phases 66-77) — SHIPPED 2026-06-14</summary>
 
-**Milestone Goal:** Remediate all audit findings to bring the app from development-phase quality to production-ready. Every phase delivers verifiable security, reliability, or operational improvements.
+- [x] Phase 66: Critical Release Blockers (1 plan) — completed 2026-06-13
+- [x] Phase 67: Security Hardening (1 plan) — completed 2026-06-13
+- [x] Phase 68: Architecture & Memory (3 plans) — completed 2026-06-13
+- [x] Phase 69: Bug Fixes & Reliability (2 plans) — completed 2026-06-13
+- [x] Phase 70: Performance (4 plans) — completed 2026-06-14
+- [x] Phase 71: CI/CD & Environment (3 plans) — completed 2026-06-14
+- [x] Phase 72: Testing Coverage (2 plans) — completed 2026-06-14
+- [x] Phase 73: Input Validation & Security (5 plans) — completed 2026-06-14
+- [x] Phase 74: Code Quality & L10n (6 plans) — completed 2026-06-14
+- [x] Phase 75: Production Features (6 plans) — completed 2026-06-14
+- [x] Phase 76: Accessibility (4 plans) — completed 2026-06-14
+- [x] Phase 77: Long-Term Polish (6 plans) — completed 2026-06-14
 
-- [x] **Phase 66: Critical Release Blockers** — WebSocket token security, release signing, HTTPS enforcement, crash reporting, global error handler — completed 2026-06-13
-- [x] **Phase 67: Security Hardening** — Token refresh interceptor, encrypted storage, network security config, R8 obfuscation, Bearer header — completed 2026-06-13
-- [x] **Phase 68: Architecture & Memory** — Event bus interface, 18x autoDispose, Dio URL-watch, RouterNotifier pattern — completed 2026-06-13
-- [x] **Phase 69: Bug Fixes & Reliability** — WebSocket race condition, static IAP subscription, global 401 interceptor, forced unwraps, retry backoff — completed 2026-06-13
-- [x] **Phase 70: Performance** — CachedNetworkImage, lazy dashboard, image resize params, search debounce constant — completed 2026-06-14
-- [x] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline — completed 2026-06-14
-- [x] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests — completed 2026-06-14
-- [x] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check — completed 2026-06-14
-- [x] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging — completed 2026-06-14
-- [x] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs — completed 2026-06-14
-- [x] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback — completed 2026-06-14
-- [x] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
+[Full archive](.planning/milestones/v6.0-ROADMAP.md)
+
+</details>
 
 ---
 
@@ -1141,7 +1144,7 @@ Phases 67-77 are all independent of each other (run in parallel after Phase 66);
 | v3.0 Web Frontend Parity | 8 | TBD | Complete | 2026-05-21 |
 | v4.0 Pantry Module | 13 | TBD | Complete | 2026-05-21 |
 | v5.0 Extended Modules | 4 | TBD | Complete | 2026-05-22 |
-| v6.0 Production Hardening | 12 | TBD | In progress | - |
+| v6.0 Production Hardening | 12 | 43 | Complete | 2026-06-14 |
 
 ### v2.0 Progress (complete)
 
@@ -1201,10 +1204,10 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 71. CI/CD & Environment | 3/3 | Complete | 2026-06-14 |
 | 72. Testing Coverage | 2/2 | Complete | 2026-06-14 |
 | 73. Input Validation & Security | 5/5 | Complete | 2026-06-14 |
-| 74. Code Quality & L10n | 0/TBD | Not started | - |
-| 75. Production Features | 0/TBD | Not started | - |
-| 76. Accessibility | 0/TBD | Not started | - |
-| 77. Long-Term Polish | 6/6 | Complete 2026-06-14 | SEC-16,SEC-17,SEC-18,SEC-19,PROD-07,PROD-09 |
+| 74. Code Quality & L10n | 6/6 | Complete | 2026-06-14 |
+| 75. Production Features | 6/6 | Complete | 2026-06-14 |
+| 76. Accessibility | 4/4 | Complete | 2026-06-14 |
+| 77. Long-Term Polish | 6/6 | Complete | 2026-06-14 |
 
 ## Coverage: v2.0 Requirements
 
@@ -1288,4 +1291,4 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-06-13 — v6.0 Production Hardening roadmap added (Phases 66-77)*
+*Last updated: 2026-06-14 — v6.0 Production Hardening shipped (Phases 66-77, 60/60 requirements)*
