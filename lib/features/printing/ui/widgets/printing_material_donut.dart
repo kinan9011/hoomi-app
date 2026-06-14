@@ -30,8 +30,18 @@ class PrintingMaterialDonut extends StatelessWidget {
     final totalFormatted =
         NumberFormat.compact(locale: locale).format(grandTotal);
 
+    final semanticsLabel = () {
+      final pts = data
+          .take(5)
+          .map((e) =>
+              '${e.material} ${NumberFormat.compact(locale: locale).format(e.weightG)}g')
+          .join(', ');
+      return '${l10n.semanticsDonutChart}: ${l10n.printingMaterialDonutSemantics}, $pts';
+    }();
+
     return Semantics(
-      label: l10n.printingMaterialDonutSemantics,
+      label: semanticsLabel,
+      excludeSemantics: true,
       child: Column(
         children: [
           SizedBox(

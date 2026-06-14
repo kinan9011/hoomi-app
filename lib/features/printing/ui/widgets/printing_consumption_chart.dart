@@ -25,8 +25,17 @@ class PrintingConsumptionChart extends StatelessWidget {
 
     final l10n = AppLocalizations.of(context)!;
 
+    final semanticsLabel = () {
+      final pts = data
+          .take(5)
+          .map((e) => '${e.month} ${e.weightUsedG.toStringAsFixed(0)}g')
+          .join(', ');
+      return '${l10n.semanticsBarChart}: ${l10n.printingConsumptionChartSemantics}, $pts';
+    }();
+
     return Semantics(
-      label: l10n.printingConsumptionChartSemantics,
+      label: semanticsLabel,
+      excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           HoomiSpacing.md,

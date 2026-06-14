@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 
 /// Bar chart showing spending by month (fl_chart BarChart).
@@ -14,6 +15,7 @@ class ShoppingSpendingChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final l10n = AppLocalizations.of(context)!;
 
     if (spending.byMonth.isEmpty) {
       return Card(
@@ -55,7 +57,14 @@ class ShoppingSpendingChart extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.md),
             Semantics(
-              label: 'Spending bar chart',
+              label: () {
+                final pts = spending.byMonth
+                    .take(5)
+                    .map((m) => '${m.month} ${m.amount}')
+                    .join(', ');
+                return '${l10n.semanticsBarChart}: Spending by period, $pts';
+              }(),
+              excludeSemantics: true,
               child: SizedBox(
                 height: 200,
                 child: BarChart(
