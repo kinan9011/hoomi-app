@@ -12,6 +12,14 @@ final Map<String, dynamic> environment = {
     defaultValue: 'https://api.hoomi.app',
   ),
 
+  /// Pinned SHA-256 certificate fingerprint for production API.
+  /// Set at build time: --dart-define=PINNED_CERT_SHA256=<hex-fingerprint>
+  /// Empty or placeholder value means pinning is skipped even in release mode.
+  'PINNED_CERT_SHA256': const String.fromEnvironment(
+    'PINNED_CERT_SHA256',
+    defaultValue: 'REPLACE_WITH_PRODUCTION_CERT_SHA256',
+  ),
+
   'REQUEST_TIMEOUT_SECONDS': 30,
   'WS_MAX_BACKOFF_SECONDS': 30,
 
