@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +44,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _keepSignedIn = false;
   bool _obscurePassword = true;
   _ConnectionState _connectionState = _ConnectionState.idle;
+  int _failureCount = 0;
+  int _cooldownSeconds = 0;
+  Timer? _cooldownTimer;
   List<OidcProvider> _oidcProviders = [];
 
   @override
@@ -66,8 +71,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  int _cooldownFor(int failures) {
+    if (failures >= 10) return 30;
+    if (failures >= 5) return 10;
+    if (failures >= 3) return 5;
+    return 0;
+  }
+
+  void _startCooldown(int seconds) {
+    setState(() => _cooldownSeconds = seconds);
+    _cooldownTimer?.cancel();
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() {
+        _cooldownSeconds--;
+        if (_cooldownSeconds <= 0) {
+          timer.cancel();
+          _cooldownTimer = null;
+        }
+      });
+    });
+  }
+
   @override
   void dispose() {
+    _cooldownTimer?.cancel();
     _serverController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -347,9 +374,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               width: double.infinity,
               height: 44,
               child: FilledButton(
-                onPressed: isSubmitting ? null : _submit,
+                onPressed: _cooldownSeconds > 0 || isSubmitting ? null : _submit,
                 child: Text(
-                  isSubmitting ? l10n.signingIn : l10n.signInToHoomi,
+                  _cooldownSeconds > 0
+                      ? 'Try again in ${_cooldownSeconds}s'
+                      : isSubmitting
+                          ? l10n.signingIn
+                          : l10n.signInToHoomi,
                 ),
               ),
             ),
@@ -507,6 +538,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           password: _passwordController.text,
           keepSignedIn: _keepSignedIn,
         );
+
+    final result = ref.read(authControllerProvider);
+    if (result.status == AuthStatus.failure ||
+        result.status == AuthStatus.blocked) {
+      _failureCount++;
+      final delay = _cooldownFor(_failureCount);
+      if (delay > 0) _startCooldown(delay);
+    }
   }
 }
 
