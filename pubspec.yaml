@@ -50,6 +50,8 @@ dependencies:
   pinput: ^6.0.2
   cached_network_image: ^3.4.1
   web_socket_channel: ^3.0.3
+  connectivity_plus: ^7.1.1
+  dio_cache_interceptor: ^4.0.6
   sentry_flutter: ^8.13.2
   firebase_core: ^4.10.0
   firebase_analytics: ^12.4.2
