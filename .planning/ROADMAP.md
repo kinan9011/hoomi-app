@@ -123,7 +123,7 @@
 - [x] **Phase 71: CI/CD & Environment** — GitHub Actions workflow, build flavors (dev/staging/prod), release pipeline — completed 2026-06-14
 - [x] **Phase 72: Testing Coverage** — Unit/repository tests for 7 untested features, integration and E2E tests — completed 2026-06-14
 - [x] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check — completed 2026-06-14
-- [ ] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging
+- [x] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging — completed 2026-06-14
 - [ ] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs
 - [ ] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback
 - [ ] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
