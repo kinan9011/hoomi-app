@@ -5409,4 +5409,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String subTrackerDeleteConfirmTitleParam(String name) {
     return 'حذف \"$name\"؟ لا يمكن التراجع عن هذا.';
   }
+
+  @override
+  String get fileTooLargeAttachment => 'الملف كبير جداً — الحد الأقصى 25 ميغابايت للمرفقات';
+
+  @override
+  String get fileTooLargeCsv => 'الملف كبير جداً — الحد الأقصى 5 ميغابايت لاستيراد CSV';
 }

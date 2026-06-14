@@ -91,6 +91,17 @@ class _ItemFormAttachmentSectionState
           context,
           category: category,
           onDraftReady: (draft) {
+            const int maxAttachmentBytes = 25 * 1024 * 1024; // 25 MB
+            final fileSize = File(draft.filePath).lengthSync();
+            if (fileSize > maxAttachmentBytes) {
+              final l10n = AppLocalizations.of(context)!;
+              ScaffoldMessenger.of(context)
+                ..clearSnackBars()
+                ..showSnackBar(
+                  SnackBar(content: Text(l10n.fileTooLargeAttachment)),
+                );
+              return;
+            }
             widget.onAddQueued(category, draft);
           },
         );

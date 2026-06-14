@@ -437,6 +437,17 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
         result.files.single.path == null) {
       return;
     }
+    const int maxCsvBytes = 5 * 1024 * 1024; // 5 MB
+    if (result.files.single.size > maxCsvBytes) {
+      if (!mounted) return;
+      // ignore: use_build_context_synchronously
+      final l10nErr = AppLocalizations.of(context)!;
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10nErr.fileTooLargeCsv)),
+      );
+      return;
+    }
     final file = File(result.files.single.path!);
     if (!mounted) return;
 

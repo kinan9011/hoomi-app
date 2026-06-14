@@ -5418,4 +5418,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String subTrackerDeleteConfirmTitleParam(String name) {
     return 'Delete \"$name\"? This cannot be undone.';
   }
+
+  @override
+  String get fileTooLargeAttachment => 'File too large — maximum 25 MB for attachments';
+
+  @override
+  String get fileTooLargeCsv => 'File too large — maximum 5 MB for CSV imports';
 }

@@ -10231,6 +10231,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete \"{name}\"? This cannot be undone.'**
   String subTrackerDeleteConfirmTitleParam(String name);
+
+  /// Error when an attachment exceeds 25 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large — maximum 25 MB for attachments'**
+  String get fileTooLargeAttachment;
+
+  /// Error when a CSV import file exceeds 5 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large — maximum 5 MB for CSV imports'**
+  String get fileTooLargeCsv;
 }
 
 class _AppLocalizationsDelegate
