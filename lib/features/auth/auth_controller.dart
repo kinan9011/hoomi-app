@@ -7,6 +7,7 @@ import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
 import '../../core/api/dio_provider.dart';
 import '../../core/logging/logs.dart';
+import '../../core/notifications/notification_service.dart';
 import 'data/auth_repository.dart';
 import 'models/auth_models.dart';
 
@@ -302,6 +303,11 @@ class AuthController extends StateNotifier<AuthState> {
         pendingEmail: pendingEmail,
       );
       AnalyticsService.instance.logEvent('login');
+      // Register FCM token with backend (fire-and-forget; failure is logged,
+      // not surfaced to the user — T-75-02-01 mitigation).
+      unawaited(
+        NotificationService.instance.registerFcmToken(read(dioProvider)),
+      );
     } on SessionExpiredException catch (e) {
       printError(e, null, '[AuthController] _completeAuthenticatedSession session expired');
       await _clearSession();

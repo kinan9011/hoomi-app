@@ -13,6 +13,7 @@ import 'core/env.dart';
 import 'core/force_update/force_update_checker.dart';
 import 'core/force_update/force_update_dialog.dart';
 import 'core/logging/logs.dart';
+import 'core/notifications/notification_service.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
@@ -45,6 +46,11 @@ Future<void> main() async {
         await Firebase.initializeApp();
         AnalyticsService.instance.init();
       }
+
+      // FCM push notifications — NotificationService guards internally when
+      // Firebase is not initialised (e.g. enableAnalytics=false in dev).
+      await NotificationService.instance.init();
+      await NotificationService.instance.requestPermissionIfNeeded();
 
       assertHttpsInRelease();
 
