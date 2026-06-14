@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,12 +10,33 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'app.dart';
 import 'core/analytics/analytics_service.dart';
 import 'core/env.dart';
+import 'core/force_update/force_update_checker.dart';
+import 'core/force_update/force_update_dialog.dart';
 import 'core/logging/logs.dart';
 
 Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+
+      // Force-update check — network failure does NOT block launch (D-17)
+      final checkDio = Dio(
+        BaseOptions(
+          baseUrl: Env.defaultBaseUrl,
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+      final staleMinVersion = await runForceUpdateCheck(checkDio);
+      if (staleMinVersion != null) {
+        runApp(
+          MaterialApp(
+            home: ForceUpdateDialog(minVersion: staleMinVersion),
+            debugShowCheckedModeBanner: false,
+          ),
+        );
+        return; // Do NOT proceed to normal app launch
+      }
 
       // Guard: only init Firebase + analytics when the flag is on.
       // Dummy config files satisfy the native build step; they will not
