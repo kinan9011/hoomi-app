@@ -1,11 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../core/env.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  String _appVersion = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVersion();
+  }
+
+  Future<void> _loadVersion() async {
+    final info = await PackageInfo.fromPlatform();
+    if (mounted) {
+      setState(() {
+        _appVersion = info.version;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,15 +42,18 @@ class AboutScreen extends StatelessWidget {
         children: [
           ListTile(
             title: Text(l10n.appVersionLabel),
-            trailing: Text(Env.appVersion, style: theme.textTheme.bodyMedium),
+            trailing: Text(
+              _appVersion.isEmpty ? '...' : _appVersion,
+              style: theme.textTheme.bodyMedium,
+            ),
           ),
           ListTile(
             title: Text(l10n.openSourceLicensesLabel),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showLicensePage(
               context: context,
-              applicationName: 'Hoomi',
-              applicationVersion: Env.appVersion,
+              applicationName: Env.appName,
+              applicationVersion: _appVersion,
             ),
           ),
           ListTile(

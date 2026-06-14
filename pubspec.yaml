@@ -53,6 +53,7 @@ dependencies:
   sentry_flutter: ^8.13.2
   firebase_core: ^4.10.0
   firebase_analytics: ^12.4.2
+  package_info_plus: ^9.0.1
 
 dev_dependencies:
   flutter_test:

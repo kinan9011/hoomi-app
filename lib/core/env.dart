@@ -39,8 +39,8 @@ abstract final class Env {
 
   // ── App identity ──────────────────────────────────────────────────────────
   static const String appName = 'Hoomi';
-  static const String appVersion = '1.0.0';
-  static const String appBuildNumber = '1';
+  // App version is now read at runtime via PackageInfo.fromPlatform() in force_update_checker.dart
+  // D-14: Env.appVersion static string replaced by runtime PackageInfo.
   static const String appPackageName = 'com.swovo.hoomi';
 
   // ── App store / distribution ──────────────────────────────────────────────
