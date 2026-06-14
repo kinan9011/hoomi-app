@@ -101,28 +101,59 @@ class _HoomiAppState extends ConsumerState<HoomiApp>
 
   Future<void> _handleDeepLink(Uri uri) async {
     printLog('[App] deep link: $uri');
-    if (!mounted ||
-        uri.scheme != 'hoomi' ||
-        uri.host != 'subscription' ||
-        uri.path != '/confirm') {
+    if (!mounted || uri.scheme != 'hoomi') {
       return;
     }
 
-    final notifier = ref.read(subscriptionStatusNotifierProvider.notifier);
-    await notifier.refresh();
+    final router = ref.read(goRouterProvider);
 
-    if (!mounted) {
-      return;
+    switch (uri.host) {
+      case 'subscription':
+        if (uri.path != '/confirm') {
+          printLog('[App] unhandled subscription path: ${uri.path}');
+          return;
+        }
+        final notifier = ref.read(subscriptionStatusNotifierProvider.notifier);
+        await notifier.refresh();
+
+        if (!mounted) return;
+
+        final l10n = AppLocalizations.of(context)!;
+        final status = ref.read(subscriptionStatusNotifierProvider).valueOrNull;
+        final tier = _tierLabel(l10n, status?.tier ?? SubscriptionTier.premium);
+
+        router.go(AppRoutes.dashboard);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))));
+
+      case 'items':
+        if (uri.pathSegments.isEmpty) {
+          printLog('[App] deep link items: missing id');
+          return;
+        }
+        final id = uri.pathSegments.first;
+        router.go(AppRoutes.itemDetail(id));
+
+      case 'locations':
+        if (uri.pathSegments.isEmpty) {
+          printLog('[App] deep link locations: missing id');
+          return;
+        }
+        final locationId = uri.pathSegments.first;
+        router.go(AppRoutes.locationDetail(locationId));
+
+      case 'shared':
+        if (uri.pathSegments.isEmpty) {
+          printLog('[App] deep link shared: missing token');
+          return;
+        }
+        final token = uri.pathSegments.first;
+        router.go('${AppRoutes.sharedView}/$token');
+
+      default:
+        printLog('[App] unhandled deep link host: ${uri.host}');
     }
-
-    final l10n = AppLocalizations.of(context)!;
-    final status = ref.read(subscriptionStatusNotifierProvider).valueOrNull;
-    final tier = _tierLabel(l10n, status?.tier ?? SubscriptionTier.premium);
-
-    ref.read(goRouterProvider).go(AppRoutes.dashboard);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.payDeepLinkSuccessToast(tier))));
   }
 
   String _tierLabel(AppLocalizations l10n, SubscriptionTier tier) {
