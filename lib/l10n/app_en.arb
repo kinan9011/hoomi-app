@@ -2383,5 +2383,13 @@
         "type": "String"
       }
     }
+  },
+  "fileTooLargeAttachment": "File too large — maximum 25 MB for attachments",
+  "@fileTooLargeAttachment": {
+    "description": "Error when an attachment exceeds 25 MB"
+  },
+  "fileTooLargeCsv": "File too large — maximum 5 MB for CSV imports",
+  "@fileTooLargeCsv": {
+    "description": "Error when a CSV import file exceeds 5 MB"
   }
 }
