@@ -4,13 +4,13 @@ milestone: v6.0
 milestone_name: Production Hardening
 status: planning
 stopped_at: ""
-last_updated: "2026-06-14T13:48:00.000Z"
-last_activity: "2026-06-14 — Phase 77 plan 01 complete (SEC-16: session inactivity timeout via WidgetsBindingObserver + SharedPreferences)"
+last_updated: "2026-06-14T13:58:00.000Z"
+last_activity: "2026-06-14 — Phase 77 plan 02 complete (SEC-17: BiometricGate for admin settings screen via local_auth)"
 progress:
   total_phases: 45
   completed_phases: 38
   total_plans: 171
-  completed_plans: 173
+  completed_plans: 174
   percent: 84
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 ## Current Position
 
 Phase: 77 of 77 (Long-Term Polish) — IN PROGRESS
-Plan: 01 of 6 complete
-Status: Phase 77 plan 02 next
-Last activity: 2026-06-14 — Phase 77-01 complete (SEC-16: 15-min session inactivity timeout, WidgetsBindingObserver in _HoomiAppState)
+Plan: 02 of 6 complete
+Status: Phase 77 plan 03 next
+Last activity: 2026-06-14 — Phase 77-02 complete (SEC-17: BiometricGate wraps admin instance settings body; local_auth, FlutterFragmentActivity, platform permissions)
 
 Progress: [██████████] 92% (11/12 phases complete)
 
@@ -49,7 +49,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 | 74 | Code Quality & L10n | CQ-01–06 | ✅ Complete 2026-06-14 |
 | 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
 | 76 | Accessibility | A11Y-01–04 | ✅ Complete 2026-06-14 |
-| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | In progress (1/6 plans done) |
+| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | In progress (2/6 plans done) |
 
 **Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
 
@@ -91,6 +91,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 - Phase 75-04: Static mapResults() and buildOnlineStream() on ConnectivityService enable pure-Dart unit tests; DioCacheInterceptor LAST in chain for auth-inclusive cache keys
 - Phase 75-02: flutter_local_notifications v22 uses named parameters for initialize(settings:) and show(id:title:body:notificationDetails:); registerFcmToken accepts nullable Dio for graceful test no-op
 - SEC-16: 15-min background session timeout via WidgetsBindingObserver + SharedPreferences in root _HoomiAppState; guard on AuthStatus.authenticated prevents redirect loop on login screen
+- SEC-17: BiometricGate wraps admin_instance_settings_screen body; biometricOnly: false allows PIN fallback; graceful degradation on unsupported devices (_unavailable=true shows content)
 
 ### Pending Todos
 
@@ -112,8 +113,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T13:48:00.000Z
-Stopped at: Completed 77-01-PLAN.md (session inactivity timeout SEC-16)
+Last session: 2026-06-14T13:58:00.000Z
+Stopped at: Completed 77-02-PLAN.md (biometric gate SEC-17)
 Resume file: None
 
 ## Next Command
