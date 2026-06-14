@@ -104,6 +104,10 @@ import '../widgets/feature_placeholder_view.dart';
 import 'adaptive_shell.dart';
 import 'navigation_destinations.dart';
 
+/// UUID v4 pattern used to validate deep-link subscription ID path parameters (SEC-20).
+const _uuidPattern =
+    r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+
 final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
 
 final goRouterProvider = Provider<GoRouter>((ref) {
@@ -492,13 +496,29 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => SubscriptionTrackerDetailScreen(
-                        subscriptionId: s.pathParameters['id']!),
+                    builder: (c, s) {
+                      final rawId = s.pathParameters['id'] ?? '';
+                      final isValid = RegExp(_uuidPattern,
+                              caseSensitive: false)
+                          .hasMatch(rawId);
+                      return SubscriptionTrackerDetailScreen(
+                          subscriptionId: isValid ? rawId : '');
+                    },
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => SubscriptionTrackerCreateScreen(
-                            subscriptionId: s.pathParameters['id']!),
+                        builder: (c, s) {
+                          final rawId = s.pathParameters['id'] ?? '';
+                          final isValid = RegExp(_uuidPattern,
+                                  caseSensitive: false)
+                              .hasMatch(rawId);
+                          if (!isValid) {
+                            return SubscriptionTrackerDetailScreen(
+                                subscriptionId: '');
+                          }
+                          return SubscriptionTrackerCreateScreen(
+                              subscriptionId: rawId);
+                        },
                       ),
                     ],
                   ),
