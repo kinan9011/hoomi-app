@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../theme/hoomi_colors.dart';
+import 'shimmer_box.dart';
 
 /// Wraps [CachedNetworkImage] with a shimmer placeholder, error fallback, and
 /// optional thumbnail resize parameters (`?w=WIDTH&q=QUALITY`) appended to the
@@ -45,7 +45,7 @@ class HoomiNetworkImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      placeholder: (context, url) => Shimmer.fromColors(
+      placeholder: (context, url) => ShimmerBox(
         baseColor: colors.surfaceAlt,
         highlightColor: colors.bgRaised,
         child: Container(

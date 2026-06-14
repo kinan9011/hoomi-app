@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/shimmer_box.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/data/dashboard_controller.dart'
@@ -108,7 +108,7 @@ class _AnalyticsSectionShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Shimmer.fromColors(
+    return ShimmerBox(
       baseColor: colorScheme.outlineVariant,
       highlightColor: colorScheme.surface,
       child: Container(

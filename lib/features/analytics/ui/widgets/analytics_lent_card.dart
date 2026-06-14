@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/shimmer_box.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../dashboard/data/dashboard_controller.dart'
@@ -44,7 +44,7 @@ class AnalyticsLentCard extends StatelessWidget {
                 Text(title, style: theme.textTheme.titleMedium),
                 const SizedBox(height: HoomiSpacing.xs),
                 if (isLoading)
-                  Shimmer.fromColors(
+                  ShimmerBox(
                     baseColor: colorScheme.outlineVariant,
                     highlightColor: colorScheme.surface,
                     child: Container(
