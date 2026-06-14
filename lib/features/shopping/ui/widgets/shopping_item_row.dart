@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/pantry/pantry_enums.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/shopping_models.dart';
 
 class ShoppingItemRow extends StatelessWidget {
@@ -23,6 +24,7 @@ class ShoppingItemRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final isChecked = item.status == ShoppingItemStatus.checked;
 
     final subtitleParts = ['${item.quantity} ${item.unit.name}'];
@@ -34,6 +36,7 @@ class ShoppingItemRow extends StatelessWidget {
 
     return Semantics(
       label: '${item.name}, ${isChecked ? 'checked' : 'unchecked'}',
+      button: true,
       child: Card(
         color: colors.surface,
         elevation: 0,
@@ -54,65 +57,69 @@ class ShoppingItemRow extends StatelessWidget {
                 ),
                 const SizedBox(width: HoomiSpacing.xs),
                 Expanded(
-                  child: InkWell(
-                    onTap: onEdit,
-                    borderRadius:
-                        BorderRadius.circular(HoomiSpacing.radiusMd),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: HoomiSpacing.xs,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            item.name,
-                            style: textTheme.titleLarge?.copyWith(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              decoration:
-                                  isChecked ? TextDecoration.lineThrough : null,
-                              color: isChecked ? colors.inkMuted : colors.ink,
+                  child: Semantics(
+                    label: l10n.semanticsOpenShoppingItem,
+                    button: true,
+                    child: InkWell(
+                      onTap: onEdit,
+                      borderRadius:
+                          BorderRadius.circular(HoomiSpacing.radiusMd),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.xs,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              item.name,
+                              style: textTheme.titleLarge?.copyWith(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                decoration:
+                                    isChecked ? TextDecoration.lineThrough : null,
+                                color: isChecked ? colors.inkMuted : colors.ink,
+                              ),
                             ),
-                          ),
-                          Text(
-                            subtitleParts.join(' · '),
-                            style: textTheme.bodySmall?.copyWith(
-                              fontSize: 13,
-                              color: colors.inkSoft,
+                            Text(
+                              subtitleParts.join(' · '),
+                              style: textTheme.bodySmall?.copyWith(
+                                fontSize: 13,
+                                color: colors.inkSoft,
+                              ),
                             ),
-                          ),
-                          if (item.stores.isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Wrap(
-                              spacing: 4,
-                              runSpacing: 4,
-                              children: item.stores
-                                  .map(
-                                    (store) => Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: colors.surfaceAlt,
-                                        borderRadius: BorderRadius.circular(
-                                            HoomiSpacing.radiusXs),
-                                      ),
-                                      child: Text(
-                                        store.name,
-                                        style: textTheme.bodySmall?.copyWith(
-                                          fontSize: 10,
-                                          color: colors.inkMuted,
+                            if (item.stores.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Wrap(
+                                spacing: 4,
+                                runSpacing: 4,
+                                children: item.stores
+                                    .map(
+                                      (store) => Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: colors.surfaceAlt,
+                                          borderRadius: BorderRadius.circular(
+                                              HoomiSpacing.radiusXs),
+                                        ),
+                                        child: Text(
+                                          store.name,
+                                          style: textTheme.bodySmall?.copyWith(
+                                            fontSize: 10,
+                                            color: colors.inkMuted,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  )
-                                  .toList(),
-                            ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),

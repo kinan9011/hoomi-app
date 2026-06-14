@@ -28,6 +28,7 @@ class ShoppingListCard extends ConsumerWidget {
 
     return Semantics(
       label: '${list.name}, ${list.status.name}, $itemCount items',
+      button: true,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),

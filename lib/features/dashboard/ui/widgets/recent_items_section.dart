@@ -81,50 +81,55 @@ class _RecentItemsList extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final dateFormat = DateFormat.yMMMd(locale);
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       children: [
         for (var index = 0; index < items.length; index++) ...[
           if (index > 0) const Divider(height: HoomiSpacing.lg),
-          InkWell(
-            onTap: onOpenItem == null ? null : () => onOpenItem!(items[index].id),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          Semantics(
+            label: l10n.semanticsOpenRecentItem,
+            button: true,
+            child: InkWell(
+              onTap: onOpenItem == null ? null : () => onOpenItem!(items[index].id),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                    ),
+                    child: const Icon(Icons.inventory_2_outlined),
                   ),
-                  child: const Icon(Icons.inventory_2_outlined),
-                ),
-                const SizedBox(width: HoomiSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(items[index].name, style: theme.textTheme.titleMedium),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      if (items[index].location?.name case final location?)
+                  const SizedBox(width: HoomiSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(items[index].name, style: theme.textTheme.titleMedium),
+                        const SizedBox(height: HoomiSpacing.xs),
+                        if (items[index].location?.name case final location?)
+                          Text(
+                            location,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        const SizedBox(height: HoomiSpacing.xs),
                         Text(
-                          location,
-                          style: theme.textTheme.bodyMedium?.copyWith(
+                          dateFormat.format(items[index].createdAt),
+                          style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        dateFormat.format(items[index].createdAt),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
