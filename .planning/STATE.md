@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v6.0
 milestone_name: Production Hardening
-status: planning
+status: complete
 stopped_at: ""
-last_updated: "2026-06-14T13:58:00.000Z"
-last_activity: "2026-06-14 — Phase 77 plan 02 complete (SEC-17: BiometricGate for admin settings screen via local_auth)"
+last_updated: "2026-06-14T16:00:00.000Z"
+last_activity: "2026-06-14 — Phase 77 complete (all 12 v6.0 phases done — 18/18 automated checks passed)"
 progress:
   total_phases: 45
   completed_phases: 38
@@ -21,18 +21,18 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-13)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v6.0 Production Hardening — Phase 70 next (Performance)
+**Current focus:** v6.0 Production Hardening — COMPLETE (all 12 phases done)
 
 ## Current Position
 
-Phase: 77 of 77 (Long-Term Polish) — IN PROGRESS
+Phase: 77 of 77 (Long-Term Polish) — COMPLETE
 Plan: 06 of 6 complete
-Status: Phase 77 complete — all 6 plans done
-Last activity: 2026-06-14 — Phase 77-06 complete (PROD-09: Deep Link Expansion — items/locations/shared hosts, 3 SEC-12 intent-filters, iOS/Android App Links templates)
+Status: Milestone v6.0 complete — all 12 phases done
+Last activity: 2026-06-14 — Phase 77 complete (SEC-16/17/18/19 PROD-07/09 — 18/18 automated verified)
 
-Progress: [██████████] 92% (11/12 phases complete)
+Progress: [████████████] 100% (12/12 phases complete)
 
-## Milestone v6.0 — IN PROGRESS
+## Milestone v6.0 — COMPLETE
 
 **Goal:** Remediate all 60 audit findings to bring app from development-phase quality (4.5/10) to production-ready.
 

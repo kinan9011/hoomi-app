@@ -126,7 +126,7 @@
 - [x] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging — completed 2026-06-14
 - [x] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs — completed 2026-06-14
 - [x] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback — completed 2026-06-14
-- [ ] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
+- [x] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
 
 ---
 
@@ -1204,7 +1204,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 74. Code Quality & L10n | 0/TBD | Not started | - |
 | 75. Production Features | 0/TBD | Not started | - |
 | 76. Accessibility | 0/TBD | Not started | - |
-| 77. Long-Term Polish | 0/TBD | Not started | - |
+| 77. Long-Term Polish | 6/6 | Complete 2026-06-14 | SEC-16,SEC-17,SEC-18,SEC-19,PROD-07,PROD-09 |
 
 ## Coverage: v2.0 Requirements
 
