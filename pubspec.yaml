@@ -55,6 +55,8 @@ dependencies:
   sentry_flutter: ^8.13.2
   firebase_core: ^4.10.0
   firebase_analytics: ^12.4.2
+  firebase_messaging: ^16.3.0
+  flutter_local_notifications: ^22.0.0
   package_info_plus: ^9.0.1
 
 dev_dependencies:
