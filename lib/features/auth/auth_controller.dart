@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/analytics/analytics_service.dart';
 import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
 import '../../core/api/dio_provider.dart';
@@ -300,6 +301,7 @@ class AuthController extends StateNotifier<AuthState> {
         keepSignedIn: keepSignedIn,
         pendingEmail: pendingEmail,
       );
+      AnalyticsService.instance.logEvent('login');
     } on SessionExpiredException catch (e) {
       printError(e, null, '[AuthController] _completeAuthenticatedSession session expired');
       await _clearSession();

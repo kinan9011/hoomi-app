@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 import 'items_repository.dart';
@@ -810,9 +811,14 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     );
 
     try {
-      final savedItemId = state.isCreateMode
+      final isCreate = state.isCreateMode;
+      final savedItemId = isCreate
           ? await _createThenUpload()
           : await _updateThenUpload();
+
+      if (isCreate) {
+        AnalyticsService.instance.logEvent('item_create');
+      }
 
       state = state.copyWith(
         status: ItemFormStatus.success,

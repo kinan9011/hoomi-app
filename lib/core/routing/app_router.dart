@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../analytics/analytics_service.dart';
+import '../env.dart';
+
 import '../../features/notifications/ui/notification_preferences_screen.dart';
 import '../../features/notifications/ui/notifications_screen.dart';
 import '../../features/settings/ui/api_keys_screen.dart';
@@ -125,6 +128,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     initialLocation:
         ref.watch(appRouterInitialLocationProvider) ?? AppRoutes.dashboard,
     refreshListenable: refresh,
+    observers: [
+      if (Env.enableAnalytics)
+        AnalyticsNavigatorObserver(AnalyticsService.instance),
+    ],
     redirect: (context, state) {
       final currentLocation = state.uri.path;
       // Public routes — no auth required; bypass all redirect logic

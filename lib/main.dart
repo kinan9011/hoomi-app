@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app.dart';
+import 'core/analytics/analytics_service.dart';
 import 'core/env.dart';
 import 'core/logging/logs.dart';
 
@@ -13,6 +15,14 @@ Future<void> main() async {
   await runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+
+      // Guard: only init Firebase + analytics when the flag is on.
+      // Dummy config files satisfy the native build step; they will not
+      // connect to Firebase when enableAnalytics=false (dev default).
+      if (Env.enableAnalytics) {
+        await Firebase.initializeApp();
+        AnalyticsService.instance.init();
+      }
 
       assertHttpsInRelease();
 
@@ -29,8 +39,8 @@ Future<void> main() async {
         return true;
       };
 
-      final sentryDsn = environment['SENTRY_DSN'] as String;
-      final appEnv = environment['APP_ENV'] as String;
+      const sentryDsn = Env.sentryDsn;
+      const appEnv = Env.appEnv;
 
       if (sentryDsn.isNotEmpty) {
         await SentryFlutter.init(

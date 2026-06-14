@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
@@ -178,6 +179,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     if (!_isDesktop) {
       await _mobileController.stop();
     }
+
+    AnalyticsService.instance.logEvent('scan');
 
     try {
       final result = await ref
