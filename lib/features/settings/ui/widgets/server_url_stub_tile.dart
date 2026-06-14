@@ -30,9 +30,9 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
   Future<void> _loadServerUrl() async {
     try {
       final store = ref.read(serverPreferencesStoreProvider);
-      final url = await store.getString(environment['KEY_CUSTOM_SERVER_URL'] as String);
+      final url = await store.getString(Env.keyCustomServerUrl);
       if (mounted) {
-        final resolved = url ?? environment['DEFAULT_BASE_URL'] as String;
+        final resolved = url ?? Env.defaultBaseUrl;
         setState(() {
           _controller.text = resolved;
         });
@@ -41,7 +41,7 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
       printLog('[ServerUrlStubTile] _loadServerUrl: $e');
       if (mounted) {
         setState(() {
-          _controller.text = environment['DEFAULT_BASE_URL'] as String;
+          _controller.text = Env.defaultBaseUrl;
         });
       }
     }
@@ -68,7 +68,7 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
     }
 
     final store = ref.read(serverPreferencesStoreProvider);
-    await store.setString(environment['KEY_CUSTOM_SERVER_URL'] as String, trimmed);
+    await store.setString(Env.keyCustomServerUrl, trimmed);
     if (mounted) {
       ScaffoldMessenger.of(
         context,

@@ -24,7 +24,7 @@ class LocaleNotifier extends StateNotifier<Locale?> {
   /// Keeps null (device default) on missing or corrupt data.
   Future<void> load() async {
     try {
-      final stored = await _prefs.getString(environment['KEY_APP_LOCALE'] as String);
+      final stored = await _prefs.getString(Env.keyAppLocale);
       state = stored != null ? Locale(stored) : null;
     } catch (e) {
       printLog('[LocaleNotifier] load: $e');
@@ -40,13 +40,13 @@ class LocaleNotifier extends StateNotifier<Locale?> {
       languageCode == 'en' || languageCode == 'ar',
       'LocaleNotifier.setLocale: only en and ar are supported; got $languageCode',
     );
-    await _prefs.setString(environment['KEY_APP_LOCALE'] as String, languageCode);
+    await _prefs.setString(Env.keyAppLocale, languageCode);
     state = Locale(languageCode);
   }
 
   /// Removes the locale preference and reverts to device default.
   Future<void> clearLocale() async {
-    await _prefs.remove(environment['KEY_APP_LOCALE'] as String);
+    await _prefs.remove(Env.keyAppLocale);
     state = null;
   }
 }

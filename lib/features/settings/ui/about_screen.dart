@@ -19,7 +19,7 @@ class AboutScreen extends StatelessWidget {
         children: [
           ListTile(
             title: Text(l10n.appVersionLabel),
-            trailing: Text(environment['APP_VERSION'] as String, style: theme.textTheme.bodyMedium),
+            trailing: Text(Env.appVersion, style: theme.textTheme.bodyMedium),
           ),
           ListTile(
             title: Text(l10n.openSourceLicensesLabel),
@@ -27,7 +27,7 @@ class AboutScreen extends StatelessWidget {
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'Hoomi',
-              applicationVersion: environment['APP_VERSION'] as String,
+              applicationVersion: Env.appVersion,
             ),
           ),
           ListTile(

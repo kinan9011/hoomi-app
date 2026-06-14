@@ -31,7 +31,7 @@ class _NotificationToggleTileState
   Future<void> _loadPreference() async {
     try {
       final store = ref.read(appPreferencesStoreProvider);
-      final value = await store.getString(environment['KEY_NOTIFICATIONS_ENABLED'] as String);
+      final value = await store.getString(Env.keyNotificationsEnabled);
       if (mounted) {
         setState(() {
           // Default to true when absent; false only when explicitly stored as 'false'
@@ -54,7 +54,7 @@ class _NotificationToggleTileState
     setState(() => _enabled = value);
     try {
       final store = ref.read(appPreferencesStoreProvider);
-      await store.setString(environment['KEY_NOTIFICATIONS_ENABLED'] as String, value.toString());
+      await store.setString(Env.keyNotificationsEnabled, value.toString());
     } catch (e) {
       printLog('[NotificationToggleTile] _toggle: $e');
     }
