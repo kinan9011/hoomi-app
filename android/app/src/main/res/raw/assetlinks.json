@@ -1,0 +1,11 @@
+[
+  {
+    "_comment": "Template only — server must host at https://hoomi.app/.well-known/assetlinks.json. Replace SHA256_CERT_FINGERPRINT with output of: keytool -list -v -keystore release.keystore -alias hoomi",
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.swovo.hoomi",
+      "sha256_cert_fingerprints": ["SHA256_CERT_FINGERPRINT"]
+    }
+  }
+]
