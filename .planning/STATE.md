@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v6.0
 milestone_name: Production Hardening
 status: planning
-stopped_at: context exhaustion at 75% (2026-06-14)
-last_updated: "2026-06-14T00:44:54.612Z"
-last_activity: "2026-06-14 — Phase 73 complete (SEC-10..15, SEC-20: cert pinning, manifest hardening, input validation, file size guards, UUID deep link); Phase 74 next"
+stopped_at: context exhaustion at 76% (2026-06-14)
+last_updated: "2026-06-14T09:22:53Z"
+last_activity: "2026-06-14 — Phase 75 Plan 01 complete: Firebase Analytics behind ENABLE_ANALYTICS flag"
 progress:
   total_phases: 45
-  completed_phases: 35
-  total_plans: 165
-  completed_plans: 157
-  percent: 78
+  completed_phases: 36
+  total_plans: 171
+  completed_plans: 164
+  percent: 80
 ---
 
 # Project State: Hoomi Flutter App
@@ -86,6 +86,7 @@ Progress: [████████░░] 67% (8/12 phases complete)
 - SEC-18 (SQLite encryption) is documentation-only — Drift not yet active; implement when local DB is enabled
 - Phase 71 (CI/CD) must complete before Phase 72 (Testing) so tests run in CI pipeline
 - Phase 66 human verification deferred: WS server sub-protocol auth, APK cert fingerprint, Sentry end-to-end (requires production infrastructure)
+- Phase 75-01: logEvent('item_create') in item_form_controller.dart — single createItem callsite; logEvent('scan') at _processValue entry covering both camera and manual lookup paths
 
 ### Pending Todos
 
@@ -107,8 +108,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T00:44:54.607Z
-Stopped at: context exhaustion at 75% (2026-06-14)
+Last session: 2026-06-14T09:22:53Z
+Stopped at: Completed 75-01-PLAN.md
 Resume file: None
 
 ## Next Command
