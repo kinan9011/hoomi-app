@@ -1519,6 +1519,8 @@
   "blockedSuccessBody": "تم إرسال طلب رفع الحظر. سيراجعه المسؤول.",
   "blockedError": "تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.",
   "orContinueWith": "أو تابع بـ",
+  "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+  "emailInvalidFormat": "يرجى إدخال عنوان بريد إلكتروني صالح",
 
   "notifBell": "الإشعارات",
   "notifScreenTitle": "الإشعارات",

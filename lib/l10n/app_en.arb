@@ -1557,6 +1557,10 @@
   "twoFactorCodeRequired": "Please enter your verification code",
   "payActivating": "Activating your subscription…",
   "orContinueWith": "Or continue with",
+  "passwordTooShort": "Password must be at least 8 characters",
+  "@passwordTooShort": { "description": "Validation error when password is under 8 characters" },
+  "emailInvalidFormat": "Please enter a valid email address",
+  "@emailInvalidFormat": { "description": "Validation error for malformed email input" },
 
   "notifBell": "Notifications",
   "@notifBell": { "description": "Tooltip for notification bell icon button" },
