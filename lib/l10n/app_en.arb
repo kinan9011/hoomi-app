@@ -2391,5 +2391,9 @@
   "fileTooLargeCsv": "File too large — maximum 5 MB for CSV imports",
   "@fileTooLargeCsv": {
     "description": "Error when a CSV import file exceeds 5 MB"
+  },
+  "invalidDeepLink": "Invalid link — subscription ID format not recognized",
+  "@invalidDeepLink": {
+    "description": "Error shown when deep link subscription ID is not a valid UUID"
   }
 }
