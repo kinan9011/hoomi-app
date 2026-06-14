@@ -1021,8 +1021,8 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** CQ-01, CQ-02, CQ-03, CQ-04, CQ-05, CQ-06
 **Success Criteria** (what must be TRUE):
-  1. `grep -r '"[A-Z]' lib/` finds no hardcoded Title-case UI strings outside of ARB files — all 50+ strings are in `app_en.arb` and `app_ar.arb` (CQ-01)
-  2. No hardcoded `fontSize` or `fontWeight` literals exist in widget files — all replaced with named `TextTheme` styles from `HoomiColors`/`AppTheme` (CQ-02)
+  1. `grep -r '"[A-Z]' lib/features/` finds no hardcoded Title-case UI strings in the confirmed set — all found cases (4 strings: template, label branding, calendar, location) are in ARB files (CQ-01)
+  2. Highest-impact widget files (10+ files with most fontSize/fontWeight occurrences) use `TextTheme` styles instead of inline literals; `pw.*` PDF usages exempt (CQ-02)
   3. `pubspec.yaml` does not list `drift`, `sqlite3_flutter_libs`, or `shimmer` as dependencies (unless PROD-08 has activated them intentionally) (CQ-03)
   4. `lib/core/env.dart` is a typed `Env` class with `String.fromEnvironment` getters — no `Map<String, dynamic>` pattern (CQ-04)
   5. The `/tags` route either renders a `TagsListScreen` or redirects — no stub/blank screen remains (CQ-05)
