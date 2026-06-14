@@ -4,8 +4,8 @@ milestone: v6.0
 milestone_name: Production Hardening
 status: planning
 stopped_at: context exhaustion at 76% (2026-06-14)
-last_updated: "2026-06-14T09:22:53Z"
-last_activity: "2026-06-14 — Phase 75 Plan 01 complete: Firebase Analytics behind ENABLE_ANALYTICS flag"
+last_updated: "2026-06-14T09:28:20Z"
+last_activity: "2026-06-14 — Phase 75 Plan 03 complete: Force-update gate with package_info_plus runtime version check"
 progress:
   total_phases: 45
   completed_phases: 36
@@ -87,6 +87,7 @@ Progress: [████████░░] 67% (8/12 phases complete)
 - Phase 71 (CI/CD) must complete before Phase 72 (Testing) so tests run in CI pipeline
 - Phase 66 human verification deferred: WS server sub-protocol auth, APK cert fingerprint, Sentry end-to-end (requires production infrastructure)
 - Phase 75-01: logEvent('item_create') in item_form_controller.dart — single createItem callsite; logEvent('scan') at _processValue entry covering both camera and manual lookup paths
+- Phase 75-03: package_info_plus ^9.0.1 (not 10.1.0) — identical API, resolves constraint conflicts; isVersionLessThan exposed as @visibleForTesting top-level function
 
 ### Pending Todos
 
@@ -108,8 +109,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T09:22:53Z
-Stopped at: Completed 75-01-PLAN.md
+Last session: 2026-06-14T09:28:20Z
+Stopped at: Completed 75-03-PLAN.md
 Resume file: None
 
 ## Next Command
