@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -23,7 +24,7 @@ final activeAuthTokenProvider = StateProvider<String?>((ref) => null);
 final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   final baseUrl = ref.watch(currentBaseUrlProvider);
   final tokenStore = ref.watch(authTokenStoreProvider);
-  final timeout = Duration(seconds: environment['REQUEST_TIMEOUT_SECONDS'] as int);
+  const timeout = Duration(seconds: Env.requestTimeoutSeconds);
 
   final dio = Dio(
     BaseOptions(
@@ -72,7 +73,21 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(LoggingInterceptor());
   dio.interceptors.add(ErrorInterceptor());
 
-  final pinnedFingerprint = environment['PINNED_CERT_SHA256'] as String;
+  // DioCacheInterceptor MUST be added LAST so auth headers are already present
+  // in the request when cache keys are computed, preventing cross-user cache
+  // key collisions (threat T-75-04-01).
+  final cacheStore = MemCacheStore(
+    maxSize: 10485760, // 10 MB total
+    maxEntrySize: 1048576, // 1 MB per entry
+  );
+  final cacheOptions = CacheOptions(
+    store: cacheStore,
+    hitCacheOnNetworkFailure: true,
+    policy: CachePolicy.request,
+  );
+  dio.interceptors.add(DioCacheInterceptor(options: cacheOptions));
+
+  const pinnedFingerprint = Env.pinnedCertSha256;
   final shouldPin = kReleaseMode &&
       pinnedFingerprint.isNotEmpty &&
       pinnedFingerprint != 'REPLACE_WITH_PRODUCTION_CERT_SHA256';

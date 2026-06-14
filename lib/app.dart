@@ -14,6 +14,7 @@ import 'features/settings/data/locale_notifier.dart';
 import 'core/theme/appearance_notifier.dart';
 import 'l10n/app_localizations.dart';
 import 'core/theme/app_theme.dart';
+import 'core/network/network_banner.dart';
 
 class HoomiApp extends ConsumerStatefulWidget {
   const HoomiApp({super.key});
@@ -108,15 +109,17 @@ class _HoomiAppState extends ConsumerState<HoomiApp> {
     final appearance = ref.watch(appearanceNotifierProvider);
     final locale = ref.watch(localeNotifierProvider);
 
-    return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
-      theme: AppTheme.buildTheme(state: appearance, brightness: Brightness.light),
-      darkTheme: AppTheme.buildTheme(state: appearance, brightness: Brightness.dark),
-      themeMode: appearance.themeMode,
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      routerConfig: router,
+    return NetworkBanner(
+      child: MaterialApp.router(
+        onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+        theme: AppTheme.buildTheme(state: appearance, brightness: Brightness.light),
+        darkTheme: AppTheme.buildTheme(state: appearance, brightness: Brightness.dark),
+        themeMode: appearance.themeMode,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
     );
   }
 }
