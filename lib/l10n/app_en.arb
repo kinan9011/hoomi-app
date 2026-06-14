@@ -2417,5 +2417,9 @@
   "semanticsOpenRecentItem": "Open recent item",
   "semanticsOpenActiveShoppingList": "Open active shopping list",
   "semanticsAddSpoolMaterial": "Add spool material",
-  "semanticsOpenShoppingTrip": "Open shopping trip item"
+  "semanticsOpenShoppingTrip": "Open shopping trip item",
+  "semanticsBarChart": "Bar chart",
+  "semanticsLineChart": "Line chart",
+  "semanticsPieChart": "Pie chart",
+  "semanticsDonutChart": "Donut chart"
 }

@@ -1930,5 +1930,9 @@
   "semanticsOpenRecentItem": "فتح العنصر الأخير",
   "semanticsOpenActiveShoppingList": "فتح قائمة التسوق النشطة",
   "semanticsAddSpoolMaterial": "إضافة مادة بكرة",
-  "semanticsOpenShoppingTrip": "فتح عنصر رحلة التسوق"
+  "semanticsOpenShoppingTrip": "فتح عنصر رحلة التسوق",
+  "semanticsBarChart": "مخطط شريطي",
+  "semanticsLineChart": "مخطط خطي",
+  "semanticsPieChart": "مخطط دائري",
+  "semanticsDonutChart": "مخطط حلقي"
 }
