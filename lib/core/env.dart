@@ -66,7 +66,9 @@ abstract final class Env {
 
   // ── Feature flags ─────────────────────────────────────────────────────────
   static const bool enableOnboarding = true;
-  static const bool enableAnalytics = false;
+  static const bool enableAnalytics =
+      String.fromEnvironment('ENABLE_ANALYTICS', defaultValue: 'false') ==
+      'true';
   static const bool enableCrashReporting = false;
   static const bool enableScanner = true;
   static const bool enableRecipes = true;

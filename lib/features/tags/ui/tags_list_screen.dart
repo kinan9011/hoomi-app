@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,7 +28,7 @@ class TagsListScreen extends ConsumerWidget {
       ),
       body: tagsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => const Center(child: Text("Couldn't load tags.")),
+        error: (e, _) => Center(child: Text(AppLocalizations.of(context)!.couldNotLoadTags)),
         data: (tags) => ListView.separated(
           itemCount: tags.length,
           separatorBuilder: (_, i) => const Divider(height: 1),
