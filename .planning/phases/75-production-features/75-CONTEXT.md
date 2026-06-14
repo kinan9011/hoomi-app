@@ -19,7 +19,7 @@ Requirements: PROD-02, PROD-03, PROD-06, PROD-08, OPS-02, OPS-03, OPS-04
 - **D-01:** Use `firebase_analytics` as the backing SDK, wrapped behind an `AnalyticsService` abstraction (`lib/core/analytics/analytics_service.dart`) — allows swapping the SDK without touching feature code.
 - **D-02:** Guard initialization with `Env.enableAnalytics` (already `false` by default). Add `String.fromEnvironment('ENABLE_ANALYTICS', defaultValue: 'false')` support so CI/release builds can enable it via `--dart-define=ENABLE_ANALYTICS=true`.
 - **D-03:** Track: screen views (via `NavigatorObserver` / GoRouter listener), login, item create, scan. These are the three key actions named in REQUIREMENTS.md.
-- **D-04:** Firebase requires `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) — these are NOT committed to the repo. The implementation must compile and run without them when `ENABLE_ANALYTICS=false`.
+- **D-04:** Firebase requires `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) at **build time** — Gradle/Xcode plugins validate these files during compilation, before any Dart code runs. Dummy placeholder files with no real credentials MUST be committed to `android/app/` and `ios/Runner/`. Dart guards (`Env.enableAnalytics=false`) prevent actual SDK calls at runtime; real credentials are injected via CI secrets for production builds.
 
 ### Push Notifications (PROD-03)
 - **D-05:** Use `firebase_messaging` + `flutter_local_notifications`. Full three-state handling: foreground (show local notification), background (handled by FCM background handler), terminated (launch to correct screen).
