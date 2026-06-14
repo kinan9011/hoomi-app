@@ -116,9 +116,8 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
                   padding: const EdgeInsets.only(left: 12, top: 4),
                   child: Text(
                     _lentDateError!,
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.error,
-                      fontSize: 12,
                     ),
                   ),
                 ),

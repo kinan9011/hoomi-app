@@ -51,11 +51,10 @@ class LendingRecordTile extends StatelessWidget {
           Chip(
             label: Text(
               isReturned ? l10n.lendingStatusReturned : l10n.lendingStatusActive,
-              style: TextStyle(
+              style: theme.textTheme.labelSmall?.copyWith(
                 color: isReturned
                     ? colorScheme.onSurfaceVariant
                     : colorScheme.primary,
-                fontSize: 11,
               ),
             ),
             backgroundColor: isReturned

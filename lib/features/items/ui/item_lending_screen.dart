@@ -165,7 +165,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
             ),
             child: Text(
               'No active loans',
-              style: TextStyle(fontSize: 13, color: colors.inkMuted),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),
         )
@@ -205,7 +205,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
             ),
             child: Text(
               'No lending history',
-              style: TextStyle(fontSize: 13, color: colors.inkMuted),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),
         )

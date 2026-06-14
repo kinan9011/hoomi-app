@@ -46,7 +46,7 @@ class SupplyCategoryRow extends StatelessWidget {
             ),
             child: Text(
               '${category.itemCount}',
-              style: const TextStyle(fontSize: 12),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
           const SizedBox(width: HoomiSpacing.sm),

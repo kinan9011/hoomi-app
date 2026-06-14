@@ -81,8 +81,7 @@ class ItemFormFields extends ConsumerWidget {
           borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
           borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
-        labelStyle: TextStyle(
-          fontSize: 13,
+        labelStyle: theme.textTheme.bodyMedium?.copyWith(
           fontWeight: FontWeight.w400,
           color: colors.onSurfaceVariant,
         ),

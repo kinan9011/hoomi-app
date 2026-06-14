@@ -34,7 +34,7 @@ class KeyboardShortcutsDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(
         l10n.shortcutsTitle,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),

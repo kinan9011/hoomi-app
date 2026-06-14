@@ -63,7 +63,7 @@ class FoodBatchRow extends StatelessWidget {
               const SizedBox(height: HoomiSpacing.xs),
               Text(
                 'Consumed',
-                style: TextStyle(fontSize: 13, color: colors.inkMuted),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
               ),
             ] else ...[
               const SizedBox(height: HoomiSpacing.sm),

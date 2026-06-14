@@ -123,7 +123,7 @@ class _SpoolMiniRow extends StatelessWidget {
         Expanded(
           child: Text(
             filamentName,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
+            style: Theme.of(context).textTheme.bodyMedium,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

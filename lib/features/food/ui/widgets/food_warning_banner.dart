@@ -53,7 +53,7 @@ class FoodWarningBanner extends StatelessWidget {
                 if (warnings.length > 1)
                   Text(
                     l10n.foodWarningViewAll(warnings.length),
-                    style: TextStyle(fontSize: 13, color: colors.accent),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.accent),
                   ),
               ],
             ),

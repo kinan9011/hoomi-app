@@ -45,16 +45,14 @@ class ItemAttachmentRow extends ConsumerWidget {
                   attachment.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                     color: colors.onSurface,
                   ),
                 ),
                 Text(
                   attachment.mimeType ?? attachment.type,
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w400,
                     color: colors.onSurfaceVariant,
                   ),

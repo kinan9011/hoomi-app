@@ -81,11 +81,10 @@ class MaintenanceEntryTile extends StatelessWidget {
               backgroundColor: isCompleted
                   ? colorScheme.secondaryContainer
                   : colorScheme.surfaceContainerHighest,
-              labelStyle: TextStyle(
+              labelStyle: theme.textTheme.bodySmall?.copyWith(
                 color: isCompleted
                     ? colorScheme.onSecondaryContainer
                     : colorScheme.onSurfaceVariant,
-                fontSize: 12,
               ),
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               visualDensity: VisualDensity.compact,

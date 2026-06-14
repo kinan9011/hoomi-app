@@ -614,7 +614,7 @@ class _QrLabelGrid extends StatelessWidget {
               const SizedBox(height: HoomiSpacing.xs),
               Text(
                 assetId.toString(),
-                style: const TextStyle(fontSize: 12),
+                style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           );

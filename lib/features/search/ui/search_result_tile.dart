@@ -41,11 +41,11 @@ class SearchResultTile extends StatelessWidget {
             size: 24,
           ),
         ),
-        title: _buildHighlightedName(colors),
+        title: _buildHighlightedName(context, colors),
         subtitle: item.location != null
             ? Text(
                 item.location!.name,
-                style: TextStyle(fontSize: 13, color: colors.inkSoft),
+                style: theme.textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
               )
             : null,
         trailing: Icon(
@@ -58,12 +58,12 @@ class SearchResultTile extends StatelessWidget {
     );
   }
 
-  Widget _buildHighlightedName(HoomiColors colors) {
+  Widget _buildHighlightedName(BuildContext context, HoomiColors colors) {
     final name = item.name;
     final lowerName = name.toLowerCase();
     final lowerQuery = query.toLowerCase();
     final matchIndex = lowerName.indexOf(lowerQuery);
-    const baseStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+    final baseStyle = Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700) ?? const TextStyle(fontWeight: FontWeight.w700);
 
     if (matchIndex < 0 || query.isEmpty) {
       return Text(name, style: baseStyle.copyWith(color: colors.ink));

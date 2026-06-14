@@ -126,8 +126,7 @@ class ItemCard extends ConsumerWidget {
                         item.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 16,
+                        style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: colors.ink,
                         ),
@@ -149,8 +148,7 @@ class ItemCard extends ConsumerWidget {
                               ),
                               child: Text(
                                 item.location!.name,
-                                style: TextStyle(
-                                  fontSize: 13,
+                                style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w400,
                                   color: colors.inkSoft,
                                 ),
@@ -171,8 +169,7 @@ class ItemCard extends ConsumerWidget {
                               ),
                               child: Text(
                                 currencyFormat.format(value),
-                                style: TextStyle(
-                                  fontSize: 13,
+                                style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w800,
                                   color: colors.ink,
                                 ),

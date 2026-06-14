@@ -191,7 +191,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: HoomiSpacing.sm),
               Text(
                 l10n.insecureHttpWarning,
-                style: TextStyle(fontSize: 12, color: colors.inkSoft),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.inkSoft),
               ),
             ],
             const SizedBox(height: HoomiSpacing.sm),

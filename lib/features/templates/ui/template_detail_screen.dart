@@ -103,9 +103,9 @@ class TemplateDetailScreen extends ConsumerWidget {
               backgroundColor: colors.accent,
               foregroundColor: colors.accentInk,
               icon: const Icon(Icons.add_outlined),
-              label: const Text(
+              label: Text(
                 'Create item',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
               onPressed: () =>
                   TemplateLocationPickerSheet.show(context, templateId),
