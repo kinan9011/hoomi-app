@@ -99,6 +99,7 @@ import '../../features/subscription_tracker/ui/subscription_tracker_expenses_scr
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
+import '../../features/tags/ui/tags_list_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/feature_placeholder_view.dart';
 import 'adaptive_shell.dart';
@@ -669,8 +670,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: AppRoutes.tags,
-                builder: (context, state) =>
-                    const SizedBox.shrink(), // tags list is out of scope for Phase 35
+                builder: (context, state) => const TagsListScreen(),
                 routes: [
                   GoRoute(
                     path: ':id',
