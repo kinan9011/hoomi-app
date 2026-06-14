@@ -254,7 +254,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     final trimmed = value?.trim() ?? '';
-                    return trimmed.isEmpty ? l10n.loginEmailRequired : (!trimmed.contains('@') ? l10n.loginEmailInvalid : null);
+                    if (trimmed.isEmpty) return l10n.loginEmailRequired;
+                    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(trimmed)) return l10n.emailInvalidFormat;
+                    return null;
                   },
                 ),
               ],

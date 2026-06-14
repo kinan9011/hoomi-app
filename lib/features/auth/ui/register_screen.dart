@@ -136,7 +136,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     final trimmed = value?.trim() ?? '';
-                    return trimmed.isEmpty ? l10n.registerEmailRequired : (!trimmed.contains('@') ? l10n.registerEmailInvalid : null);
+                    if (trimmed.isEmpty) return l10n.registerEmailRequired;
+                    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(trimmed)) return l10n.emailInvalidFormat;
+                    return null;
                   },
                 ),
               ],
@@ -171,8 +173,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       },
                     ),
                   ),
-                  validator: (value) =>
-                      (value == null || value.isEmpty) ? l10n.registerPasswordRequired : null,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return l10n.registerPasswordRequired;
+                    if (value.length < 8) return l10n.passwordTooShort;
+                    return null;
+                  },
                 ),
               ],
             ),

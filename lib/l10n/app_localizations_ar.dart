@@ -3772,6 +3772,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orContinueWith => 'أو تابع بـ';
 
   @override
+  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+
+  @override
+  String get emailInvalidFormat => 'يرجى إدخال عنوان بريد إلكتروني صالح';
+
+  @override
   String get notifBell => 'الإشعارات';
 
   @override

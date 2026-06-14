@@ -7082,6 +7082,18 @@ abstract class AppLocalizations {
   /// **'Or continue with'**
   String get orContinueWith;
 
+  /// Validation error when password is under 8 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordTooShort;
+
+  /// Validation error for malformed email input
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get emailInvalidFormat;
+
   /// Tooltip for notification bell icon button
   ///
   /// In en, this message translates to:

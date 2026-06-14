@@ -3772,6 +3772,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orContinueWith => 'Or continue with';
 
   @override
+  String get passwordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get emailInvalidFormat => 'Please enter a valid email address';
+
+  @override
   String get notifBell => 'Notifications';
 
   @override

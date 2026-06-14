@@ -125,9 +125,11 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   ),
                   obscureText: _obscureNew,
                   textInputAction: TextInputAction.next,
-                  validator: (v) => (v == null || v.isEmpty)
-                      ? l10n.requiredNewPasswordError
-                      : null,
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return l10n.requiredNewPasswordError;
+                    if (v.length < 8) return l10n.passwordTooShort;
+                    return null;
+                  },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
