@@ -1060,7 +1060,12 @@ Plans:
   2. Setting system font size to "Largest" does not clip or overflow any text in the app — all text uses `Theme.of(context).textTheme` styles with no hardcoded `fontSize` (A11Y-02)
   3. Every `fl_chart` widget is wrapped in a `Semantics` widget with a label describing the data shown (e.g. "Bar chart: monthly expenses, January $45, February $62") (A11Y-03)
   4. Scanner screen always shows a manual barcode/ISBN text entry field alongside the camera view — users without a camera or with accessibility needs can enter codes manually (A11Y-04)
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 76-01-PLAN.md — A11Y-01: Semantics pass for interactive widgets
+- [ ] 76-02-PLAN.md — A11Y-02: Remove hardcoded fontSize from feature widgets
+- [ ] 76-03-PLAN.md — A11Y-03: Wrap fl_chart widgets in Semantics with data labels
+- [ ] 76-04-PLAN.md — A11Y-04: Add always-visible manual barcode entry to mobile scanner
 **UI hint**: yes
 
 ### Phase 77: Long-Term Polish
