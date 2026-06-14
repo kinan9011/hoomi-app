@@ -143,9 +143,11 @@ class LocationDetailScreen extends ConsumerWidget {
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
         icon: const Icon(Icons.add_outlined),
-        label: const Text(
+        label: Text(
           'Create item here',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
         ),
         onPressed: () => context.push(
           Uri(

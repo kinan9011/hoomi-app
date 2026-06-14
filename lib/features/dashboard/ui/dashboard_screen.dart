@@ -100,11 +100,10 @@ class DashboardScreen extends ConsumerWidget {
                     backgroundColor: colors.bgRaised,
                     title: Text(
                       'Home',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        color: colors.ink,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: colors.ink,
+                          ),
                     ),
                   ),
                   SliverPadding(
