@@ -3,129 +3,143 @@ import 'package:flutter/foundation.dart';
 
 /// Central environment configuration for the Hoomi app.
 /// All app-wide constants live here — never hardcode values in feature code.
-final Map<String, dynamic> environment = {
+abstract final class Env {
   // ── Server / API ──────────────────────────────────────────────────────────
   /// Default backend URL. Override at build time:
   ///   --dart-define=DEFAULT_BASE_URL=https://api.hoomi.app
-  'DEFAULT_BASE_URL': const String.fromEnvironment(
+  static const String defaultBaseUrl = String.fromEnvironment(
     'DEFAULT_BASE_URL',
     defaultValue: 'https://api.hoomi.app',
-  ),
+  );
 
   /// Pinned SHA-256 certificate fingerprint for production API.
   /// Set at build time: --dart-define=PINNED_CERT_SHA256=<hex-fingerprint>
   /// Empty or placeholder value means pinning is skipped even in release mode.
-  'PINNED_CERT_SHA256': const String.fromEnvironment(
+  static const String pinnedCertSha256 = String.fromEnvironment(
     'PINNED_CERT_SHA256',
     defaultValue: 'REPLACE_WITH_PRODUCTION_CERT_SHA256',
-  ),
+  );
 
-  'REQUEST_TIMEOUT_SECONDS': 30,
-  'WS_MAX_BACKOFF_SECONDS': 30,
+  static const int requestTimeoutSeconds = 30;
+  static const int wsMaxBackoffSeconds = 30;
 
   // ── Crash reporting / environment ─────────────────────────────────────────
   /// Sentry DSN. Pass via --dart-define=SENTRY_DSN=https://...
   /// Empty string = crash reporting disabled (safe for local dev).
-  'SENTRY_DSN': const String.fromEnvironment('SENTRY_DSN', defaultValue: ''),
+  static const String sentryDsn = String.fromEnvironment(
+    'SENTRY_DSN',
+    defaultValue: '',
+  );
+
   /// Runtime environment tag sent to Sentry. Values: dev, staging, prod.
-  'APP_ENV': const String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
+  static const String appEnv = String.fromEnvironment(
+    'APP_ENV',
+    defaultValue: 'dev',
+  );
 
   // ── App identity ──────────────────────────────────────────────────────────
-  'APP_NAME': 'Hoomi',
-  'APP_VERSION': '1.0.0',
-  'APP_BUILD_NUMBER': '1',
-  'APP_PACKAGE_NAME': 'com.swovo.hoomi',
+  static const String appName = 'Hoomi';
+  static const String appVersion = '1.0.0';
+  static const String appBuildNumber = '1';
+  static const String appPackageName = 'com.swovo.hoomi';
 
   // ── App store / distribution ──────────────────────────────────────────────
-  'APP_STORE_URL_IOS': 'https://apps.apple.com/app/hoomi/id000000000',
-  'APP_STORE_URL_ANDROID':
-      'https://play.google.com/store/apps/details?id=com.swovo.hoomi',
+  static const String appStoreUrlIos =
+      'https://apps.apple.com/app/hoomi/id000000000';
+  static const String appStoreUrlAndroid =
+      'https://play.google.com/store/apps/details?id=com.swovo.hoomi';
 
   // ── Legal / support ───────────────────────────────────────────────────────
-  'PRIVACY_POLICY_URL': 'https://hoomi.swovo.de/privacy',
-  'TERMS_OF_SERVICE_URL': 'https://hoomi.swovo.de/terms',
-  'SUPPORT_EMAIL': 'support@hoomi.swovo.de',
-  'WEBSITE_URL': 'https://hoomi.swovo.de',
+  static const String privacyPolicyUrl = 'https://hoomi.swovo.de/privacy';
+  static const String termsOfServiceUrl = 'https://hoomi.swovo.de/terms';
+  static const String supportEmail = 'support@hoomi.swovo.de';
+  static const String websiteUrl = 'https://hoomi.swovo.de';
 
   // ── Social links ──────────────────────────────────────────────────────────
-  'SOCIAL_GITHUB_URL': '',
-  'SOCIAL_TWITTER_URL': '',
-  'SOCIAL_DISCORD_URL': '',
+  static const String socialGithubUrl = '';
+  static const String socialTwitterUrl = '';
+  static const String socialDiscordUrl = '';
 
   // ── Deep links ────────────────────────────────────────────────────────────
-  'DEEP_LINK_SCHEME': 'hoomi',
-  'DEEP_LINK_HOST': 'subscription',
+  static const String deepLinkScheme = 'hoomi';
+  static const String deepLinkHost = 'subscription';
 
   // ── Feature flags ─────────────────────────────────────────────────────────
-  'ENABLE_ONBOARDING': true,
-  'ENABLE_ANALYTICS': false,
-  'ENABLE_CRASH_REPORTING': false,
-  'ENABLE_SCANNER': true,
-  'ENABLE_RECIPES': true,
-  'ENABLE_SHOPPING': true,
-  'ENABLE_FOOD_TRACKING': true,
-  'ENABLE_SUBSCRIPTION_TRACKER': true,
-  'ENABLE_MAINTENANCE': true,
-  'ENABLE_PRINTING': true,
-  'ENABLE_CALENDAR': true,
-  'ENABLE_REPORTS': true,
-  'ENABLE_ADMIN_PANEL': true,
-  'ENABLE_SELF_HOST': true,
+  static const bool enableOnboarding = true;
+  static const bool enableAnalytics = false;
+  static const bool enableCrashReporting = false;
+  static const bool enableScanner = true;
+  static const bool enableRecipes = true;
+  static const bool enableShopping = true;
+  static const bool enableFoodTracking = true;
+  static const bool enableSubscriptionTracker = true;
+  static const bool enableMaintenance = true;
+  static const bool enablePrinting = true;
+  static const bool enableCalendar = true;
+  static const bool enableReports = true;
+  static const bool enableAdminPanel = true;
+  static const bool enableSelfHost = true;
 
   // ── Auth settings ─────────────────────────────────────────────────────────
-  'AUTH_TOKEN_EXPIRY_DAYS': 30,
-  'AUTH_ALLOW_GUEST_MODE': false,
+  static const int authTokenExpiryDays = 30;
+  static const bool authAllowGuestMode = false;
 
   // ── Notification defaults ─────────────────────────────────────────────────
-  'NOTIFICATIONS_ENABLED_DEFAULT': true,
+  static const bool notificationsEnabledDefault = true;
 
   // ── Search ────────────────────────────────────────────────────────────────
-  'SEARCH_MIN_CHARS': 2,
-  'SEARCH_DEBOUNCE_MSEC': 400,
-  'GLOBAL_SEARCH_DEBOUNCE_MSEC': 300,
-  'RECENT_SEARCHES_MAX': 5,
+  static const int searchMinChars = 2;
+  static const int searchDebounceMsec = 400;
+  static const int globalSearchDebounceMsec = 300;
+  static const int recentSearchesMax = 5;
 
   // ── UI / theme defaults ───────────────────────────────────────────────────
   /// Values: 'light', 'dark', 'system'
-  'DEFAULT_THEME_MODE': 'system',
+  static const String defaultThemeMode = 'system';
+
   /// Values: 'terracotta', 'forest', 'indigo', 'graphite', 'tan'
-  'DEFAULT_ACCENT_PALETTE': 'terracotta',
+  static const String defaultAccentPalette = 'terracotta';
+
   /// Values: 'compact', 'comfortable', 'cozy'
-  'DEFAULT_DENSITY': 'comfortable',
+  static const String defaultDensity = 'comfortable';
+
   /// Values: 'flat', 'outlined', 'elevated'
-  'DEFAULT_CARD_STYLE': 'elevated',
+  static const String defaultCardStyle = 'elevated';
+
   /// null = device default. Values: 'en', 'ar'
-  'DEFAULT_LOCALE': null,
+  static const String? defaultLocale = null;
+
   /// Values: 'grid', 'table'
-  'DEFAULT_ITEMS_VIEW_MODE': 'grid',
-  'DEFAULT_SHOW_ITEMS': false,
+  static const String defaultItemsViewMode = 'grid';
+
+  static const bool defaultShowItems = false;
 
   // ── Splash / onboarding ───────────────────────────────────────────────────
-  'SPLASH_DURATION_MSEC': 1500,
-  'ONBOARDING_SLIDE_COUNT': 3,
+  static const int splashDurationMsec = 1500;
+  static const int onboardingSlideCount = 3;
 
   // ── SharedPreferences keys ────────────────────────────────────────────────
-  'KEY_CUSTOM_SERVER_URL': 'custom_server_url',
-  'KEY_THEME_MODE': 'theme_mode',
-  'KEY_ACCENT_PALETTE': 'accent_palette',
-  'KEY_DENSITY': 'density',
-  'KEY_CARD_STYLE': 'card_style',
-  'KEY_APP_LOCALE': 'app_locale',
-  'KEY_NOTIFICATIONS_ENABLED': 'notifications_enabled',
-  'KEY_ITEMS_VIEW_MODE': 'items_view_mode',
-  'KEY_SHOW_ITEMS': 'locations_show_items',
-  'KEY_RECENT_SEARCHES': 'recent_searches',
-  'KEY_ONBOARDING_COMPLETE': 'onboarding_complete',
+  static const String keyCustomServerUrl = 'custom_server_url';
+  static const String keyThemeMode = 'theme_mode';
+  static const String keyAccentPalette = 'accent_palette';
+  static const String keyDensity = 'density';
+  static const String keyCardStyle = 'card_style';
+  static const String keyAppLocale = 'app_locale';
+  static const String keyNotificationsEnabled = 'notifications_enabled';
+  static const String keyItemsViewMode = 'items_view_mode';
+  static const String keyShowItems = 'locations_show_items';
+  static const String keyRecentSearches = 'recent_searches';
+  static const String keyOnboardingComplete = 'onboarding_complete';
 
   // ── SecureStorage keys ────────────────────────────────────────────────────
-  'KEY_AUTH_TOKEN': 'auth_token',
-};
+  static const String keyAuthToken = 'auth_token';
+}
 
 /// Throws [StateError] if the app is running in release mode with a non-HTTPS
 /// API URL. Call once from [main] before [runApp].
 void assertHttpsInRelease() {
   if (kReleaseMode) {
-    final url = environment['DEFAULT_BASE_URL'] as String;
+    const url = Env.defaultBaseUrl;
     if (!url.startsWith('https://')) {
       throw StateError(
         'Release build requires HTTPS API URL. '
