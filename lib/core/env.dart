@@ -44,8 +44,12 @@ abstract final class Env {
   static const String appPackageName = 'com.swovo.hoomi';
 
   // ── App store / distribution ──────────────────────────────────────────────
+  static const String _appStoreIdIos = String.fromEnvironment(
+    'APP_STORE_ID_IOS',
+    defaultValue: 'id000000000',
+  );
   static const String appStoreUrlIos =
-      'https://apps.apple.com/app/hoomi/id000000000';
+      'https://apps.apple.com/app/hoomi/$_appStoreIdIos';
   static const String appStoreUrlAndroid =
       'https://play.google.com/store/apps/details?id=com.swovo.hoomi';
 
