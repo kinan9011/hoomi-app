@@ -29,7 +29,7 @@ All requirements are derived directly from audit findings. REQ-IDs match audit I
 - [ ] **SEC-15**: File upload validates size (≤25MB for attachments, ≤5MB for CSV) and extension before `FormData` construction
 - [ ] **SEC-16**: Session inactivity timeout implemented (configurable, e.g. 15 min background) requiring re-authentication
 - [ ] **SEC-17**: Biometric app lock via `local_auth` integrated for app-open prompt, especially admin/API key screens
-- [ ] **SEC-18**: SQLite encryption plan documented — `sqlcipher_flutter_libs` to replace `sqlite3_flutter_libs` when local DB is enabled
+- [x] **SEC-18**: SQLite encryption plan documented — `sqlcipher_flutter_libs` to replace `sqlite3_flutter_libs` when local DB is enabled
 - [ ] **SEC-19**: Client-side login rate limiting — disable login button with exponential delay after 3/5/10 failures
 - [ ] **SEC-20**: Deep link handler validates `subscriptionId` matches UUID format before processing
 
