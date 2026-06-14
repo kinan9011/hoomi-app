@@ -125,7 +125,7 @@
 - [x] **Phase 73: Input Validation & Security** — Cert pinning, backup disable, deep link narrowing, password/email validation, upload validation, deep link UUID check — completed 2026-06-14
 - [x] **Phase 74: Code Quality & L10n** — 50+ strings to ARB, magic numbers to theme, unused deps removal, typed Env class, tags route, empty catch logging — completed 2026-06-14
 - [x] **Phase 75: Production Features** — Analytics SDK, push notifications, force-update check, offline detection, CancelToken, App Store URLs — completed 2026-06-14
-- [ ] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback
+- [x] **Phase 76: Accessibility** — Semantics pass, text scaling, chart labels, scanner fallback — completed 2026-06-14
 - [ ] **Phase 77: Long-Term Polish** — Session timeout, biometric lock, SQLite encryption plan, login rate limiting, background tasks, deep link expansion
 
 ---

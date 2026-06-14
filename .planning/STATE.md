@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 
 ## Current Position
 
-Phase: 75 of 77 (Production Features) — COMPLETE
+Phase: 76 of 77 (Accessibility) — COMPLETE
 Plan: —
-Status: Phase 76 (Accessibility) next
-Last activity: 2026-06-14 — Phase 75 complete (PROD-02/03/06/08, OPS-02/03/04: analytics, FCM notifications, force-update, connectivity, Dio cache, CancelToken sweep, APP_STORE_ID_IOS)
+Status: Phase 77 (Long-Term Polish) next
+Last activity: 2026-06-14 — Phase 76 complete (A11Y-01–04: Semantics pass 19 widgets, hardcoded fontSize→textTheme, 9 fl_chart Semantics wrappers, scanner manual entry field)
 
-Progress: [█████████░] 83% (10/12 phases complete)
+Progress: [██████████] 92% (11/12 phases complete)
 
 ## Milestone v6.0 — IN PROGRESS
 
@@ -48,7 +48,7 @@ Progress: [█████████░] 83% (10/12 phases complete)
 | 73 | Input Validation & Security | SEC-10–15, SEC-20 | ✅ Complete 2026-06-14 |
 | 74 | Code Quality & L10n | CQ-01–06 | ✅ Complete 2026-06-14 |
 | 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
-| 76 | Accessibility | A11Y-01–04 | Not started |
+| 76 | Accessibility | A11Y-01–04 | ✅ Complete 2026-06-14 |
 | 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | Not started |
 
 **Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
