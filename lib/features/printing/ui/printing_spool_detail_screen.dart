@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
@@ -312,7 +313,9 @@ class _SpoolHeaderSection extends StatelessWidget {
         try {
           swatchColor = Color(
               int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
-        } catch (_) {}
+        } catch (e) {
+          printLog('[PrintingSpoolDetailScreen] operation failed: $e');
+        }
       }
     }
 
