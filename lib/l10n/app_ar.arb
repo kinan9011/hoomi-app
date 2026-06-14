@@ -1934,5 +1934,8 @@
   "semanticsBarChart": "مخطط شريطي",
   "semanticsLineChart": "مخطط خطي",
   "semanticsPieChart": "مخطط دائري",
-  "semanticsDonutChart": "مخطط حلقي"
+  "semanticsDonutChart": "مخطط حلقي",
+
+  "scannerManualEntryHint": "أدخل الباركود أو رقم ISBN",
+  "scannerManualEntrySubmit": "بحث"
 }

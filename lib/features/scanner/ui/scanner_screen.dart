@@ -30,6 +30,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
   late final MobileScannerController _mobileController;
   StreamSubscription<BarcodeCapture>? _subscription;
   bool _processing = false;
+  final _manualController = TextEditingController();
+  final _manualFormKey = GlobalKey<FormState>();
 
   bool get _isDesktop =>
       Platform.isLinux || Platform.isMacOS || Platform.isWindows;
@@ -70,6 +72,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_subscription?.cancel());
     unawaited(_mobileController.dispose());
+    _manualController.dispose();
     super.dispose();
   }
 
@@ -138,13 +141,55 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
               Positioned(
                 left: HoomiSpacing.lg,
                 right: HoomiSpacing.lg,
-                bottom: 120,
+                bottom: 88,
                 child: Text(
                   l10n.scanInstruction,
                   textAlign: TextAlign.center,
                   style: Theme.of(
                     context,
                   ).textTheme.bodyLarge?.copyWith(color: Colors.white70),
+                ),
+              ),
+              Positioned(
+                left: HoomiSpacing.lg,
+                right: HoomiSpacing.lg,
+                bottom: HoomiSpacing.lg,
+                child: SafeArea(
+                  child: Form(
+                    key: _manualFormKey,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: _manualController,
+                            textInputAction: TextInputAction.search,
+                            style: const TextStyle(color: Colors.white),
+                            decoration: InputDecoration(
+                              hintText: l10n.scannerManualEntryHint,
+                              hintStyle: const TextStyle(color: Colors.white54),
+                              filled: true,
+                              fillColor: const Color(0x88000000),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                            ),
+                            validator: (v) =>
+                                (v == null || v.trim().isEmpty) ? '' : null,
+                            onFieldSubmitted: (_) => _submitManual(),
+                          ),
+                        ),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        FilledButton(
+                          onPressed: _submitManual,
+                          child: Text(l10n.scannerManualEntrySubmit),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -172,6 +217,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen>
 
   Future<void> _handleManualLookup(String value) async {
     await _processValue(value);
+  }
+
+  void _submitManual() {
+    if (_manualFormKey.currentState?.validate() ?? false) {
+      unawaited(_handleManualLookup(_manualController.text.trim()));
+      _manualController.clear();
+    }
   }
 
   Future<void> _processValue(String rawValue) async {

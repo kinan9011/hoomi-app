@@ -5486,4 +5486,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get semanticsOpenShoppingTrip => 'فتح عنصر رحلة التسوق';
+
+  @override
+  String get semanticsBarChart => 'مخطط شريطي';
+
+  @override
+  String get semanticsLineChart => 'مخطط خطي';
+
+  @override
+  String get semanticsPieChart => 'مخطط دائري';
+
+  @override
+  String get semanticsDonutChart => 'مخطط حلقي';
+
+  @override
+  String get scannerManualEntryHint => 'أدخل الباركود أو رقم ISBN';
+
+  @override
+  String get scannerManualEntrySubmit => 'بحث';
 }

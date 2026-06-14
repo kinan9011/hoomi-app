@@ -5495,4 +5495,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semanticsOpenShoppingTrip => 'Open shopping trip item';
+
+  @override
+  String get semanticsBarChart => 'Bar chart';
+
+  @override
+  String get semanticsLineChart => 'Line chart';
+
+  @override
+  String get semanticsPieChart => 'Pie chart';
+
+  @override
+  String get semanticsDonutChart => 'Donut chart';
+
+  @override
+  String get scannerManualEntryHint => 'Enter barcode or ISBN';
+
+  @override
+  String get scannerManualEntrySubmit => 'Search';
 }

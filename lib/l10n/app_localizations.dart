@@ -10381,6 +10381,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open shopping trip item'**
   String get semanticsOpenShoppingTrip;
+
+  /// No description provided for @semanticsBarChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart'**
+  String get semanticsBarChart;
+
+  /// No description provided for @semanticsLineChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Line chart'**
+  String get semanticsLineChart;
+
+  /// No description provided for @semanticsPieChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Pie chart'**
+  String get semanticsPieChart;
+
+  /// No description provided for @semanticsDonutChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Donut chart'**
+  String get semanticsDonutChart;
+
+  /// No description provided for @scannerManualEntryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter barcode or ISBN'**
+  String get scannerManualEntryHint;
+
+  /// No description provided for @scannerManualEntrySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get scannerManualEntrySubmit;
 }
 
 class _AppLocalizationsDelegate

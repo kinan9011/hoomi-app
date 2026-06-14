@@ -2421,5 +2421,8 @@
   "semanticsBarChart": "Bar chart",
   "semanticsLineChart": "Line chart",
   "semanticsPieChart": "Pie chart",
-  "semanticsDonutChart": "Donut chart"
+  "semanticsDonutChart": "Donut chart",
+
+  "scannerManualEntryHint": "Enter barcode or ISBN",
+  "scannerManualEntrySubmit": "Search"
 }
