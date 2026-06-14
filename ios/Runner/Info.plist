@@ -39,6 +39,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Hoomi uses your camera to scan barcodes and QR codes.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Authenticate to access admin settings</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Hoomi saves QR label images to your photo library.</string>
 	<key>UIApplicationSceneManifest</key>
