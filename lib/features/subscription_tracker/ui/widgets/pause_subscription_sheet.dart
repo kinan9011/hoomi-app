@@ -137,19 +137,23 @@ class _PauseSubscriptionSheetState
                 contentPadding: EdgeInsets.zero,
               ),
               if (_hasPauseUntil)
-                GestureDetector(
-                  onTap: _pickDate,
-                  child: AbsorbPointer(
-                    child: TextFormField(
-                      readOnly: true,
-                      controller: TextEditingController(
-                        text: _pauseUntilDate != null
-                            ? DateFormat('MMM d, y').format(_pauseUntilDate!)
-                            : '',
-                      ),
-                      decoration: InputDecoration(
-                        label: Text(l10n.subTrackerResumeDate),
-                        suffixIcon: const Icon(Icons.calendar_today_outlined),
+                Semantics(
+                  label: l10n.semanticsPauseSubscription,
+                  button: true,
+                  child: GestureDetector(
+                    onTap: _pickDate,
+                    child: AbsorbPointer(
+                      child: TextFormField(
+                        readOnly: true,
+                        controller: TextEditingController(
+                          text: _pauseUntilDate != null
+                              ? DateFormat('MMM d, y').format(_pauseUntilDate!)
+                              : '',
+                        ),
+                        decoration: InputDecoration(
+                          label: Text(l10n.subTrackerResumeDate),
+                          suffixIcon: const Icon(Icons.calendar_today_outlined),
+                        ),
                       ),
                     ),
                   ),

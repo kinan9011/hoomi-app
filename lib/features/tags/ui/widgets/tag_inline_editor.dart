@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/tag_models.dart';
 import '../../../locations/data/taxonomy_controller.dart';
 
@@ -54,6 +55,7 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
     final state = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(taxonomyControllerProvider.notifier);
     final isSubmitting = state.mutationStatus == TaxonomyMutationStatus.submitting;
+    final l10n = AppLocalizations.of(context)!;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -78,22 +80,26 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
               runSpacing: HoomiSpacing.sm,
               children: [
                 for (final color in curatedTagColors)
-                  InkWell(
-                    onTap: () => setState(() {
-                      _selectedColor = color;
-                      _hexController.text = color;
-                    }),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: Color(int.parse(color.substring(1), radix: 16) + 0xFF000000),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: _selectedColor == color
-                              ? Theme.of(context).colorScheme.onSurface
-                              : Colors.transparent,
-                          width: 2,
+                  Semantics(
+                    label: l10n.semanticsSelectTag,
+                    button: true,
+                    child: InkWell(
+                      onTap: () => setState(() {
+                        _selectedColor = color;
+                        _hexController.text = color;
+                      }),
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: Color(int.parse(color.substring(1), radix: 16) + 0xFF000000),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: _selectedColor == color
+                                ? Theme.of(context).colorScheme.onSurface
+                                : Colors.transparent,
+                            width: 2,
+                          ),
                         ),
                       ),
                     ),

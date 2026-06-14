@@ -146,13 +146,17 @@ class _FoodItemCreateScreenState extends ConsumerState<FoodItemCreateScreen> {
                 maxLines: 2,
               ),
               const SizedBox(height: HoomiSpacing.md),
-              InkWell(
-                onTap: _showCategoryPicker,
-                child: InputDecorator(
-                  decoration: const InputDecoration(labelText: 'Category'),
-                  child: Text(
-                    categoryName,
-                    style: Theme.of(context).textTheme.bodyLarge,
+              Semantics(
+                label: l10n.semanticsSelectTag,
+                button: true,
+                child: InkWell(
+                  onTap: _showCategoryPicker,
+                  child: InputDecorator(
+                    decoration: const InputDecoration(labelText: 'Category'),
+                    child: Text(
+                      categoryName,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
                   ),
                 ),
               ),

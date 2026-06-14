@@ -5435,4 +5435,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get couldNotLoadTags => 'تعذّر تحميل العلامات.';
+
+  @override
+  String get semanticsOpenShoppingList => 'فتح قائمة التسوق';
+
+  @override
+  String get semanticsOpenShoppingItem => 'تبديل حالة عنصر التسوق';
+
+  @override
+  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
+
+  @override
+  String get semanticsOpenSubscription => 'فتح تفاصيل الاشتراك';
+
+  @override
+  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتًا';
+
+  @override
+  String get semanticsResumeSubscription => 'استئناف الاشتراك';
+
+  @override
+  String get semanticsSelectTag => 'اختيار وسم';
+
+  @override
+  String get semanticsRemoveTag => 'إزالة وسم';
+
+  @override
+  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
+
+  @override
+  String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
+
+  @override
+  String get semanticsSwitchCollection => 'تبديل المجموعة';
+
+  @override
+  String get semanticsOpenTemplate => 'فتح القالب';
+
+  @override
+  String get semanticsOpenStatCard => 'عرض إحصائية لوحة التحكم';
+
+  @override
+  String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
+
+  @override
+  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
+
+  @override
+  String get semanticsAddSpoolMaterial => 'إضافة مادة بكرة';
+
+  @override
+  String get semanticsOpenShoppingTrip => 'فتح عنصر رحلة التسوق';
 }

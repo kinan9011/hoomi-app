@@ -59,6 +59,7 @@ class SubscriptionCard extends StatelessWidget {
       opacity: (isPaused || isCancelled) ? 0.6 : 1.0,
       child: Semantics(
         label: semanticsLabel,
+        button: true,
         child: InkWell(
           onTap: onTap,
           child: HoomiCard(

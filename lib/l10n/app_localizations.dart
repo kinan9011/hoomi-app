@@ -10279,6 +10279,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load tags.'**
   String get couldNotLoadTags;
+
+  /// No description provided for @semanticsOpenShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shopping list'**
+  String get semanticsOpenShoppingList;
+
+  /// No description provided for @semanticsOpenShoppingItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle shopping item checked'**
+  String get semanticsOpenShoppingItem;
+
+  /// No description provided for @semanticsOpenShoppingTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shopping template'**
+  String get semanticsOpenShoppingTemplate;
+
+  /// No description provided for @semanticsOpenSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Open subscription details'**
+  String get semanticsOpenSubscription;
+
+  /// No description provided for @semanticsPauseSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause subscription'**
+  String get semanticsPauseSubscription;
+
+  /// No description provided for @semanticsResumeSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume subscription'**
+  String get semanticsResumeSubscription;
+
+  /// No description provided for @semanticsSelectTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Select tag'**
+  String get semanticsSelectTag;
+
+  /// No description provided for @semanticsRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag'**
+  String get semanticsRemoveTag;
+
+  /// No description provided for @semanticsOpenMaintenanceEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Open maintenance entry'**
+  String get semanticsOpenMaintenanceEntry;
+
+  /// No description provided for @semanticsOpenCalendarEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar event'**
+  String get semanticsOpenCalendarEvent;
+
+  /// No description provided for @semanticsSwitchCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch collection'**
+  String get semanticsSwitchCollection;
+
+  /// No description provided for @semanticsOpenTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open template'**
+  String get semanticsOpenTemplate;
+
+  /// No description provided for @semanticsOpenStatCard.
+  ///
+  /// In en, this message translates to:
+  /// **'View dashboard statistic'**
+  String get semanticsOpenStatCard;
+
+  /// No description provided for @semanticsOpenRecentItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open recent item'**
+  String get semanticsOpenRecentItem;
+
+  /// No description provided for @semanticsOpenActiveShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open active shopping list'**
+  String get semanticsOpenActiveShoppingList;
+
+  /// No description provided for @semanticsAddSpoolMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Add spool material'**
+  String get semanticsAddSpoolMaterial;
+
+  /// No description provided for @semanticsOpenShoppingTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open shopping trip item'**
+  String get semanticsOpenShoppingTrip;
 }
 
 class _AppLocalizationsDelegate

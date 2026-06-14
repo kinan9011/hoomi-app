@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../tags/models/tag_models.dart';
 
 class TagChip extends StatelessWidget {
@@ -19,9 +20,13 @@ class TagChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
+    final l10n = AppLocalizations.of(context)!;
+    return Semantics(
+      label: l10n.semanticsSelectTag,
+      button: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: HoomiSpacing.sm,
           vertical: HoomiSpacing.sm,
@@ -62,6 +67,7 @@ class TagChip extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

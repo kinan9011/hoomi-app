@@ -5444,4 +5444,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotLoadTags => 'Couldn\'t load tags.';
+
+  @override
+  String get semanticsOpenShoppingList => 'Open shopping list';
+
+  @override
+  String get semanticsOpenShoppingItem => 'Toggle shopping item checked';
+
+  @override
+  String get semanticsOpenShoppingTemplate => 'Open shopping template';
+
+  @override
+  String get semanticsOpenSubscription => 'Open subscription details';
+
+  @override
+  String get semanticsPauseSubscription => 'Pause subscription';
+
+  @override
+  String get semanticsResumeSubscription => 'Resume subscription';
+
+  @override
+  String get semanticsSelectTag => 'Select tag';
+
+  @override
+  String get semanticsRemoveTag => 'Remove tag';
+
+  @override
+  String get semanticsOpenMaintenanceEntry => 'Open maintenance entry';
+
+  @override
+  String get semanticsOpenCalendarEvent => 'Open calendar event';
+
+  @override
+  String get semanticsSwitchCollection => 'Switch collection';
+
+  @override
+  String get semanticsOpenTemplate => 'Open template';
+
+  @override
+  String get semanticsOpenStatCard => 'View dashboard statistic';
+
+  @override
+  String get semanticsOpenRecentItem => 'Open recent item';
+
+  @override
+  String get semanticsOpenActiveShoppingList => 'Open active shopping list';
+
+  @override
+  String get semanticsAddSpoolMaterial => 'Add spool material';
+
+  @override
+  String get semanticsOpenShoppingTrip => 'Open shopping trip item';
 }

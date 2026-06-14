@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../settings/controllers/active_group_notifier.dart';
 import 'group_switcher_sheet.dart';
 
@@ -12,21 +13,26 @@ class CollectionSwitcherTitle extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final groupName = ref.watch(activeGroupNotifierProvider)?.name ?? '';
+    final l10n = AppLocalizations.of(context)!;
 
-    return GestureDetector(
-      onTap: () => _showGroupSwitcher(context),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: Text(
-              groupName,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleMedium,
+    return Semantics(
+      label: l10n.semanticsSwitchCollection,
+      button: true,
+      child: GestureDetector(
+        onTap: () => _showGroupSwitcher(context),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                groupName,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
-          ),
-          const Icon(Icons.expand_more, size: 18),
-        ],
+            const Icon(Icons.expand_more, size: 18),
+          ],
+        ),
       ),
     );
   }

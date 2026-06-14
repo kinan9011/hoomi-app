@@ -171,16 +171,20 @@ class _PrintingSpoolCreateScreenState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 1. Filament picker
-              InkWell(
-                onTap: _showFilamentPicker,
-                child: InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: l10n.printingMaterialFieldLabel,
-                    errorText: _filamentError,
-                  ),
-                  child: Text(
-                    _selectedFilamentName ?? '—',
-                    style: Theme.of(context).textTheme.bodyLarge,
+              Semantics(
+                label: l10n.semanticsAddSpoolMaterial,
+                button: true,
+                child: InkWell(
+                  onTap: _showFilamentPicker,
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: l10n.printingMaterialFieldLabel,
+                      errorText: _filamentError,
+                    ),
+                    child: Text(
+                      _selectedFilamentName ?? '—',
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
                   ),
                 ),
               ),

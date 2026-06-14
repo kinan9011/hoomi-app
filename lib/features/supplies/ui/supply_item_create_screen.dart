@@ -102,14 +102,18 @@ class _SupplyItemCreateScreenState
                 maxLines: 2,
               ),
               const SizedBox(height: HoomiSpacing.md),
-              InkWell(
-                onTap: _showCategoryPicker,
-                child: InputDecorator(
-                  decoration: InputDecoration(
-                      labelText: l10n.pantrySuppliesCategoryLabel),
-                  child: Text(
-                    categoryName,
-                    style: Theme.of(context).textTheme.bodyLarge,
+              Semantics(
+                label: l10n.semanticsSelectTag,
+                button: true,
+                child: InkWell(
+                  onTap: _showCategoryPicker,
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                        labelText: l10n.pantrySuppliesCategoryLabel),
+                    child: Text(
+                      categoryName,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
                   ),
                 ),
               ),

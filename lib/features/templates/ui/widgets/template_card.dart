@@ -72,15 +72,18 @@ class TemplateCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return GestureDetector(
-      onTap: () => context.push(AppRoutes.templateDetail(template.id)),
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.surfaceAlt,
-          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        ),
-        padding: const EdgeInsets.all(HoomiSpacing.md),
-        child: Column(
+    return Semantics(
+      label: l10n.semanticsOpenTemplate,
+      button: true,
+      child: GestureDetector(
+        onTap: () => context.push(AppRoutes.templateDetail(template.id)),
+        child: Container(
+          decoration: BoxDecoration(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -206,6 +209,7 @@ class TemplateCard extends ConsumerWidget {
               ),
             ],
           ],
+          ),
         ),
       ),
     );

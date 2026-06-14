@@ -393,18 +393,22 @@ class _SubscriptionTrackerCreateScreenState
               const SizedBox(height: HoomiSpacing.md),
 
               // Next Billing Date picker
-              GestureDetector(
-                onTap: _pickNextBillingDate,
-                child: AbsorbPointer(
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      labelText: l10n.subTrackerNextBilling,
-                      suffixIcon: const Icon(Icons.calendar_today_outlined),
+              Semantics(
+                label: l10n.semanticsOpenSubscription,
+                button: true,
+                child: GestureDetector(
+                  onTap: _pickNextBillingDate,
+                  child: AbsorbPointer(
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: l10n.subTrackerNextBilling,
+                        suffixIcon: const Icon(Icons.calendar_today_outlined),
+                      ),
+                      controller: TextEditingController(
+                        text: DateFormat('MMM d, y').format(_nextBilling),
+                      ),
+                      readOnly: true,
                     ),
-                    controller: TextEditingController(
-                      text: DateFormat('MMM d, y').format(_nextBilling),
-                    ),
-                    readOnly: true,
                   ),
                 ),
               ),

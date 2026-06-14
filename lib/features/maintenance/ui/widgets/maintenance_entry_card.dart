@@ -67,14 +67,17 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
         : '—';
     final costText = entry.cost > 0 ? entry.cost.toStringAsFixed(2) : '—';
 
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surfaceAlt,
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-        onTap: () => context.push(AppRoutes.itemDetail(entry.itemId)),
+    return Semantics(
+      label: l10n.semanticsOpenMaintenanceEntry,
+      button: true,
+      child: Container(
+        decoration: BoxDecoration(
+          color: colors.surfaceAlt,
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          onTap: () => context.push(AppRoutes.itemDetail(entry.itemId)),
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
@@ -216,6 +219,7 @@ class _MaintenanceEntryCardState extends ConsumerState<MaintenanceEntryCard> {
           ),
         ),
       ),
+    ),
     );
   }
 
