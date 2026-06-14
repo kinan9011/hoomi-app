@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/analytics_models.dart';
 
 /// Renders a LineChart with gradient area fill for the [ValueOverTime] data.
@@ -22,14 +23,26 @@ class AnalyticsLineCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
+    final l10n = AppLocalizations.of(context)!;
 
-    final spots = data.entries
-        .where((e) => e.date != null)
+    final validEntries = data.entries.where((e) => e.date != null).toList();
+    final spots = validEntries
         .map((e) => FlSpot(
               e.date!.millisecondsSinceEpoch.toDouble(),
               e.value,
             ))
         .toList();
+
+    final semanticsLabel = validEntries.isEmpty
+        ? '${l10n.semanticsLineChart}: ${l10n.analyticsValueOverTimeEmpty}'
+        : () {
+            final pts = validEntries
+                .take(5)
+                .map((e) =>
+                    '${DateFormat('MMM yyyy').format(e.date!)} ${NumberFormat.compact(locale: locale).format(e.value)}')
+                .join(', ');
+            return '${l10n.semanticsLineChart}: ${l10n.analyticsTotalValueOverTimeTitle}, $pts';
+          }();
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -38,7 +51,10 @@ class AnalyticsLineCard extends StatelessWidget {
         HoomiSpacing.md,
         HoomiSpacing.md,
       ),
-      child: SizedBox(
+      child: Semantics(
+        label: semanticsLabel,
+        excludeSemantics: true,
+        child: SizedBox(
         height: 180,
         child: spots.isEmpty
             ? const SizedBox.shrink()
@@ -117,6 +133,7 @@ class AnalyticsLineCard extends StatelessWidget {
                   borderData: FlBorderData(show: false),
                 ),
               ),
+        ),
       ),
     );
   }

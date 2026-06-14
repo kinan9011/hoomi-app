@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/logging/logs.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/analytics_models.dart';
 
 /// Renders a BarChart of monthly maintenance costs.
@@ -19,6 +20,18 @@ class AnalyticsBarCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
+    final l10n = AppLocalizations.of(context)!;
+
+    final semanticsLabel = costs.isEmpty
+        ? '${l10n.semanticsBarChart}: ${l10n.analyticsMaintenanceCostsEmpty}'
+        : () {
+            final pts = costs
+                .take(5)
+                .map((c) =>
+                    '${c.period} ${NumberFormat.compact(locale: locale).format(c.total)}')
+                .join(', ');
+            return '${l10n.semanticsBarChart}: ${l10n.analyticsMaintenanceCostsTitle}, $pts';
+          }();
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -27,7 +40,10 @@ class AnalyticsBarCard extends StatelessWidget {
         HoomiSpacing.md,
         HoomiSpacing.md,
       ),
-      child: SizedBox(
+      child: Semantics(
+        label: semanticsLabel,
+        excludeSemantics: true,
+        child: SizedBox(
         height: 160,
         child: costs.isEmpty
             ? const SizedBox.shrink()
@@ -111,6 +127,7 @@ class AnalyticsBarCard extends StatelessWidget {
                   barTouchData: BarTouchData(enabled: false),
                 ),
               ),
+        ),
       ),
     );
   }

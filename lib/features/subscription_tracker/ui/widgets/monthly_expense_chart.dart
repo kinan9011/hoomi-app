@@ -48,7 +48,14 @@ class MonthlyExpenseChart extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.md),
             Semantics(
-              label: 'Monthly expense bar chart, 12 months',
+              label: () {
+                final pts = expenses
+                    .take(5)
+                    .map((e) => '${e.month} ${e.total.toStringAsFixed(0)}')
+                    .join(', ');
+                return '${l10n.semanticsBarChart}: ${l10n.subTrackerMonthlyHistory}, $pts';
+              }(),
+              excludeSemantics: true,
               child: SizedBox(
                 height: 200,
                 child: BarChart(

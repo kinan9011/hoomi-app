@@ -28,9 +28,23 @@ class AnalyticsDonutCard extends StatelessWidget {
     final grandTotal = stats.fold<double>(0, (sum, s) => sum + s.total);
     final totalFormatted = NumberFormat.compact(locale: locale).format(grandTotal);
 
+    final semanticsLabel = stats.isEmpty
+        ? '${l10n.semanticsDonutChart}: ${l10n.analyticsTotalLabel}'
+        : () {
+            final pts = stats
+                .take(5)
+                .map((s) =>
+                    '${s.name} ${NumberFormat.compact(locale: locale).format(s.total)}')
+                .join(', ');
+            return '${l10n.semanticsDonutChart}: ${l10n.analyticsTotalLabel}, $pts';
+          }();
+
     return Column(
       children: [
-        SizedBox(
+        Semantics(
+          label: semanticsLabel,
+          excludeSemantics: true,
+          child: SizedBox(
           height: 200,
           child: Stack(
             alignment: Alignment.center,
@@ -67,6 +81,7 @@ class AnalyticsDonutCard extends StatelessWidget {
                 ],
               ),
             ],
+          ),
           ),
         ),
         Padding(
