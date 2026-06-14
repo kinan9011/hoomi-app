@@ -1913,5 +1913,22 @@
   "replaceLabelBrandingHint": "استبدل كلمة 'Hoomi' فقط",
   "couldNotLoadCalendarEvents": "تعذّر تحميل أحداث التقويم",
   "couldNotLoadLocation": "تعذّر تحميل الموقع.",
-  "couldNotLoadTags": "تعذّر تحميل العلامات."
+  "couldNotLoadTags": "تعذّر تحميل العلامات.",
+  "semanticsOpenShoppingList": "فتح قائمة التسوق",
+  "semanticsOpenShoppingItem": "تبديل حالة عنصر التسوق",
+  "semanticsOpenShoppingTemplate": "فتح قالب التسوق",
+  "semanticsOpenSubscription": "فتح تفاصيل الاشتراك",
+  "semanticsPauseSubscription": "إيقاف الاشتراك مؤقتًا",
+  "semanticsResumeSubscription": "استئناف الاشتراك",
+  "semanticsSelectTag": "اختيار وسم",
+  "semanticsRemoveTag": "إزالة وسم",
+  "semanticsOpenMaintenanceEntry": "فتح سجل الصيانة",
+  "semanticsOpenCalendarEvent": "فتح حدث التقويم",
+  "semanticsSwitchCollection": "تبديل المجموعة",
+  "semanticsOpenTemplate": "فتح القالب",
+  "semanticsOpenStatCard": "عرض إحصائية لوحة التحكم",
+  "semanticsOpenRecentItem": "فتح العنصر الأخير",
+  "semanticsOpenActiveShoppingList": "فتح قائمة التسوق النشطة",
+  "semanticsAddSpoolMaterial": "إضافة مادة بكرة",
+  "semanticsOpenShoppingTrip": "فتح عنصر رحلة التسوق"
 }

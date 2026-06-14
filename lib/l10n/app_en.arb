@@ -2400,5 +2400,22 @@
   "replaceLabelBrandingHint": "Replace only 'Hoomi'",
   "couldNotLoadCalendarEvents": "Couldn't load calendar events",
   "couldNotLoadLocation": "Couldn't load location.",
-  "couldNotLoadTags": "Couldn't load tags."
+  "couldNotLoadTags": "Couldn't load tags.",
+  "semanticsOpenShoppingList": "Open shopping list",
+  "semanticsOpenShoppingItem": "Toggle shopping item checked",
+  "semanticsOpenShoppingTemplate": "Open shopping template",
+  "semanticsOpenSubscription": "Open subscription details",
+  "semanticsPauseSubscription": "Pause subscription",
+  "semanticsResumeSubscription": "Resume subscription",
+  "semanticsSelectTag": "Select tag",
+  "semanticsRemoveTag": "Remove tag",
+  "semanticsOpenMaintenanceEntry": "Open maintenance entry",
+  "semanticsOpenCalendarEvent": "Open calendar event",
+  "semanticsSwitchCollection": "Switch collection",
+  "semanticsOpenTemplate": "Open template",
+  "semanticsOpenStatCard": "View dashboard statistic",
+  "semanticsOpenRecentItem": "Open recent item",
+  "semanticsOpenActiveShoppingList": "Open active shopping list",
+  "semanticsAddSpoolMaterial": "Add spool material",
+  "semanticsOpenShoppingTrip": "Open shopping trip item"
 }
