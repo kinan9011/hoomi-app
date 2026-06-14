@@ -27,10 +27,10 @@ All requirements are derived directly from audit findings. REQ-IDs match audit I
 - [ ] **SEC-13**: Password validator enforces minimum 8-character length in register and change-password screens
 - [ ] **SEC-14**: Email validator uses regex `^[^@\s]+@[^@\s]+\.[^@\s]+$` instead of bare `contains('@')` check
 - [ ] **SEC-15**: File upload validates size (≤25MB for attachments, ≤5MB for CSV) and extension before `FormData` construction
-- [ ] **SEC-16**: Session inactivity timeout implemented (configurable, e.g. 15 min background) requiring re-authentication
-- [ ] **SEC-17**: Biometric app lock via `local_auth` integrated for app-open prompt, especially admin/API key screens
+- [x] **SEC-16**: Session inactivity timeout implemented (configurable, e.g. 15 min background) requiring re-authentication
+- [x] **SEC-17**: Biometric app lock via `local_auth` integrated for app-open prompt, especially admin/API key screens
 - [x] **SEC-18**: SQLite encryption plan documented — `sqlcipher_flutter_libs` to replace `sqlite3_flutter_libs` when local DB is enabled
-- [ ] **SEC-19**: Client-side login rate limiting — disable login button with exponential delay after 3/5/10 failures
+- [x] **SEC-19**: Client-side login rate limiting — disable login button with exponential delay after 3/5/10 failures
 - [ ] **SEC-20**: Deep link handler validates `subscriptionId` matches UUID format before processing
 
 ### Architecture
@@ -86,9 +86,9 @@ All requirements are derived directly from audit findings. REQ-IDs match audit I
 - [ ] **PROD-04**: CI/CD pipeline for release builds (build, sign, distribute) — see TEST-02
 - [ ] **PROD-05**: Build flavors created (`dev`, `staging`, `prod`) with per-environment `--dart-define` preset shell scripts
 - [ ] **PROD-06**: `package_info_plus` added; `APP_VERSION` read from `PackageInfo.fromPlatform()`; minimum version check against `/api/v1/app/min-version` on startup
-- [ ] **PROD-07**: `workmanager` integrated for periodic background checks delivering pantry expiry and subscription due-date alerts
+- [x] **PROD-07**: `workmanager` integrated for periodic background checks delivering pantry expiry and subscription due-date alerts
 - [ ] **PROD-08**: Offline detection: `connectivity_plus` used to show persistent banner on no-internet; `dio_cache_interceptor` for GET caching on connectivity loss
-- [ ] **PROD-09**: Deep links expanded: `hoomi://items/{id}`, `hoomi://locations/{id}`, `hoomi://shared/{token}`; Universal Links (iOS) / App Links (Android) configured
+- [x] **PROD-09**: Deep links expanded: `hoomi://items/{id}`, `hoomi://locations/{id}`, `hoomi://shared/{token}`; Universal Links (iOS) / App Links (Android) configured
 
 ### Operations
 
@@ -168,12 +168,12 @@ All requirements are derived directly from audit findings. REQ-IDs match audit I
 | A11Y-02 | Phase 76 | Pending |
 | A11Y-03 | Phase 76 | Pending |
 | A11Y-04 | Phase 76 | Pending |
-| SEC-16 | Phase 77 | Pending |
-| SEC-17 | Phase 77 | Pending |
-| SEC-18 | Phase 77 | Pending |
-| SEC-19 | Phase 77 | Pending |
-| PROD-07 | Phase 77 | Pending |
-| PROD-09 | Phase 77 | Pending |
+| SEC-16 | Phase 77 | ✅ Complete 2026-06-14 |
+| SEC-17 | Phase 77 | ✅ Complete 2026-06-14 |
+| SEC-18 | Phase 77 | ✅ Complete 2026-06-14 |
+| SEC-19 | Phase 77 | ✅ Complete 2026-06-14 |
+| PROD-07 | Phase 77 | ✅ Complete 2026-06-14 |
+| PROD-09 | Phase 77 | ✅ Complete 2026-06-14 |
 
 **Coverage:**
 - v1 requirements: 60 total
