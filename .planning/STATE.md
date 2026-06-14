@@ -92,6 +92,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 - Phase 75-02: flutter_local_notifications v22 uses named parameters for initialize(settings:) and show(id:title:body:notificationDetails:); registerFcmToken accepts nullable Dio for graceful test no-op
 - SEC-16: 15-min background session timeout via WidgetsBindingObserver + SharedPreferences in root _HoomiAppState; guard on AuthStatus.authenticated prevents redirect loop on login screen
 - SEC-17: BiometricGate wraps admin_instance_settings_screen body; biometricOnly: false allows PIN fallback; graceful degradation on unsupported devices (_unavailable=true shows content)
+- PROD-07: workmanager 0.9 uses ExistingPeriodicWorkPolicy (not ExistingWorkPolicy) for periodic tasks; flutter_local_notifications v22 requires named params initialize(settings:) and show(id:title:body:notificationDetails:)
 
 ### Pending Todos
 
