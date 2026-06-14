@@ -4,8 +4,8 @@ milestone: v6.0
 milestone_name: Production Hardening
 status: planning
 stopped_at: ""
-last_updated: "2026-06-14T12:05:00.000Z"
-last_activity: "2026-06-14 — Phase 75 complete (PROD-02/03/06/08, OPS-02/03/04: analytics, FCM notifications, force-update, connectivity, Dio cache, CancelToken sweep, APP_STORE_ID_IOS)"
+last_updated: "2026-06-14T13:48:00.000Z"
+last_activity: "2026-06-14 — Phase 77 plan 01 complete (SEC-16: session inactivity timeout via WidgetsBindingObserver + SharedPreferences)"
 progress:
   total_phases: 45
   completed_phases: 38
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-06-13)
 
 ## Current Position
 
-Phase: 76 of 77 (Accessibility) — COMPLETE
-Plan: —
-Status: Phase 77 (Long-Term Polish) next
-Last activity: 2026-06-14 — Phase 76 complete (A11Y-01–04: Semantics pass 19 widgets, hardcoded fontSize→textTheme, 9 fl_chart Semantics wrappers, scanner manual entry field)
+Phase: 77 of 77 (Long-Term Polish) — IN PROGRESS
+Plan: 01 of 6 complete
+Status: Phase 77 plan 02 next
+Last activity: 2026-06-14 — Phase 77-01 complete (SEC-16: 15-min session inactivity timeout, WidgetsBindingObserver in _HoomiAppState)
 
 Progress: [██████████] 92% (11/12 phases complete)
 
@@ -49,7 +49,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 | 74 | Code Quality & L10n | CQ-01–06 | ✅ Complete 2026-06-14 |
 | 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
 | 76 | Accessibility | A11Y-01–04 | ✅ Complete 2026-06-14 |
-| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | Not started |
+| 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | In progress (1/6 plans done) |
 
 **Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
 
@@ -90,6 +90,7 @@ Progress: [██████████] 92% (11/12 phases complete)
 - Phase 75-03: package_info_plus ^9.0.1 (not 10.1.0) — identical API, resolves constraint conflicts; isVersionLessThan exposed as @visibleForTesting top-level function
 - Phase 75-04: Static mapResults() and buildOnlineStream() on ConnectivityService enable pure-Dart unit tests; DioCacheInterceptor LAST in chain for auth-inclusive cache keys
 - Phase 75-02: flutter_local_notifications v22 uses named parameters for initialize(settings:) and show(id:title:body:notificationDetails:); registerFcmToken accepts nullable Dio for graceful test no-op
+- SEC-16: 15-min background session timeout via WidgetsBindingObserver + SharedPreferences in root _HoomiAppState; guard on AuthStatus.authenticated prevents redirect loop on login screen
 
 ### Pending Todos
 
@@ -111,8 +112,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T11:51:07.560Z
-Stopped at: context exhaustion at 79% (2026-06-14)
+Last session: 2026-06-14T13:48:00.000Z
+Stopped at: Completed 77-01-PLAN.md (session inactivity timeout SEC-16)
 Resume file: None
 
 ## Next Command
