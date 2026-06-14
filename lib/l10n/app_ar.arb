@@ -1908,5 +1908,9 @@
   },
   "fileTooLargeAttachment": "الملف كبير جداً — الحد الأقصى 25 ميغابايت للمرفقات",
   "fileTooLargeCsv": "الملف كبير جداً — الحد الأقصى 5 ميغابايت لاستيراد CSV",
-  "invalidDeepLink": "رابط غير صالح — تنسيق معرف الاشتراك غير معروف"
+  "invalidDeepLink": "رابط غير صالح — تنسيق معرف الاشتراك غير معروف",
+  "couldNotLoadTemplate": "تعذّر تحميل القالب.",
+  "replaceLabelBrandingHint": "استبدل كلمة 'Hoomi' فقط",
+  "couldNotLoadCalendarEvents": "تعذّر تحميل أحداث التقويم",
+  "couldNotLoadLocation": "تعذّر تحميل الموقع."
 }

@@ -2395,5 +2395,9 @@
   "invalidDeepLink": "Invalid link — subscription ID format not recognized",
   "@invalidDeepLink": {
     "description": "Error shown when deep link subscription ID is not a valid UUID"
-  }
+  },
+  "couldNotLoadTemplate": "Couldn't load template.",
+  "replaceLabelBrandingHint": "Replace only 'Hoomi'",
+  "couldNotLoadCalendarEvents": "Couldn't load calendar events",
+  "couldNotLoadLocation": "Couldn't load location."
 }
