@@ -474,11 +474,11 @@ class _NotchedBottomBar extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildTab(0, colorScheme),
-                _buildTab(1, colorScheme),
-                _buildArchSpacer(),
-                _buildTab(2, colorScheme),
-                _buildTab(3, colorScheme),
+                _buildTab(context, 0, colorScheme),
+                _buildTab(context, 1, colorScheme),
+                _buildArchSpacer(context),
+                _buildTab(context, 2, colorScheme),
+                _buildTab(context, 3, colorScheme),
               ],
             ),
           ),
@@ -521,7 +521,7 @@ class _NotchedBottomBar extends StatelessWidget {
     );
   }
 
-  Widget _buildTab(int index, ColorScheme colorScheme) {
+  Widget _buildTab(BuildContext context, int index, ColorScheme colorScheme) {
     final dest = primaryDestinations[index];
     final isSelected = selectedIndex == index;
     final color = isSelected ? hoomiColors.accent : colorScheme.onSurfaceVariant;
@@ -536,7 +536,7 @@ class _NotchedBottomBar extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               dest.labelBuilder(l10n),
-              style: TextStyle(fontSize: 11, color: color),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
               overflow: TextOverflow.ellipsis,
             ),
           ],
@@ -545,7 +545,7 @@ class _NotchedBottomBar extends StatelessWidget {
     );
   }
 
-  Widget _buildArchSpacer() {
+  Widget _buildArchSpacer(BuildContext context) {
     return SizedBox(
       width: _archWidth,
       child: Column(
@@ -553,7 +553,7 @@ class _NotchedBottomBar extends StatelessWidget {
         children: [
           Text(
             'Scan',
-            style: TextStyle(fontSize: 9, color: hoomiColors.accent),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
           ),
           const SizedBox(height: 8),
         ],
