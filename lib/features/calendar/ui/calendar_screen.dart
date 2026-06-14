@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -75,7 +77,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               calState.eventsByDay.isEmpty)
             SliverFillRemaining(
               child: ErrorView(
-                message: "Couldn't load calendar events",
+                message: AppLocalizations.of(context)!.couldNotLoadCalendarEvents,
                 retryLabel: 'Try again',
                 onRetry: () => ref
                     .read(calendarControllerProvider.notifier)

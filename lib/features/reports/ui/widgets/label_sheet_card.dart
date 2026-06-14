@@ -416,24 +416,24 @@ class _LabelSheetCardState extends ConsumerState<LabelSheetCard> {
                       ),
                       border: OutlineInputBorder(),
                     ),
-                    items: const [
-                      DropdownMenuItem(
+                    items: [
+                      const DropdownMenuItem(
                         value: 'none',
                         child: Text('No replacement'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'all',
                         child: Text('Replace all text'),
                       ),
                       DropdownMenuItem(
                         value: 'hoomi-only',
-                        child: Text("Replace only 'Hoomi'"),
+                        child: Text(l10n.replaceLabelBrandingHint),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'custom',
                         child: Text('Custom text replacement'),
                       ),
-                      DropdownMenuItem(
+                      const DropdownMenuItem(
                         value: 'regex',
                         child: Text('Regex replacement'),
                       ),

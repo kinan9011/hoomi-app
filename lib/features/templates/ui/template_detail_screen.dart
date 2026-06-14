@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
@@ -150,7 +152,7 @@ class TemplateDetailScreen extends ConsumerWidget {
         return [
           SliverFillRemaining(
             child: ErrorView(
-              message: "Couldn't load template.",
+              message: AppLocalizations.of(context)!.couldNotLoadTemplate,
               onRetry: controller.load,
               retryLabel: 'Retry',
             ),

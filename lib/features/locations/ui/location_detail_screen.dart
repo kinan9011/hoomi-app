@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -69,7 +71,7 @@ class LocationDetailScreen extends ConsumerWidget {
           slivers: [
             SliverFillRemaining(
               child: ErrorView(
-                message: "Couldn't load location.",
+                message: AppLocalizations.of(context)!.couldNotLoadLocation,
                 onRetry: controller.load,
                 retryLabel: 'Retry',
               ),
