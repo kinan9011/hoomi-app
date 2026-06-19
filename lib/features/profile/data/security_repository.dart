@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../models/security_models.dart';
 
 final securityRepositoryProvider = Provider<SecurityRepository>((ref) {
-  return SecurityRepository(ref.read(dioProvider));
+  return SecurityRepository(ref.watch(dioProvider));
 });
 
 class SecurityRepository {

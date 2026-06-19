@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/app_exception.dart';
 import '../../../core/logging/logs.dart';
 import '../models/subscription_models.dart';
 import 'payment_repository.dart';
@@ -24,6 +25,9 @@ class SubscriptionStatusNotifier
     try {
       final status = await _repository.fetchSubscriptionStatus();
       state = AsyncData(status);
+    } on NotFoundException {
+      // Endpoint absent on self-hosted/dev servers — default to free tier.
+      state = AsyncData(SubscriptionStatus.free());
     } catch (error, stackTrace) {
       printError(error, stackTrace, '[SubscriptionStatusNotifier] load failed');
       state = AsyncError(error, stackTrace);

@@ -8,7 +8,7 @@ import '../../../core/logging/logs.dart';
 import '../models/location_models.dart';
 
 final locationsRepositoryProvider = Provider<LocationsRepository>((ref) {
-  return LocationsRepository(ref.read(dioProvider));
+  return LocationsRepository(ref.watch(dioProvider));
 });
 
 class LocationsRepository {

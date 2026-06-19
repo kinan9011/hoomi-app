@@ -8,7 +8,7 @@ import '../../../core/logging/logs.dart';
 import '../models/recipe_models.dart';
 
 final mealPlanRepositoryProvider = Provider<MealPlanRepository>((ref) {
-  return MealPlanRepository(ref.read(dioProvider));
+  return MealPlanRepository(ref.watch(dioProvider));
 });
 
 class MealPlanRepository {

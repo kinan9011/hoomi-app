@@ -18,7 +18,7 @@ import '../models/shopping_models.dart';
 final shoppingSSEServiceProvider =
     Provider.autoDispose.family<ShoppingSSEService, String>((ref, listId) {
   final service =
-      ShoppingSSEService(dio: ref.read(dioProvider), listId: listId);
+      ShoppingSSEService(dio: ref.watch(dioProvider), listId: listId);
   service.connect();
   ref.onDispose(service.dispose);
   return service;

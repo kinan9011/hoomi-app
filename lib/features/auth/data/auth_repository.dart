@@ -7,7 +7,9 @@ import '../../../core/logging/logs.dart';
 import '../models/auth_models.dart';
 
 final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepository(ref.read(dioProvider));
+  final dio = ref.watch(dioProvider);
+  printLog('[AuthRepository] Created with baseUrl: ${dio.options.baseUrl}');
+  return AuthRepository(dio);
 });
 
 class AuthRepository {
@@ -50,6 +52,7 @@ class AuthRepository {
   }
 
   Future<AuthUser> currentUser({CancelToken? cancelToken}) async {
+    printLog('[AuthRepository] currentUser baseUrl: ${_dio.options.baseUrl}');
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>('/api/v1/users/self', cancelToken: cancelToken),
     );

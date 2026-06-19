@@ -17,7 +17,7 @@ const kPremiumProductId = 'com.swovo.hoomi.premium';
 const kSelfHostProductId = 'com.swovo.hoomi.selfhost.onetime';
 
 final paymentRepositoryProvider = Provider<PaymentRepository>((ref) {
-  final repo = PaymentRepository(ref.read(dioProvider));
+  final repo = PaymentRepository(ref.watch(dioProvider));
   ref.onDispose(repo.dispose);
   return repo;
 });

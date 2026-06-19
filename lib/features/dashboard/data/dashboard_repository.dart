@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../models/dashboard_models.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
-  return DashboardRepository(ref.read(dioProvider));
+  return DashboardRepository(ref.watch(dioProvider));
 });
 
 class DashboardRepository {

@@ -46,6 +46,16 @@ class AuthInterceptor extends QueuedInterceptor {
       return;
     }
 
+    // No active session — 401 is a legitimate auth rejection (e.g. wrong login
+    // credentials), not an expired token. Skip refresh/logout entirely so the
+    // error propagates cleanly without spurious forceLocalLogout() side-effects.
+    final sessionToken =
+        await _readActiveToken() ?? await _tokenStore.readToken();
+    if (sessionToken == null || sessionToken.isEmpty) {
+      handler.next(err);
+      return;
+    }
+
     try {
       final newToken = await _refreshToken();
       if (newToken == null || newToken.isEmpty) {

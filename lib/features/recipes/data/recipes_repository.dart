@@ -9,7 +9,7 @@ import '../../food/models/food_models.dart';
 import '../models/recipe_models.dart';
 
 final recipesRepositoryProvider = Provider<RecipesRepository>((ref) {
-  return RecipesRepository(ref.read(dioProvider));
+  return RecipesRepository(ref.watch(dioProvider));
 });
 
 class RecipesRepository {

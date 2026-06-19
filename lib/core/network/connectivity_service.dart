@@ -33,14 +33,21 @@ class ConnectivityService {
   /// Uses connectivity_plus v7 API: onConnectivityChanged emits
   /// `List<ConnectivityResult>` (not a single ConnectivityResult).
   Stream<bool> get isOnline =>
-      buildOnlineStream(_connectivity.onConnectivityChanged);
+      buildOnlineStream(_connectivity.onConnectivityChanged)
+          .handleError((_) {});
 
   /// Checks current connectivity state synchronously (one-shot).
   ///
   /// Use for initial state to avoid flickering on launch.
   Future<bool> checkOnline() async {
-    final results = await _connectivity.checkConnectivity();
-    return mapResults(results);
+    try {
+      final results = await _connectivity.checkConnectivity();
+      return mapResults(results);
+    } catch (_) {
+      // connectivity_plus may throw on Linux when NetworkManager D-Bus is
+      // unavailable. Default to online (optimistic).
+      return true;
+    }
   }
 }
 

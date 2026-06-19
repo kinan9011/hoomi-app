@@ -8,7 +8,7 @@ import '../../../core/logging/logs.dart';
 import '../models/shopping_models.dart';
 
 final shoppingRepositoryProvider = Provider<ShoppingRepository>((ref) {
-  return ShoppingRepository(ref.read(dioProvider));
+  return ShoppingRepository(ref.watch(dioProvider));
 });
 
 class ShoppingRepository {

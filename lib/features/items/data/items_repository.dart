@@ -10,7 +10,7 @@ import '../../../core/logging/logs.dart';
 import '../models/item_models.dart';
 
 final itemsRepositoryProvider = Provider<ItemsRepository>((ref) {
-  return ItemsRepository(ref.read(dioProvider));
+  return ItemsRepository(ref.watch(dioProvider));
 });
 
 class ItemsRepository {

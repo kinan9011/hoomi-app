@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../models/admin_models.dart';
 
 final adminRepositoryProvider = Provider<AdminRepository>((ref) {
-  return AdminRepository(ref.read(dioProvider));
+  return AdminRepository(ref.watch(dioProvider));
 });
 
 class AdminRepository {

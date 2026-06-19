@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/server_config_provider.dart';
+import '../../../../core/api/server_url.dart';
 import '../../../../core/env.dart';
-import '../../../../core/logging/logs.dart';
 import '../../../payments/models/subscription_models.dart';
 import '../../../payments/ui/widgets/subscription_guard.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -27,24 +27,13 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
     _loadServerUrl();
   }
 
-  Future<void> _loadServerUrl() async {
-    try {
-      final store = ref.read(serverPreferencesStoreProvider);
-      final url = await store.getString(Env.keyCustomServerUrl);
-      if (mounted) {
-        final resolved = url ?? Env.defaultBaseUrl;
-        setState(() {
-          _controller.text = resolved;
-        });
-      }
-    } catch (e) {
-      printLog('[ServerUrlStubTile] _loadServerUrl: $e');
-      if (mounted) {
-        setState(() {
-          _controller.text = Env.defaultBaseUrl;
-        });
-      }
-    }
+  void _loadServerUrl() {
+    final config = ref.read(serverConfigControllerProvider);
+    final url = config.maybeWhen(
+      data: (s) => s.currentBaseUrl,
+      orElse: () => Env.defaultBaseUrl,
+    );
+    _controller.text = url;
   }
 
   @override
@@ -55,10 +44,8 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
 
   Future<void> _saveServerUrl(String value) async {
     final l10n = AppLocalizations.of(context)!;
-    final trimmed = value.trim();
-
-    if (trimmed.isEmpty ||
-        (!trimmed.startsWith('http://') && !trimmed.startsWith('https://'))) {
+    final result = validateServerUrl(value);
+    if (!result.isValid) {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
@@ -67,8 +54,9 @@ class _ServerUrlStubTileState extends ConsumerState<ServerUrlStubTile> {
       return;
     }
 
-    final store = ref.read(serverPreferencesStoreProvider);
-    await store.setString(Env.keyCustomServerUrl, trimmed);
+    await ref
+        .read(serverConfigControllerProvider.notifier)
+        .saveServerUrl(value);
     if (mounted) {
       ScaffoldMessenger.of(
         context,

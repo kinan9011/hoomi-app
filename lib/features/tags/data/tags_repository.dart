@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../models/tag_models.dart';
 
 final tagsRepositoryProvider = Provider<TagsRepository>((ref) {
-  return TagsRepository(ref.read(dioProvider));
+  return TagsRepository(ref.watch(dioProvider));
 });
 
 class TagsRepository {

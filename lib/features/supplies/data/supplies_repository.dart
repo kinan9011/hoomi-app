@@ -8,7 +8,7 @@ import '../../../core/logging/logs.dart';
 import '../models/supplies_models.dart';
 
 final suppliesRepositoryProvider = Provider<SuppliesRepository>((ref) {
-  return SuppliesRepository(ref.read(dioProvider));
+  return SuppliesRepository(ref.watch(dioProvider));
 });
 
 class SuppliesRepository {

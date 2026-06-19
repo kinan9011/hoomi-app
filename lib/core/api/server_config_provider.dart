@@ -14,17 +14,17 @@ abstract class ServerPreferencesStore {
 class SharedPreferencesServerStore implements ServerPreferencesStore {
   SharedPreferencesServerStore(this._preferences);
 
-  final SharedPreferencesAsync _preferences;
+  final SharedPreferences _preferences;
 
   @override
-  Future<String?> getString(String key) => _preferences.getString(key);
+  Future<String?> getString(String key) async => _preferences.getString(key);
 
   @override
-  Future<void> setString(String key, String value) =>
+  Future<void> setString(String key, String value) async =>
       _preferences.setString(key, value);
 
   @override
-  Future<void> remove(String key) => _preferences.remove(key);
+  Future<void> remove(String key) async => _preferences.remove(key);
 }
 
 class InMemoryServerStore implements ServerPreferencesStore {
@@ -44,14 +44,12 @@ class InMemoryServerStore implements ServerPreferencesStore {
   }
 }
 
-ServerPreferencesStore createServerPreferencesStore() {
-  try {
-    return SharedPreferencesServerStore(SharedPreferencesAsync());
-  } catch (e) {
-    printLog('[ServerConfig] SharedPreferences unavailable: $e');
-    return InMemoryServerStore();
-  }
-}
+// Overridden in main.dart with the pre-initialized SharedPreferences instance.
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError(
+    'sharedPreferencesProvider must be overridden in main.dart',
+  );
+});
 
 class ServerConfigState {
   const ServerConfigState({
@@ -66,15 +64,25 @@ class ServerConfigState {
 }
 
 final serverPreferencesStoreProvider = Provider<ServerPreferencesStore>((ref) {
-  return createServerPreferencesStore();
+  try {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return SharedPreferencesServerStore(prefs);
+  } catch (_) {
+    return InMemoryServerStore();
+  }
 });
+
+final initialServerUrlProvider = Provider<String?>((ref) => null);
 
 final serverConfigControllerProvider =
     StateNotifierProvider<
       ServerConfigController,
       AsyncValue<ServerConfigState>
     >((ref) {
-      return ServerConfigController(ref.read(serverPreferencesStoreProvider));
+      return ServerConfigController(
+        ref.read(serverPreferencesStoreProvider),
+        ref.read(initialServerUrlProvider),
+      );
     });
 
 final currentBaseUrlProvider = Provider<String>((ref) {
@@ -99,30 +107,20 @@ final currentServerUrlValidationProvider = Provider<ServerUrlValidationResult>((
 
 class ServerConfigController
     extends StateNotifier<AsyncValue<ServerConfigState>> {
-  ServerConfigController(this._preferences) : super(const AsyncLoading()) {
-    _load();
-  }
+  ServerConfigController(this._preferences, String? preloadedUrl)
+      : super(AsyncData(_resolveInitial(preloadedUrl)));
 
   final ServerPreferencesStore _preferences;
 
-  Future<void> _load() async {
-    try {
-      final customUrl = await _preferences.getString(Env.keyCustomServerUrl);
-      final resolvedUrl = (customUrl == null || customUrl.trim().isEmpty)
-          ? Env.defaultBaseUrl
-          : normalizeServerUrl(customUrl);
-
-      state = AsyncData(
-        ServerConfigState(
-          currentBaseUrl: resolvedUrl,
-          validation: validateServerUrl(resolvedUrl),
-          usesCustomUrl: customUrl != null && customUrl.trim().isNotEmpty,
-        ),
-      );
-    } catch (error, stackTrace) {
-      printError(error, stackTrace, '[ServerConfig] config load failed');
-      state = AsyncError(error, stackTrace);
-    }
+  static ServerConfigState _resolveInitial(String? preloadedUrl) {
+    final resolvedUrl = (preloadedUrl == null || preloadedUrl.trim().isEmpty)
+        ? Env.defaultBaseUrl
+        : normalizeServerUrl(preloadedUrl);
+    return ServerConfigState(
+      currentBaseUrl: resolvedUrl,
+      validation: validateServerUrl(resolvedUrl),
+      usesCustomUrl: preloadedUrl != null && preloadedUrl.trim().isNotEmpty,
+    );
   }
 
   Future<void> saveServerUrl(String value) async {
@@ -144,7 +142,9 @@ class ServerConfigController
       return;
     }
 
+    printLog('[ServerConfig] Saving URL: $normalized');
     await _preferences.setString(Env.keyCustomServerUrl, normalized);
+    printLog('[ServerConfig] URL saved to prefs');
     state = AsyncData(
       ServerConfigState(
         currentBaseUrl: normalized,

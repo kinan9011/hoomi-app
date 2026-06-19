@@ -8,7 +8,7 @@ import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 
 final reportsRepositoryProvider = Provider<ReportsRepository>((ref) =>
-    ReportsRepository(ref.read(dioProvider)));
+    ReportsRepository(ref.watch(dioProvider)));
 
 class ReportsRepository {
   ReportsRepository(this._dio);

@@ -6,6 +6,7 @@ import '../../core/analytics/analytics_service.dart';
 import '../../core/api/app_exception.dart';
 import '../../core/api/auth_token_store.dart';
 import '../../core/api/dio_provider.dart';
+import '../../core/api/server_config_provider.dart';
 import '../../core/logging/logs.dart';
 import '../../core/notifications/notification_service.dart';
 import 'data/auth_repository.dart';
@@ -56,10 +57,22 @@ class AuthState {
 
 final authControllerProvider = StateNotifierProvider<AuthController, AuthState>(
   (ref) {
-    return AuthController(
+    final controller = AuthController(
       read: ref.read,
       tokenStore: ref.read(authTokenStoreProvider),
-    )..checkSession();
+    );
+    // Defer checkSession until server config has loaded so the correct
+    // base URL (not the compile-time default) is used for the first request.
+    ref.listen<AsyncValue<ServerConfigState>>(
+      serverConfigControllerProvider,
+      (previous, next) {
+        if (previous is! AsyncData && next is AsyncData) {
+          controller.checkSession();
+        }
+      },
+      fireImmediately: true,
+    );
+    return controller;
   },
 );
 
@@ -232,6 +245,17 @@ class AuthController extends StateNotifier<AuthState> {
       await _clearSession();
       state = const AuthState(status: AuthStatus.unauthenticated);
     }
+  }
+
+  /// Local-only logout — clears token and sets unauthenticated WITHOUT a
+  /// backend network call.
+  ///
+  /// Used exclusively by AuthInterceptor's onLogout callback to avoid a
+  /// QueuedInterceptor deadlock: the interceptor's onError handler cannot
+  /// issue new requests through the same Dio instance.
+  Future<void> forceLocalLogout() async {
+    await _clearSession();
+    state = const AuthState(status: AuthStatus.unauthenticated);
   }
 
   /// Updates the cached user in auth state after a successful profile save.

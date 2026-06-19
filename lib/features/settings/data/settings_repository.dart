@@ -11,7 +11,7 @@ import '../../auth/models/auth_models.dart';
 import '../models/settings_models.dart';
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
-  return SettingsRepository(ref.read(dioProvider));
+  return SettingsRepository(ref.watch(dioProvider));
 });
 
 class SettingsRepository {

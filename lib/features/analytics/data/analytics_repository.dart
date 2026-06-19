@@ -8,7 +8,7 @@ import '../../items/models/item_models.dart' show ItemSummary;
 import '../models/analytics_models.dart';
 
 final analyticsRepositoryProvider = Provider<AnalyticsRepository>((ref) {
-  return AnalyticsRepository(ref.read(dioProvider));
+  return AnalyticsRepository(ref.watch(dioProvider));
 });
 
 class AnalyticsRepository {

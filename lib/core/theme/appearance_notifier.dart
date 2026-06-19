@@ -13,7 +13,12 @@ import 'hoomi_spacing.dart';
 /// Moved here from theme_mode_notifier.dart — appearance_notifier.dart is
 /// now the single source of truth for all appearance preferences.
 final appPreferencesStoreProvider = Provider<ServerPreferencesStore>((ref) {
-  return createServerPreferencesStore();
+  try {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return SharedPreferencesServerStore(prefs);
+  } catch (_) {
+    return InMemoryServerStore();
+  }
 });
 
 /// Immutable value class holding all appearance preferences.

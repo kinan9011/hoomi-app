@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
 final maintenanceRepositoryProvider = Provider<MaintenanceRepository>((ref) {
-  return MaintenanceRepository(ref.read(dioProvider));
+  return MaintenanceRepository(ref.watch(dioProvider));
 });
 
 class MaintenanceRepository {

@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../env.dart';
+import '../logging/logs.dart';
 import 'app_exception.dart';
 import 'auth_token_store.dart';
 import 'interceptors/auth_interceptor.dart';
@@ -17,7 +18,6 @@ import 'interceptors/logging_interceptor.dart';
 import '../../features/settings/controllers/active_group_notifier.dart';
 import 'server_config_provider.dart';
 import '../../features/auth/auth_controller.dart';
-import '../../features/auth/data/auth_repository.dart';
 
 final activeAuthTokenProvider = StateProvider<String?>((ref) => null);
 
@@ -26,6 +26,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
   final tokenStore = ref.watch(authTokenStoreProvider);
   const timeout = Duration(seconds: Env.requestTimeoutSeconds);
 
+  printLog('[Dio] Creating instance with baseUrl: $baseUrl');
   final dio = Dio(
     BaseOptions(
       baseUrl: baseUrl,
@@ -46,8 +47,32 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
       readActiveToken: () async => ref.read(activeAuthTokenProvider),
       refreshToken: () async {
         try {
-          final response = await ref.read(authRepositoryProvider).refreshToken();
-          final newToken = response.token;
+          // Use a bare Dio with no AuthInterceptor to avoid a QueuedInterceptor
+          // deadlock: AuthInterceptor.onError holds the queue lock, so any
+          // request through the same Dio instance queues indefinitely.
+          final currentToken =
+              ref.read(activeAuthTokenProvider) ?? await tokenStore.readToken();
+          if (currentToken == null || currentToken.isEmpty) return null;
+
+          final refreshDio = Dio(
+            BaseOptions(
+              baseUrl: baseUrl,
+              connectTimeout: timeout,
+              receiveTimeout: timeout,
+              headers: const {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+              },
+            ),
+          );
+          final response = await refreshDio.post<Map<String, dynamic>>(
+            '/api/v1/users/self/api-token/refresh',
+            options: Options(
+              headers: {'Authorization': 'Bearer $currentToken'},
+            ),
+          );
+          final newToken = response.data?['token'] as String?;
+          if (newToken == null || newToken.isEmpty) return null;
           ref.read(activeAuthTokenProvider.notifier).state = newToken;
           await tokenStore.writeToken(newToken);
           return newToken;
@@ -56,12 +81,10 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
         }
       },
       onLogout: () async {
-        try {
-          await ref.read(authControllerProvider.notifier).logout();
-        } catch (_) {
-          ref.read(activeAuthTokenProvider.notifier).state = null;
-          await tokenStore.clearToken();
-        }
+        // forceLocalLogout() — no network call, no QueuedInterceptor deadlock.
+        // Token is already invalid when this fires (refresh failed), so the
+        // backend POST /logout call is pointless.
+        await ref.read(authControllerProvider.notifier).forceLocalLogout();
       },
     ),
   );

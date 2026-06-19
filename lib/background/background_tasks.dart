@@ -4,6 +4,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../core/env.dart';
+
 /// The unique task name used both for registration and dispatch matching.
 /// MUST match BGTaskSchedulerPermittedIdentifiers in ios/Runner/Info.plist.
 const kBackgroundNotifyTask = 'hoomi.background.notify';
@@ -63,7 +65,7 @@ Future<void> _runExpiryNotifications() async {
   final customUrl = prefs.getString('custom_server_url');
   final baseUrl = (customUrl != null && customUrl.trim().isNotEmpty)
       ? customUrl.trim()
-      : 'https://api.hoomi.app';
+      : Env.defaultBaseUrl;
 
   // ── 4. Build a bare Dio instance (no Riverpod interceptors) ──────────────
   final dio = Dio(

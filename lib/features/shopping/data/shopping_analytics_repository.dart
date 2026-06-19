@@ -9,7 +9,7 @@ import '../models/shopping_models.dart';
 
 final shoppingAnalyticsRepositoryProvider =
     Provider<ShoppingAnalyticsRepository>((ref) {
-  return ShoppingAnalyticsRepository(ref.read(dioProvider));
+  return ShoppingAnalyticsRepository(ref.watch(dioProvider));
 });
 
 class ShoppingAnalyticsRepository {

@@ -7,7 +7,7 @@ import '../../../core/logging/logs.dart';
 import '../../items/models/item_models.dart';
 
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  return TemplatesRepository(ref.read(dioProvider));
+  return TemplatesRepository(ref.watch(dioProvider));
 });
 
 class TemplatesRepository {

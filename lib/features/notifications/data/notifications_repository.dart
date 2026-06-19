@@ -8,7 +8,7 @@ import '../models/notification_models.dart';
 
 final notificationsRepositoryProvider =
     Provider<NotificationsRepository>((ref) {
-  return NotificationsRepository(ref.read(dioProvider));
+  return NotificationsRepository(ref.watch(dioProvider));
 });
 
 class NotificationsRepository {

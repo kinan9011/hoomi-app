@@ -9,7 +9,7 @@ import '../models/subscription_tracker_models.dart';
 
 final subscriptionTrackerRepositoryProvider =
     Provider<SubscriptionTrackerRepository>((ref) {
-      return SubscriptionTrackerRepository(ref.read(dioProvider));
+      return SubscriptionTrackerRepository(ref.watch(dioProvider));
     });
 
 class SubscriptionTrackerRepository {

@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -11,6 +14,7 @@ import 'package:workmanager/workmanager.dart';
 import 'app.dart';
 import 'background/background_tasks.dart';
 import 'core/analytics/analytics_service.dart';
+import 'core/api/server_config_provider.dart';
 import 'core/env.dart';
 import 'core/force_update/force_update_checker.dart';
 import 'core/force_update/force_update_dialog.dart';
@@ -22,16 +26,18 @@ Future<void> main() async {
     () async {
       WidgetsFlutterBinding.ensureInitialized();
 
-      // Background task scheduler — must run before runApp().
+      // Background task scheduler — mobile only (WorkManager unsupported on desktop/web).
       // T-77-05-02: ExistingPeriodicWorkPolicy.keep prevents duplicate tasks
       // on every app restart.
-      await Workmanager().initialize(callbackDispatcher);
-      await Workmanager().registerPeriodicTask(
-        kBackgroundNotifyTask,
-        kBackgroundNotifyTask,
-        frequency: const Duration(hours: 24),
-        existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
-      );
+      if (Platform.isAndroid || Platform.isIOS) {
+        await Workmanager().initialize(callbackDispatcher);
+        await Workmanager().registerPeriodicTask(
+          kBackgroundNotifyTask,
+          kBackgroundNotifyTask,
+          frequency: const Duration(hours: 24),
+          existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+        );
+      }
 
       // Force-update check — network failure does NOT block launch (D-17)
       final checkDio = Dio(
@@ -67,6 +73,10 @@ Future<void> main() async {
 
       assertHttpsInRelease();
 
+      final sharedPrefs = await SharedPreferences.getInstance();
+      final savedUrl = sharedPrefs.getString(Env.keyCustomServerUrl);
+      printLog('[App] Custom server URL from prefs: ${savedUrl ?? "(none — using default)"}');
+
       FlutterError.onError = (FlutterErrorDetails details) {
         FlutterError.presentError(details);
         Sentry.captureException(
@@ -91,11 +101,27 @@ Future<void> main() async {
             options.tracesSampleRate = appEnv == 'prod' ? 0.2 : 1.0;
             options.debug = kDebugMode;
           },
-          appRunner: () => runApp(const ProviderScope(child: HoomiApp())),
+          appRunner: () => runApp(
+            ProviderScope(
+              overrides: [
+                sharedPreferencesProvider.overrideWithValue(sharedPrefs),
+                initialServerUrlProvider.overrideWithValue(savedUrl),
+              ],
+              child: const HoomiApp(),
+            ),
+          ),
         );
       } else {
         printLog('[App] Sentry DSN not configured — crash reporting disabled');
-        runApp(const ProviderScope(child: HoomiApp()));
+        runApp(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(sharedPrefs),
+              initialServerUrlProvider.overrideWithValue(savedUrl),
+            ],
+            child: const HoomiApp(),
+          ),
+        );
       }
     },
     (error, stack) {

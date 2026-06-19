@@ -10,7 +10,7 @@ import '../../../core/logging/logs.dart';
 import '../models/printing_models.dart';
 
 final printingRepositoryProvider = Provider<PrintingRepository>((ref) {
-  return PrintingRepository(ref.read(dioProvider));
+  return PrintingRepository(ref.watch(dioProvider));
 });
 
 class PrintingRepository {
