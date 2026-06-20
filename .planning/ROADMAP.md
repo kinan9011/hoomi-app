@@ -135,7 +135,7 @@
 ### v7.0 Module Expansion (Phases 78-87)
 
 - [ ] **Phase 78: Utilities Foundation** — Meters list/CRUD, Freezed models, Dio repository, Riverpod providers, i18n, route wiring
-- [ ] **Phase 79: Utilities Core Screens** — Contracts management, readings entry + history, devices per meter
+- [x] **Phase 79: Utilities Core Screens** — Contracts management, readings entry + history, devices per meter
 - [ ] **Phase 80: Utilities Advanced** — Cost engine view, stats + trends chart, dashboard widget, CSV export, HomeAssistant ingestion display
 - [ ] **Phase 81: Expenses Foundation** — Wallets CRUD + balance, categories (icon/color/hierarchy), i18n, route wiring
 - [ ] **Phase 82: Expenses Core Transactions** — Transactions (income/expense/transfer), cross-currency FX, bill attachments, in-app calculator

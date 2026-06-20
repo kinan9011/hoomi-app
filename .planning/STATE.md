@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-20)
 
 ## Current Position
 
-Phase: 79 (Utilities Core Screens) — next
-Status: Phase 78 complete; advancing to Phase 79
-Last activity: 2026-06-20 — Phase 78 complete (Utilities Foundation)
+Phase: 80 (Utilities Advanced) — next
+Status: Phase 79 complete; advancing to Phase 80
+Last activity: 2026-06-20 — Phase 79 complete (Utilities Core Screens — contracts, readings, devices)
 
 ```
-v7.0 Progress: [█░░░░░░░░░] 10% (1/10 phases)
+v7.0 Progress: [██░░░░░░░░] 20% (2/10 phases)
 ```
 
 ## Milestone v7.0 — IN PROGRESS
