@@ -165,6 +165,118 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Transactions ─────────────────────────────────────────────────────────────
+
+  Future<List<TransactionOut>> fetchTransactions(
+    String walletId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.walletTransactions(walletId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TransactionOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<TransactionOut> fetchTransaction(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.transaction(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TransactionOut> createTransaction(
+    TransactionCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.transactions,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TransactionOut> updateTransaction(
+    String id,
+    TransactionUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        ExpensesApiPaths.transaction(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteTransaction(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.transaction(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<TransactionOut> createFxTransfer(
+    FxTransferCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.transactionsFxTransfer,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TransactionOut> uploadAttachment(
+    String txId,
+    String filePath,
+    String fileName, {
+    CancelToken? cancelToken,
+  }) async {
+    final formData = FormData.fromMap({
+      'file': await MultipartFile.fromFile(filePath, filename: fileName),
+    });
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.transactionAttachment(txId),
+        data: formData,
+        cancelToken: cancelToken,
+      ),
+    );
+    return TransactionOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteAttachment(String txId, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.transactionAttachment(txId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Guard ────────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
