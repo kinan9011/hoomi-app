@@ -1134,7 +1134,15 @@ Plans:
   3. User can scroll through a paginated reading history log for any meter, with each entry showing timestamp, value, and entry mode
   4. User can add, rename, and remove devices associated with a meter from a devices list screen on the meter detail
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 80: Utilities Advanced
@@ -1149,7 +1157,15 @@ Plans:
   4. User can tap a "Download CSV" button on the meter readings screen to export all readings for that meter as a CSV file via the system share sheet
   5. When HomeAssistant ingestion data is available, the meter detail screen shows a per-device consumption breakdown in a dedicated section
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 81: Expenses Foundation
@@ -1163,7 +1179,15 @@ Plans:
   3. All Expenses UI text renders correctly in both English and Arabic, with RTL layout in Arabic mode
   4. `flutter analyze` reports 0 errors after `build_runner` generates models and providers
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 82: Expenses Core Transactions
@@ -1177,7 +1201,15 @@ Plans:
   3. User can attach a photo or file (receipt, invoice) to any transaction from the transaction create/edit form; the attachment is viewable on the transaction detail screen
   4. User can open an in-app calculator modal from any amount entry field, perform arithmetic, and confirm the result back into the field
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 83: Expenses Planning
@@ -1191,7 +1223,15 @@ Plans:
   3. User can log a debt entry (I owe / owed to me) with counterparty name, amount, currency, and optional due date; user can mark a debt as settled, which records a settlement transaction
   4. User can create a finance event (trip, party, project) and link individual transactions to it; the event detail shows total spend and a list of linked transactions
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 84: Expenses Advanced
@@ -1204,7 +1244,15 @@ Plans:
   2. User can export filtered transactions to CSV (date range, wallet, category filter) and share the file via the system share sheet
   3. Home dashboard shows an Expenses widget displaying wallet balances, current-month income and expense totals, and a budget status indicator (on-track / over-budget count)
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 85: Printing v1.1 Foundation
@@ -1218,7 +1266,15 @@ Plans:
   3. The filament form exposes all v1.1 fields: diameter, density, print temperature range (min/max), translucent flag, and gradient support flag
   4. The spool create/edit form has a mode toggle to switch between standard weight entry and measured-weight mode; in measured-weight mode the user enters tare weight and full weight, and remaining weight is computed automatically
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 86: Printing v1.1 Color System
@@ -1231,7 +1287,15 @@ Plans:
   2. The color picker component allows the user to define a single hex color or up to 4 colors; a swatch preview renders a live gradient or stripe visualization matching the selected display mode
   3. Existing single-color filaments display their color swatch correctly; multi-color filaments show the appropriate composite swatch in list views and detail screens
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ### Phase 87: Printing v1.1 Advanced
@@ -1244,7 +1308,15 @@ Plans:
   2. Admin user can access an Extra Fields settings screen to define custom field definitions (name, type, required flag) per entity type (filament, spool, print job)
   3. The dynamic form renderer displays all active extra field definitions on the create/edit form for each entity type; users can enter values which are saved and displayed on detail screens
 
-**Plans:** TBD
+**Plans:** 5 plans
+
+Plans:
+- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
+- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
+- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
+- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
+- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+
 **UI hint**: yes
 
 ---
