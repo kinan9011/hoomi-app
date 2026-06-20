@@ -1204,11 +1204,11 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
-- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
-- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
-- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
-- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
-- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+- [ ] 82-01-PLAN.md — TransactionType enum + @freezed models (TransactionOut/Create/Update/FxTransferCreate) + API paths + 60+ l10n keys (EXP-03, EXP-04, EXP-10, EXP-12)
+- [ ] 82-02-PLAN.md — ExpensesRepository transaction/attachment methods + 4 controllers (TransactionList, TransactionDetail, TransactionForm, FxTransferForm) (EXP-03, EXP-04, EXP-10)
+- [ ] 82-03-PLAN.md — S1 list + S2 detail + S3 form screens (with _CalculatorModal + attachment picker) + GoRouter S1/S2/S3 routes (EXP-03, EXP-10, EXP-12)
+- [ ] 82-04-PLAN.md — S4 FX transfer form screen + GoRouter fx-transfer route (EXP-04, EXP-12)
+- [ ] 82-05-PLAN.md — Integration sweep: build_runner + flutter analyze + full test suite (phase gate)
 
 **UI hint**: yes
 
