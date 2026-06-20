@@ -109,6 +109,97 @@ class CategoryOut with _$CategoryOut {
       _$CategoryOutFromJson(json);
 }
 
+// ─── Transaction Models ──────────────────────────────────────────────────────
+
+enum TransactionType {
+  @JsonValue('income')
+  income,
+  @JsonValue('expense')
+  expense,
+  @JsonValue('transfer')
+  transfer,
+  @JsonValue('fx_transfer')
+  fxTransfer,
+}
+
+@freezed
+class TransactionOut with _$TransactionOut {
+  const factory TransactionOut({
+    required String id,
+    @JsonKey(name: 'wallet_id') required String walletId,
+    required double amount,
+    required TransactionType type,
+    @JsonKey(name: 'category_id') String? categoryId,
+    @Default('') String payee,
+    @Default('') String notes,
+    @JsonKey(name: 'attachment_url') String? attachmentUrl,
+    @JsonKey(name: 'dest_wallet_id') String? destWalletId,
+    @JsonKey(name: 'dest_amount') double? destAmount,
+    @JsonKey(name: 'fx_rate') double? fxRate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? date,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  }) = _TransactionOut;
+
+  factory TransactionOut.fromJson(Map<String, dynamic> json) =>
+      _$TransactionOutFromJson(json);
+}
+
+@freezed
+class TransactionCreate with _$TransactionCreate {
+  const factory TransactionCreate({
+    @JsonKey(name: 'wallet_id') required String walletId,
+    required double amount,
+    required TransactionType type,
+    @JsonKey(name: 'category_id') String? categoryId,
+    @Default('') String payee,
+    @Default('') String notes,
+    DateTime? date,
+  }) = _TransactionCreate;
+
+  factory TransactionCreate.fromJson(Map<String, dynamic> json) =>
+      _$TransactionCreateFromJson(json);
+}
+
+@freezed
+class TransactionUpdate with _$TransactionUpdate {
+  const factory TransactionUpdate({
+    double? amount,
+    TransactionType? type,
+    @JsonKey(name: 'category_id') String? categoryId,
+    String? payee,
+    String? notes,
+    @JsonKey(name: 'attachment_url') String? attachmentUrl,
+    DateTime? date,
+  }) = _TransactionUpdate;
+
+  factory TransactionUpdate.fromJson(Map<String, dynamic> json) =>
+      _$TransactionUpdateFromJson(json);
+}
+
+@freezed
+class FxTransferCreate with _$FxTransferCreate {
+  const factory FxTransferCreate({
+    @JsonKey(name: 'source_wallet_id') required String sourceWalletId,
+    @JsonKey(name: 'dest_wallet_id') required String destWalletId,
+    @JsonKey(name: 'source_amount') required double sourceAmount,
+    @JsonKey(name: 'dest_amount') required double destAmount,
+    @JsonKey(name: 'fx_rate') required double fxRate,
+    @Default('') String notes,
+    DateTime? date,
+  }) = _FxTransferCreate;
+
+  factory FxTransferCreate.fromJson(Map<String, dynamic> json) =>
+      _$FxTransferCreateFromJson(json);
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
