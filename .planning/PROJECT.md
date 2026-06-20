@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Hoomi is a cross-platform Flutter home inventory app for Android, iOS, Linux, Windows, and macOS. It connects to the Hoomi Go backend REST API and supports both hosted cloud subscriptions and self-hosted purchases. It provides full web-frontend feature parity: item management with search/filter/sort/bulk-edit, location trees with floor plans, tag management, 5-tab item detail (details, maintenance, lending, activity, condition history), analytics with 7 chart types, reports (insurance/BOM/label sheets), calendar, templates, scanner with barcode lookup, 10-screen admin panel, real-time WebSocket updates, global search, notification system, collection switching, and permission-based UI gating.
+Hoomi is a cross-platform Flutter home inventory app for Android, iOS, Linux, Windows, and macOS. It connects to the Hoomi Go backend REST API and supports both hosted cloud subscriptions and self-hosted purchases. It provides full web-frontend feature parity: item management with search/filter/sort/bulk-edit, location trees with floor plans, tag management, 5-tab item detail (details, maintenance, lending, activity, condition history), analytics with 7 chart types, reports (insurance/BOM/label sheets), calendar, templates, scanner with barcode lookup, 10-screen admin panel, real-time WebSocket updates, global search, notification system, collection switching, and permission-based UI gating. v7.0 adds Flutter frontends for the Utilities module (meter tracking, cost engine, HomeAssistant ingestion) and Expenses module (wallets, budgets, transactions, debts, recurring rules, CSV), plus printing v1.1 updates (manufacturers, multi-color system, extra fields, locations dashboard).
 
 Source plan: `docs/superpowers/plans/2026-05-08-hoomi-flutter-app-mvp.md`
 
@@ -18,10 +18,14 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Planning Next Milestone
+## Current Milestone: v7.0 Module Expansion
 
-**Ready for:** `/gsd:new-milestone`  
-**Suggested focus:** v7.0 — Feature completion and store release (close remaining v3.0 web-parity gaps, submit to App Store / Play Store)
+**Goal:** Add full Flutter frontends for the Utilities and Expenses backend modules, and update the Printing frontend to match v1.1 backend features (manufacturers, multi-color system, extra fields, locations dashboard).
+
+**Target features:**
+- Utilities: meter CRUD, contracts, readings, cost engine, devices, HomeAssistant ingestion, stats, dashboard widget, CSV export
+- Expenses: wallets, categories, transactions (with FX), budgets, recurring rules, debts, events, CSV import/export, bills/attachments, dashboard widget
+- Printing v1.1: manufacturers CRUD, filament/spool field enhancements, multi-color system + color picker, locations dashboard, extra fields settings + dynamic forms
 
 ## Requirements
 
@@ -53,8 +57,9 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 ### Active
 
-- [ ] Close remaining v3.0 web-parity gaps (Phases 41-48 partially complete) — v7.0
-- [ ] Submit to App Store and Play Store — v7.0
+- [ ] Utilities module Flutter frontend: meters, contracts, readings, cost engine, devices, stats, dashboard widget, CSV export — v7.0
+- [ ] Expenses module Flutter frontend: wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0
+- [ ] Printing v1.1 Flutter frontend: manufacturers CRUD, field enhancements, multi-color system, locations dashboard, extra fields — v7.0
 
 ### Out of Scope
 
@@ -113,4 +118,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-06-14 after v6.0 milestone completion*
+*Last updated: 2026-06-20 after v7.0 milestone started*

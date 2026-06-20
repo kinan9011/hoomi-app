@@ -1,36 +1,34 @@
 ---
 gsd_state_version: 1.0
-milestone: v6.0
-milestone_name: Production Hardening
-status: archived
-stopped_at: milestone archived 2026-06-14
-last_updated: "2026-06-14T16:10:00.000Z"
-last_activity: 2026-06-14 — v6.0 milestone archived (60/60 requirements, 12/12 phases, git tag v6.0)
+milestone: v7.0
+milestone_name: Module Expansion
+status: planning
+stopped_at: ~
+last_updated: "2026-06-20T10:43:00.000Z"
+last_activity: 2026-06-20 — Milestone v7.0 started
 progress:
-  total_phases: 12
-  completed_phases: 12
-  total_plans: 43
-  completed_plans: 43
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-14)
+See: .planning/PROJECT.md (updated 2026-06-20)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v6.0 ARCHIVED — ready for /gsd:new-milestone (v7.0)
+**Current focus:** v7.0 Module Expansion — Utilities + Expenses (new), Printing v1.1 (update)
 
 ## Current Position
 
-Phase: 77 of 77 (Long-Term Polish) — COMPLETE
-Plan: 06 of 6 complete
-Status: Milestone v6.0 complete — all 12 phases done
-Last activity: 2026-06-14 — Phase 77 complete (SEC-16/17/18/19 PROD-07/09 — 18/18 automated verified)
-
-Progress: [████████████] 100% (12/12 phases complete)
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-06-20 — Milestone v7.0 started
 
 ## Milestone v6.0 — COMPLETE
 
