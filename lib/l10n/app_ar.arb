@@ -1937,5 +1937,74 @@
   "semanticsDonutChart": "مخطط حلقي",
 
   "scannerManualEntryHint": "أدخل الباركود أو رقم ISBN",
-  "scannerManualEntrySubmit": "بحث"
+  "scannerManualEntrySubmit": "بحث",
+
+  "utilities": "المرافق",
+  "utilitiesTitle": "المرافق",
+  "utilitiesLoadingMeters": "جارٍ تحميل العدادات…",
+  "utilitiesErrorState": "تعذّر تحميل العدادات. تحقق من اتصالك وحاول مجددًا.",
+  "utilitiesEmptyHeading": "لا عدادات بعد",
+  "utilitiesEmptyBody": "أضف أول عداد لبدء تتبع المرافق.",
+  "utilitiesEmptyCta": "إضافة عداد",
+  "utilitiesAddMeterTooltip": "إضافة عداد",
+  "utilitiesRefreshError": "تعذّر التحديث. يتم عرض البيانات الأخيرة.",
+  "utilitiesSectionElectricity": "كهرباء",
+  "utilitiesSectionGas": "غاز",
+  "utilitiesSectionWater": "ماء",
+  "utilitiesSectionHeating": "تدفئة",
+  "utilitiesSectionOther": "أخرى",
+  "utilitiesAddMeterTitle": "إضافة عداد",
+  "utilitiesEditMeterTitle": "تعديل العداد",
+  "utilitiesMeterNameLabel": "الاسم",
+  "utilitiesMeterNameHint": "مثال: عداد الكهرباء الرئيسي",
+  "utilitiesMeterNameRequired": "الاسم مطلوب",
+  "utilitiesMeterUnitLabel": "الوحدة",
+  "utilitiesMeterUnitHint": "مثال: كيلوواط/ساعة، م³",
+  "utilitiesMeterUnitRequired": "الوحدة مطلوبة",
+  "utilitiesMeterTypeLabel": "النوع",
+  "utilitiesMeterTypeRequired": "اختر نوع العداد",
+  "utilitiesMeterIconLabel": "الأيقونة",
+  "utilitiesMeterNotesLabel": "ملاحظات",
+  "utilitiesMeterNotesHint": "ملاحظات اختيارية",
+  "utilitiesSaveMeter": "حفظ العداد",
+  "utilitiesSaveChanges": "حفظ التغييرات",
+  "utilitiesMeterSavedSuccess": "تم حفظ العداد",
+  "utilitiesMeterUpdatedSuccess": "تم حفظ التغييرات",
+  "utilitiesMeterSaveError": "تعذّر حفظ العداد. حاول مجددًا.",
+  "utilitiesTypeElectricity": "كهرباء",
+  "utilitiesTypeGas": "غاز",
+  "utilitiesTypeWater": "ماء",
+  "utilitiesTypeHeating": "تدفئة",
+  "utilitiesTypeOther": "أخرى",
+  "utilitiesDeleteMeterTitle": "حذف {meterName}؟",
+  "@utilitiesDeleteMeterTitle": {
+    "placeholders": {
+      "meterName": { "type": "String" }
+    }
+  },
+  "utilitiesDeleteMeterBody": "لا يمكن التراجع عن هذا الإجراء.",
+  "utilitiesDeleteMeterConfirm": "حذف العداد",
+  "utilitiesDeleteMeterCancel": "الإبقاء على العداد",
+  "utilitiesDeleteMeterSuccess": "تم حذف العداد",
+  "utilitiesDeleteMeterError": "تعذّر حذف العداد. حاول مجددًا.",
+  "utilitiesMeterUnitDetailLabel": "الوحدة",
+  "utilitiesMeterNotesDetailLabel": "ملاحظات",
+  "utilitiesMeterTypeDetailLabel": "النوع",
+  "utilitiesMeterIconDetailLabel": "الأيقونة",
+  "utilitiesEditMeterTooltip": "تعديل العداد",
+  "utilitiesDeleteMeterTooltip": "حذف العداد",
+  "utilitiesMeterCardSemantics": "{meterName}، {meterType}، {meterUnit}",
+  "@utilitiesMeterCardSemantics": {
+    "placeholders": {
+      "meterName": { "type": "String" },
+      "meterType": { "type": "String" },
+      "meterUnit": { "type": "String" }
+    }
+  },
+  "utilitiesTypeIconSemantics": "عداد {meterType}",
+  "@utilitiesTypeIconSemantics": {
+    "placeholders": {
+      "meterType": { "type": "String" }
+    }
+  }
 }

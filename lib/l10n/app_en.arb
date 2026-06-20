@@ -2424,5 +2424,74 @@
   "semanticsDonutChart": "Donut chart",
 
   "scannerManualEntryHint": "Enter barcode or ISBN",
-  "scannerManualEntrySubmit": "Search"
+  "scannerManualEntrySubmit": "Search",
+
+  "utilities": "Utilities",
+  "utilitiesTitle": "Utilities",
+  "utilitiesLoadingMeters": "Loading your meters…",
+  "utilitiesErrorState": "Could not load meters. Check your connection and try again.",
+  "utilitiesEmptyHeading": "No meters yet",
+  "utilitiesEmptyBody": "Add your first meter to start tracking utilities.",
+  "utilitiesEmptyCta": "Add Meter",
+  "utilitiesAddMeterTooltip": "Add meter",
+  "utilitiesRefreshError": "Could not refresh. Showing last data.",
+  "utilitiesSectionElectricity": "Electricity",
+  "utilitiesSectionGas": "Gas",
+  "utilitiesSectionWater": "Water",
+  "utilitiesSectionHeating": "Heating",
+  "utilitiesSectionOther": "Other",
+  "utilitiesAddMeterTitle": "Add Meter",
+  "utilitiesEditMeterTitle": "Edit Meter",
+  "utilitiesMeterNameLabel": "Name",
+  "utilitiesMeterNameHint": "e.g. Main Electricity",
+  "utilitiesMeterNameRequired": "Name is required",
+  "utilitiesMeterUnitLabel": "Unit",
+  "utilitiesMeterUnitHint": "e.g. kWh, m³",
+  "utilitiesMeterUnitRequired": "Unit is required",
+  "utilitiesMeterTypeLabel": "Type",
+  "utilitiesMeterTypeRequired": "Select a meter type",
+  "utilitiesMeterIconLabel": "Icon",
+  "utilitiesMeterNotesLabel": "Notes",
+  "utilitiesMeterNotesHint": "Optional notes",
+  "utilitiesSaveMeter": "Save Meter",
+  "utilitiesSaveChanges": "Save Changes",
+  "utilitiesMeterSavedSuccess": "Meter saved",
+  "utilitiesMeterUpdatedSuccess": "Changes saved",
+  "utilitiesMeterSaveError": "Could not save meter. Try again.",
+  "utilitiesTypeElectricity": "Electricity",
+  "utilitiesTypeGas": "Gas",
+  "utilitiesTypeWater": "Water",
+  "utilitiesTypeHeating": "Heating",
+  "utilitiesTypeOther": "Other",
+  "utilitiesDeleteMeterTitle": "Delete {meterName}?",
+  "@utilitiesDeleteMeterTitle": {
+    "placeholders": {
+      "meterName": { "type": "String" }
+    }
+  },
+  "utilitiesDeleteMeterBody": "This cannot be undone.",
+  "utilitiesDeleteMeterConfirm": "Delete Meter",
+  "utilitiesDeleteMeterCancel": "Keep Meter",
+  "utilitiesDeleteMeterSuccess": "Meter deleted",
+  "utilitiesDeleteMeterError": "Could not delete meter. Try again.",
+  "utilitiesMeterUnitDetailLabel": "Unit",
+  "utilitiesMeterNotesDetailLabel": "Notes",
+  "utilitiesMeterTypeDetailLabel": "Type",
+  "utilitiesMeterIconDetailLabel": "Icon",
+  "utilitiesEditMeterTooltip": "Edit meter",
+  "utilitiesDeleteMeterTooltip": "Delete meter",
+  "utilitiesMeterCardSemantics": "{meterName}, {meterType}, {meterUnit}",
+  "@utilitiesMeterCardSemantics": {
+    "placeholders": {
+      "meterName": { "type": "String" },
+      "meterType": { "type": "String" },
+      "meterUnit": { "type": "String" }
+    }
+  },
+  "utilitiesTypeIconSemantics": "{meterType} meter",
+  "@utilitiesTypeIconSemantics": {
+    "placeholders": {
+      "meterType": { "type": "String" }
+    }
+  }
 }
