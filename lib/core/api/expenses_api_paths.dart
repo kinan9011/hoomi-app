@@ -7,4 +7,24 @@ abstract final class ExpensesApiPaths {
 
   /// GET / PUT / DELETE a single expense.
   static String expense(String id) => '/api/v1/expenses/$id';
+
+  /// List / create wallets.
+  static const String wallets = '/api/v1/expenses/wallets';
+
+  /// GET / PATCH / DELETE a single wallet.
+  static String wallet(String id) => '/api/v1/expenses/wallets/$id';
+
+  /// Archive a wallet.
+  static String walletArchive(String id) =>
+      '/api/v1/expenses/wallets/$id/archive';
+
+  /// Unarchive a wallet.
+  static String walletUnarchive(String id) =>
+      '/api/v1/expenses/wallets/$id/unarchive';
+
+  /// List / create categories.
+  static const String categories = '/api/v1/expenses/categories';
+
+  /// GET / PATCH / DELETE a single category.
+  static String category(String id) => '/api/v1/expenses/categories/$id';
 }
