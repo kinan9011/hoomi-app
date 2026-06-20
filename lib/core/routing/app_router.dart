@@ -100,6 +100,9 @@ import '../../features/subscription_tracker/ui/subscription_tracker_create_scree
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
+import '../../features/utilities/ui/utilities_dashboard_screen.dart';
+import '../../features/utilities/ui/utilities_meter_form_screen.dart';
+import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
@@ -472,6 +475,37 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (c, s) => PrintingSpoolDetailScreen(
                         spoolId: s.pathParameters['id']!),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: AppRoutes.utilities,
+                redirect: (context, state) {
+                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
+                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                    return AppRoutes.subscriptions;
+                  }
+                  return null;
+                },
+                builder: (context, state) => const UtilitiesDashboardScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'meters/create',
+                    builder: (c, s) => const UtilitiesMeterFormScreen(),
+                  ),
+                  GoRoute(
+                    path: 'meters/:id',
+                    builder: (c, s) => UtilitiesMeterDetailScreen(
+                      meterId: s.pathParameters['id']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => UtilitiesMeterFormScreen(
+                          meterId: s.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -864,6 +898,10 @@ abstract final class AppRoutes {
   static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
   static String subscriptionTrackerDetail(String id) => '/subscription-tracker/$id';
   static String subscriptionTrackerEdit(String id) => '/subscription-tracker/$id/edit';
+  static const utilities = '/utilities';
+  static const utilitiesMeterCreate = '/utilities/meters/create';
+  static String utilitiesMeterDetail(String id) => '/utilities/meters/$id';
+  static String utilitiesMeterEdit(String id) => '/utilities/meters/$id/edit';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
@@ -961,6 +999,8 @@ const _protectedPaths = <String>{
   AppRoutes.recipesTags,
   AppRoutes.mealPlan,
   AppRoutes.threeDPrinting,
+  AppRoutes.utilities,
+  AppRoutes.utilitiesMeterCreate,
   AppRoutes.subscriptionTracker,
   AppRoutes.subscriptionTrackerAll,
   AppRoutes.subscriptionTrackerCreate,

@@ -162,6 +162,16 @@ const allModuleDestinations = <HoomiNavigationDestination>[
     requiresPremium: true,
   ),
   HoomiNavigationDestination(
+    id: 'utilities',
+    route: '/utilities',
+    icon: Icons.electrical_services_outlined,
+    section: HoomiDestinationSection.allModules,
+    labelBuilder: _utilitiesModuleLabel,
+    placeholderTitleBuilder: _modulePlaceholderTitle,
+    placeholderBodyBuilder: _modulePlaceholderBody,
+    requiresPremium: true,
+  ),
+  HoomiNavigationDestination(
     id: 'chores',
     route: '/chores',
     icon: Icons.checklist_outlined,
@@ -295,6 +305,7 @@ String _backupsModuleLabel(AppLocalizations l10n) => l10n.backupsModule;
 String _notificationsModuleLabel(AppLocalizations l10n) =>
     l10n.notificationsModule;
 String _collectionsModuleLabel(AppLocalizations l10n) => l10n.collectionsModule;
+String _utilitiesModuleLabel(AppLocalizations l10n) => l10n.utilities;
 String _maintenanceModuleLabel(AppLocalizations l10n) => l10n.maintenanceModule;
 String _templatesModuleLabel(AppLocalizations l10n) => l10n.templatesModule;
 String _calendarModuleLabel(AppLocalizations l10n) => l10n.calendarModule;
