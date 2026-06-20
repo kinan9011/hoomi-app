@@ -199,9 +199,9 @@ class _ExpensesCategoryFormScreenState
     } catch (_) {
       if (mounted) {
         setState(() => _submitting = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.expensesCategorySaveError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.expensesCategorySaveError)));
       }
     }
   }
@@ -214,17 +214,15 @@ class _ExpensesCategoryFormScreenState
 
     // Parent candidates: root categories excluding self (and self's children)
     final parentCandidates = listState.categories
-        .where(
-          (c) =>
-              c.parentId == null &&
-              c.id != widget.categoryId,
-        )
+        .where((c) => c.parentId == null && c.id != widget.categoryId)
         .toList();
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          _isEdit ? l10n.expensesEditCategoryTitle : l10n.expensesAddCategoryTitle,
+          _isEdit
+              ? l10n.expensesEditCategoryTitle
+              : l10n.expensesAddCategoryTitle,
         ),
       ),
       body: SafeArea(
@@ -328,10 +326,7 @@ class _ExpensesCategoryFormScreenState
 // ─── _ColorSwatchGrid ─────────────────────────────────────────────────────────
 
 class _ColorSwatchGrid extends StatelessWidget {
-  const _ColorSwatchGrid({
-    required this.selected,
-    required this.onSelected,
-  });
+  const _ColorSwatchGrid({required this.selected, required this.onSelected});
 
   final String selected;
   final void Function(String) onSelected;
@@ -388,10 +383,7 @@ class _ColorSwatchGrid extends StatelessWidget {
 // ─── _IconPickerGrid ──────────────────────────────────────────────────────────
 
 class _IconPickerGrid extends StatelessWidget {
-  const _IconPickerGrid({
-    required this.selected,
-    required this.onSelected,
-  });
+  const _IconPickerGrid({required this.selected, required this.onSelected});
 
   final String selected;
   final void Function(String) onSelected;

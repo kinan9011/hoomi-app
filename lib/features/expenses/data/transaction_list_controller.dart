@@ -43,19 +43,20 @@ class TransactionListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final transactionListControllerProvider = StateNotifierProvider.family<
-  TransactionListController,
-  TransactionListState,
-  String
->((ref, walletId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TransactionListController(
-    repository: ref.read(expensesRepositoryProvider),
-    walletId: walletId,
-    cancelToken: cancelToken,
-  )..load();
-});
+final transactionListControllerProvider =
+    StateNotifierProvider.family<
+      TransactionListController,
+      TransactionListState,
+      String
+    >((ref, walletId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TransactionListController(
+        repository: ref.read(expensesRepositoryProvider),
+        walletId: walletId,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

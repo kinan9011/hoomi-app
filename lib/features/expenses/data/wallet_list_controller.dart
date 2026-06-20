@@ -73,10 +73,7 @@ class WalletListController extends StateNotifier<WalletListState> {
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(
-      status: WalletListStatus.loading,
-      clearError: true,
-    );
+    state = state.copyWith(status: WalletListStatus.loading, clearError: true);
     try {
       final wallets = await _repository.fetchWallets(cancelToken: _cancelToken);
       if (!mounted) return;
@@ -101,9 +98,11 @@ class WalletListController extends StateNotifier<WalletListState> {
     try {
       await _repository.archiveWallet(id, cancelToken: _cancelToken);
       if (!mounted) return;
-      final updated = state.wallets.map((w) {
-        return w.id == id ? w.copyWith(isArchived: true) : w;
-      }).toList(growable: false);
+      final updated = state.wallets
+          .map((w) {
+            return w.id == id ? w.copyWith(isArchived: true) : w;
+          })
+          .toList(growable: false);
       state = state.copyWith(wallets: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -121,9 +120,11 @@ class WalletListController extends StateNotifier<WalletListState> {
     try {
       await _repository.unarchiveWallet(id, cancelToken: _cancelToken);
       if (!mounted) return;
-      final updated = state.wallets.map((w) {
-        return w.id == id ? w.copyWith(isArchived: false) : w;
-      }).toList(growable: false);
+      final updated = state.wallets
+          .map((w) {
+            return w.id == id ? w.copyWith(isArchived: false) : w;
+          })
+          .toList(growable: false);
       state = state.copyWith(wallets: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -141,8 +142,9 @@ class WalletListController extends StateNotifier<WalletListState> {
     try {
       await _repository.deleteWallet(id, cancelToken: _cancelToken);
       if (!mounted) return;
-      final updated =
-          state.wallets.where((w) => w.id != id).toList(growable: false);
+      final updated = state.wallets
+          .where((w) => w.id != id)
+          .toList(growable: false);
       state = state.copyWith(wallets: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;

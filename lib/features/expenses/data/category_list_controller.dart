@@ -97,8 +97,9 @@ class CategoryListController extends StateNotifier<CategoryListState> {
   Future<void> delete(String id) async {
     final removed = state.categories.where((c) => c.id == id).toList();
     final removedIndex = state.categories.indexWhere((c) => c.id == id);
-    final updated =
-        state.categories.where((c) => c.id != id).toList(growable: false);
+    final updated = state.categories
+        .where((c) => c.id != id)
+        .toList(growable: false);
     state = state.copyWith(categories: updated);
 
     try {

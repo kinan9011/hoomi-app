@@ -14,10 +14,7 @@ import '../models/expenses_models.dart';
 /// S4 — FX transfer form with dual amount fields, live rate display,
 /// and calculator access for both source and destination amounts.
 class ExpensesTransactionFxFormScreen extends ConsumerStatefulWidget {
-  const ExpensesTransactionFxFormScreen({
-    super.key,
-    this.walletId,
-  });
+  const ExpensesTransactionFxFormScreen({super.key, this.walletId});
 
   final String? walletId;
 
@@ -162,20 +159,22 @@ class _ExpensesTransactionFxFormScreenState
         date: _selectedDate,
       );
 
-      final controller =
-          ref.read(fxTransferFormControllerProvider(null).notifier);
+      final controller = ref.read(
+        fxTransferFormControllerProvider(null).notifier,
+      );
       await controller.save(request);
 
       ref.invalidate(
-          transactionListControllerProvider(_selectedSourceWalletId!));
-      ref.invalidate(
-          transactionListControllerProvider(_selectedDestWalletId!));
+        transactionListControllerProvider(_selectedSourceWalletId!),
+      );
+      ref.invalidate(transactionListControllerProvider(_selectedDestWalletId!));
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-              AppLocalizations.of(context)!.expensesTransactionFxSavedSuccess),
+            AppLocalizations.of(context)!.expensesTransactionFxSavedSuccess,
+          ),
         ),
       );
       context.pop(true);
@@ -185,7 +184,8 @@ class _ExpensesTransactionFxFormScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-              AppLocalizations.of(context)!.expensesTransactionFxSaveError),
+            AppLocalizations.of(context)!.expensesTransactionFxSaveError,
+          ),
         ),
       );
     }
@@ -197,7 +197,10 @@ class _ExpensesTransactionFxFormScreenState
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
     final d = DateTime(
-        _selectedDate!.year, _selectedDate!.month, _selectedDate!.day);
+      _selectedDate!.year,
+      _selectedDate!.month,
+      _selectedDate!.day,
+    );
     if (d == today) return l10n.expensesTransactionToday;
     if (d == yesterday) return l10n.expensesTransactionYesterday;
     return DateFormat.yMMMd().format(_selectedDate!);
@@ -219,12 +222,12 @@ class _ExpensesTransactionFxFormScreenState
         .firstOrNull;
     final srcCurrency = srcWallet?.currency ?? '?';
     final dstCurrency = dstWallet?.currency ?? '?';
-    final rateText = _fxRateController.text.isEmpty ? '?' : _fxRateController.text;
+    final rateText = _fxRateController.text.isEmpty
+        ? '?'
+        : _fxRateController.text;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesTransactionFxAddTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.expensesTransactionFxAddTitle)),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -252,20 +255,21 @@ class _ExpensesTransactionFxFormScreenState
                   onChanged: _submitting
                       ? null
                       : (v) => setState(() {
-                            _selectedSourceWalletId = v;
-                            // Reset dest if same wallet selected
-                            if (_selectedDestWalletId == v) {
-                              _selectedDestWalletId = null;
-                            }
-                          }),
+                          _selectedSourceWalletId = v;
+                          // Reset dest if same wallet selected
+                          if (_selectedDestWalletId == v) {
+                            _selectedDestWalletId = null;
+                          }
+                        }),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
 
                 // 2. Source amount + calculator
                 TextFormField(
                   controller: _sourceAmountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   enabled: !_submitting,
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionFxSourceAmount,
@@ -275,7 +279,9 @@ class _ExpensesTransactionFxFormScreenState
                       onPressed: _submitting
                           ? null
                           : () => _openCalculator(
-                              context, _sourceAmountController),
+                              context,
+                              _sourceAmountController,
+                            ),
                     ),
                   ),
                 ),
@@ -306,8 +312,9 @@ class _ExpensesTransactionFxFormScreenState
                 // 4. Dest amount + calculator
                 TextFormField(
                   controller: _destAmountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   enabled: !_submitting,
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionFxDestAmount,
@@ -317,7 +324,7 @@ class _ExpensesTransactionFxFormScreenState
                       onPressed: _submitting
                           ? null
                           : () =>
-                              _openCalculator(context, _destAmountController),
+                                _openCalculator(context, _destAmountController),
                     ),
                   ),
                 ),
@@ -326,8 +333,9 @@ class _ExpensesTransactionFxFormScreenState
                 // 5. FX rate field (auto-computed, user-overridable)
                 TextFormField(
                   controller: _fxRateController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   enabled: !_submitting,
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionFxRateLabel,
@@ -340,7 +348,10 @@ class _ExpensesTransactionFxFormScreenState
                 // 6. Live rate display
                 Text(
                   l10n.expensesTransactionFxRateDisplay(
-                      srcCurrency, rateText, dstCurrency),
+                    srcCurrency,
+                    rateText,
+                    dstCurrency,
+                  ),
                   style: TextStyle(
                     fontSize: 13,
                     color: colors.inkMuted,
@@ -413,10 +424,7 @@ class _ExpensesTransactionFxFormScreenState
 // ─── Calculator Modal ─────────────────────────────────────────────────────────
 
 class _CalculatorModal extends StatefulWidget {
-  const _CalculatorModal({
-    required this.initialValue,
-    required this.onConfirm,
-  });
+  const _CalculatorModal({required this.initialValue, required this.onConfirm});
 
   final double initialValue;
   final void Function(double) onConfirm;
@@ -511,11 +519,26 @@ class _CalculatorModalState extends State<_CalculatorModal> {
     final display = _expression.isEmpty ? '0' : _expression;
 
     const buttons = [
-      '7', '8', '9', '÷',
-      '4', '5', '6', '×',
-      '1', '2', '3', '−',
-      'C', '.', '0', '+',
-      '⌫', '=', '', '',
+      '7',
+      '8',
+      '9',
+      '÷',
+      '4',
+      '5',
+      '6',
+      '×',
+      '1',
+      '2',
+      '3',
+      '−',
+      'C',
+      '.',
+      '0',
+      '+',
+      '⌫',
+      '=',
+      '',
+      '',
     ];
 
     return SafeArea(
@@ -569,11 +592,12 @@ class _CalculatorModalState extends State<_CalculatorModal> {
                     backgroundColor: isOperator
                         ? colors.accent.withValues(alpha: 0.15)
                         : isAction
-                            ? colors.surfaceAlt
-                            : null,
+                        ? colors.surfaceAlt
+                        : null,
                     shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(HoomiSpacing.radiusXs),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusXs,
+                      ),
                     ),
                   ),
                   child: Text(

@@ -41,8 +41,9 @@ class _ExpensesWalletFormScreenState
   }
 
   Future<void> _prefill() async {
-    final asyncWallet =
-        ref.read(walletDetailControllerProvider(widget.walletId!));
+    final asyncWallet = ref.read(
+      walletDetailControllerProvider(widget.walletId!),
+    );
     asyncWallet.whenData((wallet) {
       if (!mounted) return;
       setState(() {
@@ -92,8 +93,9 @@ class _ExpensesWalletFormScreenState
     });
 
     try {
-      final controller =
-          ref.read(walletFormControllerProvider(widget.walletId).notifier);
+      final controller = ref.read(
+        walletFormControllerProvider(widget.walletId).notifier,
+      );
 
       if (_isEdit) {
         await controller.saveEdit(
@@ -120,9 +122,9 @@ class _ExpensesWalletFormScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.expensesWalletSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.expensesWalletSaveError)));
     }
   }
 

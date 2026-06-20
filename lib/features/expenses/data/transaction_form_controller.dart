@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (tx id).
 
-final transactionFormControllerProvider = StateNotifierProvider.family<
-  TransactionFormController,
-  AsyncValue<void>,
-  String?
->((ref, txId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TransactionFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    transactionId: txId,
-    cancelToken: cancelToken,
-  );
-});
+final transactionFormControllerProvider =
+    StateNotifierProvider.family<
+      TransactionFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, txId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TransactionFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        transactionId: txId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

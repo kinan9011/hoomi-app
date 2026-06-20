@@ -21,11 +21,8 @@ class WalletCreate with _$WalletCreate {
 
 @freezed
 class WalletUpdate with _$WalletUpdate {
-  const factory WalletUpdate({
-    String? name,
-    String? currency,
-    String? notes,
-  }) = _WalletUpdate;
+  const factory WalletUpdate({String? name, String? currency, String? notes}) =
+      _WalletUpdate;
 
   factory WalletUpdate.fromJson(Map<String, dynamic> json) =>
       _$WalletUpdateFromJson(json);

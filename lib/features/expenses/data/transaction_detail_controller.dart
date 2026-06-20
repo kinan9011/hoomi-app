@@ -7,19 +7,20 @@ import 'expenses_repository.dart';
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final transactionDetailControllerProvider = StateNotifierProvider.family<
-  TransactionDetailController,
-  AsyncValue<TransactionOut>,
-  String
->((ref, txId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return TransactionDetailController(
-    repository: ref.read(expensesRepositoryProvider),
-    txId: txId,
-    cancelToken: cancelToken,
-  )..load();
-});
+final transactionDetailControllerProvider =
+    StateNotifierProvider.family<
+      TransactionDetailController,
+      AsyncValue<TransactionOut>,
+      String
+    >((ref, txId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return TransactionDetailController(
+        repository: ref.read(expensesRepositoryProvider),
+        txId: txId,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

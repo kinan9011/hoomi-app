@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (wallet id).
 
-final walletFormControllerProvider = StateNotifierProvider.family<
-  WalletFormController,
-  AsyncValue<void>,
-  String?
->((ref, walletId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return WalletFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    walletId: walletId,
-    cancelToken: cancelToken,
-  );
-});
+final walletFormControllerProvider =
+    StateNotifierProvider.family<
+      WalletFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, walletId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return WalletFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        walletId: walletId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

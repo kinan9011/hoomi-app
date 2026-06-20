@@ -74,7 +74,8 @@ class ExpensesCategoryListScreen extends ConsumerWidget {
       case CategoryListStatus.error:
         body = ErrorView(
           message: l10n.expensesCategoriesLoadError,
-          onRetry: () => ref.read(categoryListControllerProvider.notifier).load(),
+          onRetry: () =>
+              ref.read(categoryListControllerProvider.notifier).load(),
         );
       case CategoryListStatus.loaded:
         if (state.categories.isEmpty) {
@@ -157,17 +158,13 @@ class _CategoryList extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
     // Pre-flatten: roots alphabetically, then each root's children alphabetically
-    final roots = categories
-        .where((c) => c.parentId == null)
-        .toList()
+    final roots = categories.where((c) => c.parentId == null).toList()
       ..sort((a, b) => a.name.compareTo(b.name));
 
     final items = <({CategoryOut category, bool isChild})>[];
     for (final root in roots) {
       items.add((category: root, isChild: false));
-      final children = categories
-          .where((c) => c.parentId == root.id)
-          .toList()
+      final children = categories.where((c) => c.parentId == root.id).toList()
         ..sort((a, b) => a.name.compareTo(b.name));
       for (final child in children) {
         items.add((category: child, isChild: true));
@@ -179,13 +176,10 @@ class _CategoryList extends StatelessWidget {
         top: HoomiSpacing.sm,
         bottom: HoomiSpacing.xl2,
       ),
-      separatorBuilder: (context, index) =>
-          Divider(color: colors.hairlineSoft),
+      separatorBuilder: (context, index) => Divider(color: colors.hairlineSoft),
       itemCount: items.length,
-      itemBuilder: (_, i) => _CategoryRow(
-        category: items[i].category,
-        isChild: items[i].isChild,
-      ),
+      itemBuilder: (_, i) =>
+          _CategoryRow(category: items[i].category, isChild: items[i].isChild),
     );
   }
 }
@@ -193,10 +187,7 @@ class _CategoryList extends StatelessWidget {
 // ─── _CategoryRow ─────────────────────────────────────────────────────────────
 
 class _CategoryRow extends ConsumerWidget {
-  const _CategoryRow({
-    required this.category,
-    required this.isChild,
-  });
+  const _CategoryRow({required this.category, required this.isChild});
 
   final CategoryOut category;
   final bool isChild;
@@ -205,23 +196,21 @@ class _CategoryRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final allCategories =
-        ref.watch(categoryListControllerProvider).categories;
+    final allCategories = ref.watch(categoryListControllerProvider).categories;
 
-    final childCount =
-        allCategories.where((c) => c.parentId == category.id).length;
+    final childCount = allCategories
+        .where((c) => c.parentId == category.id)
+        .length;
     final hasChildren = childCount > 0;
 
     return Semantics(
-      label:
-          '${category.name}${isChild ? ', subcategory' : ''}',
+      label: '${category.name}${isChild ? ', subcategory' : ''}',
       button: true,
       child: Dismissible(
         key: ValueKey(category.id),
         direction: DismissDirection.endToStart,
         background: const _SwipeDeleteBackground(),
-        confirmDismiss: (_) =>
-            _showDeleteSheet(context, ref, category, l10n),
+        confirmDismiss: (_) => _showDeleteSheet(context, ref, category, l10n),
         onDismissed: (_) async {
           try {
             await ref
@@ -230,9 +219,7 @@ class _CategoryRow extends ConsumerWidget {
           } catch (_) {
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(l10n.expensesDeleteCategoryError),
-                ),
+                SnackBar(content: Text(l10n.expensesDeleteCategoryError)),
               );
             }
           }
@@ -368,9 +355,7 @@ Future<bool?> _showDeleteSheet(
             child: SizedBox(
               width: double.infinity,
               child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.danger,
-                ),
+                style: FilledButton.styleFrom(backgroundColor: colors.danger),
                 onPressed: () => Navigator.pop(context, true),
                 child: Text(l10n.expensesDeleteCategoryConfirm),
               ),

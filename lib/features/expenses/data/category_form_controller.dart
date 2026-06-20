@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (category id).
 
-final categoryFormControllerProvider = StateNotifierProvider.family<
-  CategoryFormController,
-  AsyncValue<void>,
-  String?
->((ref, categoryId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return CategoryFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    categoryId: categoryId,
-    cancelToken: cancelToken,
-  );
-});
+final categoryFormControllerProvider =
+    StateNotifierProvider.family<
+      CategoryFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, categoryId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return CategoryFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        categoryId: categoryId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

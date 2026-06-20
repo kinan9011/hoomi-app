@@ -23,15 +23,12 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
     final state = ref.watch(transactionListControllerProvider(walletId));
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesTransactionTitle),
-      ),
-      body: SafeArea(
-        child: _buildBody(context, ref, state, l10n, colors),
-      ),
+      appBar: AppBar(title: Text(l10n.expensesTransactionTitle)),
+      body: SafeArea(child: _buildBody(context, ref, state, l10n, colors)),
       floatingActionButton: FloatingActionButton(
-        onPressed: () =>
-            context.push('${AppRoutes.expensesTransactionCreate}?walletId=$walletId'),
+        onPressed: () => context.push(
+          '${AppRoutes.expensesTransactionCreate}?walletId=$walletId',
+        ),
         child: const Icon(Icons.add),
       ),
     );
@@ -65,8 +62,11 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextButton(
-                  onPressed: () =>
-                      ref.read(transactionListControllerProvider(walletId).notifier).load(),
+                  onPressed: () => ref
+                      .read(
+                        transactionListControllerProvider(walletId).notifier,
+                      )
+                      .load(),
                   child: const Text('Retry'),
                 ),
               ],
@@ -82,7 +82,11 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.receipt_long_outlined, size: 64, color: colors.inkSoft),
+                  Icon(
+                    Icons.receipt_long_outlined,
+                    size: 64,
+                    color: colors.inkSoft,
+                  ),
                   const SizedBox(height: HoomiSpacing.md),
                   Text(
                     l10n.expensesTransactionListEmpty,
@@ -107,15 +111,14 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
 
         return ListView.separated(
           itemCount: state.transactions.length,
-          separatorBuilder: (context, index) => Divider(
-            color: colors.hairlineSoft,
-            height: 1,
-          ),
+          separatorBuilder: (context, index) =>
+              Divider(color: colors.hairlineSoft, height: 1),
           itemBuilder: (context, index) {
             final tx = state.transactions[index];
             return _TransactionTile(
               transaction: tx,
-              onTap: () => context.push(AppRoutes.expensesTransactionDetail(tx.id)),
+              onTap: () =>
+                  context.push(AppRoutes.expensesTransactionDetail(tx.id)),
             );
           },
         );
@@ -126,10 +129,7 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
 // ─── Transaction Tile ─────────────────────────────────────────────────────────
 
 class _TransactionTile extends StatelessWidget {
-  const _TransactionTile({
-    required this.transaction,
-    required this.onTap,
-  });
+  const _TransactionTile({required this.transaction, required this.onTap});
 
   final TransactionOut transaction;
   final VoidCallback onTap;
@@ -181,18 +181,15 @@ class _TransactionTile extends StatelessWidget {
           transaction.type == TransactionType.income
               ? Icons.arrow_downward
               : transaction.type == TransactionType.expense
-                  ? Icons.arrow_upward
-                  : Icons.swap_horiz,
+              ? Icons.arrow_upward
+              : Icons.swap_horiz,
           color: iconColor,
           size: 20,
         ),
       ),
       title: Text(
         title,
-        style: TextStyle(
-          fontWeight: FontWeight.w500,
-          color: colors.ink,
-        ),
+        style: TextStyle(fontWeight: FontWeight.w500, color: colors.ink),
       ),
       subtitle: Text(
         _formatDate(transaction.date, l10n),
@@ -200,10 +197,7 @@ class _TransactionTile extends StatelessWidget {
       ),
       trailing: Text(
         '$amountPrefix$amountStr',
-        style: TextStyle(
-          fontWeight: FontWeight.w600,
-          color: amountColor,
-        ),
+        style: TextStyle(fontWeight: FontWeight.w600, color: amountColor),
       ),
       onTap: onTap,
     );

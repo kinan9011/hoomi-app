@@ -57,8 +57,9 @@ class _ExpensesTransactionFormScreenState
   }
 
   void _prefill() {
-    final asyncTx =
-        ref.read(transactionDetailControllerProvider(widget.transactionId!));
+    final asyncTx = ref.read(
+      transactionDetailControllerProvider(widget.transactionId!),
+    );
     asyncTx.whenData((tx) {
       if (!mounted) return;
       setState(() {
@@ -124,7 +125,10 @@ class _ExpensesTransactionFormScreenState
   }
 
   Future<void> _pickImage(ImageSource source) async {
-    final xFile = await ImagePicker().pickImage(source: source, imageQuality: 85);
+    final xFile = await ImagePicker().pickImage(
+      source: source,
+      imageQuality: 85,
+    );
     if (xFile != null && mounted) {
       setState(() {
         _pickedXFile = xFile;
@@ -152,8 +156,9 @@ class _ExpensesTransactionFormScreenState
     setState(() => _submitting = true);
 
     try {
-      final controller =
-          ref.read(transactionFormControllerProvider(widget.transactionId).notifier);
+      final controller = ref.read(
+        transactionFormControllerProvider(widget.transactionId).notifier,
+      );
 
       final amount = double.parse(_amountController.text.trim());
       final payee = _payeeController.text.trim();
@@ -202,7 +207,9 @@ class _ExpensesTransactionFormScreenState
       setState(() => _submitting = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.expensesTransactionSaveError),
+          content: Text(
+            AppLocalizations.of(context)!.expensesTransactionSaveError,
+          ),
         ),
       );
     }
@@ -214,7 +221,10 @@ class _ExpensesTransactionFormScreenState
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = today.subtract(const Duration(days: 1));
     final d = DateTime(
-        _selectedDate!.year, _selectedDate!.month, _selectedDate!.day);
+      _selectedDate!.year,
+      _selectedDate!.month,
+      _selectedDate!.day,
+    );
     if (d == today) return l10n.expensesTransactionToday;
     if (d == yesterday) return l10n.expensesTransactionYesterday;
     return DateFormat.yMMMd().format(_selectedDate!);
@@ -273,15 +283,18 @@ class _ExpensesTransactionFormScreenState
                 // 2. Amount field + calculator
                 TextFormField(
                   controller: _amountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   enabled: !_submitting,
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionAmountLabel,
                     errorText: _amountError,
                     suffixIcon: IconButton(
                       icon: const Icon(Icons.calculate_outlined),
-                      onPressed: _submitting ? null : () => _openCalculator(context),
+                      onPressed: _submitting
+                          ? null
+                          : () => _openCalculator(context),
                     ),
                   ),
                 ),
@@ -292,8 +305,10 @@ class _ExpensesTransactionFormScreenState
                 TextFormField(
                   initialValue: _selectedWalletId ?? '',
                   enabled: !_submitting,
-                  onChanged: (v) =>
-                      setState(() => _selectedWalletId = v.trim().isEmpty ? null : v.trim()),
+                  onChanged: (v) => setState(
+                    () =>
+                        _selectedWalletId = v.trim().isEmpty ? null : v.trim(),
+                  ),
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionWalletLabel,
                     errorText: _walletError,
@@ -305,8 +320,11 @@ class _ExpensesTransactionFormScreenState
                 TextFormField(
                   initialValue: _selectedCategoryId ?? '',
                   enabled: !_submitting,
-                  onChanged: (v) =>
-                      setState(() => _selectedCategoryId = v.trim().isEmpty ? null : v.trim()),
+                  onChanged: (v) => setState(
+                    () => _selectedCategoryId = v.trim().isEmpty
+                        ? null
+                        : v.trim(),
+                  ),
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionCategoryLabel,
                     hintText: l10n.expensesTransactionCategoryOptional,
@@ -366,10 +384,7 @@ class _ExpensesTransactionFormScreenState
                 // 8. Attachment section
                 Text(
                   l10n.expensesTransactionAttachmentLabel,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: colors.inkMuted,
-                  ),
+                  style: TextStyle(fontSize: 14, color: colors.inkMuted),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 if (_pickedFileName != null)
@@ -391,8 +406,13 @@ class _ExpensesTransactionFormScreenState
                         onPressed: _submitting
                             ? null
                             : () => _pickImage(ImageSource.gallery),
-                        icon: const Icon(Icons.photo_library_outlined, size: 18),
-                        label: Text(l10n.expensesTransactionAttachmentPickImage),
+                        icon: const Icon(
+                          Icons.photo_library_outlined,
+                          size: 18,
+                        ),
+                        label: Text(
+                          l10n.expensesTransactionAttachmentPickImage,
+                        ),
                       ),
                     ),
                     const SizedBox(width: HoomiSpacing.sm),
@@ -402,7 +422,9 @@ class _ExpensesTransactionFormScreenState
                             ? null
                             : () => _pickImage(ImageSource.camera),
                         icon: const Icon(Icons.camera_alt_outlined, size: 18),
-                        label: Text(l10n.expensesTransactionAttachmentPickCamera),
+                        label: Text(
+                          l10n.expensesTransactionAttachmentPickCamera,
+                        ),
                       ),
                     ),
                     const SizedBox(width: HoomiSpacing.sm),
@@ -448,10 +470,7 @@ class _ExpensesTransactionFormScreenState
 // ─── Calculator Modal ─────────────────────────────────────────────────────────
 
 class _CalculatorModal extends StatefulWidget {
-  const _CalculatorModal({
-    required this.initialValue,
-    required this.onConfirm,
-  });
+  const _CalculatorModal({required this.initialValue, required this.onConfirm});
 
   final double initialValue;
   final void Function(double) onConfirm;
@@ -549,11 +568,26 @@ class _CalculatorModalState extends State<_CalculatorModal> {
     final display = _expression.isEmpty ? '0' : _expression;
 
     const buttons = [
-      '7', '8', '9', '÷',
-      '4', '5', '6', '×',
-      '1', '2', '3', '−',
-      'C', '.', '0', '+',
-      '⌫', '=', '', '',
+      '7',
+      '8',
+      '9',
+      '÷',
+      '4',
+      '5',
+      '6',
+      '×',
+      '1',
+      '2',
+      '3',
+      '−',
+      'C',
+      '.',
+      '0',
+      '+',
+      '⌫',
+      '=',
+      '',
+      '',
     ];
 
     return SafeArea(
@@ -607,10 +641,12 @@ class _CalculatorModalState extends State<_CalculatorModal> {
                     backgroundColor: isOperator
                         ? colors.accent.withValues(alpha: 0.15)
                         : isAction
-                            ? colors.surfaceAlt
-                            : null,
+                        ? colors.surfaceAlt
+                        : null,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                      borderRadius: BorderRadius.circular(
+                        HoomiSpacing.radiusXs,
+                      ),
                     ),
                   ),
                   child: Text(

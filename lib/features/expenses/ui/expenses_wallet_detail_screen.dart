@@ -49,8 +49,7 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
               IconButton(
                 icon: Icon(Icons.archive_outlined, color: colors.warning),
                 tooltip: l10n.expensesArchiveWalletTooltip,
-                onPressed: () =>
-                    _showArchiveSheet(context, ref, l10n, colors),
+                onPressed: () => _showArchiveSheet(context, ref, l10n, colors),
               ),
             IconButton(
               icon: Icon(Icons.delete_outline, color: colors.danger),
@@ -66,8 +65,9 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
           loading: () => const LoadingView(),
           error: (e, _) => ErrorView(
             message: l10n.expensesWalletLoadError,
-            onRetry: () =>
-                ref.read(walletDetailControllerProvider(walletId).notifier).load(),
+            onRetry: () => ref
+                .read(walletDetailControllerProvider(walletId).notifier)
+                .load(),
           ),
           data: (wallet) => _WalletDetailBody(wallet: wallet),
         ),
@@ -129,7 +129,9 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                     if (!context.mounted) return;
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.expensesWalletArchivedSuccess)),
+                      SnackBar(
+                        content: Text(l10n.expensesWalletArchivedSuccess),
+                      ),
                     );
                   } catch (_) {
                     if (!context.mounted) return;
@@ -197,7 +199,8 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          content: Text(l10n.expensesWalletUnarchivedSuccess)),
+                        content: Text(l10n.expensesWalletUnarchivedSuccess),
+                      ),
                     );
                   } catch (_) {
                     if (!context.mounted) return;
@@ -276,7 +279,8 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          content: Text(l10n.expensesWalletDeletedSuccess)),
+                        content: Text(l10n.expensesWalletDeletedSuccess),
+                      ),
                     );
                   } catch (_) {
                     if (!context.mounted) return;

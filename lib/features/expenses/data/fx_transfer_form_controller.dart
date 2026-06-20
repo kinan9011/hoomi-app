@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode (Phase 82); edit path reserved.
 
-final fxTransferFormControllerProvider = StateNotifierProvider.family<
-  FxTransferFormController,
-  AsyncValue<void>,
-  String?
->((ref, txId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return FxTransferFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    transactionId: txId,
-    cancelToken: cancelToken,
-  );
-});
+final fxTransferFormControllerProvider =
+    StateNotifierProvider.family<
+      FxTransferFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, txId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return FxTransferFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        transactionId: txId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

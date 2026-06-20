@@ -7,19 +7,20 @@ import 'expenses_repository.dart';
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final walletDetailControllerProvider = StateNotifierProvider.family<
-  WalletDetailController,
-  AsyncValue<WalletOut>,
-  String
->((ref, walletId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return WalletDetailController(
-    repository: ref.read(expensesRepositoryProvider),
-    walletId: walletId,
-    cancelToken: cancelToken,
-  )..load();
-});
+final walletDetailControllerProvider =
+    StateNotifierProvider.family<
+      WalletDetailController,
+      AsyncValue<WalletOut>,
+      String
+    >((ref, walletId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return WalletDetailController(
+        repository: ref.read(expensesRepositoryProvider),
+        walletId: walletId,
+        cancelToken: cancelToken,
+      )..load();
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

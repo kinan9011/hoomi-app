@@ -43,10 +43,7 @@ class ExpensesWalletListScreen extends ConsumerWidget {
           child: const Icon(Icons.add),
         ),
         body: const TabBarView(
-          children: [
-            _ActiveWalletList(),
-            _ArchivedWalletList(),
-          ],
+          children: [_ActiveWalletList(), _ArchivedWalletList()],
         ),
       ),
     );
@@ -84,8 +81,7 @@ class _ActiveWalletList extends ConsumerWidget {
             bottom: HoomiSpacing.xl2,
           ),
           itemCount: wallets.length,
-          separatorBuilder: (ctx, idx) =>
-              Divider(color: colors.hairlineSoft),
+          separatorBuilder: (ctx, idx) => Divider(color: colors.hairlineSoft),
           itemBuilder: (ctx, i) => _WalletCard(wallet: wallets[i]),
         );
     }
@@ -123,8 +119,7 @@ class _ArchivedWalletList extends ConsumerWidget {
             bottom: HoomiSpacing.xl2,
           ),
           itemCount: wallets.length,
-          separatorBuilder: (ctx, idx) =>
-              Divider(color: colors.hairlineSoft),
+          separatorBuilder: (ctx, idx) => Divider(color: colors.hairlineSoft),
           itemBuilder: (ctx, i) => _WalletCard(wallet: wallets[i]),
         );
     }
@@ -301,8 +296,7 @@ class _WalletEmptyState extends StatelessWidget {
             if (showCta) ...[
               const SizedBox(height: HoomiSpacing.xl),
               FilledButton(
-                onPressed: () =>
-                    context.push(AppRoutes.expensesWalletCreate),
+                onPressed: () => context.push(AppRoutes.expensesWalletCreate),
                 child: Text(l10n.expensesAddWalletCta),
               ),
             ],

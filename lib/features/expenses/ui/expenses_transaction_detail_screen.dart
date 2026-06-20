@@ -14,14 +14,19 @@ import '../models/expenses_models.dart';
 
 /// S2 — Transaction detail screen with attachment support.
 class ExpensesTransactionDetailScreen extends ConsumerWidget {
-  const ExpensesTransactionDetailScreen({super.key, required this.transactionId});
+  const ExpensesTransactionDetailScreen({
+    super.key,
+    required this.transactionId,
+  });
 
   final String transactionId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final asyncTx = ref.watch(transactionDetailControllerProvider(transactionId));
+    final asyncTx = ref.watch(
+      transactionDetailControllerProvider(transactionId),
+    );
 
     return asyncTx.when(
       loading: () => Scaffold(
@@ -40,7 +45,11 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.md),
               TextButton(
                 onPressed: () => ref
-                    .read(transactionDetailControllerProvider(transactionId).notifier)
+                    .read(
+                      transactionDetailControllerProvider(
+                        transactionId,
+                      ).notifier,
+                    )
                     .reload(),
                 child: const Text('Retry'),
               ),
@@ -54,11 +63,15 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
           actions: [
             IconButton(
               icon: const Icon(Icons.edit_outlined),
-              onPressed: () => context.push(AppRoutes.expensesTransactionEdit(transactionId)),
+              onPressed: () => context.push(
+                AppRoutes.expensesTransactionEdit(transactionId),
+              ),
             ),
             IconButton(
-              icon: Icon(Icons.delete_outline,
-                  color: Theme.of(context).extension<HoomiColors>()!.danger),
+              icon: Icon(
+                Icons.delete_outline,
+                color: Theme.of(context).extension<HoomiColors>()!.danger,
+              ),
               onPressed: () => _showDeleteDialog(context, ref, l10n, tx),
             ),
           ],
@@ -90,7 +103,9 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).extension<HoomiColors>()!.danger,
+              backgroundColor: Theme.of(
+                context,
+              ).extension<HoomiColors>()!.danger,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(l10n.expensesTransactionDeleteConfirm),
