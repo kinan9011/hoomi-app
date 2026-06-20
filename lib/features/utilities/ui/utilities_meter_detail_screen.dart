@@ -99,6 +99,85 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
                   value: Text(meter.notes),
                 ),
               ],
+              Divider(color: colors.hairlineSoft),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.xs,
+                  horizontal: 0,
+                ),
+                leading: Icon(
+                  Icons.description_outlined,
+                  color: colors.inkSoft,
+                  size: 22,
+                ),
+                title: Text(
+                  l10n.utilitiesContractsRowLabel,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+                onTap: () =>
+                    context.push(AppRoutes.utilitiesContracts(meterId)),
+              ),
+              Divider(color: colors.hairlineSoft),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.xs,
+                  horizontal: 0,
+                ),
+                leading: Icon(
+                  Icons.history_outlined,
+                  color: colors.inkSoft,
+                  size: 22,
+                ),
+                title: Text(
+                  l10n.utilitiesReadingsRowLabel,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+                onTap: () => context.push(AppRoutes.utilitiesReadings(meterId)),
+              ),
+              Divider(color: colors.hairlineSoft),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.xs,
+                  horizontal: 0,
+                ),
+                leading: Icon(
+                  Icons.devices_outlined,
+                  color: colors.inkSoft,
+                  size: 22,
+                ),
+                title: Text(
+                  l10n.utilitiesDevicesRowLabel,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+                onTap: () => context.push(AppRoutes.utilitiesDevices(meterId)),
+              ),
             ],
           ),
         ),

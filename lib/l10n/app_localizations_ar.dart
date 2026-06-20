@@ -5504,4 +5504,285 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scannerManualEntrySubmit => 'بحث';
+
+  @override
+  String get utilities => 'المرافق';
+
+  @override
+  String get utilitiesTitle => 'المرافق';
+
+  @override
+  String get utilitiesLoadingMeters => 'جارٍ تحميل العدادات…';
+
+  @override
+  String get utilitiesErrorState =>
+      'تعذّر تحميل العدادات. تحقق من اتصالك وحاول مجددًا.';
+
+  @override
+  String get utilitiesEmptyHeading => 'لا عدادات بعد';
+
+  @override
+  String get utilitiesEmptyBody => 'أضف أول عداد لبدء تتبع المرافق.';
+
+  @override
+  String get utilitiesEmptyCta => 'إضافة عداد';
+
+  @override
+  String get utilitiesAddMeterTooltip => 'إضافة عداد';
+
+  @override
+  String get utilitiesRefreshError =>
+      'تعذّر التحديث. يتم عرض البيانات الأخيرة.';
+
+  @override
+  String get utilitiesSectionElectricity => 'كهرباء';
+
+  @override
+  String get utilitiesSectionGas => 'غاز';
+
+  @override
+  String get utilitiesSectionWater => 'ماء';
+
+  @override
+  String get utilitiesSectionHeating => 'تدفئة';
+
+  @override
+  String get utilitiesSectionOther => 'أخرى';
+
+  @override
+  String get utilitiesAddMeterTitle => 'إضافة عداد';
+
+  @override
+  String get utilitiesEditMeterTitle => 'تعديل العداد';
+
+  @override
+  String get utilitiesMeterNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesMeterNameHint => 'مثال: عداد الكهرباء الرئيسي';
+
+  @override
+  String get utilitiesMeterNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get utilitiesMeterUnitLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³';
+
+  @override
+  String get utilitiesMeterUnitRequired => 'الوحدة مطلوبة';
+
+  @override
+  String get utilitiesMeterTypeLabel => 'النوع';
+
+  @override
+  String get utilitiesMeterTypeRequired => 'اختر نوع العداد';
+
+  @override
+  String get utilitiesMeterIconLabel => 'الأيقونة';
+
+  @override
+  String get utilitiesMeterNotesLabel => 'ملاحظات';
+
+  @override
+  String get utilitiesMeterNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get utilitiesSaveMeter => 'حفظ العداد';
+
+  @override
+  String get utilitiesSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesMeterSavedSuccess => 'تم حفظ العداد';
+
+  @override
+  String get utilitiesMeterUpdatedSuccess => 'تم حفظ التغييرات';
+
+  @override
+  String get utilitiesMeterSaveError => 'تعذّر حفظ العداد. حاول مجددًا.';
+
+  @override
+  String get utilitiesTypeElectricity => 'كهرباء';
+
+  @override
+  String get utilitiesTypeGas => 'غاز';
+
+  @override
+  String get utilitiesTypeWater => 'ماء';
+
+  @override
+  String get utilitiesTypeHeating => 'تدفئة';
+
+  @override
+  String get utilitiesTypeOther => 'أخرى';
+
+  @override
+  String utilitiesDeleteMeterTitle(String meterName) {
+    return 'حذف $meterName؟';
+  }
+
+  @override
+  String get utilitiesDeleteMeterBody => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get utilitiesDeleteMeterConfirm => 'حذف العداد';
+
+  @override
+  String get utilitiesDeleteMeterCancel => 'الإبقاء على العداد';
+
+  @override
+  String get utilitiesDeleteMeterSuccess => 'تم حذف العداد';
+
+  @override
+  String get utilitiesDeleteMeterError => 'تعذّر حذف العداد. حاول مجددًا.';
+
+  @override
+  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
+
+  @override
+  String get utilitiesMeterTypeDetailLabel => 'النوع';
+
+  @override
+  String get utilitiesMeterIconDetailLabel => 'الأيقونة';
+
+  @override
+  String get utilitiesEditMeterTooltip => 'تعديل العداد';
+
+  @override
+  String get utilitiesDeleteMeterTooltip => 'حذف العداد';
+
+  @override
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  ) {
+    return '$meterName، $meterType، $meterUnit';
+  }
+
+  @override
+  String utilitiesTypeIconSemantics(String meterType) {
+    return 'عداد $meterType';
+  }
+
+  @override
+  String get utilitiesContractsTitle => 'العقود';
+
+  @override
+  String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
+
+  @override
+  String get utilitiesContractsEmptyBody =>
+      'أضف عقداً لتتبع دورات الفوترة والبدلات لهذا العداد.';
+
+  @override
+  String get utilitiesAddContractCta => 'إضافة عقد';
+
+  @override
+  String get utilitiesAddContractTitle => 'إضافة عقد';
+
+  @override
+  String get utilitiesEditContractTitle => 'تعديل العقد';
+
+  @override
+  String get utilitiesContractAllowanceAmount => 'مقدار البدل';
+
+  @override
+  String get utilitiesContractAllowanceUnit => 'وحدة البدل';
+
+  @override
+  String get utilitiesContractAllowanceHint => 'مثال: كيلوواط ساعة، م³';
+
+  @override
+  String get utilitiesContractAllowanceAmountRequired => 'مقدار البدل مطلوب';
+
+  @override
+  String get utilitiesContractStandingCharge => 'الرسوم الثابتة';
+
+  @override
+  String get utilitiesContractStandingChargeInvalid => 'أدخل مبلغاً صحيحاً';
+
+  @override
+  String get utilitiesContractPrepayment => 'مبلغ الدفع المسبق';
+
+  @override
+  String get utilitiesContractBillingCycle => 'دورة الفوترة';
+
+  @override
+  String get utilitiesContractBillingCycleRequired => 'دورة الفوترة مطلوبة';
+
+  @override
+  String get utilitiesContractBillingMonthly => 'شهري';
+
+  @override
+  String get utilitiesContractBillingQuarterly => 'ربع سنوي';
+
+  @override
+  String get utilitiesContractBillingAnnual => 'سنوي';
+
+  @override
+  String get utilitiesContractBillingCustom => 'مخصص';
+
+  @override
+  String get utilitiesContractStartDate => 'تاريخ البدء';
+
+  @override
+  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
+
+  @override
+  String get utilitiesContractEndDateInvalid =>
+      'تاريخ الانتهاء يجب أن يكون بعد تاريخ البدء';
+
+  @override
+  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة (JSON)';
+
+  @override
+  String get utilitiesContractSave => 'حفظ العقد';
+
+  @override
+  String get utilitiesContractSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesContractSavedSuccess => 'تم حفظ العقد';
+
+  @override
+  String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
+
+  @override
+  String get utilitiesContractSaveError => 'تعذر حفظ العقد. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteContractTitle => 'حذف العقد؟';
+
+  @override
+  String get utilitiesDeleteContractBody => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get utilitiesDeleteContractConfirm => 'حذف العقد';
+
+  @override
+  String get utilitiesDeleteContractCancel => 'الاحتفاظ بالعقد';
+
+  @override
+  String get utilitiesDeleteContractSuccess => 'تم حذف العقد';
+
+  @override
+  String get utilitiesDeleteContractError => 'تعذر حذف العقد. حاول مجدداً.';
+
+  @override
+  String get utilitiesContractLoadError => 'تعذر تحميل العقود. حاول مجدداً.';
+
+  @override
+  String get utilitiesContractsRowLabel => 'العقود';
+
+  @override
+  String get utilitiesReadingsRowLabel => 'سجل القراءات';
+
+  @override
+  String get utilitiesDevicesRowLabel => 'الأجهزة';
 }

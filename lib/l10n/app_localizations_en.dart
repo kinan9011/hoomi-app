@@ -5513,4 +5513,290 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scannerManualEntrySubmit => 'Search';
+
+  @override
+  String get utilities => 'Utilities';
+
+  @override
+  String get utilitiesTitle => 'Utilities';
+
+  @override
+  String get utilitiesLoadingMeters => 'Loading your meters…';
+
+  @override
+  String get utilitiesErrorState =>
+      'Could not load meters. Check your connection and try again.';
+
+  @override
+  String get utilitiesEmptyHeading => 'No meters yet';
+
+  @override
+  String get utilitiesEmptyBody =>
+      'Add your first meter to start tracking utilities.';
+
+  @override
+  String get utilitiesEmptyCta => 'Add Meter';
+
+  @override
+  String get utilitiesAddMeterTooltip => 'Add meter';
+
+  @override
+  String get utilitiesRefreshError => 'Could not refresh. Showing last data.';
+
+  @override
+  String get utilitiesSectionElectricity => 'Electricity';
+
+  @override
+  String get utilitiesSectionGas => 'Gas';
+
+  @override
+  String get utilitiesSectionWater => 'Water';
+
+  @override
+  String get utilitiesSectionHeating => 'Heating';
+
+  @override
+  String get utilitiesSectionOther => 'Other';
+
+  @override
+  String get utilitiesAddMeterTitle => 'Add Meter';
+
+  @override
+  String get utilitiesEditMeterTitle => 'Edit Meter';
+
+  @override
+  String get utilitiesMeterNameLabel => 'Name';
+
+  @override
+  String get utilitiesMeterNameHint => 'e.g. Main Electricity';
+
+  @override
+  String get utilitiesMeterNameRequired => 'Name is required';
+
+  @override
+  String get utilitiesMeterUnitLabel => 'Unit';
+
+  @override
+  String get utilitiesMeterUnitHint => 'e.g. kWh, m³';
+
+  @override
+  String get utilitiesMeterUnitRequired => 'Unit is required';
+
+  @override
+  String get utilitiesMeterTypeLabel => 'Type';
+
+  @override
+  String get utilitiesMeterTypeRequired => 'Select a meter type';
+
+  @override
+  String get utilitiesMeterIconLabel => 'Icon';
+
+  @override
+  String get utilitiesMeterNotesLabel => 'Notes';
+
+  @override
+  String get utilitiesMeterNotesHint => 'Optional notes';
+
+  @override
+  String get utilitiesSaveMeter => 'Save Meter';
+
+  @override
+  String get utilitiesSaveChanges => 'Save Changes';
+
+  @override
+  String get utilitiesMeterSavedSuccess => 'Meter saved';
+
+  @override
+  String get utilitiesMeterUpdatedSuccess => 'Changes saved';
+
+  @override
+  String get utilitiesMeterSaveError => 'Could not save meter. Try again.';
+
+  @override
+  String get utilitiesTypeElectricity => 'Electricity';
+
+  @override
+  String get utilitiesTypeGas => 'Gas';
+
+  @override
+  String get utilitiesTypeWater => 'Water';
+
+  @override
+  String get utilitiesTypeHeating => 'Heating';
+
+  @override
+  String get utilitiesTypeOther => 'Other';
+
+  @override
+  String utilitiesDeleteMeterTitle(String meterName) {
+    return 'Delete $meterName?';
+  }
+
+  @override
+  String get utilitiesDeleteMeterBody => 'This cannot be undone.';
+
+  @override
+  String get utilitiesDeleteMeterConfirm => 'Delete Meter';
+
+  @override
+  String get utilitiesDeleteMeterCancel => 'Keep Meter';
+
+  @override
+  String get utilitiesDeleteMeterSuccess => 'Meter deleted';
+
+  @override
+  String get utilitiesDeleteMeterError => 'Could not delete meter. Try again.';
+
+  @override
+  String get utilitiesMeterUnitDetailLabel => 'Unit';
+
+  @override
+  String get utilitiesMeterNotesDetailLabel => 'Notes';
+
+  @override
+  String get utilitiesMeterTypeDetailLabel => 'Type';
+
+  @override
+  String get utilitiesMeterIconDetailLabel => 'Icon';
+
+  @override
+  String get utilitiesEditMeterTooltip => 'Edit meter';
+
+  @override
+  String get utilitiesDeleteMeterTooltip => 'Delete meter';
+
+  @override
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  ) {
+    return '$meterName, $meterType, $meterUnit';
+  }
+
+  @override
+  String utilitiesTypeIconSemantics(String meterType) {
+    return '$meterType meter';
+  }
+
+  @override
+  String get utilitiesContractsTitle => 'Contracts';
+
+  @override
+  String get utilitiesContractsEmpty => 'No contracts yet';
+
+  @override
+  String get utilitiesContractsEmptyBody =>
+      'Add a contract to track billing cycles and allowances for this meter.';
+
+  @override
+  String get utilitiesAddContractCta => 'Add Contract';
+
+  @override
+  String get utilitiesAddContractTitle => 'Add Contract';
+
+  @override
+  String get utilitiesEditContractTitle => 'Edit Contract';
+
+  @override
+  String get utilitiesContractAllowanceAmount => 'Allowance Amount';
+
+  @override
+  String get utilitiesContractAllowanceUnit => 'Allowance Unit';
+
+  @override
+  String get utilitiesContractAllowanceHint => 'e.g. kWh, m³';
+
+  @override
+  String get utilitiesContractAllowanceAmountRequired =>
+      'Allowance amount is required';
+
+  @override
+  String get utilitiesContractStandingCharge => 'Standing Charge';
+
+  @override
+  String get utilitiesContractStandingChargeInvalid => 'Enter a valid amount';
+
+  @override
+  String get utilitiesContractPrepayment => 'Prepayment Amount';
+
+  @override
+  String get utilitiesContractBillingCycle => 'Billing Cycle';
+
+  @override
+  String get utilitiesContractBillingCycleRequired =>
+      'Billing cycle is required';
+
+  @override
+  String get utilitiesContractBillingMonthly => 'Monthly';
+
+  @override
+  String get utilitiesContractBillingQuarterly => 'Quarterly';
+
+  @override
+  String get utilitiesContractBillingAnnual => 'Annual';
+
+  @override
+  String get utilitiesContractBillingCustom => 'Custom';
+
+  @override
+  String get utilitiesContractStartDate => 'Start Date';
+
+  @override
+  String get utilitiesContractEndDate => 'End Date';
+
+  @override
+  String get utilitiesContractEndDateInvalid =>
+      'End date must be after start date';
+
+  @override
+  String get utilitiesContractCostTierRules => 'Cost Tier Rules (JSON)';
+
+  @override
+  String get utilitiesContractSave => 'Save Contract';
+
+  @override
+  String get utilitiesContractSaveChanges => 'Save Changes';
+
+  @override
+  String get utilitiesContractSavedSuccess => 'Contract saved';
+
+  @override
+  String get utilitiesContractUpdatedSuccess => 'Contract updated';
+
+  @override
+  String get utilitiesContractSaveError =>
+      'Could not save contract. Try again.';
+
+  @override
+  String get utilitiesDeleteContractTitle => 'Delete contract?';
+
+  @override
+  String get utilitiesDeleteContractBody => 'This cannot be undone.';
+
+  @override
+  String get utilitiesDeleteContractConfirm => 'Delete Contract';
+
+  @override
+  String get utilitiesDeleteContractCancel => 'Keep Contract';
+
+  @override
+  String get utilitiesDeleteContractSuccess => 'Contract deleted';
+
+  @override
+  String get utilitiesDeleteContractError =>
+      'Could not delete contract. Try again.';
+
+  @override
+  String get utilitiesContractLoadError =>
+      'Could not load contracts. Try again.';
+
+  @override
+  String get utilitiesContractsRowLabel => 'Contracts';
+
+  @override
+  String get utilitiesReadingsRowLabel => 'Reading History';
+
+  @override
+  String get utilitiesDevicesRowLabel => 'Devices';
 }

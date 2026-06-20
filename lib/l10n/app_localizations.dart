@@ -10417,6 +10417,544 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get scannerManualEntrySubmit;
+
+  /// No description provided for @utilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilities;
+
+  /// No description provided for @utilitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilitiesTitle;
+
+  /// No description provided for @utilitiesLoadingMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your meters…'**
+  String get utilitiesLoadingMeters;
+
+  /// No description provided for @utilitiesErrorState.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load meters. Check your connection and try again.'**
+  String get utilitiesErrorState;
+
+  /// No description provided for @utilitiesEmptyHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'No meters yet'**
+  String get utilitiesEmptyHeading;
+
+  /// No description provided for @utilitiesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first meter to start tracking utilities.'**
+  String get utilitiesEmptyBody;
+
+  /// No description provided for @utilitiesEmptyCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meter'**
+  String get utilitiesEmptyCta;
+
+  /// No description provided for @utilitiesAddMeterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add meter'**
+  String get utilitiesAddMeterTooltip;
+
+  /// No description provided for @utilitiesRefreshError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh. Showing last data.'**
+  String get utilitiesRefreshError;
+
+  /// No description provided for @utilitiesSectionElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get utilitiesSectionElectricity;
+
+  /// No description provided for @utilitiesSectionGas.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get utilitiesSectionGas;
+
+  /// No description provided for @utilitiesSectionWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get utilitiesSectionWater;
+
+  /// No description provided for @utilitiesSectionHeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get utilitiesSectionHeating;
+
+  /// No description provided for @utilitiesSectionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get utilitiesSectionOther;
+
+  /// No description provided for @utilitiesAddMeterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meter'**
+  String get utilitiesAddMeterTitle;
+
+  /// No description provided for @utilitiesEditMeterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Meter'**
+  String get utilitiesEditMeterTitle;
+
+  /// No description provided for @utilitiesMeterNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get utilitiesMeterNameLabel;
+
+  /// No description provided for @utilitiesMeterNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Main Electricity'**
+  String get utilitiesMeterNameHint;
+
+  /// No description provided for @utilitiesMeterNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get utilitiesMeterNameRequired;
+
+  /// No description provided for @utilitiesMeterUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get utilitiesMeterUnitLabel;
+
+  /// No description provided for @utilitiesMeterUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. kWh, m³'**
+  String get utilitiesMeterUnitHint;
+
+  /// No description provided for @utilitiesMeterUnitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit is required'**
+  String get utilitiesMeterUnitRequired;
+
+  /// No description provided for @utilitiesMeterTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get utilitiesMeterTypeLabel;
+
+  /// No description provided for @utilitiesMeterTypeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a meter type'**
+  String get utilitiesMeterTypeRequired;
+
+  /// No description provided for @utilitiesMeterIconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get utilitiesMeterIconLabel;
+
+  /// No description provided for @utilitiesMeterNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesMeterNotesLabel;
+
+  /// No description provided for @utilitiesMeterNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional notes'**
+  String get utilitiesMeterNotesHint;
+
+  /// No description provided for @utilitiesSaveMeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Meter'**
+  String get utilitiesSaveMeter;
+
+  /// No description provided for @utilitiesSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get utilitiesSaveChanges;
+
+  /// No description provided for @utilitiesMeterSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter saved'**
+  String get utilitiesMeterSavedSuccess;
+
+  /// No description provided for @utilitiesMeterUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get utilitiesMeterUpdatedSuccess;
+
+  /// No description provided for @utilitiesMeterSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save meter. Try again.'**
+  String get utilitiesMeterSaveError;
+
+  /// No description provided for @utilitiesTypeElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get utilitiesTypeElectricity;
+
+  /// No description provided for @utilitiesTypeGas.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get utilitiesTypeGas;
+
+  /// No description provided for @utilitiesTypeWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get utilitiesTypeWater;
+
+  /// No description provided for @utilitiesTypeHeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get utilitiesTypeHeating;
+
+  /// No description provided for @utilitiesTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get utilitiesTypeOther;
+
+  /// No description provided for @utilitiesDeleteMeterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {meterName}?'**
+  String utilitiesDeleteMeterTitle(String meterName);
+
+  /// No description provided for @utilitiesDeleteMeterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get utilitiesDeleteMeterBody;
+
+  /// No description provided for @utilitiesDeleteMeterConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Meter'**
+  String get utilitiesDeleteMeterConfirm;
+
+  /// No description provided for @utilitiesDeleteMeterCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Meter'**
+  String get utilitiesDeleteMeterCancel;
+
+  /// No description provided for @utilitiesDeleteMeterSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter deleted'**
+  String get utilitiesDeleteMeterSuccess;
+
+  /// No description provided for @utilitiesDeleteMeterError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete meter. Try again.'**
+  String get utilitiesDeleteMeterError;
+
+  /// No description provided for @utilitiesMeterUnitDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get utilitiesMeterUnitDetailLabel;
+
+  /// No description provided for @utilitiesMeterNotesDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesMeterNotesDetailLabel;
+
+  /// No description provided for @utilitiesMeterTypeDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get utilitiesMeterTypeDetailLabel;
+
+  /// No description provided for @utilitiesMeterIconDetailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get utilitiesMeterIconDetailLabel;
+
+  /// No description provided for @utilitiesEditMeterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit meter'**
+  String get utilitiesEditMeterTooltip;
+
+  /// No description provided for @utilitiesDeleteMeterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meter'**
+  String get utilitiesDeleteMeterTooltip;
+
+  /// No description provided for @utilitiesMeterCardSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{meterName}, {meterType}, {meterUnit}'**
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  );
+
+  /// No description provided for @utilitiesTypeIconSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{meterType} meter'**
+  String utilitiesTypeIconSemantics(String meterType);
+
+  /// No description provided for @utilitiesContractsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get utilitiesContractsTitle;
+
+  /// No description provided for @utilitiesContractsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No contracts yet'**
+  String get utilitiesContractsEmpty;
+
+  /// No description provided for @utilitiesContractsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contract to track billing cycles and allowances for this meter.'**
+  String get utilitiesContractsEmptyBody;
+
+  /// No description provided for @utilitiesAddContractCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contract'**
+  String get utilitiesAddContractCta;
+
+  /// No description provided for @utilitiesAddContractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contract'**
+  String get utilitiesAddContractTitle;
+
+  /// No description provided for @utilitiesEditContractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Contract'**
+  String get utilitiesEditContractTitle;
+
+  /// No description provided for @utilitiesContractAllowanceAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance Amount'**
+  String get utilitiesContractAllowanceAmount;
+
+  /// No description provided for @utilitiesContractAllowanceUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance Unit'**
+  String get utilitiesContractAllowanceUnit;
+
+  /// No description provided for @utilitiesContractAllowanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. kWh, m³'**
+  String get utilitiesContractAllowanceHint;
+
+  /// No description provided for @utilitiesContractAllowanceAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance amount is required'**
+  String get utilitiesContractAllowanceAmountRequired;
+
+  /// No description provided for @utilitiesContractStandingCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Standing Charge'**
+  String get utilitiesContractStandingCharge;
+
+  /// No description provided for @utilitiesContractStandingChargeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get utilitiesContractStandingChargeInvalid;
+
+  /// No description provided for @utilitiesContractPrepayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment Amount'**
+  String get utilitiesContractPrepayment;
+
+  /// No description provided for @utilitiesContractBillingCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Cycle'**
+  String get utilitiesContractBillingCycle;
+
+  /// No description provided for @utilitiesContractBillingCycleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing cycle is required'**
+  String get utilitiesContractBillingCycleRequired;
+
+  /// No description provided for @utilitiesContractBillingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get utilitiesContractBillingMonthly;
+
+  /// No description provided for @utilitiesContractBillingQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get utilitiesContractBillingQuarterly;
+
+  /// No description provided for @utilitiesContractBillingAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get utilitiesContractBillingAnnual;
+
+  /// No description provided for @utilitiesContractBillingCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get utilitiesContractBillingCustom;
+
+  /// No description provided for @utilitiesContractStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get utilitiesContractStartDate;
+
+  /// No description provided for @utilitiesContractEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get utilitiesContractEndDate;
+
+  /// No description provided for @utilitiesContractEndDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be after start date'**
+  String get utilitiesContractEndDateInvalid;
+
+  /// No description provided for @utilitiesContractCostTierRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Tier Rules (JSON)'**
+  String get utilitiesContractCostTierRules;
+
+  /// No description provided for @utilitiesContractSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Contract'**
+  String get utilitiesContractSave;
+
+  /// No description provided for @utilitiesContractSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get utilitiesContractSaveChanges;
+
+  /// No description provided for @utilitiesContractSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract saved'**
+  String get utilitiesContractSavedSuccess;
+
+  /// No description provided for @utilitiesContractUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract updated'**
+  String get utilitiesContractUpdatedSuccess;
+
+  /// No description provided for @utilitiesContractSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save contract. Try again.'**
+  String get utilitiesContractSaveError;
+
+  /// No description provided for @utilitiesDeleteContractTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete contract?'**
+  String get utilitiesDeleteContractTitle;
+
+  /// No description provided for @utilitiesDeleteContractBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get utilitiesDeleteContractBody;
+
+  /// No description provided for @utilitiesDeleteContractConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Contract'**
+  String get utilitiesDeleteContractConfirm;
+
+  /// No description provided for @utilitiesDeleteContractCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Contract'**
+  String get utilitiesDeleteContractCancel;
+
+  /// No description provided for @utilitiesDeleteContractSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract deleted'**
+  String get utilitiesDeleteContractSuccess;
+
+  /// No description provided for @utilitiesDeleteContractError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete contract. Try again.'**
+  String get utilitiesDeleteContractError;
+
+  /// No description provided for @utilitiesContractLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load contracts. Try again.'**
+  String get utilitiesContractLoadError;
+
+  /// No description provided for @utilitiesContractsRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get utilitiesContractsRowLabel;
+
+  /// No description provided for @utilitiesReadingsRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading History'**
+  String get utilitiesReadingsRowLabel;
+
+  /// No description provided for @utilitiesDevicesRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get utilitiesDevicesRowLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -101,6 +101,8 @@ import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_sc
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
+import '../../features/utilities/ui/utilities_contract_form_screen.dart';
+import '../../features/utilities/ui/utilities_contract_list_screen.dart';
 import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
@@ -178,7 +180,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         // First-run check: redirect to /onboarding only after prefs have loaded.
         final onboardingState = ref.read(firstRunProvider);
         if (!onboardingState.isLoading && onboardingState.isFirstRun) {
-          if (currentLocation == AppRoutes.onboarding) return null; // already there
+          if (currentLocation == AppRoutes.onboarding)
+            return null; // already there
           return AppRoutes.onboarding;
         }
 
@@ -304,8 +307,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'notification-log',
-                    builder: (context, state) =>
-                        const NotificationLogScreen(),
+                    builder: (context, state) => const NotificationLogScreen(),
                   ),
                 ],
               ),
@@ -318,8 +320,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.pantry,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
@@ -340,12 +346,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => FoodItemDetailScreen(itemId: s.pathParameters['id']!),
+                        builder: (c, s) => FoodItemDetailScreen(
+                          itemId: s.pathParameters['id']!,
+                        ),
                         routes: [
-                          GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/food/:id/batches')),
+                          GoRoute(
+                            path: 'batches',
+                            builder: (c, s) => _buildPlaceholderScreen(
+                              c,
+                              '/pantry/food/:id/batches',
+                            ),
+                          ),
                           GoRoute(
                             path: 'edit',
-                            builder: (c, s) => FoodItemCreateScreen(itemId: s.pathParameters['id']!),
+                            builder: (c, s) => FoodItemCreateScreen(
+                              itemId: s.pathParameters['id']!,
+                            ),
                           ),
                         ],
                       ),
@@ -369,7 +385,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                           itemId: s.pathParameters['id']!,
                         ),
                         routes: [
-                          GoRoute(path: 'batches', builder: (c, s) => _buildPlaceholderScreen(c, '/pantry/supplies/:id/batches')),
+                          GoRoute(
+                            path: 'batches',
+                            builder: (c, s) => _buildPlaceholderScreen(
+                              c,
+                              '/pantry/supplies/:id/batches',
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -379,20 +401,26 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.shopping,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
                 },
                 builder: (context, state) {
-                  final showCreate = state.uri.queryParameters['showCreate'] == 'true';
+                  final showCreate =
+                      state.uri.queryParameters['showCreate'] == 'true';
                   return ShoppingListsScreen(showCreateSheet: showCreate);
                 },
                 routes: [
                   GoRoute(
                     path: 'new',
-                    redirect: (context, state) => '${AppRoutes.shopping}?showCreate=true',
+                    redirect: (context, state) =>
+                        '${AppRoutes.shopping}?showCreate=true',
                   ),
                   GoRoute(
                     path: 'stores',
@@ -404,15 +432,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: ':id',
-                        builder: (c, s) => ShoppingStoreDetailScreen(storeId: s.pathParameters['id']!),
+                        builder: (c, s) => ShoppingStoreDetailScreen(
+                          storeId: s.pathParameters['id']!,
+                        ),
                       ),
                     ],
                   ),
-                  GoRoute(path: 'templates', builder: (c, s) => const ShoppingTemplatesScreen()),
-                  GoRoute(path: 'analytics', builder: (c, s) => const ShoppingAnalyticsScreen()),
+                  GoRoute(
+                    path: 'templates',
+                    builder: (c, s) => const ShoppingTemplatesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'analytics',
+                    builder: (c, s) => const ShoppingAnalyticsScreen(),
+                  ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => ShoppingListDetailScreen(listId: s.pathParameters['id']!),
+                    builder: (c, s) => ShoppingListDetailScreen(
+                      listId: s.pathParameters['id']!,
+                    ),
                     routes: [
                       GoRoute(
                         path: 'trip',
@@ -428,25 +466,45 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.recipes,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
                 },
                 builder: (context, state) => const RecipesScreen(),
                 routes: [
-                  GoRoute(path: 'new', builder: (c, s) => const RecipeCreateScreen()),
-                  GoRoute(path: 'categories', builder: (c, s) => _buildPlaceholderScreen(c, AppRoutes.recipesCategories)),
-                  GoRoute(path: 'tags', builder: (c, s) => const RecipeTagsScreen()),
-                  GoRoute(path: 'meal-plan', builder: (c, s) => const MealPlanCalendarScreen()),
+                  GoRoute(
+                    path: 'new',
+                    builder: (c, s) => const RecipeCreateScreen(),
+                  ),
+                  GoRoute(
+                    path: 'categories',
+                    builder: (c, s) =>
+                        _buildPlaceholderScreen(c, AppRoutes.recipesCategories),
+                  ),
+                  GoRoute(
+                    path: 'tags',
+                    builder: (c, s) => const RecipeTagsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'meal-plan',
+                    builder: (c, s) => const MealPlanCalendarScreen(),
+                  ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+                    builder: (c, s) =>
+                        RecipeDetailScreen(recipeId: s.pathParameters['id']!),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => RecipeCreateScreen(recipeId: s.pathParameters['id']!),
+                        builder: (c, s) => RecipeCreateScreen(
+                          recipeId: s.pathParameters['id']!,
+                        ),
                       ),
                     ],
                   ),
@@ -455,8 +513,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.threeDPrinting,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
@@ -474,15 +536,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: ':id',
                     builder: (c, s) => PrintingSpoolDetailScreen(
-                        spoolId: s.pathParameters['id']!),
+                      spoolId: s.pathParameters['id']!,
+                    ),
                   ),
                 ],
               ),
               GoRoute(
                 path: AppRoutes.utilities,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
@@ -505,6 +572,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                           meterId: s.pathParameters['id']!,
                         ),
                       ),
+                      GoRoute(
+                        path: 'contracts',
+                        builder: (c, s) => UtilitiesContractListScreen(
+                          meterId: s.pathParameters['id']!,
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: 'create',
+                            builder: (c, s) => UtilitiesContractFormScreen(
+                              meterId: s.pathParameters['id']!,
+                            ),
+                          ),
+                          GoRoute(
+                            path: ':cid/edit',
+                            builder: (c, s) => UtilitiesContractFormScreen(
+                              meterId: s.pathParameters['id']!,
+                              contractId: s.pathParameters['cid']!,
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ],
@@ -512,8 +600,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.subscriptionTracker,
                 redirect: (context, state) {
-                  final tier = ref.read(subscriptionStatusNotifierProvider).valueOrNull?.tier;
-                  if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+                  final tier = ref
+                      .read(subscriptionStatusNotifierProvider)
+                      .valueOrNull
+                      ?.tier;
+                  if (tier != null &&
+                      !tier.hasAccess(SubscriptionTier.premium)) {
                     return AppRoutes.subscriptions;
                   }
                   return null;
@@ -523,13 +615,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'all',
-                    builder: (c, s) =>
-                        const SubscriptionTrackerListScreen(),
+                    builder: (c, s) => const SubscriptionTrackerListScreen(),
                   ),
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) =>
-                        const SubscriptionTrackerCreateScreen(),
+                    builder: (c, s) => const SubscriptionTrackerCreateScreen(),
                   ),
                   GoRoute(
                     path: 'expenses',
@@ -540,26 +630,31 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (c, s) {
                       final rawId = s.pathParameters['id'] ?? '';
-                      final isValid = RegExp(_uuidPattern,
-                              caseSensitive: false)
-                          .hasMatch(rawId);
+                      final isValid = RegExp(
+                        _uuidPattern,
+                        caseSensitive: false,
+                      ).hasMatch(rawId);
                       return SubscriptionTrackerDetailScreen(
-                          subscriptionId: isValid ? rawId : '');
+                        subscriptionId: isValid ? rawId : '',
+                      );
                     },
                     routes: [
                       GoRoute(
                         path: 'edit',
                         builder: (c, s) {
                           final rawId = s.pathParameters['id'] ?? '';
-                          final isValid = RegExp(_uuidPattern,
-                                  caseSensitive: false)
-                              .hasMatch(rawId);
+                          final isValid = RegExp(
+                            _uuidPattern,
+                            caseSensitive: false,
+                          ).hasMatch(rawId);
                           if (!isValid) {
                             return SubscriptionTrackerDetailScreen(
-                                subscriptionId: '');
+                              subscriptionId: '',
+                            );
                           }
                           return SubscriptionTrackerCreateScreen(
-                              subscriptionId: rawId);
+                            subscriptionId: rawId,
+                          );
                         },
                       ),
                     ],
@@ -715,9 +810,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: ':id',
-                    builder: (context, state) => TagDetailScreen(
-                      tagId: state.pathParameters['id']!,
-                    ),
+                    builder: (context, state) =>
+                        TagDetailScreen(tagId: state.pathParameters['id']!),
                   ),
                 ],
               ),
@@ -815,9 +909,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       // Public shared-item viewer — outside auth shell, no login required
       GoRoute(
         path: '${AppRoutes.sharedView}/:token',
-        builder: (context, state) => SharedItemViewerScreen(
-          token: state.pathParameters['token']!,
-        ),
+        builder: (context, state) =>
+            SharedItemViewerScreen(token: state.pathParameters['token']!),
       ),
     ],
   );
@@ -883,7 +976,8 @@ abstract final class AppRoutes {
   static String pantryFoodBatches(String id) => '/pantry/food/$id/batches';
   static String pantryFoodEdit(String id) => '/pantry/food/$id/edit';
   static String pantrySuppliesDetail(String id) => '/pantry/supplies/$id';
-  static String pantrySuppliesBatches(String id) => '/pantry/supplies/$id/batches';
+  static String pantrySuppliesBatches(String id) =>
+      '/pantry/supplies/$id/batches';
   static String shoppingListDetail(String id) => '/shopping/$id';
   static String shoppingListTrip(String id) => '/shopping/$id/trip';
   static String shoppingStoreDetail(String id) => '/shopping/stores/$id';
@@ -896,12 +990,23 @@ abstract final class AppRoutes {
   static const subscriptionTrackerAll = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
   static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
-  static String subscriptionTrackerDetail(String id) => '/subscription-tracker/$id';
-  static String subscriptionTrackerEdit(String id) => '/subscription-tracker/$id/edit';
+  static String subscriptionTrackerDetail(String id) =>
+      '/subscription-tracker/$id';
+  static String subscriptionTrackerEdit(String id) =>
+      '/subscription-tracker/$id/edit';
   static const utilities = '/utilities';
   static const utilitiesMeterCreate = '/utilities/meters/create';
   static String utilitiesMeterDetail(String id) => '/utilities/meters/$id';
   static String utilitiesMeterEdit(String id) => '/utilities/meters/$id/edit';
+  static String utilitiesContracts(String id) =>
+      '/utilities/meters/$id/contracts';
+  static String utilitiesContractCreate(String id) =>
+      '/utilities/meters/$id/contracts/create';
+  static String utilitiesContractEdit(String id, String cid) =>
+      '/utilities/meters/$id/contracts/$cid/edit';
+  static String utilitiesReadings(String id) =>
+      '/utilities/meters/$id/readings';
+  static String utilitiesDevices(String id) => '/utilities/meters/$id/devices';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';
@@ -921,14 +1026,14 @@ abstract final class AppRoutes {
   static const adminUsers = '/admin/users';
   static const adminUnblockRequests = '/admin/unblock-requests';
   static const adminSubscriptions = '/admin/subscriptions';
-  static const adminCollections   = '/admin/collections';
-  static const adminBranding       = '/admin/branding';
-  static const adminLandingPage    = '/admin/landing-page';
-  static const adminAuth           = '/admin/auth';
-  static const adminAi             = '/admin/ai';
-  static const adminBackup         = '/admin/backup';
-  static const adminModules        = '/admin/modules';
-  static const adminSupportLinks   = '/admin/support-links';
+  static const adminCollections = '/admin/collections';
+  static const adminBranding = '/admin/branding';
+  static const adminLandingPage = '/admin/landing-page';
+  static const adminAuth = '/admin/auth';
+  static const adminAi = '/admin/ai';
+  static const adminBackup = '/admin/backup';
+  static const adminModules = '/admin/modules';
+  static const adminSupportLinks = '/admin/support-links';
   static const adminInstanceSettings = '/admin/settings';
 
   static const onboarding = '/onboarding';
@@ -944,7 +1049,8 @@ abstract final class AppRoutes {
 
   static String locationDetail(String id) => '/locations/$id';
 
-  static String floorPlan(String locationId) => '/locations/$locationId/floor-plan';
+  static String floorPlan(String locationId) =>
+      '/locations/$locationId/floor-plan';
 
   static String tagDetail(String id) => '/tags/$id';
 
@@ -1001,6 +1107,7 @@ const _protectedPaths = <String>{
   AppRoutes.threeDPrinting,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
+  '/utilities/meters',
   AppRoutes.subscriptionTracker,
   AppRoutes.subscriptionTrackerAll,
   AppRoutes.subscriptionTrackerCreate,
