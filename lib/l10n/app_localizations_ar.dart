@@ -3772,12 +3772,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orContinueWith => 'أو تابع بـ';
 
   @override
-  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
-
-  @override
-  String get emailInvalidFormat => 'يرجى إدخال عنوان بريد إلكتروني صالح';
-
-  @override
   String get notifBell => 'الإشعارات';
 
   @override
@@ -5411,592 +5405,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fileTooLargeAttachment =>
-      'الملف كبير جداً — الحد الأقصى 25 ميغابايت للمرفقات';
-
-  @override
-  String get fileTooLargeCsv =>
-      'الملف كبير جداً — الحد الأقصى 5 ميغابايت لاستيراد CSV';
-
-  @override
-  String get invalidDeepLink => 'رابط غير صالح — تنسيق معرف الاشتراك غير معروف';
-
-  @override
-  String get couldNotLoadTemplate => 'تعذّر تحميل القالب.';
-
-  @override
-  String get replaceLabelBrandingHint => 'استبدل كلمة \'Hoomi\' فقط';
-
-  @override
-  String get couldNotLoadCalendarEvents => 'تعذّر تحميل أحداث التقويم';
-
-  @override
-  String get couldNotLoadLocation => 'تعذّر تحميل الموقع.';
-
-  @override
-  String get couldNotLoadTags => 'تعذّر تحميل العلامات.';
-
-  @override
-  String get semanticsOpenShoppingList => 'فتح قائمة التسوق';
-
-  @override
-  String get semanticsOpenShoppingItem => 'تبديل حالة عنصر التسوق';
-
-  @override
-  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
-
-  @override
-  String get semanticsOpenSubscription => 'فتح تفاصيل الاشتراك';
-
-  @override
-  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتًا';
-
-  @override
-  String get semanticsResumeSubscription => 'استئناف الاشتراك';
-
-  @override
-  String get semanticsSelectTag => 'اختيار وسم';
-
-  @override
-  String get semanticsRemoveTag => 'إزالة وسم';
-
-  @override
-  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
-
-  @override
-  String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
-
-  @override
-  String get semanticsSwitchCollection => 'تبديل المجموعة';
-
-  @override
-  String get semanticsOpenTemplate => 'فتح القالب';
-
-  @override
-  String get semanticsOpenStatCard => 'عرض إحصائية لوحة التحكم';
-
-  @override
-  String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
-
-  @override
-  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
-
-  @override
-  String get semanticsAddSpoolMaterial => 'إضافة مادة بكرة';
-
-  @override
-  String get semanticsOpenShoppingTrip => 'فتح عنصر رحلة التسوق';
-
-  @override
-  String get semanticsBarChart => 'مخطط شريطي';
-
-  @override
-  String get semanticsLineChart => 'مخطط خطي';
-
-  @override
-  String get semanticsPieChart => 'مخطط دائري';
-
-  @override
-  String get semanticsDonutChart => 'مخطط حلقي';
-
-  @override
-  String get scannerManualEntryHint => 'أدخل الباركود أو رقم ISBN';
-
-  @override
-  String get scannerManualEntrySubmit => 'بحث';
-
-  @override
-  String get utilities => 'المرافق';
-
-  @override
-  String get utilitiesTitle => 'المرافق';
-
-  @override
-  String get utilitiesLoadingMeters => 'جارٍ تحميل العدادات…';
-
-  @override
-  String get utilitiesErrorState =>
-      'تعذّر تحميل العدادات. تحقق من اتصالك وحاول مجددًا.';
-
-  @override
-  String get utilitiesEmptyHeading => 'لا عدادات بعد';
-
-  @override
-  String get utilitiesEmptyBody => 'أضف أول عداد لبدء تتبع المرافق.';
-
-  @override
-  String get utilitiesEmptyCta => 'إضافة عداد';
-
-  @override
-  String get utilitiesAddMeterTooltip => 'إضافة عداد';
-
-  @override
-  String get utilitiesRefreshError =>
-      'تعذّر التحديث. يتم عرض البيانات الأخيرة.';
-
-  @override
-  String get utilitiesSectionElectricity => 'كهرباء';
-
-  @override
-  String get utilitiesSectionGas => 'غاز';
-
-  @override
-  String get utilitiesSectionWater => 'ماء';
-
-  @override
-  String get utilitiesSectionHeating => 'تدفئة';
-
-  @override
-  String get utilitiesSectionOther => 'أخرى';
-
-  @override
-  String get utilitiesAddMeterTitle => 'إضافة عداد';
-
-  @override
-  String get utilitiesEditMeterTitle => 'تعديل العداد';
-
-  @override
-  String get utilitiesMeterNameLabel => 'الاسم';
-
-  @override
-  String get utilitiesMeterNameHint => 'مثال: عداد الكهرباء الرئيسي';
-
-  @override
-  String get utilitiesMeterNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get utilitiesMeterUnitLabel => 'الوحدة';
-
-  @override
-  String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³';
-
-  @override
-  String get utilitiesMeterUnitRequired => 'الوحدة مطلوبة';
-
-  @override
-  String get utilitiesMeterTypeLabel => 'النوع';
-
-  @override
-  String get utilitiesMeterTypeRequired => 'اختر نوع العداد';
-
-  @override
-  String get utilitiesMeterIconLabel => 'الأيقونة';
-
-  @override
-  String get utilitiesMeterNotesLabel => 'ملاحظات';
-
-  @override
-  String get utilitiesMeterNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get utilitiesSaveMeter => 'حفظ العداد';
-
-  @override
-  String get utilitiesSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get utilitiesMeterSavedSuccess => 'تم حفظ العداد';
-
-  @override
-  String get utilitiesMeterUpdatedSuccess => 'تم حفظ التغييرات';
-
-  @override
-  String get utilitiesMeterSaveError => 'تعذّر حفظ العداد. حاول مجددًا.';
-
-  @override
-  String get utilitiesTypeElectricity => 'كهرباء';
-
-  @override
-  String get utilitiesTypeGas => 'غاز';
-
-  @override
-  String get utilitiesTypeWater => 'ماء';
-
-  @override
-  String get utilitiesTypeHeating => 'تدفئة';
-
-  @override
-  String get utilitiesTypeOther => 'أخرى';
-
-  @override
-  String utilitiesDeleteMeterTitle(String meterName) {
-    return 'حذف $meterName؟';
-  }
-
-  @override
-  String get utilitiesDeleteMeterBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get utilitiesDeleteMeterConfirm => 'حذف العداد';
-
-  @override
-  String get utilitiesDeleteMeterCancel => 'الإبقاء على العداد';
-
-  @override
-  String get utilitiesDeleteMeterSuccess => 'تم حذف العداد';
-
-  @override
-  String get utilitiesDeleteMeterError => 'تعذّر حذف العداد. حاول مجددًا.';
-
-  @override
-  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
-
-  @override
-  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
-
-  @override
-  String get utilitiesMeterTypeDetailLabel => 'النوع';
-
-  @override
-  String get utilitiesMeterIconDetailLabel => 'الأيقونة';
-
-  @override
-  String get utilitiesEditMeterTooltip => 'تعديل العداد';
-
-  @override
-  String get utilitiesDeleteMeterTooltip => 'حذف العداد';
-
-  @override
-  String utilitiesMeterCardSemantics(
-    String meterName,
-    String meterType,
-    String meterUnit,
-  ) {
-    return '$meterName، $meterType، $meterUnit';
-  }
-
-  @override
-  String utilitiesTypeIconSemantics(String meterType) {
-    return 'عداد $meterType';
-  }
-
-  @override
-  String get utilitiesContractsTitle => 'العقود';
-
-  @override
-  String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
-
-  @override
-  String get utilitiesContractsEmptyBody =>
-      'أضف عقداً لتتبع دورات الفوترة والبدلات لهذا العداد.';
-
-  @override
-  String get utilitiesAddContractCta => 'إضافة عقد';
-
-  @override
-  String get utilitiesAddContractTitle => 'إضافة عقد';
-
-  @override
-  String get utilitiesEditContractTitle => 'تعديل العقد';
-
-  @override
-  String get utilitiesContractAllowanceAmount => 'مقدار البدل';
-
-  @override
-  String get utilitiesContractAllowanceUnit => 'وحدة البدل';
-
-  @override
-  String get utilitiesContractAllowanceHint => 'مثال: كيلوواط ساعة، م³';
-
-  @override
-  String get utilitiesContractAllowanceAmountRequired => 'مقدار البدل مطلوب';
-
-  @override
-  String get utilitiesContractStandingCharge => 'الرسوم الثابتة';
-
-  @override
-  String get utilitiesContractStandingChargeInvalid => 'أدخل مبلغاً صحيحاً';
-
-  @override
-  String get utilitiesContractPrepayment => 'مبلغ الدفع المسبق';
-
-  @override
-  String get utilitiesContractBillingCycle => 'دورة الفوترة';
-
-  @override
-  String get utilitiesContractBillingCycleRequired => 'دورة الفوترة مطلوبة';
-
-  @override
-  String get utilitiesContractBillingMonthly => 'شهري';
-
-  @override
-  String get utilitiesContractBillingQuarterly => 'ربع سنوي';
-
-  @override
-  String get utilitiesContractBillingAnnual => 'سنوي';
-
-  @override
-  String get utilitiesContractBillingCustom => 'مخصص';
-
-  @override
-  String get utilitiesContractStartDate => 'تاريخ البدء';
-
-  @override
-  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
-
-  @override
-  String get utilitiesContractEndDateInvalid =>
-      'تاريخ الانتهاء يجب أن يكون بعد تاريخ البدء';
-
-  @override
-  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة (JSON)';
-
-  @override
-  String get utilitiesContractSave => 'حفظ العقد';
-
-  @override
-  String get utilitiesContractSaveChanges => 'حفظ التغييرات';
-
-  @override
-  String get utilitiesContractSavedSuccess => 'تم حفظ العقد';
-
-  @override
-  String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
-
-  @override
-  String get utilitiesContractSaveError => 'تعذر حفظ العقد. حاول مجدداً.';
-
-  @override
-  String get utilitiesDeleteContractTitle => 'حذف العقد؟';
-
-  @override
-  String get utilitiesDeleteContractBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get utilitiesDeleteContractConfirm => 'حذف العقد';
-
-  @override
-  String get utilitiesDeleteContractCancel => 'الاحتفاظ بالعقد';
-
-  @override
-  String get utilitiesDeleteContractSuccess => 'تم حذف العقد';
-
-  @override
-  String get utilitiesDeleteContractError => 'تعذر حذف العقد. حاول مجدداً.';
-
-  @override
-  String get utilitiesContractLoadError => 'تعذر تحميل العقود. حاول مجدداً.';
-
-  @override
-  String get utilitiesContractsRowLabel => 'العقود';
-
-  @override
-  String get utilitiesReadingsRowLabel => 'سجل القراءات';
-
-  @override
-  String get utilitiesDevicesRowLabel => 'الأجهزة';
-
-  @override
-  String get utilitiesReadingsTitle => 'سجل القراءات';
-
-  @override
-  String get utilitiesReadingsEmpty => 'لا توجد قراءات بعد';
-
-  @override
-  String get utilitiesReadingsEmptyBody =>
-      'سجّل أول قراءة لبدء تتبع الاستهلاك.';
-
-  @override
-  String get utilitiesAddReadingTooltip => 'تسجيل قراءة';
-
-  @override
-  String get utilitiesAddReadingTitle => 'تسجيل قراءة';
-
-  @override
-  String get utilitiesReadingValue => 'القيمة';
-
-  @override
-  String get utilitiesReadingValueHint => 'مثال: 12345.6';
-
-  @override
-  String get utilitiesReadingValueRequired => 'القيمة مطلوبة';
-
-  @override
-  String get utilitiesReadingMode => 'النوع';
-
-  @override
-  String get utilitiesReadingModeCumulative => 'تراكمي';
-
-  @override
-  String get utilitiesReadingModeDelta => 'فارق';
-
-  @override
-  String get utilitiesReadingTimestamp => 'وقت التسجيل';
-
-  @override
-  String get utilitiesReadingNotes => 'ملاحظات';
-
-  @override
-  String get utilitiesReadingNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get utilitiesReadingSave => 'حفظ القراءة';
-
-  @override
-  String get utilitiesReadingSavedSuccess => 'تم تسجيل القراءة';
-
-  @override
-  String get utilitiesReadingSaveError => 'تعذر حفظ القراءة. حاول مجدداً.';
-
-  @override
-  String get utilitiesReadingsLoadError => 'تعذر تحميل القراءات. حاول مجدداً.';
-
-  @override
-  String get utilitiesReadingsLoadingMore => 'تحميل المزيد';
-
-  @override
-  String get utilitiesDeleteReadingConfirm => 'حذف القراءة';
-
-  @override
-  String get utilitiesDeleteReadingSuccess => 'تم حذف القراءة';
-
-  @override
-  String get utilitiesDeleteReadingError => 'تعذر حذف القراءة. حاول مجدداً.';
-
-  @override
-  String get utilitiesDevicesTitle => 'الأجهزة';
-
-  @override
-  String get utilitiesDevicesEmpty => 'لا توجد أجهزة بعد';
-
-  @override
-  String get utilitiesDevicesEmptyBody => 'أضف الأجهزة المتصلة بهذا العداد.';
-
-  @override
-  String get utilitiesAddDeviceTooltip => 'إضافة جهاز';
-
-  @override
-  String get utilitiesDeviceNameLabel => 'الاسم';
-
-  @override
-  String get utilitiesDeviceNameHint => 'مثال: غسالة';
-
-  @override
-  String get utilitiesDeviceNameRequired => 'الاسم مطلوب';
-
-  @override
-  String get utilitiesDevicePowerLabel => 'الاستطاعة (واط)';
-
-  @override
-  String get utilitiesDevicePowerHint => 'مثال: 2000';
-
-  @override
-  String get utilitiesDeviceNotesLabel => 'ملاحظات';
-
-  @override
-  String get utilitiesDeviceNotesHint => 'ملاحظات اختيارية';
-
-  @override
-  String get utilitiesDeviceAddTitle => 'إضافة جهاز';
-
-  @override
-  String get utilitiesDeviceRenameTitle => 'تعديل الجهاز';
-
-  @override
-  String get utilitiesDeviceSave => 'حفظ الجهاز';
-
-  @override
-  String get utilitiesDeviceSaveError => 'تعذر حفظ الجهاز. حاول مجدداً.';
-
-  @override
-  String get utilitiesDeleteDeviceTitle => 'إزالة الجهاز؟';
-
-  @override
-  String get utilitiesDeleteDeviceBody => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get utilitiesDeleteDeviceConfirm => 'إزالة الجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceCancel => 'الاحتفاظ بالجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceSuccess => 'تم إزالة الجهاز';
-
-  @override
-  String get utilitiesDeleteDeviceError => 'تعذر إزالة الجهاز. حاول مجدداً.';
-
-  @override
-  String get utilitiesDevicesLoadError => 'تعذر تحميل الأجهزة. حاول مجدداً.';
-
-  @override
-  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
-
-  @override
-  String get utilitiesCostEngineTitle => 'محرك التكلفة';
-
-  @override
-  String get utilitiesCostEngineConsumed => 'الاستهلاك حتى الآن';
-
-  @override
-  String get utilitiesCostEngineCost => 'التكلفة حتى الآن';
-
-  @override
-  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
-
-  @override
-  String get utilitiesCostEngineProjection => 'التوقعات';
-
-  @override
-  String utilitiesCostEngineDaysRemaining(int days) {
-    return '~$days يوم متبقٍ';
-  }
-
-  @override
-  String get utilitiesCostEngineLoadError =>
-      'تعذّر تحميل بيانات محرك التكلفة. حاول مرة أخرى.';
-
-  @override
-  String get utilitiesStatsRowLabel => 'إحصائيات الاستخدام';
-
-  @override
-  String get utilitiesStatsTitle => 'إحصائيات الاستخدام';
-
-  @override
-  String get utilitiesStatsAnomaliesHeading => 'تنبيهات الشذوذ';
-
-  @override
-  String get utilitiesStatsNoAnomalies => 'لم يتم اكتشاف أي شذوذ';
-
-  @override
-  String get utilitiesStatsPeriod7d => '7 أيام';
-
-  @override
-  String get utilitiesStatsPeriod1m => '1 شهر';
-
-  @override
-  String get utilitiesStatsPeriod3m => '3 أشهر';
-
-  @override
-  String get utilitiesStatsPeriod1y => '1 سنة';
-
-  @override
-  String get utilitiesStatsLoadError =>
-      'تعذّر تحميل الإحصائيات. حاول مرة أخرى.';
-
-  @override
-  String get utilitiesStatsEmpty => 'لا توجد قراءات في هذه الفترة';
-
-  @override
-  String get utilitiesHaSectionTitle => 'تفاصيل الأجهزة';
-
-  @override
-  String get utilitiesHaLoadError => 'تعذّر تحميل بيانات HomeAssistant.';
-
-  @override
-  String get utilitiesWidgetSectionHeader => 'المرافق';
-
-  @override
-  String get utilitiesWidgetLoadError => '—';
-
-  @override
-  String get utilitiesCsvExportAction => 'تنزيل CSV';
-
-  @override
-  String get utilitiesCsvExportError => 'تعذّر تصدير CSV. حاول مرة أخرى.';
-
-  // ─── Expenses — Wallets ────────────────────────────────────────────────────
-  @override
   String get expensesWalletsTitle => 'المحافظ';
 
   @override
@@ -6015,8 +5423,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletsArchivedEmpty => 'لا توجد محافظ مؤرشفة';
 
   @override
-  String get expensesWalletsArchivedEmptyBody =>
-      'ستظهر المحافظ المؤرشفة هنا.';
+  String get expensesWalletsArchivedEmptyBody => 'ستظهر المحافظ المؤرشفة هنا.';
 
   @override
   String get expensesAddWalletCta => 'إضافة محفظة';
@@ -6049,8 +5456,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletCurrencyHint => 'USD، EUR، SYP…';
 
   @override
-  String get expensesWalletCurrencyInvalid =>
-      'أدخل رمز عملة مكوّن من 3 أحرف';
+  String get expensesWalletCurrencyInvalid => 'أدخل رمز عملة صحيح من 3 أحرف';
 
   @override
   String get expensesWalletNotesLabel => 'ملاحظات';
@@ -6077,15 +5483,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletUpdatedSuccess => 'تم حفظ التغييرات';
 
   @override
-  String get expensesWalletSaveError => 'تعذّر حفظ المحفظة. حاول مرة أخرى.';
+  String get expensesWalletSaveError => 'تعذّر حفظ المحفظة. حاول مجدداً.';
 
   @override
-  String get expensesWalletLoadError =>
-      'تعذّر تحميل المحفظة. حاول مرة أخرى.';
+  String get expensesWalletLoadError => 'تعذّر تحميل المحفظة. حاول مجدداً.';
 
   @override
-  String get expensesWalletsLoadError =>
-      'تعذّر تحميل المحافظ. حاول مرة أخرى.';
+  String get expensesWalletsLoadError => 'تعذّر تحميل المحافظ. حاول مجدداً.';
 
   @override
   String get expensesArchivedBadge => 'مؤرشفة';
@@ -6107,8 +5511,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesArchiveWalletCancel => 'الاحتفاظ بالمحفظة';
 
   @override
-  String get expensesArchiveWalletError =>
-      'تعذّر أرشفة المحفظة. حاول مرة أخرى.';
+  String get expensesArchiveWalletError => 'تعذّر أرشفة المحفظة. حاول مجدداً.';
 
   @override
   String get expensesWalletArchivedSuccess => 'تمت أرشفة المحفظة';
@@ -6127,7 +5530,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesDeleteWalletBody =>
-      'لا يمكن التراجع عن هذا. ستُزال جميع بيانات المحفظة.';
+      'لا يمكن التراجع عن هذا. ستُحذف جميع بيانات المحفظة.';
 
   @override
   String get expensesDeleteWalletConfirm => 'حذف المحفظة';
@@ -6139,10 +5542,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesWalletDeletedSuccess => 'تم حذف المحفظة';
 
   @override
-  String get expensesWalletDeleteError =>
-      'تعذّر حذف المحفظة. حاول مرة أخرى.';
+  String get expensesWalletDeleteError => 'تعذّر حذف المحفظة. حاول مجدداً.';
 
-  // ─── Expenses — Categories ─────────────────────────────────────────────────
   @override
   String get expensesCategoriesTitle => 'الفئات';
 
@@ -6150,7 +5551,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCategoriesEmpty => 'لا توجد فئات بعد';
 
   @override
-  String get expensesCategoriesEmptyBody => 'أضف فئات لتنظيم مصاريفك.';
+  String get expensesCategoriesEmptyBody => 'أضف فئات لتنظيم نفقاتك.';
 
   @override
   String get expensesAddCategoryCta => 'إضافة فئة';
@@ -6181,7 +5582,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesCategoryInvalidParent =>
-      'لا يمكن تعيين هذه الفئة كأصل لنفسها';
+      'لا يمكن تعيين هذه الفئة كفئة أم لنفسها';
 
   @override
   String get expensesCategoryColorLabel => 'اللون';
@@ -6191,7 +5592,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String expensesCategoryChildCount(int count) {
-    return count == 1 ? 'فئة فرعية واحدة' : '$count فئات فرعية';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فئات فرعية',
+      one: 'فئة فرعية واحدة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6207,12 +5614,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesCategoryUpdatedSuccess => 'تم حفظ التغييرات';
 
   @override
-  String get expensesCategorySaveError =>
-      'تعذّر حفظ الفئة. حاول مرة أخرى.';
+  String get expensesCategorySaveError => 'تعذّر حفظ الفئة. حاول مجدداً.';
 
   @override
-  String get expensesCategoriesLoadError =>
-      'تعذّر تحميل الفئات. حاول مرة أخرى.';
+  String get expensesCategoriesLoadError => 'تعذّر تحميل الفئات. حاول مجدداً.';
 
   @override
   String get expensesDeleteCategoryTitle => 'حذف الفئة؟';
@@ -6222,7 +5627,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesDeleteCategoryBodyWithTransactions =>
-      'لا يمكن التراجع عن هذا. ستصبح المعاملات الحالية غير مصنّفة.';
+      'لا يمكن التراجع عن هذا. ستصبح المعاملات الموجودة بدون فئة.';
 
   @override
   String get expensesDeleteCategoryConfirm => 'حذف الفئة';
@@ -6234,10 +5639,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesDeleteCategorySuccess => 'تم حذف الفئة';
 
   @override
-  String get expensesDeleteCategoryError =>
-      'تعذّر حذف الفئة. حاول مرة أخرى.';
+  String get expensesDeleteCategoryError => 'تعذّر حذف الفئة. حاول مجدداً.';
 
-  // Expenses — Transactions
   @override
   String get expensesTransactionTitle => 'المعاملات';
 
@@ -6245,8 +5648,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionListEmpty => 'لا توجد معاملات بعد';
 
   @override
-  String get expensesTransactionListEmptyBody =>
-      'سجّل معاملتك الأولى للبدء.';
+  String get expensesTransactionListEmptyBody => 'سجّل معاملتك الأولى للبدء.';
 
   @override
   String get expensesTransactionListLoadError =>
@@ -6271,8 +5673,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionUpdatedSuccess => 'تم حفظ التغييرات';
 
   @override
-  String get expensesTransactionSaveError =>
-      'تعذّر حفظ المعاملة. حاول مجدداً.';
+  String get expensesTransactionSaveError => 'تعذّر حفظ المعاملة. حاول مجدداً.';
 
   @override
   String get expensesTransactionLoadError =>
@@ -6320,8 +5721,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionAmountRequired => 'المبلغ مطلوب';
 
   @override
-  String get expensesTransactionAmountInvalid =>
-      'أدخل مبلغاً صحيحاً وموجباً';
+  String get expensesTransactionAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
 
   @override
   String get expensesTransactionCategoryLabel => 'الفئة';
@@ -6354,8 +5754,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionDestWalletLabel => 'محفظة الوجهة';
 
   @override
-  String get expensesTransactionDestWalletRequired =>
-      'اختر محفظة الوجهة';
+  String get expensesTransactionDestWalletRequired => 'اختر محفظة الوجهة';
 
   @override
   String get expensesTransactionToday => 'اليوم';
@@ -6407,13 +5806,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expensesTransactionFxRateRequired => 'سعر الصرف مطلوب';
 
   @override
-  String get expensesTransactionFxRateInvalid =>
-      'أدخل سعراً صحيحاً وموجباً';
+  String get expensesTransactionFxRateInvalid => 'أدخل سعراً صحيحاً وموجباً';
 
   @override
   String expensesTransactionFxRateDisplay(
-          String source, String rate, String dest) =>
-      '1 $source = $rate $dest';
+    String source,
+    String rate,
+    String dest,
+  ) {
+    return '1 $source = $rate $dest';
+  }
 
   @override
   String get expensesTransactionFxSave => 'إنشاء تحويل العملات';
@@ -6433,4 +5835,417 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTransactionViewTransactions => 'عرض المعاملات';
+
+  @override
+  String get expensesBudgetTitle => 'الميزانيات';
+
+  @override
+  String get expensesBudgetListEmpty => 'لا توجد ميزانيات بعد';
+
+  @override
+  String get expensesBudgetListEmptyBody => 'أنشئ ميزانية لبدء تتبع إنفاقك.';
+
+  @override
+  String get expensesBudgetListLoadError =>
+      'تعذّر تحميل الميزانيات. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetAddTitle => 'ميزانية جديدة';
+
+  @override
+  String get expensesBudgetEditTitle => 'تعديل الميزانية';
+
+  @override
+  String get expensesBudgetSave => 'حفظ الميزانية';
+
+  @override
+  String get expensesBudgetSavedSuccess => 'تم حفظ الميزانية';
+
+  @override
+  String get expensesBudgetUpdatedSuccess => 'تم تحديث الميزانية';
+
+  @override
+  String get expensesBudgetSaveError => 'تعذّر حفظ الميزانية. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetDeleteTitle => 'حذف الميزانية';
+
+  @override
+  String get expensesBudgetDeleteBody => 'سيؤدي ذلك إلى حذف الميزانية نهائياً.';
+
+  @override
+  String get expensesBudgetDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesBudgetDeleteCancel => 'إبقاء';
+
+  @override
+  String get expensesBudgetDeletedSuccess => 'تم حذف الميزانية';
+
+  @override
+  String get expensesBudgetDeleteError => 'تعذّر حذف الميزانية. حاول مجدداً.';
+
+  @override
+  String get expensesBudgetCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesBudgetCategoryRequired => 'اختر فئة';
+
+  @override
+  String get expensesBudgetPeriodLabel => 'الفترة';
+
+  @override
+  String get expensesBudgetPeriodMonthly => 'شهري';
+
+  @override
+  String get expensesBudgetPeriodWeekly => 'أسبوعي';
+
+  @override
+  String get expensesBudgetPeriodCustom => 'مخصص';
+
+  @override
+  String get expensesBudgetLimitLabel => 'حد الإنفاق';
+
+  @override
+  String get expensesBudgetLimitRequired => 'حد الإنفاق مطلوب';
+
+  @override
+  String get expensesBudgetLimitInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesBudgetAlertThresholdLabel => 'تنبيه عند';
+
+  @override
+  String get expensesBudgetAlertThresholdHint => 'مثال: 0.75 لـ 75%';
+
+  @override
+  String get expensesBudgetStartDateLabel => 'تاريخ البداية';
+
+  @override
+  String get expensesBudgetEndDateLabel => 'تاريخ النهاية';
+
+  @override
+  String expensesBudgetProgressLabel(String percent) {
+    return '$percent% مستخدم';
+  }
+
+  @override
+  String expensesBudgetProgressOf(String current, String limit) {
+    return '$current من $limit';
+  }
+
+  @override
+  String get expensesRecurringTitle => 'القواعد المتكررة';
+
+  @override
+  String get expensesRecurringListEmpty => 'لا توجد قواعد متكررة بعد';
+
+  @override
+  String get expensesRecurringListEmptyBody =>
+      'أنشئ قاعدة لترحيل المعاملات تلقائياً وفق جدول زمني.';
+
+  @override
+  String get expensesRecurringListLoadError =>
+      'تعذّر تحميل القواعد المتكررة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringAddTitle => 'قاعدة جديدة';
+
+  @override
+  String get expensesRecurringEditTitle => 'تعديل القاعدة';
+
+  @override
+  String get expensesRecurringSave => 'حفظ القاعدة';
+
+  @override
+  String get expensesRecurringSavedSuccess => 'تم حفظ القاعدة';
+
+  @override
+  String get expensesRecurringUpdatedSuccess => 'تم تحديث القاعدة';
+
+  @override
+  String get expensesRecurringSaveError => 'تعذّر حفظ القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringDeleteTitle => 'حذف القاعدة';
+
+  @override
+  String get expensesRecurringDeleteBody =>
+      'سيؤدي ذلك إلى حذف القاعدة المتكررة نهائياً.';
+
+  @override
+  String get expensesRecurringDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesRecurringDeletedSuccess => 'تم حذف القاعدة';
+
+  @override
+  String get expensesRecurringDeleteError => 'تعذّر حذف القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringPause => 'إيقاف مؤقت';
+
+  @override
+  String get expensesRecurringResume => 'استئناف';
+
+  @override
+  String get expensesRecurringPauseError =>
+      'تعذّر تحديث حالة القاعدة. حاول مجدداً.';
+
+  @override
+  String get expensesRecurringPausedSuccess => 'تم إيقاف القاعدة مؤقتاً';
+
+  @override
+  String get expensesRecurringResumedSuccess => 'تم استئناف القاعدة';
+
+  @override
+  String get expensesRecurringScheduleLabel => 'الجدول الزمني';
+
+  @override
+  String get expensesRecurringScheduleDaily => 'يومي';
+
+  @override
+  String get expensesRecurringScheduleWeekly => 'أسبوعي';
+
+  @override
+  String get expensesRecurringScheduleMonthly => 'شهري';
+
+  @override
+  String get expensesRecurringScheduleYearly => 'سنوي';
+
+  @override
+  String get expensesRecurringAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesRecurringAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesRecurringAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesRecurringWalletLabel => 'المحفظة';
+
+  @override
+  String get expensesRecurringWalletRequired => 'اختر محفظة';
+
+  @override
+  String get expensesRecurringTypeLabel => 'نوع المعاملة';
+
+  @override
+  String get expensesRecurringCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesRecurringPayeeLabel => 'الدافع/المستفيد';
+
+  @override
+  String get expensesRecurringNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesRecurringNextRunLabel => 'التشغيل التالي';
+
+  @override
+  String get expensesRecurringStatusPaused => 'موقوف مؤقتاً';
+
+  @override
+  String get expensesRecurringStatusActive => 'نشط';
+
+  @override
+  String get expensesDebtTitle => 'الديون';
+
+  @override
+  String get expensesDebtListEmpty => 'لا توجد ديون مسجّلة';
+
+  @override
+  String get expensesDebtListEmptyBody =>
+      'تتبع الأموال التي تدين بها أو المستحقة لك.';
+
+  @override
+  String get expensesDebtListLoadError => 'تعذّر تحميل الديون. حاول مجدداً.';
+
+  @override
+  String get expensesDebtAddTitle => 'دين جديد';
+
+  @override
+  String get expensesDebtEditTitle => 'تعديل الدين';
+
+  @override
+  String get expensesDebtSave => 'حفظ الدين';
+
+  @override
+  String get expensesDebtSavedSuccess => 'تم حفظ الدين';
+
+  @override
+  String get expensesDebtUpdatedSuccess => 'تم تحديث الدين';
+
+  @override
+  String get expensesDebtSaveError => 'تعذّر حفظ الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtDeleteTitle => 'حذف الدين';
+
+  @override
+  String get expensesDebtDeleteBody => 'سيؤدي ذلك إلى حذف سجل الدين نهائياً.';
+
+  @override
+  String get expensesDebtDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesDebtDeletedSuccess => 'تم حذف الدين';
+
+  @override
+  String get expensesDebtDeleteError => 'تعذّر حذف الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtSettleTitle => 'تسجيل التسوية';
+
+  @override
+  String get expensesDebtSettleBody => 'تأكيد تسوية هذا الدين.';
+
+  @override
+  String get expensesDebtSettleConfirm => 'تسوية';
+
+  @override
+  String get expensesDebtSettleCancel => 'إلغاء';
+
+  @override
+  String get expensesDebtSettledSuccess => 'تم تسجيل تسوية الدين';
+
+  @override
+  String get expensesDebtSettleError => 'تعذّر تسوية الدين. حاول مجدداً.';
+
+  @override
+  String get expensesDebtCounterpartyLabel => 'الطرف المقابل';
+
+  @override
+  String get expensesDebtCounterpartyHint => 'اسم الشخص أو المنظمة';
+
+  @override
+  String get expensesDebtCounterpartyRequired => 'اسم الطرف المقابل مطلوب';
+
+  @override
+  String get expensesDebtAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesDebtAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesDebtAmountInvalid => 'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesDebtCurrencyLabel => 'العملة';
+
+  @override
+  String get expensesDebtCurrencyRequired => 'العملة مطلوبة';
+
+  @override
+  String get expensesDebtDirectionLabel => 'الاتجاه';
+
+  @override
+  String get expensesDebtDirectionIOwe => 'أنا مدين';
+
+  @override
+  String get expensesDebtDirectionOwedToMe => 'مستحق لي';
+
+  @override
+  String get expensesDebtDueDateLabel => 'تاريخ الاستحقاق';
+
+  @override
+  String get expensesDebtNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesDebtStatusSettled => 'مسوّى';
+
+  @override
+  String get expensesDebtStatusOutstanding => 'قائم';
+
+  @override
+  String get expensesEventTitle => 'الأحداث المالية';
+
+  @override
+  String get expensesEventListEmpty => 'لا توجد أحداث بعد';
+
+  @override
+  String get expensesEventListEmptyBody =>
+      'أنشئ حدثاً لتجميع المعاملات ذات الصلة.';
+
+  @override
+  String get expensesEventListLoadError => 'تعذّر تحميل الأحداث. حاول مجدداً.';
+
+  @override
+  String get expensesEventAddTitle => 'حدث جديد';
+
+  @override
+  String get expensesEventEditTitle => 'تعديل الحدث';
+
+  @override
+  String get expensesEventSave => 'حفظ الحدث';
+
+  @override
+  String get expensesEventSavedSuccess => 'تم حفظ الحدث';
+
+  @override
+  String get expensesEventUpdatedSuccess => 'تم تحديث الحدث';
+
+  @override
+  String get expensesEventSaveError => 'تعذّر حفظ الحدث. حاول مجدداً.';
+
+  @override
+  String get expensesEventDeleteTitle => 'حذف الحدث';
+
+  @override
+  String get expensesEventDeleteBody =>
+      'سيتم حذف الحدث. لن تُحذف المعاملات المرتبطة به.';
+
+  @override
+  String get expensesEventDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesEventDeletedSuccess => 'تم حذف الحدث';
+
+  @override
+  String get expensesEventDeleteError => 'تعذّر حذف الحدث. حاول مجدداً.';
+
+  @override
+  String get expensesEventNameLabel => 'اسم الحدث';
+
+  @override
+  String get expensesEventNameRequired => 'اسم الحدث مطلوب';
+
+  @override
+  String get expensesEventDescriptionLabel => 'الوصف';
+
+  @override
+  String get expensesEventStartDateLabel => 'تاريخ البداية';
+
+  @override
+  String get expensesEventEndDateLabel => 'تاريخ النهاية';
+
+  @override
+  String get expensesEventTotalSpendLabel => 'إجمالي الإنفاق';
+
+  @override
+  String get expensesEventLinkedTransactionsLabel => 'المعاملات المرتبطة';
+
+  @override
+  String get expensesEventLinkedTransactionsEmpty =>
+      'لا توجد معاملات مرتبطة بعد';
+
+  @override
+  String get expensesEventLinkTransactionsTitle => 'ربط المعاملات';
+
+  @override
+  String get expensesEventLinkTransactionsDone => 'تم';
+
+  @override
+  String get expensesEventLinkSuccess => 'تم ربط المعاملة';
+
+  @override
+  String get expensesEventLinkError => 'تعذّر ربط المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesEventUnlinkSuccess => 'تم إلغاء ربط المعاملة';
+
+  @override
+  String get expensesEventUnlinkError =>
+      'تعذّر إلغاء ربط المعاملة. حاول مجدداً.';
 }

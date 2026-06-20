@@ -109,6 +109,9 @@ import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_fx_form_screen.dart';
+import '../../features/expenses/ui/expenses_budget_list_screen.dart';
+import '../../features/expenses/ui/expenses_budget_form_screen.dart';
+import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -772,6 +775,30 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: 'expenses/budgets',
+                builder: (c, s) => const ExpensesBudgetListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesBudgetFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':budgetId',
+                    builder: (c, s) => ExpensesBudgetDetailScreen(
+                      budgetId: s.pathParameters['budgetId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => ExpensesBudgetFormScreen(
+                          budgetId: s.pathParameters['budgetId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -1192,8 +1219,14 @@ abstract final class AppRoutes {
       '/expenses/transactions/$id/edit';
   static String expensesTransactionFxCreate({String? walletId}) =>
       walletId != null
-          ? '/expenses/transactions/fx-transfer?walletId=$walletId'
-          : '/expenses/transactions/fx-transfer';
+      ? '/expenses/transactions/fx-transfer?walletId=$walletId'
+      : '/expenses/transactions/fx-transfer';
+
+  // Expenses — Budgets
+  static String expensesBudgetList() => '/expenses/budgets';
+  static String expensesBudgetCreate() => '/expenses/budgets/create';
+  static String expensesBudgetDetail(String id) => '/expenses/budgets/$id';
+  static String expensesBudgetEdit(String id) => '/expenses/budgets/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {

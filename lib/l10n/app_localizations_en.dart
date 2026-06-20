@@ -3772,12 +3772,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orContinueWith => 'Or continue with';
 
   @override
-  String get passwordTooShort => 'Password must be at least 8 characters';
-
-  @override
-  String get emailInvalidFormat => 'Please enter a valid email address';
-
-  @override
   String get notifBell => 'Notifications';
 
   @override
@@ -5420,600 +5414,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get fileTooLargeAttachment =>
-      'File too large — maximum 25 MB for attachments';
-
-  @override
-  String get fileTooLargeCsv => 'File too large — maximum 5 MB for CSV imports';
-
-  @override
-  String get invalidDeepLink =>
-      'Invalid link — subscription ID format not recognized';
-
-  @override
-  String get couldNotLoadTemplate => 'Couldn\'t load template.';
-
-  @override
-  String get replaceLabelBrandingHint => 'Replace only \'Hoomi\'';
-
-  @override
-  String get couldNotLoadCalendarEvents => 'Couldn\'t load calendar events';
-
-  @override
-  String get couldNotLoadLocation => 'Couldn\'t load location.';
-
-  @override
-  String get couldNotLoadTags => 'Couldn\'t load tags.';
-
-  @override
-  String get semanticsOpenShoppingList => 'Open shopping list';
-
-  @override
-  String get semanticsOpenShoppingItem => 'Toggle shopping item checked';
-
-  @override
-  String get semanticsOpenShoppingTemplate => 'Open shopping template';
-
-  @override
-  String get semanticsOpenSubscription => 'Open subscription details';
-
-  @override
-  String get semanticsPauseSubscription => 'Pause subscription';
-
-  @override
-  String get semanticsResumeSubscription => 'Resume subscription';
-
-  @override
-  String get semanticsSelectTag => 'Select tag';
-
-  @override
-  String get semanticsRemoveTag => 'Remove tag';
-
-  @override
-  String get semanticsOpenMaintenanceEntry => 'Open maintenance entry';
-
-  @override
-  String get semanticsOpenCalendarEvent => 'Open calendar event';
-
-  @override
-  String get semanticsSwitchCollection => 'Switch collection';
-
-  @override
-  String get semanticsOpenTemplate => 'Open template';
-
-  @override
-  String get semanticsOpenStatCard => 'View dashboard statistic';
-
-  @override
-  String get semanticsOpenRecentItem => 'Open recent item';
-
-  @override
-  String get semanticsOpenActiveShoppingList => 'Open active shopping list';
-
-  @override
-  String get semanticsAddSpoolMaterial => 'Add spool material';
-
-  @override
-  String get semanticsOpenShoppingTrip => 'Open shopping trip item';
-
-  @override
-  String get semanticsBarChart => 'Bar chart';
-
-  @override
-  String get semanticsLineChart => 'Line chart';
-
-  @override
-  String get semanticsPieChart => 'Pie chart';
-
-  @override
-  String get semanticsDonutChart => 'Donut chart';
-
-  @override
-  String get scannerManualEntryHint => 'Enter barcode or ISBN';
-
-  @override
-  String get scannerManualEntrySubmit => 'Search';
-
-  @override
-  String get utilities => 'Utilities';
-
-  @override
-  String get utilitiesTitle => 'Utilities';
-
-  @override
-  String get utilitiesLoadingMeters => 'Loading your meters…';
-
-  @override
-  String get utilitiesErrorState =>
-      'Could not load meters. Check your connection and try again.';
-
-  @override
-  String get utilitiesEmptyHeading => 'No meters yet';
-
-  @override
-  String get utilitiesEmptyBody =>
-      'Add your first meter to start tracking utilities.';
-
-  @override
-  String get utilitiesEmptyCta => 'Add Meter';
-
-  @override
-  String get utilitiesAddMeterTooltip => 'Add meter';
-
-  @override
-  String get utilitiesRefreshError => 'Could not refresh. Showing last data.';
-
-  @override
-  String get utilitiesSectionElectricity => 'Electricity';
-
-  @override
-  String get utilitiesSectionGas => 'Gas';
-
-  @override
-  String get utilitiesSectionWater => 'Water';
-
-  @override
-  String get utilitiesSectionHeating => 'Heating';
-
-  @override
-  String get utilitiesSectionOther => 'Other';
-
-  @override
-  String get utilitiesAddMeterTitle => 'Add Meter';
-
-  @override
-  String get utilitiesEditMeterTitle => 'Edit Meter';
-
-  @override
-  String get utilitiesMeterNameLabel => 'Name';
-
-  @override
-  String get utilitiesMeterNameHint => 'e.g. Main Electricity';
-
-  @override
-  String get utilitiesMeterNameRequired => 'Name is required';
-
-  @override
-  String get utilitiesMeterUnitLabel => 'Unit';
-
-  @override
-  String get utilitiesMeterUnitHint => 'e.g. kWh, m³';
-
-  @override
-  String get utilitiesMeterUnitRequired => 'Unit is required';
-
-  @override
-  String get utilitiesMeterTypeLabel => 'Type';
-
-  @override
-  String get utilitiesMeterTypeRequired => 'Select a meter type';
-
-  @override
-  String get utilitiesMeterIconLabel => 'Icon';
-
-  @override
-  String get utilitiesMeterNotesLabel => 'Notes';
-
-  @override
-  String get utilitiesMeterNotesHint => 'Optional notes';
-
-  @override
-  String get utilitiesSaveMeter => 'Save Meter';
-
-  @override
-  String get utilitiesSaveChanges => 'Save Changes';
-
-  @override
-  String get utilitiesMeterSavedSuccess => 'Meter saved';
-
-  @override
-  String get utilitiesMeterUpdatedSuccess => 'Changes saved';
-
-  @override
-  String get utilitiesMeterSaveError => 'Could not save meter. Try again.';
-
-  @override
-  String get utilitiesTypeElectricity => 'Electricity';
-
-  @override
-  String get utilitiesTypeGas => 'Gas';
-
-  @override
-  String get utilitiesTypeWater => 'Water';
-
-  @override
-  String get utilitiesTypeHeating => 'Heating';
-
-  @override
-  String get utilitiesTypeOther => 'Other';
-
-  @override
-  String utilitiesDeleteMeterTitle(String meterName) {
-    return 'Delete $meterName?';
-  }
-
-  @override
-  String get utilitiesDeleteMeterBody => 'This cannot be undone.';
-
-  @override
-  String get utilitiesDeleteMeterConfirm => 'Delete Meter';
-
-  @override
-  String get utilitiesDeleteMeterCancel => 'Keep Meter';
-
-  @override
-  String get utilitiesDeleteMeterSuccess => 'Meter deleted';
-
-  @override
-  String get utilitiesDeleteMeterError => 'Could not delete meter. Try again.';
-
-  @override
-  String get utilitiesMeterUnitDetailLabel => 'Unit';
-
-  @override
-  String get utilitiesMeterNotesDetailLabel => 'Notes';
-
-  @override
-  String get utilitiesMeterTypeDetailLabel => 'Type';
-
-  @override
-  String get utilitiesMeterIconDetailLabel => 'Icon';
-
-  @override
-  String get utilitiesEditMeterTooltip => 'Edit meter';
-
-  @override
-  String get utilitiesDeleteMeterTooltip => 'Delete meter';
-
-  @override
-  String utilitiesMeterCardSemantics(
-    String meterName,
-    String meterType,
-    String meterUnit,
-  ) {
-    return '$meterName, $meterType, $meterUnit';
-  }
-
-  @override
-  String utilitiesTypeIconSemantics(String meterType) {
-    return '$meterType meter';
-  }
-
-  @override
-  String get utilitiesContractsTitle => 'Contracts';
-
-  @override
-  String get utilitiesContractsEmpty => 'No contracts yet';
-
-  @override
-  String get utilitiesContractsEmptyBody =>
-      'Add a contract to track billing cycles and allowances for this meter.';
-
-  @override
-  String get utilitiesAddContractCta => 'Add Contract';
-
-  @override
-  String get utilitiesAddContractTitle => 'Add Contract';
-
-  @override
-  String get utilitiesEditContractTitle => 'Edit Contract';
-
-  @override
-  String get utilitiesContractAllowanceAmount => 'Allowance Amount';
-
-  @override
-  String get utilitiesContractAllowanceUnit => 'Allowance Unit';
-
-  @override
-  String get utilitiesContractAllowanceHint => 'e.g. kWh, m³';
-
-  @override
-  String get utilitiesContractAllowanceAmountRequired =>
-      'Allowance amount is required';
-
-  @override
-  String get utilitiesContractStandingCharge => 'Standing Charge';
-
-  @override
-  String get utilitiesContractStandingChargeInvalid => 'Enter a valid amount';
-
-  @override
-  String get utilitiesContractPrepayment => 'Prepayment Amount';
-
-  @override
-  String get utilitiesContractBillingCycle => 'Billing Cycle';
-
-  @override
-  String get utilitiesContractBillingCycleRequired =>
-      'Billing cycle is required';
-
-  @override
-  String get utilitiesContractBillingMonthly => 'Monthly';
-
-  @override
-  String get utilitiesContractBillingQuarterly => 'Quarterly';
-
-  @override
-  String get utilitiesContractBillingAnnual => 'Annual';
-
-  @override
-  String get utilitiesContractBillingCustom => 'Custom';
-
-  @override
-  String get utilitiesContractStartDate => 'Start Date';
-
-  @override
-  String get utilitiesContractEndDate => 'End Date';
-
-  @override
-  String get utilitiesContractEndDateInvalid =>
-      'End date must be after start date';
-
-  @override
-  String get utilitiesContractCostTierRules => 'Cost Tier Rules (JSON)';
-
-  @override
-  String get utilitiesContractSave => 'Save Contract';
-
-  @override
-  String get utilitiesContractSaveChanges => 'Save Changes';
-
-  @override
-  String get utilitiesContractSavedSuccess => 'Contract saved';
-
-  @override
-  String get utilitiesContractUpdatedSuccess => 'Contract updated';
-
-  @override
-  String get utilitiesContractSaveError =>
-      'Could not save contract. Try again.';
-
-  @override
-  String get utilitiesDeleteContractTitle => 'Delete contract?';
-
-  @override
-  String get utilitiesDeleteContractBody => 'This cannot be undone.';
-
-  @override
-  String get utilitiesDeleteContractConfirm => 'Delete Contract';
-
-  @override
-  String get utilitiesDeleteContractCancel => 'Keep Contract';
-
-  @override
-  String get utilitiesDeleteContractSuccess => 'Contract deleted';
-
-  @override
-  String get utilitiesDeleteContractError =>
-      'Could not delete contract. Try again.';
-
-  @override
-  String get utilitiesContractLoadError =>
-      'Could not load contracts. Try again.';
-
-  @override
-  String get utilitiesContractsRowLabel => 'Contracts';
-
-  @override
-  String get utilitiesReadingsRowLabel => 'Reading History';
-
-  @override
-  String get utilitiesDevicesRowLabel => 'Devices';
-
-  @override
-  String get utilitiesReadingsTitle => 'Reading History';
-
-  @override
-  String get utilitiesReadingsEmpty => 'No readings yet';
-
-  @override
-  String get utilitiesReadingsEmptyBody =>
-      'Record your first reading to start tracking usage.';
-
-  @override
-  String get utilitiesAddReadingTooltip => 'Record reading';
-
-  @override
-  String get utilitiesAddReadingTitle => 'Record Reading';
-
-  @override
-  String get utilitiesReadingValue => 'Value';
-
-  @override
-  String get utilitiesReadingValueHint => 'e.g. 12345.6';
-
-  @override
-  String get utilitiesReadingValueRequired => 'Value is required';
-
-  @override
-  String get utilitiesReadingMode => 'Mode';
-
-  @override
-  String get utilitiesReadingModeCumulative => 'Cumulative';
-
-  @override
-  String get utilitiesReadingModeDelta => 'Delta';
-
-  @override
-  String get utilitiesReadingTimestamp => 'Recorded at';
-
-  @override
-  String get utilitiesReadingNotes => 'Notes';
-
-  @override
-  String get utilitiesReadingNotesHint => 'Optional notes';
-
-  @override
-  String get utilitiesReadingSave => 'Save Reading';
-
-  @override
-  String get utilitiesReadingSavedSuccess => 'Reading recorded';
-
-  @override
-  String get utilitiesReadingSaveError => 'Could not save reading. Try again.';
-
-  @override
-  String get utilitiesReadingsLoadError =>
-      'Could not load readings. Try again.';
-
-  @override
-  String get utilitiesReadingsLoadingMore => 'Load more';
-
-  @override
-  String get utilitiesDeleteReadingConfirm => 'Delete Reading';
-
-  @override
-  String get utilitiesDeleteReadingSuccess => 'Reading deleted';
-
-  @override
-  String get utilitiesDeleteReadingError =>
-      'Could not delete reading. Try again.';
-
-  @override
-  String get utilitiesDevicesTitle => 'Devices';
-
-  @override
-  String get utilitiesDevicesEmpty => 'No devices yet';
-
-  @override
-  String get utilitiesDevicesEmptyBody =>
-      'Add devices connected to this meter.';
-
-  @override
-  String get utilitiesAddDeviceTooltip => 'Add device';
-
-  @override
-  String get utilitiesDeviceNameLabel => 'Name';
-
-  @override
-  String get utilitiesDeviceNameHint => 'e.g. Washing machine';
-
-  @override
-  String get utilitiesDeviceNameRequired => 'Name is required';
-
-  @override
-  String get utilitiesDevicePowerLabel => 'Power (watts)';
-
-  @override
-  String get utilitiesDevicePowerHint => 'e.g. 2000';
-
-  @override
-  String get utilitiesDeviceNotesLabel => 'Notes';
-
-  @override
-  String get utilitiesDeviceNotesHint => 'Optional notes';
-
-  @override
-  String get utilitiesDeviceAddTitle => 'Add Device';
-
-  @override
-  String get utilitiesDeviceRenameTitle => 'Edit Device';
-
-  @override
-  String get utilitiesDeviceSave => 'Save Device';
-
-  @override
-  String get utilitiesDeviceSaveError => 'Could not save device. Try again.';
-
-  @override
-  String get utilitiesDeleteDeviceTitle => 'Remove device?';
-
-  @override
-  String get utilitiesDeleteDeviceBody => 'This cannot be undone.';
-
-  @override
-  String get utilitiesDeleteDeviceConfirm => 'Remove Device';
-
-  @override
-  String get utilitiesDeleteDeviceCancel => 'Keep Device';
-
-  @override
-  String get utilitiesDeleteDeviceSuccess => 'Device removed';
-
-  @override
-  String get utilitiesDeleteDeviceError =>
-      'Could not remove device. Try again.';
-
-  @override
-  String get utilitiesDevicesLoadError => 'Could not load devices. Try again.';
-
-  @override
-  String get utilitiesCostEngineRowLabel => 'Cost Engine';
-
-  @override
-  String get utilitiesCostEngineTitle => 'Cost Engine';
-
-  @override
-  String get utilitiesCostEngineConsumed => 'Consumed to date';
-
-  @override
-  String get utilitiesCostEngineCost => 'Cost to date';
-
-  @override
-  String get utilitiesCostEnginePrepayBalance => 'Prepayment balance';
-
-  @override
-  String get utilitiesCostEngineProjection => 'Projection';
-
-  @override
-  String utilitiesCostEngineDaysRemaining(int days) {
-    return '~$days days remaining';
-  }
-
-  @override
-  String get utilitiesCostEngineLoadError =>
-      'Could not load cost engine data. Try again.';
-
-  @override
-  String get utilitiesStatsRowLabel => 'Usage Stats';
-
-  @override
-  String get utilitiesStatsTitle => 'Usage Stats';
-
-  @override
-  String get utilitiesStatsAnomaliesHeading => 'Anomaly Alerts';
-
-  @override
-  String get utilitiesStatsNoAnomalies => 'No anomalies detected';
-
-  @override
-  String get utilitiesStatsPeriod7d => '7D';
-
-  @override
-  String get utilitiesStatsPeriod1m => '1M';
-
-  @override
-  String get utilitiesStatsPeriod3m => '3M';
-
-  @override
-  String get utilitiesStatsPeriod1y => '1Y';
-
-  @override
-  String get utilitiesStatsLoadError => 'Could not load stats. Try again.';
-
-  @override
-  String get utilitiesStatsEmpty => 'No readings in this period';
-
-  @override
-  String get utilitiesHaSectionTitle => 'Device Breakdown';
-
-  @override
-  String get utilitiesHaLoadError => 'Could not load HomeAssistant data.';
-
-  @override
-  String get utilitiesWidgetSectionHeader => 'Utilities';
-
-  @override
-  String get utilitiesWidgetLoadError => '—';
-
-  @override
-  String get utilitiesCsvExportAction => 'Download CSV';
-
-  @override
-  String get utilitiesCsvExportError => 'Could not export CSV. Try again.';
-
-  // ─── Expenses — Wallets ────────────────────────────────────────────────────
-  @override
   String get expensesWalletsTitle => 'Wallets';
 
   @override
@@ -6155,10 +5555,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesWalletDeletedSuccess => 'Wallet deleted';
 
   @override
-  String get expensesWalletDeleteError =>
-      'Could not delete wallet. Try again.';
+  String get expensesWalletDeleteError => 'Could not delete wallet. Try again.';
 
-  // ─── Expenses — Categories ─────────────────────────────────────────────────
   @override
   String get expensesCategoriesTitle => 'Categories';
 
@@ -6208,7 +5606,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String expensesCategoryChildCount(int count) {
-    return count == 1 ? '1 subcategory' : '$count subcategories';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count subcategories',
+      one: '1 subcategory',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -6224,8 +5628,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesCategoryUpdatedSuccess => 'Changes saved';
 
   @override
-  String get expensesCategorySaveError =>
-      'Could not save category. Try again.';
+  String get expensesCategorySaveError => 'Could not save category. Try again.';
 
   @override
   String get expensesCategoriesLoadError =>
@@ -6254,7 +5657,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesDeleteCategoryError =>
       'Could not delete category. Try again.';
 
-  // Expenses — Transactions
   @override
   String get expensesTransactionTitle => 'Transactions';
 
@@ -6424,13 +5826,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesTransactionFxRateRequired => 'FX rate is required';
 
   @override
-  String get expensesTransactionFxRateInvalid =>
-      'Enter a valid positive rate';
+  String get expensesTransactionFxRateInvalid => 'Enter a valid positive rate';
 
   @override
   String expensesTransactionFxRateDisplay(
-          String source, String rate, String dest) =>
-      '1 $source = $rate $dest';
+    String source,
+    String rate,
+    String dest,
+  ) {
+    return '1 $source = $rate $dest';
+  }
 
   @override
   String get expensesTransactionFxSave => 'Create FX Transfer';
@@ -6450,4 +5855,422 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesTransactionViewTransactions => 'View Transactions';
+
+  @override
+  String get expensesBudgetTitle => 'Budgets';
+
+  @override
+  String get expensesBudgetListEmpty => 'No budgets yet';
+
+  @override
+  String get expensesBudgetListEmptyBody =>
+      'Create a budget to start tracking your spending.';
+
+  @override
+  String get expensesBudgetListLoadError =>
+      'Could not load budgets. Try again.';
+
+  @override
+  String get expensesBudgetAddTitle => 'New Budget';
+
+  @override
+  String get expensesBudgetEditTitle => 'Edit Budget';
+
+  @override
+  String get expensesBudgetSave => 'Save Budget';
+
+  @override
+  String get expensesBudgetSavedSuccess => 'Budget saved';
+
+  @override
+  String get expensesBudgetUpdatedSuccess => 'Budget updated';
+
+  @override
+  String get expensesBudgetSaveError => 'Could not save budget. Try again.';
+
+  @override
+  String get expensesBudgetDeleteTitle => 'Delete Budget';
+
+  @override
+  String get expensesBudgetDeleteBody =>
+      'This will permanently remove the budget.';
+
+  @override
+  String get expensesBudgetDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesBudgetDeleteCancel => 'Keep';
+
+  @override
+  String get expensesBudgetDeletedSuccess => 'Budget deleted';
+
+  @override
+  String get expensesBudgetDeleteError => 'Could not delete budget. Try again.';
+
+  @override
+  String get expensesBudgetCategoryLabel => 'Category';
+
+  @override
+  String get expensesBudgetCategoryRequired => 'Select a category';
+
+  @override
+  String get expensesBudgetPeriodLabel => 'Period';
+
+  @override
+  String get expensesBudgetPeriodMonthly => 'Monthly';
+
+  @override
+  String get expensesBudgetPeriodWeekly => 'Weekly';
+
+  @override
+  String get expensesBudgetPeriodCustom => 'Custom';
+
+  @override
+  String get expensesBudgetLimitLabel => 'Spending Limit';
+
+  @override
+  String get expensesBudgetLimitRequired => 'Spending limit is required';
+
+  @override
+  String get expensesBudgetLimitInvalid => 'Enter a valid positive amount';
+
+  @override
+  String get expensesBudgetAlertThresholdLabel => 'Alert at';
+
+  @override
+  String get expensesBudgetAlertThresholdHint => 'e.g. 0.75 for 75%';
+
+  @override
+  String get expensesBudgetStartDateLabel => 'Start Date';
+
+  @override
+  String get expensesBudgetEndDateLabel => 'End Date';
+
+  @override
+  String expensesBudgetProgressLabel(String percent) {
+    return '$percent% used';
+  }
+
+  @override
+  String expensesBudgetProgressOf(String current, String limit) {
+    return '$current of $limit';
+  }
+
+  @override
+  String get expensesRecurringTitle => 'Recurring Rules';
+
+  @override
+  String get expensesRecurringListEmpty => 'No recurring rules yet';
+
+  @override
+  String get expensesRecurringListEmptyBody =>
+      'Set up a rule to auto-post transactions on a schedule.';
+
+  @override
+  String get expensesRecurringListLoadError =>
+      'Could not load recurring rules. Try again.';
+
+  @override
+  String get expensesRecurringAddTitle => 'New Rule';
+
+  @override
+  String get expensesRecurringEditTitle => 'Edit Rule';
+
+  @override
+  String get expensesRecurringSave => 'Save Rule';
+
+  @override
+  String get expensesRecurringSavedSuccess => 'Rule saved';
+
+  @override
+  String get expensesRecurringUpdatedSuccess => 'Rule updated';
+
+  @override
+  String get expensesRecurringSaveError => 'Could not save rule. Try again.';
+
+  @override
+  String get expensesRecurringDeleteTitle => 'Delete Rule';
+
+  @override
+  String get expensesRecurringDeleteBody =>
+      'This will remove the recurring rule permanently.';
+
+  @override
+  String get expensesRecurringDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesRecurringDeletedSuccess => 'Rule deleted';
+
+  @override
+  String get expensesRecurringDeleteError =>
+      'Could not delete rule. Try again.';
+
+  @override
+  String get expensesRecurringPause => 'Pause';
+
+  @override
+  String get expensesRecurringResume => 'Resume';
+
+  @override
+  String get expensesRecurringPauseError =>
+      'Could not update rule status. Try again.';
+
+  @override
+  String get expensesRecurringPausedSuccess => 'Rule paused';
+
+  @override
+  String get expensesRecurringResumedSuccess => 'Rule resumed';
+
+  @override
+  String get expensesRecurringScheduleLabel => 'Schedule';
+
+  @override
+  String get expensesRecurringScheduleDaily => 'Daily';
+
+  @override
+  String get expensesRecurringScheduleWeekly => 'Weekly';
+
+  @override
+  String get expensesRecurringScheduleMonthly => 'Monthly';
+
+  @override
+  String get expensesRecurringScheduleYearly => 'Yearly';
+
+  @override
+  String get expensesRecurringAmountLabel => 'Amount';
+
+  @override
+  String get expensesRecurringAmountRequired => 'Amount is required';
+
+  @override
+  String get expensesRecurringAmountInvalid => 'Enter a valid positive amount';
+
+  @override
+  String get expensesRecurringWalletLabel => 'Wallet';
+
+  @override
+  String get expensesRecurringWalletRequired => 'Select a wallet';
+
+  @override
+  String get expensesRecurringTypeLabel => 'Transaction Type';
+
+  @override
+  String get expensesRecurringCategoryLabel => 'Category';
+
+  @override
+  String get expensesRecurringPayeeLabel => 'Payee';
+
+  @override
+  String get expensesRecurringNotesLabel => 'Notes';
+
+  @override
+  String get expensesRecurringNextRunLabel => 'Next Run';
+
+  @override
+  String get expensesRecurringStatusPaused => 'Paused';
+
+  @override
+  String get expensesRecurringStatusActive => 'Active';
+
+  @override
+  String get expensesDebtTitle => 'Debts';
+
+  @override
+  String get expensesDebtListEmpty => 'No debts recorded';
+
+  @override
+  String get expensesDebtListEmptyBody => 'Track money you owe or are owed.';
+
+  @override
+  String get expensesDebtListLoadError => 'Could not load debts. Try again.';
+
+  @override
+  String get expensesDebtAddTitle => 'New Debt';
+
+  @override
+  String get expensesDebtEditTitle => 'Edit Debt';
+
+  @override
+  String get expensesDebtSave => 'Save Debt';
+
+  @override
+  String get expensesDebtSavedSuccess => 'Debt saved';
+
+  @override
+  String get expensesDebtUpdatedSuccess => 'Debt updated';
+
+  @override
+  String get expensesDebtSaveError => 'Could not save debt. Try again.';
+
+  @override
+  String get expensesDebtDeleteTitle => 'Delete Debt';
+
+  @override
+  String get expensesDebtDeleteBody =>
+      'This will permanently remove the debt record.';
+
+  @override
+  String get expensesDebtDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesDebtDeletedSuccess => 'Debt deleted';
+
+  @override
+  String get expensesDebtDeleteError => 'Could not delete debt. Try again.';
+
+  @override
+  String get expensesDebtSettleTitle => 'Mark as Settled';
+
+  @override
+  String get expensesDebtSettleBody =>
+      'Confirm that this debt has been settled.';
+
+  @override
+  String get expensesDebtSettleConfirm => 'Settle';
+
+  @override
+  String get expensesDebtSettleCancel => 'Cancel';
+
+  @override
+  String get expensesDebtSettledSuccess => 'Debt marked as settled';
+
+  @override
+  String get expensesDebtSettleError => 'Could not settle debt. Try again.';
+
+  @override
+  String get expensesDebtCounterpartyLabel => 'Counterparty';
+
+  @override
+  String get expensesDebtCounterpartyHint => 'Name of person or organisation';
+
+  @override
+  String get expensesDebtCounterpartyRequired =>
+      'Counterparty name is required';
+
+  @override
+  String get expensesDebtAmountLabel => 'Amount';
+
+  @override
+  String get expensesDebtAmountRequired => 'Amount is required';
+
+  @override
+  String get expensesDebtAmountInvalid => 'Enter a valid positive amount';
+
+  @override
+  String get expensesDebtCurrencyLabel => 'Currency';
+
+  @override
+  String get expensesDebtCurrencyRequired => 'Currency is required';
+
+  @override
+  String get expensesDebtDirectionLabel => 'Direction';
+
+  @override
+  String get expensesDebtDirectionIOwe => 'I Owe';
+
+  @override
+  String get expensesDebtDirectionOwedToMe => 'Owed to Me';
+
+  @override
+  String get expensesDebtDueDateLabel => 'Due Date';
+
+  @override
+  String get expensesDebtNotesLabel => 'Notes';
+
+  @override
+  String get expensesDebtStatusSettled => 'Settled';
+
+  @override
+  String get expensesDebtStatusOutstanding => 'Outstanding';
+
+  @override
+  String get expensesEventTitle => 'Finance Events';
+
+  @override
+  String get expensesEventListEmpty => 'No events yet';
+
+  @override
+  String get expensesEventListEmptyBody =>
+      'Create an event to group related transactions.';
+
+  @override
+  String get expensesEventListLoadError => 'Could not load events. Try again.';
+
+  @override
+  String get expensesEventAddTitle => 'New Event';
+
+  @override
+  String get expensesEventEditTitle => 'Edit Event';
+
+  @override
+  String get expensesEventSave => 'Save Event';
+
+  @override
+  String get expensesEventSavedSuccess => 'Event saved';
+
+  @override
+  String get expensesEventUpdatedSuccess => 'Event updated';
+
+  @override
+  String get expensesEventSaveError => 'Could not save event. Try again.';
+
+  @override
+  String get expensesEventDeleteTitle => 'Delete Event';
+
+  @override
+  String get expensesEventDeleteBody =>
+      'This will remove the event. Linked transactions are not deleted.';
+
+  @override
+  String get expensesEventDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesEventDeletedSuccess => 'Event deleted';
+
+  @override
+  String get expensesEventDeleteError => 'Could not delete event. Try again.';
+
+  @override
+  String get expensesEventNameLabel => 'Event Name';
+
+  @override
+  String get expensesEventNameRequired => 'Event name is required';
+
+  @override
+  String get expensesEventDescriptionLabel => 'Description';
+
+  @override
+  String get expensesEventStartDateLabel => 'Start Date';
+
+  @override
+  String get expensesEventEndDateLabel => 'End Date';
+
+  @override
+  String get expensesEventTotalSpendLabel => 'Total Spend';
+
+  @override
+  String get expensesEventLinkedTransactionsLabel => 'Linked Transactions';
+
+  @override
+  String get expensesEventLinkedTransactionsEmpty =>
+      'No transactions linked yet';
+
+  @override
+  String get expensesEventLinkTransactionsTitle => 'Link Transactions';
+
+  @override
+  String get expensesEventLinkTransactionsDone => 'Done';
+
+  @override
+  String get expensesEventLinkSuccess => 'Transaction linked';
+
+  @override
+  String get expensesEventLinkError => 'Could not link transaction. Try again.';
+
+  @override
+  String get expensesEventUnlinkSuccess => 'Transaction unlinked';
+
+  @override
+  String get expensesEventUnlinkError =>
+      'Could not unlink transaction. Try again.';
 }
