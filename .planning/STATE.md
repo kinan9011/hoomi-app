@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
-status: in_progress
-stopped_at: "Phase 79 Plan 05 complete — integration sweep: build_runner, gen-l10n, analyze, smoke test all passed"
-last_updated: "2026-06-20T16:47:00.000Z"
-last_activity: 2026-06-20 — Phase 79 Plan 05 complete (integration sweep: 0 errors, 3 smoke tests passed, all Phase 79 l10n keys confirmed)
+status: completed
+stopped_at: context exhaustion at 75% (2026-06-20)
+last_updated: "2026-06-20T14:47:27.730Z"
+last_activity: 2026-06-20 — Phase 80 complete (Utilities Advanced — cost engine, stats, dashboard widget, CSV export, HA ingestion)
 progress:
   total_phases: 55
-  completed_phases: 39
-  total_plans: 186
-  completed_plans: 182
-  percent: 71
+  completed_phases: 41
+  total_plans: 196
+  completed_plans: 196
+  percent: 75
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-20)
 
 ## Current Position
 
-Phase: 80 (Utilities Advanced) — next
-Status: Phase 79 complete; advancing to Phase 80
-Last activity: 2026-06-20 — Phase 79 complete (Utilities Core Screens — contracts, readings, devices)
+Phase: 81 (Expenses Foundation) — next
+Status: Phase 80 complete; advancing to Phase 81
+Last activity: 2026-06-20 — Phase 80 complete (Utilities Advanced — cost engine, stats, dashboard, CSV export, HA)
 
 ```
-v7.0 Progress: [██░░░░░░░░] 20% (2/10 phases)
+v7.0 Progress: [███░░░░░░░] 30% (3/10 phases)
 ```
 
 ## Milestone v7.0 — IN PROGRESS
@@ -43,7 +43,7 @@ v7.0 Progress: [██░░░░░░░░] 20% (2/10 phases)
 |-------|------|-------------|--------|
 | 78 | Utilities Foundation | UTIL-01, UTIL-02, UTIL-12 | ✅ Complete 2026-06-20 |
 | 79 | Utilities Core Screens | UTIL-03, UTIL-04, UTIL-05, UTIL-06 | ✅ Complete 2026-06-20 |
-| 80 | Utilities Advanced | UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11 | Not started |
+| 80 | Utilities Advanced | UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11 | ✅ Complete 2026-06-20 |
 | 81 | Expenses Foundation | EXP-01, EXP-02, EXP-13 | Not started |
 | 82 | Expenses Core Transactions | EXP-03, EXP-04, EXP-10, EXP-12 | Not started |
 | 83 | Expenses Planning | EXP-05, EXP-06, EXP-07, EXP-08 | Not started |
@@ -147,8 +147,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-20T16:45:00.000Z
-Stopped at: Phase 79 Plan 04 complete — device list screen + controller + routes
+Last session: 2026-06-20T14:47:27.721Z
+Stopped at: context exhaustion at 75% (2026-06-20)
 Resume file: None
 
 ## Next Command
