@@ -5785,4 +5785,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesDevicesRowLabel => 'الأجهزة';
+
+  @override
+  String get utilitiesReadingsTitle => 'سجل القراءات';
+
+  @override
+  String get utilitiesReadingsEmpty => 'لا توجد قراءات بعد';
+
+  @override
+  String get utilitiesReadingsEmptyBody =>
+      'سجّل أول قراءة لبدء تتبع الاستهلاك.';
+
+  @override
+  String get utilitiesAddReadingTooltip => 'تسجيل قراءة';
+
+  @override
+  String get utilitiesAddReadingTitle => 'تسجيل قراءة';
+
+  @override
+  String get utilitiesReadingValue => 'القيمة';
+
+  @override
+  String get utilitiesReadingValueHint => 'مثال: 12345.6';
+
+  @override
+  String get utilitiesReadingValueRequired => 'القيمة مطلوبة';
+
+  @override
+  String get utilitiesReadingMode => 'النوع';
+
+  @override
+  String get utilitiesReadingModeCumulative => 'تراكمي';
+
+  @override
+  String get utilitiesReadingModeDelta => 'فارق';
+
+  @override
+  String get utilitiesReadingTimestamp => 'وقت التسجيل';
+
+  @override
+  String get utilitiesReadingNotes => 'ملاحظات';
+
+  @override
+  String get utilitiesReadingNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get utilitiesReadingSave => 'حفظ القراءة';
+
+  @override
+  String get utilitiesReadingSavedSuccess => 'تم تسجيل القراءة';
+
+  @override
+  String get utilitiesReadingSaveError => 'تعذر حفظ القراءة. حاول مجدداً.';
+
+  @override
+  String get utilitiesReadingsLoadError => 'تعذر تحميل القراءات. حاول مجدداً.';
+
+  @override
+  String get utilitiesReadingsLoadingMore => 'تحميل المزيد';
+
+  @override
+  String get utilitiesDeleteReadingConfirm => 'حذف القراءة';
+
+  @override
+  String get utilitiesDeleteReadingSuccess => 'تم حذف القراءة';
+
+  @override
+  String get utilitiesDeleteReadingError => 'تعذر حذف القراءة. حاول مجدداً.';
 }

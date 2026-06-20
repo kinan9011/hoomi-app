@@ -5799,4 +5799,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utilitiesDevicesRowLabel => 'Devices';
+
+  @override
+  String get utilitiesReadingsTitle => 'Reading History';
+
+  @override
+  String get utilitiesReadingsEmpty => 'No readings yet';
+
+  @override
+  String get utilitiesReadingsEmptyBody =>
+      'Record your first reading to start tracking usage.';
+
+  @override
+  String get utilitiesAddReadingTooltip => 'Record reading';
+
+  @override
+  String get utilitiesAddReadingTitle => 'Record Reading';
+
+  @override
+  String get utilitiesReadingValue => 'Value';
+
+  @override
+  String get utilitiesReadingValueHint => 'e.g. 12345.6';
+
+  @override
+  String get utilitiesReadingValueRequired => 'Value is required';
+
+  @override
+  String get utilitiesReadingMode => 'Mode';
+
+  @override
+  String get utilitiesReadingModeCumulative => 'Cumulative';
+
+  @override
+  String get utilitiesReadingModeDelta => 'Delta';
+
+  @override
+  String get utilitiesReadingTimestamp => 'Recorded at';
+
+  @override
+  String get utilitiesReadingNotes => 'Notes';
+
+  @override
+  String get utilitiesReadingNotesHint => 'Optional notes';
+
+  @override
+  String get utilitiesReadingSave => 'Save Reading';
+
+  @override
+  String get utilitiesReadingSavedSuccess => 'Reading recorded';
+
+  @override
+  String get utilitiesReadingSaveError => 'Could not save reading. Try again.';
+
+  @override
+  String get utilitiesReadingsLoadError =>
+      'Could not load readings. Try again.';
+
+  @override
+  String get utilitiesReadingsLoadingMore => 'Load more';
+
+  @override
+  String get utilitiesDeleteReadingConfirm => 'Delete Reading';
+
+  @override
+  String get utilitiesDeleteReadingSuccess => 'Reading deleted';
+
+  @override
+  String get utilitiesDeleteReadingError =>
+      'Could not delete reading. Try again.';
 }

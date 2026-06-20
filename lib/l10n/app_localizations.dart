@@ -10955,6 +10955,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Devices'**
   String get utilitiesDevicesRowLabel;
+
+  /// No description provided for @utilitiesReadingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading History'**
+  String get utilitiesReadingsTitle;
+
+  /// No description provided for @utilitiesReadingsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings yet'**
+  String get utilitiesReadingsEmpty;
+
+  /// No description provided for @utilitiesReadingsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first reading to start tracking usage.'**
+  String get utilitiesReadingsEmptyBody;
+
+  /// No description provided for @utilitiesAddReadingTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Record reading'**
+  String get utilitiesAddReadingTooltip;
+
+  /// No description provided for @utilitiesAddReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Reading'**
+  String get utilitiesAddReadingTitle;
+
+  /// No description provided for @utilitiesReadingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get utilitiesReadingValue;
+
+  /// No description provided for @utilitiesReadingValueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 12345.6'**
+  String get utilitiesReadingValueHint;
+
+  /// No description provided for @utilitiesReadingValueRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Value is required'**
+  String get utilitiesReadingValueRequired;
+
+  /// No description provided for @utilitiesReadingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get utilitiesReadingMode;
+
+  /// No description provided for @utilitiesReadingModeCumulative.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative'**
+  String get utilitiesReadingModeCumulative;
+
+  /// No description provided for @utilitiesReadingModeDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Delta'**
+  String get utilitiesReadingModeDelta;
+
+  /// No description provided for @utilitiesReadingTimestamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded at'**
+  String get utilitiesReadingTimestamp;
+
+  /// No description provided for @utilitiesReadingNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesReadingNotes;
+
+  /// No description provided for @utilitiesReadingNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional notes'**
+  String get utilitiesReadingNotesHint;
+
+  /// No description provided for @utilitiesReadingSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Reading'**
+  String get utilitiesReadingSave;
+
+  /// No description provided for @utilitiesReadingSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading recorded'**
+  String get utilitiesReadingSavedSuccess;
+
+  /// No description provided for @utilitiesReadingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save reading. Try again.'**
+  String get utilitiesReadingSaveError;
+
+  /// No description provided for @utilitiesReadingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load readings. Try again.'**
+  String get utilitiesReadingsLoadError;
+
+  /// No description provided for @utilitiesReadingsLoadingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get utilitiesReadingsLoadingMore;
+
+  /// No description provided for @utilitiesDeleteReadingConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Reading'**
+  String get utilitiesDeleteReadingConfirm;
+
+  /// No description provided for @utilitiesDeleteReadingSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading deleted'**
+  String get utilitiesDeleteReadingSuccess;
+
+  /// No description provided for @utilitiesDeleteReadingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete reading. Try again.'**
+  String get utilitiesDeleteReadingError;
 }
 
 class _AppLocalizationsDelegate
