@@ -1113,7 +1113,14 @@ Plans:
   4. All Utilities UI text (labels, buttons, empty states, error messages) renders correctly in both English and Arabic, with RTL layout in Arabic mode
   5. `flutter analyze` reports 0 errors after `build_runner` generates models and providers
 
-**Plans:** TBD
+**Plans:** 5 plans
+Plans:
+- [ ] 78-01-PLAN.md — Freezed models + API paths + UtilitiesRepository (UTIL-01, UTIL-02)
+- [ ] 78-02-PLAN.md — Localization (44 ARB keys EN+AR) + navigation wiring (UTIL-12)
+- [ ] 78-03-PLAN.md — UtilitiesMetersController + UtilitiesMeterFormController (UTIL-01, UTIL-02)
+- [ ] 78-04-PLAN.md — Dashboard + Form + Detail screens + MeterCard widget (UTIL-01, UTIL-02, UTIL-12)
+- [ ] 78-05-PLAN.md — build_runner generation + analyze + smoke test + human verification (UTIL-01, UTIL-02, UTIL-12)
+
 **UI hint**: yes
 
 ### Phase 79: Utilities Core Screens
