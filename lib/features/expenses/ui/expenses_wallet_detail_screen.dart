@@ -386,6 +386,17 @@ class _WalletDetailBody extends StatelessWidget {
                 valueColor: colors.warning,
               ),
             ],
+            const SizedBox(height: HoomiSpacing.lg),
+            // View Transactions
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(l10n.expensesTransactionViewTransactions),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  context.push(AppRoutes.expensesWalletTransactions(wallet.id)),
+            ),
+            Divider(color: colors.hairlineSoft),
           ],
         ),
       ),
