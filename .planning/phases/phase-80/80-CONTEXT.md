@@ -37,7 +37,7 @@ Does NOT include: any changes to contracts, readings entry, or device management
 ### CSV Export & HomeAssistant (UTIL-10, UTIL-11)
 - CSV export triggered via `PopupMenuButton` in AppBar of `UtilitiesReadingHistoryScreen` (keeps FAB clean)
 - Export scope: all readings for that meter (no date range picker — YAGNI)
-- CSV generated client-side from readings list; shared via `share_plus` `SharePlus.instance.share(XFile(...))`
+- CSV generated client-side from readings list; shared via `Share.shareXFiles([XFile(file.path)])` static API (NOT `SharePlus.instance.share` — codebase uses static form per RESEARCH.md findings)
 - HomeAssistant ingestion section rendered in `UtilitiesMeterDetailScreen` as a dedicated card section
 - Hide HA section entirely when API returns null or empty data
 

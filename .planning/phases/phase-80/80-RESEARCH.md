@@ -716,22 +716,16 @@ Use `DefaultTabController` wrapping the `Scaffold` — simpler than manual `TabC
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Anomaly field structure**
-   - What we know: CONTEXT.md says "anomaly-flagged readings highlighted in distinct color"; backend "anomaly flags" exist
-   - What's unclear: Is it `isAnomaly: bool` per reading, or a separate `anomalyIds: List<String>` list, or a separate `/anomalies` endpoint?
-   - Recommendation: Model with `@Default(false) bool isAnomaly` on `AnnotatedReading`; if backend uses different shape, only the model needs updating
+1. **Anomaly field structure** — RESOLVED
+   - Decision: Model with `@Default(false) bool isAnomaly` on `AnnotatedReading`. If backend returns a different shape, only `fromJson` needs updating — UI filtering (`where((r) => r.isAnomaly)`) stays unchanged.
 
-2. **HA ingestion 404 vs empty list**
-   - What we know: CONTEXT.md says "hide HA section when API returns null or empty"
-   - What's unclear: Does the backend return 404 (no HA configured) or 200 with empty list?
-   - Recommendation: Handle both — `fetchHaIngestion` returns `null` on 404 (catch DioException with 404 status and return null instead of throwing); hide section on null or empty devices list
+2. **HA ingestion 404 vs empty list** — RESOLVED
+   - Decision: Handle both. `fetchHaIngestion` catches DioException with status 404 and returns `null`. Section hidden when result is null OR when `devices` list is empty.
 
-3. **Cost engine period context**
-   - What we know: "consumption to date, cost to date" implies a billing period; `MeterContractOut` has `startDate`/`endDate`/`billingCycle`
-   - What's unclear: Does the cost engine endpoint derive period from the active contract automatically, or does it need a contract ID parameter?
-   - Recommendation: Call without parameters first; if 400 error, add `?contractId=` parameter
+3. **Cost engine period context** — RESOLVED
+   - Decision: Call `/cost-engine` without parameters (backend derives period from active contract). [ASSUMED] — if 400 error at runtime, add `?contractId=<activeContractId>` query param.
 
 ---
 
