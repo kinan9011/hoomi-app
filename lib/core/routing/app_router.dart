@@ -108,6 +108,7 @@ import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_device_list_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
 import '../../features/utilities/ui/utilities_cost_engine_screen.dart';
+import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
 import '../../features/tags/ui/tags_list_screen.dart';
@@ -614,6 +615,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                           meterId: s.pathParameters['id']!,
                         ),
                       ),
+                      GoRoute(
+                        path: 'stats',
+                        builder: (c, s) => UtilitiesStatsScreen(
+                          meterId: s.pathParameters['id']!,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -1030,6 +1037,7 @@ abstract final class AppRoutes {
   static String utilitiesDevices(String id) => '/utilities/meters/$id/devices';
   static String utilitiesCostEngine(String id) =>
       '/utilities/meters/$id/cost-engine';
+  static String utilitiesStats(String id) => '/utilities/meters/$id/stats';
   static const subscriptions = '/subscriptions';
   static const selfHostPurchase = '/subscriptions/self-host-purchase';
   static const chores = '/chores';

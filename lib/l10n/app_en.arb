@@ -2588,5 +2588,15 @@
       "days": {"type": "int"}
     }
   },
-  "utilitiesCostEngineLoadError": "Could not load cost engine data. Try again."
+  "utilitiesCostEngineLoadError": "Could not load cost engine data. Try again.",
+  "utilitiesStatsRowLabel": "Usage Stats",
+  "utilitiesStatsTitle": "Usage Stats",
+  "utilitiesStatsAnomaliesHeading": "Anomaly Alerts",
+  "utilitiesStatsNoAnomalies": "No anomalies detected",
+  "utilitiesStatsPeriod7d": "7D",
+  "utilitiesStatsPeriod1m": "1M",
+  "utilitiesStatsPeriod3m": "3M",
+  "utilitiesStatsPeriod1y": "1Y",
+  "utilitiesStatsLoadError": "Could not load stats. Try again.",
+  "utilitiesStatsEmpty": "No readings in this period"
 }

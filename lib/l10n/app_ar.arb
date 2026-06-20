@@ -2101,5 +2101,15 @@
       "days": {"type": "int"}
     }
   },
-  "utilitiesCostEngineLoadError": "تعذّر تحميل بيانات محرك التكلفة. حاول مرة أخرى."
+  "utilitiesCostEngineLoadError": "تعذّر تحميل بيانات محرك التكلفة. حاول مرة أخرى.",
+  "utilitiesStatsRowLabel": "إحصائيات الاستخدام",
+  "utilitiesStatsTitle": "إحصائيات الاستخدام",
+  "utilitiesStatsAnomaliesHeading": "تنبيهات الشذوذ",
+  "utilitiesStatsNoAnomalies": "لم يتم اكتشاف أي شذوذ",
+  "utilitiesStatsPeriod7d": "7 أيام",
+  "utilitiesStatsPeriod1m": "1 شهر",
+  "utilitiesStatsPeriod3m": "3 أشهر",
+  "utilitiesStatsPeriod1y": "1 سنة",
+  "utilitiesStatsLoadError": "تعذّر تحميل الإحصائيات. حاول مرة أخرى.",
+  "utilitiesStatsEmpty": "لا توجد قراءات في هذه الفترة"
 }

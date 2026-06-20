@@ -205,6 +205,32 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
                 onTap: () =>
                     context.push(AppRoutes.utilitiesCostEngine(meterId)),
               ),
+              Divider(color: colors.hairlineSoft),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.xs,
+                  horizontal: 0,
+                ),
+                leading: Icon(
+                  Icons.show_chart_outlined,
+                  color: colors.inkSoft,
+                  size: 22,
+                ),
+                title: Text(
+                  l10n.utilitiesStatsRowLabel,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+                onTap: () => context.push(AppRoutes.utilitiesStats(meterId)),
+              ),
             ],
           ),
         ),
