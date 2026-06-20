@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
 status: in_progress
-stopped_at: "Phase 79 Plan 03 complete — reading history + modal sheet"
-last_updated: "2026-06-20T16:35:00.000Z"
-last_activity: 2026-06-20 — Phase 79 Plan 03 complete (ReadingHistoryController, ReadingFormController, UtilitiesReadingHistoryScreen, UtilitiesReadingFormSheet)
+stopped_at: "Phase 79 Plan 04 complete — device list screen + controller + routes"
+last_updated: "2026-06-20T16:45:00.000Z"
+last_activity: 2026-06-20 — Phase 79 Plan 04 complete (DeviceListController, UtilitiesDeviceListScreen, app_router devices route, 25 device l10n keys)
 progress:
   total_phases: 55
   completed_phases: 39
   total_plans: 186
-  completed_plans: 181
+  completed_plans: 182
   percent: 71
 ---
 
@@ -125,6 +125,7 @@ v7.0 Progress: [█░░░░░░░░░] 10% (1/10 phases)
 - Phase 78: Utilities uses API-only (no Drift); ref.watch(dioProvider) in repository; _guard pattern from printing_repository.dart
 - Phase 78-02: GoRoute /utilities uses same premium redirect guard pattern as threeDPrinting/subscriptionTracker; utilities imports in app_router.dart unresolved until Plan 04
 - Phase 78-01: MeterUpdate fields all nullable (no @Default) to support partial PATCH semantics
+- Phase 79-04: _DeviceDialog uses StatefulWidget (not Consumer) — dialog passes onSave/onSaveError callbacks; controller accessed by parent ConsumerWidget scope
 
 ### Pending Todos
 
@@ -146,8 +147,8 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-20T13:12:38.078Z
-Stopped at: context exhaustion at 75% (2026-06-20)
+Last session: 2026-06-20T16:45:00.000Z
+Stopped at: Phase 79 Plan 04 complete — device list screen + controller + routes
 Resume file: None
 
 ## Next Command
