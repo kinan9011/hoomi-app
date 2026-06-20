@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
@@ -8,6 +12,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_reading_history_controller.dart';
+import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
 import 'widgets/utilities_reading_form_sheet.dart';
 
@@ -67,6 +72,42 @@ class _UtilitiesReadingHistoryScreenState
         child: UtilitiesReadingFormSheet(meterId: widget.meterId),
       ),
     );
+  }
+
+  Future<void> _exportCsv(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final errorMsg = AppLocalizations.of(context)!.utilitiesCsvExportError;
+    try {
+      final allReadings = await ref
+          .read(utilitiesRepositoryProvider)
+          .fetchAllReadings(widget.meterId);
+      final csv = _buildCsv(allReadings);
+      final dir = await getTemporaryDirectory();
+      final file = File(
+        '${dir.path}/readings_${DateTime.now().millisecondsSinceEpoch}.csv',
+      );
+      await file.writeAsString(csv);
+      if (Platform.isLinux) {
+        await Process.run('xdg-open', [file.path]);
+      } else {
+        await Share.shareXFiles([XFile(file.path)], subject: 'Meter Readings');
+      }
+    } catch (_) {
+      if (!mounted) return;
+      messenger.showSnackBar(SnackBar(content: Text(errorMsg)));
+    }
+  }
+
+  String _buildCsv(List<MeterReadingOut> readings) {
+    final buf = StringBuffer();
+    buf.writeln('id,meter_id,value,mode,recorded_at,notes');
+    for (final r in readings) {
+      buf.writeln(
+        '${r.id},${r.meterId},${r.value},${r.mode.name},'
+        '"${r.recordedAt?.toIso8601String() ?? ''}","${r.notes.replaceAll('"', '""')}"',
+      );
+    }
+    return buf.toString();
   }
 
   @override
@@ -138,7 +179,22 @@ class _UtilitiesReadingHistoryScreenState
 
     // Data view
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.utilitiesReadingsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.utilitiesReadingsTitle),
+        actions: [
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == 'csv') _exportCsv(context);
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem<String>(
+                value: 'csv',
+                child: Text(l10n.utilitiesCsvExportAction),
+              ),
+            ],
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.utilitiesAddReadingTooltip,
         backgroundColor: colors.accent,

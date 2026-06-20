@@ -2602,5 +2602,7 @@
   "utilitiesHaSectionTitle": "Device Breakdown",
   "utilitiesHaLoadError": "Could not load HomeAssistant data.",
   "utilitiesWidgetSectionHeader": "Utilities",
-  "utilitiesWidgetLoadError": "—"
+  "utilitiesWidgetLoadError": "—",
+  "utilitiesCsvExportAction": "Download CSV",
+  "utilitiesCsvExportError": "Could not export CSV. Try again."
 }

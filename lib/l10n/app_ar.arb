@@ -2115,5 +2115,7 @@
   "utilitiesHaSectionTitle": "تفاصيل الأجهزة",
   "utilitiesHaLoadError": "تعذّر تحميل بيانات HomeAssistant.",
   "utilitiesWidgetSectionHeader": "المرافق",
-  "utilitiesWidgetLoadError": "—"
+  "utilitiesWidgetLoadError": "—",
+  "utilitiesCsvExportAction": "تنزيل CSV",
+  "utilitiesCsvExportError": "تعذّر تصدير CSV. حاول مرة أخرى."
 }
