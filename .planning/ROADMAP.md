@@ -1137,11 +1137,11 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
-- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
-- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
-- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
-- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
-- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+- [ ] 81-01-PLAN.md — @freezed models (WalletCreate/Update/Out, CategoryCreate/Update/Out) + API paths + all 76 l10n keys (EXP-01, EXP-02, EXP-13)
+- [ ] 81-02-PLAN.md — ExpensesRepository + all 5 StateNotifier controllers (EXP-01, EXP-02)
+- [ ] 81-03-PLAN.md — Wallet UI screens (S1 list+tabs, S2 detail, S3 form) + router wiring (EXP-01)
+- [ ] 81-04-PLAN.md — Category UI screens (S4 list+hierarchy, S5 form+pickers) + router wiring (EXP-02)
+- [ ] 81-05-PLAN.md — Integration sweep: build_runner + flutter analyze 0 errors + full test suite (EXP-13)
 
 **UI hint**: yes
 
@@ -1458,7 +1458,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 78. Utilities Foundation | 0/TBD | Not started | — |
 | 79. Utilities Core Screens | 0/TBD | Not started | — |
 | 80. Utilities Advanced | 0/TBD | Not started | — |
-| 81. Expenses Foundation | 0/TBD | Not started | — |
+| 81. Expenses Foundation | 0/5 | Planning | — |
 | 82. Expenses Core Transactions | 0/TBD | Not started | — |
 | 83. Expenses Planning | 0/TBD | Not started | — |
 | 84. Expenses Advanced | 0/TBD | Not started | — |
