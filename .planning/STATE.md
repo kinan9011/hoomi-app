@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
-status: roadmap_created
-stopped_at: ~
-last_updated: "2026-06-20T14:35:00.000Z"
-last_activity: 2026-06-20 — v7.0 roadmap created (Phases 78-87, 34 requirements)
+status: planning
+stopped_at: "Phase 78 planned — ready to execute"
+last_updated: "2026-06-20T15:08:00.000Z"
+last_activity: 2026-06-20 — Phase 78 planned (5 plans, 4 waves)
 progress:
   total_phases: 10
   completed_phases: 0
-  total_plans: 0
+  total_plans: 5
   completed_plans: 0
   percent: 0
 ---
@@ -121,6 +121,8 @@ v7.0 Progress: [░░░░░░░░░░] 0% (0/10 phases)
 - v7.0 is all Flutter frontend only — backend APIs already live in Hoomi-Modules; no backend changes needed
 - v7.0 Expenses: FX rate is entered manually by user (no auto-fetch) per requirements scope
 - v7.0 Expenses: balances shown per-wallet per-currency (no cross-currency consolidated net worth) per requirements scope
+- Phase 78: clearBackgroundError() on UtilitiesMetersController resets backgroundError flag after SnackBar shown; called by dashboard UI after showing background-error SnackBar
+- Phase 78: Utilities uses API-only (no Drift); ref.watch(dioProvider) in repository; _guard pattern from printing_repository.dart
 
 ### Pending Todos
 
