@@ -100,6 +100,8 @@ import '../../features/subscription_tracker/ui/subscription_tracker_create_scree
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
+import '../../features/expenses/ui/expenses_category_form_screen.dart';
+import '../../features/expenses/ui/expenses_category_list_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_list_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_detail_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_form_screen.dart';
@@ -717,6 +719,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: AppRoutes.expensesCategories,
+                builder: (c, s) => const ExpensesCategoryListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesCategoryFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':id/edit',
+                    builder: (c, s) => ExpensesCategoryFormScreen(
+                      categoryId: s.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -1119,6 +1137,12 @@ abstract final class AppRoutes {
   static const String expensesWalletCreate = '/expenses/wallets/create';
   static String expensesWalletDetail(String id) => '/expenses/wallets/$id';
   static String expensesWalletEdit(String id) => '/expenses/wallets/$id/edit';
+
+  // Expenses — Categories
+  static const String expensesCategories = '/expenses/categories';
+  static const String expensesCategoryCreate = '/expenses/categories/create';
+  static String expensesCategoryEdit(String id) =>
+      '/expenses/categories/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -1171,6 +1195,8 @@ const _protectedPaths = <String>{
   AppRoutes.threeDPrinting,
   AppRoutes.expensesWallets,
   AppRoutes.expensesWalletCreate,
+  AppRoutes.expensesCategories,
+  AppRoutes.expensesCategoryCreate,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',
