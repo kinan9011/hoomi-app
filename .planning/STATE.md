@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
 status: in_progress
-stopped_at: "Phase 78 complete — ready for Phase 79"
-last_updated: "2026-06-20T15:36:00.000Z"
-last_activity: 2026-06-20 — Phase 78 complete (Utilities Foundation: models, repo, controllers, UI, l10n)
+stopped_at: "Phase 79 Plan 03 complete — reading history + modal sheet"
+last_updated: "2026-06-20T16:35:00.000Z"
+last_activity: 2026-06-20 — Phase 79 Plan 03 complete (ReadingHistoryController, ReadingFormController, UtilitiesReadingHistoryScreen, UtilitiesReadingFormSheet)
 progress:
   total_phases: 55
   completed_phases: 39
