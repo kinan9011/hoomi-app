@@ -6236,4 +6236,201 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expensesDeleteCategoryError =>
       'تعذّر حذف الفئة. حاول مرة أخرى.';
+
+  // Expenses — Transactions
+  @override
+  String get expensesTransactionTitle => 'المعاملات';
+
+  @override
+  String get expensesTransactionListEmpty => 'لا توجد معاملات بعد';
+
+  @override
+  String get expensesTransactionListEmptyBody =>
+      'سجّل معاملتك الأولى للبدء.';
+
+  @override
+  String get expensesTransactionListLoadError =>
+      'تعذّر تحميل المعاملات. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionAddTitle => 'إضافة معاملة';
+
+  @override
+  String get expensesTransactionEditTitle => 'تعديل المعاملة';
+
+  @override
+  String get expensesTransactionSave => 'حفظ المعاملة';
+
+  @override
+  String get expensesTransactionSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get expensesTransactionSavedSuccess => 'تم حفظ المعاملة';
+
+  @override
+  String get expensesTransactionUpdatedSuccess => 'تم حفظ التغييرات';
+
+  @override
+  String get expensesTransactionSaveError =>
+      'تعذّر حفظ المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionLoadError =>
+      'تعذّر تحميل المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionDeleteTitle => 'حذف المعاملة';
+
+  @override
+  String get expensesTransactionDeleteBody =>
+      'سيؤدي ذلك إلى حذف المعاملة نهائياً.';
+
+  @override
+  String get expensesTransactionDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesTransactionDeleteCancel => 'إبقاء';
+
+  @override
+  String get expensesTransactionDeletedSuccess => 'تم حذف المعاملة';
+
+  @override
+  String get expensesTransactionDeleteError =>
+      'تعذّر حذف المعاملة. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionTypeLabel => 'النوع';
+
+  @override
+  String get expensesTransactionTypeIncome => 'دخل';
+
+  @override
+  String get expensesTransactionTypeExpense => 'مصروف';
+
+  @override
+  String get expensesTransactionTypeTransfer => 'تحويل';
+
+  @override
+  String get expensesTransactionTypeFxTransfer => 'تحويل عملات';
+
+  @override
+  String get expensesTransactionAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesTransactionAmountRequired => 'المبلغ مطلوب';
+
+  @override
+  String get expensesTransactionAmountInvalid =>
+      'أدخل مبلغاً صحيحاً وموجباً';
+
+  @override
+  String get expensesTransactionCategoryLabel => 'الفئة';
+
+  @override
+  String get expensesTransactionCategoryOptional => 'الفئة (اختياري)';
+
+  @override
+  String get expensesTransactionPayeeLabel => 'الدافع/المستفيد';
+
+  @override
+  String get expensesTransactionPayeeHint => 'من دفع أو استلم؟';
+
+  @override
+  String get expensesTransactionNotesLabel => 'ملاحظات';
+
+  @override
+  String get expensesTransactionNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get expensesTransactionDateLabel => 'التاريخ';
+
+  @override
+  String get expensesTransactionWalletLabel => 'المحفظة';
+
+  @override
+  String get expensesTransactionWalletRequired => 'اختر محفظة';
+
+  @override
+  String get expensesTransactionDestWalletLabel => 'محفظة الوجهة';
+
+  @override
+  String get expensesTransactionDestWalletRequired =>
+      'اختر محفظة الوجهة';
+
+  @override
+  String get expensesTransactionToday => 'اليوم';
+
+  @override
+  String get expensesTransactionYesterday => 'أمس';
+
+  @override
+  String get expensesTransactionDetailTitle => 'تفاصيل المعاملة';
+
+  @override
+  String get expensesTransactionAttachmentLabel => 'المرفق';
+
+  @override
+  String get expensesTransactionAttachmentPickImage => 'اختر من المعرض';
+
+  @override
+  String get expensesTransactionAttachmentPickCamera => 'التقط صورة';
+
+  @override
+  String get expensesTransactionAttachmentPickFile => 'اختر مستنداً';
+
+  @override
+  String get expensesTransactionAttachmentUploading => 'جارٍ رفع الإيصال…';
+
+  @override
+  String get expensesTransactionAttachmentUploadError =>
+      'تعذّر رفع المرفق. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionAttachmentDeleteConfirm => 'إزالة المرفق';
+
+  @override
+  String get expensesTransactionFxAddTitle => 'تحويل عبر العملات';
+
+  @override
+  String get expensesTransactionFxSourceAmount => 'مبلغ المصدر';
+
+  @override
+  String get expensesTransactionFxDestAmount => 'مبلغ الوجهة';
+
+  @override
+  String get expensesTransactionFxRateLabel => 'سعر الصرف';
+
+  @override
+  String get expensesTransactionFxRateHint => 'مثال: 3.67';
+
+  @override
+  String get expensesTransactionFxRateRequired => 'سعر الصرف مطلوب';
+
+  @override
+  String get expensesTransactionFxRateInvalid =>
+      'أدخل سعراً صحيحاً وموجباً';
+
+  @override
+  String expensesTransactionFxRateDisplay(
+          String source, String rate, String dest) =>
+      '1 $source = $rate $dest';
+
+  @override
+  String get expensesTransactionFxSave => 'إنشاء تحويل العملات';
+
+  @override
+  String get expensesTransactionFxSaveError =>
+      'تعذّر إنشاء تحويل العملات. حاول مجدداً.';
+
+  @override
+  String get expensesTransactionFxSavedSuccess => 'تم إنشاء تحويل العملات';
+
+  @override
+  String get expensesCalculatorTitle => 'الحاسبة';
+
+  @override
+  String get expensesCalculatorConfirm => 'استخدام النتيجة';
+
+  @override
+  String get expensesTransactionViewTransactions => 'عرض المعاملات';
 }

@@ -105,6 +105,9 @@ import '../../features/expenses/ui/expenses_category_list_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_list_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_detail_screen.dart';
 import '../../features/expenses/ui/expenses_wallet_form_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -714,6 +717,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                           walletId: s.pathParameters['id']!,
                         ),
                       ),
+                      GoRoute(
+                        path: 'transactions',
+                        builder: (c, s) => ExpensesTransactionListScreen(
+                          walletId: s.pathParameters['id']!,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -730,6 +739,27 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id/edit',
                     builder: (c, s) => ExpensesCategoryFormScreen(
                       categoryId: s.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: 'expenses/transactions/create',
+                builder: (c, s) => ExpensesTransactionFormScreen(
+                  walletId: s.uri.queryParameters['walletId'],
+                ),
+              ),
+              GoRoute(
+                path: 'expenses/transactions/:txId',
+                builder: (c, s) => ExpensesTransactionDetailScreen(
+                  transactionId: s.pathParameters['txId']!,
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (c, s) => ExpensesTransactionFormScreen(
+                      transactionId: s.pathParameters['txId']!,
+                      walletId: s.uri.queryParameters['walletId'],
                     ),
                   ),
                 ],
@@ -1143,6 +1173,16 @@ abstract final class AppRoutes {
   static const String expensesCategoryCreate = '/expenses/categories/create';
   static String expensesCategoryEdit(String id) =>
       '/expenses/categories/$id/edit';
+
+  // Expenses — Transactions
+  static String expensesWalletTransactions(String walletId) =>
+      '/expenses/wallets/$walletId/transactions';
+  static const String expensesTransactionCreate =
+      '/expenses/transactions/create';
+  static String expensesTransactionDetail(String id) =>
+      '/expenses/transactions/$id';
+  static String expensesTransactionEdit(String id) =>
+      '/expenses/transactions/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {

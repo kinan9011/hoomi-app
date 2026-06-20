@@ -6253,4 +6253,201 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expensesDeleteCategoryError =>
       'Could not delete category. Try again.';
+
+  // Expenses — Transactions
+  @override
+  String get expensesTransactionTitle => 'Transactions';
+
+  @override
+  String get expensesTransactionListEmpty => 'No transactions yet';
+
+  @override
+  String get expensesTransactionListEmptyBody =>
+      'Record your first transaction to get started.';
+
+  @override
+  String get expensesTransactionListLoadError =>
+      'Could not load transactions. Try again.';
+
+  @override
+  String get expensesTransactionAddTitle => 'Add Transaction';
+
+  @override
+  String get expensesTransactionEditTitle => 'Edit Transaction';
+
+  @override
+  String get expensesTransactionSave => 'Save Transaction';
+
+  @override
+  String get expensesTransactionSaveChanges => 'Save Changes';
+
+  @override
+  String get expensesTransactionSavedSuccess => 'Transaction saved';
+
+  @override
+  String get expensesTransactionUpdatedSuccess => 'Changes saved';
+
+  @override
+  String get expensesTransactionSaveError =>
+      'Could not save transaction. Try again.';
+
+  @override
+  String get expensesTransactionLoadError =>
+      'Could not load transaction. Try again.';
+
+  @override
+  String get expensesTransactionDeleteTitle => 'Delete Transaction';
+
+  @override
+  String get expensesTransactionDeleteBody =>
+      'This will permanently remove the transaction.';
+
+  @override
+  String get expensesTransactionDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesTransactionDeleteCancel => 'Keep';
+
+  @override
+  String get expensesTransactionDeletedSuccess => 'Transaction deleted';
+
+  @override
+  String get expensesTransactionDeleteError =>
+      'Could not delete transaction. Try again.';
+
+  @override
+  String get expensesTransactionTypeLabel => 'Type';
+
+  @override
+  String get expensesTransactionTypeIncome => 'Income';
+
+  @override
+  String get expensesTransactionTypeExpense => 'Expense';
+
+  @override
+  String get expensesTransactionTypeTransfer => 'Transfer';
+
+  @override
+  String get expensesTransactionTypeFxTransfer => 'FX Transfer';
+
+  @override
+  String get expensesTransactionAmountLabel => 'Amount';
+
+  @override
+  String get expensesTransactionAmountRequired => 'Amount is required';
+
+  @override
+  String get expensesTransactionAmountInvalid =>
+      'Enter a valid positive amount';
+
+  @override
+  String get expensesTransactionCategoryLabel => 'Category';
+
+  @override
+  String get expensesTransactionCategoryOptional => 'Category (optional)';
+
+  @override
+  String get expensesTransactionPayeeLabel => 'Payee';
+
+  @override
+  String get expensesTransactionPayeeHint => 'Who paid or received?';
+
+  @override
+  String get expensesTransactionNotesLabel => 'Notes';
+
+  @override
+  String get expensesTransactionNotesHint => 'Optional notes';
+
+  @override
+  String get expensesTransactionDateLabel => 'Date';
+
+  @override
+  String get expensesTransactionWalletLabel => 'Wallet';
+
+  @override
+  String get expensesTransactionWalletRequired => 'Select a wallet';
+
+  @override
+  String get expensesTransactionDestWalletLabel => 'Destination Wallet';
+
+  @override
+  String get expensesTransactionDestWalletRequired =>
+      'Select a destination wallet';
+
+  @override
+  String get expensesTransactionToday => 'Today';
+
+  @override
+  String get expensesTransactionYesterday => 'Yesterday';
+
+  @override
+  String get expensesTransactionDetailTitle => 'Transaction Detail';
+
+  @override
+  String get expensesTransactionAttachmentLabel => 'Attachment';
+
+  @override
+  String get expensesTransactionAttachmentPickImage => 'Pick from Gallery';
+
+  @override
+  String get expensesTransactionAttachmentPickCamera => 'Take Photo';
+
+  @override
+  String get expensesTransactionAttachmentPickFile => 'Pick Document';
+
+  @override
+  String get expensesTransactionAttachmentUploading => 'Uploading receipt…';
+
+  @override
+  String get expensesTransactionAttachmentUploadError =>
+      'Could not upload attachment. Try again.';
+
+  @override
+  String get expensesTransactionAttachmentDeleteConfirm => 'Remove Attachment';
+
+  @override
+  String get expensesTransactionFxAddTitle => 'Cross-Currency Transfer';
+
+  @override
+  String get expensesTransactionFxSourceAmount => 'Source Amount';
+
+  @override
+  String get expensesTransactionFxDestAmount => 'Destination Amount';
+
+  @override
+  String get expensesTransactionFxRateLabel => 'FX Rate';
+
+  @override
+  String get expensesTransactionFxRateHint => 'e.g. 3.67';
+
+  @override
+  String get expensesTransactionFxRateRequired => 'FX rate is required';
+
+  @override
+  String get expensesTransactionFxRateInvalid =>
+      'Enter a valid positive rate';
+
+  @override
+  String expensesTransactionFxRateDisplay(
+          String source, String rate, String dest) =>
+      '1 $source = $rate $dest';
+
+  @override
+  String get expensesTransactionFxSave => 'Create FX Transfer';
+
+  @override
+  String get expensesTransactionFxSaveError =>
+      'Could not create FX transfer. Try again.';
+
+  @override
+  String get expensesTransactionFxSavedSuccess => 'FX transfer created';
+
+  @override
+  String get expensesCalculatorTitle => 'Calculator';
+
+  @override
+  String get expensesCalculatorConfirm => 'Use Result';
+
+  @override
+  String get expensesTransactionViewTransactions => 'View Transactions';
 }
