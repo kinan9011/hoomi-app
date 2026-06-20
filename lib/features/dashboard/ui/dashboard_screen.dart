@@ -28,6 +28,7 @@ import 'widgets/active_shopping_list_widget.dart';
 import 'widgets/pantry_expiry_widget.dart';
 import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
+import '../../utilities/ui/widgets/utilities_dashboard_widget.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -177,6 +178,14 @@ class DashboardScreen extends ConsumerWidget {
                             requiredTier: SubscriptionTier.premium,
                             featureName: 'Subscriptions',
                             child: SubscriptionTrackerWidget(),
+                          ),
+                          const SizedBox(height: HoomiSpacing.lg),
+                          SectionHeader(label: l10n.utilitiesWidgetSectionHeader),
+                          const SizedBox(height: HoomiSpacing.sm),
+                          const SubscriptionGuard(
+                            requiredTier: SubscriptionTier.premium,
+                            featureName: 'Utilities',
+                            child: UtilitiesDashboardWidget(),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           MaintenanceAlertsSection(

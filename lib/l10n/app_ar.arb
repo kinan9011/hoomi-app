@@ -2111,5 +2111,9 @@
   "utilitiesStatsPeriod3m": "3 أشهر",
   "utilitiesStatsPeriod1y": "1 سنة",
   "utilitiesStatsLoadError": "تعذّر تحميل الإحصائيات. حاول مرة أخرى.",
-  "utilitiesStatsEmpty": "لا توجد قراءات في هذه الفترة"
+  "utilitiesStatsEmpty": "لا توجد قراءات في هذه الفترة",
+  "utilitiesHaSectionTitle": "تفاصيل الأجهزة",
+  "utilitiesHaLoadError": "تعذّر تحميل بيانات HomeAssistant.",
+  "utilitiesWidgetSectionHeader": "المرافق",
+  "utilitiesWidgetLoadError": "—"
 }

@@ -2598,5 +2598,9 @@
   "utilitiesStatsPeriod3m": "3M",
   "utilitiesStatsPeriod1y": "1Y",
   "utilitiesStatsLoadError": "Could not load stats. Try again.",
-  "utilitiesStatsEmpty": "No readings in this period"
+  "utilitiesStatsEmpty": "No readings in this period",
+  "utilitiesHaSectionTitle": "Device Breakdown",
+  "utilitiesHaLoadError": "Could not load HomeAssistant data.",
+  "utilitiesWidgetSectionHeader": "Utilities",
+  "utilitiesWidgetLoadError": "—"
 }
