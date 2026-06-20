@@ -7082,18 +7082,6 @@ abstract class AppLocalizations {
   /// **'Or continue with'**
   String get orContinueWith;
 
-  /// Validation error when password is under 8 characters
-  ///
-  /// In en, this message translates to:
-  /// **'Password must be at least 8 characters'**
-  String get passwordTooShort;
-
-  /// Validation error for malformed email input
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email address'**
-  String get emailInvalidFormat;
-
   /// Tooltip for notification bell icon button
   ///
   /// In en, this message translates to:
@@ -10232,1137 +10220,455 @@ abstract class AppLocalizations {
   /// **'Delete \"{name}\"? This cannot be undone.'**
   String subTrackerDeleteConfirmTitleParam(String name);
 
-  /// Error when an attachment exceeds 25 MB
+  /// No description provided for @expensesWalletsTitle.
   ///
   /// In en, this message translates to:
-  /// **'File too large — maximum 25 MB for attachments'**
-  String get fileTooLargeAttachment;
+  /// **'Wallets'**
+  String get expensesWalletsTitle;
 
-  /// Error when a CSV import file exceeds 5 MB
+  /// No description provided for @expensesWalletsTabActive.
   ///
   /// In en, this message translates to:
-  /// **'File too large — maximum 5 MB for CSV imports'**
-  String get fileTooLargeCsv;
+  /// **'Active'**
+  String get expensesWalletsTabActive;
 
-  /// Error shown when deep link subscription ID is not a valid UUID
+  /// No description provided for @expensesWalletsTabArchived.
   ///
   /// In en, this message translates to:
-  /// **'Invalid link — subscription ID format not recognized'**
-  String get invalidDeepLink;
+  /// **'Archived'**
+  String get expensesWalletsTabArchived;
 
-  /// No description provided for @couldNotLoadTemplate.
+  /// No description provided for @expensesWalletsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load template.'**
-  String get couldNotLoadTemplate;
+  /// **'No wallets yet'**
+  String get expensesWalletsEmpty;
 
-  /// No description provided for @replaceLabelBrandingHint.
+  /// No description provided for @expensesWalletsEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Replace only \'Hoomi\''**
-  String get replaceLabelBrandingHint;
+  /// **'Add a wallet to start tracking your money.'**
+  String get expensesWalletsEmptyBody;
 
-  /// No description provided for @couldNotLoadCalendarEvents.
+  /// No description provided for @expensesWalletsArchivedEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load calendar events'**
-  String get couldNotLoadCalendarEvents;
+  /// **'No archived wallets'**
+  String get expensesWalletsArchivedEmpty;
 
-  /// No description provided for @couldNotLoadLocation.
+  /// No description provided for @expensesWalletsArchivedEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load location.'**
-  String get couldNotLoadLocation;
+  /// **'Archived wallets will appear here.'**
+  String get expensesWalletsArchivedEmptyBody;
 
-  /// No description provided for @couldNotLoadTags.
+  /// No description provided for @expensesAddWalletCta.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load tags.'**
-  String get couldNotLoadTags;
+  /// **'Add Wallet'**
+  String get expensesAddWalletCta;
 
-  /// No description provided for @semanticsOpenShoppingList.
+  /// No description provided for @expensesAddWalletTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Open shopping list'**
-  String get semanticsOpenShoppingList;
+  /// **'Add wallet'**
+  String get expensesAddWalletTooltip;
 
-  /// No description provided for @semanticsOpenShoppingItem.
+  /// No description provided for @expensesAddWalletTitle.
   ///
   /// In en, this message translates to:
-  /// **'Toggle shopping item checked'**
-  String get semanticsOpenShoppingItem;
+  /// **'Add Wallet'**
+  String get expensesAddWalletTitle;
 
-  /// No description provided for @semanticsOpenShoppingTemplate.
+  /// No description provided for @expensesEditWalletTitle.
   ///
   /// In en, this message translates to:
-  /// **'Open shopping template'**
-  String get semanticsOpenShoppingTemplate;
+  /// **'Edit Wallet'**
+  String get expensesEditWalletTitle;
 
-  /// No description provided for @semanticsOpenSubscription.
+  /// No description provided for @expensesEditWalletTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Open subscription details'**
-  String get semanticsOpenSubscription;
+  /// **'Edit wallet'**
+  String get expensesEditWalletTooltip;
 
-  /// No description provided for @semanticsPauseSubscription.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause subscription'**
-  String get semanticsPauseSubscription;
-
-  /// No description provided for @semanticsResumeSubscription.
-  ///
-  /// In en, this message translates to:
-  /// **'Resume subscription'**
-  String get semanticsResumeSubscription;
-
-  /// No description provided for @semanticsSelectTag.
-  ///
-  /// In en, this message translates to:
-  /// **'Select tag'**
-  String get semanticsSelectTag;
-
-  /// No description provided for @semanticsRemoveTag.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove tag'**
-  String get semanticsRemoveTag;
-
-  /// No description provided for @semanticsOpenMaintenanceEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'Open maintenance entry'**
-  String get semanticsOpenMaintenanceEntry;
-
-  /// No description provided for @semanticsOpenCalendarEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Open calendar event'**
-  String get semanticsOpenCalendarEvent;
-
-  /// No description provided for @semanticsSwitchCollection.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch collection'**
-  String get semanticsSwitchCollection;
-
-  /// No description provided for @semanticsOpenTemplate.
-  ///
-  /// In en, this message translates to:
-  /// **'Open template'**
-  String get semanticsOpenTemplate;
-
-  /// No description provided for @semanticsOpenStatCard.
-  ///
-  /// In en, this message translates to:
-  /// **'View dashboard statistic'**
-  String get semanticsOpenStatCard;
-
-  /// No description provided for @semanticsOpenRecentItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Open recent item'**
-  String get semanticsOpenRecentItem;
-
-  /// No description provided for @semanticsOpenActiveShoppingList.
-  ///
-  /// In en, this message translates to:
-  /// **'Open active shopping list'**
-  String get semanticsOpenActiveShoppingList;
-
-  /// No description provided for @semanticsAddSpoolMaterial.
-  ///
-  /// In en, this message translates to:
-  /// **'Add spool material'**
-  String get semanticsAddSpoolMaterial;
-
-  /// No description provided for @semanticsOpenShoppingTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Open shopping trip item'**
-  String get semanticsOpenShoppingTrip;
-
-  /// No description provided for @semanticsBarChart.
-  ///
-  /// In en, this message translates to:
-  /// **'Bar chart'**
-  String get semanticsBarChart;
-
-  /// No description provided for @semanticsLineChart.
-  ///
-  /// In en, this message translates to:
-  /// **'Line chart'**
-  String get semanticsLineChart;
-
-  /// No description provided for @semanticsPieChart.
-  ///
-  /// In en, this message translates to:
-  /// **'Pie chart'**
-  String get semanticsPieChart;
-
-  /// No description provided for @semanticsDonutChart.
-  ///
-  /// In en, this message translates to:
-  /// **'Donut chart'**
-  String get semanticsDonutChart;
-
-  /// No description provided for @scannerManualEntryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter barcode or ISBN'**
-  String get scannerManualEntryHint;
-
-  /// No description provided for @scannerManualEntrySubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get scannerManualEntrySubmit;
-
-  /// No description provided for @utilities.
-  ///
-  /// In en, this message translates to:
-  /// **'Utilities'**
-  String get utilities;
-
-  /// No description provided for @utilitiesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Utilities'**
-  String get utilitiesTitle;
-
-  /// No description provided for @utilitiesLoadingMeters.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading your meters…'**
-  String get utilitiesLoadingMeters;
-
-  /// No description provided for @utilitiesErrorState.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load meters. Check your connection and try again.'**
-  String get utilitiesErrorState;
-
-  /// No description provided for @utilitiesEmptyHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'No meters yet'**
-  String get utilitiesEmptyHeading;
-
-  /// No description provided for @utilitiesEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your first meter to start tracking utilities.'**
-  String get utilitiesEmptyBody;
-
-  /// No description provided for @utilitiesEmptyCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Meter'**
-  String get utilitiesEmptyCta;
-
-  /// No description provided for @utilitiesAddMeterTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add meter'**
-  String get utilitiesAddMeterTooltip;
-
-  /// No description provided for @utilitiesRefreshError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not refresh. Showing last data.'**
-  String get utilitiesRefreshError;
-
-  /// No description provided for @utilitiesSectionElectricity.
-  ///
-  /// In en, this message translates to:
-  /// **'Electricity'**
-  String get utilitiesSectionElectricity;
-
-  /// No description provided for @utilitiesSectionGas.
-  ///
-  /// In en, this message translates to:
-  /// **'Gas'**
-  String get utilitiesSectionGas;
-
-  /// No description provided for @utilitiesSectionWater.
-  ///
-  /// In en, this message translates to:
-  /// **'Water'**
-  String get utilitiesSectionWater;
-
-  /// No description provided for @utilitiesSectionHeating.
-  ///
-  /// In en, this message translates to:
-  /// **'Heating'**
-  String get utilitiesSectionHeating;
-
-  /// No description provided for @utilitiesSectionOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get utilitiesSectionOther;
-
-  /// No description provided for @utilitiesAddMeterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Meter'**
-  String get utilitiesAddMeterTitle;
-
-  /// No description provided for @utilitiesEditMeterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Meter'**
-  String get utilitiesEditMeterTitle;
-
-  /// No description provided for @utilitiesMeterNameLabel.
+  /// No description provided for @expensesWalletNameLabel.
   ///
   /// In en, this message translates to:
   /// **'Name'**
-  String get utilitiesMeterNameLabel;
+  String get expensesWalletNameLabel;
 
-  /// No description provided for @utilitiesMeterNameHint.
+  /// No description provided for @expensesWalletNameHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. Main Electricity'**
-  String get utilitiesMeterNameHint;
+  /// **'e.g. Main Account'**
+  String get expensesWalletNameHint;
 
-  /// No description provided for @utilitiesMeterNameRequired.
+  /// No description provided for @expensesWalletNameRequired.
   ///
   /// In en, this message translates to:
   /// **'Name is required'**
-  String get utilitiesMeterNameRequired;
+  String get expensesWalletNameRequired;
 
-  /// No description provided for @utilitiesMeterUnitLabel.
+  /// No description provided for @expensesWalletCurrencyLabel.
   ///
   /// In en, this message translates to:
-  /// **'Unit'**
-  String get utilitiesMeterUnitLabel;
+  /// **'Currency'**
+  String get expensesWalletCurrencyLabel;
 
-  /// No description provided for @utilitiesMeterUnitHint.
+  /// No description provided for @expensesWalletCurrencyHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. kWh, m³'**
-  String get utilitiesMeterUnitHint;
+  /// **'USD, EUR, SYP …'**
+  String get expensesWalletCurrencyHint;
 
-  /// No description provided for @utilitiesMeterUnitRequired.
+  /// No description provided for @expensesWalletCurrencyInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Unit is required'**
-  String get utilitiesMeterUnitRequired;
+  /// **'Enter a valid 3-letter currency code'**
+  String get expensesWalletCurrencyInvalid;
 
-  /// No description provided for @utilitiesMeterTypeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Type'**
-  String get utilitiesMeterTypeLabel;
-
-  /// No description provided for @utilitiesMeterTypeRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a meter type'**
-  String get utilitiesMeterTypeRequired;
-
-  /// No description provided for @utilitiesMeterIconLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Icon'**
-  String get utilitiesMeterIconLabel;
-
-  /// No description provided for @utilitiesMeterNotesLabel.
+  /// No description provided for @expensesWalletNotesLabel.
   ///
   /// In en, this message translates to:
   /// **'Notes'**
-  String get utilitiesMeterNotesLabel;
+  String get expensesWalletNotesLabel;
 
-  /// No description provided for @utilitiesMeterNotesHint.
+  /// No description provided for @expensesWalletNotesHint.
   ///
   /// In en, this message translates to:
   /// **'Optional notes'**
-  String get utilitiesMeterNotesHint;
+  String get expensesWalletNotesHint;
 
-  /// No description provided for @utilitiesSaveMeter.
+  /// No description provided for @expensesWalletBalanceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Save Meter'**
-  String get utilitiesSaveMeter;
+  /// **'Balance'**
+  String get expensesWalletBalanceLabel;
 
-  /// No description provided for @utilitiesSaveChanges.
+  /// No description provided for @expensesWalletStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get expensesWalletStatusLabel;
+
+  /// No description provided for @expensesWalletSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Wallet'**
+  String get expensesWalletSave;
+
+  /// No description provided for @expensesWalletSaveChanges.
   ///
   /// In en, this message translates to:
   /// **'Save Changes'**
-  String get utilitiesSaveChanges;
+  String get expensesWalletSaveChanges;
 
-  /// No description provided for @utilitiesMeterSavedSuccess.
+  /// No description provided for @expensesWalletSavedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Meter saved'**
-  String get utilitiesMeterSavedSuccess;
+  /// **'Wallet saved'**
+  String get expensesWalletSavedSuccess;
 
-  /// No description provided for @utilitiesMeterUpdatedSuccess.
+  /// No description provided for @expensesWalletUpdatedSuccess.
   ///
   /// In en, this message translates to:
   /// **'Changes saved'**
-  String get utilitiesMeterUpdatedSuccess;
+  String get expensesWalletUpdatedSuccess;
 
-  /// No description provided for @utilitiesMeterSaveError.
+  /// No description provided for @expensesWalletSaveError.
   ///
   /// In en, this message translates to:
-  /// **'Could not save meter. Try again.'**
-  String get utilitiesMeterSaveError;
+  /// **'Could not save wallet. Try again.'**
+  String get expensesWalletSaveError;
 
-  /// No description provided for @utilitiesTypeElectricity.
+  /// No description provided for @expensesWalletLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Electricity'**
-  String get utilitiesTypeElectricity;
+  /// **'Could not load wallet. Try again.'**
+  String get expensesWalletLoadError;
 
-  /// No description provided for @utilitiesTypeGas.
+  /// No description provided for @expensesWalletsLoadError.
   ///
   /// In en, this message translates to:
-  /// **'Gas'**
-  String get utilitiesTypeGas;
+  /// **'Could not load wallets. Try again.'**
+  String get expensesWalletsLoadError;
 
-  /// No description provided for @utilitiesTypeWater.
+  /// No description provided for @expensesArchivedBadge.
   ///
   /// In en, this message translates to:
-  /// **'Water'**
-  String get utilitiesTypeWater;
+  /// **'Archived'**
+  String get expensesArchivedBadge;
 
-  /// No description provided for @utilitiesTypeHeating.
+  /// No description provided for @expensesArchiveWalletTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Heating'**
-  String get utilitiesTypeHeating;
+  /// **'Archive wallet'**
+  String get expensesArchiveWalletTooltip;
 
-  /// No description provided for @utilitiesTypeOther.
+  /// No description provided for @expensesArchiveWalletTitle.
   ///
   /// In en, this message translates to:
-  /// **'Other'**
-  String get utilitiesTypeOther;
+  /// **'Archive wallet?'**
+  String get expensesArchiveWalletTitle;
 
-  /// No description provided for @utilitiesDeleteMeterTitle.
+  /// No description provided for @expensesArchiveWalletBody.
   ///
   /// In en, this message translates to:
-  /// **'Delete {meterName}?'**
-  String utilitiesDeleteMeterTitle(String meterName);
+  /// **'Archived wallets are hidden from active views. You can unarchive at any time.'**
+  String get expensesArchiveWalletBody;
 
-  /// No description provided for @utilitiesDeleteMeterBody.
+  /// No description provided for @expensesArchiveWalletConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This cannot be undone.'**
-  String get utilitiesDeleteMeterBody;
+  /// **'Archive Wallet'**
+  String get expensesArchiveWalletConfirm;
 
-  /// No description provided for @utilitiesDeleteMeterConfirm.
+  /// No description provided for @expensesArchiveWalletCancel.
   ///
   /// In en, this message translates to:
-  /// **'Delete Meter'**
-  String get utilitiesDeleteMeterConfirm;
+  /// **'Keep Wallet'**
+  String get expensesArchiveWalletCancel;
 
-  /// No description provided for @utilitiesDeleteMeterCancel.
+  /// No description provided for @expensesArchiveWalletError.
   ///
   /// In en, this message translates to:
-  /// **'Keep Meter'**
-  String get utilitiesDeleteMeterCancel;
+  /// **'Could not archive wallet. Try again.'**
+  String get expensesArchiveWalletError;
 
-  /// No description provided for @utilitiesDeleteMeterSuccess.
+  /// No description provided for @expensesWalletArchivedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Meter deleted'**
-  String get utilitiesDeleteMeterSuccess;
+  /// **'Wallet archived'**
+  String get expensesWalletArchivedSuccess;
 
-  /// No description provided for @utilitiesDeleteMeterError.
+  /// No description provided for @expensesUnarchiveWalletTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Could not delete meter. Try again.'**
-  String get utilitiesDeleteMeterError;
+  /// **'Unarchive wallet'**
+  String get expensesUnarchiveWalletTooltip;
 
-  /// No description provided for @utilitiesMeterUnitDetailLabel.
+  /// No description provided for @expensesWalletUnarchivedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Unit'**
-  String get utilitiesMeterUnitDetailLabel;
+  /// **'Wallet unarchived'**
+  String get expensesWalletUnarchivedSuccess;
 
-  /// No description provided for @utilitiesMeterNotesDetailLabel.
+  /// No description provided for @expensesDeleteWalletTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Notes'**
-  String get utilitiesMeterNotesDetailLabel;
+  /// **'Delete wallet'**
+  String get expensesDeleteWalletTooltip;
 
-  /// No description provided for @utilitiesMeterTypeDetailLabel.
+  /// No description provided for @expensesDeleteWalletTitle.
   ///
   /// In en, this message translates to:
-  /// **'Type'**
-  String get utilitiesMeterTypeDetailLabel;
+  /// **'Delete wallet?'**
+  String get expensesDeleteWalletTitle;
 
-  /// No description provided for @utilitiesMeterIconDetailLabel.
+  /// No description provided for @expensesDeleteWalletBody.
   ///
   /// In en, this message translates to:
-  /// **'Icon'**
-  String get utilitiesMeterIconDetailLabel;
+  /// **'This cannot be undone. All wallet data will be removed.'**
+  String get expensesDeleteWalletBody;
 
-  /// No description provided for @utilitiesEditMeterTooltip.
+  /// No description provided for @expensesDeleteWalletConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Edit meter'**
-  String get utilitiesEditMeterTooltip;
+  /// **'Delete Wallet'**
+  String get expensesDeleteWalletConfirm;
 
-  /// No description provided for @utilitiesDeleteMeterTooltip.
+  /// No description provided for @expensesDeleteWalletCancel.
   ///
   /// In en, this message translates to:
-  /// **'Delete meter'**
-  String get utilitiesDeleteMeterTooltip;
+  /// **'Keep Wallet'**
+  String get expensesDeleteWalletCancel;
 
-  /// No description provided for @utilitiesMeterCardSemantics.
+  /// No description provided for @expensesWalletDeletedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'{meterName}, {meterType}, {meterUnit}'**
-  String utilitiesMeterCardSemantics(
-    String meterName,
-    String meterType,
-    String meterUnit,
-  );
+  /// **'Wallet deleted'**
+  String get expensesWalletDeletedSuccess;
 
-  /// No description provided for @utilitiesTypeIconSemantics.
+  /// No description provided for @expensesWalletDeleteError.
   ///
   /// In en, this message translates to:
-  /// **'{meterType} meter'**
-  String utilitiesTypeIconSemantics(String meterType);
+  /// **'Could not delete wallet. Try again.'**
+  String get expensesWalletDeleteError;
 
-  /// No description provided for @utilitiesContractsTitle.
+  /// No description provided for @expensesCategoriesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Contracts'**
-  String get utilitiesContractsTitle;
+  /// **'Categories'**
+  String get expensesCategoriesTitle;
 
-  /// No description provided for @utilitiesContractsEmpty.
+  /// No description provided for @expensesCategoriesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No contracts yet'**
-  String get utilitiesContractsEmpty;
+  /// **'No categories yet'**
+  String get expensesCategoriesEmpty;
 
-  /// No description provided for @utilitiesContractsEmptyBody.
+  /// No description provided for @expensesCategoriesEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Add a contract to track billing cycles and allowances for this meter.'**
-  String get utilitiesContractsEmptyBody;
+  /// **'Add categories to organize your expenses.'**
+  String get expensesCategoriesEmptyBody;
 
-  /// No description provided for @utilitiesAddContractCta.
+  /// No description provided for @expensesAddCategoryCta.
   ///
   /// In en, this message translates to:
-  /// **'Add Contract'**
-  String get utilitiesAddContractCta;
+  /// **'Add Category'**
+  String get expensesAddCategoryCta;
 
-  /// No description provided for @utilitiesAddContractTitle.
+  /// No description provided for @expensesAddCategoryTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Add Contract'**
-  String get utilitiesAddContractTitle;
+  /// **'Add category'**
+  String get expensesAddCategoryTooltip;
 
-  /// No description provided for @utilitiesEditContractTitle.
+  /// No description provided for @expensesAddCategoryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit Contract'**
-  String get utilitiesEditContractTitle;
+  /// **'Add Category'**
+  String get expensesAddCategoryTitle;
 
-  /// No description provided for @utilitiesContractAllowanceAmount.
+  /// No description provided for @expensesEditCategoryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Allowance Amount'**
-  String get utilitiesContractAllowanceAmount;
+  /// **'Edit Category'**
+  String get expensesEditCategoryTitle;
 
-  /// No description provided for @utilitiesContractAllowanceUnit.
-  ///
-  /// In en, this message translates to:
-  /// **'Allowance Unit'**
-  String get utilitiesContractAllowanceUnit;
-
-  /// No description provided for @utilitiesContractAllowanceHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. kWh, m³'**
-  String get utilitiesContractAllowanceHint;
-
-  /// No description provided for @utilitiesContractAllowanceAmountRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Allowance amount is required'**
-  String get utilitiesContractAllowanceAmountRequired;
-
-  /// No description provided for @utilitiesContractStandingCharge.
-  ///
-  /// In en, this message translates to:
-  /// **'Standing Charge'**
-  String get utilitiesContractStandingCharge;
-
-  /// No description provided for @utilitiesContractStandingChargeInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid amount'**
-  String get utilitiesContractStandingChargeInvalid;
-
-  /// No description provided for @utilitiesContractPrepayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepayment Amount'**
-  String get utilitiesContractPrepayment;
-
-  /// No description provided for @utilitiesContractBillingCycle.
-  ///
-  /// In en, this message translates to:
-  /// **'Billing Cycle'**
-  String get utilitiesContractBillingCycle;
-
-  /// No description provided for @utilitiesContractBillingCycleRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Billing cycle is required'**
-  String get utilitiesContractBillingCycleRequired;
-
-  /// No description provided for @utilitiesContractBillingMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly'**
-  String get utilitiesContractBillingMonthly;
-
-  /// No description provided for @utilitiesContractBillingQuarterly.
-  ///
-  /// In en, this message translates to:
-  /// **'Quarterly'**
-  String get utilitiesContractBillingQuarterly;
-
-  /// No description provided for @utilitiesContractBillingAnnual.
-  ///
-  /// In en, this message translates to:
-  /// **'Annual'**
-  String get utilitiesContractBillingAnnual;
-
-  /// No description provided for @utilitiesContractBillingCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get utilitiesContractBillingCustom;
-
-  /// No description provided for @utilitiesContractStartDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Date'**
-  String get utilitiesContractStartDate;
-
-  /// No description provided for @utilitiesContractEndDate.
-  ///
-  /// In en, this message translates to:
-  /// **'End Date'**
-  String get utilitiesContractEndDate;
-
-  /// No description provided for @utilitiesContractEndDateInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'End date must be after start date'**
-  String get utilitiesContractEndDateInvalid;
-
-  /// No description provided for @utilitiesContractCostTierRules.
-  ///
-  /// In en, this message translates to:
-  /// **'Cost Tier Rules (JSON)'**
-  String get utilitiesContractCostTierRules;
-
-  /// No description provided for @utilitiesContractSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Contract'**
-  String get utilitiesContractSave;
-
-  /// No description provided for @utilitiesContractSaveChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Changes'**
-  String get utilitiesContractSaveChanges;
-
-  /// No description provided for @utilitiesContractSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Contract saved'**
-  String get utilitiesContractSavedSuccess;
-
-  /// No description provided for @utilitiesContractUpdatedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Contract updated'**
-  String get utilitiesContractUpdatedSuccess;
-
-  /// No description provided for @utilitiesContractSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save contract. Try again.'**
-  String get utilitiesContractSaveError;
-
-  /// No description provided for @utilitiesDeleteContractTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete contract?'**
-  String get utilitiesDeleteContractTitle;
-
-  /// No description provided for @utilitiesDeleteContractBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This cannot be undone.'**
-  String get utilitiesDeleteContractBody;
-
-  /// No description provided for @utilitiesDeleteContractConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Contract'**
-  String get utilitiesDeleteContractConfirm;
-
-  /// No description provided for @utilitiesDeleteContractCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep Contract'**
-  String get utilitiesDeleteContractCancel;
-
-  /// No description provided for @utilitiesDeleteContractSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Contract deleted'**
-  String get utilitiesDeleteContractSuccess;
-
-  /// No description provided for @utilitiesDeleteContractError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete contract. Try again.'**
-  String get utilitiesDeleteContractError;
-
-  /// No description provided for @utilitiesContractLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load contracts. Try again.'**
-  String get utilitiesContractLoadError;
-
-  /// No description provided for @utilitiesContractsRowLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Contracts'**
-  String get utilitiesContractsRowLabel;
-
-  /// No description provided for @utilitiesReadingsRowLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading History'**
-  String get utilitiesReadingsRowLabel;
-
-  /// No description provided for @utilitiesDevicesRowLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get utilitiesDevicesRowLabel;
-
-  /// No description provided for @utilitiesReadingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading History'**
-  String get utilitiesReadingsTitle;
-
-  /// No description provided for @utilitiesReadingsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No readings yet'**
-  String get utilitiesReadingsEmpty;
-
-  /// No description provided for @utilitiesReadingsEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Record your first reading to start tracking usage.'**
-  String get utilitiesReadingsEmptyBody;
-
-  /// No description provided for @utilitiesAddReadingTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Record reading'**
-  String get utilitiesAddReadingTooltip;
-
-  /// No description provided for @utilitiesAddReadingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Record Reading'**
-  String get utilitiesAddReadingTitle;
-
-  /// No description provided for @utilitiesReadingValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Value'**
-  String get utilitiesReadingValue;
-
-  /// No description provided for @utilitiesReadingValueHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. 12345.6'**
-  String get utilitiesReadingValueHint;
-
-  /// No description provided for @utilitiesReadingValueRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Value is required'**
-  String get utilitiesReadingValueRequired;
-
-  /// No description provided for @utilitiesReadingMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Mode'**
-  String get utilitiesReadingMode;
-
-  /// No description provided for @utilitiesReadingModeCumulative.
-  ///
-  /// In en, this message translates to:
-  /// **'Cumulative'**
-  String get utilitiesReadingModeCumulative;
-
-  /// No description provided for @utilitiesReadingModeDelta.
-  ///
-  /// In en, this message translates to:
-  /// **'Delta'**
-  String get utilitiesReadingModeDelta;
-
-  /// No description provided for @utilitiesReadingTimestamp.
-  ///
-  /// In en, this message translates to:
-  /// **'Recorded at'**
-  String get utilitiesReadingTimestamp;
-
-  /// No description provided for @utilitiesReadingNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get utilitiesReadingNotes;
-
-  /// No description provided for @utilitiesReadingNotesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional notes'**
-  String get utilitiesReadingNotesHint;
-
-  /// No description provided for @utilitiesReadingSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Reading'**
-  String get utilitiesReadingSave;
-
-  /// No description provided for @utilitiesReadingSavedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading recorded'**
-  String get utilitiesReadingSavedSuccess;
-
-  /// No description provided for @utilitiesReadingSaveError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save reading. Try again.'**
-  String get utilitiesReadingSaveError;
-
-  /// No description provided for @utilitiesReadingsLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load readings. Try again.'**
-  String get utilitiesReadingsLoadError;
-
-  /// No description provided for @utilitiesReadingsLoadingMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Load more'**
-  String get utilitiesReadingsLoadingMore;
-
-  /// No description provided for @utilitiesDeleteReadingConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Reading'**
-  String get utilitiesDeleteReadingConfirm;
-
-  /// No description provided for @utilitiesDeleteReadingSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading deleted'**
-  String get utilitiesDeleteReadingSuccess;
-
-  /// No description provided for @utilitiesDeleteReadingError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete reading. Try again.'**
-  String get utilitiesDeleteReadingError;
-
-  /// No description provided for @utilitiesDevicesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get utilitiesDevicesTitle;
-
-  /// No description provided for @utilitiesDevicesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No devices yet'**
-  String get utilitiesDevicesEmpty;
-
-  /// No description provided for @utilitiesDevicesEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Add devices connected to this meter.'**
-  String get utilitiesDevicesEmptyBody;
-
-  /// No description provided for @utilitiesAddDeviceTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add device'**
-  String get utilitiesAddDeviceTooltip;
-
-  /// No description provided for @utilitiesDeviceNameLabel.
+  /// No description provided for @expensesCategoryNameLabel.
   ///
   /// In en, this message translates to:
   /// **'Name'**
-  String get utilitiesDeviceNameLabel;
+  String get expensesCategoryNameLabel;
 
-  /// No description provided for @utilitiesDeviceNameHint.
+  /// No description provided for @expensesCategoryNameHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. Washing machine'**
-  String get utilitiesDeviceNameHint;
+  /// **'e.g. Groceries'**
+  String get expensesCategoryNameHint;
 
-  /// No description provided for @utilitiesDeviceNameRequired.
+  /// No description provided for @expensesCategoryNameRequired.
   ///
   /// In en, this message translates to:
   /// **'Name is required'**
-  String get utilitiesDeviceNameRequired;
+  String get expensesCategoryNameRequired;
 
-  /// No description provided for @utilitiesDevicePowerLabel.
+  /// No description provided for @expensesCategoryParentLabel.
   ///
   /// In en, this message translates to:
-  /// **'Power (watts)'**
-  String get utilitiesDevicePowerLabel;
+  /// **'Parent category'**
+  String get expensesCategoryParentLabel;
 
-  /// No description provided for @utilitiesDevicePowerHint.
+  /// No description provided for @expensesCategoryNoParent.
   ///
   /// In en, this message translates to:
-  /// **'e.g. 2000'**
-  String get utilitiesDevicePowerHint;
+  /// **'None (top-level)'**
+  String get expensesCategoryNoParent;
 
-  /// No description provided for @utilitiesDeviceNotesLabel.
+  /// No description provided for @expensesCategoryInvalidParent.
   ///
   /// In en, this message translates to:
-  /// **'Notes'**
-  String get utilitiesDeviceNotesLabel;
+  /// **'Cannot set this category as its own parent'**
+  String get expensesCategoryInvalidParent;
 
-  /// No description provided for @utilitiesDeviceNotesHint.
+  /// No description provided for @expensesCategoryColorLabel.
   ///
   /// In en, this message translates to:
-  /// **'Optional notes'**
-  String get utilitiesDeviceNotesHint;
+  /// **'Color'**
+  String get expensesCategoryColorLabel;
 
-  /// No description provided for @utilitiesDeviceAddTitle.
+  /// No description provided for @expensesCategoryIconLabel.
   ///
   /// In en, this message translates to:
-  /// **'Add Device'**
-  String get utilitiesDeviceAddTitle;
+  /// **'Icon'**
+  String get expensesCategoryIconLabel;
 
-  /// No description provided for @utilitiesDeviceRenameTitle.
+  /// No description provided for @expensesCategoryChildCount.
   ///
   /// In en, this message translates to:
-  /// **'Edit Device'**
-  String get utilitiesDeviceRenameTitle;
+  /// **'{count, plural, one{1 subcategory} other{{count} subcategories}}'**
+  String expensesCategoryChildCount(int count);
 
-  /// No description provided for @utilitiesDeviceSave.
+  /// No description provided for @expensesCategorySave.
   ///
   /// In en, this message translates to:
-  /// **'Save Device'**
-  String get utilitiesDeviceSave;
+  /// **'Save Category'**
+  String get expensesCategorySave;
 
-  /// No description provided for @utilitiesDeviceSaveError.
+  /// No description provided for @expensesCategorySaveChanges.
   ///
   /// In en, this message translates to:
-  /// **'Could not save device. Try again.'**
-  String get utilitiesDeviceSaveError;
+  /// **'Save Changes'**
+  String get expensesCategorySaveChanges;
 
-  /// No description provided for @utilitiesDeleteDeviceTitle.
+  /// No description provided for @expensesCategorySavedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Remove device?'**
-  String get utilitiesDeleteDeviceTitle;
+  /// **'Category saved'**
+  String get expensesCategorySavedSuccess;
 
-  /// No description provided for @utilitiesDeleteDeviceBody.
+  /// No description provided for @expensesCategoryUpdatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get expensesCategoryUpdatedSuccess;
+
+  /// No description provided for @expensesCategorySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save category. Try again.'**
+  String get expensesCategorySaveError;
+
+  /// No description provided for @expensesCategoriesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories. Try again.'**
+  String get expensesCategoriesLoadError;
+
+  /// No description provided for @expensesDeleteCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category?'**
+  String get expensesDeleteCategoryTitle;
+
+  /// No description provided for @expensesDeleteCategoryBody.
   ///
   /// In en, this message translates to:
   /// **'This cannot be undone.'**
-  String get utilitiesDeleteDeviceBody;
+  String get expensesDeleteCategoryBody;
 
-  /// No description provided for @utilitiesDeleteDeviceConfirm.
+  /// No description provided for @expensesDeleteCategoryBodyWithTransactions.
   ///
   /// In en, this message translates to:
-  /// **'Remove Device'**
-  String get utilitiesDeleteDeviceConfirm;
+  /// **'This cannot be undone. Existing transactions will become uncategorized.'**
+  String get expensesDeleteCategoryBodyWithTransactions;
 
-  /// No description provided for @utilitiesDeleteDeviceCancel.
+  /// No description provided for @expensesDeleteCategoryConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Keep Device'**
-  String get utilitiesDeleteDeviceCancel;
+  /// **'Delete Category'**
+  String get expensesDeleteCategoryConfirm;
 
-  /// No description provided for @utilitiesDeleteDeviceSuccess.
+  /// No description provided for @expensesDeleteCategoryCancel.
   ///
   /// In en, this message translates to:
-  /// **'Device removed'**
-  String get utilitiesDeleteDeviceSuccess;
+  /// **'Keep Category'**
+  String get expensesDeleteCategoryCancel;
 
-  /// No description provided for @utilitiesDeleteDeviceError.
+  /// No description provided for @expensesDeleteCategorySuccess.
   ///
   /// In en, this message translates to:
-  /// **'Could not remove device. Try again.'**
-  String get utilitiesDeleteDeviceError;
+  /// **'Category deleted'**
+  String get expensesDeleteCategorySuccess;
 
-  /// No description provided for @utilitiesDevicesLoadError.
+  /// No description provided for @expensesDeleteCategoryError.
   ///
   /// In en, this message translates to:
-  /// **'Could not load devices. Try again.'**
-  String get utilitiesDevicesLoadError;
-
-  /// No description provided for @utilitiesCostEngineRowLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cost Engine'**
-  String get utilitiesCostEngineRowLabel;
-
-  /// No description provided for @utilitiesCostEngineTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cost Engine'**
-  String get utilitiesCostEngineTitle;
-
-  /// No description provided for @utilitiesCostEngineConsumed.
-  ///
-  /// In en, this message translates to:
-  /// **'Consumed to date'**
-  String get utilitiesCostEngineConsumed;
-
-  /// No description provided for @utilitiesCostEngineCost.
-  ///
-  /// In en, this message translates to:
-  /// **'Cost to date'**
-  String get utilitiesCostEngineCost;
-
-  /// No description provided for @utilitiesCostEnginePrepayBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepayment balance'**
-  String get utilitiesCostEnginePrepayBalance;
-
-  /// No description provided for @utilitiesCostEngineProjection.
-  ///
-  /// In en, this message translates to:
-  /// **'Projection'**
-  String get utilitiesCostEngineProjection;
-
-  /// No description provided for @utilitiesCostEngineDaysRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'~{days} days remaining'**
-  String utilitiesCostEngineDaysRemaining(int days);
-
-  /// No description provided for @utilitiesCostEngineLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load cost engine data. Try again.'**
-  String get utilitiesCostEngineLoadError;
-
-  /// No description provided for @utilitiesStatsRowLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Usage Stats'**
-  String get utilitiesStatsRowLabel;
-
-  /// No description provided for @utilitiesStatsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Usage Stats'**
-  String get utilitiesStatsTitle;
-
-  /// No description provided for @utilitiesStatsAnomaliesHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Anomaly Alerts'**
-  String get utilitiesStatsAnomaliesHeading;
-
-  /// No description provided for @utilitiesStatsNoAnomalies.
-  ///
-  /// In en, this message translates to:
-  /// **'No anomalies detected'**
-  String get utilitiesStatsNoAnomalies;
-
-  /// No description provided for @utilitiesStatsPeriod7d.
-  ///
-  /// In en, this message translates to:
-  /// **'7D'**
-  String get utilitiesStatsPeriod7d;
-
-  /// No description provided for @utilitiesStatsPeriod1m.
-  ///
-  /// In en, this message translates to:
-  /// **'1M'**
-  String get utilitiesStatsPeriod1m;
-
-  /// No description provided for @utilitiesStatsPeriod3m.
-  ///
-  /// In en, this message translates to:
-  /// **'3M'**
-  String get utilitiesStatsPeriod3m;
-
-  /// No description provided for @utilitiesStatsPeriod1y.
-  ///
-  /// In en, this message translates to:
-  /// **'1Y'**
-  String get utilitiesStatsPeriod1y;
-
-  /// No description provided for @utilitiesStatsLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load stats. Try again.'**
-  String get utilitiesStatsLoadError;
-
-  /// No description provided for @utilitiesStatsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No readings in this period'**
-  String get utilitiesStatsEmpty;
-
-  /// No description provided for @utilitiesHaSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Device Breakdown'**
-  String get utilitiesHaSectionTitle;
-
-  /// No description provided for @utilitiesHaLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load HomeAssistant data.'**
-  String get utilitiesHaLoadError;
-
-  /// No description provided for @utilitiesWidgetSectionHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Utilities'**
-  String get utilitiesWidgetSectionHeader;
-
-  /// No description provided for @utilitiesWidgetLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get utilitiesWidgetLoadError;
-
-  /// No description provided for @utilitiesCsvExportAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Download CSV'**
-  String get utilitiesCsvExportAction;
-
-  /// No description provided for @utilitiesCsvExportError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not export CSV. Try again.'**
-  String get utilitiesCsvExportError;
+  /// **'Could not delete category. Try again.'**
+  String get expensesDeleteCategoryError;
 }
 
 class _AppLocalizationsDelegate

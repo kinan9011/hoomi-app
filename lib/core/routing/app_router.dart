@@ -1086,6 +1086,12 @@ abstract final class AppRoutes {
   static String tagDetail(String id) => '/tags/$id';
 
   static String templateDetail(String id) => '/templates/$id';
+
+  // Expenses — Wallets
+  static const String expensesWallets = '/expenses/wallets';
+  static const String expensesWalletCreate = '/expenses/wallets/create';
+  static String expensesWalletDetail(String id) => '/expenses/wallets/$id';
+  static String expensesWalletEdit(String id) => '/expenses/wallets/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
