@@ -9,30 +9,30 @@ import '../../models/utilities_models.dart';
 
 /// Returns the icon for a [MeterType].
 IconData meterTypeIcon(MeterType type) => switch (type) {
-      MeterType.electricity => Icons.bolt,
-      MeterType.gas => Icons.local_fire_department,
-      MeterType.water => Icons.water_drop,
-      MeterType.heating => Icons.thermostat,
-      MeterType.other => Icons.devices_other,
-    };
+  MeterType.electricity => Icons.bolt,
+  MeterType.gas => Icons.local_fire_department,
+  MeterType.water => Icons.water_drop,
+  MeterType.heating => Icons.thermostat,
+  MeterType.other => Icons.devices_other,
+};
 
 /// Returns the semantic color for a [MeterType].
 Color meterTypeColor(HoomiColors colors, MeterType type) => switch (type) {
-      MeterType.electricity => colors.warning,
-      MeterType.gas => colors.danger,
-      MeterType.water => colors.info,
-      MeterType.heating => colors.warning,
-      MeterType.other => colors.inkMuted,
-    };
+  MeterType.electricity => colors.warning,
+  MeterType.gas => colors.danger,
+  MeterType.water => colors.info,
+  MeterType.heating => colors.warning,
+  MeterType.other => colors.inkMuted,
+};
 
 /// Returns the localized label for a [MeterType].
 String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
-      MeterType.electricity => l10n.utilitiesTypeElectricity,
-      MeterType.gas => l10n.utilitiesTypeGas,
-      MeterType.water => l10n.utilitiesTypeWater,
-      MeterType.heating => l10n.utilitiesTypeHeating,
-      MeterType.other => l10n.utilitiesTypeOther,
-    };
+  MeterType.electricity => l10n.utilitiesTypeElectricity,
+  MeterType.gas => l10n.utilitiesTypeGas,
+  MeterType.water => l10n.utilitiesTypeWater,
+  MeterType.heating => l10n.utilitiesTypeHeating,
+  MeterType.other => l10n.utilitiesTypeOther,
+};
 
 /// Tappable card representing a single utility meter.
 class UtilitiesMeterCard extends ConsumerWidget {

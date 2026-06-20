@@ -6,7 +6,6 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/theme/appearance_notifier.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -25,15 +24,12 @@ class UtilitiesDashboardScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final metersState = ref.watch(utilitiesMetersControllerProvider);
-    final controller =
-        ref.read(utilitiesMetersControllerProvider.notifier);
+    final controller = ref.read(utilitiesMetersControllerProvider.notifier);
 
     // State guard 1: initial loading with no cached meters
     if (metersState.status == UtilitiesMetersStatus.loading &&
         metersState.meters.isEmpty) {
-      return Scaffold(
-        body: LoadingView(message: l10n.utilitiesLoadingMeters),
-      );
+      return Scaffold(body: LoadingView(message: l10n.utilitiesLoadingMeters));
     }
 
     // State guard 2: total failure with no cached meters
@@ -69,9 +65,9 @@ class UtilitiesDashboardScreen extends ConsumerWidget {
     if (metersState.backgroundError) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.utilitiesRefreshError)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.utilitiesRefreshError)));
           controller.clearBackgroundError();
         }
       });
@@ -189,12 +185,11 @@ class UtilitiesDashboardScreen extends ConsumerWidget {
     );
   }
 
-  String _sectionLabel(AppLocalizations l10n, MeterType type) =>
-      switch (type) {
-        MeterType.electricity => l10n.utilitiesSectionElectricity,
-        MeterType.gas => l10n.utilitiesSectionGas,
-        MeterType.water => l10n.utilitiesSectionWater,
-        MeterType.heating => l10n.utilitiesSectionHeating,
-        MeterType.other => l10n.utilitiesSectionOther,
-      };
+  String _sectionLabel(AppLocalizations l10n, MeterType type) => switch (type) {
+    MeterType.electricity => l10n.utilitiesSectionElectricity,
+    MeterType.gas => l10n.utilitiesSectionGas,
+    MeterType.water => l10n.utilitiesSectionWater,
+    MeterType.heating => l10n.utilitiesSectionHeating,
+    MeterType.other => l10n.utilitiesSectionOther,
+  };
 }

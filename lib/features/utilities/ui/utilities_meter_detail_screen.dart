@@ -15,10 +15,10 @@ import 'widgets/utilities_meter_card.dart';
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final _meterDetailProvider =
-    FutureProvider.autoDispose.family<MeterOut, String>(
-  (ref, id) => ref.watch(utilitiesRepositoryProvider).fetchMeter(id),
-);
+final _meterDetailProvider = FutureProvider.autoDispose
+    .family<MeterOut, String>(
+      (ref, id) => ref.watch(utilitiesRepositoryProvider).fetchMeter(id),
+    );
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
@@ -154,9 +154,7 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.danger,
-                  ),
+                  style: FilledButton.styleFrom(backgroundColor: colors.danger),
                   onPressed: () async {
                     Navigator.pop(ctx);
                     await _doDelete(context, ref, meter, l10n);
@@ -183,20 +181,21 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
     MeterOut meter,
     AppLocalizations l10n,
   ) async {
-    final formController =
-        ref.read(utilitiesMeterFormControllerProvider.notifier);
+    final formController = ref.read(
+      utilitiesMeterFormControllerProvider.notifier,
+    );
     try {
       await formController.deleteMeter(meter.id);
       if (!context.mounted) return;
       context.pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesDeleteMeterSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesDeleteMeterSuccess)));
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesDeleteMeterError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesDeleteMeterError)));
     }
   }
 }

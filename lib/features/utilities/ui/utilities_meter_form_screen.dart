@@ -136,8 +136,9 @@ class _UtilitiesMeterFormScreenState
     final unitErr = _unitController.text.trim().isEmpty
         ? l10n.utilitiesMeterUnitRequired
         : null;
-    final typeErr =
-        _selectedType == null ? l10n.utilitiesMeterTypeRequired : null;
+    final typeErr = _selectedType == null
+        ? l10n.utilitiesMeterTypeRequired
+        : null;
     setState(() {
       _nameError = nameErr;
       _unitError = unitErr;
@@ -151,8 +152,9 @@ class _UtilitiesMeterFormScreenState
     if (!_validateAll()) return;
 
     final l10n = AppLocalizations.of(context)!;
-    final formController =
-        ref.read(utilitiesMeterFormControllerProvider.notifier);
+    final formController = ref.read(
+      utilitiesMeterFormControllerProvider.notifier,
+    );
 
     try {
       if (_isEdit) {
@@ -188,28 +190,29 @@ class _UtilitiesMeterFormScreenState
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesMeterSaveError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesMeterSaveError)));
     }
   }
 
   Future<void> _doDelete() async {
     final l10n = AppLocalizations.of(context)!;
-    final formController =
-        ref.read(utilitiesMeterFormControllerProvider.notifier);
+    final formController = ref.read(
+      utilitiesMeterFormControllerProvider.notifier,
+    );
     try {
       await formController.deleteMeter(widget.meterId!);
       if (!mounted) return;
       context.pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesDeleteMeterSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesDeleteMeterSuccess)));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesDeleteMeterError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesDeleteMeterError)));
     }
   }
 
@@ -258,9 +261,7 @@ class _UtilitiesMeterFormScreenState
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: colors.danger,
-                  ),
+                  style: FilledButton.styleFrom(backgroundColor: colors.danger),
                   onPressed: () async {
                     Navigator.pop(ctx);
                     await _doDelete();
@@ -286,8 +287,7 @@ class _UtilitiesMeterFormScreenState
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final formState = ref.watch(utilitiesMeterFormControllerProvider);
-    final submitting =
-        formState.status == UtilitiesMeterFormStatus.submitting;
+    final submitting = formState.status == UtilitiesMeterFormStatus.submitting;
 
     return Scaffold(
       appBar: AppBar(
@@ -306,8 +306,9 @@ class _UtilitiesMeterFormScreenState
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md)
-                .copyWith(top: HoomiSpacing.lg),
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+            ).copyWith(top: HoomiSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -420,8 +421,7 @@ class _TypeChipRow extends StatelessWidget {
               final label = meterTypeLabel(l10n, type);
               final icon = meterTypeIcon(type);
               return Padding(
-                padding:
-                    const EdgeInsets.only(right: HoomiSpacing.xs),
+                padding: const EdgeInsets.only(right: HoomiSpacing.xs),
                 child: FilterChip(
                   label: Text(label),
                   avatar: Icon(icon, size: 16),
@@ -480,8 +480,7 @@ class _IconPickerGrid extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                borderRadius:
-                    BorderRadius.circular(HoomiSpacing.radiusXl),
+                borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
                 color: selected ? colors.accentSoft : colors.surfaceAlt,
                 border: Border.all(
                   color: selected ? colors.accent : colors.hairlineSoft,
