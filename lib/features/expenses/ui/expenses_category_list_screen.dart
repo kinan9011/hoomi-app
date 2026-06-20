@@ -14,8 +14,8 @@ import '../models/expenses_models.dart';
 // ─── Private Helpers ──────────────────────────────────────────────────────────
 
 Color _hexToColor(String hex) {
-  final cleaned = hex.replaceFirst('#', '');
-  return Color(int.parse('FF$cleaned', radix: 16));
+  final cleaned = hex.replaceFirst('#', '').padLeft(6, '0').substring(0, 6);
+  return Color(int.tryParse('FF$cleaned', radix: 16) ?? 0xFF9E9E9E);
 }
 
 IconData _materialIconFromName(String name) {

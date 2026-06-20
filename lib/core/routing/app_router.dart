@@ -695,7 +695,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: AppRoutes.expensesWallets,
+                path: 'expenses/wallets',
                 builder: (c, s) => const ExpensesWalletListScreen(),
                 routes: [
                   GoRoute(
@@ -719,7 +719,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
-                path: AppRoutes.expensesCategories,
+                path: 'expenses/categories',
                 builder: (c, s) => const ExpensesCategoryListScreen(),
                 routes: [
                   GoRoute(
