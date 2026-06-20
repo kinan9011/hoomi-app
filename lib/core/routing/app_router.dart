@@ -108,6 +108,7 @@ import '../../features/expenses/ui/expenses_wallet_form_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
+import '../../features/expenses/ui/expenses_transaction_fx_form_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -750,6 +751,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ),
               ),
               GoRoute(
+                path: 'expenses/transactions/fx-transfer',
+                builder: (c, s) => ExpensesTransactionFxFormScreen(
+                  walletId: s.uri.queryParameters['walletId'],
+                ),
+              ),
+              GoRoute(
                 path: 'expenses/transactions/:txId',
                 builder: (c, s) => ExpensesTransactionDetailScreen(
                   transactionId: s.pathParameters['txId']!,
@@ -1183,6 +1190,10 @@ abstract final class AppRoutes {
       '/expenses/transactions/$id';
   static String expensesTransactionEdit(String id) =>
       '/expenses/transactions/$id/edit';
+  static String expensesTransactionFxCreate({String? walletId}) =>
+      walletId != null
+          ? '/expenses/transactions/fx-transfer?walletId=$walletId'
+          : '/expenses/transactions/fx-transfer';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
