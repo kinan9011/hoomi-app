@@ -5852,4 +5852,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesDeleteReadingError => 'تعذر حذف القراءة. حاول مجدداً.';
+
+  @override
+  String get utilitiesDevicesTitle => 'الأجهزة';
+
+  @override
+  String get utilitiesDevicesEmpty => 'لا توجد أجهزة بعد';
+
+  @override
+  String get utilitiesDevicesEmptyBody => 'أضف الأجهزة المتصلة بهذا العداد.';
+
+  @override
+  String get utilitiesAddDeviceTooltip => 'إضافة جهاز';
+
+  @override
+  String get utilitiesDeviceNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesDeviceNameHint => 'مثال: غسالة';
+
+  @override
+  String get utilitiesDeviceNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get utilitiesDevicePowerLabel => 'الاستطاعة (واط)';
+
+  @override
+  String get utilitiesDevicePowerHint => 'مثال: 2000';
+
+  @override
+  String get utilitiesDeviceNotesLabel => 'ملاحظات';
+
+  @override
+  String get utilitiesDeviceNotesHint => 'ملاحظات اختيارية';
+
+  @override
+  String get utilitiesDeviceAddTitle => 'إضافة جهاز';
+
+  @override
+  String get utilitiesDeviceRenameTitle => 'تعديل الجهاز';
+
+  @override
+  String get utilitiesDeviceSave => 'حفظ الجهاز';
+
+  @override
+  String get utilitiesDeviceSaveError => 'تعذر حفظ الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteDeviceTitle => 'إزالة الجهاز؟';
+
+  @override
+  String get utilitiesDeleteDeviceBody => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get utilitiesDeleteDeviceConfirm => 'إزالة الجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceCancel => 'الاحتفاظ بالجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceSuccess => 'تم إزالة الجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceError => 'تعذر إزالة الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesDevicesLoadError => 'تعذر تحميل الأجهزة. حاول مجدداً.';
 }

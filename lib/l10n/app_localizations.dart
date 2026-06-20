@@ -11087,6 +11087,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not delete reading. Try again.'**
   String get utilitiesDeleteReadingError;
+
+  /// No description provided for @utilitiesDevicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get utilitiesDevicesTitle;
+
+  /// No description provided for @utilitiesDevicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices yet'**
+  String get utilitiesDevicesEmpty;
+
+  /// No description provided for @utilitiesDevicesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add devices connected to this meter.'**
+  String get utilitiesDevicesEmptyBody;
+
+  /// No description provided for @utilitiesAddDeviceTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add device'**
+  String get utilitiesAddDeviceTooltip;
+
+  /// No description provided for @utilitiesDeviceNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get utilitiesDeviceNameLabel;
+
+  /// No description provided for @utilitiesDeviceNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Washing machine'**
+  String get utilitiesDeviceNameHint;
+
+  /// No description provided for @utilitiesDeviceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get utilitiesDeviceNameRequired;
+
+  /// No description provided for @utilitiesDevicePowerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Power (watts)'**
+  String get utilitiesDevicePowerLabel;
+
+  /// No description provided for @utilitiesDevicePowerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 2000'**
+  String get utilitiesDevicePowerHint;
+
+  /// No description provided for @utilitiesDeviceNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesDeviceNotesLabel;
+
+  /// No description provided for @utilitiesDeviceNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional notes'**
+  String get utilitiesDeviceNotesHint;
+
+  /// No description provided for @utilitiesDeviceAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Device'**
+  String get utilitiesDeviceAddTitle;
+
+  /// No description provided for @utilitiesDeviceRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Device'**
+  String get utilitiesDeviceRenameTitle;
+
+  /// No description provided for @utilitiesDeviceSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Device'**
+  String get utilitiesDeviceSave;
+
+  /// No description provided for @utilitiesDeviceSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save device. Try again.'**
+  String get utilitiesDeviceSaveError;
+
+  /// No description provided for @utilitiesDeleteDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove device?'**
+  String get utilitiesDeleteDeviceTitle;
+
+  /// No description provided for @utilitiesDeleteDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get utilitiesDeleteDeviceBody;
+
+  /// No description provided for @utilitiesDeleteDeviceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Device'**
+  String get utilitiesDeleteDeviceConfirm;
+
+  /// No description provided for @utilitiesDeleteDeviceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Device'**
+  String get utilitiesDeleteDeviceCancel;
+
+  /// No description provided for @utilitiesDeleteDeviceSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Device removed'**
+  String get utilitiesDeleteDeviceSuccess;
+
+  /// No description provided for @utilitiesDeleteDeviceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove device. Try again.'**
+  String get utilitiesDeleteDeviceError;
+
+  /// No description provided for @utilitiesDevicesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load devices. Try again.'**
+  String get utilitiesDevicesLoadError;
 }
 
 class _AppLocalizationsDelegate

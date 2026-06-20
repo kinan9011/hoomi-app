@@ -5868,4 +5868,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get utilitiesDeleteReadingError =>
       'Could not delete reading. Try again.';
+
+  @override
+  String get utilitiesDevicesTitle => 'Devices';
+
+  @override
+  String get utilitiesDevicesEmpty => 'No devices yet';
+
+  @override
+  String get utilitiesDevicesEmptyBody =>
+      'Add devices connected to this meter.';
+
+  @override
+  String get utilitiesAddDeviceTooltip => 'Add device';
+
+  @override
+  String get utilitiesDeviceNameLabel => 'Name';
+
+  @override
+  String get utilitiesDeviceNameHint => 'e.g. Washing machine';
+
+  @override
+  String get utilitiesDeviceNameRequired => 'Name is required';
+
+  @override
+  String get utilitiesDevicePowerLabel => 'Power (watts)';
+
+  @override
+  String get utilitiesDevicePowerHint => 'e.g. 2000';
+
+  @override
+  String get utilitiesDeviceNotesLabel => 'Notes';
+
+  @override
+  String get utilitiesDeviceNotesHint => 'Optional notes';
+
+  @override
+  String get utilitiesDeviceAddTitle => 'Add Device';
+
+  @override
+  String get utilitiesDeviceRenameTitle => 'Edit Device';
+
+  @override
+  String get utilitiesDeviceSave => 'Save Device';
+
+  @override
+  String get utilitiesDeviceSaveError => 'Could not save device. Try again.';
+
+  @override
+  String get utilitiesDeleteDeviceTitle => 'Remove device?';
+
+  @override
+  String get utilitiesDeleteDeviceBody => 'This cannot be undone.';
+
+  @override
+  String get utilitiesDeleteDeviceConfirm => 'Remove Device';
+
+  @override
+  String get utilitiesDeleteDeviceCancel => 'Keep Device';
+
+  @override
+  String get utilitiesDeleteDeviceSuccess => 'Device removed';
+
+  @override
+  String get utilitiesDeleteDeviceError =>
+      'Could not remove device. Try again.';
+
+  @override
+  String get utilitiesDevicesLoadError => 'Could not load devices. Try again.';
 }
