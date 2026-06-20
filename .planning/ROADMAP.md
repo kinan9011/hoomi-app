@@ -1160,11 +1160,11 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
-- [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
-- [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
-- [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
-- [ ] 79-04-PLAN.md — Device list screen + DeviceListController + routes + action rows (UTIL-06)
-- [ ] 79-05-PLAN.md — Integration sweep: build_runner + flutter gen-l10n + flutter analyze + smoke test
+- [ ] 80-01-PLAN.md — Data layer: @freezed models (CostEngineOut, MeterStatsOut, AnnotatedReading, MeterStatsPeriod, HaIngestionOut, HaDeviceBreakdown) + API paths + repository methods (UTIL-07..11)
+- [ ] 80-02-PLAN.md — Cost engine screen + utilitiesCostEngineProvider + route + meter detail action row + l10n keys (UTIL-07)
+- [ ] 80-03-PLAN.md — Stats screen + fl_chart LineChart + period tabs + anomaly section + route + meter detail action row + l10n keys (UTIL-08)
+- [ ] 80-04-PLAN.md — Dashboard widget (UtilitiesDashboardWidget) + utilitiesPrimaryMeterProvider + dashboard wiring + HA ingestion section in meter detail + l10n keys (UTIL-09, UTIL-11)
+- [ ] 80-05-PLAN.md — CSV export PopupMenuButton in ReadingHistoryScreen + Share.shareXFiles + integration sweep: build_runner + gen-l10n + analyze + smoke test (UTIL-10)
 
 **UI hint**: yes
 
