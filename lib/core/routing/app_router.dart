@@ -100,6 +100,9 @@ import '../../features/subscription_tracker/ui/subscription_tracker_create_scree
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
+import '../../features/expenses/ui/expenses_wallet_list_screen.dart';
+import '../../features/expenses/ui/expenses_wallet_detail_screen.dart';
+import '../../features/expenses/ui/expenses_wallet_form_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -690,6 +693,30 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: AppRoutes.expensesWallets,
+                builder: (c, s) => const ExpensesWalletListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesWalletFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (c, s) => ExpensesWalletDetailScreen(
+                      walletId: s.pathParameters['id']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => ExpensesWalletFormScreen(
+                          walletId: s.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -1142,6 +1169,8 @@ const _protectedPaths = <String>{
   AppRoutes.recipesTags,
   AppRoutes.mealPlan,
   AppRoutes.threeDPrinting,
+  AppRoutes.expensesWallets,
+  AppRoutes.expensesWalletCreate,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',
