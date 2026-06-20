@@ -90,28 +90,3 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
-double? _nullableDoubleFromJson(Object? value) {
-  if (value == null) {
-    return null;
-  }
-
-  if (value is num) {
-    return value.toDouble();
-  }
-
-  if (value is String) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) {
-      return null;
-    }
-    return double.tryParse(trimmed);
-  }
-
-  return null;
-}
-
-Object? _nullableDoubleToJson(double? value) => value;
-
-double _doubleFromJson(Object? value) => _nullableDoubleFromJson(value) ?? 0;
-
-Object _doubleToJson(double value) => value;
