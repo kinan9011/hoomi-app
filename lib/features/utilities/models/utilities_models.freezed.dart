@@ -3381,3 +3381,1430 @@ abstract class _MeterDeviceOut implements MeterDeviceOut {
   _$$MeterDeviceOutImplCopyWith<_$MeterDeviceOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+CostEngineOut _$CostEngineOutFromJson(Map<String, dynamic> json) {
+  return _CostEngineOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CostEngineOut {
+  String get meterId => throw _privateConstructorUsedError;
+  double get consumptionToDate => throw _privateConstructorUsedError;
+  double get costToDate => throw _privateConstructorUsedError;
+  double? get prepaymentBalance => throw _privateConstructorUsedError;
+  double? get projectedEndBalance => throw _privateConstructorUsedError;
+  int get projectedDaysRemaining => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodEnd => throw _privateConstructorUsedError;
+
+  /// Serializes this CostEngineOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CostEngineOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CostEngineOutCopyWith<CostEngineOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CostEngineOutCopyWith<$Res> {
+  factory $CostEngineOutCopyWith(
+    CostEngineOut value,
+    $Res Function(CostEngineOut) then,
+  ) = _$CostEngineOutCopyWithImpl<$Res, CostEngineOut>;
+  @useResult
+  $Res call({
+    String meterId,
+    double consumptionToDate,
+    double costToDate,
+    double? prepaymentBalance,
+    double? projectedEndBalance,
+    int projectedDaysRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodEnd,
+  });
+}
+
+/// @nodoc
+class _$CostEngineOutCopyWithImpl<$Res, $Val extends CostEngineOut>
+    implements $CostEngineOutCopyWith<$Res> {
+  _$CostEngineOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CostEngineOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? consumptionToDate = null,
+    Object? costToDate = null,
+    Object? prepaymentBalance = freezed,
+    Object? projectedEndBalance = freezed,
+    Object? projectedDaysRemaining = null,
+    Object? periodStart = freezed,
+    Object? periodEnd = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            consumptionToDate: null == consumptionToDate
+                ? _value.consumptionToDate
+                : consumptionToDate // ignore: cast_nullable_to_non_nullable
+                      as double,
+            costToDate: null == costToDate
+                ? _value.costToDate
+                : costToDate // ignore: cast_nullable_to_non_nullable
+                      as double,
+            prepaymentBalance: freezed == prepaymentBalance
+                ? _value.prepaymentBalance
+                : prepaymentBalance // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            projectedEndBalance: freezed == projectedEndBalance
+                ? _value.projectedEndBalance
+                : projectedEndBalance // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            projectedDaysRemaining: null == projectedDaysRemaining
+                ? _value.projectedDaysRemaining
+                : projectedDaysRemaining // ignore: cast_nullable_to_non_nullable
+                      as int,
+            periodStart: freezed == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            periodEnd: freezed == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CostEngineOutImplCopyWith<$Res>
+    implements $CostEngineOutCopyWith<$Res> {
+  factory _$$CostEngineOutImplCopyWith(
+    _$CostEngineOutImpl value,
+    $Res Function(_$CostEngineOutImpl) then,
+  ) = __$$CostEngineOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String meterId,
+    double consumptionToDate,
+    double costToDate,
+    double? prepaymentBalance,
+    double? projectedEndBalance,
+    int projectedDaysRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodEnd,
+  });
+}
+
+/// @nodoc
+class __$$CostEngineOutImplCopyWithImpl<$Res>
+    extends _$CostEngineOutCopyWithImpl<$Res, _$CostEngineOutImpl>
+    implements _$$CostEngineOutImplCopyWith<$Res> {
+  __$$CostEngineOutImplCopyWithImpl(
+    _$CostEngineOutImpl _value,
+    $Res Function(_$CostEngineOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CostEngineOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? consumptionToDate = null,
+    Object? costToDate = null,
+    Object? prepaymentBalance = freezed,
+    Object? projectedEndBalance = freezed,
+    Object? projectedDaysRemaining = null,
+    Object? periodStart = freezed,
+    Object? periodEnd = freezed,
+  }) {
+    return _then(
+      _$CostEngineOutImpl(
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        consumptionToDate: null == consumptionToDate
+            ? _value.consumptionToDate
+            : consumptionToDate // ignore: cast_nullable_to_non_nullable
+                  as double,
+        costToDate: null == costToDate
+            ? _value.costToDate
+            : costToDate // ignore: cast_nullable_to_non_nullable
+                  as double,
+        prepaymentBalance: freezed == prepaymentBalance
+            ? _value.prepaymentBalance
+            : prepaymentBalance // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        projectedEndBalance: freezed == projectedEndBalance
+            ? _value.projectedEndBalance
+            : projectedEndBalance // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        projectedDaysRemaining: null == projectedDaysRemaining
+            ? _value.projectedDaysRemaining
+            : projectedDaysRemaining // ignore: cast_nullable_to_non_nullable
+                  as int,
+        periodStart: freezed == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        periodEnd: freezed == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CostEngineOutImpl implements _CostEngineOut {
+  const _$CostEngineOutImpl({
+    required this.meterId,
+    this.consumptionToDate = 0.0,
+    this.costToDate = 0.0,
+    this.prepaymentBalance,
+    this.projectedEndBalance,
+    this.projectedDaysRemaining = 0,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.periodEnd,
+  });
+
+  factory _$CostEngineOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CostEngineOutImplFromJson(json);
+
+  @override
+  final String meterId;
+  @override
+  @JsonKey()
+  final double consumptionToDate;
+  @override
+  @JsonKey()
+  final double costToDate;
+  @override
+  final double? prepaymentBalance;
+  @override
+  final double? projectedEndBalance;
+  @override
+  @JsonKey()
+  final int projectedDaysRemaining;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? periodStart;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? periodEnd;
+
+  @override
+  String toString() {
+    return 'CostEngineOut(meterId: $meterId, consumptionToDate: $consumptionToDate, costToDate: $costToDate, prepaymentBalance: $prepaymentBalance, projectedEndBalance: $projectedEndBalance, projectedDaysRemaining: $projectedDaysRemaining, periodStart: $periodStart, periodEnd: $periodEnd)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CostEngineOutImpl &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.consumptionToDate, consumptionToDate) ||
+                other.consumptionToDate == consumptionToDate) &&
+            (identical(other.costToDate, costToDate) ||
+                other.costToDate == costToDate) &&
+            (identical(other.prepaymentBalance, prepaymentBalance) ||
+                other.prepaymentBalance == prepaymentBalance) &&
+            (identical(other.projectedEndBalance, projectedEndBalance) ||
+                other.projectedEndBalance == projectedEndBalance) &&
+            (identical(other.projectedDaysRemaining, projectedDaysRemaining) ||
+                other.projectedDaysRemaining == projectedDaysRemaining) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    meterId,
+    consumptionToDate,
+    costToDate,
+    prepaymentBalance,
+    projectedEndBalance,
+    projectedDaysRemaining,
+    periodStart,
+    periodEnd,
+  );
+
+  /// Create a copy of CostEngineOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CostEngineOutImplCopyWith<_$CostEngineOutImpl> get copyWith =>
+      __$$CostEngineOutImplCopyWithImpl<_$CostEngineOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CostEngineOutImplToJson(this);
+  }
+}
+
+abstract class _CostEngineOut implements CostEngineOut {
+  const factory _CostEngineOut({
+    required final String meterId,
+    final double consumptionToDate,
+    final double costToDate,
+    final double? prepaymentBalance,
+    final double? projectedEndBalance,
+    final int projectedDaysRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? periodEnd,
+  }) = _$CostEngineOutImpl;
+
+  factory _CostEngineOut.fromJson(Map<String, dynamic> json) =
+      _$CostEngineOutImpl.fromJson;
+
+  @override
+  String get meterId;
+  @override
+  double get consumptionToDate;
+  @override
+  double get costToDate;
+  @override
+  double? get prepaymentBalance;
+  @override
+  double? get projectedEndBalance;
+  @override
+  int get projectedDaysRemaining;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodStart;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodEnd;
+
+  /// Create a copy of CostEngineOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CostEngineOutImplCopyWith<_$CostEngineOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AnnotatedReading _$AnnotatedReadingFromJson(Map<String, dynamic> json) {
+  return _AnnotatedReading.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AnnotatedReading {
+  String get id => throw _privateConstructorUsedError;
+  String get meterId => throw _privateConstructorUsedError;
+  double get value => throw _privateConstructorUsedError;
+  ReadingMode get mode => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get recordedAt => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  bool get isAnomaly => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this AnnotatedReading to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AnnotatedReading
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AnnotatedReadingCopyWith<AnnotatedReading> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AnnotatedReadingCopyWith<$Res> {
+  factory $AnnotatedReadingCopyWith(
+    AnnotatedReading value,
+    $Res Function(AnnotatedReading) then,
+  ) = _$AnnotatedReadingCopyWithImpl<$Res, AnnotatedReading>;
+  @useResult
+  $Res call({
+    String id,
+    String meterId,
+    double value,
+    ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? recordedAt,
+    String notes,
+    bool isAnomaly,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$AnnotatedReadingCopyWithImpl<$Res, $Val extends AnnotatedReading>
+    implements $AnnotatedReadingCopyWith<$Res> {
+  _$AnnotatedReadingCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AnnotatedReading
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? meterId = null,
+    Object? value = null,
+    Object? mode = null,
+    Object? recordedAt = freezed,
+    Object? notes = null,
+    Object? isAnomaly = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as double,
+            mode: null == mode
+                ? _value.mode
+                : mode // ignore: cast_nullable_to_non_nullable
+                      as ReadingMode,
+            recordedAt: freezed == recordedAt
+                ? _value.recordedAt
+                : recordedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            isAnomaly: null == isAnomaly
+                ? _value.isAnomaly
+                : isAnomaly // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AnnotatedReadingImplCopyWith<$Res>
+    implements $AnnotatedReadingCopyWith<$Res> {
+  factory _$$AnnotatedReadingImplCopyWith(
+    _$AnnotatedReadingImpl value,
+    $Res Function(_$AnnotatedReadingImpl) then,
+  ) = __$$AnnotatedReadingImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String meterId,
+    double value,
+    ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? recordedAt,
+    String notes,
+    bool isAnomaly,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$AnnotatedReadingImplCopyWithImpl<$Res>
+    extends _$AnnotatedReadingCopyWithImpl<$Res, _$AnnotatedReadingImpl>
+    implements _$$AnnotatedReadingImplCopyWith<$Res> {
+  __$$AnnotatedReadingImplCopyWithImpl(
+    _$AnnotatedReadingImpl _value,
+    $Res Function(_$AnnotatedReadingImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AnnotatedReading
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? meterId = null,
+    Object? value = null,
+    Object? mode = null,
+    Object? recordedAt = freezed,
+    Object? notes = null,
+    Object? isAnomaly = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$AnnotatedReadingImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as double,
+        mode: null == mode
+            ? _value.mode
+            : mode // ignore: cast_nullable_to_non_nullable
+                  as ReadingMode,
+        recordedAt: freezed == recordedAt
+            ? _value.recordedAt
+            : recordedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        isAnomaly: null == isAnomaly
+            ? _value.isAnomaly
+            : isAnomaly // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AnnotatedReadingImpl implements _AnnotatedReading {
+  const _$AnnotatedReadingImpl({
+    required this.id,
+    required this.meterId,
+    required this.value,
+    required this.mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.recordedAt,
+    this.notes = '',
+    this.isAnomaly = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+  });
+
+  factory _$AnnotatedReadingImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AnnotatedReadingImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String meterId;
+  @override
+  final double value;
+  @override
+  final ReadingMode mode;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? recordedAt;
+  @override
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final bool isAnomaly;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'AnnotatedReading(id: $id, meterId: $meterId, value: $value, mode: $mode, recordedAt: $recordedAt, notes: $notes, isAnomaly: $isAnomaly, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AnnotatedReadingImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.mode, mode) || other.mode == mode) &&
+            (identical(other.recordedAt, recordedAt) ||
+                other.recordedAt == recordedAt) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.isAnomaly, isAnomaly) ||
+                other.isAnomaly == isAnomaly) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    meterId,
+    value,
+    mode,
+    recordedAt,
+    notes,
+    isAnomaly,
+    createdAt,
+  );
+
+  /// Create a copy of AnnotatedReading
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AnnotatedReadingImplCopyWith<_$AnnotatedReadingImpl> get copyWith =>
+      __$$AnnotatedReadingImplCopyWithImpl<_$AnnotatedReadingImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AnnotatedReadingImplToJson(this);
+  }
+}
+
+abstract class _AnnotatedReading implements AnnotatedReading {
+  const factory _AnnotatedReading({
+    required final String id,
+    required final String meterId,
+    required final double value,
+    required final ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? recordedAt,
+    final String notes,
+    final bool isAnomaly,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+  }) = _$AnnotatedReadingImpl;
+
+  factory _AnnotatedReading.fromJson(Map<String, dynamic> json) =
+      _$AnnotatedReadingImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get meterId;
+  @override
+  double get value;
+  @override
+  ReadingMode get mode;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get recordedAt;
+  @override
+  String get notes;
+  @override
+  bool get isAnomaly;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+
+  /// Create a copy of AnnotatedReading
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AnnotatedReadingImplCopyWith<_$AnnotatedReadingImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MeterStatsOut _$MeterStatsOutFromJson(Map<String, dynamic> json) {
+  return _MeterStatsOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MeterStatsOut {
+  String get meterId => throw _privateConstructorUsedError;
+  MeterStatsPeriod get period => throw _privateConstructorUsedError;
+  List<AnnotatedReading> get readings => throw _privateConstructorUsedError;
+  double get totalConsumption => throw _privateConstructorUsedError;
+  double get averagePerDay => throw _privateConstructorUsedError;
+  int get anomalyCount => throw _privateConstructorUsedError;
+
+  /// Serializes this MeterStatsOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MeterStatsOutCopyWith<MeterStatsOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MeterStatsOutCopyWith<$Res> {
+  factory $MeterStatsOutCopyWith(
+    MeterStatsOut value,
+    $Res Function(MeterStatsOut) then,
+  ) = _$MeterStatsOutCopyWithImpl<$Res, MeterStatsOut>;
+  @useResult
+  $Res call({
+    String meterId,
+    MeterStatsPeriod period,
+    List<AnnotatedReading> readings,
+    double totalConsumption,
+    double averagePerDay,
+    int anomalyCount,
+  });
+}
+
+/// @nodoc
+class _$MeterStatsOutCopyWithImpl<$Res, $Val extends MeterStatsOut>
+    implements $MeterStatsOutCopyWith<$Res> {
+  _$MeterStatsOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? period = null,
+    Object? readings = null,
+    Object? totalConsumption = null,
+    Object? averagePerDay = null,
+    Object? anomalyCount = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            period: null == period
+                ? _value.period
+                : period // ignore: cast_nullable_to_non_nullable
+                      as MeterStatsPeriod,
+            readings: null == readings
+                ? _value.readings
+                : readings // ignore: cast_nullable_to_non_nullable
+                      as List<AnnotatedReading>,
+            totalConsumption: null == totalConsumption
+                ? _value.totalConsumption
+                : totalConsumption // ignore: cast_nullable_to_non_nullable
+                      as double,
+            averagePerDay: null == averagePerDay
+                ? _value.averagePerDay
+                : averagePerDay // ignore: cast_nullable_to_non_nullable
+                      as double,
+            anomalyCount: null == anomalyCount
+                ? _value.anomalyCount
+                : anomalyCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MeterStatsOutImplCopyWith<$Res>
+    implements $MeterStatsOutCopyWith<$Res> {
+  factory _$$MeterStatsOutImplCopyWith(
+    _$MeterStatsOutImpl value,
+    $Res Function(_$MeterStatsOutImpl) then,
+  ) = __$$MeterStatsOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String meterId,
+    MeterStatsPeriod period,
+    List<AnnotatedReading> readings,
+    double totalConsumption,
+    double averagePerDay,
+    int anomalyCount,
+  });
+}
+
+/// @nodoc
+class __$$MeterStatsOutImplCopyWithImpl<$Res>
+    extends _$MeterStatsOutCopyWithImpl<$Res, _$MeterStatsOutImpl>
+    implements _$$MeterStatsOutImplCopyWith<$Res> {
+  __$$MeterStatsOutImplCopyWithImpl(
+    _$MeterStatsOutImpl _value,
+    $Res Function(_$MeterStatsOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? period = null,
+    Object? readings = null,
+    Object? totalConsumption = null,
+    Object? averagePerDay = null,
+    Object? anomalyCount = null,
+  }) {
+    return _then(
+      _$MeterStatsOutImpl(
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        period: null == period
+            ? _value.period
+            : period // ignore: cast_nullable_to_non_nullable
+                  as MeterStatsPeriod,
+        readings: null == readings
+            ? _value._readings
+            : readings // ignore: cast_nullable_to_non_nullable
+                  as List<AnnotatedReading>,
+        totalConsumption: null == totalConsumption
+            ? _value.totalConsumption
+            : totalConsumption // ignore: cast_nullable_to_non_nullable
+                  as double,
+        averagePerDay: null == averagePerDay
+            ? _value.averagePerDay
+            : averagePerDay // ignore: cast_nullable_to_non_nullable
+                  as double,
+        anomalyCount: null == anomalyCount
+            ? _value.anomalyCount
+            : anomalyCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MeterStatsOutImpl implements _MeterStatsOut {
+  const _$MeterStatsOutImpl({
+    required this.meterId,
+    required this.period,
+    final List<AnnotatedReading> readings = const [],
+    this.totalConsumption = 0.0,
+    this.averagePerDay = 0.0,
+    this.anomalyCount = 0,
+  }) : _readings = readings;
+
+  factory _$MeterStatsOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterStatsOutImplFromJson(json);
+
+  @override
+  final String meterId;
+  @override
+  final MeterStatsPeriod period;
+  final List<AnnotatedReading> _readings;
+  @override
+  @JsonKey()
+  List<AnnotatedReading> get readings {
+    if (_readings is EqualUnmodifiableListView) return _readings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_readings);
+  }
+
+  @override
+  @JsonKey()
+  final double totalConsumption;
+  @override
+  @JsonKey()
+  final double averagePerDay;
+  @override
+  @JsonKey()
+  final int anomalyCount;
+
+  @override
+  String toString() {
+    return 'MeterStatsOut(meterId: $meterId, period: $period, readings: $readings, totalConsumption: $totalConsumption, averagePerDay: $averagePerDay, anomalyCount: $anomalyCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeterStatsOutImpl &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.period, period) || other.period == period) &&
+            const DeepCollectionEquality().equals(other._readings, _readings) &&
+            (identical(other.totalConsumption, totalConsumption) ||
+                other.totalConsumption == totalConsumption) &&
+            (identical(other.averagePerDay, averagePerDay) ||
+                other.averagePerDay == averagePerDay) &&
+            (identical(other.anomalyCount, anomalyCount) ||
+                other.anomalyCount == anomalyCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    meterId,
+    period,
+    const DeepCollectionEquality().hash(_readings),
+    totalConsumption,
+    averagePerDay,
+    anomalyCount,
+  );
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeterStatsOutImplCopyWith<_$MeterStatsOutImpl> get copyWith =>
+      __$$MeterStatsOutImplCopyWithImpl<_$MeterStatsOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MeterStatsOutImplToJson(this);
+  }
+}
+
+abstract class _MeterStatsOut implements MeterStatsOut {
+  const factory _MeterStatsOut({
+    required final String meterId,
+    required final MeterStatsPeriod period,
+    final List<AnnotatedReading> readings,
+    final double totalConsumption,
+    final double averagePerDay,
+    final int anomalyCount,
+  }) = _$MeterStatsOutImpl;
+
+  factory _MeterStatsOut.fromJson(Map<String, dynamic> json) =
+      _$MeterStatsOutImpl.fromJson;
+
+  @override
+  String get meterId;
+  @override
+  MeterStatsPeriod get period;
+  @override
+  List<AnnotatedReading> get readings;
+  @override
+  double get totalConsumption;
+  @override
+  double get averagePerDay;
+  @override
+  int get anomalyCount;
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MeterStatsOutImplCopyWith<_$MeterStatsOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+HaDeviceBreakdown _$HaDeviceBreakdownFromJson(Map<String, dynamic> json) {
+  return _HaDeviceBreakdown.fromJson(json);
+}
+
+/// @nodoc
+mixin _$HaDeviceBreakdown {
+  String get deviceName => throw _privateConstructorUsedError;
+  double get consumptionKwh => throw _privateConstructorUsedError;
+  double get costEstimate => throw _privateConstructorUsedError;
+  double get percentageShare => throw _privateConstructorUsedError;
+
+  /// Serializes this HaDeviceBreakdown to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of HaDeviceBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $HaDeviceBreakdownCopyWith<HaDeviceBreakdown> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $HaDeviceBreakdownCopyWith<$Res> {
+  factory $HaDeviceBreakdownCopyWith(
+    HaDeviceBreakdown value,
+    $Res Function(HaDeviceBreakdown) then,
+  ) = _$HaDeviceBreakdownCopyWithImpl<$Res, HaDeviceBreakdown>;
+  @useResult
+  $Res call({
+    String deviceName,
+    double consumptionKwh,
+    double costEstimate,
+    double percentageShare,
+  });
+}
+
+/// @nodoc
+class _$HaDeviceBreakdownCopyWithImpl<$Res, $Val extends HaDeviceBreakdown>
+    implements $HaDeviceBreakdownCopyWith<$Res> {
+  _$HaDeviceBreakdownCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of HaDeviceBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? deviceName = null,
+    Object? consumptionKwh = null,
+    Object? costEstimate = null,
+    Object? percentageShare = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            deviceName: null == deviceName
+                ? _value.deviceName
+                : deviceName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            consumptionKwh: null == consumptionKwh
+                ? _value.consumptionKwh
+                : consumptionKwh // ignore: cast_nullable_to_non_nullable
+                      as double,
+            costEstimate: null == costEstimate
+                ? _value.costEstimate
+                : costEstimate // ignore: cast_nullable_to_non_nullable
+                      as double,
+            percentageShare: null == percentageShare
+                ? _value.percentageShare
+                : percentageShare // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$HaDeviceBreakdownImplCopyWith<$Res>
+    implements $HaDeviceBreakdownCopyWith<$Res> {
+  factory _$$HaDeviceBreakdownImplCopyWith(
+    _$HaDeviceBreakdownImpl value,
+    $Res Function(_$HaDeviceBreakdownImpl) then,
+  ) = __$$HaDeviceBreakdownImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String deviceName,
+    double consumptionKwh,
+    double costEstimate,
+    double percentageShare,
+  });
+}
+
+/// @nodoc
+class __$$HaDeviceBreakdownImplCopyWithImpl<$Res>
+    extends _$HaDeviceBreakdownCopyWithImpl<$Res, _$HaDeviceBreakdownImpl>
+    implements _$$HaDeviceBreakdownImplCopyWith<$Res> {
+  __$$HaDeviceBreakdownImplCopyWithImpl(
+    _$HaDeviceBreakdownImpl _value,
+    $Res Function(_$HaDeviceBreakdownImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of HaDeviceBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? deviceName = null,
+    Object? consumptionKwh = null,
+    Object? costEstimate = null,
+    Object? percentageShare = null,
+  }) {
+    return _then(
+      _$HaDeviceBreakdownImpl(
+        deviceName: null == deviceName
+            ? _value.deviceName
+            : deviceName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        consumptionKwh: null == consumptionKwh
+            ? _value.consumptionKwh
+            : consumptionKwh // ignore: cast_nullable_to_non_nullable
+                  as double,
+        costEstimate: null == costEstimate
+            ? _value.costEstimate
+            : costEstimate // ignore: cast_nullable_to_non_nullable
+                  as double,
+        percentageShare: null == percentageShare
+            ? _value.percentageShare
+            : percentageShare // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$HaDeviceBreakdownImpl implements _HaDeviceBreakdown {
+  const _$HaDeviceBreakdownImpl({
+    required this.deviceName,
+    this.consumptionKwh = 0.0,
+    this.costEstimate = 0.0,
+    this.percentageShare = 0.0,
+  });
+
+  factory _$HaDeviceBreakdownImpl.fromJson(Map<String, dynamic> json) =>
+      _$$HaDeviceBreakdownImplFromJson(json);
+
+  @override
+  final String deviceName;
+  @override
+  @JsonKey()
+  final double consumptionKwh;
+  @override
+  @JsonKey()
+  final double costEstimate;
+  @override
+  @JsonKey()
+  final double percentageShare;
+
+  @override
+  String toString() {
+    return 'HaDeviceBreakdown(deviceName: $deviceName, consumptionKwh: $consumptionKwh, costEstimate: $costEstimate, percentageShare: $percentageShare)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$HaDeviceBreakdownImpl &&
+            (identical(other.deviceName, deviceName) ||
+                other.deviceName == deviceName) &&
+            (identical(other.consumptionKwh, consumptionKwh) ||
+                other.consumptionKwh == consumptionKwh) &&
+            (identical(other.costEstimate, costEstimate) ||
+                other.costEstimate == costEstimate) &&
+            (identical(other.percentageShare, percentageShare) ||
+                other.percentageShare == percentageShare));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    deviceName,
+    consumptionKwh,
+    costEstimate,
+    percentageShare,
+  );
+
+  /// Create a copy of HaDeviceBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$HaDeviceBreakdownImplCopyWith<_$HaDeviceBreakdownImpl> get copyWith =>
+      __$$HaDeviceBreakdownImplCopyWithImpl<_$HaDeviceBreakdownImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$HaDeviceBreakdownImplToJson(this);
+  }
+}
+
+abstract class _HaDeviceBreakdown implements HaDeviceBreakdown {
+  const factory _HaDeviceBreakdown({
+    required final String deviceName,
+    final double consumptionKwh,
+    final double costEstimate,
+    final double percentageShare,
+  }) = _$HaDeviceBreakdownImpl;
+
+  factory _HaDeviceBreakdown.fromJson(Map<String, dynamic> json) =
+      _$HaDeviceBreakdownImpl.fromJson;
+
+  @override
+  String get deviceName;
+  @override
+  double get consumptionKwh;
+  @override
+  double get costEstimate;
+  @override
+  double get percentageShare;
+
+  /// Create a copy of HaDeviceBreakdown
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$HaDeviceBreakdownImplCopyWith<_$HaDeviceBreakdownImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+HaIngestionOut _$HaIngestionOutFromJson(Map<String, dynamic> json) {
+  return _HaIngestionOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$HaIngestionOut {
+  String get meterId => throw _privateConstructorUsedError;
+  List<HaDeviceBreakdown> get devices => throw _privateConstructorUsedError;
+
+  /// Serializes this HaIngestionOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of HaIngestionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $HaIngestionOutCopyWith<HaIngestionOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $HaIngestionOutCopyWith<$Res> {
+  factory $HaIngestionOutCopyWith(
+    HaIngestionOut value,
+    $Res Function(HaIngestionOut) then,
+  ) = _$HaIngestionOutCopyWithImpl<$Res, HaIngestionOut>;
+  @useResult
+  $Res call({String meterId, List<HaDeviceBreakdown> devices});
+}
+
+/// @nodoc
+class _$HaIngestionOutCopyWithImpl<$Res, $Val extends HaIngestionOut>
+    implements $HaIngestionOutCopyWith<$Res> {
+  _$HaIngestionOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of HaIngestionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? meterId = null, Object? devices = null}) {
+    return _then(
+      _value.copyWith(
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            devices: null == devices
+                ? _value.devices
+                : devices // ignore: cast_nullable_to_non_nullable
+                      as List<HaDeviceBreakdown>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$HaIngestionOutImplCopyWith<$Res>
+    implements $HaIngestionOutCopyWith<$Res> {
+  factory _$$HaIngestionOutImplCopyWith(
+    _$HaIngestionOutImpl value,
+    $Res Function(_$HaIngestionOutImpl) then,
+  ) = __$$HaIngestionOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String meterId, List<HaDeviceBreakdown> devices});
+}
+
+/// @nodoc
+class __$$HaIngestionOutImplCopyWithImpl<$Res>
+    extends _$HaIngestionOutCopyWithImpl<$Res, _$HaIngestionOutImpl>
+    implements _$$HaIngestionOutImplCopyWith<$Res> {
+  __$$HaIngestionOutImplCopyWithImpl(
+    _$HaIngestionOutImpl _value,
+    $Res Function(_$HaIngestionOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of HaIngestionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? meterId = null, Object? devices = null}) {
+    return _then(
+      _$HaIngestionOutImpl(
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        devices: null == devices
+            ? _value._devices
+            : devices // ignore: cast_nullable_to_non_nullable
+                  as List<HaDeviceBreakdown>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$HaIngestionOutImpl implements _HaIngestionOut {
+  const _$HaIngestionOutImpl({
+    required this.meterId,
+    final List<HaDeviceBreakdown> devices = const [],
+  }) : _devices = devices;
+
+  factory _$HaIngestionOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$HaIngestionOutImplFromJson(json);
+
+  @override
+  final String meterId;
+  final List<HaDeviceBreakdown> _devices;
+  @override
+  @JsonKey()
+  List<HaDeviceBreakdown> get devices {
+    if (_devices is EqualUnmodifiableListView) return _devices;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_devices);
+  }
+
+  @override
+  String toString() {
+    return 'HaIngestionOut(meterId: $meterId, devices: $devices)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$HaIngestionOutImpl &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            const DeepCollectionEquality().equals(other._devices, _devices));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    meterId,
+    const DeepCollectionEquality().hash(_devices),
+  );
+
+  /// Create a copy of HaIngestionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$HaIngestionOutImplCopyWith<_$HaIngestionOutImpl> get copyWith =>
+      __$$HaIngestionOutImplCopyWithImpl<_$HaIngestionOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$HaIngestionOutImplToJson(this);
+  }
+}
+
+abstract class _HaIngestionOut implements HaIngestionOut {
+  const factory _HaIngestionOut({
+    required final String meterId,
+    final List<HaDeviceBreakdown> devices,
+  }) = _$HaIngestionOutImpl;
+
+  factory _HaIngestionOut.fromJson(Map<String, dynamic> json) =
+      _$HaIngestionOutImpl.fromJson;
+
+  @override
+  String get meterId;
+  @override
+  List<HaDeviceBreakdown> get devices;
+
+  /// Create a copy of HaIngestionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$HaIngestionOutImplCopyWith<_$HaIngestionOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

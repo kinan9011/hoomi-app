@@ -277,6 +277,85 @@ class UtilitiesRepository {
     );
   }
 
+  // ─── Advanced Analytics ───────────────────────────────────────────────────────
+
+  Future<CostEngineOut> fetchCostEngine(
+    String meterId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.costEngine(meterId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return CostEngineOut.fromJson(response.data ?? const {});
+  }
+
+  Future<MeterStatsOut> fetchMeterStats(
+    String meterId,
+    MeterStatsPeriod period, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.meterStats(meterId),
+        queryParameters: {
+          'period': switch (period) {
+            MeterStatsPeriod.d7 => '7d',
+            MeterStatsPeriod.m1 => '1m',
+            MeterStatsPeriod.m3 => '3m',
+            MeterStatsPeriod.y1 => '1y',
+          },
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterStatsOut.fromJson(response.data ?? const {});
+  }
+
+  Future<HaIngestionOut?> fetchHaIngestion(
+    String meterId, {
+    CancelToken? cancelToken,
+  }) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.haIngestion(meterId),
+        cancelToken: cancelToken,
+      );
+      return HaIngestionOut.fromJson(response.data ?? const {});
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) rethrow;
+      if (e.response?.statusCode == 404) return null;
+      printError(e, e.stackTrace, '[UtilitiesRepository] fetchHaIngestion failed');
+      throw ApiErrorMapper.map(e);
+    }
+  }
+
+  Future<List<MeterReadingOut>> fetchAllReadings(
+    String meterId, {
+    int limit = 10000,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.readings(meterId),
+        queryParameters: {
+          'page': 1,
+          'limit': limit,
+          'orderBy': 'recordedAt',
+          'order': 'asc',
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <String, dynamic>{};
+    return (data['items'] as List<dynamic>? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(MeterReadingOut.fromJson)
+        .toList(growable: false);
+  }
+
   // ─── Guard ───────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

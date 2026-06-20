@@ -301,3 +301,113 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 }
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
+
+// ─── Meter Stats Period Enum ──────────────────────────────────────────────────
+
+enum MeterStatsPeriod {
+  @JsonValue('7d')
+  d7,
+  @JsonValue('1m')
+  m1,
+  @JsonValue('3m')
+  m3,
+  @JsonValue('1y')
+  y1,
+}
+
+// ─── Cost Engine Models ───────────────────────────────────────────────────────
+
+@freezed
+class CostEngineOut with _$CostEngineOut {
+  const factory CostEngineOut({
+    required String meterId,
+    @Default(0.0) double consumptionToDate,
+    @Default(0.0) double costToDate,
+    double? prepaymentBalance,
+    double? projectedEndBalance,
+    @Default(0) int projectedDaysRemaining,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodEnd,
+  }) = _CostEngineOut;
+
+  factory CostEngineOut.fromJson(Map<String, dynamic> json) =>
+      _$CostEngineOutFromJson(json);
+}
+
+// ─── Annotated Reading Model ──────────────────────────────────────────────────
+
+@freezed
+class AnnotatedReading with _$AnnotatedReading {
+  const factory AnnotatedReading({
+    required String id,
+    required String meterId,
+    required double value,
+    required ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? recordedAt,
+    @Default('') String notes,
+    @Default(false) bool isAnomaly,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  }) = _AnnotatedReading;
+
+  factory AnnotatedReading.fromJson(Map<String, dynamic> json) =>
+      _$AnnotatedReadingFromJson(json);
+}
+
+// ─── Meter Stats Models ───────────────────────────────────────────────────────
+
+@freezed
+class MeterStatsOut with _$MeterStatsOut {
+  const factory MeterStatsOut({
+    required String meterId,
+    required MeterStatsPeriod period,
+    @Default([]) List<AnnotatedReading> readings,
+    @Default(0.0) double totalConsumption,
+    @Default(0.0) double averagePerDay,
+    @Default(0) int anomalyCount,
+  }) = _MeterStatsOut;
+
+  factory MeterStatsOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterStatsOutFromJson(json);
+}
+
+// ─── HA Ingestion Models ──────────────────────────────────────────────────────
+
+@freezed
+class HaDeviceBreakdown with _$HaDeviceBreakdown {
+  const factory HaDeviceBreakdown({
+    required String deviceName,
+    @Default(0.0) double consumptionKwh,
+    @Default(0.0) double costEstimate,
+    @Default(0.0) double percentageShare,
+  }) = _HaDeviceBreakdown;
+
+  factory HaDeviceBreakdown.fromJson(Map<String, dynamic> json) =>
+      _$HaDeviceBreakdownFromJson(json);
+}
+
+@freezed
+class HaIngestionOut with _$HaIngestionOut {
+  const factory HaIngestionOut({
+    required String meterId,
+    @Default([]) List<HaDeviceBreakdown> devices,
+  }) = _HaIngestionOut;
+
+  factory HaIngestionOut.fromJson(Map<String, dynamic> json) =>
+      _$HaIngestionOutFromJson(json);
+}

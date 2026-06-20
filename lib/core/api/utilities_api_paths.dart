@@ -31,4 +31,13 @@ abstract final class UtilitiesApiPaths {
   /// GET / PUT / DELETE a single device.
   static String device(String meterId, String deviceId) =>
       '/api/v1/utilities/meters/$meterId/devices/$deviceId';
+
+  static String costEngine(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/cost-engine';
+
+  static String meterStats(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/stats';
+
+  static String haIngestion(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/ha-ingestion';
 }
