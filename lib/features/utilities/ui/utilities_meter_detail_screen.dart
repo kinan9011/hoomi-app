@@ -72,7 +72,7 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(HoomiSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,6 +177,33 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
                   size: 20,
                 ),
                 onTap: () => context.push(AppRoutes.utilitiesDevices(meterId)),
+              ),
+              Divider(color: colors.hairlineSoft),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: HoomiSpacing.xs,
+                  horizontal: 0,
+                ),
+                leading: Icon(
+                  Icons.query_stats_outlined,
+                  color: colors.inkSoft,
+                  size: 22,
+                ),
+                title: Text(
+                  l10n.utilitiesCostEngineRowLabel,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.ink,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: colors.inkMuted,
+                  size: 20,
+                ),
+                onTap: () =>
+                    context.push(AppRoutes.utilitiesCostEngine(meterId)),
               ),
             ],
           ),

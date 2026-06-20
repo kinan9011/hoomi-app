@@ -2088,5 +2088,18 @@
   "utilitiesDeleteDeviceCancel": "الاحتفاظ بالجهاز",
   "utilitiesDeleteDeviceSuccess": "تم إزالة الجهاز",
   "utilitiesDeleteDeviceError": "تعذر إزالة الجهاز. حاول مجدداً.",
-  "utilitiesDevicesLoadError": "تعذر تحميل الأجهزة. حاول مجدداً."
+  "utilitiesDevicesLoadError": "تعذر تحميل الأجهزة. حاول مجدداً.",
+  "utilitiesCostEngineRowLabel": "محرك التكلفة",
+  "utilitiesCostEngineTitle": "محرك التكلفة",
+  "utilitiesCostEngineConsumed": "الاستهلاك حتى الآن",
+  "utilitiesCostEngineCost": "التكلفة حتى الآن",
+  "utilitiesCostEnginePrepayBalance": "رصيد الدفع المسبق",
+  "utilitiesCostEngineProjection": "التوقعات",
+  "utilitiesCostEngineDaysRemaining": "~{days} يوم متبقٍ",
+  "@utilitiesCostEngineDaysRemaining": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "utilitiesCostEngineLoadError": "تعذّر تحميل بيانات محرك التكلفة. حاول مرة أخرى."
 }

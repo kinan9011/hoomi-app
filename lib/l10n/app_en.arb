@@ -2575,5 +2575,18 @@
   "utilitiesDeleteDeviceCancel": "Keep Device",
   "utilitiesDeleteDeviceSuccess": "Device removed",
   "utilitiesDeleteDeviceError": "Could not remove device. Try again.",
-  "utilitiesDevicesLoadError": "Could not load devices. Try again."
+  "utilitiesDevicesLoadError": "Could not load devices. Try again.",
+  "utilitiesCostEngineRowLabel": "Cost Engine",
+  "utilitiesCostEngineTitle": "Cost Engine",
+  "utilitiesCostEngineConsumed": "Consumed to date",
+  "utilitiesCostEngineCost": "Cost to date",
+  "utilitiesCostEnginePrepayBalance": "Prepayment balance",
+  "utilitiesCostEngineProjection": "Projection",
+  "utilitiesCostEngineDaysRemaining": "~{days} days remaining",
+  "@utilitiesCostEngineDaysRemaining": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "utilitiesCostEngineLoadError": "Could not load cost engine data. Try again."
 }
