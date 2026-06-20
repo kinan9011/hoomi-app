@@ -229,3 +229,283 @@ Map<String, dynamic> _$$FxTransferCreateImplToJson(
   'notes': instance.notes,
   'date': instance.date?.toIso8601String(),
 };
+
+_$BudgetCreateImpl _$$BudgetCreateImplFromJson(Map<String, dynamic> json) =>
+    _$BudgetCreateImpl(
+      categoryId: json['category_id'] as String,
+      period: $enumDecode(_$BudgetPeriodEnumMap, json['period']),
+      limit: (json['limit'] as num).toDouble(),
+      alertThreshold: (json['alert_threshold'] as num?)?.toDouble() ?? 0.75,
+      startDate: _nullableDateTimeFromJson(json['start_date']),
+      endDate: _nullableDateTimeFromJson(json['end_date']),
+    );
+
+Map<String, dynamic> _$$BudgetCreateImplToJson(_$BudgetCreateImpl instance) =>
+    <String, dynamic>{
+      'category_id': instance.categoryId,
+      'period': _$BudgetPeriodEnumMap[instance.period]!,
+      'limit': instance.limit,
+      'alert_threshold': instance.alertThreshold,
+      'start_date': _nullableDateTimeToJson(instance.startDate),
+      'end_date': _nullableDateTimeToJson(instance.endDate),
+    };
+
+const _$BudgetPeriodEnumMap = {
+  BudgetPeriod.monthly: 'monthly',
+  BudgetPeriod.weekly: 'weekly',
+  BudgetPeriod.custom: 'custom',
+};
+
+_$BudgetUpdateImpl _$$BudgetUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$BudgetUpdateImpl(
+      period: $enumDecodeNullable(_$BudgetPeriodEnumMap, json['period']),
+      limit: (json['limit'] as num?)?.toDouble(),
+      alertThreshold: (json['alert_threshold'] as num?)?.toDouble(),
+      startDate: _nullableDateTimeFromJson(json['start_date']),
+      endDate: _nullableDateTimeFromJson(json['end_date']),
+    );
+
+Map<String, dynamic> _$$BudgetUpdateImplToJson(_$BudgetUpdateImpl instance) =>
+    <String, dynamic>{
+      'period': _$BudgetPeriodEnumMap[instance.period],
+      'limit': instance.limit,
+      'alert_threshold': instance.alertThreshold,
+      'start_date': _nullableDateTimeToJson(instance.startDate),
+      'end_date': _nullableDateTimeToJson(instance.endDate),
+    };
+
+_$BudgetOutImpl _$$BudgetOutImplFromJson(Map<String, dynamic> json) =>
+    _$BudgetOutImpl(
+      id: json['id'] as String,
+      categoryId: json['category_id'] as String,
+      period: $enumDecode(_$BudgetPeriodEnumMap, json['period']),
+      limit: (json['limit'] as num).toDouble(),
+      currentAmount: (json['current_amount'] as num?)?.toDouble() ?? 0.0,
+      alertThreshold: (json['alert_threshold'] as num?)?.toDouble() ?? 0.75,
+      startDate: _nullableDateTimeFromJson(json['start_date']),
+      endDate: _nullableDateTimeFromJson(json['end_date']),
+    );
+
+Map<String, dynamic> _$$BudgetOutImplToJson(_$BudgetOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'category_id': instance.categoryId,
+      'period': _$BudgetPeriodEnumMap[instance.period]!,
+      'limit': instance.limit,
+      'current_amount': instance.currentAmount,
+      'alert_threshold': instance.alertThreshold,
+      'start_date': _nullableDateTimeToJson(instance.startDate),
+      'end_date': _nullableDateTimeToJson(instance.endDate),
+    };
+
+_$RecurringRuleCreateImpl _$$RecurringRuleCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$RecurringRuleCreateImpl(
+  walletId: json['wallet_id'] as String,
+  amount: (json['amount'] as num).toDouble(),
+  type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
+  categoryId: json['category_id'] as String?,
+  schedule: $enumDecode(_$RecurringScheduleEnumMap, json['schedule']),
+  payee: json['payee'] as String? ?? '',
+  notes: json['notes'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$RecurringRuleCreateImplToJson(
+  _$RecurringRuleCreateImpl instance,
+) => <String, dynamic>{
+  'wallet_id': instance.walletId,
+  'amount': instance.amount,
+  'type': _$TransactionTypeEnumMap[instance.type]!,
+  'category_id': instance.categoryId,
+  'schedule': _$RecurringScheduleEnumMap[instance.schedule]!,
+  'payee': instance.payee,
+  'notes': instance.notes,
+};
+
+const _$RecurringScheduleEnumMap = {
+  RecurringSchedule.daily: 'daily',
+  RecurringSchedule.weekly: 'weekly',
+  RecurringSchedule.monthly: 'monthly',
+  RecurringSchedule.yearly: 'yearly',
+};
+
+_$RecurringRuleUpdateImpl _$$RecurringRuleUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$RecurringRuleUpdateImpl(
+  amount: (json['amount'] as num?)?.toDouble(),
+  type: $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']),
+  categoryId: json['category_id'] as String?,
+  schedule: $enumDecodeNullable(_$RecurringScheduleEnumMap, json['schedule']),
+  payee: json['payee'] as String?,
+  notes: json['notes'] as String?,
+);
+
+Map<String, dynamic> _$$RecurringRuleUpdateImplToJson(
+  _$RecurringRuleUpdateImpl instance,
+) => <String, dynamic>{
+  'amount': instance.amount,
+  'type': _$TransactionTypeEnumMap[instance.type],
+  'category_id': instance.categoryId,
+  'schedule': _$RecurringScheduleEnumMap[instance.schedule],
+  'payee': instance.payee,
+  'notes': instance.notes,
+};
+
+_$RecurringRuleOutImpl _$$RecurringRuleOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$RecurringRuleOutImpl(
+  id: json['id'] as String,
+  walletId: json['wallet_id'] as String,
+  amount: (json['amount'] as num).toDouble(),
+  type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
+  categoryId: json['category_id'] as String?,
+  schedule: $enumDecode(_$RecurringScheduleEnumMap, json['schedule']),
+  payee: json['payee'] as String? ?? '',
+  notes: json['notes'] as String? ?? '',
+  nextRunDate: _nullableDateTimeFromJson(json['next_run_date']),
+  isPaused: json['is_paused'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$RecurringRuleOutImplToJson(
+  _$RecurringRuleOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'wallet_id': instance.walletId,
+  'amount': instance.amount,
+  'type': _$TransactionTypeEnumMap[instance.type]!,
+  'category_id': instance.categoryId,
+  'schedule': _$RecurringScheduleEnumMap[instance.schedule]!,
+  'payee': instance.payee,
+  'notes': instance.notes,
+  'next_run_date': _nullableDateTimeToJson(instance.nextRunDate),
+  'is_paused': instance.isPaused,
+};
+
+_$DebtCreateImpl _$$DebtCreateImplFromJson(Map<String, dynamic> json) =>
+    _$DebtCreateImpl(
+      counterparty: json['counterparty'] as String,
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      direction: $enumDecode(_$DebtDirectionEnumMap, json['direction']),
+      dueDate: _nullableDateTimeFromJson(json['due_date']),
+      notes: json['notes'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$DebtCreateImplToJson(_$DebtCreateImpl instance) =>
+    <String, dynamic>{
+      'counterparty': instance.counterparty,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'direction': _$DebtDirectionEnumMap[instance.direction]!,
+      'due_date': _nullableDateTimeToJson(instance.dueDate),
+      'notes': instance.notes,
+    };
+
+const _$DebtDirectionEnumMap = {
+  DebtDirection.iOwe: 'i_owe',
+  DebtDirection.owedToMe: 'owed_to_me',
+};
+
+_$DebtUpdateImpl _$$DebtUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$DebtUpdateImpl(
+      counterparty: json['counterparty'] as String?,
+      amount: (json['amount'] as num?)?.toDouble(),
+      currency: json['currency'] as String?,
+      direction: $enumDecodeNullable(_$DebtDirectionEnumMap, json['direction']),
+      dueDate: _nullableDateTimeFromJson(json['due_date']),
+      notes: json['notes'] as String?,
+    );
+
+Map<String, dynamic> _$$DebtUpdateImplToJson(_$DebtUpdateImpl instance) =>
+    <String, dynamic>{
+      'counterparty': instance.counterparty,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'direction': _$DebtDirectionEnumMap[instance.direction],
+      'due_date': _nullableDateTimeToJson(instance.dueDate),
+      'notes': instance.notes,
+    };
+
+_$DebtOutImpl _$$DebtOutImplFromJson(Map<String, dynamic> json) =>
+    _$DebtOutImpl(
+      id: json['id'] as String,
+      counterparty: json['counterparty'] as String,
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      direction: $enumDecode(_$DebtDirectionEnumMap, json['direction']),
+      isPaid: json['is_paid'] as bool? ?? false,
+      dueDate: _nullableDateTimeFromJson(json['due_date']),
+      settledAt: _nullableDateTimeFromJson(json['settled_at']),
+      notes: json['notes'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$DebtOutImplToJson(_$DebtOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'counterparty': instance.counterparty,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'direction': _$DebtDirectionEnumMap[instance.direction]!,
+      'is_paid': instance.isPaid,
+      'due_date': _nullableDateTimeToJson(instance.dueDate),
+      'settled_at': _nullableDateTimeToJson(instance.settledAt),
+      'notes': instance.notes,
+    };
+
+_$FinanceEventCreateImpl _$$FinanceEventCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$FinanceEventCreateImpl(
+  name: json['name'] as String,
+  description: json['description'] as String? ?? '',
+  startDate: _nullableDateTimeFromJson(json['start_date']),
+  endDate: _nullableDateTimeFromJson(json['end_date']),
+);
+
+Map<String, dynamic> _$$FinanceEventCreateImplToJson(
+  _$FinanceEventCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'description': instance.description,
+  'start_date': _nullableDateTimeToJson(instance.startDate),
+  'end_date': _nullableDateTimeToJson(instance.endDate),
+};
+
+_$FinanceEventUpdateImpl _$$FinanceEventUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$FinanceEventUpdateImpl(
+  name: json['name'] as String?,
+  description: json['description'] as String?,
+  startDate: _nullableDateTimeFromJson(json['start_date']),
+  endDate: _nullableDateTimeFromJson(json['end_date']),
+);
+
+Map<String, dynamic> _$$FinanceEventUpdateImplToJson(
+  _$FinanceEventUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'description': instance.description,
+  'start_date': _nullableDateTimeToJson(instance.startDate),
+  'end_date': _nullableDateTimeToJson(instance.endDate),
+};
+
+_$FinanceEventOutImpl _$$FinanceEventOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$FinanceEventOutImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  description: json['description'] as String? ?? '',
+  startDate: _nullableDateTimeFromJson(json['start_date']),
+  endDate: _nullableDateTimeFromJson(json['end_date']),
+  totalSpend: (json['total_spend'] as num?)?.toDouble() ?? 0.0,
+);
+
+Map<String, dynamic> _$$FinanceEventOutImplToJson(
+  _$FinanceEventOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'start_date': _nullableDateTimeToJson(instance.startDate),
+  'end_date': _nullableDateTimeToJson(instance.endDate),
+  'total_spend': instance.totalSpend,
+};

@@ -45,4 +45,44 @@ abstract final class ExpensesApiPaths {
   /// FX transfer creation endpoint.
   static const String transactionsFxTransfer =
       '/api/v1/expenses/transactions/fx-transfer';
+
+  /// List / create budgets.
+  static const String budgets = '/api/v1/expenses/budgets';
+
+  /// GET / PATCH / DELETE a single budget.
+  static String budget(String id) => '/api/v1/expenses/budgets/$id';
+
+  /// List / create recurring rules.
+  static const String recurringRules = '/api/v1/expenses/recurring-rules';
+
+  /// GET / PATCH / DELETE a single recurring rule.
+  static String recurringRule(String id) =>
+      '/api/v1/expenses/recurring-rules/$id';
+
+  /// Pause / resume a recurring rule.
+  static String recurringRulePause(String id) =>
+      '/api/v1/expenses/recurring-rules/$id/pause';
+
+  /// List / create debts.
+  static const String debts = '/api/v1/expenses/debts';
+
+  /// GET / PATCH / DELETE a single debt.
+  static String debt(String id) => '/api/v1/expenses/debts/$id';
+
+  /// Settle a debt.
+  static String debtSettle(String id) => '/api/v1/expenses/debts/$id/settle';
+
+  /// List / create finance events.
+  static const String events = '/api/v1/expenses/events';
+
+  /// GET / PATCH / DELETE a single finance event.
+  static String event(String id) => '/api/v1/expenses/events/$id';
+
+  /// List transactions linked to an event.
+  static String eventTransactions(String eventId) =>
+      '/api/v1/expenses/events/$eventId/transactions';
+
+  /// Link / unlink a specific transaction from an event.
+  static String eventTransaction(String eventId, String txId) =>
+      '/api/v1/expenses/events/$eventId/transactions/$txId';
 }
