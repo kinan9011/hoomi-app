@@ -88,50 +88,50 @@ Requirements for milestone v7.0 — Module Expansion. Flutter frontend for two n
 
 ## Traceability
 
-Requirements map to roadmap phases. Updated during roadmap creation.
+Requirements map to roadmap phases. Updated 2026-06-20.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| UTIL-01 | — | Pending |
-| UTIL-02 | — | Pending |
-| UTIL-03 | — | Pending |
-| UTIL-04 | — | Pending |
-| UTIL-05 | — | Pending |
-| UTIL-06 | — | Pending |
-| UTIL-07 | — | Pending |
-| UTIL-08 | — | Pending |
-| UTIL-09 | — | Pending |
-| UTIL-10 | — | Pending |
-| UTIL-11 | — | Pending |
-| UTIL-12 | — | Pending |
-| EXP-01 | — | Pending |
-| EXP-02 | — | Pending |
-| EXP-03 | — | Pending |
-| EXP-04 | — | Pending |
-| EXP-05 | — | Pending |
-| EXP-06 | — | Pending |
-| EXP-07 | — | Pending |
-| EXP-08 | — | Pending |
-| EXP-09 | — | Pending |
-| EXP-10 | — | Pending |
-| EXP-11 | — | Pending |
-| EXP-12 | — | Pending |
-| EXP-13 | — | Pending |
-| PRINT-01 | — | Pending |
-| PRINT-02 | — | Pending |
-| PRINT-03 | — | Pending |
-| PRINT-04 | — | Pending |
-| PRINT-05 | — | Pending |
-| PRINT-06 | — | Pending |
-| PRINT-07 | — | Pending |
-| PRINT-08 | — | Pending |
-| PRINT-09 | — | Pending |
+| UTIL-01 | Phase 78 | Pending |
+| UTIL-02 | Phase 78 | Pending |
+| UTIL-03 | Phase 79 | Pending |
+| UTIL-04 | Phase 79 | Pending |
+| UTIL-05 | Phase 79 | Pending |
+| UTIL-06 | Phase 79 | Pending |
+| UTIL-07 | Phase 80 | Pending |
+| UTIL-08 | Phase 80 | Pending |
+| UTIL-09 | Phase 80 | Pending |
+| UTIL-10 | Phase 80 | Pending |
+| UTIL-11 | Phase 80 | Pending |
+| UTIL-12 | Phase 78 | Pending |
+| EXP-01 | Phase 81 | Pending |
+| EXP-02 | Phase 81 | Pending |
+| EXP-03 | Phase 82 | Pending |
+| EXP-04 | Phase 82 | Pending |
+| EXP-05 | Phase 83 | Pending |
+| EXP-06 | Phase 83 | Pending |
+| EXP-07 | Phase 83 | Pending |
+| EXP-08 | Phase 83 | Pending |
+| EXP-09 | Phase 84 | Pending |
+| EXP-10 | Phase 82 | Pending |
+| EXP-11 | Phase 84 | Pending |
+| EXP-12 | Phase 82 | Pending |
+| EXP-13 | Phase 81 | Pending |
+| PRINT-01 | Phase 85 | Pending |
+| PRINT-02 | Phase 85 | Pending |
+| PRINT-03 | Phase 85 | Pending |
+| PRINT-04 | Phase 85 | Pending |
+| PRINT-05 | Phase 86 | Pending |
+| PRINT-06 | Phase 86 | Pending |
+| PRINT-07 | Phase 87 | Pending |
+| PRINT-08 | Phase 87 | Pending |
+| PRINT-09 | Phase 87 | Pending |
 
 **Coverage:**
 - v7.0 requirements: 34 total
-- Mapped to phases: 0 (roadmap pending)
-- Unmapped: 34 ⚠️
+- Mapped to phases: 34 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-06-20*
-*Last updated: 2026-06-20 after initial definition*
+*Last updated: 2026-06-20 — traceability table populated after roadmap creation*

@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
-status: planning
+status: roadmap_created
 stopped_at: ~
-last_updated: "2026-06-20T10:43:00.000Z"
-last_activity: 2026-06-20 — Milestone v7.0 started
+last_updated: "2026-06-20T14:35:00.000Z"
+last_activity: 2026-06-20 — v7.0 roadmap created (Phases 78-87, 34 requirements)
 progress:
-  total_phases: 0
+  total_phases: 10
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -25,10 +25,39 @@ See: .planning/PROJECT.md (updated 2026-06-20)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 78 (Utilities Foundation) — not started
 Plan: —
-Status: Defining requirements
-Last activity: 2026-06-20 — Milestone v7.0 started
+Status: Roadmap created, ready to plan Phase 78
+Last activity: 2026-06-20 — v7.0 roadmap created
+
+```
+v7.0 Progress: [░░░░░░░░░░] 0% (0/10 phases)
+```
+
+## Milestone v7.0 — IN PROGRESS
+
+**Goal:** Add full Flutter frontends for the Utilities and Expenses backend modules, and update the Printing frontend to match v1.1 backend features.
+
+**Three independent workstreams (can run in parallel):**
+
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 78 | Utilities Foundation | UTIL-01, UTIL-02, UTIL-12 | Not started |
+| 79 | Utilities Core Screens | UTIL-03, UTIL-04, UTIL-05, UTIL-06 | Not started |
+| 80 | Utilities Advanced | UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11 | Not started |
+| 81 | Expenses Foundation | EXP-01, EXP-02, EXP-13 | Not started |
+| 82 | Expenses Core Transactions | EXP-03, EXP-04, EXP-10, EXP-12 | Not started |
+| 83 | Expenses Planning | EXP-05, EXP-06, EXP-07, EXP-08 | Not started |
+| 84 | Expenses Advanced | EXP-09, EXP-11 | Not started |
+| 85 | Printing v1.1 Foundation | PRINT-01, PRINT-02, PRINT-03, PRINT-04 | Not started |
+| 86 | Printing v1.1 Color System | PRINT-05, PRINT-06 | Not started |
+| 87 | Printing v1.1 Advanced | PRINT-07, PRINT-08, PRINT-09 | Not started |
+
+**Dependency order:**
+- Phases 78-80 are sequential (Utilities workstream)
+- Phases 81-84 are sequential (Expenses workstream)
+- Phases 85-87 are sequential (Printing workstream)
+- All three workstreams are independent and can run in parallel
 
 ## Milestone v6.0 — COMPLETE
 
@@ -48,8 +77,6 @@ Last activity: 2026-06-20 — Milestone v7.0 started
 | 75 | Production Features | PROD-02, PROD-03, PROD-06, PROD-08, OPS-02–04 | ✅ Complete 2026-06-14 |
 | 76 | Accessibility | A11Y-01–04 | ✅ Complete 2026-06-14 |
 | 77 | Long-Term Polish | SEC-16–19, PROD-07, PROD-09 | ✅ Complete 2026-06-14 |
-
-**Dependency order:** Phase 66 ✅ complete. Phases 67-77 independent (parallel after 66). Phase 71 before Phase 72.
 
 ## Milestone v5.0 — COMPLETE
 
@@ -91,6 +118,9 @@ Last activity: 2026-06-20 — Milestone v7.0 started
 - SEC-16: 15-min background session timeout via WidgetsBindingObserver + SharedPreferences in root _HoomiAppState; guard on AuthStatus.authenticated prevents redirect loop on login screen
 - SEC-17: BiometricGate wraps admin_instance_settings_screen body; biometricOnly: false allows PIN fallback; graceful degradation on unsupported devices (_unavailable=true shows content)
 - PROD-07: workmanager 0.9 uses ExistingPeriodicWorkPolicy (not ExistingWorkPolicy) for periodic tasks; flutter_local_notifications v22 requires named params initialize(settings:) and show(id:title:body:notificationDetails:)
+- v7.0 is all Flutter frontend only — backend APIs already live in Hoomi-Modules; no backend changes needed
+- v7.0 Expenses: FX rate is entered manually by user (no auto-fetch) per requirements scope
+- v7.0 Expenses: balances shown per-wallet per-currency (no cross-currency consolidated net worth) per requirements scope
 
 ### Pending Todos
 
@@ -112,10 +142,10 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-14T14:05:32.126Z
-Stopped at: context exhaustion at 75% (2026-06-14)
+Last session: 2026-06-20T14:35:00.000Z
+Stopped at: Roadmap created for v7.0
 Resume file: None
 
 ## Next Command
 
-`/gsd:autonomous --from 74 --auto`
+`/gsd:plan-phase 78`

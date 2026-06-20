@@ -11,6 +11,7 @@
 - [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
 - [x] **v5.0 Extended Modules** — Phases 62-65 (shipped 2026-05-22)
 - [x] **v6.0 Production Hardening** — Phases 66-77 (shipped 2026-06-14) — [archive](.planning/milestones/v6.0-ROADMAP.md)
+- [ ] **v7.0 Module Expansion** — Phases 78-87 (in progress)
 
 ## Phases
 
@@ -130,6 +131,19 @@
 [Full archive](.planning/milestones/v6.0-ROADMAP.md)
 
 </details>
+
+### v7.0 Module Expansion (Phases 78-87)
+
+- [ ] **Phase 78: Utilities Foundation** — Meters list/CRUD, Freezed models, Dio repository, Riverpod providers, i18n, route wiring
+- [ ] **Phase 79: Utilities Core Screens** — Contracts management, readings entry + history, devices per meter
+- [ ] **Phase 80: Utilities Advanced** — Cost engine view, stats + trends chart, dashboard widget, CSV export, HomeAssistant ingestion display
+- [ ] **Phase 81: Expenses Foundation** — Wallets CRUD + balance, categories (icon/color/hierarchy), i18n, route wiring
+- [ ] **Phase 82: Expenses Core Transactions** — Transactions (income/expense/transfer), cross-currency FX, bill attachments, in-app calculator
+- [ ] **Phase 83: Expenses Planning** — Budgets (per-category, alerts, periods), recurring rules (auto-post), debts tracking, finance events
+- [ ] **Phase 84: Expenses Advanced** — CSV import/export, dashboard widget
+- [ ] **Phase 85: Printing v1.1 Foundation** — Manufacturers CRUD, filament manufacturer FK, filament v1.1 fields, spool measured-weight mode
+- [ ] **Phase 86: Printing v1.1 Color System** — Multi-color model, color picker + swatch preview
+- [ ] **Phase 87: Printing v1.1 Advanced** — Locations dashboard, extra fields settings UI, dynamic form renderer
 
 ---
 
@@ -1087,6 +1101,147 @@ Plans:
 
 ---
 
+### Phase 78: Utilities Foundation
+
+**Goal:** The Utilities module data layer and meters CRUD are live — users can view, create, edit, and delete meters, and all utilities screens are localized in English and Arabic.
+**Depends on:** v6.0 complete (Phase 77)
+**Requirements:** UTIL-01, UTIL-02, UTIL-12
+**Success Criteria** (what must be TRUE):
+  1. User can open a Utilities section and see a list of their meters grouped by type (electricity, gas, water, heating, other) with name, unit, and icon
+  2. User can create a new meter by filling in name, type, unit, icon, and optional notes; the meter immediately appears in the list
+  3. User can edit any meter's fields and delete a meter with a confirmation prompt; changes persist on re-launch
+  4. All Utilities UI text (labels, buttons, empty states, error messages) renders correctly in both English and Arabic, with RTL layout in Arabic mode
+  5. `flutter analyze` reports 0 errors after `build_runner` generates models and providers
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 79: Utilities Core Screens
+
+**Goal:** Users can fully manage the operational data for a meter — contracts, readings entry, reading history, and associated devices are all functional screens.
+**Depends on:** Phase 78
+**Requirements:** UTIL-03, UTIL-04, UTIL-05, UTIL-06
+**Success Criteria** (what must be TRUE):
+  1. User can add, edit, and delete contracts for a meter, specifying allowance units, cost tier rules, standing charge, prepayment amount, and billing cycle
+  2. User can record a new reading for a meter in either cumulative or delta mode, with a timestamp picker; the reading is saved and the history updates immediately
+  3. User can scroll through a paginated reading history log for any meter, with each entry showing timestamp, value, and entry mode
+  4. User can add, rename, and remove devices associated with a meter from a devices list screen on the meter detail
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 80: Utilities Advanced
+
+**Goal:** The Utilities module is complete — cost engine output, trends, anomaly flags, a dashboard widget, CSV export, and HomeAssistant ingestion display are all accessible.
+**Depends on:** Phase 79
+**Requirements:** UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11
+**Success Criteria** (what must be TRUE):
+  1. User can view a cost engine panel for any meter showing consumption to date, cost to date, prepayment balance, and a linear run-rate projection for the billing period
+  2. User can view a stats screen for any meter with a usage trends chart (fl_chart line or bar) and a list of anomaly-flagged readings highlighted in a distinct color
+  3. Home dashboard shows a Utilities widget displaying the current-month cost, consumption, and prepayment balance for the primary meter
+  4. User can tap a "Download CSV" button on the meter readings screen to export all readings for that meter as a CSV file via the system share sheet
+  5. When HomeAssistant ingestion data is available, the meter detail screen shows a per-device consumption breakdown in a dedicated section
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 81: Expenses Foundation
+
+**Goal:** The Expenses module data layer and core entity management are live — users can manage wallets and categories, and all expenses screens are localized in English and Arabic.
+**Depends on:** v6.0 complete (Phase 77)
+**Requirements:** EXP-01, EXP-02, EXP-13
+**Success Criteria** (what must be TRUE):
+  1. User can create, edit, archive, and restore wallets; each wallet shows its currency and running balance; archived wallets are hidden from transaction entry but viewable in a separate list
+  2. User can create, rename, recolor, and delete expense categories; each category can have an icon, a color, and an optional parent category to form a hierarchy
+  3. All Expenses UI text renders correctly in both English and Arabic, with RTL layout in Arabic mode
+  4. `flutter analyze` reports 0 errors after `build_runner` generates models and providers
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 82: Expenses Core Transactions
+
+**Goal:** Users can record and manage all transaction types — income, expenses, same-currency transfers, cross-currency FX transfers, with receipt attachments and an in-app calculator.
+**Depends on:** Phase 81
+**Requirements:** EXP-03, EXP-04, EXP-10, EXP-12
+**Success Criteria** (what must be TRUE):
+  1. User can create income, expense, and same-currency transfer transactions by selecting type, amount, category, date, payee, notes, and source wallet; the transaction appears in the wallet's history
+  2. User can create a cross-currency transfer between two wallets by entering the source amount, destination amount, and explicit FX rate; both wallet balances update correctly
+  3. User can attach a photo or file (receipt, invoice) to any transaction from the transaction create/edit form; the attachment is viewable on the transaction detail screen
+  4. User can open an in-app calculator modal from any amount entry field, perform arithmetic, and confirm the result back into the field
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 83: Expenses Planning
+
+**Goal:** Users can plan and track their financial obligations — budgets per category, recurring transaction rules, debt tracking, and finance events are all functional.
+**Depends on:** Phase 82
+**Requirements:** EXP-05, EXP-06, EXP-07, EXP-08
+**Success Criteria** (what must be TRUE):
+  1. User can create a budget for any category with a configurable period (monthly, weekly, custom), spending limit, and alert threshold; a progress bar shows current spend vs limit
+  2. User can define a recurring rule (template with schedule: daily/weekly/monthly/yearly) that auto-posts a transaction on the configured schedule; user can pause or delete rules
+  3. User can log a debt entry (I owe / owed to me) with counterparty name, amount, currency, and optional due date; user can mark a debt as settled, which records a settlement transaction
+  4. User can create a finance event (trip, party, project) and link individual transactions to it; the event detail shows total spend and a list of linked transactions
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 84: Expenses Advanced
+
+**Goal:** The Expenses module is complete — CSV import/export and a home dashboard widget round out the feature set.
+**Depends on:** Phase 83
+**Requirements:** EXP-09, EXP-11
+**Success Criteria** (what must be TRUE):
+  1. User can import transactions from a CSV file by selecting a file via the system file picker, mapping columns in a preview step, and confirming the import; imported transactions appear in the selected wallet
+  2. User can export filtered transactions to CSV (date range, wallet, category filter) and share the file via the system share sheet
+  3. Home dashboard shows an Expenses widget displaying wallet balances, current-month income and expense totals, and a budget status indicator (on-track / over-budget count)
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 85: Printing v1.1 Foundation
+
+**Goal:** The Printing module is updated with manufacturer management and all v1.1 filament/spool field enhancements.
+**Depends on:** v6.0 complete (Phase 77)
+**Requirements:** PRINT-01, PRINT-02, PRINT-03, PRINT-04
+**Success Criteria** (what must be TRUE):
+  1. User can create, edit, and delete filament manufacturers, specifying name, country of origin, website URL, and notes; manufacturers appear in a list screen
+  2. The filament create/edit form includes a manufacturer picker that links the filament to a Manufacturers entity; existing filaments show their manufacturer name
+  3. The filament form exposes all v1.1 fields: diameter, density, print temperature range (min/max), translucent flag, and gradient support flag
+  4. The spool create/edit form has a mode toggle to switch between standard weight entry and measured-weight mode; in measured-weight mode the user enters tare weight and full weight, and remaining weight is computed automatically
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 86: Printing v1.1 Color System
+
+**Goal:** The Printing module supports multi-color filament definitions with a visual color picker and swatch preview.
+**Depends on:** Phase 85
+**Requirements:** PRINT-05, PRINT-06
+**Success Criteria** (what must be TRUE):
+  1. The filament model supports up to 4 color definitions with a display mode selector (gradient, stripe, or section); saving a multi-color filament persists all color entries correctly
+  2. The color picker component allows the user to define a single hex color or up to 4 colors; a swatch preview renders a live gradient or stripe visualization matching the selected display mode
+  3. Existing single-color filaments display their color swatch correctly; multi-color filaments show the appropriate composite swatch in list views and detail screens
+
+**Plans:** TBD
+**UI hint**: yes
+
+### Phase 87: Printing v1.1 Advanced
+
+**Goal:** The Printing module is fully updated — a locations dashboard, admin-configurable extra fields, and a dynamic form renderer complete the v1.1 feature set.
+**Depends on:** Phase 86
+**Requirements:** PRINT-07, PRINT-08, PRINT-09
+**Success Criteria** (what must be TRUE):
+  1. User can open a Locations dashboard page in the Printing section showing spools grouped by storage location, with per-location stats: spool count, total remaining weight, and low-stock count
+  2. Admin user can access an Extra Fields settings screen to define custom field definitions (name, type, required flag) per entity type (filament, spool, print job)
+  3. The dynamic form renderer displays all active extra field definitions on the create/edit form for each entity type; users can enter values which are saved and displayed on detail screens
+
+**Plans:** TBD
+**UI hint**: yes
+
+---
+
 ## Dependency Graph
 
 ```
@@ -1125,12 +1280,19 @@ v5.0 Complete (Phase 65)
         ├── Phase 75: Production Features
         ├── Phase 76: Accessibility
         └── Phase 77: Long-Term Polish
+
+v6.0 Complete (Phase 77)
+  ├── Phase 78 → 79 → 80: Utilities (Foundation → Core → Advanced)
+  ├── Phase 81 → 82 → 83 → 84: Expenses (Foundation → Transactions → Planning → Advanced)
+  └── Phase 85 → 86 → 87: Printing v1.1 (Foundation → Color → Advanced)
+  (Phase 78..80 ∥ Phase 81..84 ∥ Phase 85..87 — independent workstreams)
 ```
 
 Phases 42-48 are mostly independent and can execute in parallel after Phase 41 completes. Phase 41 is foundational because auth forms and flows underpin all other screens.
 Phases 62+64 (data layers) run in parallel. Phases 63+65 (UI layers) run in parallel after their respective data phases.
 Phase 66 must complete before any other v6.0 phase — it provides the global error handler and crash reporter that all subsequent phases depend on.
 Phases 67-77 are all independent of each other (run in parallel after Phase 66); the only sequential constraint is Phase 71 before Phase 72 (CI must exist before tests run in CI).
+v7.0 has three independent workstreams (Utilities 78-80, Expenses 81-84, Printing 85-87) that can execute in parallel after v6.0 ships.
 
 ---
 
@@ -1145,6 +1307,7 @@ Phases 67-77 are all independent of each other (run in parallel after Phase 66);
 | v4.0 Pantry Module | 13 | TBD | Complete | 2026-05-21 |
 | v5.0 Extended Modules | 4 | TBD | Complete | 2026-05-22 |
 | v6.0 Production Hardening | 12 | 43 | Complete | 2026-06-14 |
+| v7.0 Module Expansion | 10 | TBD | In Progress | — |
 
 ### v2.0 Progress (complete)
 
@@ -1208,6 +1371,21 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 75. Production Features | 6/6 | Complete | 2026-06-14 |
 | 76. Accessibility | 4/4 | Complete | 2026-06-14 |
 | 77. Long-Term Polish | 6/6 | Complete | 2026-06-14 |
+
+### v7.0 Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 78. Utilities Foundation | 0/TBD | Not started | — |
+| 79. Utilities Core Screens | 0/TBD | Not started | — |
+| 80. Utilities Advanced | 0/TBD | Not started | — |
+| 81. Expenses Foundation | 0/TBD | Not started | — |
+| 82. Expenses Core Transactions | 0/TBD | Not started | — |
+| 83. Expenses Planning | 0/TBD | Not started | — |
+| 84. Expenses Advanced | 0/TBD | Not started | — |
+| 85. Printing v1.1 Foundation | 0/TBD | Not started | — |
+| 86. Printing v1.1 Color System | 0/TBD | Not started | — |
+| 87. Printing v1.1 Advanced | 0/TBD | Not started | — |
 
 ## Coverage: v2.0 Requirements
 
@@ -1290,5 +1468,24 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 
 ---
 
+## Coverage: v7.0 Requirements
+
+**Total:** 34 requirements mapped to 10 phases — 0 unmapped
+
+| Phase | Requirements | Count |
+|-------|-------------|-------|
+| 78 | UTIL-01, UTIL-02, UTIL-12 | 3 |
+| 79 | UTIL-03, UTIL-04, UTIL-05, UTIL-06 | 4 |
+| 80 | UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11 | 5 |
+| 81 | EXP-01, EXP-02, EXP-13 | 3 |
+| 82 | EXP-03, EXP-04, EXP-10, EXP-12 | 4 |
+| 83 | EXP-05, EXP-06, EXP-07, EXP-08 | 4 |
+| 84 | EXP-09, EXP-11 | 2 |
+| 85 | PRINT-01, PRINT-02, PRINT-03, PRINT-04 | 4 |
+| 86 | PRINT-05, PRINT-06 | 2 |
+| 87 | PRINT-07, PRINT-08, PRINT-09 | 3 |
+
+---
+
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-06-14 — v6.0 Production Hardening shipped (Phases 66-77, 60/60 requirements)*
+*Last updated: 2026-06-20 — v7.0 Module Expansion started (Phases 78-87, 34 requirements)*
