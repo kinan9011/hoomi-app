@@ -80,6 +80,203 @@ class UtilitiesRepository {
     );
   }
 
+  // ─── Contracts ───────────────────────────────────────────────────────────────
+
+  Future<List<MeterContractOut>> fetchContracts(
+    String meterId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        UtilitiesApiPaths.contracts(meterId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(MeterContractOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<MeterContractOut> fetchContract(
+    String meterId,
+    String contractId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.contract(meterId, contractId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterContractOut.fromJson(response.data ?? const {});
+  }
+
+  Future<MeterContractOut> createContract(
+    String meterId,
+    MeterContractCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.contracts(meterId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterContractOut.fromJson(response.data ?? const {});
+  }
+
+  Future<MeterContractOut> updateContract(
+    String meterId,
+    String contractId,
+    MeterContractUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        UtilitiesApiPaths.contract(meterId, contractId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterContractOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteContract(
+    String meterId,
+    String contractId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        UtilitiesApiPaths.contract(meterId, contractId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  // ─── Readings ─────────────────────────────────────────────────────────────────
+
+  Future<ReadingsPage> fetchReadings(
+    String meterId, {
+    int page = 1,
+    int limit = 25,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        UtilitiesApiPaths.readings(meterId),
+        queryParameters: {
+          'page': page,
+          'limit': limit,
+          'orderBy': 'recordedAt',
+          'order': 'desc',
+        },
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <String, dynamic>{};
+    final items = (data['items'] as List<dynamic>? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(MeterReadingOut.fromJson)
+        .toList(growable: false);
+    final total = (data['total'] as int?) ?? 0;
+    return ReadingsPage(readings: items, total: total);
+  }
+
+  Future<MeterReadingOut> createReading(
+    String meterId,
+    MeterReadingCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.readings(meterId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterReadingOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteReading(
+    String meterId,
+    String readingId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        UtilitiesApiPaths.reading(meterId, readingId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  // ─── Devices ──────────────────────────────────────────────────────────────────
+
+  Future<List<MeterDeviceOut>> fetchDevices(
+    String meterId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        UtilitiesApiPaths.devices(meterId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(MeterDeviceOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<MeterDeviceOut> createDevice(
+    String meterId,
+    MeterDeviceCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.devices(meterId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterDeviceOut.fromJson(response.data ?? const {});
+  }
+
+  Future<MeterDeviceOut> updateDevice(
+    String meterId,
+    String deviceId,
+    MeterDeviceUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        UtilitiesApiPaths.device(meterId, deviceId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterDeviceOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteDevice(
+    String meterId,
+    String deviceId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        UtilitiesApiPaths.device(meterId, deviceId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Guard ───────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -64,6 +64,218 @@ class MeterOut with _$MeterOut {
       _$MeterOutFromJson(json);
 }
 
+// ─── Billing Cycle Enum ───────────────────────────────────────────────────────
+
+enum BillingCycle {
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('quarterly')
+  quarterly,
+  @JsonValue('annual')
+  annual,
+  @JsonValue('custom')
+  custom,
+}
+
+// ─── Reading Mode Enum ────────────────────────────────────────────────────────
+
+enum ReadingMode {
+  @JsonValue('cumulative')
+  cumulative,
+  @JsonValue('delta')
+  delta,
+}
+
+// ─── Meter Contract Models ────────────────────────────────────────────────────
+
+@freezed
+class MeterContractCreate with _$MeterContractCreate {
+  const factory MeterContractCreate({
+    required double allowanceAmount,
+    required String allowanceUnit,
+    @Default('') String costTierRules,
+    @Default(0.0) double standingCharge,
+    double? prepaymentAmount,
+    required BillingCycle billingCycle,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? startDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? endDate,
+  }) = _MeterContractCreate;
+
+  factory MeterContractCreate.fromJson(Map<String, dynamic> json) =>
+      _$MeterContractCreateFromJson(json);
+}
+
+@freezed
+class MeterContractUpdate with _$MeterContractUpdate {
+  const factory MeterContractUpdate({
+    double? allowanceAmount,
+    String? allowanceUnit,
+    String? costTierRules,
+    double? standingCharge,
+    double? prepaymentAmount,
+    BillingCycle? billingCycle,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? startDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? endDate,
+  }) = _MeterContractUpdate;
+
+  factory MeterContractUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MeterContractUpdateFromJson(json);
+}
+
+@freezed
+class MeterContractOut with _$MeterContractOut {
+  const factory MeterContractOut({
+    required String id,
+    required String meterId,
+    required double allowanceAmount,
+    required String allowanceUnit,
+    @Default('') String costTierRules,
+    @Default(0.0) double standingCharge,
+    double? prepaymentAmount,
+    required BillingCycle billingCycle,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? startDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? endDate,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _MeterContractOut;
+
+  factory MeterContractOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterContractOutFromJson(json);
+}
+
+// ─── Meter Reading Models ─────────────────────────────────────────────────────
+
+@freezed
+class MeterReadingCreate with _$MeterReadingCreate {
+  const factory MeterReadingCreate({
+    required double value,
+    required ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required DateTime? recordedAt,
+    @Default('') String notes,
+  }) = _MeterReadingCreate;
+
+  factory MeterReadingCreate.fromJson(Map<String, dynamic> json) =>
+      _$MeterReadingCreateFromJson(json);
+}
+
+@freezed
+class MeterReadingOut with _$MeterReadingOut {
+  const factory MeterReadingOut({
+    required String id,
+    required String meterId,
+    required double value,
+    required ReadingMode mode,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    required DateTime? recordedAt,
+    @Default('') String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  }) = _MeterReadingOut;
+
+  factory MeterReadingOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterReadingOutFromJson(json);
+}
+
+// ─── Meter Device Models ──────────────────────────────────────────────────────
+
+@freezed
+class MeterDeviceCreate with _$MeterDeviceCreate {
+  const factory MeterDeviceCreate({
+    required String name,
+    double? powerWatts,
+    @Default('') String notes,
+  }) = _MeterDeviceCreate;
+
+  factory MeterDeviceCreate.fromJson(Map<String, dynamic> json) =>
+      _$MeterDeviceCreateFromJson(json);
+}
+
+@freezed
+class MeterDeviceUpdate with _$MeterDeviceUpdate {
+  const factory MeterDeviceUpdate({
+    String? name,
+    double? powerWatts,
+    String? notes,
+  }) = _MeterDeviceUpdate;
+
+  factory MeterDeviceUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MeterDeviceUpdateFromJson(json);
+}
+
+@freezed
+class MeterDeviceOut with _$MeterDeviceOut {
+  const factory MeterDeviceOut({
+    required String id,
+    required String meterId,
+    required String name,
+    double? powerWatts,
+    @Default('') String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _MeterDeviceOut;
+
+  factory MeterDeviceOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterDeviceOutFromJson(json);
+}
+
+// ─── Readings Page (plain class) ──────────────────────────────────────────────
+
+class ReadingsPage {
+  const ReadingsPage({required this.readings, required this.total});
+  final List<MeterReadingOut> readings;
+  final int total;
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
@@ -89,4 +301,3 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 }
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
-

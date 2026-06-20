@@ -7,4 +7,28 @@ abstract final class UtilitiesApiPaths {
 
   /// GET / PUT / DELETE a single meter.
   static String meter(String id) => '/api/v1/utilities/meters/$id';
+
+  /// List / create contracts for a meter.
+  static String contracts(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/contracts';
+
+  /// GET / PUT / DELETE a single contract.
+  static String contract(String meterId, String contractId) =>
+      '/api/v1/utilities/meters/$meterId/contracts/$contractId';
+
+  /// List / create readings for a meter.
+  static String readings(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/readings';
+
+  /// GET / DELETE a single reading.
+  static String reading(String meterId, String readingId) =>
+      '/api/v1/utilities/meters/$meterId/readings/$readingId';
+
+  /// List / create devices for a meter.
+  static String devices(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/devices';
+
+  /// GET / PUT / DELETE a single device.
+  static String device(String meterId, String deviceId) =>
+      '/api/v1/utilities/meters/$meterId/devices/$deviceId';
 }
