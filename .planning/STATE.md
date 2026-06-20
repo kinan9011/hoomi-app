@@ -4,8 +4,8 @@ milestone: v7.0
 milestone_name: Module Expansion
 status: completed
 last_verified: 2026-06-20
-last_updated: "2026-06-20T21:14:00Z"
-last_activity: 2026-06-20 — Phase 81 complete (Expenses Foundation — wallets, categories, l10n)
+last_updated: "2026-06-20T21:50:00Z"
+last_activity: 2026-06-20 — Phase 82 Plan 02 complete (transaction repository + 4 controllers)
 progress:
   total_phases: 55
   completed_phases: 41
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-06-20)
 
 ## Current Position
 
-Phase: 82 (Expenses Core Transactions) — next
-Status: Phase 81 complete; advancing to Phase 82
-Last activity: 2026-06-20 — Phase 81 complete (Expenses Foundation — wallets, categories, l10n)
+Phase: 82 (Expenses Core Transactions) — Plan 02 of 4 complete
+Status: In progress — Plans 03 and 04 remaining
+Last activity: 2026-06-20 — Phase 82 Plan 02 complete (transaction repository + 4 controllers)
 
 ```
 v7.0 Progress: [████░░░░░░] 40% (4/10 phases)
@@ -126,6 +126,8 @@ v7.0 Progress: [████░░░░░░] 40% (4/10 phases)
 - Phase 78-02: GoRoute /utilities uses same premium redirect guard pattern as threeDPrinting/subscriptionTracker; utilities imports in app_router.dart unresolved until Plan 04
 - Phase 78-01: MeterUpdate fields all nullable (no @Default) to support partial PATCH semantics
 - Phase 79-04: _DeviceDialog uses StatefulWidget (not Consumer) — dialog passes onSave/onSaveError callbacks; controller accessed by parent ConsumerWidget scope
+- Phase 82-02: FxTransferFormController validates fxRate/sourceAmount/destAmount > 0 before API call (T-82-04 mitigation)
+- Phase 82-02: TransactionDetailController exposes reload() for post-attachment-upload refresh; TransactionListController.delete uses optimistic removal
 
 ### Pending Todos
 
@@ -147,10 +149,10 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-20T18:48:52.314Z
-Stopped at: context exhaustion at 76% (2026-06-20)
+Last session: 2026-06-20T21:50:00Z
+Stopped at: Completed 82-02-PLAN.md
 Resume file: None
 
 ## Next Command
 
-`/gsd:plan-phase 78`
+`/gsd:execute-phase 82` (Plans 03 and 04 remaining)
