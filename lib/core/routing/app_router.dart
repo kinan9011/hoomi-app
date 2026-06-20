@@ -112,6 +112,12 @@ import '../../features/expenses/ui/expenses_transaction_fx_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_list_screen.dart';
 import '../../features/expenses/ui/expenses_budget_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
+import '../../features/expenses/ui/expenses_recurring_rule_list_screen.dart';
+import '../../features/expenses/ui/expenses_recurring_rule_form_screen.dart';
+import '../../features/expenses/ui/expenses_recurring_rule_detail_screen.dart';
+import '../../features/expenses/ui/expenses_debt_list_screen.dart';
+import '../../features/expenses/ui/expenses_debt_form_screen.dart';
+import '../../features/expenses/ui/expenses_debt_detail_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -799,6 +805,54 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: 'expenses/recurring-rules',
+                builder: (c, s) => const ExpensesRecurringRuleListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesRecurringRuleFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':ruleId',
+                    builder: (c, s) => ExpensesRecurringRuleDetailScreen(
+                      ruleId: s.pathParameters['ruleId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => ExpensesRecurringRuleFormScreen(
+                          ruleId: s.pathParameters['ruleId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
+                path: 'expenses/debts',
+                builder: (c, s) => const ExpensesDebtListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesDebtFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':debtId',
+                    builder: (c, s) => ExpensesDebtDetailScreen(
+                      debtId: s.pathParameters['debtId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => ExpensesDebtFormScreen(
+                          debtId: s.pathParameters['debtId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -1227,6 +1281,20 @@ abstract final class AppRoutes {
   static String expensesBudgetCreate() => '/expenses/budgets/create';
   static String expensesBudgetDetail(String id) => '/expenses/budgets/$id';
   static String expensesBudgetEdit(String id) => '/expenses/budgets/$id/edit';
+
+  // Expenses — Recurring Rules
+  static String recurringRuleList() => '/expenses/recurring-rules';
+  static String recurringRuleCreate() => '/expenses/recurring-rules/create';
+  static String recurringRuleDetail(String id) =>
+      '/expenses/recurring-rules/$id';
+  static String recurringRuleEdit(String id) =>
+      '/expenses/recurring-rules/$id/edit';
+
+  // Expenses — Debts
+  static String debtList() => '/expenses/debts';
+  static String debtCreate() => '/expenses/debts/create';
+  static String debtDetail(String id) => '/expenses/debts/$id';
+  static String debtEdit(String id) => '/expenses/debts/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
