@@ -5936,4 +5936,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utilitiesDevicesLoadError => 'Could not load devices. Try again.';
+
+  @override
+  String get utilitiesCostEngineRowLabel => 'Cost Engine';
+
+  @override
+  String get utilitiesCostEngineTitle => 'Cost Engine';
+
+  @override
+  String get utilitiesCostEngineConsumed => 'Consumed to date';
+
+  @override
+  String get utilitiesCostEngineCost => 'Cost to date';
+
+  @override
+  String get utilitiesCostEnginePrepayBalance => 'Prepayment balance';
+
+  @override
+  String get utilitiesCostEngineProjection => 'Projection';
+
+  @override
+  String utilitiesCostEngineDaysRemaining(int days) {
+    return '~$days days remaining';
+  }
+
+  @override
+  String get utilitiesCostEngineLoadError =>
+      'Could not load cost engine data. Try again.';
+
+  @override
+  String get utilitiesStatsRowLabel => 'Usage Stats';
+
+  @override
+  String get utilitiesStatsTitle => 'Usage Stats';
+
+  @override
+  String get utilitiesStatsAnomaliesHeading => 'Anomaly Alerts';
+
+  @override
+  String get utilitiesStatsNoAnomalies => 'No anomalies detected';
+
+  @override
+  String get utilitiesStatsPeriod7d => '7D';
+
+  @override
+  String get utilitiesStatsPeriod1m => '1M';
+
+  @override
+  String get utilitiesStatsPeriod3m => '3M';
+
+  @override
+  String get utilitiesStatsPeriod1y => '1Y';
+
+  @override
+  String get utilitiesStatsLoadError => 'Could not load stats. Try again.';
+
+  @override
+  String get utilitiesStatsEmpty => 'No readings in this period';
+
+  @override
+  String get utilitiesHaSectionTitle => 'Device Breakdown';
+
+  @override
+  String get utilitiesHaLoadError => 'Could not load HomeAssistant data.';
+
+  @override
+  String get utilitiesWidgetSectionHeader => 'Utilities';
+
+  @override
+  String get utilitiesWidgetLoadError => '—';
+
+  @override
+  String get utilitiesCsvExportAction => 'Download CSV';
+
+  @override
+  String get utilitiesCsvExportError => 'Could not export CSV. Try again.';
 }

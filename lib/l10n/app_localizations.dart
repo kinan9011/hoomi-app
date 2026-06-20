@@ -11219,6 +11219,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load devices. Try again.'**
   String get utilitiesDevicesLoadError;
+
+  /// No description provided for @utilitiesCostEngineRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Engine'**
+  String get utilitiesCostEngineRowLabel;
+
+  /// No description provided for @utilitiesCostEngineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Engine'**
+  String get utilitiesCostEngineTitle;
+
+  /// No description provided for @utilitiesCostEngineConsumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumed to date'**
+  String get utilitiesCostEngineConsumed;
+
+  /// No description provided for @utilitiesCostEngineCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost to date'**
+  String get utilitiesCostEngineCost;
+
+  /// No description provided for @utilitiesCostEnginePrepayBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment balance'**
+  String get utilitiesCostEnginePrepayBalance;
+
+  /// No description provided for @utilitiesCostEngineProjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection'**
+  String get utilitiesCostEngineProjection;
+
+  /// No description provided for @utilitiesCostEngineDaysRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'~{days} days remaining'**
+  String utilitiesCostEngineDaysRemaining(int days);
+
+  /// No description provided for @utilitiesCostEngineLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load cost engine data. Try again.'**
+  String get utilitiesCostEngineLoadError;
+
+  /// No description provided for @utilitiesStatsRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage Stats'**
+  String get utilitiesStatsRowLabel;
+
+  /// No description provided for @utilitiesStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage Stats'**
+  String get utilitiesStatsTitle;
+
+  /// No description provided for @utilitiesStatsAnomaliesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Anomaly Alerts'**
+  String get utilitiesStatsAnomaliesHeading;
+
+  /// No description provided for @utilitiesStatsNoAnomalies.
+  ///
+  /// In en, this message translates to:
+  /// **'No anomalies detected'**
+  String get utilitiesStatsNoAnomalies;
+
+  /// No description provided for @utilitiesStatsPeriod7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get utilitiesStatsPeriod7d;
+
+  /// No description provided for @utilitiesStatsPeriod1m.
+  ///
+  /// In en, this message translates to:
+  /// **'1M'**
+  String get utilitiesStatsPeriod1m;
+
+  /// No description provided for @utilitiesStatsPeriod3m.
+  ///
+  /// In en, this message translates to:
+  /// **'3M'**
+  String get utilitiesStatsPeriod3m;
+
+  /// No description provided for @utilitiesStatsPeriod1y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get utilitiesStatsPeriod1y;
+
+  /// No description provided for @utilitiesStatsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stats. Try again.'**
+  String get utilitiesStatsLoadError;
+
+  /// No description provided for @utilitiesStatsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings in this period'**
+  String get utilitiesStatsEmpty;
+
+  /// No description provided for @utilitiesHaSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Breakdown'**
+  String get utilitiesHaSectionTitle;
+
+  /// No description provided for @utilitiesHaLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load HomeAssistant data.'**
+  String get utilitiesHaLoadError;
+
+  /// No description provided for @utilitiesWidgetSectionHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilitiesWidgetSectionHeader;
+
+  /// No description provided for @utilitiesWidgetLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get utilitiesWidgetLoadError;
+
+  /// No description provided for @utilitiesCsvExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download CSV'**
+  String get utilitiesCsvExportAction;
+
+  /// No description provided for @utilitiesCsvExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export CSV. Try again.'**
+  String get utilitiesCsvExportError;
 }
 
 class _AppLocalizationsDelegate

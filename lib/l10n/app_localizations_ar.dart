@@ -5918,4 +5918,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesDevicesLoadError => 'تعذر تحميل الأجهزة. حاول مجدداً.';
+
+  @override
+  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
+
+  @override
+  String get utilitiesCostEngineTitle => 'محرك التكلفة';
+
+  @override
+  String get utilitiesCostEngineConsumed => 'الاستهلاك حتى الآن';
+
+  @override
+  String get utilitiesCostEngineCost => 'التكلفة حتى الآن';
+
+  @override
+  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
+
+  @override
+  String get utilitiesCostEngineProjection => 'التوقعات';
+
+  @override
+  String utilitiesCostEngineDaysRemaining(int days) {
+    return '~$days يوم متبقٍ';
+  }
+
+  @override
+  String get utilitiesCostEngineLoadError =>
+      'تعذّر تحميل بيانات محرك التكلفة. حاول مرة أخرى.';
+
+  @override
+  String get utilitiesStatsRowLabel => 'إحصائيات الاستخدام';
+
+  @override
+  String get utilitiesStatsTitle => 'إحصائيات الاستخدام';
+
+  @override
+  String get utilitiesStatsAnomaliesHeading => 'تنبيهات الشذوذ';
+
+  @override
+  String get utilitiesStatsNoAnomalies => 'لم يتم اكتشاف أي شذوذ';
+
+  @override
+  String get utilitiesStatsPeriod7d => '7 أيام';
+
+  @override
+  String get utilitiesStatsPeriod1m => '1 شهر';
+
+  @override
+  String get utilitiesStatsPeriod3m => '3 أشهر';
+
+  @override
+  String get utilitiesStatsPeriod1y => '1 سنة';
+
+  @override
+  String get utilitiesStatsLoadError =>
+      'تعذّر تحميل الإحصائيات. حاول مرة أخرى.';
+
+  @override
+  String get utilitiesStatsEmpty => 'لا توجد قراءات في هذه الفترة';
+
+  @override
+  String get utilitiesHaSectionTitle => 'تفاصيل الأجهزة';
+
+  @override
+  String get utilitiesHaLoadError => 'تعذّر تحميل بيانات HomeAssistant.';
+
+  @override
+  String get utilitiesWidgetSectionHeader => 'المرافق';
+
+  @override
+  String get utilitiesWidgetLoadError => '—';
+
+  @override
+  String get utilitiesCsvExportAction => 'تنزيل CSV';
+
+  @override
+  String get utilitiesCsvExportError => 'تعذّر تصدير CSV. حاول مرة أخرى.';
 }
