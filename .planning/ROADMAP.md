@@ -137,7 +137,7 @@
 - [ ] **Phase 78: Utilities Foundation** — Meters list/CRUD, Freezed models, Dio repository, Riverpod providers, i18n, route wiring
 - [x] **Phase 79: Utilities Core Screens** — Contracts management, readings entry + history, devices per meter
 - [ ] **Phase 80: Utilities Advanced** — Cost engine view, stats + trends chart, dashboard widget, CSV export, HomeAssistant ingestion display
-- [ ] **Phase 81: Expenses Foundation** — Wallets CRUD + balance, categories (icon/color/hierarchy), i18n, route wiring
+- [x] **Phase 81: Expenses Foundation** — Wallets CRUD + balance, categories (icon/color/hierarchy), i18n, route wiring ✅ 2026-06-20
 - [ ] **Phase 82: Expenses Core Transactions** — Transactions (income/expense/transfer), cross-currency FX, bill attachments, in-app calculator
 - [ ] **Phase 83: Expenses Planning** — Budgets (per-category, alerts, periods), recurring rules (auto-post), debts tracking, finance events
 - [ ] **Phase 84: Expenses Advanced** — CSV import/export, dashboard widget
@@ -1458,7 +1458,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 78. Utilities Foundation | 0/TBD | Not started | — |
 | 79. Utilities Core Screens | 0/TBD | Not started | — |
 | 80. Utilities Advanced | 0/TBD | Not started | — |
-| 81. Expenses Foundation | 0/5 | Planning | — |
+| 81. Expenses Foundation | 5/5 | Complete | 2026-06-20 |
 | 82. Expenses Core Transactions | 0/TBD | Not started | — |
 | 83. Expenses Planning | 0/TBD | Not started | — |
 | 84. Expenses Advanced | 0/TBD | Not started | — |
