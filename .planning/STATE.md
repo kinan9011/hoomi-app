@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v7.0
 milestone_name: Module Expansion
 status: in_progress
-stopped_at: "Phase 79 Plan 04 complete — device list screen + controller + routes"
-last_updated: "2026-06-20T16:45:00.000Z"
-last_activity: 2026-06-20 — Phase 79 Plan 04 complete (DeviceListController, UtilitiesDeviceListScreen, app_router devices route, 25 device l10n keys)
+stopped_at: "Phase 79 Plan 05 complete — integration sweep: build_runner, gen-l10n, analyze, smoke test all passed"
+last_updated: "2026-06-20T16:47:00.000Z"
+last_activity: 2026-06-20 — Phase 79 Plan 05 complete (integration sweep: 0 errors, 3 smoke tests passed, all Phase 79 l10n keys confirmed)
 progress:
   total_phases: 55
   completed_phases: 39
@@ -42,7 +42,7 @@ v7.0 Progress: [█░░░░░░░░░] 10% (1/10 phases)
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
 | 78 | Utilities Foundation | UTIL-01, UTIL-02, UTIL-12 | ✅ Complete 2026-06-20 |
-| 79 | Utilities Core Screens | UTIL-03, UTIL-04, UTIL-05, UTIL-06 | Not started |
+| 79 | Utilities Core Screens | UTIL-03, UTIL-04, UTIL-05, UTIL-06 | ✅ Complete 2026-06-20 |
 | 80 | Utilities Advanced | UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11 | Not started |
 | 81 | Expenses Foundation | EXP-01, EXP-02, EXP-13 | Not started |
 | 82 | Expenses Core Transactions | EXP-03, EXP-04, EXP-10, EXP-12 | Not started |
