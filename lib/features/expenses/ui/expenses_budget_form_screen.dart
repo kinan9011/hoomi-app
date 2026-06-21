@@ -196,7 +196,7 @@ class _ExpensesBudgetFormScreenState
               children: [
                 // Category dropdown
                 DropdownButtonFormField<String>(
-                  value: _selectedCategoryId,
+                  initialValue: _selectedCategoryId,
                   decoration: InputDecoration(
                     labelText: l10n.expensesBudgetCategoryLabel,
                     errorText: _categoryError,
@@ -217,7 +217,7 @@ class _ExpensesBudgetFormScreenState
                 const SizedBox(height: HoomiSpacing.md),
                 // Period dropdown
                 DropdownButtonFormField<BudgetPeriod>(
-                  value: _selectedPeriod,
+                  initialValue: _selectedPeriod,
                   decoration: InputDecoration(
                     labelText: l10n.expensesBudgetPeriodLabel,
                   ),

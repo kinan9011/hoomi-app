@@ -178,7 +178,7 @@ class _ExpensesRecurringRuleFormScreenState
               children: [
                 // Wallet dropdown (required, disabled in edit mode)
                 DropdownButtonFormField<String>(
-                  value: _selectedWalletId,
+                  initialValue: _selectedWalletId,
                   decoration: InputDecoration(
                     labelText: l10n.expensesRecurringWalletLabel,
                     errorText: _walletError,
@@ -213,7 +213,7 @@ class _ExpensesRecurringRuleFormScreenState
                 const SizedBox(height: HoomiSpacing.md),
                 // Transaction type dropdown — income/expense only (T-83-09)
                 DropdownButtonFormField<TransactionType>(
-                  value: _selectedType,
+                  initialValue: _selectedType,
                   decoration: InputDecoration(
                     labelText: l10n.expensesRecurringTypeLabel,
                   ),
@@ -236,7 +236,7 @@ class _ExpensesRecurringRuleFormScreenState
                 const SizedBox(height: HoomiSpacing.md),
                 // Category dropdown (optional)
                 DropdownButtonFormField<String>(
-                  value: _selectedCategoryId,
+                  initialValue: _selectedCategoryId,
                   decoration: InputDecoration(
                     labelText: l10n.expensesRecurringCategoryLabel,
                   ),
@@ -259,7 +259,7 @@ class _ExpensesRecurringRuleFormScreenState
                 const SizedBox(height: HoomiSpacing.md),
                 // Schedule dropdown
                 DropdownButtonFormField<RecurringSchedule>(
-                  value: _selectedSchedule,
+                  initialValue: _selectedSchedule,
                   decoration: InputDecoration(
                     labelText: l10n.expensesRecurringScheduleLabel,
                   ),

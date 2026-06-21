@@ -250,7 +250,7 @@ class _ExpensesCategoryFormScreenState
                 decoration: InputDecoration(
                   labelText: l10n.expensesCategoryParentLabel,
                 ),
-                value: _parentId,
+                initialValue: _parentId,
                 items: [
                   DropdownMenuItem<String?>(
                     value: null,
