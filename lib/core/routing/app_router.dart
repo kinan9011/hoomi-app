@@ -205,8 +205,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         // First-run check: redirect to /onboarding only after prefs have loaded.
         final onboardingState = ref.read(firstRunProvider);
         if (!onboardingState.isLoading && onboardingState.isFirstRun) {
-          if (currentLocation == AppRoutes.onboarding)
+          if (currentLocation == AppRoutes.onboarding) {
             return null; // already there
+          }
           return AppRoutes.onboarding;
         }
 
@@ -1116,11 +1117,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: AppRoutes.adminSupportLinks,
-            builder: (_, __) => const AdminSupportLinksScreen(),
+            builder: (context, state) => const AdminSupportLinksScreen(),
           ),
           GoRoute(
             path: AppRoutes.adminInstanceSettings,
-            builder: (_, __) => const AdminInstanceSettingsScreen(),
+            builder: (context, state) => const AdminInstanceSettingsScreen(),
           ),
         ],
       ),
