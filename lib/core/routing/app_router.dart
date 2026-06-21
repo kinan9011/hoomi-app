@@ -118,6 +118,9 @@ import '../../features/expenses/ui/expenses_recurring_rule_detail_screen.dart';
 import '../../features/expenses/ui/expenses_debt_list_screen.dart';
 import '../../features/expenses/ui/expenses_debt_form_screen.dart';
 import '../../features/expenses/ui/expenses_debt_detail_screen.dart';
+import '../../features/expenses/ui/expenses_event_list_screen.dart';
+import '../../features/expenses/ui/expenses_event_form_screen.dart';
+import '../../features/expenses/ui/expenses_event_detail_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -853,6 +856,30 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: 'expenses/events',
+                builder: (c, s) => const ExpensesEventListScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesEventFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':eventId',
+                    builder: (c, s) => ExpensesEventDetailScreen(
+                      eventId: s.pathParameters['eventId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        builder: (c, s) => ExpensesEventFormScreen(
+                          eventId: s.pathParameters['eventId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),
                 routes: [
@@ -1295,6 +1322,12 @@ abstract final class AppRoutes {
   static String debtCreate() => '/expenses/debts/create';
   static String debtDetail(String id) => '/expenses/debts/$id';
   static String debtEdit(String id) => '/expenses/debts/$id/edit';
+
+  // Expenses — Finance Events
+  static String eventList() => '/expenses/events';
+  static String eventCreate() => '/expenses/events/create';
+  static String eventDetail(String id) => '/expenses/events/$id';
+  static String eventEdit(String id) => '/expenses/events/$id/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
