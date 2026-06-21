@@ -1460,7 +1460,7 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 80. Utilities Advanced | 0/TBD | Not started | — |
 | 81. Expenses Foundation | 5/5 | Complete | 2026-06-20 |
 | 82. Expenses Core Transactions | 5/5 | Complete | 2026-06-20 |
-| 83. Expenses Planning | 0/TBD | Not started | — |
+| 83. Expenses Planning | 5/5 | Complete | 2026-06-21 |
 | 84. Expenses Advanced | 0/TBD | Not started | — |
 | 85. Printing v1.1 Foundation | 0/TBD | Not started | — |
 | 86. Printing v1.1 Color System | 0/TBD | Not started | — |
