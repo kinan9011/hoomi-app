@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (rule id).
 
-final recurringRuleFormControllerProvider = StateNotifierProvider.family<
-  RecurringRuleFormController,
-  AsyncValue<void>,
-  String?
->((ref, ruleId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return RecurringRuleFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    ruleId: ruleId,
-    cancelToken: cancelToken,
-  );
-});
+final recurringRuleFormControllerProvider =
+    StateNotifierProvider.family<
+      RecurringRuleFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, ruleId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return RecurringRuleFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        ruleId: ruleId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

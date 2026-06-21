@@ -8,19 +8,18 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (debt id).
 
-final debtFormControllerProvider = StateNotifierProvider.family<
-  DebtFormController,
-  AsyncValue<void>,
-  String?
->((ref, debtId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return DebtFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    debtId: debtId,
-    cancelToken: cancelToken,
-  );
-});
+final debtFormControllerProvider =
+    StateNotifierProvider.family<DebtFormController, AsyncValue<void>, String?>(
+      (ref, debtId) {
+        final cancelToken = CancelToken();
+        ref.onDispose(cancelToken.cancel);
+        return DebtFormController(
+          repository: ref.read(expensesRepositoryProvider),
+          debtId: debtId,
+          cancelToken: cancelToken,
+        );
+      },
+    );
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 

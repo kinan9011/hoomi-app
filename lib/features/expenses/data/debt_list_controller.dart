@@ -12,11 +12,7 @@ enum DebtListStatus { initial, loading, loaded, error }
 // ─── State ────────────────────────────────────────────────────────────────────
 
 class DebtListState {
-  const DebtListState({
-    required this.status,
-    required this.debts,
-    this.error,
-  });
+  const DebtListState({required this.status, required this.debts, this.error});
 
   const DebtListState.initial()
     : status = DebtListStatus.initial,
@@ -111,7 +107,10 @@ class DebtListController extends StateNotifier<DebtListState> {
   /// Settles the debt and replaces it in the list in-place (isPaid: true).
   Future<DebtOut> settle(String id) async {
     try {
-      final updated = await _repository.settleDebt(id, cancelToken: _cancelToken);
+      final updated = await _repository.settleDebt(
+        id,
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return updated;
       state = state.copyWith(
         debts: [

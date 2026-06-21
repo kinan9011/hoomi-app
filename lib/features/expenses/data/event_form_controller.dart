@@ -8,19 +8,20 @@ import 'expenses_repository.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 // Key is nullable String: null = create mode, non-null = edit mode (event id).
 
-final eventFormControllerProvider = StateNotifierProvider.family<
-  EventFormController,
-  AsyncValue<void>,
-  String?
->((ref, eventId) {
-  final cancelToken = CancelToken();
-  ref.onDispose(cancelToken.cancel);
-  return EventFormController(
-    repository: ref.read(expensesRepositoryProvider),
-    eventId: eventId,
-    cancelToken: cancelToken,
-  );
-});
+final eventFormControllerProvider =
+    StateNotifierProvider.family<
+      EventFormController,
+      AsyncValue<void>,
+      String?
+    >((ref, eventId) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return EventFormController(
+        repository: ref.read(expensesRepositoryProvider),
+        eventId: eventId,
+        cancelToken: cancelToken,
+      );
+    });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
@@ -61,7 +62,10 @@ class EventFormController extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  Future<FinanceEventOut> saveEdit(String id, FinanceEventUpdate request) async {
+  Future<FinanceEventOut> saveEdit(
+    String id,
+    FinanceEventUpdate request,
+  ) async {
     state = const AsyncValue.loading();
     try {
       final event = await _repository.updateEvent(
