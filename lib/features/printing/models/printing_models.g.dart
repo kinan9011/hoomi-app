@@ -489,6 +489,112 @@ Map<String, dynamic> _$$BreakdownResponseImplToJson(
   'spendByQuarter': instance.spendByQuarter.map((e) => e.toJson()).toList(),
 };
 
+_$TimeBreakdownItemImpl _$$TimeBreakdownItemImplFromJson(
+  Map<String, dynamic> json,
+) => _$TimeBreakdownItemImpl(
+  material: json['material'] as String? ?? '',
+  totalJobs: (json['totalJobs'] as num?)?.toInt() ?? 0,
+  totalDurationMins: (json['totalDurationMins'] as num?)?.toInt() ?? 0,
+  avgDurationMins: json['avgDurationMins'] == null
+      ? 0
+      : _doubleFromJson(json['avgDurationMins']),
+);
+
+Map<String, dynamic> _$$TimeBreakdownItemImplToJson(
+  _$TimeBreakdownItemImpl instance,
+) => <String, dynamic>{
+  'material': instance.material,
+  'totalJobs': instance.totalJobs,
+  'totalDurationMins': instance.totalDurationMins,
+  'avgDurationMins': _doubleToJson(instance.avgDurationMins),
+};
+
+_$PrinterTimeBreakdownItemImpl _$$PrinterTimeBreakdownItemImplFromJson(
+  Map<String, dynamic> json,
+) => _$PrinterTimeBreakdownItemImpl(
+  printerId: json['printerId'] as String? ?? '',
+  printerName: json['printerName'] as String? ?? '',
+  totalJobs: (json['totalJobs'] as num?)?.toInt() ?? 0,
+  totalDurationMins: (json['totalDurationMins'] as num?)?.toInt() ?? 0,
+  avgDurationMins: json['avgDurationMins'] == null
+      ? 0
+      : _doubleFromJson(json['avgDurationMins']),
+);
+
+Map<String, dynamic> _$$PrinterTimeBreakdownItemImplToJson(
+  _$PrinterTimeBreakdownItemImpl instance,
+) => <String, dynamic>{
+  'printerId': instance.printerId,
+  'printerName': instance.printerName,
+  'totalJobs': instance.totalJobs,
+  'totalDurationMins': instance.totalDurationMins,
+  'avgDurationMins': _doubleToJson(instance.avgDurationMins),
+};
+
+_$TimeBreakdownResponseImpl _$$TimeBreakdownResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$TimeBreakdownResponseImpl(
+  byMaterial:
+      (json['byMaterial'] as List<dynamic>?)
+          ?.map((e) => TimeBreakdownItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TimeBreakdownItem>[],
+  byPrinter:
+      (json['byPrinter'] as List<dynamic>?)
+          ?.map(
+            (e) => PrinterTimeBreakdownItem.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <PrinterTimeBreakdownItem>[],
+  hasPrinters: json['hasPrinters'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$TimeBreakdownResponseImplToJson(
+  _$TimeBreakdownResponseImpl instance,
+) => <String, dynamic>{
+  'byMaterial': instance.byMaterial.map((e) => e.toJson()).toList(),
+  'byPrinter': instance.byPrinter.map((e) => e.toJson()).toList(),
+  'hasPrinters': instance.hasPrinters,
+};
+
+_$CostBreakdownItemImpl _$$CostBreakdownItemImplFromJson(
+  Map<String, dynamic> json,
+) => _$CostBreakdownItemImpl(
+  material: json['material'] as String? ?? '',
+  spoolCount: (json['spoolCount'] as num?)?.toInt() ?? 0,
+  totalSpend: json['totalSpend'] == null
+      ? 0
+      : _doubleFromJson(json['totalSpend']),
+  avgCostPerGram: json['avgCostPerGram'] == null
+      ? 0
+      : _doubleFromJson(json['avgCostPerGram']),
+);
+
+Map<String, dynamic> _$$CostBreakdownItemImplToJson(
+  _$CostBreakdownItemImpl instance,
+) => <String, dynamic>{
+  'material': instance.material,
+  'spoolCount': instance.spoolCount,
+  'totalSpend': _doubleToJson(instance.totalSpend),
+  'avgCostPerGram': _doubleToJson(instance.avgCostPerGram),
+};
+
+_$CostBreakdownResponseImpl _$$CostBreakdownResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$CostBreakdownResponseImpl(
+  byMaterial:
+      (json['byMaterial'] as List<dynamic>?)
+          ?.map((e) => CostBreakdownItem.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <CostBreakdownItem>[],
+);
+
+Map<String, dynamic> _$$CostBreakdownResponseImplToJson(
+  _$CostBreakdownResponseImpl instance,
+) => <String, dynamic>{
+  'byMaterial': instance.byMaterial.map((e) => e.toJson()).toList(),
+};
+
 _$SettingsCreateImpl _$$SettingsCreateImplFromJson(Map<String, dynamic> json) =>
     _$SettingsCreateImpl(
       lowStockThreshold: json['lowStockThreshold'] == null

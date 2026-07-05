@@ -51,6 +51,14 @@ abstract final class PrintingApiPaths {
   static const String analyticsBreakdown =
       '/api/v1/printing/analytics/breakdown';
 
+  /// Print-time aggregates by material + per-printer.
+  /// `byPrinter` is always present (possibly empty); `hasPrinters` is the
+  /// truth signal (divergence #24).
+  static const String analyticsTime = '/api/v1/printing/analytics/time';
+
+  /// Cost metrics per material family (avg $/g, total spend, spool count).
+  static const String analyticsCosts = '/api/v1/printing/analytics/costs';
+
   // --- Labelmaker ---
 
   /// Spool label PNG image.

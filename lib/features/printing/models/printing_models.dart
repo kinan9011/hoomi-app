@@ -431,6 +431,93 @@ class BreakdownResponse with _$BreakdownResponse {
       _$BreakdownResponseFromJson(json);
 }
 
+// ─── Analytics Time + Costs Models (FOUND-07) ───────────────────────────────
+// Source: docs/api/analytics.md (per divergence mapping — see 88-CONTEXT.md)
+// Note (divergence #24): `byPrinter` in /analytics/time is ALWAYS present
+// (possibly empty). Use `hasPrinters` to distinguish "no printers registered"
+// from "printers exist but no completed jobs yet".
+
+/// One row of the time-by-material breakdown.
+@freezed
+class TimeBreakdownItem with _$TimeBreakdownItem {
+  const factory TimeBreakdownItem({
+    @Default('') String material,
+    @Default(0) int totalJobs,
+    @Default(0) int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double avgDurationMins,
+  }) = _TimeBreakdownItem;
+
+  factory TimeBreakdownItem.fromJson(Map<String, dynamic> json) =>
+      _$TimeBreakdownItemFromJson(json);
+}
+
+/// One row of the time-by-printer breakdown. `byPrinter` is always present
+/// in the /analytics/time response — possibly empty. Use `hasPrinters` to
+/// distinguish empty-vs-no-printers (divergence #24).
+@freezed
+class PrinterTimeBreakdownItem with _$PrinterTimeBreakdownItem {
+  const factory PrinterTimeBreakdownItem({
+    @Default('') String printerId,
+    @Default('') String printerName,
+    @Default(0) int totalJobs,
+    @Default(0) int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double avgDurationMins,
+  }) = _PrinterTimeBreakdownItem;
+
+  factory PrinterTimeBreakdownItem.fromJson(Map<String, dynamic> json) =>
+      _$PrinterTimeBreakdownItemFromJson(json);
+}
+
+/// Response for `GET /analytics/time`. `byPrinter` is always present
+/// (possibly empty); `hasPrinters` is the truth signal.
+@freezed
+class TimeBreakdownResponse with _$TimeBreakdownResponse {
+  @JsonSerializable(explicitToJson: true)
+  const factory TimeBreakdownResponse({
+    @Default(<TimeBreakdownItem>[]) List<TimeBreakdownItem> byMaterial,
+    @Default(<PrinterTimeBreakdownItem>[])
+    List<PrinterTimeBreakdownItem> byPrinter,
+    @Default(false) bool hasPrinters,
+  }) = _TimeBreakdownResponse;
+
+  factory TimeBreakdownResponse.fromJson(Map<String, dynamic> json) =>
+      _$TimeBreakdownResponseFromJson(json);
+}
+
+/// One row of the cost-by-material breakdown.
+@freezed
+class CostBreakdownItem with _$CostBreakdownItem {
+  const factory CostBreakdownItem({
+    @Default('') String material,
+    @Default(0) int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double avgCostPerGram,
+  }) = _CostBreakdownItem;
+
+  factory CostBreakdownItem.fromJson(Map<String, dynamic> json) =>
+      _$CostBreakdownItemFromJson(json);
+}
+
+/// Response for `GET /analytics/costs`.
+@freezed
+class CostBreakdownResponse with _$CostBreakdownResponse {
+  @JsonSerializable(explicitToJson: true)
+  const factory CostBreakdownResponse({
+    @Default(<CostBreakdownItem>[]) List<CostBreakdownItem> byMaterial,
+  }) = _CostBreakdownResponse;
+
+  factory CostBreakdownResponse.fromJson(Map<String, dynamic> json) =>
+      _$CostBreakdownResponseFromJson(json);
+}
+
 // ─── Settings Models ────────────────────────────────────────────────────────
 // Source: docs/api/settings.md (per divergence mapping — see 88-CONTEXT.md)
 

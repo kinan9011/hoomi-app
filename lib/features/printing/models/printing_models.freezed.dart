@@ -6221,6 +6221,1204 @@ abstract class _BreakdownResponse implements BreakdownResponse {
       throw _privateConstructorUsedError;
 }
 
+TimeBreakdownItem _$TimeBreakdownItemFromJson(Map<String, dynamic> json) {
+  return _TimeBreakdownItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TimeBreakdownItem {
+  String get material => throw _privateConstructorUsedError;
+  int get totalJobs => throw _privateConstructorUsedError;
+  int get totalDurationMins => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgDurationMins => throw _privateConstructorUsedError;
+
+  /// Serializes this TimeBreakdownItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TimeBreakdownItemCopyWith<TimeBreakdownItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TimeBreakdownItemCopyWith<$Res> {
+  factory $TimeBreakdownItemCopyWith(
+    TimeBreakdownItem value,
+    $Res Function(TimeBreakdownItem) then,
+  ) = _$TimeBreakdownItemCopyWithImpl<$Res, TimeBreakdownItem>;
+  @useResult
+  $Res call({
+    String material,
+    int totalJobs,
+    int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgDurationMins,
+  });
+}
+
+/// @nodoc
+class _$TimeBreakdownItemCopyWithImpl<$Res, $Val extends TimeBreakdownItem>
+    implements $TimeBreakdownItemCopyWith<$Res> {
+  _$TimeBreakdownItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? totalJobs = null,
+    Object? totalDurationMins = null,
+    Object? avgDurationMins = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            totalJobs: null == totalJobs
+                ? _value.totalJobs
+                : totalJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalDurationMins: null == totalDurationMins
+                ? _value.totalDurationMins
+                : totalDurationMins // ignore: cast_nullable_to_non_nullable
+                      as int,
+            avgDurationMins: null == avgDurationMins
+                ? _value.avgDurationMins
+                : avgDurationMins // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TimeBreakdownItemImplCopyWith<$Res>
+    implements $TimeBreakdownItemCopyWith<$Res> {
+  factory _$$TimeBreakdownItemImplCopyWith(
+    _$TimeBreakdownItemImpl value,
+    $Res Function(_$TimeBreakdownItemImpl) then,
+  ) = __$$TimeBreakdownItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String material,
+    int totalJobs,
+    int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgDurationMins,
+  });
+}
+
+/// @nodoc
+class __$$TimeBreakdownItemImplCopyWithImpl<$Res>
+    extends _$TimeBreakdownItemCopyWithImpl<$Res, _$TimeBreakdownItemImpl>
+    implements _$$TimeBreakdownItemImplCopyWith<$Res> {
+  __$$TimeBreakdownItemImplCopyWithImpl(
+    _$TimeBreakdownItemImpl _value,
+    $Res Function(_$TimeBreakdownItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? totalJobs = null,
+    Object? totalDurationMins = null,
+    Object? avgDurationMins = null,
+  }) {
+    return _then(
+      _$TimeBreakdownItemImpl(
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        totalJobs: null == totalJobs
+            ? _value.totalJobs
+            : totalJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalDurationMins: null == totalDurationMins
+            ? _value.totalDurationMins
+            : totalDurationMins // ignore: cast_nullable_to_non_nullable
+                  as int,
+        avgDurationMins: null == avgDurationMins
+            ? _value.avgDurationMins
+            : avgDurationMins // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TimeBreakdownItemImpl implements _TimeBreakdownItem {
+  const _$TimeBreakdownItemImpl({
+    this.material = '',
+    this.totalJobs = 0,
+    this.totalDurationMins = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.avgDurationMins = 0,
+  });
+
+  factory _$TimeBreakdownItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TimeBreakdownItemImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String material;
+  @override
+  @JsonKey()
+  final int totalJobs;
+  @override
+  @JsonKey()
+  final int totalDurationMins;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double avgDurationMins;
+
+  @override
+  String toString() {
+    return 'TimeBreakdownItem(material: $material, totalJobs: $totalJobs, totalDurationMins: $totalDurationMins, avgDurationMins: $avgDurationMins)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TimeBreakdownItemImpl &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.totalJobs, totalJobs) ||
+                other.totalJobs == totalJobs) &&
+            (identical(other.totalDurationMins, totalDurationMins) ||
+                other.totalDurationMins == totalDurationMins) &&
+            (identical(other.avgDurationMins, avgDurationMins) ||
+                other.avgDurationMins == avgDurationMins));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    material,
+    totalJobs,
+    totalDurationMins,
+    avgDurationMins,
+  );
+
+  /// Create a copy of TimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TimeBreakdownItemImplCopyWith<_$TimeBreakdownItemImpl> get copyWith =>
+      __$$TimeBreakdownItemImplCopyWithImpl<_$TimeBreakdownItemImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TimeBreakdownItemImplToJson(this);
+  }
+}
+
+abstract class _TimeBreakdownItem implements TimeBreakdownItem {
+  const factory _TimeBreakdownItem({
+    final String material,
+    final int totalJobs,
+    final int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double avgDurationMins,
+  }) = _$TimeBreakdownItemImpl;
+
+  factory _TimeBreakdownItem.fromJson(Map<String, dynamic> json) =
+      _$TimeBreakdownItemImpl.fromJson;
+
+  @override
+  String get material;
+  @override
+  int get totalJobs;
+  @override
+  int get totalDurationMins;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgDurationMins;
+
+  /// Create a copy of TimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TimeBreakdownItemImplCopyWith<_$TimeBreakdownItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrinterTimeBreakdownItem _$PrinterTimeBreakdownItemFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PrinterTimeBreakdownItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrinterTimeBreakdownItem {
+  String get printerId => throw _privateConstructorUsedError;
+  String get printerName => throw _privateConstructorUsedError;
+  int get totalJobs => throw _privateConstructorUsedError;
+  int get totalDurationMins => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgDurationMins => throw _privateConstructorUsedError;
+
+  /// Serializes this PrinterTimeBreakdownItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrinterTimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrinterTimeBreakdownItemCopyWith<PrinterTimeBreakdownItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrinterTimeBreakdownItemCopyWith<$Res> {
+  factory $PrinterTimeBreakdownItemCopyWith(
+    PrinterTimeBreakdownItem value,
+    $Res Function(PrinterTimeBreakdownItem) then,
+  ) = _$PrinterTimeBreakdownItemCopyWithImpl<$Res, PrinterTimeBreakdownItem>;
+  @useResult
+  $Res call({
+    String printerId,
+    String printerName,
+    int totalJobs,
+    int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgDurationMins,
+  });
+}
+
+/// @nodoc
+class _$PrinterTimeBreakdownItemCopyWithImpl<
+  $Res,
+  $Val extends PrinterTimeBreakdownItem
+>
+    implements $PrinterTimeBreakdownItemCopyWith<$Res> {
+  _$PrinterTimeBreakdownItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrinterTimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? printerId = null,
+    Object? printerName = null,
+    Object? totalJobs = null,
+    Object? totalDurationMins = null,
+    Object? avgDurationMins = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            printerId: null == printerId
+                ? _value.printerId
+                : printerId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            printerName: null == printerName
+                ? _value.printerName
+                : printerName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            totalJobs: null == totalJobs
+                ? _value.totalJobs
+                : totalJobs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalDurationMins: null == totalDurationMins
+                ? _value.totalDurationMins
+                : totalDurationMins // ignore: cast_nullable_to_non_nullable
+                      as int,
+            avgDurationMins: null == avgDurationMins
+                ? _value.avgDurationMins
+                : avgDurationMins // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrinterTimeBreakdownItemImplCopyWith<$Res>
+    implements $PrinterTimeBreakdownItemCopyWith<$Res> {
+  factory _$$PrinterTimeBreakdownItemImplCopyWith(
+    _$PrinterTimeBreakdownItemImpl value,
+    $Res Function(_$PrinterTimeBreakdownItemImpl) then,
+  ) = __$$PrinterTimeBreakdownItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String printerId,
+    String printerName,
+    int totalJobs,
+    int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgDurationMins,
+  });
+}
+
+/// @nodoc
+class __$$PrinterTimeBreakdownItemImplCopyWithImpl<$Res>
+    extends
+        _$PrinterTimeBreakdownItemCopyWithImpl<
+          $Res,
+          _$PrinterTimeBreakdownItemImpl
+        >
+    implements _$$PrinterTimeBreakdownItemImplCopyWith<$Res> {
+  __$$PrinterTimeBreakdownItemImplCopyWithImpl(
+    _$PrinterTimeBreakdownItemImpl _value,
+    $Res Function(_$PrinterTimeBreakdownItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrinterTimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? printerId = null,
+    Object? printerName = null,
+    Object? totalJobs = null,
+    Object? totalDurationMins = null,
+    Object? avgDurationMins = null,
+  }) {
+    return _then(
+      _$PrinterTimeBreakdownItemImpl(
+        printerId: null == printerId
+            ? _value.printerId
+            : printerId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        printerName: null == printerName
+            ? _value.printerName
+            : printerName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        totalJobs: null == totalJobs
+            ? _value.totalJobs
+            : totalJobs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalDurationMins: null == totalDurationMins
+            ? _value.totalDurationMins
+            : totalDurationMins // ignore: cast_nullable_to_non_nullable
+                  as int,
+        avgDurationMins: null == avgDurationMins
+            ? _value.avgDurationMins
+            : avgDurationMins // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrinterTimeBreakdownItemImpl implements _PrinterTimeBreakdownItem {
+  const _$PrinterTimeBreakdownItemImpl({
+    this.printerId = '',
+    this.printerName = '',
+    this.totalJobs = 0,
+    this.totalDurationMins = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.avgDurationMins = 0,
+  });
+
+  factory _$PrinterTimeBreakdownItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrinterTimeBreakdownItemImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String printerId;
+  @override
+  @JsonKey()
+  final String printerName;
+  @override
+  @JsonKey()
+  final int totalJobs;
+  @override
+  @JsonKey()
+  final int totalDurationMins;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double avgDurationMins;
+
+  @override
+  String toString() {
+    return 'PrinterTimeBreakdownItem(printerId: $printerId, printerName: $printerName, totalJobs: $totalJobs, totalDurationMins: $totalDurationMins, avgDurationMins: $avgDurationMins)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrinterTimeBreakdownItemImpl &&
+            (identical(other.printerId, printerId) ||
+                other.printerId == printerId) &&
+            (identical(other.printerName, printerName) ||
+                other.printerName == printerName) &&
+            (identical(other.totalJobs, totalJobs) ||
+                other.totalJobs == totalJobs) &&
+            (identical(other.totalDurationMins, totalDurationMins) ||
+                other.totalDurationMins == totalDurationMins) &&
+            (identical(other.avgDurationMins, avgDurationMins) ||
+                other.avgDurationMins == avgDurationMins));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    printerId,
+    printerName,
+    totalJobs,
+    totalDurationMins,
+    avgDurationMins,
+  );
+
+  /// Create a copy of PrinterTimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrinterTimeBreakdownItemImplCopyWith<_$PrinterTimeBreakdownItemImpl>
+  get copyWith =>
+      __$$PrinterTimeBreakdownItemImplCopyWithImpl<
+        _$PrinterTimeBreakdownItemImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrinterTimeBreakdownItemImplToJson(this);
+  }
+}
+
+abstract class _PrinterTimeBreakdownItem implements PrinterTimeBreakdownItem {
+  const factory _PrinterTimeBreakdownItem({
+    final String printerId,
+    final String printerName,
+    final int totalJobs,
+    final int totalDurationMins,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double avgDurationMins,
+  }) = _$PrinterTimeBreakdownItemImpl;
+
+  factory _PrinterTimeBreakdownItem.fromJson(Map<String, dynamic> json) =
+      _$PrinterTimeBreakdownItemImpl.fromJson;
+
+  @override
+  String get printerId;
+  @override
+  String get printerName;
+  @override
+  int get totalJobs;
+  @override
+  int get totalDurationMins;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgDurationMins;
+
+  /// Create a copy of PrinterTimeBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrinterTimeBreakdownItemImplCopyWith<_$PrinterTimeBreakdownItemImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+TimeBreakdownResponse _$TimeBreakdownResponseFromJson(
+  Map<String, dynamic> json,
+) {
+  return _TimeBreakdownResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TimeBreakdownResponse {
+  List<TimeBreakdownItem> get byMaterial => throw _privateConstructorUsedError;
+  List<PrinterTimeBreakdownItem> get byPrinter =>
+      throw _privateConstructorUsedError;
+  bool get hasPrinters => throw _privateConstructorUsedError;
+
+  /// Serializes this TimeBreakdownResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TimeBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TimeBreakdownResponseCopyWith<TimeBreakdownResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TimeBreakdownResponseCopyWith<$Res> {
+  factory $TimeBreakdownResponseCopyWith(
+    TimeBreakdownResponse value,
+    $Res Function(TimeBreakdownResponse) then,
+  ) = _$TimeBreakdownResponseCopyWithImpl<$Res, TimeBreakdownResponse>;
+  @useResult
+  $Res call({
+    List<TimeBreakdownItem> byMaterial,
+    List<PrinterTimeBreakdownItem> byPrinter,
+    bool hasPrinters,
+  });
+}
+
+/// @nodoc
+class _$TimeBreakdownResponseCopyWithImpl<
+  $Res,
+  $Val extends TimeBreakdownResponse
+>
+    implements $TimeBreakdownResponseCopyWith<$Res> {
+  _$TimeBreakdownResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TimeBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? byMaterial = null,
+    Object? byPrinter = null,
+    Object? hasPrinters = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            byMaterial: null == byMaterial
+                ? _value.byMaterial
+                : byMaterial // ignore: cast_nullable_to_non_nullable
+                      as List<TimeBreakdownItem>,
+            byPrinter: null == byPrinter
+                ? _value.byPrinter
+                : byPrinter // ignore: cast_nullable_to_non_nullable
+                      as List<PrinterTimeBreakdownItem>,
+            hasPrinters: null == hasPrinters
+                ? _value.hasPrinters
+                : hasPrinters // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TimeBreakdownResponseImplCopyWith<$Res>
+    implements $TimeBreakdownResponseCopyWith<$Res> {
+  factory _$$TimeBreakdownResponseImplCopyWith(
+    _$TimeBreakdownResponseImpl value,
+    $Res Function(_$TimeBreakdownResponseImpl) then,
+  ) = __$$TimeBreakdownResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    List<TimeBreakdownItem> byMaterial,
+    List<PrinterTimeBreakdownItem> byPrinter,
+    bool hasPrinters,
+  });
+}
+
+/// @nodoc
+class __$$TimeBreakdownResponseImplCopyWithImpl<$Res>
+    extends
+        _$TimeBreakdownResponseCopyWithImpl<$Res, _$TimeBreakdownResponseImpl>
+    implements _$$TimeBreakdownResponseImplCopyWith<$Res> {
+  __$$TimeBreakdownResponseImplCopyWithImpl(
+    _$TimeBreakdownResponseImpl _value,
+    $Res Function(_$TimeBreakdownResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TimeBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? byMaterial = null,
+    Object? byPrinter = null,
+    Object? hasPrinters = null,
+  }) {
+    return _then(
+      _$TimeBreakdownResponseImpl(
+        byMaterial: null == byMaterial
+            ? _value._byMaterial
+            : byMaterial // ignore: cast_nullable_to_non_nullable
+                  as List<TimeBreakdownItem>,
+        byPrinter: null == byPrinter
+            ? _value._byPrinter
+            : byPrinter // ignore: cast_nullable_to_non_nullable
+                  as List<PrinterTimeBreakdownItem>,
+        hasPrinters: null == hasPrinters
+            ? _value.hasPrinters
+            : hasPrinters // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$TimeBreakdownResponseImpl implements _TimeBreakdownResponse {
+  const _$TimeBreakdownResponseImpl({
+    final List<TimeBreakdownItem> byMaterial = const <TimeBreakdownItem>[],
+    final List<PrinterTimeBreakdownItem> byPrinter =
+        const <PrinterTimeBreakdownItem>[],
+    this.hasPrinters = false,
+  }) : _byMaterial = byMaterial,
+       _byPrinter = byPrinter;
+
+  factory _$TimeBreakdownResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TimeBreakdownResponseImplFromJson(json);
+
+  final List<TimeBreakdownItem> _byMaterial;
+  @override
+  @JsonKey()
+  List<TimeBreakdownItem> get byMaterial {
+    if (_byMaterial is EqualUnmodifiableListView) return _byMaterial;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_byMaterial);
+  }
+
+  final List<PrinterTimeBreakdownItem> _byPrinter;
+  @override
+  @JsonKey()
+  List<PrinterTimeBreakdownItem> get byPrinter {
+    if (_byPrinter is EqualUnmodifiableListView) return _byPrinter;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_byPrinter);
+  }
+
+  @override
+  @JsonKey()
+  final bool hasPrinters;
+
+  @override
+  String toString() {
+    return 'TimeBreakdownResponse(byMaterial: $byMaterial, byPrinter: $byPrinter, hasPrinters: $hasPrinters)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TimeBreakdownResponseImpl &&
+            const DeepCollectionEquality().equals(
+              other._byMaterial,
+              _byMaterial,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._byPrinter,
+              _byPrinter,
+            ) &&
+            (identical(other.hasPrinters, hasPrinters) ||
+                other.hasPrinters == hasPrinters));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_byMaterial),
+    const DeepCollectionEquality().hash(_byPrinter),
+    hasPrinters,
+  );
+
+  /// Create a copy of TimeBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TimeBreakdownResponseImplCopyWith<_$TimeBreakdownResponseImpl>
+  get copyWith =>
+      __$$TimeBreakdownResponseImplCopyWithImpl<_$TimeBreakdownResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TimeBreakdownResponseImplToJson(this);
+  }
+}
+
+abstract class _TimeBreakdownResponse implements TimeBreakdownResponse {
+  const factory _TimeBreakdownResponse({
+    final List<TimeBreakdownItem> byMaterial,
+    final List<PrinterTimeBreakdownItem> byPrinter,
+    final bool hasPrinters,
+  }) = _$TimeBreakdownResponseImpl;
+
+  factory _TimeBreakdownResponse.fromJson(Map<String, dynamic> json) =
+      _$TimeBreakdownResponseImpl.fromJson;
+
+  @override
+  List<TimeBreakdownItem> get byMaterial;
+  @override
+  List<PrinterTimeBreakdownItem> get byPrinter;
+  @override
+  bool get hasPrinters;
+
+  /// Create a copy of TimeBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TimeBreakdownResponseImplCopyWith<_$TimeBreakdownResponseImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+CostBreakdownItem _$CostBreakdownItemFromJson(Map<String, dynamic> json) {
+  return _CostBreakdownItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CostBreakdownItem {
+  String get material => throw _privateConstructorUsedError;
+  int get spoolCount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalSpend => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgCostPerGram => throw _privateConstructorUsedError;
+
+  /// Serializes this CostBreakdownItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CostBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CostBreakdownItemCopyWith<CostBreakdownItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CostBreakdownItemCopyWith<$Res> {
+  factory $CostBreakdownItemCopyWith(
+    CostBreakdownItem value,
+    $Res Function(CostBreakdownItem) then,
+  ) = _$CostBreakdownItemCopyWithImpl<$Res, CostBreakdownItem>;
+  @useResult
+  $Res call({
+    String material,
+    int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgCostPerGram,
+  });
+}
+
+/// @nodoc
+class _$CostBreakdownItemCopyWithImpl<$Res, $Val extends CostBreakdownItem>
+    implements $CostBreakdownItemCopyWith<$Res> {
+  _$CostBreakdownItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CostBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? spoolCount = null,
+    Object? totalSpend = null,
+    Object? avgCostPerGram = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            material: null == material
+                ? _value.material
+                : material // ignore: cast_nullable_to_non_nullable
+                      as String,
+            spoolCount: null == spoolCount
+                ? _value.spoolCount
+                : spoolCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            totalSpend: null == totalSpend
+                ? _value.totalSpend
+                : totalSpend // ignore: cast_nullable_to_non_nullable
+                      as double,
+            avgCostPerGram: null == avgCostPerGram
+                ? _value.avgCostPerGram
+                : avgCostPerGram // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CostBreakdownItemImplCopyWith<$Res>
+    implements $CostBreakdownItemCopyWith<$Res> {
+  factory _$$CostBreakdownItemImplCopyWith(
+    _$CostBreakdownItemImpl value,
+    $Res Function(_$CostBreakdownItemImpl) then,
+  ) = __$$CostBreakdownItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String material,
+    int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double avgCostPerGram,
+  });
+}
+
+/// @nodoc
+class __$$CostBreakdownItemImplCopyWithImpl<$Res>
+    extends _$CostBreakdownItemCopyWithImpl<$Res, _$CostBreakdownItemImpl>
+    implements _$$CostBreakdownItemImplCopyWith<$Res> {
+  __$$CostBreakdownItemImplCopyWithImpl(
+    _$CostBreakdownItemImpl _value,
+    $Res Function(_$CostBreakdownItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CostBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? material = null,
+    Object? spoolCount = null,
+    Object? totalSpend = null,
+    Object? avgCostPerGram = null,
+  }) {
+    return _then(
+      _$CostBreakdownItemImpl(
+        material: null == material
+            ? _value.material
+            : material // ignore: cast_nullable_to_non_nullable
+                  as String,
+        spoolCount: null == spoolCount
+            ? _value.spoolCount
+            : spoolCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        totalSpend: null == totalSpend
+            ? _value.totalSpend
+            : totalSpend // ignore: cast_nullable_to_non_nullable
+                  as double,
+        avgCostPerGram: null == avgCostPerGram
+            ? _value.avgCostPerGram
+            : avgCostPerGram // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CostBreakdownItemImpl implements _CostBreakdownItem {
+  const _$CostBreakdownItemImpl({
+    this.material = '',
+    this.spoolCount = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.totalSpend = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.avgCostPerGram = 0,
+  });
+
+  factory _$CostBreakdownItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CostBreakdownItemImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String material;
+  @override
+  @JsonKey()
+  final int spoolCount;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double totalSpend;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double avgCostPerGram;
+
+  @override
+  String toString() {
+    return 'CostBreakdownItem(material: $material, spoolCount: $spoolCount, totalSpend: $totalSpend, avgCostPerGram: $avgCostPerGram)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CostBreakdownItemImpl &&
+            (identical(other.material, material) ||
+                other.material == material) &&
+            (identical(other.spoolCount, spoolCount) ||
+                other.spoolCount == spoolCount) &&
+            (identical(other.totalSpend, totalSpend) ||
+                other.totalSpend == totalSpend) &&
+            (identical(other.avgCostPerGram, avgCostPerGram) ||
+                other.avgCostPerGram == avgCostPerGram));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    material,
+    spoolCount,
+    totalSpend,
+    avgCostPerGram,
+  );
+
+  /// Create a copy of CostBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CostBreakdownItemImplCopyWith<_$CostBreakdownItemImpl> get copyWith =>
+      __$$CostBreakdownItemImplCopyWithImpl<_$CostBreakdownItemImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CostBreakdownItemImplToJson(this);
+  }
+}
+
+abstract class _CostBreakdownItem implements CostBreakdownItem {
+  const factory _CostBreakdownItem({
+    final String material,
+    final int spoolCount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double totalSpend,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double avgCostPerGram,
+  }) = _$CostBreakdownItemImpl;
+
+  factory _CostBreakdownItem.fromJson(Map<String, dynamic> json) =
+      _$CostBreakdownItemImpl.fromJson;
+
+  @override
+  String get material;
+  @override
+  int get spoolCount;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get totalSpend;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get avgCostPerGram;
+
+  /// Create a copy of CostBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CostBreakdownItemImplCopyWith<_$CostBreakdownItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CostBreakdownResponse _$CostBreakdownResponseFromJson(
+  Map<String, dynamic> json,
+) {
+  return _CostBreakdownResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CostBreakdownResponse {
+  List<CostBreakdownItem> get byMaterial => throw _privateConstructorUsedError;
+
+  /// Serializes this CostBreakdownResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CostBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CostBreakdownResponseCopyWith<CostBreakdownResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CostBreakdownResponseCopyWith<$Res> {
+  factory $CostBreakdownResponseCopyWith(
+    CostBreakdownResponse value,
+    $Res Function(CostBreakdownResponse) then,
+  ) = _$CostBreakdownResponseCopyWithImpl<$Res, CostBreakdownResponse>;
+  @useResult
+  $Res call({List<CostBreakdownItem> byMaterial});
+}
+
+/// @nodoc
+class _$CostBreakdownResponseCopyWithImpl<
+  $Res,
+  $Val extends CostBreakdownResponse
+>
+    implements $CostBreakdownResponseCopyWith<$Res> {
+  _$CostBreakdownResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CostBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? byMaterial = null}) {
+    return _then(
+      _value.copyWith(
+            byMaterial: null == byMaterial
+                ? _value.byMaterial
+                : byMaterial // ignore: cast_nullable_to_non_nullable
+                      as List<CostBreakdownItem>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CostBreakdownResponseImplCopyWith<$Res>
+    implements $CostBreakdownResponseCopyWith<$Res> {
+  factory _$$CostBreakdownResponseImplCopyWith(
+    _$CostBreakdownResponseImpl value,
+    $Res Function(_$CostBreakdownResponseImpl) then,
+  ) = __$$CostBreakdownResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<CostBreakdownItem> byMaterial});
+}
+
+/// @nodoc
+class __$$CostBreakdownResponseImplCopyWithImpl<$Res>
+    extends
+        _$CostBreakdownResponseCopyWithImpl<$Res, _$CostBreakdownResponseImpl>
+    implements _$$CostBreakdownResponseImplCopyWith<$Res> {
+  __$$CostBreakdownResponseImplCopyWithImpl(
+    _$CostBreakdownResponseImpl _value,
+    $Res Function(_$CostBreakdownResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CostBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? byMaterial = null}) {
+    return _then(
+      _$CostBreakdownResponseImpl(
+        byMaterial: null == byMaterial
+            ? _value._byMaterial
+            : byMaterial // ignore: cast_nullable_to_non_nullable
+                  as List<CostBreakdownItem>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$CostBreakdownResponseImpl implements _CostBreakdownResponse {
+  const _$CostBreakdownResponseImpl({
+    final List<CostBreakdownItem> byMaterial = const <CostBreakdownItem>[],
+  }) : _byMaterial = byMaterial;
+
+  factory _$CostBreakdownResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CostBreakdownResponseImplFromJson(json);
+
+  final List<CostBreakdownItem> _byMaterial;
+  @override
+  @JsonKey()
+  List<CostBreakdownItem> get byMaterial {
+    if (_byMaterial is EqualUnmodifiableListView) return _byMaterial;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_byMaterial);
+  }
+
+  @override
+  String toString() {
+    return 'CostBreakdownResponse(byMaterial: $byMaterial)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CostBreakdownResponseImpl &&
+            const DeepCollectionEquality().equals(
+              other._byMaterial,
+              _byMaterial,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_byMaterial),
+  );
+
+  /// Create a copy of CostBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CostBreakdownResponseImplCopyWith<_$CostBreakdownResponseImpl>
+  get copyWith =>
+      __$$CostBreakdownResponseImplCopyWithImpl<_$CostBreakdownResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CostBreakdownResponseImplToJson(this);
+  }
+}
+
+abstract class _CostBreakdownResponse implements CostBreakdownResponse {
+  const factory _CostBreakdownResponse({
+    final List<CostBreakdownItem> byMaterial,
+  }) = _$CostBreakdownResponseImpl;
+
+  factory _CostBreakdownResponse.fromJson(Map<String, dynamic> json) =
+      _$CostBreakdownResponseImpl.fromJson;
+
+  @override
+  List<CostBreakdownItem> get byMaterial;
+
+  /// Create a copy of CostBreakdownResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CostBreakdownResponseImplCopyWith<_$CostBreakdownResponseImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 SettingsCreate _$SettingsCreateFromJson(Map<String, dynamic> json) {
   return _SettingsCreate.fromJson(json);
 }

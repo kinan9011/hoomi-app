@@ -331,6 +331,29 @@ class PrintingRepository {
     return BreakdownResponse.fromJson(response.data ?? const {});
   }
 
+  /// Print-time aggregates by material + per-printer. Returns 200 OK with
+  /// `byPrinter: []` if no printers exist (divergence #24).
+  Future<TimeBreakdownResponse> fetchTimeBreakdown({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.analyticsTime,
+        cancelToken: cancelToken,
+      ),
+    );
+    return TimeBreakdownResponse.fromJson(response.data ?? const {});
+  }
+
+  /// Cost metrics per material family.
+  Future<CostBreakdownResponse> fetchCostBreakdown({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.analyticsCosts,
+        cancelToken: cancelToken,
+      ),
+    );
+    return CostBreakdownResponse.fromJson(response.data ?? const {});
+  }
+
   // ─── Label ──────────────────────────────────────────────────────────────────
 
   Future<Uint8List> fetchSpoolLabel(String id, {CancelToken? cancelToken}) async {
