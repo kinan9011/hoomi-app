@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/app_exception.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/printing_api_paths.dart';
 import '../../../core/logging/logs.dart';
@@ -12,6 +13,11 @@ import '../models/printing_models.dart';
 final printingRepositoryProvider = Provider<PrintingRepository>((ref) {
   return PrintingRepository(ref.watch(dioProvider));
 });
+
+/// Default page size for paginated list endpoints (matches typical mobile
+/// page sizes used elsewhere in the app). Per divergence #14, spool jobs
+/// need explicit `?limit=` to bound response size.
+const int kPrintingDefaultPageSize = 50;
 
 class PrintingRepository {
   const PrintingRepository(this._dio);
@@ -61,7 +67,86 @@ class PrintingRepository {
   }
 
   Future<void> deleteFilament(String id, {CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>(PrintingApiPaths.filament(id), cancelToken: cancelToken));
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.filament(id),
+        cancelToken: cancelToken,
+      ),
+      statusMap: {
+        409: (response) {
+          final raw = response.data;
+          final message = raw is Map && raw['error'] is String
+              ? raw['error'] as String
+              : 'Filament has linked spools';
+          return FilamentHasSpoolsException(message: message, details: raw);
+        },
+      },
+    );
+  }
+
+  // ─── Manufacturers ─────────────────────────────────────────────────────────
+
+  Future<List<dynamic>> fetchManufacturers({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        PrintingApiPaths.manufacturers,
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const <dynamic>[];
+  }
+
+  Future<Map<String, dynamic>> createManufacturer(
+    Map<String, dynamic> request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.manufacturers,
+        data: request,
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const {};
+  }
+
+  Future<Map<String, dynamic>> updateManufacturer(
+    String id,
+    Map<String, dynamic> request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.manufacturer(id),
+        data: request,
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const {};
+  }
+
+  /// DELETE a manufacturer by id. Maps HTTP 409 to
+  /// [ManufacturerHasFilamentsException] when filaments still reference it
+  /// (divergence #2).
+  Future<void> deleteManufacturer(String id, {CancelToken? cancelToken}) async {
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.manufacturer(id),
+        cancelToken: cancelToken,
+      ),
+      statusMap: {
+        409: (response) {
+          final raw = response.data;
+          final message = raw is Map && raw['error'] is String
+              ? raw['error'] as String
+              : 'Manufacturer has linked filaments';
+          return ManufacturerHasFilamentsException(
+            message: message,
+            details: raw,
+          );
+        },
+      },
+    );
   }
 
   // ─── Spools ─────────────────────────────────────────────────────────────────
@@ -146,9 +231,23 @@ class PrintingRepository {
 
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
-  Future<List<PrintJobOut>> fetchSpoolJobs(String spoolId, {CancelToken? cancelToken}) async {
+  /// List jobs for a spool. Pass [limit] to bound the response size
+  /// (divergence #14: omitting `?limit=` returns ALL jobs for the spool —
+  /// thousands of jobs on active spools will block the response).
+  /// When [limit] is null, no `?limit` is sent.
+  Future<List<PrintJobOut>> fetchSpoolJobs(
+    String spoolId, {
+    int? limit,
+    CancelToken? cancelToken,
+  }) async {
+    final queryParameters =
+        limit != null ? <String, dynamic>{'limit': limit} : null;
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolJobs(spoolId), cancelToken: cancelToken),
+      () => _dio.get<List<dynamic>>(
+        PrintingApiPaths.spoolJobs(spoolId),
+        queryParameters: queryParameters,
+        cancelToken: cancelToken,
+      ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
@@ -247,7 +346,11 @@ class PrintingRepository {
 
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
-  Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
+  Future<Response<T>> _guard<T>(
+    Future<Response<T>> Function() request, {
+    Map<int, AppException Function(Response<dynamic> response)> statusMap =
+        const {},
+  }) async {
     try {
       return await request();
     } on DioException catch (error) {
@@ -257,6 +360,12 @@ class PrintingRepository {
         error.stackTrace,
         '[PrintingRepository] request failed',
       );
+      // If a per-status override is registered, use it instead of the default mapper.
+      final response = error.response;
+      if (response != null && statusMap.containsKey(response.statusCode)) {
+        final builder = statusMap[response.statusCode]!;
+        throw builder(response);
+      }
       throw ApiErrorMapper.map(error);
     }
   }

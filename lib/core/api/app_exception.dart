@@ -53,3 +53,23 @@ class ForbiddenException extends AppException {
 class NotFoundException extends AppException {
   const NotFoundException({required super.message, super.code, super.details});
 }
+
+/// HTTP 409 — manufacturer cannot be deleted because N filament(s) reference it.
+/// Source: divergence #2 (`Hoomi-Modules/printing/docs/api/divergences.md`).
+class ManufacturerHasFilamentsException extends AppException {
+  const ManufacturerHasFilamentsException({
+    required super.message,
+    super.code,
+    super.details,
+  });
+}
+
+/// HTTP 409 — filament cannot be deleted because one or more spools still reference it.
+/// Source: divergence #26.
+class FilamentHasSpoolsException extends AppException {
+  const FilamentHasSpoolsException({
+    required super.message,
+    super.code,
+    super.details,
+  });
+}
