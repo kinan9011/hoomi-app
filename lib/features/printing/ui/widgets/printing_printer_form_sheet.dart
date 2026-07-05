@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/app_exception.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -132,8 +133,9 @@ class _PrintingPrinterFormSheetState
                       labelText: l10n.printingPrinterFieldName,
                       border: const OutlineInputBorder(),
                     ),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? l10n.cancel : null,
+                    validator: (v) => (v == null || v.trim().isEmpty)
+                        ? l10n.printingPrinterNameRequired
+                        : null,
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   TextFormField(
@@ -145,16 +147,29 @@ class _PrintingPrinterFormSheetState
                     ),
                     keyboardType: TextInputType.url,
                     validator: (v) {
-                      if (v == null || v.trim().isEmpty) return l10n.cancel;
+                      if (v == null || v.trim().isEmpty) {
+                        return l10n.printingPrinterUrlRequired;
+                      }
                       final t = v.trim();
                       if (!t.startsWith('http://') && !t.startsWith('https://')) {
-                        return l10n.cancel;
+                        return l10n.invalidServerUrlError;
                       }
                       return null;
                     },
                   ),
                   const SizedBox(height: HoomiSpacing.md),
-                  if (_isEditing) _buildApiKeyPicker(l10n, colors),
+                  if (_isEditing)
+                    _buildApiKeyPicker(l10n, colors)
+                  else
+                    TextFormField(
+                      controller: _apiKeyCtrl,
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: l10n.printingPrinterFieldApiKey,
+                        hintText: l10n.printingPrinterApiKeySetHint,
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
                   if (_isEditing && _apiKeyMode == _ApiKeyMode.set) ...[
                     const SizedBox(height: HoomiSpacing.sm),
                     TextFormField(
@@ -315,7 +330,7 @@ class _PrintingPrinterFormSheetState
             Expanded(
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.inbox_outlined),
-                label: Text(l10n.save),
+                label: Text(l10n.printingPrinterPickSpool),
                 onPressed: () => _openSpoolPicker(l10n),
               ),
             ),
@@ -351,12 +366,12 @@ class _PrintingPrinterFormSheetState
       context: context,
       builder: (dialogContext) {
         return SimpleDialog(
-          title: Text(l10n.save),
+          title: Text(l10n.printingPrinterPickSpool),
           children: spools.isEmpty
               ? [
                   Padding(
                     padding: const EdgeInsets.all(HoomiSpacing.md),
-                    child: Text(l10n.cancel),
+                    child: Text(l10n.printingPrinterNoSpoolsAvailable),
                   ),
                 ]
               : spools
@@ -439,7 +454,7 @@ class _PrintingPrinterFormSheetState
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.toString())),
+        SnackBar(content: Text(_printerErrorMessage(l10n, error))),
       );
     } finally {
       if (mounted) setState(() => _testing = false);
@@ -481,12 +496,21 @@ class _PrintingPrinterFormSheetState
         );
         await ref
             .read(printingPrintersControllerProvider.notifier)
-            // printerUpdateToJson is for PrinterUpdate only; PrinterCreate
-            // has no three-state semantics — request.toJson is correct here.
+            // printerCreateToJson (called by the repository) omits empty
+            // apiKey so the backend stores no key on create.
             .createPrinter(create);
       }
       if (!mounted) return;
+      // Capture the parent ScaffoldMessenger before pop — sheet's own
+      // context is gone once we pop.
+      final messenger = ScaffoldMessenger.of(context);
+      final successMsg = _isEditing
+          ? l10n.printingPrinterUpdatedSnackbar
+          : l10n.printingPrinterCreatedSnackbar;
       Navigator.of(context).pop();
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(successMsg)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -499,6 +523,13 @@ class _PrintingPrinterFormSheetState
 }
 
 // ─── Internal: restart banner (divergence #7+#19) ─────────────────────────────
+
+String _printerErrorMessage(AppLocalizations l10n, Object? error) {
+  if (error is AppException) {
+    return error.message;
+  }
+  return l10n.printingPrinterSaveErrorSnackbar;
+}
 
 class _RestartBanner extends StatelessWidget {
   const _RestartBanner({required this.message});
