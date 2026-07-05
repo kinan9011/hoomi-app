@@ -5083,6 +5083,170 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingStatsSuccessRate => 'معدل النجاح';
 
   @override
+  String get printingPrintersTitle => 'الطابعات';
+
+  @override
+  String get printingPrintersTooltip => 'الطابعات';
+
+  @override
+  String get printingPrintersAddTooltip => 'إضافة طابعة';
+
+  @override
+  String get printingPrintersLoading => 'جاري تحميل الطابعات...';
+
+  @override
+  String get printingPrinterErrorState => 'تعذر تحميل الطابعات. حاول مرة أخرى.';
+
+  @override
+  String get printingPrintersEmptyHeading => 'لا توجد طابعات بعد';
+
+  @override
+  String get printingPrintersEmptyBody =>
+      'أضف طابعة Klipper/Moonraker لبدء تتبع المهام.';
+
+  @override
+  String get printingPrintersEmptyCta => 'إضافة طابعة';
+
+  @override
+  String get printingPrinterStatusReady => 'جاهزة';
+
+  @override
+  String get printingPrinterStatusDisconnected => 'غير متصلة';
+
+  @override
+  String get printingPrinterStatusConnecting => 'تتجه للاتصال';
+
+  @override
+  String get printingPrinterStatusPrinting => 'تطبع';
+
+  @override
+  String get printingPrinterStatusPaused => 'متوقفة';
+
+  @override
+  String get printingPrinterStatusError => 'خطأ';
+
+  @override
+  String get printingPrinterToggleFailedSnackbar =>
+      'تعذر تبديل المراقبة. حاول مرة أخرى.';
+
+  @override
+  String get printingPrinterDetailFallbackTitle => 'تفاصيل الطابعة';
+
+  @override
+  String get printingPrinterLoading => 'جاري تحميل الطابعة...';
+
+  @override
+  String get printingPrinterNotFound => 'الطابعة غير موجودة.';
+
+  @override
+  String get printingPrinterNotFoundAction => 'العودة';
+
+  @override
+  String get printingPrinterSectionConnection => 'الاتصال';
+
+  @override
+  String get printingPrinterSectionActiveSpool => 'البكرة النشطة';
+
+  @override
+  String get printingPrinterSectionMonitoring => 'المراقبة';
+
+  @override
+  String get printingPrinterSectionActions => 'الإجراءات';
+
+  @override
+  String get printingPrinterFieldName => 'الاسم';
+
+  @override
+  String get printingPrinterFieldUrl => 'رابط Moonraker';
+
+  @override
+  String get printingPrinterFieldApiKey => 'مفتاح API';
+
+  @override
+  String get printingPrinterFieldActiveSpool => 'البكرة النشطة';
+
+  @override
+  String get printingPrinterNoActiveSpool => 'لا توجد بكرة نشطة';
+
+  @override
+  String get printingPrinterToggleMonitoring => 'تفعيل المراقبة';
+
+  @override
+  String get printingPrinterApiKeyKeep => 'الاحتفاظ بالحالي';
+
+  @override
+  String get printingPrinterApiKeySet => 'تعيين مفتاح جديد';
+
+  @override
+  String get printingPrinterApiKeySetHint =>
+      'تعيين مفتاح API جديد (ترويسة X-Api-Key)';
+
+  @override
+  String get printingPrinterApiKeyClear => 'مسح';
+
+  @override
+  String get printingPrinterApiKeyClearConfirm =>
+      'هل تريد مسح مفتاح API الحالي؟';
+
+  @override
+  String get printingPrinterFormCreateTitle => 'إضافة طابعة';
+
+  @override
+  String get printingPrinterFormEditTitle => 'تعديل الطابعة';
+
+  @override
+  String get printingPrinterRestartBanner =>
+      'سيؤدي التعديل إلى إعادة تشغيل اتصال WebSocket.';
+
+  @override
+  String get printingPrinterTestConnectionButton => 'اختبار الاتصال';
+
+  @override
+  String get printingPrinterUnassignSpool => 'إلغاء تعيين البكرة';
+
+  @override
+  String get printingPrinterUnassignSpoolConfirm =>
+      'هل تريد إلغاء تعيين البكرة النشطة؟';
+
+  @override
+  String get printingPrinterEditTooltip => 'تعديل';
+
+  @override
+  String get printingPrinterTestTooltip => 'اختبار الاتصال';
+
+  @override
+  String get printingPrinterDeleteTooltip => 'حذف';
+
+  @override
+  String printingPrinterDeleteConfirm(String name) {
+    return 'حذف \"$name\"؟ سيؤدي ذلك إلى إيقاف goroutine المراقبة.';
+  }
+
+  @override
+  String printingPrinterTestSuccess(String version) {
+    return 'تم الاتصال بنجاح ($version)';
+  }
+
+  @override
+  String get printingPrinterTestSuccessNoVersion => 'تم الاتصال بنجاح';
+
+  @override
+  String get printingPrinterTestFailure => 'فشل الاختبار';
+
+  @override
+  String get printingPrinterDeletedSnackbar => 'تم حذف الطابعة';
+
+  @override
+  String get printingPrinterCreatedSnackbar => 'تمت إضافة الطابعة';
+
+  @override
+  String get printingPrinterUpdatedSnackbar => 'تم تحديث الطابعة';
+
+  @override
+  String get printingPrinterSaveErrorSnackbar =>
+      'تعذر حفظ الطابعة. حاول مرة أخرى.';
+
+  @override
   String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override

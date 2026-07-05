@@ -5091,6 +5091,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingStatsSuccessRate => 'Success Rate';
 
   @override
+  String get printingPrintersTitle => 'Printers';
+
+  @override
+  String get printingPrintersTooltip => 'Printers';
+
+  @override
+  String get printingPrintersAddTooltip => 'Add printer';
+
+  @override
+  String get printingPrintersLoading => 'Loading printers...';
+
+  @override
+  String get printingPrinterErrorState => 'Could not load printers. Try again.';
+
+  @override
+  String get printingPrintersEmptyHeading => 'No printers yet';
+
+  @override
+  String get printingPrintersEmptyBody =>
+      'Add a Klipper/Moonraker printer to start tracking jobs.';
+
+  @override
+  String get printingPrintersEmptyCta => 'Add printer';
+
+  @override
+  String get printingPrinterStatusReady => 'Ready';
+
+  @override
+  String get printingPrinterStatusDisconnected => 'Disconnected';
+
+  @override
+  String get printingPrinterStatusConnecting => 'Connecting';
+
+  @override
+  String get printingPrinterStatusPrinting => 'Printing';
+
+  @override
+  String get printingPrinterStatusPaused => 'Paused';
+
+  @override
+  String get printingPrinterStatusError => 'Error';
+
+  @override
+  String get printingPrinterToggleFailedSnackbar =>
+      'Could not toggle monitoring. Try again.';
+
+  @override
+  String get printingPrinterDetailFallbackTitle => 'Printer Detail';
+
+  @override
+  String get printingPrinterLoading => 'Loading printer...';
+
+  @override
+  String get printingPrinterNotFound => 'Printer not found.';
+
+  @override
+  String get printingPrinterNotFoundAction => 'Go back';
+
+  @override
+  String get printingPrinterSectionConnection => 'Connection';
+
+  @override
+  String get printingPrinterSectionActiveSpool => 'Active spool';
+
+  @override
+  String get printingPrinterSectionMonitoring => 'Monitoring';
+
+  @override
+  String get printingPrinterSectionActions => 'Actions';
+
+  @override
+  String get printingPrinterFieldName => 'Name';
+
+  @override
+  String get printingPrinterFieldUrl => 'Moonraker URL';
+
+  @override
+  String get printingPrinterFieldApiKey => 'API key';
+
+  @override
+  String get printingPrinterFieldActiveSpool => 'Active spool';
+
+  @override
+  String get printingPrinterNoActiveSpool => 'No active spool';
+
+  @override
+  String get printingPrinterToggleMonitoring => 'Enable monitoring';
+
+  @override
+  String get printingPrinterApiKeyKeep => 'Keep existing';
+
+  @override
+  String get printingPrinterApiKeySet => 'Set new key';
+
+  @override
+  String get printingPrinterApiKeySetHint =>
+      'Set a new API key (X-Api-Key header)';
+
+  @override
+  String get printingPrinterApiKeyClear => 'Clear';
+
+  @override
+  String get printingPrinterApiKeyClearConfirm => 'Clear the existing API key?';
+
+  @override
+  String get printingPrinterFormCreateTitle => 'Add printer';
+
+  @override
+  String get printingPrinterFormEditTitle => 'Edit printer';
+
+  @override
+  String get printingPrinterRestartBanner =>
+      'Editing will restart the WebSocket connection.';
+
+  @override
+  String get printingPrinterTestConnectionButton => 'Test connection';
+
+  @override
+  String get printingPrinterUnassignSpool => 'Unassign spool';
+
+  @override
+  String get printingPrinterUnassignSpoolConfirm =>
+      'Unassign the active spool?';
+
+  @override
+  String get printingPrinterEditTooltip => 'Edit';
+
+  @override
+  String get printingPrinterTestTooltip => 'Test connection';
+
+  @override
+  String get printingPrinterDeleteTooltip => 'Delete';
+
+  @override
+  String printingPrinterDeleteConfirm(String name) {
+    return 'Delete \"$name\"? This stops the monitoring goroutine.';
+  }
+
+  @override
+  String printingPrinterTestSuccess(String version) {
+    return 'Connected successfully ($version)';
+  }
+
+  @override
+  String get printingPrinterTestSuccessNoVersion => 'Connected successfully';
+
+  @override
+  String get printingPrinterTestFailure => 'Test failed';
+
+  @override
+  String get printingPrinterDeletedSnackbar => 'Printer deleted';
+
+  @override
+  String get printingPrinterCreatedSnackbar => 'Printer added';
+
+  @override
+  String get printingPrinterUpdatedSnackbar => 'Printer updated';
+
+  @override
+  String get printingPrinterSaveErrorSnackbar =>
+      'Could not save printer. Try again.';
+
+  @override
   String get subTrackerModule => 'Subscription Tracker';
 
   @override

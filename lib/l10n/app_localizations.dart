@@ -9574,6 +9574,312 @@ abstract class AppLocalizations {
   /// **'Success Rate'**
   String get printingStatsSuccessRate;
 
+  /// AppBar title for the Printers list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Printers'**
+  String get printingPrintersTitle;
+
+  /// Tooltip for Printers icon button on the Printing Dashboard AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Printers'**
+  String get printingPrintersTooltip;
+
+  /// Tooltip for Add printer icon button in Printers AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Add printer'**
+  String get printingPrintersAddTooltip;
+
+  /// Loading message for printers list
+  ///
+  /// In en, this message translates to:
+  /// **'Loading printers...'**
+  String get printingPrintersLoading;
+
+  /// Error state message for printers screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load printers. Try again.'**
+  String get printingPrinterErrorState;
+
+  /// Empty state heading for printers list
+  ///
+  /// In en, this message translates to:
+  /// **'No printers yet'**
+  String get printingPrintersEmptyHeading;
+
+  /// Empty state body for printers list
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Klipper/Moonraker printer to start tracking jobs.'**
+  String get printingPrintersEmptyBody;
+
+  /// Empty state CTA for printers list
+  ///
+  /// In en, this message translates to:
+  /// **'Add printer'**
+  String get printingPrintersEmptyCta;
+
+  /// Status chip label when printer status is ready
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get printingPrinterStatusReady;
+
+  /// Status chip label when printer status is disconnected
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get printingPrinterStatusDisconnected;
+
+  /// Status chip label when printer status is connecting
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get printingPrinterStatusConnecting;
+
+  /// Status chip label when printer status is printing
+  ///
+  /// In en, this message translates to:
+  /// **'Printing'**
+  String get printingPrinterStatusPrinting;
+
+  /// Status chip label when printer status is paused
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get printingPrinterStatusPaused;
+
+  /// Status chip label when printer status is error
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get printingPrinterStatusError;
+
+  /// Snackbar when toggle mutation fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not toggle monitoring. Try again.'**
+  String get printingPrinterToggleFailedSnackbar;
+
+  /// Fallback AppBar title for printer detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Printer Detail'**
+  String get printingPrinterDetailFallbackTitle;
+
+  /// Loading message for printer detail
+  ///
+  /// In en, this message translates to:
+  /// **'Loading printer...'**
+  String get printingPrinterLoading;
+
+  /// Error message when printer not found
+  ///
+  /// In en, this message translates to:
+  /// **'Printer not found.'**
+  String get printingPrinterNotFound;
+
+  /// Action button when printer not found
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get printingPrinterNotFoundAction;
+
+  /// Section header for connection section on printer detail
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get printingPrinterSectionConnection;
+
+  /// Section header for active spool section on printer detail
+  ///
+  /// In en, this message translates to:
+  /// **'Active spool'**
+  String get printingPrinterSectionActiveSpool;
+
+  /// Section header for monitoring section on printer detail
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring'**
+  String get printingPrinterSectionMonitoring;
+
+  /// Section header for actions section on printer detail
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get printingPrinterSectionActions;
+
+  /// Name field label in printer form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get printingPrinterFieldName;
+
+  /// Moonraker URL field label in printer form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Moonraker URL'**
+  String get printingPrinterFieldUrl;
+
+  /// API key field label in printer form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get printingPrinterFieldApiKey;
+
+  /// Active spool field label in printer form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Active spool'**
+  String get printingPrinterFieldActiveSpool;
+
+  /// Placeholder text when no active spool is set
+  ///
+  /// In en, this message translates to:
+  /// **'No active spool'**
+  String get printingPrinterNoActiveSpool;
+
+  /// Switch label for the monitoring toggle in printer form sheet and detail
+  ///
+  /// In en, this message translates to:
+  /// **'Enable monitoring'**
+  String get printingPrinterToggleMonitoring;
+
+  /// Three-state API key picker option to keep the existing key
+  ///
+  /// In en, this message translates to:
+  /// **'Keep existing'**
+  String get printingPrinterApiKeyKeep;
+
+  /// Three-state API key picker option to set a new key
+  ///
+  /// In en, this message translates to:
+  /// **'Set new key'**
+  String get printingPrinterApiKeySet;
+
+  /// Hint text for the new API key input
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new API key (X-Api-Key header)'**
+  String get printingPrinterApiKeySetHint;
+
+  /// Three-state API key picker option to clear the existing key
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get printingPrinterApiKeyClear;
+
+  /// Confirmation when clearing the API key on an existing printer
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the existing API key?'**
+  String get printingPrinterApiKeyClearConfirm;
+
+  /// Sheet title in create mode
+  ///
+  /// In en, this message translates to:
+  /// **'Add printer'**
+  String get printingPrinterFormCreateTitle;
+
+  /// Sheet title in edit mode
+  ///
+  /// In en, this message translates to:
+  /// **'Edit printer'**
+  String get printingPrinterFormEditTitle;
+
+  /// Restart banner shown on the edit form (divergence #7+#19)
+  ///
+  /// In en, this message translates to:
+  /// **'Editing will restart the WebSocket connection.'**
+  String get printingPrinterRestartBanner;
+
+  /// Inline test-connection button label
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get printingPrinterTestConnectionButton;
+
+  /// Unassign spool button label in form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Unassign spool'**
+  String get printingPrinterUnassignSpool;
+
+  /// Unassign confirmation dialog message
+  ///
+  /// In en, this message translates to:
+  /// **'Unassign the active spool?'**
+  String get printingPrinterUnassignSpoolConfirm;
+
+  /// Tooltip for the edit printer icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get printingPrinterEditTooltip;
+
+  /// Tooltip for the test connection icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get printingPrinterTestTooltip;
+
+  /// Tooltip for the delete printer action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get printingPrinterDeleteTooltip;
+
+  /// Confirmation message for printer deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"? This stops the monitoring goroutine.'**
+  String printingPrinterDeleteConfirm(String name);
+
+  /// Snackbar when a connection test returns success=true
+  ///
+  /// In en, this message translates to:
+  /// **'Connected successfully ({version})'**
+  String printingPrinterTestSuccess(String version);
+
+  /// Snackbar fallback when version is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Connected successfully'**
+  String get printingPrinterTestSuccessNoVersion;
+
+  /// Prefix on the failure snackbar (followed by server message)
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed'**
+  String get printingPrinterTestFailure;
+
+  /// Success snackbar after printer deletion
+  ///
+  /// In en, this message translates to:
+  /// **'Printer deleted'**
+  String get printingPrinterDeletedSnackbar;
+
+  /// Success snackbar after printer creation
+  ///
+  /// In en, this message translates to:
+  /// **'Printer added'**
+  String get printingPrinterCreatedSnackbar;
+
+  /// Success snackbar after printer update
+  ///
+  /// In en, this message translates to:
+  /// **'Printer updated'**
+  String get printingPrinterUpdatedSnackbar;
+
+  /// Error snackbar when printer save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save printer. Try again.'**
+  String get printingPrinterSaveErrorSnackbar;
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:
