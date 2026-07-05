@@ -650,15 +650,15 @@ Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
 _$WidgetConfigImpl _$$WidgetConfigImplFromJson(Map<String, dynamic> json) =>
     _$WidgetConfigImpl(
       id: json['id'] as String,
-      enabled: json['enabled'] as bool? ?? true,
-      sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+      visible: json['visible'] as bool? ?? true,
+      order: (json['order'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$WidgetConfigImplToJson(_$WidgetConfigImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'enabled': instance.enabled,
-      'sortOrder': instance.sortOrder,
+      'visible': instance.visible,
+      'order': instance.order,
     };
 
 _$DashboardConfigOutImpl _$$DashboardConfigOutImplFromJson(

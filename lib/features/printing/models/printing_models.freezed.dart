@@ -8090,8 +8090,8 @@ WidgetConfig _$WidgetConfigFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$WidgetConfig {
   String get id => throw _privateConstructorUsedError;
-  bool get enabled => throw _privateConstructorUsedError;
-  int get sortOrder => throw _privateConstructorUsedError;
+  bool get visible => throw _privateConstructorUsedError;
+  int get order => throw _privateConstructorUsedError;
 
   /// Serializes this WidgetConfig to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -8110,7 +8110,7 @@ abstract class $WidgetConfigCopyWith<$Res> {
     $Res Function(WidgetConfig) then,
   ) = _$WidgetConfigCopyWithImpl<$Res, WidgetConfig>;
   @useResult
-  $Res call({String id, bool enabled, int sortOrder});
+  $Res call({String id, bool visible, int order});
 }
 
 /// @nodoc
@@ -8127,24 +8127,20 @@ class _$WidgetConfigCopyWithImpl<$Res, $Val extends WidgetConfig>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? enabled = null,
-    Object? sortOrder = null,
-  }) {
+  $Res call({Object? id = null, Object? visible = null, Object? order = null}) {
     return _then(
       _value.copyWith(
             id: null == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            enabled: null == enabled
-                ? _value.enabled
-                : enabled // ignore: cast_nullable_to_non_nullable
+            visible: null == visible
+                ? _value.visible
+                : visible // ignore: cast_nullable_to_non_nullable
                       as bool,
-            sortOrder: null == sortOrder
-                ? _value.sortOrder
-                : sortOrder // ignore: cast_nullable_to_non_nullable
+            order: null == order
+                ? _value.order
+                : order // ignore: cast_nullable_to_non_nullable
                       as int,
           )
           as $Val,
@@ -8161,7 +8157,7 @@ abstract class _$$WidgetConfigImplCopyWith<$Res>
   ) = __$$WidgetConfigImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, bool enabled, int sortOrder});
+  $Res call({String id, bool visible, int order});
 }
 
 /// @nodoc
@@ -8177,24 +8173,20 @@ class __$$WidgetConfigImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? enabled = null,
-    Object? sortOrder = null,
-  }) {
+  $Res call({Object? id = null, Object? visible = null, Object? order = null}) {
     return _then(
       _$WidgetConfigImpl(
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        enabled: null == enabled
-            ? _value.enabled
-            : enabled // ignore: cast_nullable_to_non_nullable
+        visible: null == visible
+            ? _value.visible
+            : visible // ignore: cast_nullable_to_non_nullable
                   as bool,
-        sortOrder: null == sortOrder
-            ? _value.sortOrder
-            : sortOrder // ignore: cast_nullable_to_non_nullable
+        order: null == order
+            ? _value.order
+            : order // ignore: cast_nullable_to_non_nullable
                   as int,
       ),
     );
@@ -8206,8 +8198,8 @@ class __$$WidgetConfigImplCopyWithImpl<$Res>
 class _$WidgetConfigImpl implements _WidgetConfig {
   const _$WidgetConfigImpl({
     required this.id,
-    this.enabled = true,
-    this.sortOrder = 0,
+    this.visible = true,
+    this.order = 0,
   });
 
   factory _$WidgetConfigImpl.fromJson(Map<String, dynamic> json) =>
@@ -8217,14 +8209,14 @@ class _$WidgetConfigImpl implements _WidgetConfig {
   final String id;
   @override
   @JsonKey()
-  final bool enabled;
+  final bool visible;
   @override
   @JsonKey()
-  final int sortOrder;
+  final int order;
 
   @override
   String toString() {
-    return 'WidgetConfig(id: $id, enabled: $enabled, sortOrder: $sortOrder)';
+    return 'WidgetConfig(id: $id, visible: $visible, order: $order)';
   }
 
   @override
@@ -8233,14 +8225,13 @@ class _$WidgetConfigImpl implements _WidgetConfig {
         (other.runtimeType == runtimeType &&
             other is _$WidgetConfigImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.enabled, enabled) || other.enabled == enabled) &&
-            (identical(other.sortOrder, sortOrder) ||
-                other.sortOrder == sortOrder));
+            (identical(other.visible, visible) || other.visible == visible) &&
+            (identical(other.order, order) || other.order == order));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, enabled, sortOrder);
+  int get hashCode => Object.hash(runtimeType, id, visible, order);
 
   /// Create a copy of WidgetConfig
   /// with the given fields replaced by the non-null parameter values.
@@ -8259,8 +8250,8 @@ class _$WidgetConfigImpl implements _WidgetConfig {
 abstract class _WidgetConfig implements WidgetConfig {
   const factory _WidgetConfig({
     required final String id,
-    final bool enabled,
-    final int sortOrder,
+    final bool visible,
+    final int order,
   }) = _$WidgetConfigImpl;
 
   factory _WidgetConfig.fromJson(Map<String, dynamic> json) =
@@ -8269,9 +8260,9 @@ abstract class _WidgetConfig implements WidgetConfig {
   @override
   String get id;
   @override
-  bool get enabled;
+  bool get visible;
   @override
-  int get sortOrder;
+  int get order;
 
   /// Create a copy of WidgetConfig
   /// with the given fields replaced by the non-null parameter values.

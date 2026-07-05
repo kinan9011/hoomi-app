@@ -503,6 +503,71 @@ class PrintingRepository {
     return PrinterOut.fromJson(response.data ?? const {});
   }
 
+  // ─── Settings + Dashboard-config (Phase 90) ───────────────────────────────
+  // docs/api/settings.md + docs/api/dashboard-config.md. PUT body uses the
+  // auto-generated freezed serializer; null fields are emitted as JSON null,
+  // which the backend treats as "keep" for SettingsUpdate
+  // (repo_settings.go:94-115) and as "drop" for DashboardConfigUpdate (full
+  // replace, dashboard-config.md "Cross-cutting rules #2").
+
+  /// GET /settings — returns the per-group settings row, or defaults when no
+  /// row exists yet.
+  Future<SettingsOut> fetchSettings({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.settings,
+        cancelToken: cancelToken,
+      ),
+    );
+    return SettingsOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /settings — partial update (omitted fields kept). Returns the full
+  /// updated row.
+  Future<SettingsOut> updateSettings(
+    SettingsUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.settings,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return SettingsOut.fromJson(response.data ?? const {});
+  }
+
+  /// GET /dashboard-config — returns the caller's per-user widget layout, or
+  /// the 7-widget defaults when no row exists yet.
+  Future<DashboardConfigOut> fetchDashboardConfig({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.dashboardConfig,
+        cancelToken: cancelToken,
+      ),
+    );
+    return DashboardConfigOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /dashboard-config — full replace (server stores whatever is sent,
+  /// minimum 1 widget). Returns the persisted config.
+  Future<DashboardConfigOut> updateDashboardConfig(
+    DashboardConfigUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.dashboardConfig,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return DashboardConfigOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(

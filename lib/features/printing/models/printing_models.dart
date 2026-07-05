@@ -563,14 +563,16 @@ class SettingsOut with _$SettingsOut {
 }
 
 // ─── Dashboard Config Models ─────────────────────────────────────────────────
-// Source: docs/api/dashboard-config.md (per divergence mapping — see 88-CONTEXT.md)
+// Source: docs/api/dashboard-config.md (per divergence mapping — see 88-CONTEXT.md).
+// Backend wire format uses `{id, visible, order}` — field names match here so the
+// auto-generated freezed serializer round-trips with the server verbatim.
 
 @freezed
 class WidgetConfig with _$WidgetConfig {
   const factory WidgetConfig({
     required String id,
-    @Default(true) bool enabled,
-    @Default(0) int sortOrder,
+    @Default(true) bool visible,
+    @Default(0) int order,
   }) = _WidgetConfig;
 
   factory WidgetConfig.fromJson(Map<String, dynamic> json) =>
