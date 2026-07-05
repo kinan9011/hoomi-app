@@ -140,6 +140,56 @@ class PrintingPrintersController
 
   Future<void> refresh() => load();
 
+  // ─── Create (called by the form sheet in create mode) ─────────────────────
+
+  Future<PrinterOut> createPrinter(PrinterCreate request) async {
+    state = state.copyWith(
+      mutationStatus: PrintingPrintersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final printer = await _repository.createPrinter(
+        request,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return printer;
+      // Refresh so the new printer shows up in the list (covers the full
+      // list shape, not just optimistic prepend — keeps DB as truth).
+      await load();
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: PrintingPrintersMutationStatus.success,
+        );
+      }
+      return printer;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] createPrinter failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] createPrinter failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
+  }
+
   // ─── Toggle (uses dedicated /toggle endpoint, divergence #7+#19) ──────────
 
   /// Toggles the monitoring flag for [id] via PUT /toggle. Mutates local
