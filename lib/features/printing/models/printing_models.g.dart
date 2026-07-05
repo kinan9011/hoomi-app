@@ -768,3 +768,87 @@ Map<String, dynamic> _$$BulkOperationResultImplToJson(
   'affected': instance.affected,
   'requested': instance.requested,
 };
+
+_$PrinterCreateImpl _$$PrinterCreateImplFromJson(Map<String, dynamic> json) =>
+    _$PrinterCreateImpl(
+      name: json['name'] as String,
+      moonrakerUrl: json['moonrakerUrl'] as String,
+      apiKey: json['apiKey'] as String? ?? '',
+      activeSpoolId: json['activeSpoolId'] as String?,
+    );
+
+Map<String, dynamic> _$$PrinterCreateImplToJson(_$PrinterCreateImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'moonrakerUrl': instance.moonrakerUrl,
+      'apiKey': instance.apiKey,
+      'activeSpoolId': instance.activeSpoolId,
+    };
+
+_$PrinterUpdateImpl _$$PrinterUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$PrinterUpdateImpl(
+      name: json['name'] as String? ?? '',
+      moonrakerUrl: json['moonrakerUrl'] as String? ?? '',
+      apiKey: json['apiKey'] as String? ?? '',
+      activeSpoolId: json['activeSpoolId'] as String?,
+      clearApiKey: json['clearApiKey'] as bool? ?? false,
+      clearActiveSpool: json['clearActiveSpool'] as bool? ?? false,
+      enabled: json['enabled'] as bool?,
+    );
+
+Map<String, dynamic> _$$PrinterUpdateImplToJson(_$PrinterUpdateImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'moonrakerUrl': instance.moonrakerUrl,
+      'apiKey': instance.apiKey,
+      'activeSpoolId': instance.activeSpoolId,
+      'clearApiKey': instance.clearApiKey,
+      'clearActiveSpool': instance.clearActiveSpool,
+      'enabled': instance.enabled,
+    };
+
+_$PrinterOutImpl _$$PrinterOutImplFromJson(Map<String, dynamic> json) =>
+    _$PrinterOutImpl(
+      id: json['id'] as String,
+      name: json['name'] as String? ?? '',
+      moonrakerUrl: json['moonrakerUrl'] as String? ?? '',
+      hasApiKey: json['hasApiKey'] as bool? ?? false,
+      enabled: json['enabled'] as bool? ?? true,
+      status: json['status'] as String? ?? 'disconnected',
+      lastError: json['lastError'] as String? ?? '',
+      activeSpoolId: json['activeSpoolId'] as String?,
+      activeSpoolName: json['activeSpoolName'] as String? ?? '',
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$PrinterOutImplToJson(_$PrinterOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'moonrakerUrl': instance.moonrakerUrl,
+      'hasApiKey': instance.hasApiKey,
+      'enabled': instance.enabled,
+      'status': instance.status,
+      'lastError': instance.lastError,
+      'activeSpoolId': instance.activeSpoolId,
+      'activeSpoolName': instance.activeSpoolName,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };
+
+_$PrinterTestResultImpl _$$PrinterTestResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$PrinterTestResultImpl(
+  success: json['success'] as bool? ?? false,
+  message: json['message'] as String? ?? '',
+  version: json['version'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$PrinterTestResultImplToJson(
+  _$PrinterTestResultImpl instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'version': instance.version,
+};

@@ -9611,3 +9611,1217 @@ abstract class _BulkOperationResult implements BulkOperationResult {
   _$$BulkOperationResultImplCopyWith<_$BulkOperationResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+PrinterCreate _$PrinterCreateFromJson(Map<String, dynamic> json) {
+  return _PrinterCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrinterCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get moonrakerUrl => throw _privateConstructorUsedError;
+  String get apiKey => throw _privateConstructorUsedError;
+  String? get activeSpoolId => throw _privateConstructorUsedError;
+
+  /// Serializes this PrinterCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrinterCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrinterCreateCopyWith<PrinterCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrinterCreateCopyWith<$Res> {
+  factory $PrinterCreateCopyWith(
+    PrinterCreate value,
+    $Res Function(PrinterCreate) then,
+  ) = _$PrinterCreateCopyWithImpl<$Res, PrinterCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String moonrakerUrl,
+    String apiKey,
+    String? activeSpoolId,
+  });
+}
+
+/// @nodoc
+class _$PrinterCreateCopyWithImpl<$Res, $Val extends PrinterCreate>
+    implements $PrinterCreateCopyWith<$Res> {
+  _$PrinterCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrinterCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? apiKey = null,
+    Object? activeSpoolId = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moonrakerUrl: null == moonrakerUrl
+                ? _value.moonrakerUrl
+                : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            apiKey: null == apiKey
+                ? _value.apiKey
+                : apiKey // ignore: cast_nullable_to_non_nullable
+                      as String,
+            activeSpoolId: freezed == activeSpoolId
+                ? _value.activeSpoolId
+                : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrinterCreateImplCopyWith<$Res>
+    implements $PrinterCreateCopyWith<$Res> {
+  factory _$$PrinterCreateImplCopyWith(
+    _$PrinterCreateImpl value,
+    $Res Function(_$PrinterCreateImpl) then,
+  ) = __$$PrinterCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String moonrakerUrl,
+    String apiKey,
+    String? activeSpoolId,
+  });
+}
+
+/// @nodoc
+class __$$PrinterCreateImplCopyWithImpl<$Res>
+    extends _$PrinterCreateCopyWithImpl<$Res, _$PrinterCreateImpl>
+    implements _$$PrinterCreateImplCopyWith<$Res> {
+  __$$PrinterCreateImplCopyWithImpl(
+    _$PrinterCreateImpl _value,
+    $Res Function(_$PrinterCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrinterCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? apiKey = null,
+    Object? activeSpoolId = freezed,
+  }) {
+    return _then(
+      _$PrinterCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moonrakerUrl: null == moonrakerUrl
+            ? _value.moonrakerUrl
+            : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        apiKey: null == apiKey
+            ? _value.apiKey
+            : apiKey // ignore: cast_nullable_to_non_nullable
+                  as String,
+        activeSpoolId: freezed == activeSpoolId
+            ? _value.activeSpoolId
+            : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrinterCreateImpl implements _PrinterCreate {
+  const _$PrinterCreateImpl({
+    required this.name,
+    required this.moonrakerUrl,
+    this.apiKey = '',
+    this.activeSpoolId,
+  });
+
+  factory _$PrinterCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrinterCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  final String moonrakerUrl;
+  @override
+  @JsonKey()
+  final String apiKey;
+  @override
+  final String? activeSpoolId;
+
+  @override
+  String toString() {
+    return 'PrinterCreate(name: $name, moonrakerUrl: $moonrakerUrl, apiKey: $apiKey, activeSpoolId: $activeSpoolId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrinterCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.moonrakerUrl, moonrakerUrl) ||
+                other.moonrakerUrl == moonrakerUrl) &&
+            (identical(other.apiKey, apiKey) || other.apiKey == apiKey) &&
+            (identical(other.activeSpoolId, activeSpoolId) ||
+                other.activeSpoolId == activeSpoolId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, moonrakerUrl, apiKey, activeSpoolId);
+
+  /// Create a copy of PrinterCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrinterCreateImplCopyWith<_$PrinterCreateImpl> get copyWith =>
+      __$$PrinterCreateImplCopyWithImpl<_$PrinterCreateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrinterCreateImplToJson(this);
+  }
+}
+
+abstract class _PrinterCreate implements PrinterCreate {
+  const factory _PrinterCreate({
+    required final String name,
+    required final String moonrakerUrl,
+    final String apiKey,
+    final String? activeSpoolId,
+  }) = _$PrinterCreateImpl;
+
+  factory _PrinterCreate.fromJson(Map<String, dynamic> json) =
+      _$PrinterCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get moonrakerUrl;
+  @override
+  String get apiKey;
+  @override
+  String? get activeSpoolId;
+
+  /// Create a copy of PrinterCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrinterCreateImplCopyWith<_$PrinterCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrinterUpdate _$PrinterUpdateFromJson(Map<String, dynamic> json) {
+  return _PrinterUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrinterUpdate {
+  String get name => throw _privateConstructorUsedError;
+  String get moonrakerUrl => throw _privateConstructorUsedError;
+
+  /// Three-state apiKey discriminator (divergence #5):
+  /// - empty + [clearApiKey] = false → omit from request (keep existing)
+  /// - empty + [clearApiKey] = true → emit `apiKey: ""` (clear)
+  /// - non-empty → emit value (set new)
+  /// The repository wraps this in `printerUpdateToJson` below so callers
+  /// never have to interact with `clearApiKey` themselves.
+  String get apiKey => throw _privateConstructorUsedError;
+  String? get activeSpoolId => throw _privateConstructorUsedError;
+  bool get clearApiKey => throw _privateConstructorUsedError;
+
+  /// Explicit unassign flag (divergence #6). When true, the serialization
+  /// helper emits `activeSpoolId: null` + `clearActiveSpool: true`.
+  bool get clearActiveSpool => throw _privateConstructorUsedError;
+  bool? get enabled => throw _privateConstructorUsedError;
+
+  /// Serializes this PrinterUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrinterUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrinterUpdateCopyWith<PrinterUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrinterUpdateCopyWith<$Res> {
+  factory $PrinterUpdateCopyWith(
+    PrinterUpdate value,
+    $Res Function(PrinterUpdate) then,
+  ) = _$PrinterUpdateCopyWithImpl<$Res, PrinterUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    String moonrakerUrl,
+    String apiKey,
+    String? activeSpoolId,
+    bool clearApiKey,
+    bool clearActiveSpool,
+    bool? enabled,
+  });
+}
+
+/// @nodoc
+class _$PrinterUpdateCopyWithImpl<$Res, $Val extends PrinterUpdate>
+    implements $PrinterUpdateCopyWith<$Res> {
+  _$PrinterUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrinterUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? apiKey = null,
+    Object? activeSpoolId = freezed,
+    Object? clearApiKey = null,
+    Object? clearActiveSpool = null,
+    Object? enabled = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moonrakerUrl: null == moonrakerUrl
+                ? _value.moonrakerUrl
+                : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            apiKey: null == apiKey
+                ? _value.apiKey
+                : apiKey // ignore: cast_nullable_to_non_nullable
+                      as String,
+            activeSpoolId: freezed == activeSpoolId
+                ? _value.activeSpoolId
+                : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            clearApiKey: null == clearApiKey
+                ? _value.clearApiKey
+                : clearApiKey // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            clearActiveSpool: null == clearActiveSpool
+                ? _value.clearActiveSpool
+                : clearActiveSpool // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            enabled: freezed == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrinterUpdateImplCopyWith<$Res>
+    implements $PrinterUpdateCopyWith<$Res> {
+  factory _$$PrinterUpdateImplCopyWith(
+    _$PrinterUpdateImpl value,
+    $Res Function(_$PrinterUpdateImpl) then,
+  ) = __$$PrinterUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String moonrakerUrl,
+    String apiKey,
+    String? activeSpoolId,
+    bool clearApiKey,
+    bool clearActiveSpool,
+    bool? enabled,
+  });
+}
+
+/// @nodoc
+class __$$PrinterUpdateImplCopyWithImpl<$Res>
+    extends _$PrinterUpdateCopyWithImpl<$Res, _$PrinterUpdateImpl>
+    implements _$$PrinterUpdateImplCopyWith<$Res> {
+  __$$PrinterUpdateImplCopyWithImpl(
+    _$PrinterUpdateImpl _value,
+    $Res Function(_$PrinterUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrinterUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? apiKey = null,
+    Object? activeSpoolId = freezed,
+    Object? clearApiKey = null,
+    Object? clearActiveSpool = null,
+    Object? enabled = freezed,
+  }) {
+    return _then(
+      _$PrinterUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moonrakerUrl: null == moonrakerUrl
+            ? _value.moonrakerUrl
+            : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        apiKey: null == apiKey
+            ? _value.apiKey
+            : apiKey // ignore: cast_nullable_to_non_nullable
+                  as String,
+        activeSpoolId: freezed == activeSpoolId
+            ? _value.activeSpoolId
+            : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        clearApiKey: null == clearApiKey
+            ? _value.clearApiKey
+            : clearApiKey // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        clearActiveSpool: null == clearActiveSpool
+            ? _value.clearActiveSpool
+            : clearActiveSpool // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        enabled: freezed == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrinterUpdateImpl implements _PrinterUpdate {
+  const _$PrinterUpdateImpl({
+    this.name = '',
+    this.moonrakerUrl = '',
+    this.apiKey = '',
+    this.activeSpoolId,
+    this.clearApiKey = false,
+    this.clearActiveSpool = false,
+    this.enabled,
+  });
+
+  factory _$PrinterUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrinterUpdateImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String name;
+  @override
+  @JsonKey()
+  final String moonrakerUrl;
+
+  /// Three-state apiKey discriminator (divergence #5):
+  /// - empty + [clearApiKey] = false → omit from request (keep existing)
+  /// - empty + [clearApiKey] = true → emit `apiKey: ""` (clear)
+  /// - non-empty → emit value (set new)
+  /// The repository wraps this in `printerUpdateToJson` below so callers
+  /// never have to interact with `clearApiKey` themselves.
+  @override
+  @JsonKey()
+  final String apiKey;
+  @override
+  final String? activeSpoolId;
+  @override
+  @JsonKey()
+  final bool clearApiKey;
+
+  /// Explicit unassign flag (divergence #6). When true, the serialization
+  /// helper emits `activeSpoolId: null` + `clearActiveSpool: true`.
+  @override
+  @JsonKey()
+  final bool clearActiveSpool;
+  @override
+  final bool? enabled;
+
+  @override
+  String toString() {
+    return 'PrinterUpdate(name: $name, moonrakerUrl: $moonrakerUrl, apiKey: $apiKey, activeSpoolId: $activeSpoolId, clearApiKey: $clearApiKey, clearActiveSpool: $clearActiveSpool, enabled: $enabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrinterUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.moonrakerUrl, moonrakerUrl) ||
+                other.moonrakerUrl == moonrakerUrl) &&
+            (identical(other.apiKey, apiKey) || other.apiKey == apiKey) &&
+            (identical(other.activeSpoolId, activeSpoolId) ||
+                other.activeSpoolId == activeSpoolId) &&
+            (identical(other.clearApiKey, clearApiKey) ||
+                other.clearApiKey == clearApiKey) &&
+            (identical(other.clearActiveSpool, clearActiveSpool) ||
+                other.clearActiveSpool == clearActiveSpool) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    moonrakerUrl,
+    apiKey,
+    activeSpoolId,
+    clearApiKey,
+    clearActiveSpool,
+    enabled,
+  );
+
+  /// Create a copy of PrinterUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrinterUpdateImplCopyWith<_$PrinterUpdateImpl> get copyWith =>
+      __$$PrinterUpdateImplCopyWithImpl<_$PrinterUpdateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrinterUpdateImplToJson(this);
+  }
+}
+
+abstract class _PrinterUpdate implements PrinterUpdate {
+  const factory _PrinterUpdate({
+    final String name,
+    final String moonrakerUrl,
+    final String apiKey,
+    final String? activeSpoolId,
+    final bool clearApiKey,
+    final bool clearActiveSpool,
+    final bool? enabled,
+  }) = _$PrinterUpdateImpl;
+
+  factory _PrinterUpdate.fromJson(Map<String, dynamic> json) =
+      _$PrinterUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get moonrakerUrl;
+
+  /// Three-state apiKey discriminator (divergence #5):
+  /// - empty + [clearApiKey] = false → omit from request (keep existing)
+  /// - empty + [clearApiKey] = true → emit `apiKey: ""` (clear)
+  /// - non-empty → emit value (set new)
+  /// The repository wraps this in `printerUpdateToJson` below so callers
+  /// never have to interact with `clearApiKey` themselves.
+  @override
+  String get apiKey;
+  @override
+  String? get activeSpoolId;
+  @override
+  bool get clearApiKey;
+
+  /// Explicit unassign flag (divergence #6). When true, the serialization
+  /// helper emits `activeSpoolId: null` + `clearActiveSpool: true`.
+  @override
+  bool get clearActiveSpool;
+  @override
+  bool? get enabled;
+
+  /// Create a copy of PrinterUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrinterUpdateImplCopyWith<_$PrinterUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrinterOut _$PrinterOutFromJson(Map<String, dynamic> json) {
+  return _PrinterOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrinterOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get moonrakerUrl => throw _privateConstructorUsedError;
+
+  /// True iff an API key is stored. The key itself is NEVER returned by
+  /// the server (divergence #5 — Sensitive flag). Editing the printer uses
+  /// the three-state picker driven by [PrinterUpdate.clearApiKey].
+  bool get hasApiKey => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+
+  /// One of: disconnected, connecting, ready, printing, paused, error.
+  /// `status` and `lastError` are overlaid from the live PrinterManager on
+  /// every GET (divergence #8) so they may briefly read `disconnected`
+  /// after a host restart until the WebSocket reconnects.
+  String get status => throw _privateConstructorUsedError;
+  String get lastError => throw _privateConstructorUsedError;
+  String? get activeSpoolId => throw _privateConstructorUsedError;
+  String get activeSpoolName => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PrinterOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrinterOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrinterOutCopyWith<PrinterOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrinterOutCopyWith<$Res> {
+  factory $PrinterOutCopyWith(
+    PrinterOut value,
+    $Res Function(PrinterOut) then,
+  ) = _$PrinterOutCopyWithImpl<$Res, PrinterOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String moonrakerUrl,
+    bool hasApiKey,
+    bool enabled,
+    String status,
+    String lastError,
+    String? activeSpoolId,
+    String activeSpoolName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$PrinterOutCopyWithImpl<$Res, $Val extends PrinterOut>
+    implements $PrinterOutCopyWith<$Res> {
+  _$PrinterOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrinterOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? hasApiKey = null,
+    Object? enabled = null,
+    Object? status = null,
+    Object? lastError = null,
+    Object? activeSpoolId = freezed,
+    Object? activeSpoolName = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moonrakerUrl: null == moonrakerUrl
+                ? _value.moonrakerUrl
+                : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                      as String,
+            hasApiKey: null == hasApiKey
+                ? _value.hasApiKey
+                : hasApiKey // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lastError: null == lastError
+                ? _value.lastError
+                : lastError // ignore: cast_nullable_to_non_nullable
+                      as String,
+            activeSpoolId: freezed == activeSpoolId
+                ? _value.activeSpoolId
+                : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            activeSpoolName: null == activeSpoolName
+                ? _value.activeSpoolName
+                : activeSpoolName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrinterOutImplCopyWith<$Res>
+    implements $PrinterOutCopyWith<$Res> {
+  factory _$$PrinterOutImplCopyWith(
+    _$PrinterOutImpl value,
+    $Res Function(_$PrinterOutImpl) then,
+  ) = __$$PrinterOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String moonrakerUrl,
+    bool hasApiKey,
+    bool enabled,
+    String status,
+    String lastError,
+    String? activeSpoolId,
+    String activeSpoolName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$PrinterOutImplCopyWithImpl<$Res>
+    extends _$PrinterOutCopyWithImpl<$Res, _$PrinterOutImpl>
+    implements _$$PrinterOutImplCopyWith<$Res> {
+  __$$PrinterOutImplCopyWithImpl(
+    _$PrinterOutImpl _value,
+    $Res Function(_$PrinterOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrinterOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? moonrakerUrl = null,
+    Object? hasApiKey = null,
+    Object? enabled = null,
+    Object? status = null,
+    Object? lastError = null,
+    Object? activeSpoolId = freezed,
+    Object? activeSpoolName = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$PrinterOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moonrakerUrl: null == moonrakerUrl
+            ? _value.moonrakerUrl
+            : moonrakerUrl // ignore: cast_nullable_to_non_nullable
+                  as String,
+        hasApiKey: null == hasApiKey
+            ? _value.hasApiKey
+            : hasApiKey // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastError: null == lastError
+            ? _value.lastError
+            : lastError // ignore: cast_nullable_to_non_nullable
+                  as String,
+        activeSpoolId: freezed == activeSpoolId
+            ? _value.activeSpoolId
+            : activeSpoolId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        activeSpoolName: null == activeSpoolName
+            ? _value.activeSpoolName
+            : activeSpoolName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrinterOutImpl implements _PrinterOut {
+  const _$PrinterOutImpl({
+    required this.id,
+    this.name = '',
+    this.moonrakerUrl = '',
+    this.hasApiKey = false,
+    this.enabled = true,
+    this.status = 'disconnected',
+    this.lastError = '',
+    this.activeSpoolId,
+    this.activeSpoolName = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$PrinterOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrinterOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final String name;
+  @override
+  @JsonKey()
+  final String moonrakerUrl;
+
+  /// True iff an API key is stored. The key itself is NEVER returned by
+  /// the server (divergence #5 — Sensitive flag). Editing the printer uses
+  /// the three-state picker driven by [PrinterUpdate.clearApiKey].
+  @override
+  @JsonKey()
+  final bool hasApiKey;
+  @override
+  @JsonKey()
+  final bool enabled;
+
+  /// One of: disconnected, connecting, ready, printing, paused, error.
+  /// `status` and `lastError` are overlaid from the live PrinterManager on
+  /// every GET (divergence #8) so they may briefly read `disconnected`
+  /// after a host restart until the WebSocket reconnects.
+  @override
+  @JsonKey()
+  final String status;
+  @override
+  @JsonKey()
+  final String lastError;
+  @override
+  final String? activeSpoolId;
+  @override
+  @JsonKey()
+  final String activeSpoolName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'PrinterOut(id: $id, name: $name, moonrakerUrl: $moonrakerUrl, hasApiKey: $hasApiKey, enabled: $enabled, status: $status, lastError: $lastError, activeSpoolId: $activeSpoolId, activeSpoolName: $activeSpoolName, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrinterOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.moonrakerUrl, moonrakerUrl) ||
+                other.moonrakerUrl == moonrakerUrl) &&
+            (identical(other.hasApiKey, hasApiKey) ||
+                other.hasApiKey == hasApiKey) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.lastError, lastError) ||
+                other.lastError == lastError) &&
+            (identical(other.activeSpoolId, activeSpoolId) ||
+                other.activeSpoolId == activeSpoolId) &&
+            (identical(other.activeSpoolName, activeSpoolName) ||
+                other.activeSpoolName == activeSpoolName) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    moonrakerUrl,
+    hasApiKey,
+    enabled,
+    status,
+    lastError,
+    activeSpoolId,
+    activeSpoolName,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of PrinterOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrinterOutImplCopyWith<_$PrinterOutImpl> get copyWith =>
+      __$$PrinterOutImplCopyWithImpl<_$PrinterOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrinterOutImplToJson(this);
+  }
+}
+
+abstract class _PrinterOut implements PrinterOut {
+  const factory _PrinterOut({
+    required final String id,
+    final String name,
+    final String moonrakerUrl,
+    final bool hasApiKey,
+    final bool enabled,
+    final String status,
+    final String lastError,
+    final String? activeSpoolId,
+    final String activeSpoolName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$PrinterOutImpl;
+
+  factory _PrinterOut.fromJson(Map<String, dynamic> json) =
+      _$PrinterOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get moonrakerUrl;
+
+  /// True iff an API key is stored. The key itself is NEVER returned by
+  /// the server (divergence #5 — Sensitive flag). Editing the printer uses
+  /// the three-state picker driven by [PrinterUpdate.clearApiKey].
+  @override
+  bool get hasApiKey;
+  @override
+  bool get enabled;
+
+  /// One of: disconnected, connecting, ready, printing, paused, error.
+  /// `status` and `lastError` are overlaid from the live PrinterManager on
+  /// every GET (divergence #8) so they may briefly read `disconnected`
+  /// after a host restart until the WebSocket reconnects.
+  @override
+  String get status;
+  @override
+  String get lastError;
+  @override
+  String? get activeSpoolId;
+  @override
+  String get activeSpoolName;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of PrinterOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrinterOutImplCopyWith<_$PrinterOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PrinterTestResult _$PrinterTestResultFromJson(Map<String, dynamic> json) {
+  return _PrinterTestResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrinterTestResult {
+  bool get success => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+  String get version => throw _privateConstructorUsedError;
+
+  /// Serializes this PrinterTestResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrinterTestResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrinterTestResultCopyWith<PrinterTestResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrinterTestResultCopyWith<$Res> {
+  factory $PrinterTestResultCopyWith(
+    PrinterTestResult value,
+    $Res Function(PrinterTestResult) then,
+  ) = _$PrinterTestResultCopyWithImpl<$Res, PrinterTestResult>;
+  @useResult
+  $Res call({bool success, String message, String version});
+}
+
+/// @nodoc
+class _$PrinterTestResultCopyWithImpl<$Res, $Val extends PrinterTestResult>
+    implements $PrinterTestResultCopyWith<$Res> {
+  _$PrinterTestResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrinterTestResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? success = null,
+    Object? message = null,
+    Object? version = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            success: null == success
+                ? _value.success
+                : success // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
+            version: null == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrinterTestResultImplCopyWith<$Res>
+    implements $PrinterTestResultCopyWith<$Res> {
+  factory _$$PrinterTestResultImplCopyWith(
+    _$PrinterTestResultImpl value,
+    $Res Function(_$PrinterTestResultImpl) then,
+  ) = __$$PrinterTestResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({bool success, String message, String version});
+}
+
+/// @nodoc
+class __$$PrinterTestResultImplCopyWithImpl<$Res>
+    extends _$PrinterTestResultCopyWithImpl<$Res, _$PrinterTestResultImpl>
+    implements _$$PrinterTestResultImplCopyWith<$Res> {
+  __$$PrinterTestResultImplCopyWithImpl(
+    _$PrinterTestResultImpl _value,
+    $Res Function(_$PrinterTestResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrinterTestResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? success = null,
+    Object? message = null,
+    Object? version = null,
+  }) {
+    return _then(
+      _$PrinterTestResultImpl(
+        success: null == success
+            ? _value.success
+            : success // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        version: null == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrinterTestResultImpl implements _PrinterTestResult {
+  const _$PrinterTestResultImpl({
+    this.success = false,
+    this.message = '',
+    this.version = '',
+  });
+
+  factory _$PrinterTestResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrinterTestResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final bool success;
+  @override
+  @JsonKey()
+  final String message;
+  @override
+  @JsonKey()
+  final String version;
+
+  @override
+  String toString() {
+    return 'PrinterTestResult(success: $success, message: $message, version: $version)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrinterTestResultImpl &&
+            (identical(other.success, success) || other.success == success) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.version, version) || other.version == version));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, success, message, version);
+
+  /// Create a copy of PrinterTestResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrinterTestResultImplCopyWith<_$PrinterTestResultImpl> get copyWith =>
+      __$$PrinterTestResultImplCopyWithImpl<_$PrinterTestResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrinterTestResultImplToJson(this);
+  }
+}
+
+abstract class _PrinterTestResult implements PrinterTestResult {
+  const factory _PrinterTestResult({
+    final bool success,
+    final String message,
+    final String version,
+  }) = _$PrinterTestResultImpl;
+
+  factory _PrinterTestResult.fromJson(Map<String, dynamic> json) =
+      _$PrinterTestResultImpl.fromJson;
+
+  @override
+  bool get success;
+  @override
+  String get message;
+  @override
+  String get version;
+
+  /// Create a copy of PrinterTestResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrinterTestResultImplCopyWith<_$PrinterTestResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
