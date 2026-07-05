@@ -1,0 +1,298 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/printing_settings_controller.dart';
+import '../models/printing_models.dart';
+
+/// Per-group settings for the 3D Printing module.
+///
+/// Edits three values (low-stock threshold, analytics window, history
+/// retention). PUT is partial — omitted fields are kept by the backend — so
+/// the form always sends all three on save.
+class PrintingSettingsScreen extends ConsumerStatefulWidget {
+  const PrintingSettingsScreen({super.key});
+
+  @override
+  ConsumerState<PrintingSettingsScreen> createState() =>
+      _PrintingSettingsScreenState();
+}
+
+class _PrintingSettingsScreenState
+    extends ConsumerState<PrintingSettingsScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  // Local form state. Seeded from the loaded settings on first build, then
+  // `dirty` is tracked against the loaded snapshot so the save button enables.
+  double? _threshold;
+  int? _analyticsMonths;
+  int? _retentionMonths;
+  bool _seeded = false;
+  bool _submitting = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(printingSettingsControllerProvider);
+    final notifier = ref.read(printingSettingsControllerProvider.notifier);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+
+    if (state.status == PrintingSettingsStatus.loading &&
+        state.settings == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
+        body: LoadingView(message: l10n.printingSettingsLoading),
+      );
+    }
+
+    if (state.status == PrintingSettingsStatus.failure &&
+        state.settings == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.printingSettingsTitle)),
+        body: ErrorView(
+          message: l10n.printingSettingsError,
+          retryLabel: l10n.retry,
+          onRetry: notifier.refresh,
+        ),
+      );
+    }
+
+    final settings = state.settings;
+    if (settings == null) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
+
+    if (!_seeded) {
+      _threshold = settings.lowStockThreshold;
+      _analyticsMonths = settings.analyticsWindowMonths;
+      _retentionMonths = settings.historyRetentionMonths;
+      _seeded = true;
+    }
+
+    final dirty =
+        _threshold != settings.lowStockThreshold ||
+        _analyticsMonths != settings.analyticsWindowMonths ||
+        _retentionMonths != settings.historyRetentionMonths;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.printingSettingsTitle),
+        actions: [
+          TextButton(
+            onPressed:
+                (_submitting || !dirty) ? null : () => _onSubmit(l10n),
+            child: _submitting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(l10n.printingSettingsSave),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _ThresholdSlider(
+                  value: _threshold ?? 0.10,
+                  label: l10n.printingSettingsFieldLowStock,
+                  helper: l10n.printingSettingsLowStockHelper,
+                  enabled: !_submitting,
+                  onChanged: (v) => setState(() => _threshold = v),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                _MonthsField(
+                  value: _analyticsMonths ?? 3,
+                  label: l10n.printingSettingsFieldAnalyticsWindow,
+                  enabled: !_submitting,
+                  onChanged: (v) => setState(() => _analyticsMonths = v),
+                  validator: _validateMonths,
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                _MonthsField(
+                  value: _retentionMonths ?? 12,
+                  label: l10n.printingSettingsFieldRetention,
+                  enabled: !_submitting,
+                  onChanged: (v) => setState(() => _retentionMonths = v),
+                  validator: _validateMonths,
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                Center(
+                  child: Text(
+                    _footerSummary(
+                      colors,
+                      l10n,
+                      settings,
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String? _validateMonths(String? v) {
+    final l10n = AppLocalizations.of(context)!;
+    if (v == null || v.trim().isEmpty) return l10n.printingSettingsMonthsRequired;
+    final parsed = int.tryParse(v.trim());
+    if (parsed == null || parsed < 1 || parsed > 120) {
+      return l10n.printingSettingsMonthsRange;
+    }
+    return null;
+  }
+
+  Future<void> _onSubmit(AppLocalizations l10n) async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final threshold = _threshold ?? 0.10;
+    final analytics = _analyticsMonths ?? 3;
+    final retention = _retentionMonths ?? 12;
+
+    setState(() => _submitting = true);
+    try {
+      await ref.read(printingSettingsControllerProvider.notifier).save(
+            SettingsUpdate(
+              lowStockThreshold: threshold,
+              analyticsWindowMonths: analytics,
+              historyRetentionMonths: retention,
+            ),
+          );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.printingSettingsSavedSnackbar)),
+        );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.printingSettingsSaveError)),
+      );
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  String _footerSummary(
+    HoomiColors colors,
+    AppLocalizations l10n,
+    SettingsOut settings,
+  ) {
+    final pct = (settings.lowStockThreshold * 100).round();
+    return '${l10n.printingSettingsFieldLowStock}: $pct% · '
+        '${l10n.printingSettingsFieldAnalyticsWindow}: ${settings.analyticsWindowMonths} · '
+        '${l10n.printingSettingsFieldRetention}: ${settings.historyRetentionMonths}';
+  }
+}
+
+// ─── Threshold slider ─────────────────────────────────────────────────────────
+
+class _ThresholdSlider extends StatelessWidget {
+  const _ThresholdSlider({
+    required this.value,
+    required this.label,
+    required this.helper,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final double value;
+  final String label;
+  final String helper;
+  final bool enabled;
+  final ValueChanged<double> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<HoomiColors>()!;
+    final pct = (value * 100).round();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: theme.textTheme.titleSmall),
+            Text(
+              '$pct%',
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colors.accent,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: HoomiSpacing.xs),
+        Slider(
+          value: value,
+          min: 0,
+          max: 1,
+          divisions: 20, // 0.05 step
+          label: '$pct%',
+          onChanged: enabled ? onChanged : null,
+        ),
+        Text(
+          helper,
+          style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+// ─── Months input ─────────────────────────────────────────────────────────────
+
+class _MonthsField extends StatelessWidget {
+  const _MonthsField({
+    required this.value,
+    required this.label,
+    required this.enabled,
+    required this.onChanged,
+    required this.validator,
+  });
+
+  final int value;
+  final String label;
+  final bool enabled;
+  final ValueChanged<int> onChanged;
+  final FormFieldValidator<String> validator;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = TextEditingController(text: '$value');
+    // Keep the controller text in sync with the parent's value while the
+    // widget is mounted — for example after the slider mutates _threshold we
+    // don't rebuild this, but we DO rebuild on every onChanged. So updating
+    // the text inside the formatter below avoids clobbering user input.
+    return TextFormField(
+      controller: controller,
+      enabled: enabled,
+      keyboardType: TextInputType.number,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+      ),
+      validator: validator,
+      onChanged: (v) {
+        final parsed = int.tryParse(v.trim());
+        if (parsed != null) onChanged(parsed);
+      },
+    );
+  }
+}

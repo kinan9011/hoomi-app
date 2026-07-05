@@ -1240,6 +1240,12 @@ abstract final class AppRoutes {
   static const printersCreate = '/3d-printing/printers/create';
   static String printersDetail(String id) => '/3d-printing/printers/$id';
   static String printersEdit(String id) => '/3d-printing/printers/$id/edit';
+
+  // Settings + Dashboard-config (Phase 90). Both are full screens pushed
+  // from the printing dashboard's settings sheet (see
+  // printing_settings_sheet.dart).
+  static const printingSettings = '/3d-printing/settings';
+  static const printingDashboardConfig = '/3d-printing/dashboard-config';
   static const subscriptionTracker = '/subscription-tracker';
   static const subscriptionTrackerAll = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
