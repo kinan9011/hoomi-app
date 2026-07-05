@@ -5265,6 +5265,102 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingPrinterNoSpoolsAvailable => 'لا توجد بكرات متاحة';
 
   @override
+  String get printingSettingsTooltip => 'الإعدادات';
+
+  @override
+  String get printingSettingsSheetTitle => 'إعدادات الطباعة';
+
+  @override
+  String get printingSettingsSheetSettingsEntry => 'إعدادات الوحدة';
+
+  @override
+  String get printingSettingsSheetDashboardEntry => 'عناصر لوحة المعلومات';
+
+  @override
+  String get printingSettingsTitle => 'إعدادات الطباعة';
+
+  @override
+  String get printingSettingsLoading => 'جارٍ تحميل الإعدادات…';
+
+  @override
+  String get printingSettingsError => 'تعذّر تحميل الإعدادات. حاول مجدداً.';
+
+  @override
+  String get printingSettingsFieldLowStock => 'حد المخزون المنخفض';
+
+  @override
+  String get printingSettingsLowStockHelper =>
+      'يتم وضع علامة «منخفض» على البكرات التي تنخفض عن هذه النسبة (يولّد تنبيه printing.spool.low).';
+
+  @override
+  String get printingSettingsFieldAnalyticsWindow =>
+      'نافذة التحليلات (بالأشهر)';
+
+  @override
+  String get printingSettingsFieldRetention => 'مدة الاحتفاظ بالسجل (بالأشهر)';
+
+  @override
+  String get printingSettingsMonthsRequired => 'أدخل عدد الأشهر';
+
+  @override
+  String get printingSettingsMonthsRange => 'أدخل قيمة بين 1 و 120';
+
+  @override
+  String get printingSettingsSave => 'حفظ';
+
+  @override
+  String get printingSettingsSavedSnackbar => 'تم حفظ الإعدادات';
+
+  @override
+  String get printingSettingsSaveError => 'تعذّر حفظ الإعدادات. حاول مجدداً.';
+
+  @override
+  String get printingDashboardConfigTitle => 'عناصر لوحة المعلومات';
+
+  @override
+  String get printingDashboardConfigLoading => 'جارٍ تحميل التخطيط…';
+
+  @override
+  String get printingDashboardConfigError =>
+      'تعذّر تحميل التخطيط. حاول مجدداً.';
+
+  @override
+  String get printingDashboardConfigSaveError =>
+      'تعذّر حفظ التخطيط. حاول مجدداً.';
+
+  @override
+  String get printingWidgetStatCardsTitle => 'إحصائيات ملخّصة';
+
+  @override
+  String get printingWidgetConsumptionTitle => 'الاستهلاك الشهري';
+
+  @override
+  String get printingWidgetSpendTitle => 'الإنفاق الفصلي';
+
+  @override
+  String get printingWidgetUsageByTypeTitle => 'البكرات حسب المادة';
+
+  @override
+  String get printingWidgetCostByMaterialTitle => 'تكلفة الغرام حسب المادة';
+
+  @override
+  String get printingWidgetTimeByMaterialTitle => 'وقت الطباعة حسب المادة';
+
+  @override
+  String get printingWidgetTimeByPrinterTitle => 'وقت الطباعة حسب الطابعة';
+
+  @override
+  String get printingWidgetTimeByPrinterNoPrinters =>
+      'لا توجد طابعات مسجلة بعد';
+
+  @override
+  String get printingWidgetTimeByPrinterNoCompleted =>
+      'لا توجد مطبوعات مكتملة بعد';
+
+  @override
+  String get printingAnalyticsMaterialsLabel => 'مواد';
+
+  @override
   String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override

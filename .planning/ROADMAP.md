@@ -1394,9 +1394,12 @@ Plans:
   7. `printing_dashboard_screen` gates widget rendering on the loaded config (hidden widgets render nothing)
   8. Analytics time widget renders `hasPrinters` boolean state
 
-**Plans:** TBD by plan-phase
+**Plans:**
+- 90-01: Data layer (settings + dashboard-config repository methods, WidgetConfig field rename to match backend `{visible, order}`)
+- 90-02: Controllers + screens + settings entry sheet
+- 90-03: Dashboard wiring (7-widget gated render) + hasPrinters rendering + ARB (en+ar) + routes
 
-Plans: TBD
+Plans: 90-01, 90-02, 90-03
 
 **UI hint:** yes
 

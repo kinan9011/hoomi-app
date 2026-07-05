@@ -9916,6 +9916,186 @@ abstract class AppLocalizations {
   /// **'No spools available'**
   String get printingPrinterNoSpoolsAvailable;
 
+  /// Tooltip for the Settings entry icon in the Printing dashboard AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get printingSettingsTooltip;
+
+  /// Title of the settings entry sheet on the Printing dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Printing settings'**
+  String get printingSettingsSheetTitle;
+
+  /// Label for the per-group Printing settings entry on the entry sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Module settings'**
+  String get printingSettingsSheetSettingsEntry;
+
+  /// Label for the per-user dashboard-config entry on the entry sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard widgets'**
+  String get printingSettingsSheetDashboardEntry;
+
+  /// Title of the Printing settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Printing settings'**
+  String get printingSettingsTitle;
+
+  /// Loading-state message for the Printing settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading settings…'**
+  String get printingSettingsLoading;
+
+  /// Error-state message for the Printing settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load settings. Try again.'**
+  String get printingSettingsError;
+
+  /// Label for the low-stock threshold slider on the Printing settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Low-stock threshold'**
+  String get printingSettingsFieldLowStock;
+
+  /// Helper text below the low-stock threshold slider
+  ///
+  /// In en, this message translates to:
+  /// **'Spools below this remaining percentage are flagged low (drives the printing.spool.low notification).'**
+  String get printingSettingsLowStockHelper;
+
+  /// Label for the analytics window months field
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics window (months)'**
+  String get printingSettingsFieldAnalyticsWindow;
+
+  /// Label for the spool weight history retention months field
+  ///
+  /// In en, this message translates to:
+  /// **'History retention (months)'**
+  String get printingSettingsFieldRetention;
+
+  /// Validator when a months field is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of months'**
+  String get printingSettingsMonthsRequired;
+
+  /// Validator when a months field is outside the 1-120 bounds
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value between 1 and 120'**
+  String get printingSettingsMonthsRange;
+
+  /// Save button label on the Printing settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get printingSettingsSave;
+
+  /// Success snackbar after saving Printing settings
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get printingSettingsSavedSnackbar;
+
+  /// Error snackbar when Printing settings save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save settings. Try again.'**
+  String get printingSettingsSaveError;
+
+  /// Title of the per-user dashboard-config screen
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard widgets'**
+  String get printingDashboardConfigTitle;
+
+  /// Loading-state message for the dashboard-config screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading layout…'**
+  String get printingDashboardConfigLoading;
+
+  /// Error-state message for the dashboard-config screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load layout. Try again.'**
+  String get printingDashboardConfigError;
+
+  /// Error snackbar when auto-save of a dashboard layout change fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save layout. Try again.'**
+  String get printingDashboardConfigSaveError;
+
+  /// Title for the stat-cards dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Summary stats'**
+  String get printingWidgetStatCardsTitle;
+
+  /// Title for the consumption dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly consumption'**
+  String get printingWidgetConsumptionTitle;
+
+  /// Title for the spend dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly spend'**
+  String get printingWidgetSpendTitle;
+
+  /// Title for the material-breakdown dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Spools by material'**
+  String get printingWidgetUsageByTypeTitle;
+
+  /// Title for the cost-by-material dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per gram by material'**
+  String get printingWidgetCostByMaterialTitle;
+
+  /// Title for the time-by-material dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Print time by material'**
+  String get printingWidgetTimeByMaterialTitle;
+
+  /// Title for the time-by-printer dashboard widget
+  ///
+  /// In en, this message translates to:
+  /// **'Print time by printer'**
+  String get printingWidgetTimeByPrinterTitle;
+
+  /// Empty state for the time-by-printer widget when no printers exist (divergence #24)
+  ///
+  /// In en, this message translates to:
+  /// **'No printers registered yet'**
+  String get printingWidgetTimeByPrinterNoPrinters;
+
+  /// Empty state for the time-by-printer widget when printers exist but have no completed jobs (divergence #24)
+  ///
+  /// In en, this message translates to:
+  /// **'No completed prints yet'**
+  String get printingWidgetTimeByPrinterNoCompleted;
+
+  /// Generic label used as the unit for materials in analytics chart semantics
+  ///
+  /// In en, this message translates to:
+  /// **'materials'**
+  String get printingAnalyticsMaterialsLabel;
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:

@@ -13,20 +13,25 @@ import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../data/printing_analytics_controller.dart';
+import '../data/printing_dashboard_config_controller.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_consumption_chart.dart';
+import 'widgets/printing_cost_by_material_chart.dart';
 import 'widgets/printing_low_stock_row.dart';
 import 'widgets/printing_material_donut.dart';
+import 'widgets/printing_settings_sheet.dart';
 import 'widgets/printing_spend_chart.dart';
 import 'widgets/printing_spool_card.dart';
 import 'widgets/printing_stats_grid.dart';
+import 'widgets/printing_time_by_material_chart.dart';
+import 'widgets/printing_time_by_printer_chart.dart';
 
 /// Main 3D Printing module dashboard.
 ///
-/// Assembles all Wave 1 widgets: stats grid, 3 charts, spool cards, and low
-/// stock rows. Guards loading, failure, and empty states before rendering the
-/// main scaffold.
+/// Assembles all 7 dashboard widgets (per the per-user config) plus spool
+/// cards and low-stock alerts. Widgets are gated by `visible` from the
+/// dashboard config; their order is taken from the config's `order` field.
 class PrintingDashboardScreen extends ConsumerWidget {
   const PrintingDashboardScreen({super.key});
 
@@ -36,6 +41,8 @@ class PrintingDashboardScreen extends ConsumerWidget {
     final spoolsState = ref.watch(printingSpoolsControllerProvider);
     final controller = ref.read(printingSpoolsControllerProvider.notifier);
     final analyticsState = ref.watch(printingAnalyticsControllerProvider);
+    final configState =
+        ref.watch(printingDashboardConfigControllerProvider);
     final density = ref.watch(appearanceNotifierProvider).density;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
@@ -92,25 +99,12 @@ class PrintingDashboardScreen extends ConsumerWidget {
         )
         .toList();
 
-    // Extract chart data from analytics state
-    final consumptionData = analyticsState.consumption?.months ?? [];
-    final materialData = analyticsState.breakdown?.byMaterial ?? [];
-    final spendData = analyticsState.breakdown?.spendByQuarter ?? [];
-
-    // Derive AsyncValue<AnalyticsSummary> for PrintingStatsGrid
-    final AsyncValue<AnalyticsSummary> analyticsStatsAsync = switch (
-      analyticsState.status
-    ) {
-      PrintingAnalyticsStatus.initial ||
-      PrintingAnalyticsStatus.loading => const AsyncValue.loading(),
-      PrintingAnalyticsStatus.failure => AsyncValue.error(
-        analyticsState.error ?? 'Unknown error',
-        StackTrace.empty,
-      ),
-      PrintingAnalyticsStatus.loaded => analyticsState.summary != null
-          ? AsyncValue.data(analyticsState.summary!)
-          : const AsyncValue.loading(),
-    };
+    final gatedWidgets = _buildConfigGatedWidgets(
+      l10n: l10n,
+      configState: configState,
+      analyticsState: analyticsState,
+      density: density,
+    );
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
@@ -158,6 +152,11 @@ class PrintingDashboardScreen extends ConsumerWidget {
                         onPressed: () => context.push(AppRoutes.printers),
                       ),
                       IconButton(
+                        icon: const Icon(Icons.tune),
+                        tooltip: l10n.printingSettingsTooltip,
+                        onPressed: () => showPrintingSettingsSheet(context),
+                      ),
+                      IconButton(
                         icon: const Icon(Icons.add_outlined),
                         tooltip: l10n.printingAddSpoolTooltip,
                         onPressed: () =>
@@ -174,25 +173,7 @@ class PrintingDashboardScreen extends ConsumerWidget {
                     ),
                     sliver: SliverList(
                       delegate: SliverChildListDelegate([
-                        // KPI stats grid
-                        PrintingStatsGrid(statsAsync: analyticsStatsAsync),
-                        SizedBox(height: density.gap),
-
-                        // Consumption chart
-                        SectionHeader(label: l10n.printingConsumptionSection),
-                        PrintingConsumptionChart(data: consumptionData),
-                        SizedBox(height: density.gap),
-
-                        // Spend chart — real quarterly spend data from analytics
-                        SectionHeader(label: l10n.printingSpendSection),
-                        PrintingSpendChart(data: spendData),
-                        SizedBox(height: density.gap),
-
-                        // Material donut
-                        SectionHeader(label: l10n.printingByMaterialSection),
-                        PrintingMaterialDonut(data: materialData),
-                        SizedBox(height: density.gap),
-
+                        ...gatedWidgets,
                         // Active spools section header
                         SectionHeader(
                           label: l10n.printingActiveSpoolsSection,
@@ -235,5 +216,109 @@ class PrintingDashboardScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Renders the 7 dashboard widgets in the user's chosen order, skipping
+  /// anything with `visible: false`. Falls back to the default all-visible
+  /// layout when no config has loaded yet.
+  List<Widget> _buildConfigGatedWidgets({
+    required AppLocalizations l10n,
+    required PrintingDashboardConfigState configState,
+    required PrintingAnalyticsState analyticsState,
+    required HoomiDensity density,
+  }) {
+    final defaults = <WidgetConfig>[
+      const WidgetConfig(id: 'stat_cards', visible: true, order: 0),
+      const WidgetConfig(id: 'consumption_chart', visible: true, order: 1),
+      const WidgetConfig(id: 'spend_chart', visible: true, order: 2),
+      const WidgetConfig(id: 'usage_by_type', visible: true, order: 3),
+      const WidgetConfig(id: 'cost_by_material', visible: true, order: 4),
+      const WidgetConfig(id: 'time_by_material', visible: true, order: 5),
+      const WidgetConfig(id: 'time_by_printer', visible: true, order: 6),
+    ];
+    final ordered = configState.widgets.isEmpty
+        ? defaults
+        : ([...configState.widgets]
+          ..sort((a, b) => a.order.compareTo(b.order)));
+
+    final out = <Widget>[];
+    for (final w in ordered) {
+      if (!w.visible) continue;
+      final label = _sectionLabelFor(l10n, w.id);
+      if (label == null) continue;
+      final widget = _widgetFor(w.id, analyticsState);
+      if (widget == null) continue;
+      out.add(SectionHeader(label: label));
+      out.add(widget);
+      out.add(SizedBox(height: density.gap));
+    }
+    return out;
+  }
+
+  String? _sectionLabelFor(AppLocalizations l10n, String id) {
+    switch (id) {
+      case 'stat_cards':
+        return l10n.printingWidgetStatCardsTitle;
+      case 'consumption_chart':
+        return l10n.printingConsumptionSection;
+      case 'spend_chart':
+        return l10n.printingSpendSection;
+      case 'usage_by_type':
+        return l10n.printingByMaterialSection;
+      case 'cost_by_material':
+        return l10n.printingWidgetCostByMaterialTitle;
+      case 'time_by_material':
+        return l10n.printingWidgetTimeByMaterialTitle;
+      case 'time_by_printer':
+        return l10n.printingWidgetTimeByPrinterTitle;
+      default:
+        return null;
+    }
+  }
+
+  Widget? _widgetFor(String id, PrintingAnalyticsState s) {
+    switch (id) {
+      case 'stat_cards':
+        final AsyncValue<AnalyticsSummary> async = switch (s.status) {
+          PrintingAnalyticsStatus.initial ||
+          PrintingAnalyticsStatus.loading =>
+            const AsyncValue<AnalyticsSummary>.loading(),
+          PrintingAnalyticsStatus.failure => AsyncValue<AnalyticsSummary>.error(
+              s.error ?? 'Unknown error',
+              StackTrace.empty,
+            ),
+          PrintingAnalyticsStatus.loaded => s.summary != null
+              ? AsyncValue<AnalyticsSummary>.data(s.summary!)
+              : const AsyncValue<AnalyticsSummary>.loading(),
+        };
+        return PrintingStatsGrid(statsAsync: async);
+      case 'consumption_chart':
+        return PrintingConsumptionChart(
+          data: s.consumption?.months ?? const <ConsumptionMonth>[],
+        );
+      case 'spend_chart':
+        return PrintingSpendChart(
+          data: s.breakdown?.spendByQuarter ?? const <QuarterlySpend>[],
+        );
+      case 'usage_by_type':
+        return PrintingMaterialDonut(
+          data: s.breakdown?.byMaterial ?? const <MaterialBreakdown>[],
+        );
+      case 'cost_by_material':
+        return PrintingCostByMaterialChart(
+          data: s.cost?.byMaterial ?? const <CostBreakdownItem>[],
+        );
+      case 'time_by_material':
+        return PrintingTimeByMaterialChart(
+          data: s.time?.byMaterial ?? const <TimeBreakdownItem>[],
+        );
+      case 'time_by_printer':
+        return PrintingTimeByPrinterChart(
+          data: s.time ??
+              const TimeBreakdownResponse(byMaterial: [], byPrinter: []),
+        );
+      default:
+        return null;
+    }
   }
 }

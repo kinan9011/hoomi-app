@@ -92,10 +92,12 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
+import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_printer_detail_screen.dart';
 import '../../features/printing/ui/printing_printers_list_screen.dart';
+import '../../features/printing/ui/printing_settings_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
@@ -587,6 +589,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         ],
                       ),
                     ],
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    builder: (c, s) => const PrintingSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'dashboard-config',
+                    builder: (c, s) => const PrintingDashboardConfigScreen(),
                   ),
                   GoRoute(
                     path: ':id',

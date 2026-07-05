@@ -5272,6 +5272,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingPrinterNoSpoolsAvailable => 'No spools available';
 
   @override
+  String get printingSettingsTooltip => 'Settings';
+
+  @override
+  String get printingSettingsSheetTitle => 'Printing settings';
+
+  @override
+  String get printingSettingsSheetSettingsEntry => 'Module settings';
+
+  @override
+  String get printingSettingsSheetDashboardEntry => 'Dashboard widgets';
+
+  @override
+  String get printingSettingsTitle => 'Printing settings';
+
+  @override
+  String get printingSettingsLoading => 'Loading settings…';
+
+  @override
+  String get printingSettingsError => 'Could not load settings. Try again.';
+
+  @override
+  String get printingSettingsFieldLowStock => 'Low-stock threshold';
+
+  @override
+  String get printingSettingsLowStockHelper =>
+      'Spools below this remaining percentage are flagged low (drives the printing.spool.low notification).';
+
+  @override
+  String get printingSettingsFieldAnalyticsWindow =>
+      'Analytics window (months)';
+
+  @override
+  String get printingSettingsFieldRetention => 'History retention (months)';
+
+  @override
+  String get printingSettingsMonthsRequired => 'Enter a number of months';
+
+  @override
+  String get printingSettingsMonthsRange => 'Enter a value between 1 and 120';
+
+  @override
+  String get printingSettingsSave => 'Save';
+
+  @override
+  String get printingSettingsSavedSnackbar => 'Settings saved';
+
+  @override
+  String get printingSettingsSaveError => 'Could not save settings. Try again.';
+
+  @override
+  String get printingDashboardConfigTitle => 'Dashboard widgets';
+
+  @override
+  String get printingDashboardConfigLoading => 'Loading layout…';
+
+  @override
+  String get printingDashboardConfigError =>
+      'Could not load layout. Try again.';
+
+  @override
+  String get printingDashboardConfigSaveError =>
+      'Could not save layout. Try again.';
+
+  @override
+  String get printingWidgetStatCardsTitle => 'Summary stats';
+
+  @override
+  String get printingWidgetConsumptionTitle => 'Monthly consumption';
+
+  @override
+  String get printingWidgetSpendTitle => 'Quarterly spend';
+
+  @override
+  String get printingWidgetUsageByTypeTitle => 'Spools by material';
+
+  @override
+  String get printingWidgetCostByMaterialTitle => 'Cost per gram by material';
+
+  @override
+  String get printingWidgetTimeByMaterialTitle => 'Print time by material';
+
+  @override
+  String get printingWidgetTimeByPrinterTitle => 'Print time by printer';
+
+  @override
+  String get printingWidgetTimeByPrinterNoPrinters =>
+      'No printers registered yet';
+
+  @override
+  String get printingWidgetTimeByPrinterNoCompleted =>
+      'No completed prints yet';
+
+  @override
+  String get printingAnalyticsMaterialsLabel => 'materials';
+
+  @override
   String get subTrackerModule => 'Subscription Tracker';
 
   @override

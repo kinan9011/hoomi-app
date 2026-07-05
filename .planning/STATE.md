@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v7.1
 milestone_name: Printing Printers
 status: in_progress
-last_verified: 2026-07-05
-last_updated: "2026-07-05T22:05:00Z"
-last_activity: 2026-07-05 — Phase 89 (Printers Klipper/Moonraker) complete (4/4 plans)
+last_verified: 2026-07-06
+last_updated: "2026-07-06T00:00:00Z"
+last_activity: 2026-07-06 — Phase 90 (Settings + Dashboard-config) complete (3/3 plans)
 progress:
   total_phases: 95
-  completed_phases: 89
-  total_plans: 320
-  completed_plans: 322
+  completed_phases: 90
+  total_plans: 323
+  completed_plans: 325
   percent: 94
 ---
 
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-07-05)
 
 ## Current Position
 
-Phase: 89 (Printers — Klipper/Moonraker) — Complete
-Status: 4/4 plans complete (data layer + list screen + detail sheet + routes/ARB/dashboard)
-Last activity: 2026-07-05 — Phase 89 complete; PRINT-01..07 wired end-to-end
+Phase: 90 (Settings + Dashboard-config) — Complete
+Status: 3/3 plans complete (data layer + screens/controllers + dashboard wiring/ARB)
+Last activity: 2026-07-06 — Phase 90 complete; SET-01..03 + DCFG-01..05 + divergence #24 (hasPrinters) wired end-to-end
 
 ```
 v7.1 Progress: [██████████] 100% (1/1 phase)

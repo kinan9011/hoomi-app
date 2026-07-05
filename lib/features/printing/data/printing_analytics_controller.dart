@@ -17,6 +17,8 @@ class PrintingAnalyticsState {
     this.summary,
     this.consumption,
     this.breakdown,
+    this.time,
+    this.cost,
     this.error,
     required this.consumptionMonths,
   });
@@ -26,6 +28,8 @@ class PrintingAnalyticsState {
       summary = null,
       consumption = null,
       breakdown = null,
+      time = null,
+      cost = null,
       error = null,
       consumptionMonths = 6;
 
@@ -33,6 +37,8 @@ class PrintingAnalyticsState {
   final AnalyticsSummary? summary;
   final ConsumptionResponse? consumption;
   final BreakdownResponse? breakdown;
+  final TimeBreakdownResponse? time;
+  final CostBreakdownResponse? cost;
   final Object? error;
   final int consumptionMonths;
 
@@ -41,6 +47,8 @@ class PrintingAnalyticsState {
     AnalyticsSummary? summary,
     ConsumptionResponse? consumption,
     BreakdownResponse? breakdown,
+    TimeBreakdownResponse? time,
+    CostBreakdownResponse? cost,
     Object? error,
     bool clearError = false,
     int? consumptionMonths,
@@ -50,6 +58,8 @@ class PrintingAnalyticsState {
       summary: summary ?? this.summary,
       consumption: consumption ?? this.consumption,
       breakdown: breakdown ?? this.breakdown,
+      time: time ?? this.time,
+      cost: cost ?? this.cost,
       error: clearError ? null : (error ?? this.error),
       consumptionMonths: consumptionMonths ?? this.consumptionMonths,
     );
@@ -94,8 +104,13 @@ class PrintingAnalyticsController
     try {
       final results = await Future.wait([
         _repository.fetchAnalyticsSummary(cancelToken: _cancelToken),
-        _repository.fetchConsumption(months: state.consumptionMonths, cancelToken: _cancelToken),
+        _repository.fetchConsumption(
+          months: state.consumptionMonths,
+          cancelToken: _cancelToken,
+        ),
         _repository.fetchBreakdown(cancelToken: _cancelToken),
+        _repository.fetchTimeBreakdown(cancelToken: _cancelToken),
+        _repository.fetchCostBreakdown(cancelToken: _cancelToken),
       ]);
       if (!mounted) return;
       state = state.copyWith(
@@ -103,6 +118,8 @@ class PrintingAnalyticsController
         summary: results[0] as AnalyticsSummary,
         consumption: results[1] as ConsumptionResponse,
         breakdown: results[2] as BreakdownResponse,
+        time: results[3] as TimeBreakdownResponse,
+        cost: results[4] as CostBreakdownResponse,
         clearError: true,
       );
     } on DioException catch (error) {
