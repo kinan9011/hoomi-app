@@ -153,6 +153,11 @@ class PrintingDashboardScreen extends ConsumerWidget {
                             context.push(AppRoutes.threeDPrintingMaterials),
                       ),
                       IconButton(
+                        icon: const Icon(Icons.print_outlined),
+                        tooltip: l10n.printingPrintersTooltip,
+                        onPressed: () => context.push(AppRoutes.printers),
+                      ),
+                      IconButton(
                         icon: const Icon(Icons.add_outlined),
                         tooltip: l10n.printingAddSpoolTooltip,
                         onPressed: () =>

@@ -94,6 +94,8 @@ import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
+import '../../features/printing/ui/printing_printer_detail_screen.dart';
+import '../../features/printing/ui/printing_printers_list_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
@@ -558,6 +560,33 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'materials',
                     builder: (c, s) => const PrintingMaterialsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'printers',
+                    builder: (c, s) => const PrintingPrintersListScreen(),
+                    routes: [
+                      // Create + edit are modal sheets triggered from the
+                      // list / detail screens; the sub-routes resolve to the
+                      // nearest shell screen so deep links land somewhere.
+                      GoRoute(
+                        path: 'create',
+                        builder: (c, s) => const PrintingPrintersListScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (c, s) => PrintingPrinterDetailScreen(
+                          printerId: s.pathParameters['id']!,
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: 'edit',
+                            builder: (c, s) => PrintingPrinterDetailScreen(
+                              printerId: s.pathParameters['id']!,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: ':id',
@@ -1205,6 +1234,12 @@ abstract final class AppRoutes {
   static const threeDPrintingCreate = '/3d-printing/create';
   static const threeDPrintingMaterials = '/3d-printing/materials';
   static String threeDPrintingDetail(String id) => '/3d-printing/$id';
+  // Printers (Phase 89). Create + edit are modal sheets, but the URLs
+  // exist for deep-link + shareability and resolve to the parent screens.
+  static const printers = '/3d-printing/printers';
+  static const printersCreate = '/3d-printing/printers/create';
+  static String printersDetail(String id) => '/3d-printing/printers/$id';
+  static String printersEdit(String id) => '/3d-printing/printers/$id/edit';
   static const subscriptionTracker = '/subscription-tracker';
   static const subscriptionTrackerAll = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
@@ -1379,6 +1414,7 @@ const _protectedPaths = <String>{
   AppRoutes.recipesTags,
   AppRoutes.mealPlan,
   AppRoutes.threeDPrinting,
+  AppRoutes.printers,
   AppRoutes.expensesWallets,
   AppRoutes.expensesWalletCreate,
   AppRoutes.expensesCategories,
