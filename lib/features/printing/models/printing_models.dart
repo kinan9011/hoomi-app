@@ -767,6 +767,20 @@ class PrinterTestResult with _$PrinterTestResult {
       _$PrinterTestResultFromJson(json);
 }
 
+/// Serializes a [PrinterCreate] for the wire. Omits `apiKey` when empty so
+/// the backend stores no key (parallels the `keep` branch of divergence #5
+/// for the create path). Use this instead of the auto-generated
+/// `PrinterCreate.toJson` for POST requests.
+Map<String, dynamic> printerCreateToJson(PrinterCreate c) {
+  final json = <String, dynamic>{
+    'name': c.name,
+    'moonrakerUrl': c.moonrakerUrl,
+  };
+  if (c.apiKey.isNotEmpty) json['apiKey'] = c.apiKey;
+  if (c.activeSpoolId != null) json['activeSpoolId'] = c.activeSpoolId;
+  return json;
+}
+
 /// Serializes a [PrinterUpdate] for the wire. Implements the three-state
 /// apiKey (divergence #5) and explicit clearActiveSpool (divergence #6)
 /// expansion — used by `PrintingRepository.updatePrinter`. Never call the

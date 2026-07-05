@@ -414,7 +414,7 @@ class PrintingRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.printers,
-        data: request.toJson(),
+        data: printerCreateToJson(request),
         cancelToken: cancelToken,
       ),
     );
