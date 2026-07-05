@@ -2140,6 +2140,35 @@
   "@printingWeightAdjustSuccess": {"description": "Success snackbar after weight adjustment"},
   "printingWeightAdjustError": "Could not update weight. Try again.",
   "@printingWeightAdjustError": {"description": "Error snackbar when weight adjustment fails"},
+  "printingWeightAdjustValidationRequired": "Enter a weight",
+  "@printingWeightAdjustValidationRequired": {"description": "Validator when input is empty in weight adjust sheet"},
+  "printingWeightAdjustValidationPositive": "Enter a positive number",
+  "@printingWeightAdjustValidationPositive": {"description": "Validator when input is not a non-negative number"},
+  "printingWeightAdjustValidationCap": "Max {max} g (used {used} of {total})",
+  "@printingWeightAdjustValidationCap": {
+    "description": "Validator when input exceeds remaining capacity",
+    "placeholders": {
+      "max": {"type": "String", "example": "800"},
+      "used": {"type": "String", "example": "200"},
+      "total": {"type": "String", "example": "1000"}
+    }
+  },
+  "printingWeightAdjustCapacityHint": "Remaining capacity: {max} g (of {total} g total, {used} g used)",
+  "@printingWeightAdjustCapacityHint": {
+    "description": "Hint text under the weight input showing remaining capacity vs total and used",
+    "placeholders": {
+      "max": {"type": "String", "example": "800"},
+      "total": {"type": "String", "example": "1000"},
+      "used": {"type": "String", "example": "200"}
+    }
+  },
+  "printingWeightAdjustOverCapSnackbar": "Maximum remaining weight is {max} g",
+  "@printingWeightAdjustOverCapSnackbar": {
+    "description": "Snackbar shown when submit is attempted with input over the cap",
+    "placeholders": {
+      "max": {"type": "String", "example": "800"}
+    }
+  },
 
   "printingJobFormTitleCreate": "New Print Job",
   "@printingJobFormTitleCreate": {"description": "Sheet title for job form (create mode)"},
@@ -2165,6 +2194,10 @@
   "@printingJobFormSuccessEdit": {"description": "Success snackbar after job edit"},
   "printingJobFormError": "Could not save job. Try again.",
   "@printingJobFormError": {"description": "Error snackbar when job save fails"},
+  "printingJobFormStatusChangeTitle": "Change job status?",
+  "@printingJobFormStatusChangeTitle": {"description": "Dialog title when editing job status across completed boundary"},
+  "printingJobFormStatusChangeBody": "Changing status to or from completed adjusts the parent spool's weightUsed. The spool's remaining weight will update to match.",
+  "@printingJobFormStatusChangeBody": {"description": "Dialog body warning about spool weight adjustment on completed-boundary change (divergence #17)"},
 
   "printingJobDeleteMenu": "Delete job",
   "@printingJobDeleteMenu": {"description": "Delete job option in job tile popup menu"},

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
 
@@ -93,14 +94,12 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     // Confirm dialog when an edit flips status across the completed boundary.
     // divergence #17: parent spool's weightUsed adjusts accordingly.
     if (_isEditing && _crossesCompletedBoundary) {
+      final l10n = AppLocalizations.of(context)!;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Change job status?'),
-          content: const Text(
-            "Changing status to or from completed adjusts the parent spool's "
-            "weightUsed. The spool's remaining weight will update to match.",
-          ),
+          title: Text(l10n.printingJobFormStatusChangeTitle),
+          content: Text(l10n.printingJobFormStatusChangeBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),

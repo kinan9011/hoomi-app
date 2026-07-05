@@ -9236,6 +9236,44 @@ abstract class AppLocalizations {
   /// **'Could not update weight. Try again.'**
   String get printingWeightAdjustError;
 
+  /// Validator when input is empty in weight adjust sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight'**
+  String get printingWeightAdjustValidationRequired;
+
+  /// Validator when input is not a non-negative number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive number'**
+  String get printingWeightAdjustValidationPositive;
+
+  /// Validator when input exceeds remaining capacity
+  ///
+  /// In en, this message translates to:
+  /// **'Max {max} g (used {used} of {total})'**
+  String printingWeightAdjustValidationCap(
+    String max,
+    String used,
+    String total,
+  );
+
+  /// Hint text under the weight input showing remaining capacity vs total and used
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining capacity: {max} g (of {total} g total, {used} g used)'**
+  String printingWeightAdjustCapacityHint(
+    String max,
+    String total,
+    String used,
+  );
+
+  /// Snackbar shown when submit is attempted with input over the cap
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum remaining weight is {max} g'**
+  String printingWeightAdjustOverCapSnackbar(String max);
+
   /// Sheet title for job form (create mode)
   ///
   /// In en, this message translates to:
@@ -9307,6 +9345,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save job. Try again.'**
   String get printingJobFormError;
+
+  /// Dialog title when editing job status across completed boundary
+  ///
+  /// In en, this message translates to:
+  /// **'Change job status?'**
+  String get printingJobFormStatusChangeTitle;
+
+  /// Dialog body warning about spool weight adjustment on completed-boundary change (divergence #17)
+  ///
+  /// In en, this message translates to:
+  /// **'Changing status to or from completed adjusts the parent spool\'s weightUsed. The spool\'s remaining weight will update to match.'**
+  String get printingJobFormStatusChangeBody;
 
   /// Delete job option in job tile popup menu
   ///

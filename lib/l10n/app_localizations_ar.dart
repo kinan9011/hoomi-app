@@ -4897,6 +4897,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingWeightAdjustError => 'تعذّر تحديث الوزن. حاول مجدداً.';
 
   @override
+  String get printingWeightAdjustValidationRequired => 'أدخل وزناً';
+
+  @override
+  String get printingWeightAdjustValidationPositive => 'أدخل رقماً موجباً';
+
+  @override
+  String printingWeightAdjustValidationCap(
+    String max,
+    String used,
+    String total,
+  ) {
+    return 'الحد الأقصى $max غ (مستهلك $used من $total)';
+  }
+
+  @override
+  String printingWeightAdjustCapacityHint(
+    String max,
+    String total,
+    String used,
+  ) {
+    return 'السعة المتبقية: $max غ (من إجمالي $total غ، مستهلك $used غ)';
+  }
+
+  @override
+  String printingWeightAdjustOverCapSnackbar(String max) {
+    return 'الوزن المتبقي الأقصى هو $max غ';
+  }
+
+  @override
   String get printingJobFormTitleCreate => 'مهمة طباعة جديدة';
 
   @override
@@ -4931,6 +4960,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingJobFormError => 'تعذّر حفظ المهمة. حاول مجدداً.';
+
+  @override
+  String get printingJobFormStatusChangeTitle => 'تغيير حالة المهمة؟';
+
+  @override
+  String get printingJobFormStatusChangeBody =>
+      'تغيير الحالة من أو إلى \"مكتملة\" يُعدّل الوزن المستهلك للبكرة الأم. سيتطابق الوزن المتبقي للبكرة مع ذلك.';
 
   @override
   String get printingJobDeleteMenu => 'حذف المهمة';

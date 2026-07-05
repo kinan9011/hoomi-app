@@ -4904,6 +4904,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingWeightAdjustError => 'Could not update weight. Try again.';
 
   @override
+  String get printingWeightAdjustValidationRequired => 'Enter a weight';
+
+  @override
+  String get printingWeightAdjustValidationPositive =>
+      'Enter a positive number';
+
+  @override
+  String printingWeightAdjustValidationCap(
+    String max,
+    String used,
+    String total,
+  ) {
+    return 'Max $max g (used $used of $total)';
+  }
+
+  @override
+  String printingWeightAdjustCapacityHint(
+    String max,
+    String total,
+    String used,
+  ) {
+    return 'Remaining capacity: $max g (of $total g total, $used g used)';
+  }
+
+  @override
+  String printingWeightAdjustOverCapSnackbar(String max) {
+    return 'Maximum remaining weight is $max g';
+  }
+
+  @override
   String get printingJobFormTitleCreate => 'New Print Job';
 
   @override
@@ -4938,6 +4968,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingJobFormError => 'Could not save job. Try again.';
+
+  @override
+  String get printingJobFormStatusChangeTitle => 'Change job status?';
+
+  @override
+  String get printingJobFormStatusChangeBody =>
+      'Changing status to or from completed adjusts the parent spool\'s weightUsed. The spool\'s remaining weight will update to match.';
 
   @override
   String get printingJobDeleteMenu => 'Delete job';

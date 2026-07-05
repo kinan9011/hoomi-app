@@ -1711,6 +1711,11 @@
   "printingWeightAdjustSave": "حفظ الوزن",
   "printingWeightAdjustSuccess": "تم تحديث الوزن",
   "printingWeightAdjustError": "تعذّر تحديث الوزن. حاول مجدداً.",
+  "printingWeightAdjustValidationRequired": "أدخل وزناً",
+  "printingWeightAdjustValidationPositive": "أدخل رقماً موجباً",
+  "printingWeightAdjustValidationCap": "الحد الأقصى {max} غ (مستهلك {used} من {total})",
+  "printingWeightAdjustCapacityHint": "السعة المتبقية: {max} غ (من إجمالي {total} غ، مستهلك {used} غ)",
+  "printingWeightAdjustOverCapSnackbar": "الوزن المتبقي الأقصى هو {max} غ",
 
   "printingJobFormTitleCreate": "مهمة طباعة جديدة",
   "printingJobFormTitleEdit": "تعديل المهمة",
@@ -1724,6 +1729,8 @@
   "printingJobFormSuccessCreate": "تمت إضافة المهمة",
   "printingJobFormSuccessEdit": "تم تحديث المهمة",
   "printingJobFormError": "تعذّر حفظ المهمة. حاول مجدداً.",
+  "printingJobFormStatusChangeTitle": "تغيير حالة المهمة؟",
+  "printingJobFormStatusChangeBody": "تغيير الحالة من أو إلى \"مكتملة\" يُعدّل الوزن المستهلك للبكرة الأم. سيتطابق الوزن المتبقي للبكرة مع ذلك.",
 
   "printingJobDeleteMenu": "حذف المهمة",
   "printingJobEditMenu": "تعديل المهمة",
