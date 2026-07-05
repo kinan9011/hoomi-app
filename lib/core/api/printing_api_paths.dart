@@ -89,6 +89,11 @@ abstract final class PrintingApiPaths {
 
   static String printer(String id) => '/api/v1/printing/printers/$id';
 
+  /// Probe endpoint — POST with {url, apiKey?} to test connectivity
+  /// *without* saving a printer. Always returns HTTP 200 with a
+  /// `success` flag in the body (divergence #4).
+  static const String printerTestProbe = '/api/v1/printing/printers/test';
+
   static String printerTest(String id) => '/api/v1/printing/printers/$id/test';
 
   static String printerToggle(String id) =>

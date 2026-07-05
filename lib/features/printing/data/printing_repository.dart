@@ -367,6 +367,142 @@ class PrintingRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
+  // ─── Printers ───────────────────────────────────────────────────────────────
+  // See docs/api/printers.md. The three-state apiKey (divergence #5) and
+  // explicit clearActiveSpool (divergence #6) live in printerUpdateToJson —
+  // updatePrinter routes the body through it, never through
+  // request.toJson().
+
+  /// GET /printers. Defensive against both shapes: a top-level array (current
+  /// backend) and `{items: [...]}` (matches /spools /filaments wrappers).
+  Future<List<PrinterOut>> fetchPrinters({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.printers,
+        cancelToken: cancelToken,
+      ),
+    );
+    final raw = response.data;
+    final List<dynamic> data;
+    if (raw is List) {
+      data = raw;
+    } else if (raw is Map && raw['items'] is List) {
+      data = raw['items'] as List<dynamic>;
+    } else {
+      data = const <dynamic>[];
+    }
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(PrinterOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<PrinterOut> fetchPrinter(String id, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.printer(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterOut.fromJson(response.data ?? const {});
+  }
+
+  Future<PrinterOut> createPrinter(
+    PrinterCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.printers,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /printers/{id}. Routes the body through [printerUpdateToJson] so
+  /// the three-state apiKey and clearActiveSpool flags expand correctly
+  /// (divergence #5 + #6). Never call PrinterUpdate.toJson here.
+  Future<PrinterOut> updatePrinter(
+    String id,
+    PrinterUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.printer(id),
+        data: printerUpdateToJson(request),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deletePrinter(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        PrintingApiPaths.printer(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// POST /printers/test — probe without save. Always returns HTTP 200;
+  /// callers MUST inspect [PrinterTestResult.success] first
+  /// (divergence #4). SSRF rejections carry a verbatim `message` like
+  /// `"Invalid URL: host not allowed: localhost"`.
+  Future<PrinterTestResult> testPrinterConnection({
+    required String url,
+    String? apiKey,
+    CancelToken? cancelToken,
+  }) async {
+    final body = <String, dynamic>{'url': url};
+    if (apiKey != null && apiKey.isNotEmpty) {
+      body['apiKey'] = apiKey;
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.printerTestProbe,
+        data: body,
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterTestResult.fromJson(response.data ?? const {});
+  }
+
+  /// POST /printers/{id}/test — re-test using the stored URL + key.
+  /// Same success-first contract as [testPrinterConnection].
+  Future<PrinterTestResult> testSavedPrinterConnection(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.printerTest(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterTestResult.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /printers/{id}/toggle — preferred enable/disable path because
+  /// it centralises the goroutine start/stop (divergence #7 + #19).
+  Future<PrinterOut> togglePrinter(
+    String id, {
+    required bool enabled,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.printerToggle(id),
+        data: {'enabled': enabled},
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrinterOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(

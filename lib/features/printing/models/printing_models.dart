@@ -673,6 +673,137 @@ class BulkOperationResult with _$BulkOperationResult {
       _$BulkOperationResultFromJson(json);
 }
 
+// ─── Printer Models ──────────────────────────────────────────────────────────
+// Source: docs/api/printers.md (per divergence mapping — see 89-CONTEXT.md).
+// Three-state apiKey (divergence #5) and clearActiveSpool (divergence #6) are
+// expanded by the top-level `printerUpdateToJson` helper below; the auto
+// generated `PrinterUpdate.toJson` is intentionally NOT used for write paths.
+
+@freezed
+class PrinterCreate with _$PrinterCreate {
+  const factory PrinterCreate({
+    required String name,
+    required String moonrakerUrl,
+    @Default('') String apiKey,
+    String? activeSpoolId,
+  }) = _PrinterCreate;
+
+  factory PrinterCreate.fromJson(Map<String, dynamic> json) =>
+      _$PrinterCreateFromJson(json);
+}
+
+@freezed
+class PrinterUpdate with _$PrinterUpdate {
+  const factory PrinterUpdate({
+    @Default('') String name,
+    @Default('') String moonrakerUrl,
+    /// Three-state apiKey discriminator (divergence #5):
+    /// - empty + [clearApiKey] = false → omit from request (keep existing)
+    /// - empty + [clearApiKey] = true → emit `apiKey: ""` (clear)
+    /// - non-empty → emit value (set new)
+    /// The repository wraps this in `printerUpdateToJson` below so callers
+    /// never have to interact with `clearApiKey` themselves.
+    @Default('') String apiKey,
+    String? activeSpoolId,
+    @Default(false) bool clearApiKey,
+    /// Explicit unassign flag (divergence #6). When true, the serialization
+    /// helper emits `activeSpoolId: null` + `clearActiveSpool: true`.
+    @Default(false) bool clearActiveSpool,
+    bool? enabled,
+  }) = _PrinterUpdate;
+
+  factory PrinterUpdate.fromJson(Map<String, dynamic> json) =>
+      _$PrinterUpdateFromJson(json);
+}
+
+@freezed
+class PrinterOut with _$PrinterOut {
+  const factory PrinterOut({
+    required String id,
+    @Default('') String name,
+    @Default('') String moonrakerUrl,
+    /// True iff an API key is stored. The key itself is NEVER returned by
+    /// the server (divergence #5 — Sensitive flag). Editing the printer uses
+    /// the three-state picker driven by [PrinterUpdate.clearApiKey].
+    @Default(false) bool hasApiKey,
+    @Default(true) bool enabled,
+    /// One of: disconnected, connecting, ready, printing, paused, error.
+    /// `status` and `lastError` are overlaid from the live PrinterManager on
+    /// every GET (divergence #8) so they may briefly read `disconnected`
+    /// after a host restart until the WebSocket reconnects.
+    @Default('disconnected') String status,
+    @Default('') String lastError,
+    String? activeSpoolId,
+    @Default('') String activeSpoolName,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _PrinterOut;
+
+  factory PrinterOut.fromJson(Map<String, dynamic> json) =>
+      _$PrinterOutFromJson(json);
+}
+
+@freezed
+class PrinterTestResult with _$PrinterTestResult {
+  /// POST /printers/test and POST /printers/{id}/test ALWAYS return HTTP 200
+  /// (divergence #4). Callers MUST inspect [success] before treating the
+  /// call as OK — a `success: false` with a verbatim `message` is the
+  /// signal for SSRF rejection, connection failure, or non-200 upstream.
+  const factory PrinterTestResult({
+    @Default(false) bool success,
+    @Default('') String message,
+    @Default('') String version,
+  }) = _PrinterTestResult;
+
+  factory PrinterTestResult.fromJson(Map<String, dynamic> json) =>
+      _$PrinterTestResultFromJson(json);
+}
+
+/// Serializes a [PrinterUpdate] for the wire. Implements the three-state
+/// apiKey (divergence #5) and explicit clearActiveSpool (divergence #6)
+/// expansion — used by `PrintingRepository.updatePrinter`. Never call the
+/// auto-generated `PrinterUpdate.toJson` for PUT requests.
+///
+/// Behavior:
+/// - `apiKey`: omitted unless non-empty (set new) or [PrinterUpdate.clearApiKey]
+///   is true (clear). The latter expands to `apiKey: ""`.
+/// - `activeSpoolId`: omitted unless a uuid was provided (set) or
+///   [PrinterUpdate.clearActiveSpool] is true (unassign → `activeSpoolId:
+///   null` + `clearActiveSpool: true`).
+/// - `name`, `moonrakerUrl`, `enabled` follow normal semantics (omitted
+///   only when empty / null).
+Map<String, dynamic> printerUpdateToJson(PrinterUpdate u) {
+  final json = <String, dynamic>{};
+
+  if (u.name.isNotEmpty) json['name'] = u.name;
+  if (u.moonrakerUrl.isNotEmpty) json['moonrakerUrl'] = u.moonrakerUrl;
+
+  if (u.clearApiKey) {
+    json['apiKey'] = '';
+  } else if (u.apiKey.isNotEmpty) {
+    json['apiKey'] = u.apiKey;
+  }
+
+  if (u.clearActiveSpool) {
+    json['activeSpoolId'] = null;
+    json['clearActiveSpool'] = true;
+  } else if (u.activeSpoolId != null) {
+    json['activeSpoolId'] = u.activeSpoolId;
+  }
+
+  if (u.enabled != null) json['enabled'] = u.enabled;
+
+  return json;
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
