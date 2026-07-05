@@ -5247,6 +5247,24 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر حفظ الطابعة. حاول مرة أخرى.';
 
   @override
+  String get printingPrinterNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get printingPrinterUrlRequired => 'الرابط مطلوب';
+
+  @override
+  String get printingPrinterApiKeyStored => 'مخزّن';
+
+  @override
+  String get printingPrinterApiKeyNotSet => 'غير مضبوط';
+
+  @override
+  String get printingPrinterPickSpool => 'اختر بكرة';
+
+  @override
+  String get printingPrinterNoSpoolsAvailable => 'لا توجد بكرات متاحة';
+
+  @override
   String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override

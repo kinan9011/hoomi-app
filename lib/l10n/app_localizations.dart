@@ -9880,6 +9880,42 @@ abstract class AppLocalizations {
   /// **'Could not save printer. Try again.'**
   String get printingPrinterSaveErrorSnackbar;
 
+  /// Validator error when the printer name field is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get printingPrinterNameRequired;
+
+  /// Validator error when the printer URL field is empty
+  ///
+  /// In en, this message translates to:
+  /// **'URL is required'**
+  String get printingPrinterUrlRequired;
+
+  /// Indicator value on the printer detail Connection section when an API key is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Stored'**
+  String get printingPrinterApiKeyStored;
+
+  /// Indicator value on the printer detail Connection section when no API key is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get printingPrinterApiKeyNotSet;
+
+  /// Label for the spool picker dialog button and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Choose spool'**
+  String get printingPrinterPickSpool;
+
+  /// Fallback message inside the spool picker when the spools list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No spools available'**
+  String get printingPrinterNoSpoolsAvailable;
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:

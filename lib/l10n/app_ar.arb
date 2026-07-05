@@ -1833,6 +1833,12 @@
   "printingPrinterCreatedSnackbar": "تمت إضافة الطابعة",
   "printingPrinterUpdatedSnackbar": "تم تحديث الطابعة",
   "printingPrinterSaveErrorSnackbar": "تعذر حفظ الطابعة. حاول مرة أخرى.",
+  "printingPrinterNameRequired": "الاسم مطلوب",
+  "printingPrinterUrlRequired": "الرابط مطلوب",
+  "printingPrinterApiKeyStored": "مخزّن",
+  "printingPrinterApiKeyNotSet": "غير مضبوط",
+  "printingPrinterPickSpool": "اختر بكرة",
+  "printingPrinterNoSpoolsAvailable": "لا توجد بكرات متاحة",
 
   "subTrackerModule": "تتبع الاشتراكات",
   "subTrackerDashboardTitle": "الاشتراكات",

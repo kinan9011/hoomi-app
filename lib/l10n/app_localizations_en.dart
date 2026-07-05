@@ -5254,6 +5254,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save printer. Try again.';
 
   @override
+  String get printingPrinterNameRequired => 'Name is required';
+
+  @override
+  String get printingPrinterUrlRequired => 'URL is required';
+
+  @override
+  String get printingPrinterApiKeyStored => 'Stored';
+
+  @override
+  String get printingPrinterApiKeyNotSet => 'Not set';
+
+  @override
+  String get printingPrinterPickSpool => 'Choose spool';
+
+  @override
+  String get printingPrinterNoSpoolsAvailable => 'No spools available';
+
+  @override
   String get subTrackerModule => 'Subscription Tracker';
 
   @override
