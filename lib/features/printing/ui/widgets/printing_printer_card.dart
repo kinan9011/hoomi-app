@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../models/printing_models.dart';
+import '../printer_status_label.dart';
 
 /// Compact representation of a single printer — used by the detail screen
 /// header. Status chip is colored via the same mapping the list screen uses.
@@ -21,7 +23,9 @@ class PrintingPrinterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final statusColor = _statusColor(printer.status, colors);
+    final statusLabel = localizedPrinterStatus(printer.status, l10n);
 
     return HoomiCard(
       onTap: onTap,
@@ -63,7 +67,7 @@ class PrintingPrinterCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
                 ),
                 child: Text(
-                  printer.status,
+                  statusLabel,
                   style: textTheme.labelSmall?.copyWith(
                     color: statusColor,
                     fontWeight: FontWeight.w700,
