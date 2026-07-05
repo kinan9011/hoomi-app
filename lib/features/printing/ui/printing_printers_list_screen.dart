@@ -14,6 +14,8 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_printers_controller.dart';
 import '../models/printing_models.dart';
+import 'printer_status_label.dart';
+import 'widgets/printing_printer_form_sheet.dart';
 
 /// Browsable list of Klipper/Moonraker printers.
 ///
@@ -144,7 +146,6 @@ class PrintingPrintersListScreen extends ConsumerWidget {
   }
 
   void _openCreateSheet(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -153,16 +154,7 @@ class PrintingPrintersListScreen extends ConsumerWidget {
           top: Radius.circular(HoomiSpacing.radiusXl),
         ),
       ),
-      // The form sheet is added by Plan 89-03. Until then, the Add action
-      // gracefully degrades to a no-op so the existing routes still compile.
-      builder: (_) {
-        // ponytail: form sheet ships in Plan 03; Add button is a no-op
-        // until then rather than guarding every call site.
-        return Padding(
-          padding: const EdgeInsets.all(HoomiSpacing.xl),
-          child: Text(l10n.printingPrintersTitle),
-        );
-      },
+      builder: (_) => const PrintingPrinterFormSheet(),
     );
   }
 }
@@ -192,7 +184,7 @@ class _PrinterRow extends StatelessWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final l10n = AppLocalizations.of(context)!;
     final statusColor = _statusColor(printer.status, colors);
-    final statusLabel = _localizedStatus(printer.status, l10n);
+    final statusLabel = localizedPrinterStatus(printer.status, l10n);
 
     return HoomiCard(
       onTap: onTap,
@@ -274,23 +266,5 @@ Color _statusColor(String status, HoomiColors colors) {
     case 'disconnected':
     default:
       return colors.inkMuted;
-  }
-}
-
-String _localizedStatus(String status, AppLocalizations l10n) {
-  switch (status) {
-    case 'ready':
-      return l10n.printingPrinterStatusReady;
-    case 'connecting':
-      return l10n.printingPrinterStatusConnecting;
-    case 'printing':
-      return l10n.printingPrinterStatusPrinting;
-    case 'paused':
-      return l10n.printingPrinterStatusPaused;
-    case 'error':
-      return l10n.printingPrinterStatusError;
-    case 'disconnected':
-    default:
-      return l10n.printingPrinterStatusDisconnected;
   }
 }
