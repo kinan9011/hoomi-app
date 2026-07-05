@@ -36,6 +36,17 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
 
   bool get _isEditing => widget.existingJob != null;
 
+  /// True when editing an existing job whose `status` flips across the
+  /// `completed` boundary. divergence #17: toggling completed on/off
+  /// adjusts the parent spool's `weightUsed`.
+  bool get _crossesCompletedBoundary {
+    final existing = widget.existingJob;
+    if (existing == null) return false; // only edit mode
+    final wasCompleted = existing.status == 'completed';
+    final isCompleted = _status == 'completed';
+    return wasCompleted != isCompleted;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -78,6 +89,32 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     final durationMins = durationText.isNotEmpty
         ? (int.tryParse(durationText) ?? 0)
         : 0;
+
+    // Confirm dialog when an edit flips status across the completed boundary.
+    // divergence #17: parent spool's weightUsed adjusts accordingly.
+    if (_isEditing && _crossesCompletedBoundary) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Change job status?'),
+          content: const Text(
+            "Changing status to or from completed adjusts the parent spool's "
+            "weightUsed. The spool's remaining weight will update to match.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text('Continue'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+    }
 
     setState(() => _submitting = true);
 

@@ -31,6 +31,9 @@ class _PrintingWeightAdjustSheetState
   late final TextEditingController _notesCtrl;
   double _previewWeight = 0;
   bool _submitting = false;
+  double _maxRemaining = 0;
+  double _weightTotalHint = 0;
+  double _weightUsedHint = 0;
 
   @override
   void initState() {
@@ -41,6 +44,15 @@ class _PrintingWeightAdjustSheetState
     );
     _notesCtrl = TextEditingController();
     _weightCtrl.addListener(_onWeightChanged);
+    // Compute cap once at open; if the user reloads the sheet the cap refreshes.
+    final initialSpoolState =
+        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final s = initialSpoolState.spool;
+    _maxRemaining = s != null
+        ? (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity)
+        : widget.currentWeight;
+    _weightTotalHint = s?.weightTotal ?? widget.currentWeight;
+    _weightUsedHint = s?.weightUsed ?? 0.0;
   }
 
   void _onWeightChanged() {
@@ -62,6 +74,19 @@ class _PrintingWeightAdjustSheetState
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
     final newRemaining = double.parse(_weightCtrl.text.trim());
+
+    // Cap check: refuse over-cap input even if the validator was bypassed.
+    // divergence #3/#15: backend rolls back if weightUsed > weightTotal.
+    if (newRemaining > _maxRemaining) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Maximum remaining weight is ${_maxRemaining.toStringAsFixed(0)} g',
+          ),
+        ),
+      );
+      return;
+    }
 
     setState(() => _submitting = true);
 
@@ -162,8 +187,20 @@ class _PrintingWeightAdjustSheetState
                     if (parsed == null || parsed < 0) {
                       return 'Enter a positive number';
                     }
+                    if (parsed > _maxRemaining) {
+                      return 'Max ${_maxRemaining.toStringAsFixed(0)} g '
+                          '(used ${_weightUsedHint.toStringAsFixed(0)} of '
+                          '${_weightTotalHint.toStringAsFixed(0)})';
+                    }
                     return null;
                   },
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                Text(
+                  'Remaining capacity: ${_maxRemaining.toStringAsFixed(0)} g '
+                  '(of ${_weightTotalHint.toStringAsFixed(0)} g total, '
+                  '${_weightUsedHint.toStringAsFixed(0)} g used)',
+                  style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
