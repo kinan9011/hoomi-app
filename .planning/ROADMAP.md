@@ -1321,6 +1321,130 @@ Plans:
 
 ---
 
+### Phase 88: Foundations + Divergence Hardening
+
+**Goal:** Rename the extra-fields path, fix existing divergence bugs, and add the freezed models + new path constants that all downstream v7.1 phases depend on.
+**Depends on:** Phase 87
+**Requirements:** FOUND-01..10
+**Success Criteria** (what must be TRUE):
+
+  1. `PrintingApiPaths.extraFields` is renamed to `extraFieldDefs` and the corresponding repository call path matches the new endpoint
+  2. Manufacturer delete returns the typed `ManufacturerHasFilaments` error (no more substring matching)
+  3. Filament delete returns the typed `FilamentHasSpools` error
+  4. Spool weight-adjust sheet validates `0 ≤ input ≤ (weightTotal − spool.weightUsed)` and disables submit when invalid
+  5. Print-job status change confirm dialog warns that toggling completed adjusts parent spool `weightUsed`
+  6. Spool jobs endpoint passes `?limit=N` and repository defaults sensibly
+  7. Analytics repository exposes `/analytics/costs` and `/analytics/time` with new freezed models
+  8. Repository error mapping classifies by HTTP status only — no substring match on `error.message`
+  9. New freezed models exist: `Settings`, `DashboardConfig`, `WeightHistoryEntry`, `BulkOperationResult`
+  10. `PrintingApiPaths` exposes paths for printers, settings, dashboard-config, backup, spools/bulk, spools/batch, spools/{id}/weight-history
+
+**Plans:** 4 plans in 2 waves
+
+Plans:
+- [ ] 88-01-PLAN.md — Foundations: new freezed models (Settings/DashboardConfig/WeightHistory/BulkOperation) + new PrintingApiPaths constants + extraFieldDefs
+- [ ] 88-02-PLAN.md — Error mapping refactor: typed ManufacturerHasFilaments + FilamentHasSpools exceptions + _guard statusMap hook
+- [ ] 88-03-PLAN.md — Validation UX: weight-adjust sheet cap + job-status confirm dialog + fetchSpoolJobs ?limit
+- [ ] 88-04-PLAN.md — Analytics endpoints: /analytics/time + /analytics/costs with new freezed models
+
+**UI hint:** no (foundation/data layer only)
+
+---
+
+### Phase 89: Printers (Klipper/Moonraker)
+
+**Goal:** Users can list, view, create, edit, and test Klipper/Moonraker printers, with the three-state API key field, dedicated active-spool unassign, and SSRF success=false handling.
+**Depends on:** Phase 88
+**Requirements:** PRINT-01..07
+**Success Criteria** (what must be TRUE):
+
+  1. User can list printers with name, model, status, enabled, active spool, last error
+  2. User can create a printer with kind, model, URL, optional api key, optional active spool
+  3. Printer detail screen overlays live PrinterManager status (per divergence #8)
+  4. Edit form exposes three-state API key field (Keep / Set / Clear) — `clearApiKey` boolean translates to `apiKey: ""`
+  5. Active spool unassign sends `clearActiveSpool: true` + `activeSpoolId: null` (standard clear leaves spool assigned)
+  6. Test connection UI checks `response.success` first; HTTP 200 with `success: false` is treated as failure with `message` shown (SSRF rejection)
+  7. Edit form shows "Editing will restart the WebSocket connection" banner; dedicated toggle endpoint exists for re-enable
+
+**Plans:** TBD by plan-phase
+
+Plans: TBD
+
+**UI hint:** yes
+
+---
+
+### Phase 90: Settings + Dashboard-config
+
+**Goal:** Users can view/edit Printing settings (low-stock threshold, analytics window, history retention) and reorder/toggle dashboard-config widgets.
+**Depends on:** Phase 88
+**Requirements:** SET-01..03, DCFG-01..05
+**Success Criteria** (what must be TRUE):
+
+  1. User can view `/printing/settings` (threshold, window months, retention months)
+  2. User can edit and save `/printing/settings` (PUT full body)
+  3. Settings screen is reachable from the printing home/settings sheet
+  4. User can view `/printing/dashboard-config` (ordered list of widget identifiers with enabled flag)
+  5. User can reorder widgets via `ReorderableListView` and persist
+  6. User can toggle per-widget visibility; ordering + visibility together form the PUT body
+  7. `printing_dashboard_screen` gates widget rendering on the loaded config (hidden widgets render nothing)
+  8. Analytics time widget renders `hasPrinters` boolean state
+
+**Plans:** TBD by plan-phase
+
+Plans: TBD
+
+**UI hint:** yes
+
+---
+
+### Phase 91: Weight History + Bulk + Batch
+
+**Goal:** Users can view paginated weight history, bulk-delete spools with reconcile feedback, and batch-create spools with per-row errors and the 500-ID cap.
+**Depends on:** Phase 88
+**Requirements:** WHIST-01..03, BULK-01..02, BATCH-01..02
+**Success Criteria** (what must be TRUE):
+
+  1. User can view weight history for a spool with chronological delta indicators
+  2. Weight history is paginated client-side in server-defined order (`created_at`, `id` descending)
+  3. Spool detail exposes a "View weight history" entry point
+  4. Spools list supports multi-select; selected spools trigger `POST /spools/bulk` with `action: "delete"`
+  5. After bulk delete, UI reconciles when `affected < requested.length` and shows "Removed N/M"; 0-affected for foreign IDs is not an error
+  6. Batch spool creation form submits multiple rows → `POST /spools/batch` with per-row errors surfaced individually
+  7. Batch creation enforces the backend's 500-ID cap defensively on the client
+
+**Plans:** TBD by plan-phase
+
+Plans: TBD
+
+**UI hint:** yes
+
+---
+
+### Phase 92: Backup + Labels + Events
+
+**Goal:** Users can export/import backups (with size cap and merge semantics surfaced), generate a single spool label via the labelmaker, and receive `printing.spool.low` / `printing.spool.empty` events over the existing WS subscription.
+**Depends on:** Phase 88
+**Requirements:** BACKUP-01..04, LBL-01, EVT-01..03
+**Success Criteria** (what must be TRUE):
+
+  1. User can export backup via system save dialog (desktop) or share sheet (mobile)
+  2. User can import backup via file picker; client validates ≤ 25 MiB body before upload
+  3. Import UI surfaces the best-effort `imported` count as informational, not authoritative
+  4. Import UI notes that duplicate UUIDs are silently skipped under merge strategy
+  5. Spool detail exposes a "Spool label" action that fetches `/labelmaker/spool/{id}` and surfaces the PNG
+  6. WS push handler relays `printing.spool.low` to `EventBus` → `NotificationService`
+  7. WS push handler relays `printing.spool.empty` to the same path
+  8. Notification surfaces spool name + percent remaining / empty state
+
+**Plans:** TBD by plan-phase
+
+Plans: TBD
+
+**UI hint:** yes
+
+---
+
 ## Dependency Graph
 
 ```
