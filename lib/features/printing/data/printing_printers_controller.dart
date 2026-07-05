@@ -154,8 +154,14 @@ class PrintingPrintersController
       );
       if (!mounted) return printer;
       // Refresh so the new printer shows up in the list (covers the full
-      // list shape, not just optimistic prepend — keeps DB as truth).
-      await load();
+      // list shape, not just optimistic prepend — keeps DB as truth). A
+      // load() failure (cancel, network blip) must NOT mask the successful
+      // create — the user can pull-to-refresh.
+      try {
+        await load();
+      } catch (_) {
+        // ignore — the create itself succeeded
+      }
       if (mounted) {
         state = state.copyWith(
           mutationStatus: PrintingPrintersMutationStatus.success,
@@ -250,5 +256,56 @@ class PrintingPrintersController
       mutationStatus: PrintingPrintersMutationStatus.idle,
       clearError: true,
     );
+  }
+
+  // ─── Delete (DELETE /printers/{id}) ──────────────────────────────────────
+  // Mirrors the spool pattern: route deletes through the list controller so
+  // the list refreshes on success. The detail screen's delete() exists for
+  // non-list callers but the UI flow should prefer this method.
+
+  Future<void> deletePrinter(String id) async {
+    state = state.copyWith(
+      mutationStatus: PrintingPrintersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      await _repository.deletePrinter(id, cancelToken: _cancelToken);
+      if (!mounted) return;
+      try {
+        await load();
+      } catch (_) {
+        // ignore — delete succeeded even if the follow-up refresh failed
+      }
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: PrintingPrintersMutationStatus.success,
+        );
+      }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] deletePrinter failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] deletePrinter failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
   }
 }
