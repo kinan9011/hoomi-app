@@ -1,0 +1,204 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/app_exception.dart';
+import '../../../core/logging/logs.dart';
+import '../models/printing_models.dart';
+import 'printing_repository.dart';
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum PrintingPrintersStatus { initial, loading, loaded, empty, failure }
+
+enum PrintingPrintersMutationStatus { idle, submitting, success, failure }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+
+class PrintingPrintersState {
+  const PrintingPrintersState({
+    required this.status,
+    required this.printers,
+    required this.mutationStatus,
+    this.error,
+  });
+
+  const PrintingPrintersState.initial()
+    : status = PrintingPrintersStatus.initial,
+      printers = const <PrinterOut>[],
+      mutationStatus = PrintingPrintersMutationStatus.idle,
+      error = null;
+
+  final PrintingPrintersStatus status;
+  final List<PrinterOut> printers;
+  final PrintingPrintersMutationStatus mutationStatus;
+  final Object? error;
+
+  PrintingPrintersState copyWith({
+    PrintingPrintersStatus? status,
+    List<PrinterOut>? printers,
+    PrintingPrintersMutationStatus? mutationStatus,
+    Object? error,
+    bool clearError = false,
+  }) {
+    return PrintingPrintersState(
+      status: status ?? this.status,
+      printers: printers ?? this.printers,
+      mutationStatus: mutationStatus ?? this.mutationStatus,
+      error: clearError ? null : (error ?? this.error),
+    );
+  }
+}
+
+// ─── Provider ─────────────────────────────────────────────────────────────────
+
+final printingPrintersControllerProvider =
+    StateNotifierProvider<PrintingPrintersController, PrintingPrintersState>((
+      ref,
+    ) {
+      final cancelToken = CancelToken();
+      ref.onDispose(cancelToken.cancel);
+      return PrintingPrintersController(
+        repository: ref.read(printingRepositoryProvider),
+        cancelToken: cancelToken,
+      )..load();
+    });
+
+// ─── Controller ───────────────────────────────────────────────────────────────
+
+class PrintingPrintersController
+    extends StateNotifier<PrintingPrintersState> {
+  PrintingPrintersController({
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
+  }) : _repository = repository,
+       _cancelToken = cancelToken,
+       super(const PrintingPrintersState.initial());
+
+  final PrintingRepository _repository;
+  final CancelToken _cancelToken;
+
+  // ─── Load / Refresh ────────────────────────────────────────────────────────
+
+  Future<void> load() async {
+    state = state.copyWith(
+      status: state.printers.isEmpty
+          ? PrintingPrintersStatus.loading
+          : state.status,
+      clearError: true,
+    );
+
+    try {
+      final printers = await _repository.fetchPrinters(
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        status: printers.isEmpty
+            ? PrintingPrintersStatus.empty
+            : PrintingPrintersStatus.loaded,
+        printers: printers,
+        clearError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] load failed',
+      );
+      state = state.copyWith(
+        status: state.printers.isEmpty
+            ? PrintingPrintersStatus.failure
+            : state.status,
+        error: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] load failed',
+      );
+      if (error is NotFoundException) {
+        state = state.copyWith(
+          status: state.printers.isEmpty
+              ? PrintingPrintersStatus.failure
+              : state.status,
+          error: error,
+        );
+        return;
+      }
+      state = state.copyWith(
+        status: state.printers.isEmpty
+            ? PrintingPrintersStatus.failure
+            : state.status,
+        error: error,
+      );
+    }
+  }
+
+  Future<void> refresh() => load();
+
+  // ─── Toggle (uses dedicated /toggle endpoint, divergence #7+#19) ──────────
+
+  /// Toggles the monitoring flag for [id] via PUT /toggle. Mutates local
+  /// state on success and resets the mutation flag. Rethrows non-cancel
+  /// errors so the UI can show a snackbar.
+  Future<PrinterOut> toggleEnabled(String id, bool enabled) async {
+    state = state.copyWith(
+      mutationStatus: PrintingPrintersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final updated = await _repository.togglePrinter(
+        id,
+        enabled: enabled,
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) {
+        return updated;
+      }
+      final next = state.printers
+          .map((p) => p.id == id ? updated : p)
+          .toList(growable: false);
+      state = state.copyWith(
+        printers: next,
+        mutationStatus: PrintingPrintersMutationStatus.idle,
+      );
+      return updated;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] toggleEnabled failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingPrintersController] toggleEnabled failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingPrintersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
+  }
+
+  void clearMutationFeedback() {
+    state = state.copyWith(
+      mutationStatus: PrintingPrintersMutationStatus.idle,
+      clearError: true,
+    );
+  }
+}
