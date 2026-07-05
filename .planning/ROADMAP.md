@@ -1366,9 +1366,13 @@ Plans:
   6. Test connection UI checks `response.success` first; HTTP 200 with `success: false` is treated as failure with `message` shown (SSRF rejection)
   7. Edit form shows "Editing will restart the WebSocket connection" banner; dedicated toggle endpoint exists for re-enable
 
-**Plans:** TBD by plan-phase
+**Plans:** 4 plans
 
-Plans: TBD
+Plans:
+- [x] 89-01-PLAN.md — Data layer: freezed Printer* models + printerTestProbe path + 8 repository methods
+- [x] 89-02-PLAN.md — Controllers + list screen with status chip + inline toggle (wave 2)
+- [x] 89-03-PLAN.md — Detail screen + create/edit form sheet with three-state apiKey + unassign + restart banner (wave 2)
+- [x] 89-04-PLAN.md — ARB keys + GoRoute registration + dashboard entry point (wave 3)
 
 **UI hint:** yes
 
@@ -1687,8 +1691,9 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 85 | PRINT-01, PRINT-02, PRINT-03, PRINT-04 | 4 |
 | 86 | PRINT-05, PRINT-06 | 2 |
 | 87 | PRINT-07, PRINT-08, PRINT-09 | 3 |
+| 89 | PRINT-01..07 | 7 |
 
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-06-20 — v7.0 Module Expansion started (Phases 78-87, 34 requirements)*
+*Last updated: 2026-07-05 — Phase 89 complete (Printers Klipper/Moonraker, 4/4 plans green)*

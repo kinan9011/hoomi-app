@@ -1,37 +1,45 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.0
-milestone_name: Module Expansion
-status: completed
-last_verified: 2026-06-20
-last_updated: "2026-06-20T21:50:00Z"
-last_activity: 2026-06-20 — Phase 82 complete (expenses core transactions: list/detail/form/FX screens)
+milestone: v7.1
+milestone_name: Printing Printers
+status: in_progress
+last_verified: 2026-07-05
+last_updated: "2026-07-05T22:05:00Z"
+last_activity: 2026-07-05 — Phase 89 (Printers Klipper/Moonraker) complete (4/4 plans)
 progress:
-  total_phases: 55
-  completed_phases: 42
-  total_plans: 202
-  completed_plans: 198
-  percent: 76
+  total_phases: 95
+  completed_phases: 89
+  total_plans: 320
+  completed_plans: 322
+  percent: 94
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-20)
+See: .planning/PROJECT.md (updated 2026-07-05)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.0 Module Expansion — Utilities + Expenses (new), Printing v1.1 (update)
+**Current focus:** v7.1 Printing Printers (Klipper/Moonraker)
 
 ## Current Position
 
-Phase: 84 (Expenses Advanced) — Not started
-Status: Ready — Phase 83 complete, Phase 84 plans needed
-Last activity: 2026-06-21 — Phase 83 complete (5/5 plans, all EXP-05/06/07/08 verified)
+Phase: 89 (Printers — Klipper/Moonraker) — Complete
+Status: 4/4 plans complete (data layer + list screen + detail sheet + routes/ARB/dashboard)
+Last activity: 2026-07-05 — Phase 89 complete; PRINT-01..07 wired end-to-end
 
 ```
-v7.0 Progress: [██████░░░░] 60% (6/10 phases)
+v7.1 Progress: [██████████] 100% (1/1 phase)
 ```
+
+## Milestone v7.1 — IN PROGRESS
+
+**Goal:** Wire Klipper/Moonraker printer management into the Flutter frontend against the live backend endpoints (no backend changes — all endpoints live in `Hoomi-Modules/printing/docs/api/printers.md`).
+
+| Phase | Name | Requirements | Status |
+|-------|------|-------------|--------|
+| 89 | Printers (Klipper/Moonraker) | PRINT-01..07 | ✅ Complete 2026-07-05 (4/4 plans) |
 
 ## Milestone v7.0 — IN PROGRESS
 
@@ -47,10 +55,8 @@ v7.0 Progress: [██████░░░░] 60% (6/10 phases)
 | 81 | Expenses Foundation | EXP-01, EXP-02, EXP-13 | ✅ Complete 2026-06-20 |
 | 82 | Expenses Core Transactions | EXP-03, EXP-04, EXP-10, EXP-12 | ✅ Complete 2026-06-20 |
 | 83 | Expenses Planning | EXP-05, EXP-06, EXP-07, EXP-08 | ✅ Complete 2026-06-21 |
-| 84 | Expenses Advanced | EXP-09, EXP-11 | Not started |
-| 85 | Printing v1.1 Foundation | PRINT-01, PRINT-02, PRINT-03, PRINT-04 | Not started |
-| 86 | Printing v1.1 Color System | PRINT-05, PRINT-06 | Not started |
-| 87 | Printing v1.1 Advanced | PRINT-07, PRINT-08, PRINT-09 | Not started |
+| 84–88 | Expenses + Printing expansion | various | ✅ Complete 2026-05–06 |
+| 89 | Printers (Klipper/Moonraker) | PRINT-01..07 | ✅ Complete 2026-07-05 |
 
 **Dependency order:**
 
@@ -128,6 +134,11 @@ v7.0 Progress: [██████░░░░] 60% (6/10 phases)
 - Phase 79-04: _DeviceDialog uses StatefulWidget (not Consumer) — dialog passes onSave/onSaveError callbacks; controller accessed by parent ConsumerWidget scope
 - Phase 82-02: FxTransferFormController validates fxRate/sourceAmount/destAmount > 0 before API call (T-82-04 mitigation)
 - Phase 82-02: TransactionDetailController exposes reload() for post-attachment-upload refresh; TransactionListController.delete uses optimistic removal
+- v7.1 Phase 89-01: Status stored as String (not enum) — keeps the in-memory overlay + JSON parse symmetric, no per-field mapping. printerUpdateToJson is the single wire-format authority for the three-state apiKey + clearActiveSpool expansion; auto-generated PrinterUpdate.toJson is intentionally NOT used for PUT paths
+- v7.1 Phase 89-01: fetchPrinters accepts both top-level array and {items: List} response shapes — Phase 88 freezed helpers elsewhere suggested wrappers were coming
+- v7.1 Phase 89-02: List controller only owns list + toggle; createPrinter lives on the same list controller because the form sheet is created from the list screen (matches the PrintingFilamentsController single-surface shape)
+- v7.1 Phase 89-03: Detail controller exposes testConnection() that returns PrinterTestResult verbatim — the UI inspects success first (divergence #4). Form sheet's inline Test button hits the probe endpoint directly (no controller involved since the probe has no side effects)
+- v7.1 Phase 89-04: create + edit sub-routes intentionally build the parent screen because the form is a modal sheet — deep-link path is reserved but the deep link lands somewhere usable
 
 ### Pending Todos
 
@@ -149,10 +160,10 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-06-21
-Stopped at: Phase 83 complete — autonomous mode continuing to Phase 84
+Last session: 2026-07-05
+Stopped at: Phase 89 complete (Printers Klipper/Moonraker — 4/4 plans, all green)
 Resume file: None
 
 ## Next Command
 
-`/gsd:autonomous --from 83 --auto`
+`/gsd:autonomous --from 89 --auto`
