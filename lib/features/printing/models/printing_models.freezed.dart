@@ -6220,3 +6220,2196 @@ abstract class _BreakdownResponse implements BreakdownResponse {
   _$$BreakdownResponseImplCopyWith<_$BreakdownResponseImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+SettingsCreate _$SettingsCreateFromJson(Map<String, dynamic> json) {
+  return _SettingsCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SettingsCreate {
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get lowStockThreshold => throw _privateConstructorUsedError;
+  int get analyticsWindowMonths => throw _privateConstructorUsedError;
+  int get historyRetentionMonths => throw _privateConstructorUsedError;
+
+  /// Serializes this SettingsCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SettingsCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SettingsCreateCopyWith<SettingsCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SettingsCreateCopyWith<$Res> {
+  factory $SettingsCreateCopyWith(
+    SettingsCreate value,
+    $Res Function(SettingsCreate) then,
+  ) = _$SettingsCreateCopyWithImpl<$Res, SettingsCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double lowStockThreshold,
+    int analyticsWindowMonths,
+    int historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class _$SettingsCreateCopyWithImpl<$Res, $Val extends SettingsCreate>
+    implements $SettingsCreateCopyWith<$Res> {
+  _$SettingsCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SettingsCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = null,
+    Object? analyticsWindowMonths = null,
+    Object? historyRetentionMonths = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as double,
+            analyticsWindowMonths: null == analyticsWindowMonths
+                ? _value.analyticsWindowMonths
+                : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                      as int,
+            historyRetentionMonths: null == historyRetentionMonths
+                ? _value.historyRetentionMonths
+                : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SettingsCreateImplCopyWith<$Res>
+    implements $SettingsCreateCopyWith<$Res> {
+  factory _$$SettingsCreateImplCopyWith(
+    _$SettingsCreateImpl value,
+    $Res Function(_$SettingsCreateImpl) then,
+  ) = __$$SettingsCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double lowStockThreshold,
+    int analyticsWindowMonths,
+    int historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class __$$SettingsCreateImplCopyWithImpl<$Res>
+    extends _$SettingsCreateCopyWithImpl<$Res, _$SettingsCreateImpl>
+    implements _$$SettingsCreateImplCopyWith<$Res> {
+  __$$SettingsCreateImplCopyWithImpl(
+    _$SettingsCreateImpl _value,
+    $Res Function(_$SettingsCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SettingsCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = null,
+    Object? analyticsWindowMonths = null,
+    Object? historyRetentionMonths = null,
+  }) {
+    return _then(
+      _$SettingsCreateImpl(
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as double,
+        analyticsWindowMonths: null == analyticsWindowMonths
+            ? _value.analyticsWindowMonths
+            : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                  as int,
+        historyRetentionMonths: null == historyRetentionMonths
+            ? _value.historyRetentionMonths
+            : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SettingsCreateImpl implements _SettingsCreate {
+  const _$SettingsCreateImpl({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.lowStockThreshold = 0.10,
+    this.analyticsWindowMonths = 3,
+    this.historyRetentionMonths = 12,
+  });
+
+  factory _$SettingsCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SettingsCreateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double lowStockThreshold;
+  @override
+  @JsonKey()
+  final int analyticsWindowMonths;
+  @override
+  @JsonKey()
+  final int historyRetentionMonths;
+
+  @override
+  String toString() {
+    return 'SettingsCreate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SettingsCreateImpl &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
+                other.analyticsWindowMonths == analyticsWindowMonths) &&
+            (identical(other.historyRetentionMonths, historyRetentionMonths) ||
+                other.historyRetentionMonths == historyRetentionMonths));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    lowStockThreshold,
+    analyticsWindowMonths,
+    historyRetentionMonths,
+  );
+
+  /// Create a copy of SettingsCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SettingsCreateImplCopyWith<_$SettingsCreateImpl> get copyWith =>
+      __$$SettingsCreateImplCopyWithImpl<_$SettingsCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SettingsCreateImplToJson(this);
+  }
+}
+
+abstract class _SettingsCreate implements SettingsCreate {
+  const factory _SettingsCreate({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double lowStockThreshold,
+    final int analyticsWindowMonths,
+    final int historyRetentionMonths,
+  }) = _$SettingsCreateImpl;
+
+  factory _SettingsCreate.fromJson(Map<String, dynamic> json) =
+      _$SettingsCreateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get lowStockThreshold;
+  @override
+  int get analyticsWindowMonths;
+  @override
+  int get historyRetentionMonths;
+
+  /// Create a copy of SettingsCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SettingsCreateImplCopyWith<_$SettingsCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SettingsUpdate _$SettingsUpdateFromJson(Map<String, dynamic> json) {
+  return _SettingsUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SettingsUpdate {
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get lowStockThreshold => throw _privateConstructorUsedError;
+  int? get analyticsWindowMonths => throw _privateConstructorUsedError;
+  int? get historyRetentionMonths => throw _privateConstructorUsedError;
+
+  /// Serializes this SettingsUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SettingsUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SettingsUpdateCopyWith<SettingsUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SettingsUpdateCopyWith<$Res> {
+  factory $SettingsUpdateCopyWith(
+    SettingsUpdate value,
+    $Res Function(SettingsUpdate) then,
+  ) = _$SettingsUpdateCopyWithImpl<$Res, SettingsUpdate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lowStockThreshold,
+    int? analyticsWindowMonths,
+    int? historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class _$SettingsUpdateCopyWithImpl<$Res, $Val extends SettingsUpdate>
+    implements $SettingsUpdateCopyWith<$Res> {
+  _$SettingsUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SettingsUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = freezed,
+    Object? analyticsWindowMonths = freezed,
+    Object? historyRetentionMonths = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            lowStockThreshold: freezed == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            analyticsWindowMonths: freezed == analyticsWindowMonths
+                ? _value.analyticsWindowMonths
+                : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            historyRetentionMonths: freezed == historyRetentionMonths
+                ? _value.historyRetentionMonths
+                : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SettingsUpdateImplCopyWith<$Res>
+    implements $SettingsUpdateCopyWith<$Res> {
+  factory _$$SettingsUpdateImplCopyWith(
+    _$SettingsUpdateImpl value,
+    $Res Function(_$SettingsUpdateImpl) then,
+  ) = __$$SettingsUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lowStockThreshold,
+    int? analyticsWindowMonths,
+    int? historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class __$$SettingsUpdateImplCopyWithImpl<$Res>
+    extends _$SettingsUpdateCopyWithImpl<$Res, _$SettingsUpdateImpl>
+    implements _$$SettingsUpdateImplCopyWith<$Res> {
+  __$$SettingsUpdateImplCopyWithImpl(
+    _$SettingsUpdateImpl _value,
+    $Res Function(_$SettingsUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SettingsUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = freezed,
+    Object? analyticsWindowMonths = freezed,
+    Object? historyRetentionMonths = freezed,
+  }) {
+    return _then(
+      _$SettingsUpdateImpl(
+        lowStockThreshold: freezed == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        analyticsWindowMonths: freezed == analyticsWindowMonths
+            ? _value.analyticsWindowMonths
+            : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        historyRetentionMonths: freezed == historyRetentionMonths
+            ? _value.historyRetentionMonths
+            : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SettingsUpdateImpl implements _SettingsUpdate {
+  const _$SettingsUpdateImpl({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.lowStockThreshold,
+    this.analyticsWindowMonths,
+    this.historyRetentionMonths,
+  });
+
+  factory _$SettingsUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SettingsUpdateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? lowStockThreshold;
+  @override
+  final int? analyticsWindowMonths;
+  @override
+  final int? historyRetentionMonths;
+
+  @override
+  String toString() {
+    return 'SettingsUpdate(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SettingsUpdateImpl &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
+                other.analyticsWindowMonths == analyticsWindowMonths) &&
+            (identical(other.historyRetentionMonths, historyRetentionMonths) ||
+                other.historyRetentionMonths == historyRetentionMonths));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    lowStockThreshold,
+    analyticsWindowMonths,
+    historyRetentionMonths,
+  );
+
+  /// Create a copy of SettingsUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SettingsUpdateImplCopyWith<_$SettingsUpdateImpl> get copyWith =>
+      __$$SettingsUpdateImplCopyWithImpl<_$SettingsUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SettingsUpdateImplToJson(this);
+  }
+}
+
+abstract class _SettingsUpdate implements SettingsUpdate {
+  const factory _SettingsUpdate({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? lowStockThreshold,
+    final int? analyticsWindowMonths,
+    final int? historyRetentionMonths,
+  }) = _$SettingsUpdateImpl;
+
+  factory _SettingsUpdate.fromJson(Map<String, dynamic> json) =
+      _$SettingsUpdateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get lowStockThreshold;
+  @override
+  int? get analyticsWindowMonths;
+  @override
+  int? get historyRetentionMonths;
+
+  /// Create a copy of SettingsUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SettingsUpdateImplCopyWith<_$SettingsUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SettingsOut _$SettingsOutFromJson(Map<String, dynamic> json) {
+  return _SettingsOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SettingsOut {
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get lowStockThreshold => throw _privateConstructorUsedError;
+  int get analyticsWindowMonths => throw _privateConstructorUsedError;
+  int get historyRetentionMonths => throw _privateConstructorUsedError;
+
+  /// Serializes this SettingsOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SettingsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SettingsOutCopyWith<SettingsOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SettingsOutCopyWith<$Res> {
+  factory $SettingsOutCopyWith(
+    SettingsOut value,
+    $Res Function(SettingsOut) then,
+  ) = _$SettingsOutCopyWithImpl<$Res, SettingsOut>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double lowStockThreshold,
+    int analyticsWindowMonths,
+    int historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class _$SettingsOutCopyWithImpl<$Res, $Val extends SettingsOut>
+    implements $SettingsOutCopyWith<$Res> {
+  _$SettingsOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SettingsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = null,
+    Object? analyticsWindowMonths = null,
+    Object? historyRetentionMonths = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            lowStockThreshold: null == lowStockThreshold
+                ? _value.lowStockThreshold
+                : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                      as double,
+            analyticsWindowMonths: null == analyticsWindowMonths
+                ? _value.analyticsWindowMonths
+                : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                      as int,
+            historyRetentionMonths: null == historyRetentionMonths
+                ? _value.historyRetentionMonths
+                : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SettingsOutImplCopyWith<$Res>
+    implements $SettingsOutCopyWith<$Res> {
+  factory _$$SettingsOutImplCopyWith(
+    _$SettingsOutImpl value,
+    $Res Function(_$SettingsOutImpl) then,
+  ) = __$$SettingsOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double lowStockThreshold,
+    int analyticsWindowMonths,
+    int historyRetentionMonths,
+  });
+}
+
+/// @nodoc
+class __$$SettingsOutImplCopyWithImpl<$Res>
+    extends _$SettingsOutCopyWithImpl<$Res, _$SettingsOutImpl>
+    implements _$$SettingsOutImplCopyWith<$Res> {
+  __$$SettingsOutImplCopyWithImpl(
+    _$SettingsOutImpl _value,
+    $Res Function(_$SettingsOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SettingsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? lowStockThreshold = null,
+    Object? analyticsWindowMonths = null,
+    Object? historyRetentionMonths = null,
+  }) {
+    return _then(
+      _$SettingsOutImpl(
+        lowStockThreshold: null == lowStockThreshold
+            ? _value.lowStockThreshold
+            : lowStockThreshold // ignore: cast_nullable_to_non_nullable
+                  as double,
+        analyticsWindowMonths: null == analyticsWindowMonths
+            ? _value.analyticsWindowMonths
+            : analyticsWindowMonths // ignore: cast_nullable_to_non_nullable
+                  as int,
+        historyRetentionMonths: null == historyRetentionMonths
+            ? _value.historyRetentionMonths
+            : historyRetentionMonths // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SettingsOutImpl implements _SettingsOut {
+  const _$SettingsOutImpl({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.lowStockThreshold = 0.10,
+    this.analyticsWindowMonths = 3,
+    this.historyRetentionMonths = 12,
+  });
+
+  factory _$SettingsOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SettingsOutImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double lowStockThreshold;
+  @override
+  @JsonKey()
+  final int analyticsWindowMonths;
+  @override
+  @JsonKey()
+  final int historyRetentionMonths;
+
+  @override
+  String toString() {
+    return 'SettingsOut(lowStockThreshold: $lowStockThreshold, analyticsWindowMonths: $analyticsWindowMonths, historyRetentionMonths: $historyRetentionMonths)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SettingsOutImpl &&
+            (identical(other.lowStockThreshold, lowStockThreshold) ||
+                other.lowStockThreshold == lowStockThreshold) &&
+            (identical(other.analyticsWindowMonths, analyticsWindowMonths) ||
+                other.analyticsWindowMonths == analyticsWindowMonths) &&
+            (identical(other.historyRetentionMonths, historyRetentionMonths) ||
+                other.historyRetentionMonths == historyRetentionMonths));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    lowStockThreshold,
+    analyticsWindowMonths,
+    historyRetentionMonths,
+  );
+
+  /// Create a copy of SettingsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SettingsOutImplCopyWith<_$SettingsOutImpl> get copyWith =>
+      __$$SettingsOutImplCopyWithImpl<_$SettingsOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SettingsOutImplToJson(this);
+  }
+}
+
+abstract class _SettingsOut implements SettingsOut {
+  const factory _SettingsOut({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double lowStockThreshold,
+    final int analyticsWindowMonths,
+    final int historyRetentionMonths,
+  }) = _$SettingsOutImpl;
+
+  factory _SettingsOut.fromJson(Map<String, dynamic> json) =
+      _$SettingsOutImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get lowStockThreshold;
+  @override
+  int get analyticsWindowMonths;
+  @override
+  int get historyRetentionMonths;
+
+  /// Create a copy of SettingsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SettingsOutImplCopyWith<_$SettingsOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+WidgetConfig _$WidgetConfigFromJson(Map<String, dynamic> json) {
+  return _WidgetConfig.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WidgetConfig {
+  String get id => throw _privateConstructorUsedError;
+  bool get enabled => throw _privateConstructorUsedError;
+  int get sortOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this WidgetConfig to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WidgetConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WidgetConfigCopyWith<WidgetConfig> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WidgetConfigCopyWith<$Res> {
+  factory $WidgetConfigCopyWith(
+    WidgetConfig value,
+    $Res Function(WidgetConfig) then,
+  ) = _$WidgetConfigCopyWithImpl<$Res, WidgetConfig>;
+  @useResult
+  $Res call({String id, bool enabled, int sortOrder});
+}
+
+/// @nodoc
+class _$WidgetConfigCopyWithImpl<$Res, $Val extends WidgetConfig>
+    implements $WidgetConfigCopyWith<$Res> {
+  _$WidgetConfigCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WidgetConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? enabled = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            enabled: null == enabled
+                ? _value.enabled
+                : enabled // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WidgetConfigImplCopyWith<$Res>
+    implements $WidgetConfigCopyWith<$Res> {
+  factory _$$WidgetConfigImplCopyWith(
+    _$WidgetConfigImpl value,
+    $Res Function(_$WidgetConfigImpl) then,
+  ) = __$$WidgetConfigImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, bool enabled, int sortOrder});
+}
+
+/// @nodoc
+class __$$WidgetConfigImplCopyWithImpl<$Res>
+    extends _$WidgetConfigCopyWithImpl<$Res, _$WidgetConfigImpl>
+    implements _$$WidgetConfigImplCopyWith<$Res> {
+  __$$WidgetConfigImplCopyWithImpl(
+    _$WidgetConfigImpl _value,
+    $Res Function(_$WidgetConfigImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WidgetConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? enabled = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _$WidgetConfigImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        enabled: null == enabled
+            ? _value.enabled
+            : enabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WidgetConfigImpl implements _WidgetConfig {
+  const _$WidgetConfigImpl({
+    required this.id,
+    this.enabled = true,
+    this.sortOrder = 0,
+  });
+
+  factory _$WidgetConfigImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WidgetConfigImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final bool enabled;
+  @override
+  @JsonKey()
+  final int sortOrder;
+
+  @override
+  String toString() {
+    return 'WidgetConfig(id: $id, enabled: $enabled, sortOrder: $sortOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WidgetConfigImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.enabled, enabled) || other.enabled == enabled) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, enabled, sortOrder);
+
+  /// Create a copy of WidgetConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WidgetConfigImplCopyWith<_$WidgetConfigImpl> get copyWith =>
+      __$$WidgetConfigImplCopyWithImpl<_$WidgetConfigImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WidgetConfigImplToJson(this);
+  }
+}
+
+abstract class _WidgetConfig implements WidgetConfig {
+  const factory _WidgetConfig({
+    required final String id,
+    final bool enabled,
+    final int sortOrder,
+  }) = _$WidgetConfigImpl;
+
+  factory _WidgetConfig.fromJson(Map<String, dynamic> json) =
+      _$WidgetConfigImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  bool get enabled;
+  @override
+  int get sortOrder;
+
+  /// Create a copy of WidgetConfig
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WidgetConfigImplCopyWith<_$WidgetConfigImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DashboardConfigOut _$DashboardConfigOutFromJson(Map<String, dynamic> json) {
+  return _DashboardConfigOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DashboardConfigOut {
+  List<WidgetConfig> get widgets => throw _privateConstructorUsedError;
+
+  /// Serializes this DashboardConfigOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of DashboardConfigOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $DashboardConfigOutCopyWith<DashboardConfigOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DashboardConfigOutCopyWith<$Res> {
+  factory $DashboardConfigOutCopyWith(
+    DashboardConfigOut value,
+    $Res Function(DashboardConfigOut) then,
+  ) = _$DashboardConfigOutCopyWithImpl<$Res, DashboardConfigOut>;
+  @useResult
+  $Res call({List<WidgetConfig> widgets});
+}
+
+/// @nodoc
+class _$DashboardConfigOutCopyWithImpl<$Res, $Val extends DashboardConfigOut>
+    implements $DashboardConfigOutCopyWith<$Res> {
+  _$DashboardConfigOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of DashboardConfigOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? widgets = null}) {
+    return _then(
+      _value.copyWith(
+            widgets: null == widgets
+                ? _value.widgets
+                : widgets // ignore: cast_nullable_to_non_nullable
+                      as List<WidgetConfig>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$DashboardConfigOutImplCopyWith<$Res>
+    implements $DashboardConfigOutCopyWith<$Res> {
+  factory _$$DashboardConfigOutImplCopyWith(
+    _$DashboardConfigOutImpl value,
+    $Res Function(_$DashboardConfigOutImpl) then,
+  ) = __$$DashboardConfigOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<WidgetConfig> widgets});
+}
+
+/// @nodoc
+class __$$DashboardConfigOutImplCopyWithImpl<$Res>
+    extends _$DashboardConfigOutCopyWithImpl<$Res, _$DashboardConfigOutImpl>
+    implements _$$DashboardConfigOutImplCopyWith<$Res> {
+  __$$DashboardConfigOutImplCopyWithImpl(
+    _$DashboardConfigOutImpl _value,
+    $Res Function(_$DashboardConfigOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of DashboardConfigOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? widgets = null}) {
+    return _then(
+      _$DashboardConfigOutImpl(
+        widgets: null == widgets
+            ? _value._widgets
+            : widgets // ignore: cast_nullable_to_non_nullable
+                  as List<WidgetConfig>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$DashboardConfigOutImpl implements _DashboardConfigOut {
+  const _$DashboardConfigOutImpl({
+    final List<WidgetConfig> widgets = const <WidgetConfig>[],
+  }) : _widgets = widgets;
+
+  factory _$DashboardConfigOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DashboardConfigOutImplFromJson(json);
+
+  final List<WidgetConfig> _widgets;
+  @override
+  @JsonKey()
+  List<WidgetConfig> get widgets {
+    if (_widgets is EqualUnmodifiableListView) return _widgets;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_widgets);
+  }
+
+  @override
+  String toString() {
+    return 'DashboardConfigOut(widgets: $widgets)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DashboardConfigOutImpl &&
+            const DeepCollectionEquality().equals(other._widgets, _widgets));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_widgets));
+
+  /// Create a copy of DashboardConfigOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DashboardConfigOutImplCopyWith<_$DashboardConfigOutImpl> get copyWith =>
+      __$$DashboardConfigOutImplCopyWithImpl<_$DashboardConfigOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DashboardConfigOutImplToJson(this);
+  }
+}
+
+abstract class _DashboardConfigOut implements DashboardConfigOut {
+  const factory _DashboardConfigOut({final List<WidgetConfig> widgets}) =
+      _$DashboardConfigOutImpl;
+
+  factory _DashboardConfigOut.fromJson(Map<String, dynamic> json) =
+      _$DashboardConfigOutImpl.fromJson;
+
+  @override
+  List<WidgetConfig> get widgets;
+
+  /// Create a copy of DashboardConfigOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DashboardConfigOutImplCopyWith<_$DashboardConfigOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DashboardConfigUpdate _$DashboardConfigUpdateFromJson(
+  Map<String, dynamic> json,
+) {
+  return _DashboardConfigUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DashboardConfigUpdate {
+  List<WidgetConfig> get widgets => throw _privateConstructorUsedError;
+
+  /// Serializes this DashboardConfigUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of DashboardConfigUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $DashboardConfigUpdateCopyWith<DashboardConfigUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DashboardConfigUpdateCopyWith<$Res> {
+  factory $DashboardConfigUpdateCopyWith(
+    DashboardConfigUpdate value,
+    $Res Function(DashboardConfigUpdate) then,
+  ) = _$DashboardConfigUpdateCopyWithImpl<$Res, DashboardConfigUpdate>;
+  @useResult
+  $Res call({List<WidgetConfig> widgets});
+}
+
+/// @nodoc
+class _$DashboardConfigUpdateCopyWithImpl<
+  $Res,
+  $Val extends DashboardConfigUpdate
+>
+    implements $DashboardConfigUpdateCopyWith<$Res> {
+  _$DashboardConfigUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of DashboardConfigUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? widgets = null}) {
+    return _then(
+      _value.copyWith(
+            widgets: null == widgets
+                ? _value.widgets
+                : widgets // ignore: cast_nullable_to_non_nullable
+                      as List<WidgetConfig>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$DashboardConfigUpdateImplCopyWith<$Res>
+    implements $DashboardConfigUpdateCopyWith<$Res> {
+  factory _$$DashboardConfigUpdateImplCopyWith(
+    _$DashboardConfigUpdateImpl value,
+    $Res Function(_$DashboardConfigUpdateImpl) then,
+  ) = __$$DashboardConfigUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<WidgetConfig> widgets});
+}
+
+/// @nodoc
+class __$$DashboardConfigUpdateImplCopyWithImpl<$Res>
+    extends
+        _$DashboardConfigUpdateCopyWithImpl<$Res, _$DashboardConfigUpdateImpl>
+    implements _$$DashboardConfigUpdateImplCopyWith<$Res> {
+  __$$DashboardConfigUpdateImplCopyWithImpl(
+    _$DashboardConfigUpdateImpl _value,
+    $Res Function(_$DashboardConfigUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of DashboardConfigUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? widgets = null}) {
+    return _then(
+      _$DashboardConfigUpdateImpl(
+        widgets: null == widgets
+            ? _value._widgets
+            : widgets // ignore: cast_nullable_to_non_nullable
+                  as List<WidgetConfig>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$DashboardConfigUpdateImpl implements _DashboardConfigUpdate {
+  const _$DashboardConfigUpdateImpl({required final List<WidgetConfig> widgets})
+    : _widgets = widgets;
+
+  factory _$DashboardConfigUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DashboardConfigUpdateImplFromJson(json);
+
+  final List<WidgetConfig> _widgets;
+  @override
+  List<WidgetConfig> get widgets {
+    if (_widgets is EqualUnmodifiableListView) return _widgets;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_widgets);
+  }
+
+  @override
+  String toString() {
+    return 'DashboardConfigUpdate(widgets: $widgets)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DashboardConfigUpdateImpl &&
+            const DeepCollectionEquality().equals(other._widgets, _widgets));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_widgets));
+
+  /// Create a copy of DashboardConfigUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DashboardConfigUpdateImplCopyWith<_$DashboardConfigUpdateImpl>
+  get copyWith =>
+      __$$DashboardConfigUpdateImplCopyWithImpl<_$DashboardConfigUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DashboardConfigUpdateImplToJson(this);
+  }
+}
+
+abstract class _DashboardConfigUpdate implements DashboardConfigUpdate {
+  const factory _DashboardConfigUpdate({
+    required final List<WidgetConfig> widgets,
+  }) = _$DashboardConfigUpdateImpl;
+
+  factory _DashboardConfigUpdate.fromJson(Map<String, dynamic> json) =
+      _$DashboardConfigUpdateImpl.fromJson;
+
+  @override
+  List<WidgetConfig> get widgets;
+
+  /// Create a copy of DashboardConfigUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DashboardConfigUpdateImplCopyWith<_$DashboardConfigUpdateImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WeightHistoryEntry _$WeightHistoryEntryFromJson(Map<String, dynamic> json) {
+  return _WeightHistoryEntry.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WeightHistoryEntry {
+  String get id => throw _privateConstructorUsedError;
+  String get source => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get delta => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get resultingWeight => throw _privateConstructorUsedError;
+  String get reason => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+
+  /// Serializes this WeightHistoryEntry to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WeightHistoryEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WeightHistoryEntryCopyWith<WeightHistoryEntry> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WeightHistoryEntryCopyWith<$Res> {
+  factory $WeightHistoryEntryCopyWith(
+    WeightHistoryEntry value,
+    $Res Function(WeightHistoryEntry) then,
+  ) = _$WeightHistoryEntryCopyWithImpl<$Res, WeightHistoryEntry>;
+  @useResult
+  $Res call({
+    String id,
+    String source,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double delta,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double resultingWeight,
+    String reason,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class _$WeightHistoryEntryCopyWithImpl<$Res, $Val extends WeightHistoryEntry>
+    implements $WeightHistoryEntryCopyWith<$Res> {
+  _$WeightHistoryEntryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WeightHistoryEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? source = null,
+    Object? delta = null,
+    Object? resultingWeight = null,
+    Object? reason = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            delta: null == delta
+                ? _value.delta
+                : delta // ignore: cast_nullable_to_non_nullable
+                      as double,
+            resultingWeight: null == resultingWeight
+                ? _value.resultingWeight
+                : resultingWeight // ignore: cast_nullable_to_non_nullable
+                      as double,
+            reason: null == reason
+                ? _value.reason
+                : reason // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WeightHistoryEntryImplCopyWith<$Res>
+    implements $WeightHistoryEntryCopyWith<$Res> {
+  factory _$$WeightHistoryEntryImplCopyWith(
+    _$WeightHistoryEntryImpl value,
+    $Res Function(_$WeightHistoryEntryImpl) then,
+  ) = __$$WeightHistoryEntryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String source,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double delta,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double resultingWeight,
+    String reason,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  });
+}
+
+/// @nodoc
+class __$$WeightHistoryEntryImplCopyWithImpl<$Res>
+    extends _$WeightHistoryEntryCopyWithImpl<$Res, _$WeightHistoryEntryImpl>
+    implements _$$WeightHistoryEntryImplCopyWith<$Res> {
+  __$$WeightHistoryEntryImplCopyWithImpl(
+    _$WeightHistoryEntryImpl _value,
+    $Res Function(_$WeightHistoryEntryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WeightHistoryEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? source = null,
+    Object? delta = null,
+    Object? resultingWeight = null,
+    Object? reason = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(
+      _$WeightHistoryEntryImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        delta: null == delta
+            ? _value.delta
+            : delta // ignore: cast_nullable_to_non_nullable
+                  as double,
+        resultingWeight: null == resultingWeight
+            ? _value.resultingWeight
+            : resultingWeight // ignore: cast_nullable_to_non_nullable
+                  as double,
+        reason: null == reason
+            ? _value.reason
+            : reason // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
+  const _$WeightHistoryEntryImpl({
+    required this.id,
+    this.source = '',
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.delta = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.resultingWeight = 0,
+    this.reason = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+  });
+
+  factory _$WeightHistoryEntryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WeightHistoryEntryImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey()
+  final String source;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double delta;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double resultingWeight;
+  @override
+  @JsonKey()
+  final String reason;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+
+  @override
+  String toString() {
+    return 'WeightHistoryEntry(id: $id, source: $source, delta: $delta, resultingWeight: $resultingWeight, reason: $reason, createdAt: $createdAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WeightHistoryEntryImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.delta, delta) || other.delta == delta) &&
+            (identical(other.resultingWeight, resultingWeight) ||
+                other.resultingWeight == resultingWeight) &&
+            (identical(other.reason, reason) || other.reason == reason) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    source,
+    delta,
+    resultingWeight,
+    reason,
+    createdAt,
+  );
+
+  /// Create a copy of WeightHistoryEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WeightHistoryEntryImplCopyWith<_$WeightHistoryEntryImpl> get copyWith =>
+      __$$WeightHistoryEntryImplCopyWithImpl<_$WeightHistoryEntryImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WeightHistoryEntryImplToJson(this);
+  }
+}
+
+abstract class _WeightHistoryEntry implements WeightHistoryEntry {
+  const factory _WeightHistoryEntry({
+    required final String id,
+    final String source,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double delta,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double resultingWeight,
+    final String reason,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+  }) = _$WeightHistoryEntryImpl;
+
+  factory _WeightHistoryEntry.fromJson(Map<String, dynamic> json) =
+      _$WeightHistoryEntryImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get source;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get delta;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get resultingWeight;
+  @override
+  String get reason;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+
+  /// Create a copy of WeightHistoryEntry
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WeightHistoryEntryImplCopyWith<_$WeightHistoryEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+WeightHistoryList _$WeightHistoryListFromJson(Map<String, dynamic> json) {
+  return _WeightHistoryList.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WeightHistoryList {
+  List<WeightHistoryEntry> get entries => throw _privateConstructorUsedError;
+
+  /// Serializes this WeightHistoryList to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WeightHistoryList
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WeightHistoryListCopyWith<WeightHistoryList> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WeightHistoryListCopyWith<$Res> {
+  factory $WeightHistoryListCopyWith(
+    WeightHistoryList value,
+    $Res Function(WeightHistoryList) then,
+  ) = _$WeightHistoryListCopyWithImpl<$Res, WeightHistoryList>;
+  @useResult
+  $Res call({List<WeightHistoryEntry> entries});
+}
+
+/// @nodoc
+class _$WeightHistoryListCopyWithImpl<$Res, $Val extends WeightHistoryList>
+    implements $WeightHistoryListCopyWith<$Res> {
+  _$WeightHistoryListCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WeightHistoryList
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? entries = null}) {
+    return _then(
+      _value.copyWith(
+            entries: null == entries
+                ? _value.entries
+                : entries // ignore: cast_nullable_to_non_nullable
+                      as List<WeightHistoryEntry>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WeightHistoryListImplCopyWith<$Res>
+    implements $WeightHistoryListCopyWith<$Res> {
+  factory _$$WeightHistoryListImplCopyWith(
+    _$WeightHistoryListImpl value,
+    $Res Function(_$WeightHistoryListImpl) then,
+  ) = __$$WeightHistoryListImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<WeightHistoryEntry> entries});
+}
+
+/// @nodoc
+class __$$WeightHistoryListImplCopyWithImpl<$Res>
+    extends _$WeightHistoryListCopyWithImpl<$Res, _$WeightHistoryListImpl>
+    implements _$$WeightHistoryListImplCopyWith<$Res> {
+  __$$WeightHistoryListImplCopyWithImpl(
+    _$WeightHistoryListImpl _value,
+    $Res Function(_$WeightHistoryListImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WeightHistoryList
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? entries = null}) {
+    return _then(
+      _$WeightHistoryListImpl(
+        entries: null == entries
+            ? _value._entries
+            : entries // ignore: cast_nullable_to_non_nullable
+                  as List<WeightHistoryEntry>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$WeightHistoryListImpl implements _WeightHistoryList {
+  const _$WeightHistoryListImpl({
+    final List<WeightHistoryEntry> entries = const <WeightHistoryEntry>[],
+  }) : _entries = entries;
+
+  factory _$WeightHistoryListImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WeightHistoryListImplFromJson(json);
+
+  final List<WeightHistoryEntry> _entries;
+  @override
+  @JsonKey()
+  List<WeightHistoryEntry> get entries {
+    if (_entries is EqualUnmodifiableListView) return _entries;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_entries);
+  }
+
+  @override
+  String toString() {
+    return 'WeightHistoryList(entries: $entries)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WeightHistoryListImpl &&
+            const DeepCollectionEquality().equals(other._entries, _entries));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_entries));
+
+  /// Create a copy of WeightHistoryList
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WeightHistoryListImplCopyWith<_$WeightHistoryListImpl> get copyWith =>
+      __$$WeightHistoryListImplCopyWithImpl<_$WeightHistoryListImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WeightHistoryListImplToJson(this);
+  }
+}
+
+abstract class _WeightHistoryList implements WeightHistoryList {
+  const factory _WeightHistoryList({final List<WeightHistoryEntry> entries}) =
+      _$WeightHistoryListImpl;
+
+  factory _WeightHistoryList.fromJson(Map<String, dynamic> json) =
+      _$WeightHistoryListImpl.fromJson;
+
+  @override
+  List<WeightHistoryEntry> get entries;
+
+  /// Create a copy of WeightHistoryList
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WeightHistoryListImplCopyWith<_$WeightHistoryListImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BulkSpoolAction _$BulkSpoolActionFromJson(Map<String, dynamic> json) {
+  return _BulkSpoolAction.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BulkSpoolAction {
+  /// One of `delete`, `archive`, `unarchive`.
+  String get action => throw _privateConstructorUsedError;
+
+  /// Serializes this BulkSpoolAction to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BulkSpoolAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BulkSpoolActionCopyWith<BulkSpoolAction> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BulkSpoolActionCopyWith<$Res> {
+  factory $BulkSpoolActionCopyWith(
+    BulkSpoolAction value,
+    $Res Function(BulkSpoolAction) then,
+  ) = _$BulkSpoolActionCopyWithImpl<$Res, BulkSpoolAction>;
+  @useResult
+  $Res call({String action});
+}
+
+/// @nodoc
+class _$BulkSpoolActionCopyWithImpl<$Res, $Val extends BulkSpoolAction>
+    implements $BulkSpoolActionCopyWith<$Res> {
+  _$BulkSpoolActionCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BulkSpoolAction
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? action = null}) {
+    return _then(
+      _value.copyWith(
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BulkSpoolActionImplCopyWith<$Res>
+    implements $BulkSpoolActionCopyWith<$Res> {
+  factory _$$BulkSpoolActionImplCopyWith(
+    _$BulkSpoolActionImpl value,
+    $Res Function(_$BulkSpoolActionImpl) then,
+  ) = __$$BulkSpoolActionImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String action});
+}
+
+/// @nodoc
+class __$$BulkSpoolActionImplCopyWithImpl<$Res>
+    extends _$BulkSpoolActionCopyWithImpl<$Res, _$BulkSpoolActionImpl>
+    implements _$$BulkSpoolActionImplCopyWith<$Res> {
+  __$$BulkSpoolActionImplCopyWithImpl(
+    _$BulkSpoolActionImpl _value,
+    $Res Function(_$BulkSpoolActionImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BulkSpoolAction
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? action = null}) {
+    return _then(
+      _$BulkSpoolActionImpl(
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BulkSpoolActionImpl implements _BulkSpoolAction {
+  const _$BulkSpoolActionImpl({required this.action});
+
+  factory _$BulkSpoolActionImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkSpoolActionImplFromJson(json);
+
+  /// One of `delete`, `archive`, `unarchive`.
+  @override
+  final String action;
+
+  @override
+  String toString() {
+    return 'BulkSpoolAction(action: $action)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BulkSpoolActionImpl &&
+            (identical(other.action, action) || other.action == action));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, action);
+
+  /// Create a copy of BulkSpoolAction
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BulkSpoolActionImplCopyWith<_$BulkSpoolActionImpl> get copyWith =>
+      __$$BulkSpoolActionImplCopyWithImpl<_$BulkSpoolActionImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BulkSpoolActionImplToJson(this);
+  }
+}
+
+abstract class _BulkSpoolAction implements BulkSpoolAction {
+  const factory _BulkSpoolAction({required final String action}) =
+      _$BulkSpoolActionImpl;
+
+  factory _BulkSpoolAction.fromJson(Map<String, dynamic> json) =
+      _$BulkSpoolActionImpl.fromJson;
+
+  /// One of `delete`, `archive`, `unarchive`.
+  @override
+  String get action;
+
+  /// Create a copy of BulkSpoolAction
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BulkSpoolActionImplCopyWith<_$BulkSpoolActionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BulkOperationRequest _$BulkOperationRequestFromJson(Map<String, dynamic> json) {
+  return _BulkOperationRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BulkOperationRequest {
+  List<String> get spoolIds => throw _privateConstructorUsedError;
+  String get action => throw _privateConstructorUsedError;
+
+  /// Serializes this BulkOperationRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BulkOperationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BulkOperationRequestCopyWith<BulkOperationRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BulkOperationRequestCopyWith<$Res> {
+  factory $BulkOperationRequestCopyWith(
+    BulkOperationRequest value,
+    $Res Function(BulkOperationRequest) then,
+  ) = _$BulkOperationRequestCopyWithImpl<$Res, BulkOperationRequest>;
+  @useResult
+  $Res call({List<String> spoolIds, String action});
+}
+
+/// @nodoc
+class _$BulkOperationRequestCopyWithImpl<
+  $Res,
+  $Val extends BulkOperationRequest
+>
+    implements $BulkOperationRequestCopyWith<$Res> {
+  _$BulkOperationRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BulkOperationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? spoolIds = null, Object? action = null}) {
+    return _then(
+      _value.copyWith(
+            spoolIds: null == spoolIds
+                ? _value.spoolIds
+                : spoolIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BulkOperationRequestImplCopyWith<$Res>
+    implements $BulkOperationRequestCopyWith<$Res> {
+  factory _$$BulkOperationRequestImplCopyWith(
+    _$BulkOperationRequestImpl value,
+    $Res Function(_$BulkOperationRequestImpl) then,
+  ) = __$$BulkOperationRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<String> spoolIds, String action});
+}
+
+/// @nodoc
+class __$$BulkOperationRequestImplCopyWithImpl<$Res>
+    extends _$BulkOperationRequestCopyWithImpl<$Res, _$BulkOperationRequestImpl>
+    implements _$$BulkOperationRequestImplCopyWith<$Res> {
+  __$$BulkOperationRequestImplCopyWithImpl(
+    _$BulkOperationRequestImpl _value,
+    $Res Function(_$BulkOperationRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BulkOperationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? spoolIds = null, Object? action = null}) {
+    return _then(
+      _$BulkOperationRequestImpl(
+        spoolIds: null == spoolIds
+            ? _value._spoolIds
+            : spoolIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$BulkOperationRequestImpl implements _BulkOperationRequest {
+  const _$BulkOperationRequestImpl({
+    required final List<String> spoolIds,
+    required this.action,
+  }) : _spoolIds = spoolIds;
+
+  factory _$BulkOperationRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkOperationRequestImplFromJson(json);
+
+  final List<String> _spoolIds;
+  @override
+  List<String> get spoolIds {
+    if (_spoolIds is EqualUnmodifiableListView) return _spoolIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_spoolIds);
+  }
+
+  @override
+  final String action;
+
+  @override
+  String toString() {
+    return 'BulkOperationRequest(spoolIds: $spoolIds, action: $action)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BulkOperationRequestImpl &&
+            const DeepCollectionEquality().equals(other._spoolIds, _spoolIds) &&
+            (identical(other.action, action) || other.action == action));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_spoolIds),
+    action,
+  );
+
+  /// Create a copy of BulkOperationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BulkOperationRequestImplCopyWith<_$BulkOperationRequestImpl>
+  get copyWith =>
+      __$$BulkOperationRequestImplCopyWithImpl<_$BulkOperationRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BulkOperationRequestImplToJson(this);
+  }
+}
+
+abstract class _BulkOperationRequest implements BulkOperationRequest {
+  const factory _BulkOperationRequest({
+    required final List<String> spoolIds,
+    required final String action,
+  }) = _$BulkOperationRequestImpl;
+
+  factory _BulkOperationRequest.fromJson(Map<String, dynamic> json) =
+      _$BulkOperationRequestImpl.fromJson;
+
+  @override
+  List<String> get spoolIds;
+  @override
+  String get action;
+
+  /// Create a copy of BulkOperationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BulkOperationRequestImplCopyWith<_$BulkOperationRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+BulkOperationResult _$BulkOperationResultFromJson(Map<String, dynamic> json) {
+  return _BulkOperationResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BulkOperationResult {
+  int get affected => throw _privateConstructorUsedError;
+  int get requested => throw _privateConstructorUsedError;
+
+  /// Serializes this BulkOperationResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BulkOperationResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BulkOperationResultCopyWith<BulkOperationResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BulkOperationResultCopyWith<$Res> {
+  factory $BulkOperationResultCopyWith(
+    BulkOperationResult value,
+    $Res Function(BulkOperationResult) then,
+  ) = _$BulkOperationResultCopyWithImpl<$Res, BulkOperationResult>;
+  @useResult
+  $Res call({int affected, int requested});
+}
+
+/// @nodoc
+class _$BulkOperationResultCopyWithImpl<$Res, $Val extends BulkOperationResult>
+    implements $BulkOperationResultCopyWith<$Res> {
+  _$BulkOperationResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BulkOperationResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? affected = null, Object? requested = null}) {
+    return _then(
+      _value.copyWith(
+            affected: null == affected
+                ? _value.affected
+                : affected // ignore: cast_nullable_to_non_nullable
+                      as int,
+            requested: null == requested
+                ? _value.requested
+                : requested // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BulkOperationResultImplCopyWith<$Res>
+    implements $BulkOperationResultCopyWith<$Res> {
+  factory _$$BulkOperationResultImplCopyWith(
+    _$BulkOperationResultImpl value,
+    $Res Function(_$BulkOperationResultImpl) then,
+  ) = __$$BulkOperationResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int affected, int requested});
+}
+
+/// @nodoc
+class __$$BulkOperationResultImplCopyWithImpl<$Res>
+    extends _$BulkOperationResultCopyWithImpl<$Res, _$BulkOperationResultImpl>
+    implements _$$BulkOperationResultImplCopyWith<$Res> {
+  __$$BulkOperationResultImplCopyWithImpl(
+    _$BulkOperationResultImpl _value,
+    $Res Function(_$BulkOperationResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BulkOperationResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? affected = null, Object? requested = null}) {
+    return _then(
+      _$BulkOperationResultImpl(
+        affected: null == affected
+            ? _value.affected
+            : affected // ignore: cast_nullable_to_non_nullable
+                  as int,
+        requested: null == requested
+            ? _value.requested
+            : requested // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BulkOperationResultImpl implements _BulkOperationResult {
+  const _$BulkOperationResultImpl({this.affected = 0, this.requested = 0});
+
+  factory _$BulkOperationResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkOperationResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int affected;
+  @override
+  @JsonKey()
+  final int requested;
+
+  @override
+  String toString() {
+    return 'BulkOperationResult(affected: $affected, requested: $requested)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BulkOperationResultImpl &&
+            (identical(other.affected, affected) ||
+                other.affected == affected) &&
+            (identical(other.requested, requested) ||
+                other.requested == requested));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, affected, requested);
+
+  /// Create a copy of BulkOperationResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BulkOperationResultImplCopyWith<_$BulkOperationResultImpl> get copyWith =>
+      __$$BulkOperationResultImplCopyWithImpl<_$BulkOperationResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BulkOperationResultImplToJson(this);
+  }
+}
+
+abstract class _BulkOperationResult implements BulkOperationResult {
+  const factory _BulkOperationResult({
+    final int affected,
+    final int requested,
+  }) = _$BulkOperationResultImpl;
+
+  factory _BulkOperationResult.fromJson(Map<String, dynamic> json) =
+      _$BulkOperationResultImpl.fromJson;
+
+  @override
+  int get affected;
+  @override
+  int get requested;
+
+  /// Create a copy of BulkOperationResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BulkOperationResultImplCopyWith<_$BulkOperationResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

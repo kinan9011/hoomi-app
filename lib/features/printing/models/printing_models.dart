@@ -431,6 +431,161 @@ class BreakdownResponse with _$BreakdownResponse {
       _$BreakdownResponseFromJson(json);
 }
 
+// ─── Settings Models ────────────────────────────────────────────────────────
+// Source: docs/api/settings.md (per divergence mapping — see 88-CONTEXT.md)
+
+@freezed
+class SettingsCreate with _$SettingsCreate {
+  const factory SettingsCreate({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0.10)
+    double lowStockThreshold,
+    @Default(3) int analyticsWindowMonths,
+    @Default(12) int historyRetentionMonths,
+  }) = _SettingsCreate;
+
+  factory SettingsCreate.fromJson(Map<String, dynamic> json) =>
+      _$SettingsCreateFromJson(json);
+}
+
+@freezed
+class SettingsUpdate with _$SettingsUpdate {
+  const factory SettingsUpdate({
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? lowStockThreshold,
+    int? analyticsWindowMonths,
+    int? historyRetentionMonths,
+  }) = _SettingsUpdate;
+
+  factory SettingsUpdate.fromJson(Map<String, dynamic> json) =>
+      _$SettingsUpdateFromJson(json);
+}
+
+@freezed
+class SettingsOut with _$SettingsOut {
+  const factory SettingsOut({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0.10)
+    double lowStockThreshold,
+    @Default(3) int analyticsWindowMonths,
+    @Default(12) int historyRetentionMonths,
+  }) = _SettingsOut;
+
+  factory SettingsOut.fromJson(Map<String, dynamic> json) =>
+      _$SettingsOutFromJson(json);
+}
+
+// ─── Dashboard Config Models ─────────────────────────────────────────────────
+// Source: docs/api/dashboard-config.md (per divergence mapping — see 88-CONTEXT.md)
+
+@freezed
+class WidgetConfig with _$WidgetConfig {
+  const factory WidgetConfig({
+    required String id,
+    @Default(true) bool enabled,
+    @Default(0) int sortOrder,
+  }) = _WidgetConfig;
+
+  factory WidgetConfig.fromJson(Map<String, dynamic> json) =>
+      _$WidgetConfigFromJson(json);
+}
+
+@freezed
+class DashboardConfigOut with _$DashboardConfigOut {
+  @JsonSerializable(explicitToJson: true)
+  const factory DashboardConfigOut({
+    @Default(<WidgetConfig>[]) List<WidgetConfig> widgets,
+  }) = _DashboardConfigOut;
+
+  factory DashboardConfigOut.fromJson(Map<String, dynamic> json) =>
+      _$DashboardConfigOutFromJson(json);
+}
+
+@freezed
+class DashboardConfigUpdate with _$DashboardConfigUpdate {
+  @JsonSerializable(explicitToJson: true)
+  const factory DashboardConfigUpdate({
+    required List<WidgetConfig> widgets,
+  }) = _DashboardConfigUpdate;
+
+  factory DashboardConfigUpdate.fromJson(Map<String, dynamic> json) =>
+      _$DashboardConfigUpdateFromJson(json);
+}
+
+// ─── Weight History Models ───────────────────────────────────────────────────
+// Source: docs/api/weight-history.md (per divergence mapping — see 88-CONTEXT.md)
+
+@freezed
+class WeightHistoryEntry with _$WeightHistoryEntry {
+  const factory WeightHistoryEntry({
+    required String id,
+    @Default('') String source,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double delta,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double resultingWeight,
+    @Default('') String reason,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+  }) = _WeightHistoryEntry;
+
+  factory WeightHistoryEntry.fromJson(Map<String, dynamic> json) =>
+      _$WeightHistoryEntryFromJson(json);
+}
+
+@freezed
+class WeightHistoryList with _$WeightHistoryList {
+  @JsonSerializable(explicitToJson: true)
+  const factory WeightHistoryList({
+    @Default(<WeightHistoryEntry>[]) List<WeightHistoryEntry> entries,
+  }) = _WeightHistoryList;
+
+  factory WeightHistoryList.fromJson(Map<String, dynamic> json) =>
+      _$WeightHistoryListFromJson(json);
+}
+
+// ─── Bulk Operation Models ───────────────────────────────────────────────────
+// Source: docs/api/backup-and-bulk.md (per divergence mapping — see 88-CONTEXT.md)
+
+@freezed
+class BulkSpoolAction with _$BulkSpoolAction {
+  const factory BulkSpoolAction({
+    /// One of `delete`, `archive`, `unarchive`.
+    required String action,
+  }) = _BulkSpoolAction;
+
+  factory BulkSpoolAction.fromJson(Map<String, dynamic> json) =>
+      _$BulkSpoolActionFromJson(json);
+}
+
+@freezed
+class BulkOperationRequest with _$BulkOperationRequest {
+  @JsonSerializable(explicitToJson: true)
+  const factory BulkOperationRequest({
+    required List<String> spoolIds,
+    required String action,
+  }) = _BulkOperationRequest;
+
+  factory BulkOperationRequest.fromJson(Map<String, dynamic> json) =>
+      _$BulkOperationRequestFromJson(json);
+}
+
+@freezed
+class BulkOperationResult with _$BulkOperationResult {
+  const factory BulkOperationResult({
+    @Default(0) int affected,
+    @Default(0) int requested,
+  }) = _BulkOperationResult;
+
+  factory BulkOperationResult.fromJson(Map<String, dynamic> json) =>
+      _$BulkOperationResultFromJson(json);
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

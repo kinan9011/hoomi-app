@@ -488,3 +488,177 @@ Map<String, dynamic> _$$BreakdownResponseImplToJson(
   'byMaterial': instance.byMaterial.map((e) => e.toJson()).toList(),
   'spendByQuarter': instance.spendByQuarter.map((e) => e.toJson()).toList(),
 };
+
+_$SettingsCreateImpl _$$SettingsCreateImplFromJson(Map<String, dynamic> json) =>
+    _$SettingsCreateImpl(
+      lowStockThreshold: json['lowStockThreshold'] == null
+          ? 0.10
+          : _doubleFromJson(json['lowStockThreshold']),
+      analyticsWindowMonths:
+          (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
+      historyRetentionMonths:
+          (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+    );
+
+Map<String, dynamic> _$$SettingsCreateImplToJson(
+  _$SettingsCreateImpl instance,
+) => <String, dynamic>{
+  'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
+  'analyticsWindowMonths': instance.analyticsWindowMonths,
+  'historyRetentionMonths': instance.historyRetentionMonths,
+};
+
+_$SettingsUpdateImpl _$$SettingsUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$SettingsUpdateImpl(
+      lowStockThreshold: _nullableDoubleFromJson(json['lowStockThreshold']),
+      analyticsWindowMonths: (json['analyticsWindowMonths'] as num?)?.toInt(),
+      historyRetentionMonths: (json['historyRetentionMonths'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$SettingsUpdateImplToJson(
+  _$SettingsUpdateImpl instance,
+) => <String, dynamic>{
+  'lowStockThreshold': _nullableDoubleToJson(instance.lowStockThreshold),
+  'analyticsWindowMonths': instance.analyticsWindowMonths,
+  'historyRetentionMonths': instance.historyRetentionMonths,
+};
+
+_$SettingsOutImpl _$$SettingsOutImplFromJson(Map<String, dynamic> json) =>
+    _$SettingsOutImpl(
+      lowStockThreshold: json['lowStockThreshold'] == null
+          ? 0.10
+          : _doubleFromJson(json['lowStockThreshold']),
+      analyticsWindowMonths:
+          (json['analyticsWindowMonths'] as num?)?.toInt() ?? 3,
+      historyRetentionMonths:
+          (json['historyRetentionMonths'] as num?)?.toInt() ?? 12,
+    );
+
+Map<String, dynamic> _$$SettingsOutImplToJson(_$SettingsOutImpl instance) =>
+    <String, dynamic>{
+      'lowStockThreshold': _doubleToJson(instance.lowStockThreshold),
+      'analyticsWindowMonths': instance.analyticsWindowMonths,
+      'historyRetentionMonths': instance.historyRetentionMonths,
+    };
+
+_$WidgetConfigImpl _$$WidgetConfigImplFromJson(Map<String, dynamic> json) =>
+    _$WidgetConfigImpl(
+      id: json['id'] as String,
+      enabled: json['enabled'] as bool? ?? true,
+      sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$WidgetConfigImplToJson(_$WidgetConfigImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'enabled': instance.enabled,
+      'sortOrder': instance.sortOrder,
+    };
+
+_$DashboardConfigOutImpl _$$DashboardConfigOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$DashboardConfigOutImpl(
+  widgets:
+      (json['widgets'] as List<dynamic>?)
+          ?.map((e) => WidgetConfig.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <WidgetConfig>[],
+);
+
+Map<String, dynamic> _$$DashboardConfigOutImplToJson(
+  _$DashboardConfigOutImpl instance,
+) => <String, dynamic>{
+  'widgets': instance.widgets.map((e) => e.toJson()).toList(),
+};
+
+_$DashboardConfigUpdateImpl _$$DashboardConfigUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$DashboardConfigUpdateImpl(
+  widgets: (json['widgets'] as List<dynamic>)
+      .map((e) => WidgetConfig.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$$DashboardConfigUpdateImplToJson(
+  _$DashboardConfigUpdateImpl instance,
+) => <String, dynamic>{
+  'widgets': instance.widgets.map((e) => e.toJson()).toList(),
+};
+
+_$WeightHistoryEntryImpl _$$WeightHistoryEntryImplFromJson(
+  Map<String, dynamic> json,
+) => _$WeightHistoryEntryImpl(
+  id: json['id'] as String,
+  source: json['source'] as String? ?? '',
+  delta: json['delta'] == null ? 0 : _doubleFromJson(json['delta']),
+  resultingWeight: json['resultingWeight'] == null
+      ? 0
+      : _doubleFromJson(json['resultingWeight']),
+  reason: json['reason'] as String? ?? '',
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+);
+
+Map<String, dynamic> _$$WeightHistoryEntryImplToJson(
+  _$WeightHistoryEntryImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'source': instance.source,
+  'delta': _doubleToJson(instance.delta),
+  'resultingWeight': _doubleToJson(instance.resultingWeight),
+  'reason': instance.reason,
+  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+};
+
+_$WeightHistoryListImpl _$$WeightHistoryListImplFromJson(
+  Map<String, dynamic> json,
+) => _$WeightHistoryListImpl(
+  entries:
+      (json['entries'] as List<dynamic>?)
+          ?.map((e) => WeightHistoryEntry.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <WeightHistoryEntry>[],
+);
+
+Map<String, dynamic> _$$WeightHistoryListImplToJson(
+  _$WeightHistoryListImpl instance,
+) => <String, dynamic>{
+  'entries': instance.entries.map((e) => e.toJson()).toList(),
+};
+
+_$BulkSpoolActionImpl _$$BulkSpoolActionImplFromJson(
+  Map<String, dynamic> json,
+) => _$BulkSpoolActionImpl(action: json['action'] as String);
+
+Map<String, dynamic> _$$BulkSpoolActionImplToJson(
+  _$BulkSpoolActionImpl instance,
+) => <String, dynamic>{'action': instance.action};
+
+_$BulkOperationRequestImpl _$$BulkOperationRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$BulkOperationRequestImpl(
+  spoolIds: (json['spoolIds'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList(),
+  action: json['action'] as String,
+);
+
+Map<String, dynamic> _$$BulkOperationRequestImplToJson(
+  _$BulkOperationRequestImpl instance,
+) => <String, dynamic>{
+  'spoolIds': instance.spoolIds,
+  'action': instance.action,
+};
+
+_$BulkOperationResultImpl _$$BulkOperationResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$BulkOperationResultImpl(
+  affected: (json['affected'] as num?)?.toInt() ?? 0,
+  requested: (json['requested'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$BulkOperationResultImplToJson(
+  _$BulkOperationResultImpl instance,
+) => <String, dynamic>{
+  'affected': instance.affected,
+  'requested': instance.requested,
+};

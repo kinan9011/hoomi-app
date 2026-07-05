@@ -55,4 +55,55 @@ abstract final class PrintingApiPaths {
 
   /// Spool label PNG image.
   static String spoolLabel(String id) => '/api/v1/labelmaker/spool/$id';
+
+  // --- Manufacturers ---
+
+  /// List / create manufacturers.
+  static const String manufacturers = '/api/v1/printing/manufacturers';
+
+  /// GET / PUT / DELETE a single manufacturer.
+  static String manufacturer(String id) =>
+      '/api/v1/printing/manufacturers/$id';
+
+  // --- Extra Field Definitions (FOUND-01) ---
+
+  /// List / create extra-field definitions for a given entity.
+  /// Query: ?entity=manufacturer|filament|spool (see divergence #21 for inline error shape).
+  static const String extraFieldDefs = '/api/v1/printing/extra-field-defs';
+
+  /// GET / PUT / DELETE a single extra-field definition.
+  static String extraFieldDef(String id) =>
+      '/api/v1/printing/extra-field-defs/$id';
+
+  // --- Printers (Phase 89) ---
+
+  static const String printers = '/api/v1/printing/printers';
+
+  static String printer(String id) => '/api/v1/printing/printers/$id';
+
+  static String printerTest(String id) => '/api/v1/printing/printers/$id/test';
+
+  static String printerToggle(String id) =>
+      '/api/v1/printing/printers/$id/toggle';
+
+  // --- Settings + Dashboard-config (Phase 90) ---
+
+  static const String settings = '/api/v1/printing/settings';
+
+  static const String dashboardConfig = '/api/v1/printing/dashboard-config';
+
+  // --- Backup (Phase 92) ---
+
+  static const String backupExport = '/api/v1/printing/backup/export';
+
+  static const String backupImport = '/api/v1/printing/backup/import';
+
+  // --- Spool Bulk + Batch + Weight History (Phase 91) ---
+
+  static const String spoolsBulk = '/api/v1/printing/spools/bulk';
+
+  static const String spoolsBatch = '/api/v1/printing/spools/batch';
+
+  static String spoolWeightHistory(String id) =>
+      '/api/v1/printing/spools/$id/weight-history';
 }
