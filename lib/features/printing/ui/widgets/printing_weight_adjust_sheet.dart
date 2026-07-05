@@ -31,9 +31,7 @@ class _PrintingWeightAdjustSheetState
   late final TextEditingController _notesCtrl;
   double _previewWeight = 0;
   bool _submitting = false;
-  double _maxRemaining = 0;
-  double _weightTotalHint = 0;
-  double _weightUsedHint = 0;
+  bool _isValid = false;
 
   @override
   void initState() {
@@ -44,15 +42,7 @@ class _PrintingWeightAdjustSheetState
     );
     _notesCtrl = TextEditingController();
     _weightCtrl.addListener(_onWeightChanged);
-    // Compute cap once at open; if the user reloads the sheet the cap refreshes.
-    final initialSpoolState =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
-    final s = initialSpoolState.spool;
-    _maxRemaining = s != null
-        ? (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity)
-        : widget.currentWeight;
-    _weightTotalHint = s?.weightTotal ?? widget.currentWeight;
-    _weightUsedHint = s?.weightUsed ?? 0.0;
+    _recomputeValid();
   }
 
   void _onWeightChanged() {
@@ -60,6 +50,19 @@ class _PrintingWeightAdjustSheetState
     if (parsed != null && parsed >= 0) {
       setState(() => _previewWeight = parsed);
     }
+    _recomputeValid();
+  }
+
+  void _recomputeValid() {
+    final spoolState =
+        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final s = spoolState.spool;
+    final maxRemaining = s != null
+        ? (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity)
+        : widget.currentWeight;
+    final parsed = double.tryParse(_weightCtrl.text.trim());
+    final ok = parsed != null && parsed >= 0 && parsed <= maxRemaining;
+    if (ok != _isValid) setState(() => _isValid = ok);
   }
 
   @override
@@ -77,11 +80,17 @@ class _PrintingWeightAdjustSheetState
 
     // Cap check: refuse over-cap input even if the validator was bypassed.
     // divergence #3/#15: backend rolls back if weightUsed > weightTotal.
-    if (newRemaining > _maxRemaining) {
+    final spoolState =
+        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
+    final s = spoolState.spool;
+    final maxRemaining = s != null
+        ? (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity)
+        : widget.currentWeight;
+    if (newRemaining > maxRemaining) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Maximum remaining weight is ${_maxRemaining.toStringAsFixed(0)} g',
+            'Maximum remaining weight is ${maxRemaining.toStringAsFixed(0)} g',
           ),
         ),
       );
@@ -92,8 +101,6 @@ class _PrintingWeightAdjustSheetState
 
     // CR-01: The user enters the *new remaining* weight. WeightAdjustment.weightUsed
     // expects the *consumed* amount. Compute consumed = old remaining - new remaining.
-    final spoolState =
-        ref.read(printingSpoolDetailControllerProvider(widget.spoolId));
     final currentRemaining =
         spoolState.spool?.weightRemaining ?? widget.currentWeight;
     final consumed =
@@ -129,7 +136,13 @@ class _PrintingWeightAdjustSheetState
     final textTheme = Theme.of(context).textTheme;
     final spoolState =
         ref.watch(printingSpoolDetailControllerProvider(widget.spoolId));
-    final initialWeightG = spoolState.spool?.weightTotal ?? widget.currentWeight;
+    final s = spoolState.spool;
+    final initialWeightG = s?.weightTotal ?? widget.currentWeight;
+    final maxRemaining = s != null
+        ? (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity)
+        : widget.currentWeight;
+    final weightTotalHint = s?.weightTotal ?? widget.currentWeight;
+    final weightUsedHint = s?.weightUsed ?? 0.0;
 
     return SafeArea(
       child: Padding(
@@ -187,19 +200,19 @@ class _PrintingWeightAdjustSheetState
                     if (parsed == null || parsed < 0) {
                       return 'Enter a positive number';
                     }
-                    if (parsed > _maxRemaining) {
-                      return 'Max ${_maxRemaining.toStringAsFixed(0)} g '
-                          '(used ${_weightUsedHint.toStringAsFixed(0)} of '
-                          '${_weightTotalHint.toStringAsFixed(0)})';
+                    if (parsed > maxRemaining) {
+                      return 'Max ${maxRemaining.toStringAsFixed(0)} g '
+                          '(used ${weightUsedHint.toStringAsFixed(0)} of '
+                          '${weightTotalHint.toStringAsFixed(0)})';
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: HoomiSpacing.xs),
                 Text(
-                  'Remaining capacity: ${_maxRemaining.toStringAsFixed(0)} g '
-                  '(of ${_weightTotalHint.toStringAsFixed(0)} g total, '
-                  '${_weightUsedHint.toStringAsFixed(0)} g used)',
+                  'Remaining capacity: ${maxRemaining.toStringAsFixed(0)} g '
+                  '(of ${weightTotalHint.toStringAsFixed(0)} g total, '
+                  '${weightUsedHint.toStringAsFixed(0)} g used)',
                   style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -220,7 +233,9 @@ class _PrintingWeightAdjustSheetState
                     const SizedBox(width: HoomiSpacing.sm),
                     Expanded(
                       child: FilledButton(
-                        onPressed: _submitting ? null : _doSubmit,
+                        onPressed: (_submitting || !_isValid)
+                            ? null
+                            : _doSubmit,
                         child: _submitting
                             ? const SizedBox(
                                 width: 20,
