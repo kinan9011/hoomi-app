@@ -11,6 +11,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/printing_printer_detail_controller.dart';
+import '../data/printing_printers_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_printer_card.dart';
 import 'widgets/printing_printer_form_sheet.dart';
@@ -143,8 +144,8 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                     _DetailRow(
                       label: l10n.printingPrinterFieldApiKey,
                       value: printer.hasApiKey
-                          ? l10n.save
-                          : l10n.printingPrinterApiKeyClear,
+                          ? l10n.printingPrinterApiKeyStored
+                          : l10n.printingPrinterApiKeyNotSet,
                     ),
                   ],
                 ),
@@ -345,19 +346,24 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
 
     if (confirmed != true) return;
 
-    await notifier.delete();
+    // Route through the list controller (spool pattern) so the list
+    // refreshes after the user pops back. The detail controller's delete()
+    // is preserved for non-list callers.
+    await ref
+        .read(printingPrintersControllerProvider.notifier)
+        .deletePrinter(printerId);
     if (!context.mounted) return;
-    final state = ref.read(printingPrinterDetailControllerProvider(printerId));
-    if (state.mutationStatus == PrintingPrinterMutationStatus.success) {
+    final listState = ref.read(printingPrintersControllerProvider);
+    if (listState.mutationStatus == PrintingPrintersMutationStatus.success) {
       context.pop();
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(content: Text(l10n.printingPrinterDeletedSnackbar)),
         );
-    } else if (state.mutationStatus == PrintingPrinterMutationStatus.failure) {
+    } else if (listState.mutationStatus == PrintingPrintersMutationStatus.failure) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_errorMessage(l10n, state.error))),
+        SnackBar(content: Text(_errorMessage(l10n, listState.error))),
       );
     }
   }
