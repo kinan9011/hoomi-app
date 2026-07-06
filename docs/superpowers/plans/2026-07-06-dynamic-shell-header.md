@@ -427,6 +427,8 @@ git commit -m "test(shell): cover page header rendering"
 
 The header is set inside `build` (via a post-frame callback) rather than `didChangeDependencies`. Reason: Riverpod `ref.watch` does not register a dependency that re-triggers `didChangeDependencies`, so edit+reload would leave the header stale. Posting the set from `build` guarantees the header stays in sync with `state.location`.
 
+The header passes `leading: const BackButton()` explicitly. Reason: `AdaptiveShell`'s compact + medium `Scaffold` has a `drawer:` attached, and Flutter's `AppBar` rendering rule shows the built-in `DrawerButton` (not a `BackButton`) whenever `hasDrawer == true`, regardless of `automaticallyImplyLeading`. Supplying an explicit `leading` makes the AppBar use ours and skip the auto-insert.
+
 Overwrite `lib/features/locations/ui/location_detail_screen.dart` with:
 
 ```dart
@@ -480,6 +482,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
     if (location != null) {
       final header = PageHeader(
         title: location.name,
+        leading: const BackButton(),
         actions: [
           _LocationActionsMenu(
             locationId: widget.locationId,
