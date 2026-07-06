@@ -154,8 +154,12 @@ void main() {
     expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
   });
 
-  testWidgets('Back button present when header is set', (tester) async {
-    await _pumpCompact(tester, header: const PageHeader(title: 'Bedroom'));
+  testWidgets('Header leading is honored when set', (tester) async {
+    await _pumpCompact(
+      tester,
+      header: const PageHeader(title: 'Bedroom', leading: BackButton()),
+    );
     expect(find.byTooltip('Back'), findsOneWidget);
+    expect(find.byTooltip('Open navigation menu'), findsNothing);
   });
 }
