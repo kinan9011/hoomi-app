@@ -631,6 +631,46 @@ class PrintingRepository {
         .toList(growable: false);
   }
 
+  // ─── Backup (Phase 92) ─────────────────────────────────────────────────────
+  // docs/api/backup-and-bulk.md. Divergences #10 (informational imported
+  // count), #11 (25 MiB cap — caller enforces client-side), #12 (merge
+  // strategy, silent dedup by UUID).
+
+  /// GET /backup/export. Returns the consolidated JSON envelope. The
+  /// individual entity arrays stay as `dynamic` per the contract — the
+  /// server uses snake_case backup DTOs (not the camelCase REST DTOs).
+  Future<BackupExportResponse> exportBackup({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.backupExport,
+        cancelToken: cancelToken,
+      ),
+    );
+    return BackupExportResponse.fromJson(response.data ?? const {});
+  }
+
+  /// POST /backup/import. [bytes] must be a valid JSON payload ≤ 25 MiB
+  /// (divergence #11). The returned `imported` count is a
+  /// pre/post snapshot diff, not an exact count of inserts (divergence
+  /// #10) — surface it as "approximately N items merged".
+  Future<BackupImportResult> importBackup(
+    List<int> bytes, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.backupImport,
+        data: bytes,
+        options: Options(
+          contentType: 'application/json',
+          responseType: ResponseType.json,
+        ),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BackupImportResult.fromJson(response.data ?? const {});
+  }
+
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(

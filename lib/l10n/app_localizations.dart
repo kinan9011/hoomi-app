@@ -12559,6 +12559,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not unlink transaction. Try again.'**
   String get expensesEventUnlinkError;
+
+  /// Title of the printing backup screen (Phase 92)
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get printingBackupTitle;
+
+  /// Section header for the export panel on the printing backup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get printingBackupExportSection;
+
+  /// Section header for the import panel on the printing backup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get printingBackupImportSection;
+
+  /// Primary button to trigger a backup export
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get printingBackupExportButton;
+
+  /// Primary button to trigger a backup import
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get printingBackupImportButton;
+
+  /// Loading label while the export request is in flight
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting backup…'**
+  String get printingBackupExporting;
+
+  /// Loading label while the import request is in flight
+  ///
+  /// In en, this message translates to:
+  /// **'Importing backup…'**
+  String get printingBackupImporting;
+
+  /// Snackbar after a successful backup export
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exported'**
+  String get printingBackupExportSuccess;
+
+  /// Title of the pre-import confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Import this backup?'**
+  String get printingBackupImportConfirmTitle;
+
+  /// Body of the pre-import confirmation dialog (divergence #12 silent dedup)
+  ///
+  /// In en, this message translates to:
+  /// **'Existing items with the same UUID will be skipped silently. {count} items will be merged.'**
+  String printingBackupImportConfirmBody(int count);
+
+  /// Confirm button on the import dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get printingBackupImportCta;
+
+  /// Snackbar after a successful import (divergence #10 informational count)
+  ///
+  /// In en, this message translates to:
+  /// **'Approximately {imported} items merged'**
+  String printingBackupImportSuccess(int imported);
+
+  /// Optional follow-up snackbar line showing duplicates skipped (divergence #12)
+  ///
+  /// In en, this message translates to:
+  /// **'{skipped} skipped'**
+  String printingBackupImportSkipped(int skipped);
+
+  /// Optional follow-up snackbar line showing server-reported errors
+  ///
+  /// In en, this message translates to:
+  /// **'{count} errors'**
+  String printingBackupImportErrors(int count);
+
+  /// Snackbar when the selected import file exceeds the 25 MiB cap (divergence #11)
+  ///
+  /// In en, this message translates to:
+  /// **'File too large (max 25 MB)'**
+  String get printingBackupFileTooLarge;
+
+  /// Pre-import preview line for filament count
+  ///
+  /// In en, this message translates to:
+  /// **'Filaments: {count}'**
+  String printingBackupPreviewFilaments(int count);
+
+  /// Pre-import preview line for spool count
+  ///
+  /// In en, this message translates to:
+  /// **'Spools: {count}'**
+  String printingBackupPreviewSpools(int count);
+
+  /// Pre-import preview line for print-job count
+  ///
+  /// In en, this message translates to:
+  /// **'Print jobs: {count}'**
+  String printingBackupPreviewPrintJobs(int count);
+
+  /// Pre-import preview line for manufacturer count
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturers: {count}'**
+  String printingBackupPreviewManufacturers(int count);
+
+  /// Pre-import preview line for extra-field-def count
+  ///
+  /// In en, this message translates to:
+  /// **'Extra fields: {count}'**
+  String printingBackupPreviewExtraFieldDefs(int count);
+
+  /// Pre-import preview line indicating the settings block is non-empty
+  ///
+  /// In en, this message translates to:
+  /// **'Settings included'**
+  String get printingBackupPreviewSettings;
+
+  /// ListTile label in the printing settings sheet that navigates to the backup screen (Phase 92)
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get printingBackupSettingsSheetEntry;
+
+  /// Snackbar when the import network call fails
+  ///
+  /// In en, this message translates to:
+  /// **'Backup import failed. Try again.'**
+  String get printingBackupImportFailed;
+
+  /// Snackbar when the export network call fails
+  ///
+  /// In en, this message translates to:
+  /// **'Backup export failed. Try again.'**
+  String get printingBackupExportFailed;
 }
 
 class _AppLocalizationsDelegate

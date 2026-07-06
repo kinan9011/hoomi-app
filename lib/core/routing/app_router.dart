@@ -92,6 +92,7 @@ import '../../features/settings/ui/tools_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
 import '../../features/settings/ui/trash_screen.dart';
+import '../../features/printing/ui/printing_backup_screen.dart';
 import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
@@ -594,6 +595,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'settings',
                     builder: (c, s) => const PrintingSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'backup',
+                    builder: (c, s) => const PrintingBackupScreen(),
                   ),
                   GoRoute(
                     path: 'dashboard-config',
@@ -1268,6 +1273,7 @@ abstract final class AppRoutes {
   // printing_settings_sheet.dart).
   static const printingSettings = '/3d-printing/settings';
   static const printingDashboardConfig = '/3d-printing/dashboard-config';
+  static const printingBackup = '/3d-printing/backup';
   static const subscriptionTracker = '/subscription-tracker';
   static const subscriptionTrackerAll = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = '/subscription-tracker/create';

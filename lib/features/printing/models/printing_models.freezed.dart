@@ -10979,3 +10979,614 @@ abstract class _PrinterTestResult implements PrinterTestResult {
   _$$PrinterTestResultImplCopyWith<_$PrinterTestResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+BackupExportResponse _$BackupExportResponseFromJson(Map<String, dynamic> json) {
+  return _BackupExportResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupExportResponse {
+  int get version => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get exportedAt => throw _privateConstructorUsedError;
+  List<dynamic> get filaments => throw _privateConstructorUsedError;
+  List<dynamic> get spools => throw _privateConstructorUsedError;
+  List<dynamic> get printJobs => throw _privateConstructorUsedError;
+  List<dynamic> get manufacturers => throw _privateConstructorUsedError;
+  Map<String, dynamic> get settings => throw _privateConstructorUsedError;
+  List<dynamic> get extraFieldDefs => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupExportResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupExportResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupExportResponseCopyWith<BackupExportResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupExportResponseCopyWith<$Res> {
+  factory $BackupExportResponseCopyWith(
+    BackupExportResponse value,
+    $Res Function(BackupExportResponse) then,
+  ) = _$BackupExportResponseCopyWithImpl<$Res, BackupExportResponse>;
+  @useResult
+  $Res call({
+    int version,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? exportedAt,
+    List<dynamic> filaments,
+    List<dynamic> spools,
+    List<dynamic> printJobs,
+    List<dynamic> manufacturers,
+    Map<String, dynamic> settings,
+    List<dynamic> extraFieldDefs,
+  });
+}
+
+/// @nodoc
+class _$BackupExportResponseCopyWithImpl<
+  $Res,
+  $Val extends BackupExportResponse
+>
+    implements $BackupExportResponseCopyWith<$Res> {
+  _$BackupExportResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupExportResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? version = null,
+    Object? exportedAt = freezed,
+    Object? filaments = null,
+    Object? spools = null,
+    Object? printJobs = null,
+    Object? manufacturers = null,
+    Object? settings = null,
+    Object? extraFieldDefs = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            version: null == version
+                ? _value.version
+                : version // ignore: cast_nullable_to_non_nullable
+                      as int,
+            exportedAt: freezed == exportedAt
+                ? _value.exportedAt
+                : exportedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            filaments: null == filaments
+                ? _value.filaments
+                : filaments // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>,
+            spools: null == spools
+                ? _value.spools
+                : spools // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>,
+            printJobs: null == printJobs
+                ? _value.printJobs
+                : printJobs // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>,
+            manufacturers: null == manufacturers
+                ? _value.manufacturers
+                : manufacturers // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>,
+            settings: null == settings
+                ? _value.settings
+                : settings // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            extraFieldDefs: null == extraFieldDefs
+                ? _value.extraFieldDefs
+                : extraFieldDefs // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupExportResponseImplCopyWith<$Res>
+    implements $BackupExportResponseCopyWith<$Res> {
+  factory _$$BackupExportResponseImplCopyWith(
+    _$BackupExportResponseImpl value,
+    $Res Function(_$BackupExportResponseImpl) then,
+  ) = __$$BackupExportResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int version,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? exportedAt,
+    List<dynamic> filaments,
+    List<dynamic> spools,
+    List<dynamic> printJobs,
+    List<dynamic> manufacturers,
+    Map<String, dynamic> settings,
+    List<dynamic> extraFieldDefs,
+  });
+}
+
+/// @nodoc
+class __$$BackupExportResponseImplCopyWithImpl<$Res>
+    extends _$BackupExportResponseCopyWithImpl<$Res, _$BackupExportResponseImpl>
+    implements _$$BackupExportResponseImplCopyWith<$Res> {
+  __$$BackupExportResponseImplCopyWithImpl(
+    _$BackupExportResponseImpl _value,
+    $Res Function(_$BackupExportResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupExportResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? version = null,
+    Object? exportedAt = freezed,
+    Object? filaments = null,
+    Object? spools = null,
+    Object? printJobs = null,
+    Object? manufacturers = null,
+    Object? settings = null,
+    Object? extraFieldDefs = null,
+  }) {
+    return _then(
+      _$BackupExportResponseImpl(
+        version: null == version
+            ? _value.version
+            : version // ignore: cast_nullable_to_non_nullable
+                  as int,
+        exportedAt: freezed == exportedAt
+            ? _value.exportedAt
+            : exportedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        filaments: null == filaments
+            ? _value._filaments
+            : filaments // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>,
+        spools: null == spools
+            ? _value._spools
+            : spools // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>,
+        printJobs: null == printJobs
+            ? _value._printJobs
+            : printJobs // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>,
+        manufacturers: null == manufacturers
+            ? _value._manufacturers
+            : manufacturers // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>,
+        settings: null == settings
+            ? _value._settings
+            : settings // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        extraFieldDefs: null == extraFieldDefs
+            ? _value._extraFieldDefs
+            : extraFieldDefs // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupExportResponseImpl implements _BackupExportResponse {
+  const _$BackupExportResponseImpl({
+    this.version = 1,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.exportedAt,
+    final List<dynamic> filaments = const <dynamic>[],
+    final List<dynamic> spools = const <dynamic>[],
+    final List<dynamic> printJobs = const <dynamic>[],
+    final List<dynamic> manufacturers = const <dynamic>[],
+    final Map<String, dynamic> settings = const <String, dynamic>{},
+    final List<dynamic> extraFieldDefs = const <dynamic>[],
+  }) : _filaments = filaments,
+       _spools = spools,
+       _printJobs = printJobs,
+       _manufacturers = manufacturers,
+       _settings = settings,
+       _extraFieldDefs = extraFieldDefs;
+
+  factory _$BackupExportResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupExportResponseImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int version;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? exportedAt;
+  final List<dynamic> _filaments;
+  @override
+  @JsonKey()
+  List<dynamic> get filaments {
+    if (_filaments is EqualUnmodifiableListView) return _filaments;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_filaments);
+  }
+
+  final List<dynamic> _spools;
+  @override
+  @JsonKey()
+  List<dynamic> get spools {
+    if (_spools is EqualUnmodifiableListView) return _spools;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_spools);
+  }
+
+  final List<dynamic> _printJobs;
+  @override
+  @JsonKey()
+  List<dynamic> get printJobs {
+    if (_printJobs is EqualUnmodifiableListView) return _printJobs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_printJobs);
+  }
+
+  final List<dynamic> _manufacturers;
+  @override
+  @JsonKey()
+  List<dynamic> get manufacturers {
+    if (_manufacturers is EqualUnmodifiableListView) return _manufacturers;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_manufacturers);
+  }
+
+  final Map<String, dynamic> _settings;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get settings {
+    if (_settings is EqualUnmodifiableMapView) return _settings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_settings);
+  }
+
+  final List<dynamic> _extraFieldDefs;
+  @override
+  @JsonKey()
+  List<dynamic> get extraFieldDefs {
+    if (_extraFieldDefs is EqualUnmodifiableListView) return _extraFieldDefs;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_extraFieldDefs);
+  }
+
+  @override
+  String toString() {
+    return 'BackupExportResponse(version: $version, exportedAt: $exportedAt, filaments: $filaments, spools: $spools, printJobs: $printJobs, manufacturers: $manufacturers, settings: $settings, extraFieldDefs: $extraFieldDefs)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupExportResponseImpl &&
+            (identical(other.version, version) || other.version == version) &&
+            (identical(other.exportedAt, exportedAt) ||
+                other.exportedAt == exportedAt) &&
+            const DeepCollectionEquality().equals(
+              other._filaments,
+              _filaments,
+            ) &&
+            const DeepCollectionEquality().equals(other._spools, _spools) &&
+            const DeepCollectionEquality().equals(
+              other._printJobs,
+              _printJobs,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._manufacturers,
+              _manufacturers,
+            ) &&
+            const DeepCollectionEquality().equals(other._settings, _settings) &&
+            const DeepCollectionEquality().equals(
+              other._extraFieldDefs,
+              _extraFieldDefs,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    version,
+    exportedAt,
+    const DeepCollectionEquality().hash(_filaments),
+    const DeepCollectionEquality().hash(_spools),
+    const DeepCollectionEquality().hash(_printJobs),
+    const DeepCollectionEquality().hash(_manufacturers),
+    const DeepCollectionEquality().hash(_settings),
+    const DeepCollectionEquality().hash(_extraFieldDefs),
+  );
+
+  /// Create a copy of BackupExportResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupExportResponseImplCopyWith<_$BackupExportResponseImpl>
+  get copyWith =>
+      __$$BackupExportResponseImplCopyWithImpl<_$BackupExportResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupExportResponseImplToJson(this);
+  }
+}
+
+abstract class _BackupExportResponse implements BackupExportResponse {
+  const factory _BackupExportResponse({
+    final int version,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? exportedAt,
+    final List<dynamic> filaments,
+    final List<dynamic> spools,
+    final List<dynamic> printJobs,
+    final List<dynamic> manufacturers,
+    final Map<String, dynamic> settings,
+    final List<dynamic> extraFieldDefs,
+  }) = _$BackupExportResponseImpl;
+
+  factory _BackupExportResponse.fromJson(Map<String, dynamic> json) =
+      _$BackupExportResponseImpl.fromJson;
+
+  @override
+  int get version;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get exportedAt;
+  @override
+  List<dynamic> get filaments;
+  @override
+  List<dynamic> get spools;
+  @override
+  List<dynamic> get printJobs;
+  @override
+  List<dynamic> get manufacturers;
+  @override
+  Map<String, dynamic> get settings;
+  @override
+  List<dynamic> get extraFieldDefs;
+
+  /// Create a copy of BackupExportResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupExportResponseImplCopyWith<_$BackupExportResponseImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+BackupImportResult _$BackupImportResultFromJson(Map<String, dynamic> json) {
+  return _BackupImportResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BackupImportResult {
+  int get imported => throw _privateConstructorUsedError;
+  int get skipped => throw _privateConstructorUsedError;
+  List<String> get errors => throw _privateConstructorUsedError;
+
+  /// Serializes this BackupImportResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BackupImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BackupImportResultCopyWith<BackupImportResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BackupImportResultCopyWith<$Res> {
+  factory $BackupImportResultCopyWith(
+    BackupImportResult value,
+    $Res Function(BackupImportResult) then,
+  ) = _$BackupImportResultCopyWithImpl<$Res, BackupImportResult>;
+  @useResult
+  $Res call({int imported, int skipped, List<String> errors});
+}
+
+/// @nodoc
+class _$BackupImportResultCopyWithImpl<$Res, $Val extends BackupImportResult>
+    implements $BackupImportResultCopyWith<$Res> {
+  _$BackupImportResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BackupImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? imported = null,
+    Object? skipped = null,
+    Object? errors = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            imported: null == imported
+                ? _value.imported
+                : imported // ignore: cast_nullable_to_non_nullable
+                      as int,
+            skipped: null == skipped
+                ? _value.skipped
+                : skipped // ignore: cast_nullable_to_non_nullable
+                      as int,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BackupImportResultImplCopyWith<$Res>
+    implements $BackupImportResultCopyWith<$Res> {
+  factory _$$BackupImportResultImplCopyWith(
+    _$BackupImportResultImpl value,
+    $Res Function(_$BackupImportResultImpl) then,
+  ) = __$$BackupImportResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int imported, int skipped, List<String> errors});
+}
+
+/// @nodoc
+class __$$BackupImportResultImplCopyWithImpl<$Res>
+    extends _$BackupImportResultCopyWithImpl<$Res, _$BackupImportResultImpl>
+    implements _$$BackupImportResultImplCopyWith<$Res> {
+  __$$BackupImportResultImplCopyWithImpl(
+    _$BackupImportResultImpl _value,
+    $Res Function(_$BackupImportResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BackupImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? imported = null,
+    Object? skipped = null,
+    Object? errors = null,
+  }) {
+    return _then(
+      _$BackupImportResultImpl(
+        imported: null == imported
+            ? _value.imported
+            : imported // ignore: cast_nullable_to_non_nullable
+                  as int,
+        skipped: null == skipped
+            ? _value.skipped
+            : skipped // ignore: cast_nullable_to_non_nullable
+                  as int,
+        errors: null == errors
+            ? _value._errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BackupImportResultImpl implements _BackupImportResult {
+  const _$BackupImportResultImpl({
+    this.imported = 0,
+    this.skipped = 0,
+    final List<String> errors = const <String>[],
+  }) : _errors = errors;
+
+  factory _$BackupImportResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BackupImportResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int imported;
+  @override
+  @JsonKey()
+  final int skipped;
+  final List<String> _errors;
+  @override
+  @JsonKey()
+  List<String> get errors {
+    if (_errors is EqualUnmodifiableListView) return _errors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_errors);
+  }
+
+  @override
+  String toString() {
+    return 'BackupImportResult(imported: $imported, skipped: $skipped, errors: $errors)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BackupImportResultImpl &&
+            (identical(other.imported, imported) ||
+                other.imported == imported) &&
+            (identical(other.skipped, skipped) || other.skipped == skipped) &&
+            const DeepCollectionEquality().equals(other._errors, _errors));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    imported,
+    skipped,
+    const DeepCollectionEquality().hash(_errors),
+  );
+
+  /// Create a copy of BackupImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BackupImportResultImplCopyWith<_$BackupImportResultImpl> get copyWith =>
+      __$$BackupImportResultImplCopyWithImpl<_$BackupImportResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BackupImportResultImplToJson(this);
+  }
+}
+
+abstract class _BackupImportResult implements BackupImportResult {
+  const factory _BackupImportResult({
+    final int imported,
+    final int skipped,
+    final List<String> errors,
+  }) = _$BackupImportResultImpl;
+
+  factory _BackupImportResult.fromJson(Map<String, dynamic> json) =
+      _$BackupImportResultImpl.fromJson;
+
+  @override
+  int get imported;
+  @override
+  int get skipped;
+  @override
+  List<String> get errors;
+
+  /// Create a copy of BackupImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BackupImportResultImplCopyWith<_$BackupImportResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

@@ -866,3 +866,48 @@ Map<String, dynamic> _$$PrinterTestResultImplToJson(
   'message': instance.message,
   'version': instance.version,
 };
+
+_$BackupExportResponseImpl _$$BackupExportResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$BackupExportResponseImpl(
+  version: (json['version'] as num?)?.toInt() ?? 1,
+  exportedAt: _nullableDateTimeFromJson(json['exportedAt']),
+  filaments: json['filaments'] as List<dynamic>? ?? const <dynamic>[],
+  spools: json['spools'] as List<dynamic>? ?? const <dynamic>[],
+  printJobs: json['printJobs'] as List<dynamic>? ?? const <dynamic>[],
+  manufacturers: json['manufacturers'] as List<dynamic>? ?? const <dynamic>[],
+  settings:
+      json['settings'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  extraFieldDefs: json['extraFieldDefs'] as List<dynamic>? ?? const <dynamic>[],
+);
+
+Map<String, dynamic> _$$BackupExportResponseImplToJson(
+  _$BackupExportResponseImpl instance,
+) => <String, dynamic>{
+  'version': instance.version,
+  'exportedAt': _nullableDateTimeToJson(instance.exportedAt),
+  'filaments': instance.filaments,
+  'spools': instance.spools,
+  'printJobs': instance.printJobs,
+  'manufacturers': instance.manufacturers,
+  'settings': instance.settings,
+  'extraFieldDefs': instance.extraFieldDefs,
+};
+
+_$BackupImportResultImpl _$$BackupImportResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$BackupImportResultImpl(
+  imported: (json['imported'] as num?)?.toInt() ?? 0,
+  skipped: (json['skipped'] as num?)?.toInt() ?? 0,
+  errors:
+      (json['errors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+);
+
+Map<String, dynamic> _$$BackupImportResultImplToJson(
+  _$BackupImportResultImpl instance,
+) => <String, dynamic>{
+  'imported': instance.imported,
+  'skipped': instance.skipped,
+  'errors': instance.errors,
+};

@@ -74,6 +74,14 @@ class PrintingSettingsSheet extends StatelessWidget {
                 context.push(AppRoutes.printingDashboardConfig);
               },
             ),
+            ListTile(
+              leading: const Icon(Icons.backup_outlined),
+              title: Text(l10n.printingBackupSettingsSheetEntry),
+              onTap: () {
+                Navigator.of(context).pop();
+                context.push(AppRoutes.printingBackup);
+              },
+            ),
           ],
         ),
       ),

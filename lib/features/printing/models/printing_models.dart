@@ -877,6 +877,45 @@ double? _nullableDoubleFromJson(Object? value) {
   return null;
 }
 
+// ─── Backup Models (Phase 92) ────────────────────────────────────────────────
+// Source: docs/api/backup-and-bulk.md. The export/import payloads are
+// loose JSON — the server uses snake_case backup DTOs (different from the
+// camelCase REST DTOs) and includes a `version` + `exportedAt` envelope
+// on export. We keep the entity arrays as `List<dynamic>` because their
+// shape is not part of the client contract — the client only needs the
+// counts for the pre-import preview and the post-import summary
+// (divergence #10 informational, #11 25 MiB cap, #12 silent dedup).
+
+@freezed
+class BackupExportResponse with _$BackupExportResponse {
+  const factory BackupExportResponse({
+    @Default(1) int version,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? exportedAt,
+    @Default(<dynamic>[]) List<dynamic> filaments,
+    @Default(<dynamic>[]) List<dynamic> spools,
+    @Default(<dynamic>[]) List<dynamic> printJobs,
+    @Default(<dynamic>[]) List<dynamic> manufacturers,
+    @Default(<String, dynamic>{}) Map<String, dynamic> settings,
+    @Default(<dynamic>[]) List<dynamic> extraFieldDefs,
+  }) = _BackupExportResponse;
+
+  factory BackupExportResponse.fromJson(Map<String, dynamic> json) =>
+      _$BackupExportResponseFromJson(json);
+}
+
+@freezed
+class BackupImportResult with _$BackupImportResult {
+  const factory BackupImportResult({
+    @Default(0) int imported,
+    @Default(0) int skipped,
+    @Default(<String>[]) List<String> errors,
+  }) = _BackupImportResult;
+
+  factory BackupImportResult.fromJson(Map<String, dynamic> json) =>
+      _$BackupImportResultFromJson(json);
+}
+
 Object? _nullableDoubleToJson(double? value) => value;
 
 double _doubleFromJson(Object? value) => _nullableDoubleFromJson(value) ?? 0;

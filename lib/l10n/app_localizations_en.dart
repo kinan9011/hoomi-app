@@ -6677,4 +6677,94 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expensesEventUnlinkError =>
       'Could not unlink transaction. Try again.';
+
+  @override
+  String get printingBackupTitle => 'Backup';
+
+  @override
+  String get printingBackupExportSection => 'Export';
+
+  @override
+  String get printingBackupImportSection => 'Import';
+
+  @override
+  String get printingBackupExportButton => 'Export backup';
+
+  @override
+  String get printingBackupImportButton => 'Import backup';
+
+  @override
+  String get printingBackupExporting => 'Exporting backup…';
+
+  @override
+  String get printingBackupImporting => 'Importing backup…';
+
+  @override
+  String get printingBackupExportSuccess => 'Backup exported';
+
+  @override
+  String get printingBackupImportConfirmTitle => 'Import this backup?';
+
+  @override
+  String printingBackupImportConfirmBody(int count) {
+    return 'Existing items with the same UUID will be skipped silently. $count items will be merged.';
+  }
+
+  @override
+  String get printingBackupImportCta => 'Import';
+
+  @override
+  String printingBackupImportSuccess(int imported) {
+    return 'Approximately $imported items merged';
+  }
+
+  @override
+  String printingBackupImportSkipped(int skipped) {
+    return '$skipped skipped';
+  }
+
+  @override
+  String printingBackupImportErrors(int count) {
+    return '$count errors';
+  }
+
+  @override
+  String get printingBackupFileTooLarge => 'File too large (max 25 MB)';
+
+  @override
+  String printingBackupPreviewFilaments(int count) {
+    return 'Filaments: $count';
+  }
+
+  @override
+  String printingBackupPreviewSpools(int count) {
+    return 'Spools: $count';
+  }
+
+  @override
+  String printingBackupPreviewPrintJobs(int count) {
+    return 'Print jobs: $count';
+  }
+
+  @override
+  String printingBackupPreviewManufacturers(int count) {
+    return 'Manufacturers: $count';
+  }
+
+  @override
+  String printingBackupPreviewExtraFieldDefs(int count) {
+    return 'Extra fields: $count';
+  }
+
+  @override
+  String get printingBackupPreviewSettings => 'Settings included';
+
+  @override
+  String get printingBackupSettingsSheetEntry => 'Backup';
+
+  @override
+  String get printingBackupImportFailed => 'Backup import failed. Try again.';
+
+  @override
+  String get printingBackupExportFailed => 'Backup export failed. Try again.';
 }

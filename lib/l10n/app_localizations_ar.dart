@@ -6652,4 +6652,98 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expensesEventUnlinkError =>
       'تعذّر إلغاء ربط المعاملة. حاول مجدداً.';
+
+  @override
+  String get printingBackupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get printingBackupExportSection => 'تصدير';
+
+  @override
+  String get printingBackupImportSection => 'استيراد';
+
+  @override
+  String get printingBackupExportButton => 'تصدير النسخة الاحتياطية';
+
+  @override
+  String get printingBackupImportButton => 'استيراد النسخة الاحتياطية';
+
+  @override
+  String get printingBackupExporting => 'جارٍ تصدير النسخة الاحتياطية…';
+
+  @override
+  String get printingBackupImporting => 'جارٍ استيراد النسخة الاحتياطية…';
+
+  @override
+  String get printingBackupExportSuccess => 'تم تصدير النسخة الاحتياطية';
+
+  @override
+  String get printingBackupImportConfirmTitle =>
+      'استيراد هذه النسخة الاحتياطية؟';
+
+  @override
+  String printingBackupImportConfirmBody(int count) {
+    return 'سيتم تجاهل العناصر المكررة (نفس المعرّف) بصمت. سيتم دمج $count عنصراً.';
+  }
+
+  @override
+  String get printingBackupImportCta => 'استيراد';
+
+  @override
+  String printingBackupImportSuccess(int imported) {
+    return 'تم دمج ما يقارب $imported عنصراً';
+  }
+
+  @override
+  String printingBackupImportSkipped(int skipped) {
+    return '$skipped تم تجاهلها';
+  }
+
+  @override
+  String printingBackupImportErrors(int count) {
+    return '$count أخطاء';
+  }
+
+  @override
+  String get printingBackupFileTooLarge =>
+      'الملف كبير جداً (الحد الأقصى 25 ميغابايت)';
+
+  @override
+  String printingBackupPreviewFilaments(int count) {
+    return 'الخيوط: $count';
+  }
+
+  @override
+  String printingBackupPreviewSpools(int count) {
+    return 'البكرات: $count';
+  }
+
+  @override
+  String printingBackupPreviewPrintJobs(int count) {
+    return 'مهام الطباعة: $count';
+  }
+
+  @override
+  String printingBackupPreviewManufacturers(int count) {
+    return 'المصنّعون: $count';
+  }
+
+  @override
+  String printingBackupPreviewExtraFieldDefs(int count) {
+    return 'حقول إضافية: $count';
+  }
+
+  @override
+  String get printingBackupPreviewSettings => 'الإعدادات مضمّنة';
+
+  @override
+  String get printingBackupSettingsSheetEntry => 'النسخ الاحتياطي';
+
+  @override
+  String get printingBackupImportFailed =>
+      'فشل استيراد النسخة الاحتياطية. حاول مجدداً.';
+
+  @override
+  String get printingBackupExportFailed =>
+      'فشل تصدير النسخة الاحتياطية. حاول مجدداً.';
 }
