@@ -1,17 +1,17 @@
 ---
 gsd_state_version: 1.0
 milestone: v7.1
-milestone_name: Printing Printers
-status: in_progress
-last_verified: 2026-07-06
-last_updated: "2026-07-06T00:00:00Z"
-last_activity: 2026-07-06 — Phase 92 (Backup + Labels + Events) complete (3/3 plans)
+milestone_name: milestone
+status: completed
+stopped_at: Phase 89 complete (Printers Klipper/Moonraker — 4/4 plans, all green)
+last_updated: "2026-07-06T08:10:48.783Z"
+last_activity: 2026-07-06
 progress:
-  total_phases: 95
-  completed_phases: 92
-  total_plans: 330
-  completed_plans: 332
-  percent: 96
+  total_phases: 60
+  completed_phases: 40
+  total_plans: 191
+  completed_plans: 188
+  percent: 98
 ---
 
 # Project State: Hoomi Flutter App
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-07-05)
 
 Phase: 92 (Backup + Labels + Events) — Complete
 Status: 3/3 plans complete (backup data + screen with 25 MiB cap & merge preview; spool label sheet with Save+Print; WS event listener surfacing low/empty notifications)
-Last activity: 2026-07-06 — Phase 92 complete; BACKUP-01..04 + LBL-01 + EVT-01..03 wired end-to-end; divergences #10 (informational count), #11 (25 MiB cap), #12 (silent dedup) surfaced in UI
+Last activity: 2026-07-06
 
 ```
 v7.1 Progress: [██████████] 100% (1/1 phase)
