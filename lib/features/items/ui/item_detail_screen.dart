@@ -74,139 +74,207 @@ class ItemDetailScreen extends ConsumerWidget {
 
     final user = ref.watch(authControllerProvider).user;
     final canWrite = user?.can('items:write') ?? false;
-    final isActionInFlight =
-        state.actionStatus == ItemActionStatus.submitting;
+    final isActionInFlight = state.actionStatus == ItemActionStatus.submitting;
 
     return DefaultTabController(
       length: 6,
-      // D-04: no initialIndex — always starts at 0 (Details)
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(detail.name),
-          actions: [
-            IconButton(
-              icon: Icon(
-                showAll ? Icons.visibility : Icons.visibility_off,
-                color: showAll
-                    ? null
-                    : Theme.of(context).colorScheme.primary,
-              ),
-              tooltip: showAll
-                  ? l10n.hideEmptyFieldsTooltip
-                  : l10n.showAllFieldsTooltip,
-              onPressed: () {
-                ref.read(showAllFieldsProvider.notifier).state = !showAll;
+      child: Builder(
+        builder: (context) {
+          // Access the TabController provided by DefaultTabController
+          final tabController = DefaultTabController.of(context);
+
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(detail.name),
+              bottom: isActionInFlight
+                  ? const PreferredSize(
+                preferredSize: Size.fromHeight(4.0),
+                child: LinearProgressIndicator(),
+              )
+                  : null,
+              actions: [
+                IconButton(
+                  icon: Icon(
+                    showAll ? Icons.visibility : Icons.visibility_off,
+                    color: showAll ? null : Theme.of(context).colorScheme.primary,
+                  ),
+                  tooltip: showAll ? l10n.hideEmptyFieldsTooltip : l10n.showAllFieldsTooltip,
+                  onPressed: () {
+                    ref.read(showAllFieldsProvider.notifier).state = !showAll;
+                  },
+                ),
+                if (canWrite)
+                  PopupMenuButton<String>(
+                    enabled: !isActionInFlight,
+                    onSelected: (value) async {
+                      switch (value) {
+                        case 'duplicate':
+                          await showDialog<void>(
+                            context: context,
+                            builder: (_) => DuplicateItemDialog(itemId: itemId),
+                          );
+                        case 'subitem':
+                          if (context.mounted) {
+                            context.push(
+                              Uri(
+                                path: AppRoutes.itemsNew,
+                                queryParameters: {'parentId': itemId},
+                              ).toString(),
+                            );
+                          }
+                        case 'template':
+                          final scaffoldMessenger = ScaffoldMessenger.of(context);
+                          final success = await controller.saveAsTemplate();
+
+                          // Use captured scaffoldMessenger to prevent context.mounted issues across async gaps
+                          scaffoldMessenger.showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
+                              ),
+                              action: success
+                                  ? null
+                                  : SnackBarAction(
+                                label: l10n.saveAsTemplateRetry,
+                                onPressed: () => controller.saveAsTemplate(),
+                              ),
+                            ),
+                          );
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 'duplicate',
+                        child: Text(l10n.duplicateItemMenuLabel),
+                      ),
+                      PopupMenuItem(
+                        value: 'subitem',
+                        child: Text(l10n.createSubItemMenuLabel),
+                      ),
+                      PopupMenuItem(
+                        value: 'template',
+                        child: Text(l10n.saveAsTemplateMenuLabel),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                // Determine if we are on a wide screen (desktop/tablet landscape)
+                final isWideScreen = constraints.maxWidth >= 800;
+
+                final tabViews = [
+                  DetailsTabView(
+                    itemId: itemId,
+                    detail: detail,
+                    path: state.path,
+                    showAll: showAll,
+                    onSetPrimary: controller.setPrimaryPhoto,
+                    canWrite: canWrite,
+                  ),
+                  MaintenanceTabView(itemId: itemId),
+                  LendingTabView(itemId: itemId),
+                  ActivityTabView(itemId: itemId),
+                  ConditionHistoryTabView(itemId: itemId),
+                  MoveHistoryTabView(itemId: itemId),
+                ];
+
+                if (isWideScreen) {
+                  // Desktop/Web Layout: NavigationRail on the left, content on the right
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AnimatedBuilder(
+                        animation: tabController,
+                        builder: (context, child) {
+                          return NavigationRail(
+                            selectedIndex: tabController.index,
+                            onDestinationSelected: (index) {
+                              tabController.animateTo(index);
+                            },
+                            labelType: NavigationRailLabelType.all,
+                            destinations: [
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.info_outline),
+                                selectedIcon: const Icon(Icons.info),
+                                label: Text(l10n.tabDetails),
+                              ),
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.build_circle_outlined),
+                                selectedIcon: const Icon(Icons.build_circle),
+                                label: Text(l10n.tabMaintenance),
+                              ),
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.handshake_outlined),
+                                selectedIcon: const Icon(Icons.handshake),
+                                label: Text(l10n.tabLending),
+                              ),
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.history_outlined),
+                                selectedIcon: const Icon(Icons.history),
+                                label: Text(l10n.tabActivity),
+                              ),
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.fact_check_outlined),
+                                selectedIcon: const Icon(Icons.fact_check),
+                                label: Text(l10n.tabConditionHistory),
+                              ),
+                              NavigationRailDestination(
+                                icon: const Icon(Icons.local_shipping_outlined),
+                                selectedIcon: const Icon(Icons.local_shipping),
+                                label: Text(l10n.tabMoveHistory),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const VerticalDivider(thickness: 1, width: 1),
+                      Expanded(
+                        child: TabBarView(
+                          controller: tabController,
+                          children: tabViews,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                // Mobile Layout: Standard Column with TabBar and TabBarView
+                return Column(
+                  children: [
+                    TabBar(
+                      controller: tabController,
+                      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      indicatorColor: Theme.of(context).colorScheme.primary,
+                      indicatorWeight: 2.0,
+                      labelColor: Theme.of(context).colorScheme.primary,
+                      unselectedLabelColor: Theme.of(context).colorScheme.onSurfaceVariant,
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      tabs: [
+                        Tab(text: l10n.tabDetails),
+                        Tab(text: l10n.tabMaintenance),
+                        Tab(text: l10n.tabLending),
+                        Tab(text: l10n.tabActivity),
+                        Tab(text: l10n.tabConditionHistory),
+                        Tab(text: l10n.tabMoveHistory),
+                      ],
+                    ),
+                    Expanded(
+                      child: TabBarView(
+                        controller: tabController,
+                        children: tabViews,
+                      ),
+                    ),
+                  ],
+                );
               },
             ),
-            if (canWrite)
-              PopupMenuButton<String>(
-                enabled: !isActionInFlight,
-                onSelected: (value) async {
-                  switch (value) {
-                    case 'duplicate':
-                      await showDialog<void>(
-                        context: context,
-                        builder: (_) =>
-                            DuplicateItemDialog(itemId: itemId),
-                      );
-                    case 'subitem':
-                      if (context.mounted) {
-                        context.push(
-                          Uri(
-                            path: AppRoutes.itemsNew,
-                            queryParameters: {'parentId': itemId},
-                          ).toString(),
-                        );
-                      }
-                    case 'template':
-                      final success = await controller.saveAsTemplate();
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            success
-                                ? l10n.saveAsTemplateSuccess
-                                : l10n.saveAsTemplateError,
-                          ),
-                          action: success
-                              ? null
-                              : SnackBarAction(
-                                  label: l10n.saveAsTemplateRetry,
-                                  onPressed: () async {
-                                    await controller.saveAsTemplate();
-                                  },
-                                ),
-                        ),
-                      );
-                  }
-                },
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: 'duplicate',
-                    child: Text(l10n.duplicateItemMenuLabel),
-                  ),
-                  PopupMenuItem(
-                    value: 'subitem',
-                    child: Text(l10n.createSubItemMenuLabel),
-                  ),
-                  PopupMenuItem(
-                    value: 'template',
-                    child: Text(l10n.saveAsTemplateMenuLabel),
-                  ),
-                ],
-              ),
-          ],
-          bottom: TabBar(
-            // D-03: horizontal TabBar on all screen sizes — no conditionals
-            labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-            indicatorColor: Theme.of(context).colorScheme.primary,
-            indicatorWeight: 2.0,
-            labelColor: Theme.of(context).colorScheme.primary,
-            unselectedLabelColor:
-                Theme.of(context).colorScheme.onSurfaceVariant,
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            tabs: [
-              Tab(text: l10n.tabDetails),
-              Tab(text: l10n.tabMaintenance),
-              Tab(text: l10n.tabLending),
-              Tab(text: l10n.tabActivity),
-              Tab(text: l10n.tabConditionHistory),
-              Tab(text: l10n.tabMoveHistory),
-            ],
-          ),
-        ),
-        persistentFooterButtons: [
-          TextButton.icon(
-            icon: const Icon(Icons.history_outlined),
-            label: const Text('View Activity'),
-            onPressed: () => context.push(AppRoutes.itemActivity(itemId)),
-          ),
-          TextButton.icon(
-            icon: const Icon(Icons.handshake_outlined),
-            label: const Text('View Lending'),
-            onPressed: () => context.push(AppRoutes.itemLending(itemId)),
-          ),
-        ],
-        body: TabBarView(
-          children: [
-            DetailsTabView(
-              itemId: itemId,
-              detail: detail,
-              path: state.path,
-              showAll: showAll,
-              onSetPrimary: controller.setPrimaryPhoto,
-              canWrite: canWrite,
-            ),
-            MaintenanceTabView(itemId: itemId),
-            LendingTabView(itemId: itemId),
-            ActivityTabView(itemId: itemId),
-            ConditionHistoryTabView(itemId: itemId),
-            MoveHistoryTabView(itemId: itemId),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

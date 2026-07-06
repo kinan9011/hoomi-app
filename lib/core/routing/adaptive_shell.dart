@@ -20,7 +20,6 @@ import 'app_router.dart';
 import '../websocket/websocket_service.dart';
 import 'module_drawer.dart';
 import 'navigation_destinations.dart';
-import 'page_header_provider.dart';
 
 class AdaptiveShell extends ConsumerStatefulWidget {
   const AdaptiveShell({super.key, required this.navigationShell});
@@ -30,6 +29,33 @@ class AdaptiveShell extends ConsumerStatefulWidget {
   @override
   ConsumerState<AdaptiveShell> createState() => _AdaptiveShellState();
 }
+
+/// Routes whose inner screen provides its own AppBar/SliverAppBar.
+/// AdaptiveShell hides its AppBar on these to avoid double chrome.
+const _selfHeaderedRoots = <String>{
+  '/items',
+  '/locations',
+  '/settings',
+  '/profile',
+  '/more',
+  '/pantry',
+  '/shopping',
+  '/recipes',
+  '/3d-printing',
+  '/utilities',
+  '/templates',
+  '/notifications',
+  '/calendar',
+  '/maintenance',
+  '/reports',
+  '/appearance',
+  '/subscription-tracker',
+  '/subscriptions',
+  '/expenses',
+};
+
+bool _hasOwnHeader(String path) =>
+    _selfHeaderedRoots.any((r) => path == r || path.startsWith('$r/'));
 
 class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     with WidgetsBindingObserver {
@@ -59,8 +85,6 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     // ensures the subscription outlives any single route push.
     ref.watch(printingSpoolEventListenerProvider);
 
-    final pageHeader = ref.watch(pageHeaderProvider);
-
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
@@ -69,62 +93,64 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         (defaultTargetPlatform == TargetPlatform.macOS ||
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
+    final isOnPrimaryDestination = primaryDestinations.any(
+      (d) => d.route == currentRoute,
+    );
+    final hasOwnHeader = _hasOwnHeader(currentRoute);
 
     return _wrapWithShortcuts(
       context,
       isDesktop,
       switch (breakpoint) {
         LayoutBreakpoint.compact => Scaffold(
-          appBar: AppBar(
-            automaticallyImplyLeading: pageHeader != null,
-            leading: pageHeader != null
-                ? pageHeader.leading
-                : _DrawerButton(tooltip: l10n.openModuleDrawer),
-            title: pageHeader != null
-                ? Text(pageHeader.title)
-                : const CollectionSwitcherTitle(),
-            actions: [
-              if (pageHeader != null) ...pageHeader.actions,
-              _SearchButton(isDesktop: isDesktop),
-              const NotificationBell(),
-            ],
-          ),
-          drawer: ModuleDrawer(
-            selectedRoute: currentRoute,
-            onNavigate: (route) => _navigateFromDrawer(context, route),
-          ),
+          appBar: hasOwnHeader
+              ? null
+              : AppBar(
+                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+                  title: const CollectionSwitcherTitle(),
+                  actions: [
+                    _SearchButton(isDesktop: isDesktop),
+                    const NotificationBell(),
+                  ],
+                ),
+          drawer: hasOwnHeader
+              ? null
+              : ModuleDrawer(
+                  selectedRoute: currentRoute,
+                  onNavigate: (route) => _navigateFromDrawer(context, route),
+                ),
           body: Column(
             children: [
               const _WsReconnectionBanner(),
               Expanded(child: widget.navigationShell),
             ],
           ),
-          bottomNavigationBar: _NotchedBottomBar(
-            selectedIndex: widget.navigationShell.currentIndex,
-            onBranchSelected: _goToBranch,
-            hoomiColors: hoomiColors,
-            l10n: l10n,
-          ),
+          bottomNavigationBar: isOnPrimaryDestination
+              ? _NotchedBottomBar(
+                  selectedIndex: widget.navigationShell.currentIndex,
+                  onBranchSelected: _goToBranch,
+                  hoomiColors: hoomiColors,
+                  l10n: l10n,
+                )
+              : null,
         ),
         LayoutBreakpoint.medium => Scaffold(
-          appBar: AppBar(
-            automaticallyImplyLeading: pageHeader != null,
-            leading: pageHeader != null
-                ? pageHeader.leading
-                : _DrawerButton(tooltip: l10n.openModuleDrawer),
-            title: pageHeader != null
-                ? Text(pageHeader.title)
-                : const CollectionSwitcherTitle(),
-            actions: [
-              if (pageHeader != null) ...pageHeader.actions,
-              _SearchButton(isDesktop: isDesktop),
-              const NotificationBell(),
-            ],
-          ),
-          drawer: ModuleDrawer(
-            selectedRoute: currentRoute,
-            onNavigate: (route) => _navigateFromDrawer(context, route),
-          ),
+          appBar: hasOwnHeader
+              ? null
+              : AppBar(
+                  leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+                  title: const CollectionSwitcherTitle(),
+                  actions: [
+                    _SearchButton(isDesktop: isDesktop),
+                    const NotificationBell(),
+                  ],
+                ),
+          drawer: hasOwnHeader
+              ? null
+              : ModuleDrawer(
+                  selectedRoute: currentRoute,
+                  onNavigate: (route) => _navigateFromDrawer(context, route),
+                ),
           body: Row(
             children: [
               NavigationRail(

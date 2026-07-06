@@ -22,6 +22,8 @@ import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -197,6 +199,11 @@ const _authenticatedUser = AuthUser(
 );
 
 void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
   Future<void> pumpShellApp(
     WidgetTester tester, {
     required double width,
@@ -296,5 +303,92 @@ void main() {
     final profileTitle = find.widgetWithText(AppBar, 'Profile');
     expect(profileTitle, findsOneWidget);
     expect(currentLocation(tester, profileTitle), '/profile');
+  });
+
+  testWidgets('compact /dashboard renders shell AppBar + bottom bar', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390);
+
+    expect(find.byTooltip('Open Module Drawer'), findsOneWidget);
+    expect(find.text('Scan'), findsOneWidget);
+  });
+
+  testWidgets('compact /items hides shell AppBar but keeps bottom bar', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.items);
+
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    expect(find.text('Scan'), findsOneWidget);
+    expect(find.text('Inventory'), findsOneWidget);
+  });
+
+  testWidgets('compact /settings hides shell AppBar and bottom bar', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.settings);
+
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    expect(find.text('Scan'), findsNothing);
+  });
+
+  testWidgets('compact /profile hides shell AppBar and bottom bar', (
+    tester,
+  ) async {
+    await pumpShellApp(tester, width: 390, initialLocation: AppRoutes.profile);
+
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    expect(find.text('Scan'), findsNothing);
+  });
+
+  testWidgets('compact /locations hides shell AppBar but keeps bottom bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final controller = _ShellTestController(
+      read: container.read,
+      tokenStore: _FakeTokenStore(),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authControllerProvider.overrideWith((ref) => controller),
+          dashboardControllerProvider.overrideWith(
+            (ref) => _ShellDashboardController(),
+          ),
+          itemsControllerProvider.overrideWith(
+            (ref) => _ShellItemsController(),
+          ),
+          paymentRepositoryProvider.overrideWith(
+            (ref) => _FakePaymentRepository(),
+          ),
+          settingsRepositoryProvider.overrideWith(
+            (ref) => _FakeSettingsRepository(),
+          ),
+          serverConfigControllerProvider.overrideWith(
+            (ref) => _TestServerConfigController('http://localhost:7745'),
+          ),
+          appRouterInitialLocationProvider.overrideWith(
+            (ref) => AppRoutes.locations,
+          ),
+        ],
+        child: const HoomiApp(),
+      ),
+    );
+    // Locations screen keeps loading — only pump enough frames to lay out
+    // chrome, do not settle (which would wait for the in-flight network).
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
+    expect(find.text('Scan'), findsOneWidget);
   });
 }

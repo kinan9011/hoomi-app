@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../l10n/app_localizations.dart';
 
 import '../../../core/routing/app_router.dart';
-import '../../../core/routing/page_header_provider.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
@@ -16,69 +15,26 @@ import '../models/location_models.dart';
 import 'widgets/location_delete_dialog.dart';
 import 'widgets/location_form_sheet.dart';
 
-class LocationDetailScreen extends ConsumerStatefulWidget {
+class LocationDetailScreen extends ConsumerWidget {
   const LocationDetailScreen({super.key, required this.locationId});
 
   final String locationId;
 
   @override
-  ConsumerState<LocationDetailScreen> createState() =>
-      _LocationDetailScreenState();
-}
-
-class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
-  @override
-  void dispose() {
-    ref.read(pageHeaderProvider.notifier).clear();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final state = ref.watch(locationDetailControllerProvider(widget.locationId));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(locationDetailControllerProvider(locationId));
     final controller =
-        ref.read(locationDetailControllerProvider(widget.locationId).notifier);
+        ref.read(locationDetailControllerProvider(locationId).notifier);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final textTheme = theme.textTheme;
-
-    // Keep the page header in sync with the loaded location. Post-frame so
-    // we never mutate state during build (avoids rebuild loops with the
-    // shell, which also watches pageHeaderProvider).
-    final loadedLocation = state.location;
-    if (loadedLocation != null) {
-      final header = PageHeader(
-        title: loadedLocation.name,
-        leading: const BackButton(),
-        actions: [
-          _LocationActionsMenu(
-            locationId: widget.locationId,
-            location: loadedLocation,
-          ),
-        ],
-      );
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        // Only re-set when changed — guards against redundant rebuilds.
-        final current = ref.read(pageHeaderProvider);
-        if (current?.title != header.title) {
-          ref.read(pageHeaderProvider.notifier).set(header);
-        }
-      });
-    } else {
-      // Location went away in-place (e.g. delete + reload → notFound).
-      // The dispose() covers pop; this covers the state transition.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final current = ref.read(pageHeaderProvider);
-        if (current != null) {
-          ref.read(pageHeaderProvider.notifier).clear();
-        }
-      });
-    }
+    final l10n = AppLocalizations.of(context)!;
 
     if (state.status == LocationDetailStatus.loading &&
         state.location == null) {
       return Scaffold(
         backgroundColor: colors.bg,
+        appBar: AppBar(backgroundColor: colors.bg),
         body: CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -92,6 +48,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
     if (state.status == LocationDetailStatus.notFound) {
       return Scaffold(
         backgroundColor: colors.bg,
+        appBar: AppBar(backgroundColor: colors.bg),
         body: CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -114,11 +71,12 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
     if (state.status == LocationDetailStatus.failure && state.location == null) {
       return Scaffold(
         backgroundColor: colors.bg,
+        appBar: AppBar(backgroundColor: colors.bg),
         body: CustomScrollView(
           slivers: [
             SliverFillRemaining(
               child: ErrorView(
-                message: AppLocalizations.of(context)!.couldNotLoadLocation,
+                message: l10n.couldNotLoadLocation,
                 onRetry: controller.load,
                 retryLabel: 'Retry',
               ),
@@ -133,6 +91,16 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
 
     return Scaffold(
       backgroundColor: colors.bg,
+      appBar: AppBar(
+        backgroundColor: colors.bg,
+        title: Text(location.name),
+        actions: [
+          _LocationActionsMenu(
+            locationId: locationId,
+            location: location,
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
@@ -146,7 +114,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
         onPressed: () => context.push(
           Uri(
             path: AppRoutes.itemsNew,
-            queryParameters: {'locationId': widget.locationId},
+            queryParameters: {'locationId': locationId},
           ).toString(),
         ),
       ),
@@ -244,7 +212,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
                     ),
                   ),
                   onPressed: () =>
-                      context.push(AppRoutes.floorPlan(widget.locationId)),
+                      context.push(AppRoutes.floorPlan(locationId)),
                 ),
               ),
             ),
@@ -408,7 +376,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
   }
 
   void _openFloorPlan(BuildContext context, String? locationName) {
-    context.push(AppRoutes.floorPlan(widget.locationId), extra: locationName);
+    context.push(AppRoutes.floorPlan(locationId), extra: locationName);
   }
 }
 
