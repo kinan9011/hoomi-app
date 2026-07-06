@@ -1420,9 +1420,13 @@ Plans: 90-01, 90-02, 90-03
   6. Batch spool creation form submits multiple rows → `POST /spools/batch` with per-row errors surfaced individually
   7. Batch creation enforces the backend's 500-ID cap defensively on the client
 
-**Plans:** TBD by plan-phase
+**Plans:** 91-01, 91-02, 91-03, 91-04
 
-Plans: TBD
+Plans:
+- 91-01: Data layer — weight-history + bulk + batch repository methods
+- 91-02: Weight history screen + controller + route + entry from spool detail
+- 91-03: Spools list multi-select + bulk delete with reconcile snackbar
+- 91-04: Batch create sheet + entry icon + ARB (en+ar)
 
 **UI hint:** yes
 

@@ -5361,6 +5361,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingAnalyticsMaterialsLabel => 'مواد';
 
   @override
+  String get printingWeightHistoryTitle => 'سجل الوزن';
+
+  @override
+  String get printingWeightHistoryLoading => 'جارٍ تحميل السجل…';
+
+  @override
+  String get printingWeightHistoryError => 'تعذّر تحميل السجل. حاول مرة أخرى.';
+
+  @override
+  String get printingWeightHistoryEmpty =>
+      'لا توجد تغييرات في الوزن لهذه البكرة بعد.';
+
+  @override
+  String get printingWeightHistoryLoadMore => 'تحميل المزيد';
+
+  @override
+  String get printingWeightHistoryTooltip => 'سجل الوزن';
+
+  @override
+  String get printingWeightHistorySourceManual => 'يدوي';
+
+  @override
+  String get printingWeightHistorySourcePrintJob => 'مهمة طباعة';
+
+  @override
+  String get printingWeightHistorySourceAutoTrack => 'تتبع تلقائي';
+
+  @override
+  String printingWeightHistoryResultingWeight(String g) {
+    return '$g غ';
+  }
+
+  @override
+  String get printingBatchCreateTooltip => 'إنشاء دفعة';
+
+  @override
+  String get printingBatchCreateTitle => 'إنشاء بكرات دفعةً واحدة';
+
+  @override
+  String get printingBatchCreateAddRow => 'إضافة صف';
+
+  @override
+  String get printingBatchCreateRemoveRow => 'إزالة الصف';
+
+  @override
+  String get printingBatchCreateCapReached => 'تم بلوغ الحد الأقصى وهو 500 صف.';
+
+  @override
+  String printingBatchCreateSubmitCta(int count) {
+    return 'إنشاء $count بكرة';
+  }
+
+  @override
+  String printingBatchCreateSuccess(int count) {
+    return 'تم إنشاء $count بكرة';
+  }
+
+  @override
+  String get printingBatchCreateError => 'تعذّر إنشاء البكرات. حاول مرة أخرى.';
+
+  @override
+  String get printingBatchSpoolWeightRequired => 'أدخل الوزن الابتدائي';
+
+  @override
+  String get printingBatchSpoolFilamentRequired => 'اختر فتيلاً';
+
+  @override
+  String printingBulkDeleteAction(int count) {
+    return 'حذف ($count)';
+  }
+
+  @override
+  String get printingBulkDeleteCancel => 'إلغاء';
+
+  @override
+  String printingBulkDeleteConfirm(int count) {
+    return 'حذف $count بكرة؟ لا يمكن التراجع.';
+  }
+
+  @override
+  String printingBulkDeleteSnackbarAll(int count) {
+    return 'تمت إزالة $count بكرة';
+  }
+
+  @override
+  String printingBulkDeleteSnackbarPartial(int affected, int total) {
+    return 'تمت إزالة $affected من $total';
+  }
+
+  @override
   String get subTrackerModule => 'تتبع الاشتراكات';
 
   @override

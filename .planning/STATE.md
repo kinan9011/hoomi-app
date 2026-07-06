@@ -5,13 +5,13 @@ milestone_name: Printing Printers
 status: in_progress
 last_verified: 2026-07-06
 last_updated: "2026-07-06T00:00:00Z"
-last_activity: 2026-07-06 — Phase 90 (Settings + Dashboard-config) complete (3/3 plans)
+last_activity: 2026-07-06 — Phase 91 (Weight History + Bulk + Batch) complete (4/4 plans)
 progress:
   total_phases: 95
-  completed_phases: 90
-  total_plans: 323
-  completed_plans: 325
-  percent: 94
+  completed_phases: 91
+  total_plans: 327
+  completed_plans: 329
+  percent: 95
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-07-05)
 
 ## Current Position
 
-Phase: 90 (Settings + Dashboard-config) — Complete
-Status: 3/3 plans complete (data layer + screens/controllers + dashboard wiring/ARB)
-Last activity: 2026-07-06 — Phase 90 complete; SET-01..03 + DCFG-01..05 + divergence #24 (hasPrinters) wired end-to-end
+Phase: 91 (Weight History + Bulk + Batch) — Complete
+Status: 4/4 plans complete (data layer + weight-history screen/route + bulk-delete multi-select + batch-create sheet/ARB)
+Last activity: 2026-07-06 — Phase 91 complete; WHIST-01..03 + BULK-01..02 + BATCH-01..02 wired end-to-end; divergence #1 (0-affected not an error) honored in snackbar
 
 ```
 v7.1 Progress: [██████████] 100% (1/1 phase)

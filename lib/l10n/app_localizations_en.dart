@@ -5368,6 +5368,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printingAnalyticsMaterialsLabel => 'materials';
 
   @override
+  String get printingWeightHistoryTitle => 'Weight history';
+
+  @override
+  String get printingWeightHistoryLoading => 'Loading history…';
+
+  @override
+  String get printingWeightHistoryError => 'Could not load history. Try again.';
+
+  @override
+  String get printingWeightHistoryEmpty =>
+      'No weight changes yet for this spool.';
+
+  @override
+  String get printingWeightHistoryLoadMore => 'Load more';
+
+  @override
+  String get printingWeightHistoryTooltip => 'Weight history';
+
+  @override
+  String get printingWeightHistorySourceManual => 'Manual';
+
+  @override
+  String get printingWeightHistorySourcePrintJob => 'Print job';
+
+  @override
+  String get printingWeightHistorySourceAutoTrack => 'Auto-tracked';
+
+  @override
+  String printingWeightHistoryResultingWeight(String g) {
+    return '$g g';
+  }
+
+  @override
+  String get printingBatchCreateTooltip => 'Batch create';
+
+  @override
+  String get printingBatchCreateTitle => 'Batch create spools';
+
+  @override
+  String get printingBatchCreateAddRow => 'Add row';
+
+  @override
+  String get printingBatchCreateRemoveRow => 'Remove row';
+
+  @override
+  String get printingBatchCreateCapReached => 'Maximum 500 rows reached.';
+
+  @override
+  String printingBatchCreateSubmitCta(int count) {
+    return 'Create $count spools';
+  }
+
+  @override
+  String printingBatchCreateSuccess(int count) {
+    return 'Created $count spools';
+  }
+
+  @override
+  String get printingBatchCreateError => 'Could not create spools. Try again.';
+
+  @override
+  String get printingBatchSpoolWeightRequired => 'Enter initial weight';
+
+  @override
+  String get printingBatchSpoolFilamentRequired => 'Select a filament';
+
+  @override
+  String printingBulkDeleteAction(int count) {
+    return 'Delete ($count)';
+  }
+
+  @override
+  String get printingBulkDeleteCancel => 'Cancel';
+
+  @override
+  String printingBulkDeleteConfirm(int count) {
+    return 'Delete $count spools? This cannot be undone.';
+  }
+
+  @override
+  String printingBulkDeleteSnackbarAll(int count) {
+    return 'Removed $count spools';
+  }
+
+  @override
+  String printingBulkDeleteSnackbarPartial(int affected, int total) {
+    return 'Removed $affected of $total';
+  }
+
+  @override
   String get subTrackerModule => 'Subscription Tracker';
 
   @override

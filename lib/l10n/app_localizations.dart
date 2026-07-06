@@ -10096,6 +10096,156 @@ abstract class AppLocalizations {
   /// **'materials'**
   String get printingAnalyticsMaterialsLabel;
 
+  /// AppBar title for the per-spool weight history screen
+  ///
+  /// In en, this message translates to:
+  /// **'Weight history'**
+  String get printingWeightHistoryTitle;
+
+  /// Loading-state message for the weight history screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading history…'**
+  String get printingWeightHistoryLoading;
+
+  /// Error-state message for the weight history screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history. Try again.'**
+  String get printingWeightHistoryError;
+
+  /// Empty state for the weight history screen
+  ///
+  /// In en, this message translates to:
+  /// **'No weight changes yet for this spool.'**
+  String get printingWeightHistoryEmpty;
+
+  /// Footer button label on the weight history screen
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get printingWeightHistoryLoadMore;
+
+  /// AppBar icon tooltip on the spool detail screen that opens the weight history screen (Phase 91)
+  ///
+  /// In en, this message translates to:
+  /// **'Weight history'**
+  String get printingWeightHistoryTooltip;
+
+  /// Source label for manual weight adjustments in the weight history list
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get printingWeightHistorySourceManual;
+
+  /// Source label for print-job weight changes in the weight history list
+  ///
+  /// In en, this message translates to:
+  /// **'Print job'**
+  String get printingWeightHistorySourcePrintJob;
+
+  /// Source label for Moonraker auto-tracked weight changes in the weight history list
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-tracked'**
+  String get printingWeightHistorySourceAutoTrack;
+
+  /// Resulting weight shown at the end of each weight-history row
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g'**
+  String printingWeightHistoryResultingWeight(String g);
+
+  /// Tooltip for the batch-create icon button on the Printing dashboard AppBar (Phase 91)
+  ///
+  /// In en, this message translates to:
+  /// **'Batch create'**
+  String get printingBatchCreateTooltip;
+
+  /// Sheet title for the batch spool creation form
+  ///
+  /// In en, this message translates to:
+  /// **'Batch create spools'**
+  String get printingBatchCreateTitle;
+
+  /// Button label to add a new row in the batch create form
+  ///
+  /// In en, this message translates to:
+  /// **'Add row'**
+  String get printingBatchCreateAddRow;
+
+  /// Tooltip for the per-row remove icon in the batch create form
+  ///
+  /// In en, this message translates to:
+  /// **'Remove row'**
+  String get printingBatchCreateRemoveRow;
+
+  /// Helper text shown at the bottom of the batch form when the 500-row cap is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 500 rows reached.'**
+  String get printingBatchCreateCapReached;
+
+  /// Primary submit button label in the batch create form
+  ///
+  /// In en, this message translates to:
+  /// **'Create {count} spools'**
+  String printingBatchCreateSubmitCta(int count);
+
+  /// Success snackbar after batch spool creation
+  ///
+  /// In en, this message translates to:
+  /// **'Created {count} spools'**
+  String printingBatchCreateSuccess(int count);
+
+  /// Error snackbar when batch spool creation fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create spools. Try again.'**
+  String get printingBatchCreateError;
+
+  /// Validator when the weight field in a batch row is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter initial weight'**
+  String get printingBatchSpoolWeightRequired;
+
+  /// Validator when the filament picker in a batch row is unset
+  ///
+  /// In en, this message translates to:
+  /// **'Select a filament'**
+  String get printingBatchSpoolFilamentRequired;
+
+  /// AppBar action label for the multi-select bulk delete (parenthetical count)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ({count})'**
+  String printingBulkDeleteAction(int count);
+
+  /// Cancel action for the multi-select bulk delete AppBar
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get printingBulkDeleteCancel;
+
+  /// Confirmation message in the bulk delete sheet (with interpolated count)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count} spools? This cannot be undone.'**
+  String printingBulkDeleteConfirm(int count);
+
+  /// Snackbar when the bulk delete removed all selected spools
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} spools'**
+  String printingBulkDeleteSnackbarAll(int count);
+
+  /// Snackbar when the bulk delete removed some-but-not-all selected spools (divergence #1: 0-affected is not an error)
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {affected} of {total}'**
+  String printingBulkDeleteSnackbarPartial(int affected, int total);
+
   /// No description provided for @subTrackerModule.
   ///
   /// In en, this message translates to:
