@@ -419,6 +419,8 @@ git commit -m "test(shell): cover page header rendering"
 
 - [ ] **Step 1: Replace file with refactored version**
 
+The header is set inside `build` (via a post-frame callback) rather than `didChangeDependencies`. Reason: Riverpod `ref.watch` does not register a dependency that re-triggers `didChangeDependencies`, so edit+reload would leave the header stale. Posting the set from `build` guarantees the header stays in sync with `state.location`.
+
 Overwrite `lib/features/locations/ui/location_detail_screen.dart` with:
 
 ```dart
@@ -451,26 +453,6 @@ class LocationDetailScreen extends ConsumerStatefulWidget {
 
 class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final state = ref.read(locationDetailControllerProvider(widget.locationId));
-    final location = state.location;
-    if (location != null) {
-      ref.read(pageHeaderProvider.notifier).set(
-            PageHeader(
-              title: location.name,
-              actions: [
-                _LocationActionsMenu(
-                  locationId: widget.locationId,
-                  location: location,
-                ),
-              ],
-            ),
-          );
-    }
-  }
-
-  @override
   void dispose() {
     ref.read(pageHeaderProvider.notifier).clear();
     super.dispose();
@@ -484,6 +466,29 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final textTheme = theme.textTheme;
+
+    // Keep the page header in sync with the loaded location. Post-frame so
+    // we never mutate state during build (avoids rebuild loops with the
+    // shell, which also watches pageHeaderProvider).
+    final location = state.location;
+    if (location != null) {
+      final header = PageHeader(
+        title: location.name,
+        actions: [
+          _LocationActionsMenu(
+            locationId: widget.locationId,
+            location: location,
+          ),
+        ],
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Only re-set when changed — guards against redundant rebuilds.
+        final current = ref.read(pageHeaderProvider);
+        if (current?.title != header.title) {
+          ref.read(pageHeaderProvider.notifier).set(header);
+        }
+      });
+    }
 
     if (state.status == LocationDetailStatus.loading &&
         state.location == null) {
@@ -980,3 +985,5 @@ If all green, done. If fixes were needed, commit them with `fix:` prefix.
 4. **Risks noted:** Task 4 Step 1 uses `dynamic` to keep the diff readable; Step 2 fixes immediately. The `_LocationActionsMenu` widget receives a `LocationSummary` — confirm import path before commit (likely `lib/features/locations/models/location_models.dart`; verify with `grep`).
 
 5. **Known acceptable simplifications:** Loading / notFound / error states in Task 4 keep a bare `Scaffold(body:)` with no `AppBar` — the shell's default chrome shows during these transient states. Marked acceptable in spec §4.
+
+6. **Re-validated during pre-flight:** Plan originally used `didChangeDependencies` to set the header. Riverpod `ref.watch` does not register as an inherited-widget dependency, so this would not re-fire on edit+reload. Patched to set inside `build` via `addPostFrameCallback` with a change-guard to avoid redundant writes.
