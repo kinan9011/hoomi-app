@@ -64,6 +64,15 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
           ref.read(pageHeaderProvider.notifier).set(header);
         }
       });
+    } else {
+      // Location went away in-place (e.g. delete + reload → notFound).
+      // The dispose() covers pop; this covers the state transition.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final current = ref.read(pageHeaderProvider);
+        if (current != null) {
+          ref.read(pageHeaderProvider.notifier).clear();
+        }
+      });
     }
 
     if (state.status == LocationDetailStatus.loading &&

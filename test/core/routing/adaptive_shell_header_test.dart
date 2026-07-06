@@ -21,6 +21,7 @@ import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
 import 'package:hoomi_app/features/settings/models/settings_models.dart';
+import 'package:hoomi_app/features/shell/widgets/collection_switcher.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
@@ -131,6 +132,7 @@ void main() {
 
   testWidgets('AppBar renders CollectionSwitcherTitle when header is null', (tester) async {
     await _pumpCompact(tester);
+    expect(find.byType(CollectionSwitcherTitle), findsOneWidget);
     expect(find.byType(IconButton), findsWidgets); // drawer + search + bell present
     expect(find.text('Bedroom'), findsNothing);
   });
@@ -153,7 +155,7 @@ void main() {
       header: const PageHeader(title: 'Bedroom', leading: BackButton()),
     );
     expect(find.byTooltip('Back'), findsOneWidget);
-    expect(find.byTooltip('Open navigation menu'), findsNothing);
+    expect(find.byTooltip('Open Module Drawer'), findsNothing);
   });
 }
 
