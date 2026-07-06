@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hoomi_app/features/analytics/data/analytics_controller.dart';
-import 'package:hoomi_app/features/analytics/data/analytics_repository.dart';
-import 'package:hoomi_app/features/analytics/models/analytics_models.dart';
+import 'package:hoomi_app/features/dashboard/data/analytics_controller.dart';
+import 'package:hoomi_app/features/dashboard/data/analytics_repository.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart'
     show DashboardSectionStatus;
+import 'package:hoomi_app/features/dashboard/models/analytics_models.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart'
     show ItemSummary;
 import 'package:mocktail/mocktail.dart';

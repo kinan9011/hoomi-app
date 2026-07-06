@@ -39,6 +39,13 @@ const primaryDestinations = <HoomiNavigationDestination>[
     placeholderBodyBuilder: _dashboardPlaceholderBody,
   ),
   HoomiNavigationDestination(
+    id: 'locations',
+    route: '/locations',
+    icon: Icons.account_tree_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _locationsModuleLabel,
+  ),
+  HoomiNavigationDestination(
     id: 'items',
     route: '/items',
     icon: Icons.inventory_2_outlined,
@@ -46,15 +53,6 @@ const primaryDestinations = <HoomiNavigationDestination>[
     labelBuilder: _itemsLabel,
     placeholderTitleBuilder: _itemsPlaceholderTitle,
     placeholderBodyBuilder: _itemsPlaceholderBody,
-  ),
-  HoomiNavigationDestination(
-    id: 'analytics',
-    route: '/analytics',
-    icon: Icons.analytics_outlined,
-    section: HoomiDestinationSection.primary,
-    labelBuilder: _analyticsLabel,
-    placeholderTitleBuilder: _analyticsPlaceholderTitle,
-    placeholderBodyBuilder: _analyticsPlaceholderBody,
   ),
   HoomiNavigationDestination(
     id: 'more',
@@ -264,7 +262,6 @@ HoomiNavigationDestination? destinationByRoute(String route) {
 
 String _dashboardLabel(AppLocalizations l10n) => l10n.home;
 String _itemsLabel(AppLocalizations l10n) => l10n.items;
-String _analyticsLabel(AppLocalizations l10n) => l10n.analytics;
 String _moreLabel(AppLocalizations l10n) => l10n.more;
 String _settingsLabel(AppLocalizations l10n) => l10n.settings;
 String _signOutLabel(AppLocalizations l10n) => l10n.signOut;
@@ -276,10 +273,6 @@ String _itemsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.itemsPlaceholderTitle;
 String _itemsPlaceholderBody(AppLocalizations l10n) =>
     l10n.itemsPlaceholderBody;
-String _analyticsPlaceholderTitle(AppLocalizations l10n) =>
-    l10n.analyticsPlaceholderTitle;
-String _analyticsPlaceholderBody(AppLocalizations l10n) =>
-    l10n.analyticsPlaceholderBody;
 String _settingsPlaceholderTitle(AppLocalizations l10n) =>
     l10n.settingsPlaceholderTitle;
 String _settingsPlaceholderBody(AppLocalizations l10n) =>

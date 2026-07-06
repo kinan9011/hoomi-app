@@ -4,9 +4,9 @@ import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../dashboard/data/dashboard_controller.dart'
+import '../../data/dashboard_controller.dart'
     show DashboardSection, DashboardSectionStatus;
-import '../../../dashboard/ui/widgets/dashboard_inline_error.dart';
+import 'dashboard_inline_error.dart';
 
 class AnalyticsSectionShell<T> extends StatelessWidget {
   const AnalyticsSectionShell({

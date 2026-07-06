@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
-import '../../dashboard/data/dashboard_controller.dart'
-    show DashboardSection;
 import '../../items/models/item_models.dart' show ItemSummary;
+import 'dashboard_controller.dart'
+    show DashboardSection;
 import '../models/analytics_models.dart';
 import 'analytics_repository.dart';
 

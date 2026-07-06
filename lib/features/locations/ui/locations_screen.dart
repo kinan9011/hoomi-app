@@ -24,12 +24,35 @@ class LocationsScreen extends ConsumerWidget {
     final state = ref.watch(taxonomyControllerProvider);
     final controller = ref.read(taxonomyControllerProvider.notifier);
 
+    // Listen for background transient errors (when tree is NOT empty but refresh fails)
+    ref.listen<TaxonomyState>(taxonomyControllerProvider, (previous, next) {
+      if (previous?.locationsStatus != TaxonomyLoadStatus.failure &&
+          next.locationsStatus == TaxonomyLoadStatus.failure &&
+          next.locationTree.isNotEmpty) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              // TODO(l10n): Move to AppLocalizations
+              content: const Text('Failed to refresh locations. Check your connection.'),
+              behavior: SnackBarBehavior.floating,
+              action: SnackBarAction(
+                label: 'Retry', // TODO(l10n): Move to AppLocalizations
+                onPressed: controller.refresh,
+              ),
+            ),
+          );
+      }
+    });
+
     final showFullScreenLoading =
         state.locationsStatus == TaxonomyLoadStatus.loading &&
-        state.locationTree.isEmpty;
+            state.locationTree.isEmpty;
+
     if (showFullScreenLoading) {
       return const Scaffold(
         body: LoadingView(
+          // TODO(l10n): Move to AppLocalizations
           message: 'Loading locations...',
           semanticsLabel: 'Loading locations...',
         ),
@@ -38,10 +61,12 @@ class LocationsScreen extends ConsumerWidget {
 
     final showFullScreenError =
         state.locationsStatus == TaxonomyLoadStatus.failure &&
-        state.locationTree.isEmpty;
+            state.locationTree.isEmpty;
+
     if (showFullScreenError) {
       return Scaffold(
         body: ErrorView(
+          // TODO(l10n): Move to AppLocalizations
           message: 'Hoomi could not load locations. Check the connection and try again.',
           retryLabel: 'Reload Locations',
           onRetry: controller.load,
@@ -50,6 +75,13 @@ class LocationsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      backgroundColor: colors.surface,
+      // Added a FAB for better discoverability of the primary action
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _showLocationSheet(context),
+        tooltip: 'Add Location', // TODO(l10n): Move to AppLocalizations
+        child: const Icon(Icons.add),
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
@@ -96,6 +128,7 @@ class LocationsScreen extends ConsumerWidget {
                           PopupMenuItem(
                             value: _LocationMenuAction.expandAll,
                             child: ListTile(
+                              contentPadding: EdgeInsets.zero,
                               leading: const Icon(Icons.unfold_more),
                               title: Text(l10n.locationsExpandAll),
                             ),
@@ -103,6 +136,7 @@ class LocationsScreen extends ConsumerWidget {
                           PopupMenuItem(
                             value: _LocationMenuAction.collapseAll,
                             child: ListTile(
+                              contentPadding: EdgeInsets.zero,
                               leading: const Icon(Icons.unfold_less),
                               title: Text(l10n.locationsCollapseAll),
                             ),
@@ -121,9 +155,10 @@ class LocationsScreen extends ConsumerWidget {
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
                         horizontalPadding,
-                        HoomiSpacing.lg,
+                        HoomiSpacing.sm, // Reduced slightly to account for the animated indicator
                         horizontalPadding,
-                        HoomiSpacing.xl,
+                        // Give extra bottom padding so the FAB doesn't obscure content
+                        HoomiSpacing.xl + 80.0,
                       ),
                       child: Center(
                         child: ConstrainedBox(
@@ -131,13 +166,25 @@ class LocationsScreen extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              if (state.isRefreshing) ...[
-                                const LinearProgressIndicator(),
-                                const SizedBox(height: HoomiSpacing.md),
-                              ],
+                              // Smooth animated transition for the loading bar to prevent layout jumps
+                              AnimatedSize(
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                                child: state.isRefreshing
+                                    ? const Padding(
+                                  padding: EdgeInsets.only(bottom: HoomiSpacing.md),
+                                  child: LinearProgressIndicator(
+                                    borderRadius: BorderRadius.all(Radius.circular(4)),
+                                  ),
+                                )
+                                    : const SizedBox.shrink(),
+                              ),
                               Text(
-                                'Where things live',
-                                style: Theme.of(context).textTheme.bodyLarge,
+                                'Where things live', // TODO(l10n): Move to AppLocalizations
+                                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                  // Soften the subtitle so it doesn't compete with main data
+                                  color: colors.ink.withOpacity(0.6),
+                                ),
                               ),
                               const SizedBox(height: HoomiSpacing.lg),
                               LocationTreeSection(
@@ -166,6 +213,7 @@ class LocationsScreen extends ConsumerWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true, // IMPORTANT: Prevents the sheet from hiding behind system notches (iOS/Android)
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(HoomiSpacing.radiusXl),

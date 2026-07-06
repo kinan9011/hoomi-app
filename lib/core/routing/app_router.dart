@@ -21,7 +21,7 @@ import '../../features/admin/ui/admin_shell.dart';
 import '../../features/admin/ui/admin_subscriptions_screen.dart';
 import '../../features/admin/ui/admin_unblock_screen.dart';
 import '../../features/admin/ui/admin_users_screen.dart';
-import '../../features/analytics/ui/analytics_screen.dart';
+
 import '../../features/auth/auth_controller.dart';
 import '../../features/onboarding/data/onboarding_notifier.dart';
 import '../../features/onboarding/ui/onboarding_screen.dart';
@@ -1056,6 +1056,21 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 ],
               ),
               GoRoute(
+                path: AppRoutes.tags,
+                builder: (context, state) => const TagsListScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) =>
+                        TagDetailScreen(tagId: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: AppRoutes.locations,
                 builder: (context, state) => const LocationsScreen(),
                 routes: [
@@ -1075,25 +1090,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                 ],
-              ),
-              GoRoute(
-                path: AppRoutes.tags,
-                builder: (context, state) => const TagsListScreen(),
-                routes: [
-                  GoRoute(
-                    path: ':id',
-                    builder: (context, state) =>
-                        TagDetailScreen(tagId: state.pathParameters['id']!),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.analytics,
-                builder: (context, state) => const AnalyticsScreen(),
               ),
             ],
           ),
@@ -1202,7 +1198,6 @@ abstract final class AppRoutes {
   static const itemsNew = '/items/new';
   static const locations = '/locations';
   static const scan = '/scan';
-  static const analytics = '/analytics';
   static const profile = '/profile';
   static const profileSecurity = '/profile/security';
   static const more = '/more';
@@ -1419,7 +1414,6 @@ const _protectedPaths = <String>{
   AppRoutes.items,
   AppRoutes.locations,
   AppRoutes.scan,
-  AppRoutes.analytics,
   AppRoutes.profile,
   AppRoutes.profileSecurity,
   AppRoutes.settings,

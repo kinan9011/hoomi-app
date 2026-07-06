@@ -30,7 +30,7 @@ class AuthInterceptor extends QueuedInterceptor {
     final storedToken = inMemoryToken ?? await _tokenStore.readToken();
 
     if (storedToken != null && storedToken.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer $storedToken';
+      options.headers['Authorization'] = storedToken;
     }
 
     handler.next(options);
@@ -68,7 +68,7 @@ class AuthInterceptor extends QueuedInterceptor {
       final retryOptions = err.requestOptions.copyWith(
         headers: {
           ...err.requestOptions.headers,
-          'Authorization': 'Bearer $newToken',
+          'Authorization': newToken,
         },
       );
       final response = await _dio.fetch<dynamic>(retryOptions);

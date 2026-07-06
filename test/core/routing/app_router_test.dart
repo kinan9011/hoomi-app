@@ -427,7 +427,7 @@ void main() {
     final routes = <String, String>{
       AppRoutes.dashboard: 'Home Pulse',
       AppRoutes.items: 'No inventory yet',
-      AppRoutes.analytics: 'Analytics Coming Next',
+      AppRoutes.locations: 'Locations Coming Next',
       AppRoutes.pantry: 'Module Coming Next',
       AppRoutes.shopping: 'Module Coming Next',
       AppRoutes.recipes: 'Module Coming Next',
