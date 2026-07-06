@@ -77,7 +77,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         LayoutBreakpoint.compact => Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: pageHeader != null,
-            leading: pageHeader?.leading,
+            leading: pageHeader != null
+                ? pageHeader.leading
+                : _DrawerButton(tooltip: l10n.openModuleDrawer),
             title: pageHeader != null
                 ? Text(pageHeader.title)
                 : const CollectionSwitcherTitle(),
@@ -107,7 +109,9 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         LayoutBreakpoint.medium => Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: pageHeader != null,
-            leading: pageHeader?.leading,
+            leading: pageHeader != null
+                ? pageHeader.leading
+                : _DrawerButton(tooltip: l10n.openModuleDrawer),
             title: pageHeader != null
                 ? Text(pageHeader.title)
                 : const CollectionSwitcherTitle(),
