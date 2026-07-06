@@ -5,13 +5,13 @@ milestone_name: Printing Printers
 status: in_progress
 last_verified: 2026-07-06
 last_updated: "2026-07-06T00:00:00Z"
-last_activity: 2026-07-06 — Phase 91 (Weight History + Bulk + Batch) complete (4/4 plans)
+last_activity: 2026-07-06 — Phase 92 (Backup + Labels + Events) complete (3/3 plans)
 progress:
   total_phases: 95
-  completed_phases: 91
-  total_plans: 327
-  completed_plans: 329
-  percent: 95
+  completed_phases: 92
+  total_plans: 330
+  completed_plans: 332
+  percent: 96
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-07-05)
 
 ## Current Position
 
-Phase: 91 (Weight History + Bulk + Batch) — Complete
-Status: 4/4 plans complete (data layer + weight-history screen/route + bulk-delete multi-select + batch-create sheet/ARB)
-Last activity: 2026-07-06 — Phase 91 complete; WHIST-01..03 + BULK-01..02 + BATCH-01..02 wired end-to-end; divergence #1 (0-affected not an error) honored in snackbar
+Phase: 92 (Backup + Labels + Events) — Complete
+Status: 3/3 plans complete (backup data + screen with 25 MiB cap & merge preview; spool label sheet with Save+Print; WS event listener surfacing low/empty notifications)
+Last activity: 2026-07-06 — Phase 92 complete; BACKUP-01..04 + LBL-01 + EVT-01..03 wired end-to-end; divergences #10 (informational count), #11 (25 MiB cap), #12 (silent dedup) surfaced in UI
 
 ```
 v7.1 Progress: [██████████] 100% (1/1 phase)
@@ -40,6 +40,9 @@ v7.1 Progress: [██████████] 100% (1/1 phase)
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
 | 89 | Printers (Klipper/Moonraker) | PRINT-01..07 | ✅ Complete 2026-07-05 (4/4 plans) |
+| 90 | Printing Settings + Dashboard-config | various | ✅ Complete 2026-07-05 |
+| 91 | Weight History + Bulk + Batch | WHIST-01..03, BULK-01..02, BATCH-01..02 | ✅ Complete 2026-07-06 (4/4 plans) |
+| 92 | Backup + Labels + Events | BACKUP-01..04, LBL-01, EVT-01..03 | ✅ Complete 2026-07-06 (3/3 plans) |
 
 ## Milestone v7.0 — IN PROGRESS
 

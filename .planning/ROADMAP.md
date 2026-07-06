@@ -1448,9 +1448,12 @@ Plans:
   7. WS push handler relays `printing.spool.empty` to the same path
   8. Notification surfaces spool name + percent remaining / empty state
 
-**Plans:** TBD by plan-phase
+**Plans:**
+- 92-01: Backup data + screen — models (BackupExportResponse, BackupImportResult), repository (exportBackup, importBackup), controller with 25 MiB cap, /3d-printing/backup screen with export (save/share) + import (file picker, pre-import preview, merge confirm), settings sheet entry, ARB
+- 92-02: Spool label action — `PrintingRepository.printSpoolLabel` (?print=true), `PrintingLabelSheet` (PNG preview + Save + Print), overflow menu entry on spool detail, ARB
+- 92-03: WS event subscription — extend WsEvent union with `printingSpoolLow` / `printingSpoolEmpty` variants, `PrintingSpoolEventListener` StateNotifier that watches `wsEventStreamProvider` and shows local notifications on a dedicated `printing_spool_events` channel, wired into the adaptive shell
 
-Plans: TBD
+Plans: 92-01, 92-02, 92-03
 
 **UI hint:** yes
 
