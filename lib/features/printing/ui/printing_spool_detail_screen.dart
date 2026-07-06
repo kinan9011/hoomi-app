@@ -17,6 +17,7 @@ import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
 import 'widgets/printing_job_form_sheet.dart';
 import 'widgets/printing_job_tile.dart';
+import 'widgets/printing_label_sheet.dart';
 import 'widgets/printing_weight_adjust_sheet.dart';
 import 'widgets/printing_weight_gauge.dart';
 
@@ -98,6 +99,14 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           PopupMenuButton<String>(
             itemBuilder: (_) => [
               PopupMenuItem(
+                value: 'label',
+                child: ListTile(
+                  leading: const Icon(Icons.qr_code_2),
+                  title: Text(l10n.printingSpoolLabelMenu),
+                  dense: true,
+                ),
+              ),
+              PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
                   leading: Icon(Icons.delete_outline, color: colors.danger),
@@ -110,7 +119,11 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
               ),
             ],
             onSelected: (v) {
-              if (v == 'delete') _showDeleteConfirm(context, ref, l10n);
+              if (v == 'label') {
+                showPrintingLabelSheet(context, ref, spoolId);
+              } else if (v == 'delete') {
+                _showDeleteConfirm(context, ref, l10n);
+              }
             },
           ),
         ],

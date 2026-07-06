@@ -6767,4 +6767,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingBackupExportFailed => 'Backup export failed. Try again.';
+
+  @override
+  String get printingSpoolLabelMenu => 'Spool label';
+
+  @override
+  String get printingSpoolLabelTitle => 'Spool label';
+
+  @override
+  String get printingSpoolLabelSave => 'Save';
+
+  @override
+  String get printingSpoolLabelPrint => 'Print';
+
+  @override
+  String get printingSpoolLabelPrintSent => 'Sent to default printer';
+
+  @override
+  String get printingSpoolLabelPrintError => 'Could not send to printer';
+
+  @override
+  String get printingSpoolLabelSaveError => 'Could not save label';
+
+  @override
+  String get printingSpoolLabelLoadError => 'Could not load label';
+
+  @override
+  String get printingSpoolLabelLoading => 'Loading label…';
 }

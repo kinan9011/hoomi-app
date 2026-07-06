@@ -6746,4 +6746,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get printingBackupExportFailed =>
       'فشل تصدير النسخة الاحتياطية. حاول مجدداً.';
+
+  @override
+  String get printingSpoolLabelMenu => 'ملصق البكرة';
+
+  @override
+  String get printingSpoolLabelTitle => 'ملصق البكرة';
+
+  @override
+  String get printingSpoolLabelSave => 'حفظ';
+
+  @override
+  String get printingSpoolLabelPrint => 'طباعة';
+
+  @override
+  String get printingSpoolLabelPrintSent => 'تم الإرسال إلى الطابعة الافتراضية';
+
+  @override
+  String get printingSpoolLabelPrintError => 'تعذّر الإرسال إلى الطابعة';
+
+  @override
+  String get printingSpoolLabelSaveError => 'تعذّر حفظ الملصق';
+
+  @override
+  String get printingSpoolLabelLoadError => 'تعذّر تحميل الملصق';
+
+  @override
+  String get printingSpoolLabelLoading => 'جارٍ تحميل الملصق…';
 }

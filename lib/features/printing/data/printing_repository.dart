@@ -367,6 +367,19 @@ class PrintingRepository {
     return Uint8List.fromList(response.data ?? const []);
   }
 
+  /// GET /labelmaker/spool/{id}?print=true — sends the label to the
+  /// host's default printer. The response body is empty; the server
+  /// returns 200 OK on success (see docs/api/labels.md).
+  Future<void> printSpoolLabel(String id, {CancelToken? cancelToken}) async {
+    await _guard<void>(
+      () => _dio.post<void>(
+        PrintingApiPaths.spoolLabel(id),
+        queryParameters: const {'print': 'true'},
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Printers ───────────────────────────────────────────────────────────────
   // See docs/api/printers.md. The three-state apiKey (divergence #5) and
   // explicit clearActiveSpool (divergence #6) live in printerUpdateToJson —

@@ -12703,6 +12703,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup export failed. Try again.'**
   String get printingBackupExportFailed;
+
+  /// Overflow menu entry on the spool detail screen to open the label preview sheet (Phase 92)
+  ///
+  /// In en, this message translates to:
+  /// **'Spool label'**
+  String get printingSpoolLabelMenu;
+
+  /// Title of the label preview bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Spool label'**
+  String get printingSpoolLabelTitle;
+
+  /// Save action button on the label preview sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get printingSpoolLabelSave;
+
+  /// Print action button on the label preview sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get printingSpoolLabelPrint;
+
+  /// Snackbar after a successful print submission
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to default printer'**
+  String get printingSpoolLabelPrintSent;
+
+  /// Snackbar when the print submission fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send to printer'**
+  String get printingSpoolLabelPrintError;
+
+  /// Snackbar when the local save/share fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save label'**
+  String get printingSpoolLabelSaveError;
+
+  /// Error state when fetching the label image fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load label'**
+  String get printingSpoolLabelLoadError;
+
+  /// Loading state shown while the label image is fetched
+  ///
+  /// In en, this message translates to:
+  /// **'Loading label…'**
+  String get printingSpoolLabelLoading;
 }
 
 class _AppLocalizationsDelegate

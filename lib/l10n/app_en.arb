@@ -3024,5 +3024,24 @@
   "printingBackupImportFailed": "Backup import failed. Try again.",
   "@printingBackupImportFailed": {"description": "Snackbar when the import network call fails"},
   "printingBackupExportFailed": "Backup export failed. Try again.",
-  "@printingBackupExportFailed": {"description": "Snackbar when the export network call fails"}
+  "@printingBackupExportFailed": {"description": "Snackbar when the export network call fails"},
+
+  "printingSpoolLabelMenu": "Spool label",
+  "@printingSpoolLabelMenu": {"description": "Overflow menu entry on the spool detail screen to open the label preview sheet (Phase 92)"},
+  "printingSpoolLabelTitle": "Spool label",
+  "@printingSpoolLabelTitle": {"description": "Title of the label preview bottom sheet"},
+  "printingSpoolLabelSave": "Save",
+  "@printingSpoolLabelSave": {"description": "Save action button on the label preview sheet"},
+  "printingSpoolLabelPrint": "Print",
+  "@printingSpoolLabelPrint": {"description": "Print action button on the label preview sheet"},
+  "printingSpoolLabelPrintSent": "Sent to default printer",
+  "@printingSpoolLabelPrintSent": {"description": "Snackbar after a successful print submission"},
+  "printingSpoolLabelPrintError": "Could not send to printer",
+  "@printingSpoolLabelPrintError": {"description": "Snackbar when the print submission fails"},
+  "printingSpoolLabelSaveError": "Could not save label",
+  "@printingSpoolLabelSaveError": {"description": "Snackbar when the local save/share fails"},
+  "printingSpoolLabelLoadError": "Could not load label",
+  "@printingSpoolLabelLoadError": {"description": "Error state when fetching the label image fails"},
+  "printingSpoolLabelLoading": "Loading label…",
+  "@printingSpoolLabelLoading": {"description": "Loading state shown while the label image is fetched"}
 }

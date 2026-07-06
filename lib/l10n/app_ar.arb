@@ -2400,5 +2400,15 @@
   "printingBackupPreviewSettings": "الإعدادات مضمّنة",
   "printingBackupSettingsSheetEntry": "النسخ الاحتياطي",
   "printingBackupImportFailed": "فشل استيراد النسخة الاحتياطية. حاول مجدداً.",
-  "printingBackupExportFailed": "فشل تصدير النسخة الاحتياطية. حاول مجدداً."
+  "printingBackupExportFailed": "فشل تصدير النسخة الاحتياطية. حاول مجدداً.",
+
+  "printingSpoolLabelMenu": "ملصق البكرة",
+  "printingSpoolLabelTitle": "ملصق البكرة",
+  "printingSpoolLabelSave": "حفظ",
+  "printingSpoolLabelPrint": "طباعة",
+  "printingSpoolLabelPrintSent": "تم الإرسال إلى الطابعة الافتراضية",
+  "printingSpoolLabelPrintError": "تعذّر الإرسال إلى الطابعة",
+  "printingSpoolLabelSaveError": "تعذّر حفظ الملصق",
+  "printingSpoolLabelLoadError": "تعذّر تحميل الملصق",
+  "printingSpoolLabelLoading": "جارٍ تحميل الملصق…"
 }
