@@ -12,14 +12,11 @@ import 'package:hoomi_app/core/api/server_url.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/routing/page_header_provider.dart';
 import 'package:hoomi_app/features/auth/auth_controller.dart';
-import 'package:hoomi_app/features/auth/data/auth_repository.dart';
 import 'package:hoomi_app/features/auth/models/auth_models.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_controller.dart';
 import 'package:hoomi_app/features/dashboard/data/dashboard_repository.dart';
-import 'package:hoomi_app/features/dashboard/models/dashboard_models.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
-import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/payments/data/payment_repository.dart';
 import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 import 'package:hoomi_app/features/settings/data/settings_repository.dart';
@@ -27,10 +24,6 @@ import 'package:hoomi_app/features/settings/models/settings_models.dart';
 
 class _FakeTokenStore extends AuthTokenStore {
   _FakeTokenStore() : super(const FlutterSecureStorage());
-}
-
-class _FakeAuthRepository extends AuthRepository {
-  _FakeAuthRepository() : super(Dio());
 }
 
 class _FakeDashboardRepository extends DashboardRepository {
@@ -163,3 +156,4 @@ void main() {
     expect(find.byTooltip('Open navigation menu'), findsNothing);
   });
 }
+
