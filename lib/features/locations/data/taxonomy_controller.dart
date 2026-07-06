@@ -53,7 +53,7 @@ class TaxonomyState {
     required this.expandedLocationIds,
     this.mutationNote,
     this.lastStaleIds = const TaxonomyStaleIds(),
-    this.showItems = false,
+    this.showItems = true,
   });
 
   const TaxonomyState.initial()
@@ -69,7 +69,7 @@ class TaxonomyState {
       expandedLocationIds = const <String>{},
       mutationNote = null,
       lastStaleIds = const TaxonomyStaleIds(),
-      showItems = false;
+      showItems = true;
 
   final List<LocationTreeNode> locationTree;
   final List<InventoryTag> tags;

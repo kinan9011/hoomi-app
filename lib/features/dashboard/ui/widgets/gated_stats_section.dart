@@ -13,7 +13,7 @@ class GatedStatsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (Env.devUnlockAll) return const SizedBox.shrink();
+    final unlocked = Env.devUnlockAll;
     final density = ref.watch(appearanceNotifierProvider).density;
 
     return Column(
@@ -27,7 +27,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.pie_chart_outline,
                 label: 'Value by Category',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
             SizedBox(width: density.gap),
@@ -36,7 +36,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.location_on_outlined,
                 label: 'Value by Location',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
           ],
@@ -50,7 +50,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.build_circle_outlined,
                 label: 'Maintenance Costs',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
             SizedBox(width: density.gap),
@@ -59,7 +59,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.star_outline,
                 label: 'Top Value Assets',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
           ],
@@ -73,7 +73,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.verified_outlined,
                 label: 'Warranty Pulse',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
             SizedBox(width: density.gap),
@@ -82,7 +82,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.calendar_today_outlined,
                 label: 'Upcoming Maintenance',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
           ],
@@ -96,7 +96,7 @@ class GatedStatsSection extends ConsumerWidget {
                 icon: Icons.swap_horiz_outlined,
                 label: 'Lent Items',
                 value: '—',
-                isLocked: true,
+                isLocked: !unlocked,
               ),
             ),
             SizedBox(width: density.gap),

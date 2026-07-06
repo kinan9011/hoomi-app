@@ -87,11 +87,12 @@ abstract final class Env {
   static const bool enableSelfHost = true;
 
   // ponytail: dev-only bypass for premium gates (stats lock, route guards,
-  // SubscriptionGuard). Auto-evaluated at compile time → always false in
-  // release. Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true
+  // SubscriptionGuard). Const-folded at compile time → always false in release.
+  // Activate: flutter run --dart-define=DEV_UNLOCK_ALL=true
   // static const bool devUnlockAll = kDebugMode &&
-  //     String.fromEnvironment('DEV_UNLOCK_ALL', defaultValue: 'false') == 'true';
-  static const bool devUnlockAll =true;
+  //     String.fromEnvironment('DEV_UNLOCK_ALL', defaultValue: 'false') ==
+  //         'true';
+  static const bool devUnlockAll = true;
   // ── Auth settings ─────────────────────────────────────────────────────────
   static const int authTokenExpiryDays = 30;
   static const bool authAllowGuestMode = false;

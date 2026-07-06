@@ -37,13 +37,15 @@ class LocationTreeRow extends ConsumerWidget {
       children: [
         Padding(
           padding: EdgeInsetsDirectional.only(start: indent),
-          child: Container(
-            padding: const EdgeInsets.all(HoomiSpacing.sm),
-            decoration: BoxDecoration(
-              color: colors.surfaceAlt,
+          child: Material(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+            child: InkWell(
               borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            ),
-            child: Row(
+              onTap: () => context.push('/locations/${node.id}'),
+              child: Padding(
+                padding: const EdgeInsets.all(HoomiSpacing.sm),
+                child: Row(
               children: [
                 SizedBox(
                   width: 40,
@@ -131,6 +133,8 @@ class LocationTreeRow extends ConsumerWidget {
               ],
             ),
           ),
+          ),
+        ),
         ),
         if (expanded) ...[
           for (final child in node.children) ...[

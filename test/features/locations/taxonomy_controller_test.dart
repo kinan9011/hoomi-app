@@ -217,20 +217,20 @@ void main() {
     expect(controller.state.expandedLocationIds, isEmpty);
   });
 
-  test('TREE-03: showItems bool persisted to SharedPreferences on toggle', () async {
+  test('TREE-03: showItems defaults to true and toggle persists to SharedPreferences', () async {
     when(
       () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
     ).thenAnswer((_) async => locationTree);
     when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
 
-    expect(controller.state.showItems, isFalse);
+    expect(controller.state.showItems, isTrue);
 
     await controller.toggleShowItems();
 
-    expect(controller.state.showItems, isTrue);
+    expect(controller.state.showItems, isFalse);
     // Verify the value was persisted in SharedPreferencesAsync backend
     final asyncPrefs = SharedPreferencesAsync();
-    expect(await asyncPrefs.getBool('locations_show_items'), isTrue);
+    expect(await asyncPrefs.getBool('locations_show_items'), isFalse);
   });
 
   test('TREE-04: toggleShowItems triggers fetchLocationTree with withItems param', () async {
@@ -242,7 +242,7 @@ void main() {
     await controller.toggleShowItems();
 
     verify(
-      () => locationsRepository.fetchLocationTree(withItems: true),
+      () => locationsRepository.fetchLocationTree(withItems: false),
     ).called(1);
   });
 

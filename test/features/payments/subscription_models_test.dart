@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/features/payments/models/subscription_models.dart';
 
 void main() {
   group('SubscriptionStatus', () {
@@ -19,5 +20,14 @@ void main() {
       () {},
       skip: 'Wave 0 stub — implement in plan 9.1',
     );
+  });
+
+  group('SubscriptionTierAccess.hasAccess', () {
+    test('Free tier denies Premium', () {
+      expect(
+        SubscriptionTier.free.hasAccess(SubscriptionTier.premium),
+        isFalse,
+      );
+    });
   });
 }

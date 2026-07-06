@@ -16,10 +16,11 @@ class ModuleDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isSuperuser =
-        ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+    final isSuperuser = ref.watch(authControllerProvider).user?.isSuperuser ?? false;
+
     return Drawer(
       child: SafeArea(
+        bottom: false,
         child: ModuleNavigationSections(
           selectedRoute: selectedRoute,
           onNavigate: onNavigate,
@@ -51,24 +52,14 @@ class ModuleNavigationSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return const SizedBox.shrink();
 
     return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
-        if (showHeader) ...[
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.sm,
-              vertical: HoomiSpacing.xs,
-            ),
-            child: Text(
-              l10n.appTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.md),
-        ],
+        if (showHeader) _DrawerHeader(title: l10n.appTitle),
+
         _DestinationSection(
           title: l10n.pinnedModules,
           destinations: pinnedModuleDestinations,
@@ -76,39 +67,28 @@ class ModuleNavigationSections extends StatelessWidget {
           onTap: _handleTap,
         ),
         const SizedBox(height: HoomiSpacing.md),
+
         _DestinationSection(
           title: l10n.allModules,
           destinations: allModuleDestinations,
           selectedRoute: selectedRoute,
           onTap: _handleTap,
         ),
+
         if (isSuperuser) ...[
           const SizedBox(height: HoomiSpacing.md),
           const Divider(),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            child: Text(
-              l10n.adminDrawerLabel,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          const SizedBox(height: HoomiSpacing.xs),
-          ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-            ),
-            leading: const Icon(Icons.admin_panel_settings_outlined),
-            title: Text(l10n.adminPanelTitle),
-            selected: selectedRoute?.startsWith('/admin') ?? false,
+          _AdminSection(
+            selectedRoute: selectedRoute,
             onTap: () => _handleTap('/admin/users'),
           ),
         ],
+
         const SizedBox(height: HoomiSpacing.lg),
         const Divider(),
+
         ...footerDestinations.map(
-          (destination) => _DestinationTile(
+              (destination) => _DestinationTile(
             destination: destination,
             label: destination.labelBuilder(l10n),
             selected: destination.route == selectedRoute,
@@ -121,12 +101,93 @@ class ModuleNavigationSections extends StatelessWidget {
             },
           ),
         ),
+        const SizedBox(height: HoomiSpacing.xl),
       ],
     );
   }
 
   void _handleTap(String route) {
     onNavigate?.call(route);
+  }
+}
+
+class _DrawerHeader extends StatelessWidget {
+  const _DrawerHeader({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(
+            left: HoomiSpacing.sm,
+            right: HoomiSpacing.sm,
+            top: HoomiSpacing.md,
+            bottom: HoomiSpacing.sm,
+          ),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+            semanticsLabel: 'Application title: $title',
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.sm),
+      ],
+    );
+  }
+}
+
+class _AdminSection extends StatelessWidget {
+  const _AdminSection({
+    required this.selectedRoute,
+    required this.onTap,
+  });
+
+  final String? selectedRoute;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isSelected = selectedRoute?.startsWith('/admin') ?? false;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.sm,
+            vertical: HoomiSpacing.xs,
+          ),
+          child: Text(
+            l10n.adminDrawerLabel,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+          ),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          leading: Icon(
+            Icons.admin_panel_settings_outlined,
+            color: theme.colorScheme.error,
+          ),
+          title: Text(l10n.adminPanelTitle),
+          selected: isSelected,
+          selectedTileColor: theme.colorScheme.errorContainer.withOpacity(0.3),
+          onTap: onTap,
+        ),
+      ],
+    );
   }
 }
 
@@ -151,16 +212,28 @@ class _DestinationSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
-          child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+          padding: const EdgeInsets.symmetric(
+            horizontal: HoomiSpacing.sm,
+            vertical: HoomiSpacing.xs,
+          ),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            semanticsLabel: 'Section: $title',
+          ),
         ),
         const SizedBox(height: HoomiSpacing.xs),
         ...destinations.map(
-          (destination) => _DestinationTile(
-            destination: destination,
-            label: destination.labelBuilder(l10n),
-            selected: destination.route == selectedRoute,
-            onTap: () => onTap(destination.route),
+              (destination) => Padding(
+            padding: const EdgeInsets.only(bottom: 2.0),
+            child: _DestinationTile(
+              destination: destination,
+              label: destination.labelBuilder(l10n),
+              selected: destination.route == selectedRoute,
+              onTap: () => onTap(destination.route),
+            ),
           ),
         ),
       ],
@@ -184,14 +257,31 @@ class _DestinationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
     final tile = ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.sm),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
       ),
       leading: Icon(destination.icon),
-      title: Text(label),
+      title: Text(
+        label,
+        style: TextStyle(
+          fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+        ),
+      ),
+      trailing: destination.requiresPremium
+          ? Icon(
+        Icons.lock_outline,
+        size: 18,
+        color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
+        semanticLabel: 'Requires Premium Subscription',
+      )
+          : null,
       selected: selected,
+      selectedColor: theme.colorScheme.primary,
+      selectedTileColor: theme.colorScheme.primaryContainer.withOpacity(0.4),
       onTap: onTap,
     );
 

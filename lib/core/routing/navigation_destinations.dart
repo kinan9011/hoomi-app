@@ -28,6 +28,8 @@ class HoomiNavigationDestination {
 
 const signOutRoute = 'sign-out';
 
+// Order MUST match the StatefulShellBranch indices in app_router.dart:
+// 0=dashboard, 1=items, 2=locations, 3=more.
 const primaryDestinations = <HoomiNavigationDestination>[
   HoomiNavigationDestination(
     id: 'dashboard',
@@ -39,13 +41,6 @@ const primaryDestinations = <HoomiNavigationDestination>[
     placeholderBodyBuilder: _dashboardPlaceholderBody,
   ),
   HoomiNavigationDestination(
-    id: 'locations',
-    route: '/locations',
-    icon: Icons.account_tree_outlined,
-    section: HoomiDestinationSection.primary,
-    labelBuilder: _locationsModuleLabel,
-  ),
-  HoomiNavigationDestination(
     id: 'items',
     route: '/items',
     icon: Icons.inventory_2_outlined,
@@ -53,6 +48,13 @@ const primaryDestinations = <HoomiNavigationDestination>[
     labelBuilder: _itemsLabel,
     placeholderTitleBuilder: _itemsPlaceholderTitle,
     placeholderBodyBuilder: _itemsPlaceholderBody,
+  ),
+  HoomiNavigationDestination(
+    id: 'locations',
+    route: '/locations',
+    icon: Icons.account_tree_outlined,
+    section: HoomiDestinationSection.primary,
+    labelBuilder: _locationsModuleLabel,
   ),
   HoomiNavigationDestination(
     id: 'more',

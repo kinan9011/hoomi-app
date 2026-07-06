@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,24 +31,41 @@ class StatCard extends ConsumerWidget {
     final density = ref.watch(appearanceNotifierProvider).density;
     final l10n = AppLocalizations.of(context)!;
 
+    // Accessibility: Provide meaningful context for screen readers
+    final semanticValue = value == null
+        ? 'Loading'
+        : isLocked
+        ? 'Locked'
+        : '$value. ${hint ?? ''}';
+
     final cardContent = Container(
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+        // Optional: Add a very subtle shadow for depth
+        boxShadow: [
+          BoxShadow(
+            color: colors.ink.withValues(alpha: 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+        clipBehavior: Clip.hardEdge, // FIX: Prevents InkWell ripple bleed
         child: Semantics(
-          label: l10n.semanticsOpenStatCard,
+          label: '${l10n.semanticsOpenStatCard} $label',
+          value: semanticValue,
           button: true,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
             child: Padding(
               padding: EdgeInsets.all(density.cardPad),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min, // Hug content tightly
                 children: [
                   Icon(icon, size: 20, color: colors.inkSoft),
                   SizedBox(height: HoomiSpacing.sm),
@@ -55,39 +73,29 @@ class StatCard extends ConsumerWidget {
                     label,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w400,
+                      fontWeight: FontWeight.w500, // Slightly bolder for legibility
                       color: colors.inkMuted,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
-                  if (value == null) ...[
-                    Container(
-                      width: 64,
-                      height: 22,
-                      decoration: BoxDecoration(
-                        color: colors.surfaceAlt,
-                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                      ),
-                    ),
-                    Container(
-                      width: 40,
-                      height: 13,
-                      margin: const EdgeInsets.only(top: 4),
-                      decoration: BoxDecoration(
-                        color: colors.surfaceAlt,
-                        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                      ),
-                    ),
-                  ] else ...[
+                  if (value == null)
+                    _buildSkeleton(colors)
+                  else ...[
                     Text(
                       value!,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: colors.ink,
+                        letterSpacing: -0.5, // UI Polish: tighter numbers
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis, // FIX: Prevents layout breaking on huge values
                     ),
                     if (hint != null) ...[
+                      const SizedBox(height: 2),
                       Text(
                         hint!,
                         style: TextStyle(
@@ -95,6 +103,8 @@ class StatCard extends ConsumerWidget {
                           fontWeight: FontWeight.w400,
                           color: colors.inkMuted,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ],
@@ -111,27 +121,72 @@ class StatCard extends ConsumerWidget {
     return Stack(
       children: [
         cardContent,
+
+        // Premium Locked Blur Overlay
         Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              color: colors.accentSoft.withValues(alpha: 0.55),
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.lock_outline, size: 24, color: colors.accent),
-                const SizedBox(height: 4),
-                Text(
-                  'Upgrade to unlock',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: colors.accentInk,
-                  ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 4.0, sigmaY: 4.0), // UI Polish: Blur effect
+              child: Container(
+                decoration: BoxDecoration(
+                  color: colors.surface.withValues(alpha: 0.6), // Adapts to light/dark mode better
                 ),
-              ],
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.lock_outline, size: 24, color: colors.accent),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Upgrade to unlock', // TODO: Move to AppLocalizations (e.g., l10n.upgradeToUnlock)
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: colors.accent, // Match icon color for consistency
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
+          ),
+        ),
+
+        // FIX: Re-apply InkWell over the lock so tapping a locked card
+        // still shows a ripple if you want it to trigger a premium Paywall sheet.
+        Positioned.fill(
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXl),
+              onTap: onTap,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Refactored skeleton to keep the build method clean
+  Widget _buildSkeleton(HoomiColors colors) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 64,
+          height: 22,
+          decoration: BoxDecoration(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+        ),
+        Container(
+          width: 40,
+          height: 13,
+          margin: const EdgeInsets.only(top: 4),
+          decoration: BoxDecoration(
+            color: colors.surfaceAlt,
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
           ),
         ),
       ],

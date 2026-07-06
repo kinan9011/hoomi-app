@@ -28,16 +28,22 @@ class RecentItemsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    // Safety check: Ensure we show empty state if the backend returns an empty array
+    final isTrulyEmpty = section.status == DashboardSectionStatus.empty ||
+        (section.data != null && section.data!.isEmpty);
+
     return HoomiCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionHeader(
+            // TODO: Move these hardcoded strings to AppLocalizations (.arb files)
             label: 'Recent Items',
             actionLabel: onSeeAll != null ? 'See All' : null,
             onAction: onSeeAll,
           ),
-          if (section.status == DashboardSectionStatus.empty)
+
+          if (isTrulyEmpty)
             EmptyStateView(
               icon: Icons.inventory_2_outlined,
               title: l10n.dashboardRecentEmptyTitle,
@@ -49,13 +55,22 @@ class RecentItemsSection extends StatelessWidget {
               retryLabel: l10n.dashboardRecentRetry,
               onRetry: onRetry,
             )
-          else if (section.data != null)
-            _RecentItemsList(items: section.data!, onOpenItem: onOpenItem)
-          else
-            Text(
-              l10n.dashboardLoading,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
+          else if (section.hasData && section.data != null)
+              _RecentItemsList(
+                // Cap at 5 items max for dashboard UI safety
+                  items: section.data!.take(5).toList(),
+                  onOpenItem: onOpenItem
+              )
+            else
+            // Improved Loading State
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: HoomiSpacing.xl),
+                child: Center(
+                  child: CircularProgressIndicator.adaptive(),
+                ),
+              ),
+
+          // If we have cached data but the background refresh failed
           if (section.isFailure && section.hasData) ...[
             const SizedBox(height: HoomiSpacing.md),
             DashboardInlineError(
@@ -86,49 +101,75 @@ class _RecentItemsList extends StatelessWidget {
     return Column(
       children: [
         for (var index = 0; index < items.length; index++) ...[
-          if (index > 0) const Divider(height: HoomiSpacing.lg),
-          Semantics(
-            label: l10n.semanticsOpenRecentItem,
-            button: true,
-            child: InkWell(
-              onTap: onOpenItem == null ? null : () => onOpenItem!(items[index].id),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          if (index > 0)
+            const Divider(height: 1, thickness: 1), // Thinner divider, space moved to InkWell padding
+
+          MergeSemantics(
+            child: Semantics(
+              hint: l10n.semanticsOpenRecentItem,
+              child: Material(
+                color: Colors.transparent, // Ensures InkWell shows ripple over card background
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusLg),
+                  onTap: onOpenItem == null ? null : () => onOpenItem!(items[index].id),
+                  // Moved padding inside InkWell to vastly improve touch target size
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: HoomiSpacing.md,
+                      horizontal: HoomiSpacing.xs,
                     ),
-                    child: const Icon(Icons.inventory_2_outlined),
-                  ),
-                  const SizedBox(width: HoomiSpacing.md),
-                  Expanded(
-                    child: Column(
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(items[index].name, style: theme.textTheme.titleMedium),
-                        const SizedBox(height: HoomiSpacing.xs),
-                        if (items[index].location?.name case final location?)
-                          Text(
-                            location,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
                           ),
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Text(
-                          dateFormat.format(items[index].createdAt),
-                          style: theme.textTheme.bodySmall?.copyWith(
+                          child: Icon(
+                            Icons.inventory_2_outlined,
                             color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(width: HoomiSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                items[index].name,
+                                style: theme.textTheme.titleMedium,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: HoomiSpacing.xs),
+                              if (items[index].location?.name case final location?)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: HoomiSpacing.xs),
+                                  child: Text(
+                                    location,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              Text(
+                                dateFormat.format(items[index].createdAt),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
+                ),
               ),
             ),
           ),

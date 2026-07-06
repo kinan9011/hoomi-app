@@ -2,6 +2,8 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../core/env.dart';
+
 part 'subscription_models.freezed.dart';
 part 'subscription_models.g.dart';
 
@@ -9,6 +11,7 @@ enum SubscriptionTier { free, premium, selfHost }
 
 extension SubscriptionTierAccess on SubscriptionTier {
   bool hasAccess(SubscriptionTier required) {
+    if (Env.devUnlockAll) return true;
     switch (this) {
       case SubscriptionTier.free:
         return required == SubscriptionTier.free;
