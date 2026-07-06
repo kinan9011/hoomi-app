@@ -30,6 +30,8 @@ class AuthInterceptor extends QueuedInterceptor {
     final storedToken = inMemoryToken ?? await _tokenStore.readToken();
 
     if (storedToken != null && storedToken.isNotEmpty) {
+      // ponytail: backend returns token verbatim as `Bearer <jwt>` (D-02);
+      // do NOT prepend another prefix — causes 401 "Bearer Bearer <jwt>".
       options.headers['Authorization'] = storedToken;
     }
 
@@ -64,7 +66,7 @@ class AuthInterceptor extends QueuedInterceptor {
         return;
       }
 
-      // Retry original request with the refreshed token
+      // Retry original request with the refreshed token (verbatim, see onRequest)
       final retryOptions = err.requestOptions.copyWith(
         headers: {
           ...err.requestOptions.headers,

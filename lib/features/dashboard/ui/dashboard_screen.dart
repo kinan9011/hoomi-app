@@ -96,17 +96,6 @@ class DashboardScreen extends ConsumerWidget {
               return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverAppBar(
-                    pinned: true,
-                    backgroundColor: colors.bgRaised,
-                    title: Text(
-                      l10n.dashboardHomePulse,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: colors.ink,
-                          ),
-                    ),
-                  ),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(
                       horizontalPadding,

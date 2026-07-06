@@ -68,7 +68,7 @@ final Provider<Dio> dioProvider = Provider<Dio>((ref) {
           final response = await refreshDio.post<Map<String, dynamic>>(
             '/api/v1/users/self/api-token/refresh',
             options: Options(
-              headers: {'Authorization': 'Bearer $currentToken'},
+              headers: {'Authorization': currentToken},
             ),
           );
           final newToken = response.data?['token'] as String?;

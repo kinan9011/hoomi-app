@@ -29,28 +29,63 @@ class DashboardStatsGrid extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final density = ref.watch(appearanceNotifierProvider).density;
     final stats = statsSection.data;
+
     final isLoading = statsSection.isLoading && !statsSection.hasData;
 
-    String? totalItems = isLoading
+    // PERFORMANCE: Instantiate formatters once per build to avoid jank.
+    final decimalFormat = NumberFormat.decimalPattern(locale);
+    final currencyFormat = NumberFormat.compactCurrency(
+      locale: locale,
+      name: currency,
+      decimalDigits: 0,
+    );
+
+    // CLEAN CODE: Evaluate strings efficiently
+    final totalItemsStr = isLoading
         ? null
-        : NumberFormat.decimalPattern(locale).format(stats?.totalItems ?? 0);
-    String? totalValue = isLoading
+        : decimalFormat.format(stats?.totalItems ?? 0);
+
+    final totalValueStr = isLoading
         ? null
-        : NumberFormat.compactCurrency(
-            locale: locale,
-            name: currency,
-            decimalDigits: 0,
-          ).format(stats?.totalItemPrice ?? 0);
-    String? totalLocations = isLoading
+        : currencyFormat.format(stats?.totalItemPrice ?? 0);
+
+    final totalLocationsStr = isLoading
         ? null
-        : NumberFormat.decimalPattern(locale).format(stats?.totalLocations ?? 0);
-    String? maintenanceDue = isLoading
+        : decimalFormat.format(stats?.totalLocations ?? 0);
+
+    // Note: If maintenanceCount loads independently, reconsider tying its loading state to statsSection
+    final maintenanceDueStr = isLoading
         ? null
-        : NumberFormat.decimalPattern(locale).format(maintenanceCount);
+        : decimalFormat.format(maintenanceCount);
+
+    // PREPARE WIDGETS: Centralize the cards for cleaner layout logic
+    final List<Widget> cards = [
+      StatCard(
+        icon: Icons.inventory_2_outlined,
+        label: l10n.dashboardTotalItems,
+        value: totalItemsStr,
+      ),
+      StatCard(
+        icon: Icons.shield_outlined,
+        label: l10n.dashboardTotalValue,
+        value: totalValueStr,
+      ),
+      StatCard(
+        icon: Icons.place_outlined,
+        label: l10n.dashboardLocations,
+        value: totalLocationsStr,
+      ),
+      StatCard(
+        icon: Icons.event_note_outlined,
+        label: l10n.dashboardMaintenanceDue,
+        value: maintenanceDueStr,
+      ),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Error State
         if (statsSection.isFailure) ...[
           DashboardInlineError(
             message: l10n.dashboardStatsError,
@@ -59,44 +94,45 @@ class DashboardStatsGrid extends ConsumerWidget {
           ),
           SizedBox(height: density.gap),
         ],
-        Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                icon: Icons.inventory_2_outlined,
-                label: l10n.dashboardTotalItems,
-                value: totalItems,
-              ),
-            ),
-            SizedBox(width: density.gap),
-            Expanded(
-              child: StatCard(
-                icon: Icons.shield_outlined,
-                label: l10n.dashboardTotalValue,
-                value: totalValue,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: density.gap),
-        Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                icon: Icons.place_outlined,
-                label: l10n.dashboardLocations,
-                value: totalLocations,
-              ),
-            ),
-            SizedBox(width: density.gap),
-            Expanded(
-              child: StatCard(
-                icon: Icons.event_note_outlined,
-                label: l10n.dashboardMaintenanceDue,
-                value: maintenanceDue,
-              ),
-            ),
-          ],
+
+        // RESPONSIVE LAYOUT: Adapts to mobile (2x2) or tablet/web (1x4)
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final isWideScreen = constraints.maxWidth > 600;
+
+            // Tablet / Wide Screen Layout (1 row of 4)
+            if (isWideScreen) {
+              return Row(
+                children: [
+                  for (int i = 0; i < cards.length; i++) ...[
+                    Expanded(child: cards[i]),
+                    if (i < cards.length - 1) SizedBox(width: density.gap),
+                  ]
+                ],
+              );
+            }
+
+            // Mobile Layout (2 rows of 2)
+            return Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(child: cards[0]),
+                    SizedBox(width: density.gap),
+                    Expanded(child: cards[1]),
+                  ],
+                ),
+                SizedBox(height: density.gap),
+                Row(
+                  children: [
+                    Expanded(child: cards[2]),
+                    SizedBox(width: density.gap),
+                    Expanded(child: cards[3]),
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

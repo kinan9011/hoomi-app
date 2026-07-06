@@ -61,7 +61,10 @@ class WebSocketService {
   /// Establish a WebSocket connection to the backend.
   ///
   /// Derives the WS URL from [baseUrl] by replacing http->ws / https->wss
-  /// and appending `/ws`. The auth [token] is passed via the protocols array.
+  /// and appending `/api/v1/ws/events`. The auth [token] is passed via the
+  /// `access_token` query parameter — the backend's WS auth middleware
+  /// (`getQuery` in `app/api/middleware.go`) accepts header OR query, and
+  /// `WebSocketChannel.connect` cannot set custom request headers.
   void connect() {
     if (_disposed) return;
 
@@ -76,23 +79,35 @@ class WebSocketService {
     final wsUri = httpUri.replace(
       scheme: wsScheme,
       path: '/api/v1/ws/events',
+      queryParameters: token.isEmpty ? null : {'access_token': token},
     );
 
-    printLog('[WebSocket] connecting to $wsUri');
+    // ponytail: strip query from logged URL — token would otherwise leak into
+    // debug logs and any piped log aggregator. Add a redaction layer if logs
+    // ever leave the device.
+    final loggedUri = wsUri.replace(queryParameters: <String, String>{});
+    printLog('[WebSocket] connecting to $loggedUri');
     try {
       if (channelFactory != null) {
-        _channel = channelFactory!(wsUri, [token]);
+        _channel = channelFactory!(wsUri, const []);
       } else {
-        _channel = WebSocketChannel.connect(wsUri, protocols: [token]);
+        _channel = WebSocketChannel.connect(wsUri);
       }
 
-      (_channel as WebSocketChannel).ready.then((_) {
-        if (!_disposed) {
-          connectionState.value = WsConnectionState.connected;
-          _reconnectAttempts = 0;
-          printLog('[WebSocket] connected');
-        }
-      }).catchError((_) {});
+      // ponytail: dynamic dispatch — production returns WebSocketChannel (has
+      // .ready), test fakes may not. Ignore the cast failure path; a
+      // missing .ready just means we never auto-flip to 'connected', which
+      // is correct for non-real channels.
+      final ready = _channel.ready;
+      if (ready is Future<void>) {
+        ready.then((_) {
+          if (!_disposed) {
+            connectionState.value = WsConnectionState.connected;
+            _reconnectAttempts = 0;
+            printLog('[WebSocket] connected');
+          }
+        }).catchError((_) {});
+      }
 
       _streamSubscription = (_channel.stream as Stream<dynamic>).listen(
         _onData,

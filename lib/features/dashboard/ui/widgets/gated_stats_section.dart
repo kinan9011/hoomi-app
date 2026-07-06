@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/env.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/theme/appearance_notifier.dart';
 import 'stat_card.dart';
@@ -12,6 +13,7 @@ class GatedStatsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (Env.devUnlockAll) return const SizedBox.shrink();
     final density = ref.watch(appearanceNotifierProvider).density;
 
     return Column(

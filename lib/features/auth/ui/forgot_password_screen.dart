@@ -34,6 +34,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   Future<void> _submit() async {
     if (_isSubmitting) return;
+
+    // 1. Dismiss keyboard on submit for better UX
+    FocusScope.of(context).unfocus();
+
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() {
@@ -96,10 +100,18 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     );
   }
 
-  Widget _buildSuccess(AppLocalizations l10n) {
+  Widget _buildSuccess(AppLocalizations l10n, HoomiColors colors) {
     return Column(
+      key: const ValueKey('success_view'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // 2. Added visual confirmation icon
+        Icon(
+          Icons.mark_email_read_outlined,
+          size: 64,
+          color: colors.accent,
+        ),
+        const SizedBox(height: HoomiSpacing.md),
         Text(
           l10n.forgotPasswordSuccessTitle,
           style: Theme.of(context).textTheme.titleLarge,
@@ -136,6 +148,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     );
 
     return Column(
+      key: const ValueKey('form_view'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (_error != null) ...[
@@ -154,11 +167,17 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
                 autocorrect: false,
+                // 3. Added autofill hints for seamless UX
+                autofillHints: const [AutofillHints.email],
                 style: fieldStyle,
                 decoration: _fieldDecoration(colors),
                 validator: (v) {
                   final trimmed = v?.trim() ?? '';
-                  return trimmed.isEmpty ? l10n.forgotPasswordEmailRequired : (!trimmed.contains('@') ? l10n.forgotPasswordEmailInvalid : null);
+                  return trimmed.isEmpty
+                      ? l10n.forgotPasswordEmailRequired
+                      : (!trimmed.contains('@')
+                      ? l10n.forgotPasswordEmailInvalid
+                      : null);
                 },
                 onFieldSubmitted: (_) => _submit(),
               ),
@@ -168,10 +187,26 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         const SizedBox(height: HoomiSpacing.lg),
         FilledButton(
           onPressed: _isSubmitting ? null : _submit,
-          child: Text(
-            _isSubmitting
-                ? l10n.forgotPasswordSubmitting
-                : l10n.forgotPasswordSubmit,
+          // 4. Added explicit UI loading feedback inside the button
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (_isSubmitting) ...[
+                const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Text(
+                _isSubmitting
+                    ? l10n.forgotPasswordSubmitting
+                    : l10n.forgotPasswordSubmit,
+              ),
+            ],
           ),
         ),
       ],
@@ -183,10 +218,24 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
 
-    return AuthFormShell(
-      title: l10n.forgotPasswordHeading,
-      subtitle: l10n.forgotPasswordBody,
-      child: _success ? _buildSuccess(l10n) : _buildForm(l10n, colors),
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: const BackButton(),
+      ),
+      body: AuthFormShell(
+        title: l10n.forgotPasswordHeading,
+        subtitle: l10n.forgotPasswordBody,
+        // 5. Added AnimatedSwitcher for a premium, non-jarring state transition
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          child: _success ? _buildSuccess(l10n, colors) : _buildForm(l10n, colors),
+        ),
+      ),
     );
   }
 }

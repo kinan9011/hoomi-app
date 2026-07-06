@@ -165,10 +165,10 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   }
 
   Widget _wrapWithShortcuts(
-    BuildContext context,
-    bool isDesktop,
-    Widget child,
-  ) {
+      BuildContext context,
+      bool isDesktop,
+      Widget child,
+      ) {
     if (!isDesktop) return child;
 
     final modifier = defaultTargetPlatform == TargetPlatform.macOS
@@ -178,11 +178,11 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     return Shortcuts(
       shortcuts: {
         LogicalKeySet(modifier, LogicalKeyboardKey.keyN):
-            const _QuickCreateIntent(),
+        const _QuickCreateIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.keyF):
-            const _OpenSearchIntent(),
+        const _OpenSearchIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.slash):
-            const _ShowShortcutsIntent(),
+        const _ShowShortcutsIntent(),
       },
       child: Actions(
         actions: {
@@ -223,15 +223,15 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
   }
 
   List<NavigationRailDestination> _primaryRailDestinations(
-    AppLocalizations l10n,
-  ) {
+      AppLocalizations l10n,
+      ) {
     return primaryDestinations
         .map(
           (destination) => NavigationRailDestination(
-            icon: Icon(destination.icon),
-            label: Text(destination.labelBuilder(l10n)),
-          ),
-        )
+        icon: Icon(destination.icon),
+        label: Text(destination.labelBuilder(l10n)),
+      ),
+    )
         .toList(growable: false);
   }
 }
@@ -459,6 +459,20 @@ class _NotchedBottomBar extends StatelessWidget {
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final colorScheme = Theme.of(context).colorScheme;
 
+    // Dynamically split tabs to prevent RangeErrors if primaryDestinations changes
+    final half = primaryDestinations.length ~/ 2;
+    final leftTabs = <Widget>[];
+    final rightTabs = <Widget>[];
+
+    for (int i = 0; i < primaryDestinations.length; i++) {
+      final tabWidget = _buildTab(context, i, colorScheme);
+      if (i < half) {
+        leftTabs.add(tabWidget);
+      } else {
+        rightTabs.add(tabWidget);
+      }
+    }
+
     return SizedBox(
       height: _barHeight + bottomPadding,
       child: Stack(
@@ -477,15 +491,16 @@ class _NotchedBottomBar extends StatelessWidget {
             right: 0,
             top: 0,
             bottom: bottomPadding,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildTab(context, 0, colorScheme),
-                _buildTab(context, 1, colorScheme),
-                _buildArchSpacer(context),
-                _buildTab(context, 2, colorScheme),
-                _buildTab(context, 3, colorScheme),
-              ],
+            child: Material(
+              type: MaterialType.transparency,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ...leftTabs,
+                  _buildArchSpacer(context),
+                  ...rightTabs,
+                ],
+              ),
             ),
           ),
           Positioned(
@@ -493,30 +508,34 @@ class _NotchedBottomBar extends StatelessWidget {
             left: 0,
             right: 0,
             child: Center(
-              child: GestureDetector(
-                onTap: () => context.push(AppRoutes.scan),
-                child: Container(
-                  width: _buttonSize,
-                  height: _buttonSize,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [hoomiColors.accent, hoomiColors.accentDeep],
-                    ),
-                    border: Border.all(color: hoomiColors.bg, width: 3),
-                    boxShadow: [
-                      BoxShadow(
-                        color: hoomiColors.accent.withValues(alpha: 0.5),
-                        blurRadius: 18,
+              child: Semantics(
+                button: true,
+                label: 'Scan QR Code', // You can localize this string if needed
+                child: GestureDetector(
+                  onTap: () => context.push(AppRoutes.scan),
+                  child: Container(
+                    width: _buttonSize,
+                    height: _buttonSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [hoomiColors.accent, hoomiColors.accentDeep],
                       ),
-                    ],
-                  ),
-                  child: Icon(
-                    Icons.qr_code_scanner_outlined,
-                    color: hoomiColors.accentInk,
-                    size: 24,
+                      border: Border.all(color: hoomiColors.bg, width: 3),
+                      boxShadow: [
+                        BoxShadow(
+                          color: hoomiColors.accent.withValues(alpha: 0.5),
+                          blurRadius: 18,
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.qr_code_scanner_outlined,
+                      color: hoomiColors.accentInk,
+                      size: 24,
+                    ),
                   ),
                 ),
               ),
@@ -531,21 +550,35 @@ class _NotchedBottomBar extends StatelessWidget {
     final dest = primaryDestinations[index];
     final isSelected = selectedIndex == index;
     final color = isSelected ? hoomiColors.accent : colorScheme.onSurfaceVariant;
+
     return Expanded(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => onBranchSelected(index),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(dest.icon, color: color, size: 24),
-            const SizedBox(height: 2),
-            Text(
-              dest.labelBuilder(l10n),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+      child: Semantics(
+        selected: isSelected,
+        label: dest.labelBuilder(l10n),
+        child: InkWell(
+          onTap: () => onBranchSelected(index),
+          // Keeps ink splash strictly inside the bounds of the tab
+          customBorder: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                child: Icon(dest.icon, color: color, size: 24),
+              ),
+              const SizedBox(height: 2),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 200),
+                style: Theme.of(context).textTheme.labelSmall!.copyWith(color: color),
+                child: Text(
+                  dest.labelBuilder(l10n),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -558,8 +591,10 @@ class _NotchedBottomBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            'Scan',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: hoomiColors.accent),
+            'Scan', // You can localize this string if needed
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: hoomiColors.accent,
+            ),
           ),
           const SizedBox(height: 8),
         ],
@@ -569,13 +604,21 @@ class _NotchedBottomBar extends StatelessWidget {
 }
 
 class _NotchedBarPainter extends CustomPainter {
-  const _NotchedBarPainter({
+  _NotchedBarPainter({
     required this.barColor,
     required this.borderColor,
-  });
+  })  : _fillPaint = Paint()..color = barColor,
+        _borderPaint = Paint()
+          ..color = borderColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.5;
 
   final Color barColor;
   final Color borderColor;
+
+  // Cache Paint objects to avoid garbage collection overhead in the paint cycle
+  final Paint _fillPaint;
+  final Paint _borderPaint;
 
   static const double _archHalfWidth = 40.0;
   static const double _archDepth = 30.0;
@@ -596,7 +639,7 @@ class _NotchedBarPainter extends CustomPainter {
       ..lineTo(0, size.height)
       ..close();
 
-    canvas.drawPath(fillPath, Paint()..color = barColor);
+    canvas.drawPath(fillPath, _fillPaint);
 
     final borderPath = Path()
       ..moveTo(0, 0)
@@ -605,13 +648,7 @@ class _NotchedBarPainter extends CustomPainter {
       ..cubicTo(cx + 4, depth, cx + hw - 16, 0, cx + hw, 0)
       ..lineTo(size.width, 0);
 
-    canvas.drawPath(
-      borderPath,
-      Paint()
-        ..color = borderColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5,
-    );
+    canvas.drawPath(borderPath, _borderPaint);
   }
 
   @override
