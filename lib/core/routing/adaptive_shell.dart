@@ -20,6 +20,7 @@ import 'app_router.dart';
 import '../websocket/websocket_service.dart';
 import 'module_drawer.dart';
 import 'navigation_destinations.dart';
+import 'page_header_provider.dart';
 
 class AdaptiveShell extends ConsumerStatefulWidget {
   const AdaptiveShell({super.key, required this.navigationShell});
@@ -58,6 +59,8 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
     // ensures the subscription outlives any single route push.
     ref.watch(printingSpoolEventListenerProvider);
 
+    final pageHeader = ref.watch(pageHeaderProvider);
+
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;
@@ -73,9 +76,13 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
       switch (breakpoint) {
         LayoutBreakpoint.compact => Scaffold(
           appBar: AppBar(
-            title: const CollectionSwitcherTitle(),
-            leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+            automaticallyImplyLeading: pageHeader != null,
+            leading: pageHeader?.leading,
+            title: pageHeader != null
+                ? Text(pageHeader.title)
+                : const CollectionSwitcherTitle(),
             actions: [
+              if (pageHeader != null) ...pageHeader.actions,
               _SearchButton(isDesktop: isDesktop),
               const NotificationBell(),
             ],
@@ -99,9 +106,13 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         ),
         LayoutBreakpoint.medium => Scaffold(
           appBar: AppBar(
-            title: const CollectionSwitcherTitle(),
-            leading: _DrawerButton(tooltip: l10n.openModuleDrawer),
+            automaticallyImplyLeading: pageHeader != null,
+            leading: pageHeader?.leading,
+            title: pageHeader != null
+                ? Text(pageHeader.title)
+                : const CollectionSwitcherTitle(),
             actions: [
+              if (pageHeader != null) ...pageHeader.actions,
               _SearchButton(isDesktop: isDesktop),
               const NotificationBell(),
             ],
