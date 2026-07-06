@@ -594,7 +594,6 @@
       }
     }
   },
-
   "changePasswordTitle": "Change Password",
   "changePasswordAction": "Change Password",
   "updatePassword": "Update Password",
@@ -608,7 +607,6 @@
   "requiredCurrentPasswordError": "Enter your current password.",
   "requiredNewPasswordError": "Enter a new password.",
   "requiredConfirmPasswordError": "Confirm your new password.",
-
   "settingsTitle": "Settings",
   "settingsSectionAccount": "Account",
   "settingsSectionAppearance": "Appearance",
@@ -704,19 +702,16 @@
   "payWizardStep3Retry": "Retry",
   "payWizardStep3Back": "Go Back",
   "payWizardFinishSuccessNote": "Self-host server saved successfully.",
-
   "aboutTitle": "About",
   "appVersionLabel": "Version",
   "openSourceLicensesLabel": "Open Source Licenses",
   "privacyPolicyLabel": "Privacy Policy",
   "termsOfServiceLabel": "Terms of Service",
-
   "tabDetails": "Details",
   "tabMaintenance": "Maintenance",
   "tabLending": "Lending",
   "tabActivity": "Activity",
   "tabConditionHistory": "Condition History",
-
   "maintenanceAddAction": "Add Maintenance",
   "maintenanceEditAction": "Edit Maintenance",
   "maintenanceDeleteAction": "Delete Maintenance",
@@ -750,7 +745,6 @@
   "maintenanceMarkCompleteError": "Hoomi could not update this record. Try again.",
   "maintenanceStatusPending": "Pending",
   "maintenanceStatusCompleted": "Completed",
-
   "lendingLendAction": "Lend Item",
   "lendingSheetTitle": "Lend This Item",
   "lendingSaveAction": "Save Lending",
@@ -782,7 +776,6 @@
   "lendingSaveError": "Hoomi could not save this lending record. Review the fields and try again.",
   "lendingReturnSuccess": "Marked as returned.",
   "lendingReturnError": "Hoomi could not mark this item as returned. Try again.",
-
   "activityFilterAll": "All",
   "activityFilterMoves": "Moves",
   "activityFilterFieldChanges": "Field Changes",
@@ -794,7 +787,6 @@
   "activityEmptyBody": "Actions on this item will appear here over time.",
   "activityLoadError": "Hoomi could not load activity. Check the connection and try again.",
   "activityReloadAction": "Reload Activity",
-
   "conditionNew": "New",
   "conditionGood": "Good",
   "conditionFair": "Fair",
@@ -803,7 +795,6 @@
   "conditionHistoryEmptyBody": "Condition changes for this item will appear here when recorded.",
   "conditionHistoryLoadError": "Hoomi could not load condition history. Check the connection and try again.",
   "conditionHistoryReloadAction": "Reload Condition History",
-
   "soldDetailsSection": "Sold Details",
   "soldDateLabel": "Sold Date",
   "soldToLabel": "Sold To",
@@ -818,7 +809,6 @@
   "attachmentSectionReceipts": "Receipts",
   "attachmentSectionOther": "Other",
   "nullFieldPlaceholder": "—",
-
   "duplicateItemDialogTitle": "Duplicate Item",
   "duplicateItemDialogBody": "Choose what to copy to the new item.",
   "duplicateItemCopyMaintenance": "Copy maintenance records",
@@ -826,17 +816,15 @@
   "duplicateItemCopyCustomFields": "Copy custom fields",
   "duplicateItemCopyChildren": "Copy sub-items",
   "duplicateItemNameSuffix": "Name suffix",
-  "duplicateItemQuantityBehavior": "Quantity",
+  "duplicateItemQuantityBehavior": "Quantity behavior",
   "duplicateItemQuantityKeep": "Keep original quantity",
-  "duplicateItemQuantityReset": "Reset to 1",
+  "duplicateItemQuantityReset": "Set to 1",
   "duplicateItemKeepOriginal": "Keep original",
   "duplicateItemConfirm": "Duplicate",
-
-  "lifetimeWarrantyLabel": "Lifetime Warranty",
-  "warrantyExpiresLabel": "Warranty Expires",
-  "insurancePolicyNumberLabel": "Policy Number",
-  "insuranceNotesLabel": "Insurance Notes",
-
+  "lifetimeWarrantyLabel": "Lifetime Warranty ✓",
+  "warrantyExpiresLabel": "Expires",
+  "insurancePolicyNumberLabel": "Policy number",
+  "insuranceNotesLabel": "Insurance notes",
   "hideEmptyFieldsTooltip": "Hide empty fields",
   "showAllFieldsTooltip": "Show all fields",
   "duplicateItemMenuLabel": "Duplicate Item",
@@ -845,7 +833,6 @@
   "saveAsTemplateSuccess": "Template saved.",
   "saveAsTemplateError": "Hoomi could not save this template. Try again.",
   "saveAsTemplateRetry": "Retry",
-
   "itemFormAssetIdLabel": "Asset ID",
   "itemFormAssetIdHint": "e.g. SN-00123",
   "itemConditionNew": "New",
@@ -907,7 +894,6 @@
   "itemFormSaveError": "Hoomi could not save this item. Try again.",
   "itemFormSaveRetry": "Retry",
   "itemFormDateClearTooltip": "Clear date",
-
   "itemFormAddAttachment": "Add attachment",
   "attachmentCategorySheetTitle": "Choose category",
   "attachmentCategoryPhoto": "Photo",
@@ -1031,7 +1017,6 @@
   "@itemsTableColCondition": {
     "description": "Table column header: item condition."
   },
-
   "maintenanceModule": "Maintenance",
   "maintenanceTabScheduled": "Scheduled",
   "maintenanceTabCompleted": "Completed",
@@ -1054,7 +1039,6 @@
   "maintenanceDeletedSnackbar": "Entry deleted",
   "maintenanceDeleteErrorSnackbar": "Could not delete entry. Try again.",
   "maintenanceMarkCompleteErrorSnackbar": "Could not mark complete. Try again.",
-
   "locationsMoreOptions": "More options",
   "locationsExpandAll": "Expand All",
   "locationsCollapseAll": "Collapse All",
@@ -1096,7 +1080,6 @@
   "locationsDeleteFloorPlanDismiss": "Keep Floor Plan",
   "locationsFloorPlanUploadError": "Hoomi could not upload the floor plan. Check the connection and try again.",
   "locationsFloorPlanSaveError": "Hoomi could not save marker changes. Try again.",
-
   "templatesModule": "Templates",
   "templatesCreateAction": "Create template",
   "templatesEmptyTitle": "No templates",
@@ -1152,13 +1135,17 @@
   "calendarEventsForDay": "Events for {date}",
   "@calendarEventsForDay": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "calendarNoDayEvents": "No maintenance on {date}",
   "@calendarNoDayEvents": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "calendarSwitchToWeekView": "Switch to week view",
@@ -1194,7 +1181,6 @@
   "reportsBomDownload": "Download CSV",
   "reportsBomDownloading": "Downloading…",
   "reportsBomError": "Couldn't download the file. Check your connection and try again.",
-
   "securityTitle": "Security",
   "securityLoadError": "Failed to load security settings.",
   "securityLoadRetry": "Retry",
@@ -1227,7 +1213,6 @@
   "securityDeleteAccountConfirmLabel": "Type your email address to confirm:",
   "securityDeleteAccountConfirmHint": "your@email.com",
   "securityDeleteAccountConfirm": "Delete Account",
-
   "settingsSectionCollection": "Collection",
   "collectionSettingsTile": "Collection",
   "collectionSettingsTitle": "Collection Settings",
@@ -1246,7 +1231,9 @@
   "memberRemoveTitle": "Remove {name}?",
   "@memberRemoveTitle": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "memberRemoveBody": "This member will lose access to the collection.",
@@ -1263,7 +1250,9 @@
   "inviteExpiresIn": "Expires in {days} days",
   "@inviteExpiresIn": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "inviteExpired": "Expired",
@@ -1307,20 +1296,28 @@
   "shareExpiresIn": "Expires in {days} days",
   "@shareExpiresIn": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "shareExpired": "Expired",
-
   "settingsSectionData": "Data",
-  "@settingsSectionData": {"description": "Settings screen data section header"},
+  "@settingsSectionData": {
+    "description": "Settings screen data section header"
+  },
   "toolsTile": "Tools",
-  "@toolsTile": {"description": "Settings screen tools tile label"},
+  "@toolsTile": {
+    "description": "Settings screen tools tile label"
+  },
   "trashTile": "Trash",
-  "@trashTile": {"description": "Settings screen trash tile label"},
+  "@trashTile": {
+    "description": "Settings screen trash tile label"
+  },
   "subscriptionTile": "Subscription",
-  "@subscriptionTile": {"description": "Settings screen subscription tile label"},
-
+  "@subscriptionTile": {
+    "description": "Settings screen subscription tile label"
+  },
   "toolsTitle": "Tools",
   "toolsSectionCsv": "CSV Import / Export",
   "toolsSectionBackup": "Backup",
@@ -1354,7 +1351,6 @@
   "toolsWipeConfirm": "Wipe Everything",
   "toolsWipeSuccess": "Inventory wiped.",
   "toolsWipeError": "Wipe failed. Try again.",
-
   "subscriptionTitle": "Subscription",
   "subscriptionCurrentPlan": "Current Plan",
   "subscriptionPlanFree": "Free",
@@ -1388,7 +1384,6 @@
   "subscriptionUpgradeCta": "Upgrade Plan",
   "subscriptionLoadError": "Could not load subscription details.",
   "subscriptionRetry": "Retry",
-
   "trashTitle": "Trash",
   "trashEmpty": "Trash is empty.",
   "trashEmptyHint": "Deleted items appear here and can be restored.",
@@ -1401,7 +1396,6 @@
   "trashRestoreAllConfirm": "Restore All",
   "trashLoadError": "Could not load trash.",
   "trashRetry": "Retry",
-
   "adminDrawerLabel": "Admin",
   "adminPanelTitle": "Admin Panel",
   "adminUsersTitle": "Users",
@@ -1425,11 +1419,9 @@
   "adminUnblock": "Unblock",
   "adminDelete": "Delete",
   "adminAssign": "Assign",
-
   "adminSubscriptionsTitle": "Subscriptions",
   "adminTiersTab": "Tiers",
   "adminUsersTab": "Users",
-
   "adminAddTier": "Add Tier",
   "adminEditTier": "Edit Tier",
   "adminTierName": "Name",
@@ -1437,32 +1429,26 @@
   "adminTierPrice": "Price",
   "adminTierStripeLink": "Stripe Link",
   "adminSaveChanges": "Save changes",
-
   "adminDeleteTier": "Delete tier",
   "adminDeleteTierConfirm": "This tier will be permanently removed.",
   "adminAssignTier": "Assign tier",
   "adminBulkAssign": "Bulk assign",
   "adminApply": "Apply",
-
   "adminTiersEmptyHeading": "No subscription tiers",
   "adminTiersEmptyBody": "Add a tier to get started.",
-
   "adminUsersTabEmptyHeading": "No user subscriptions",
   "adminUsersTabEmptyBody": "No subscriptions have been assigned.",
-
   "adminCollectionsTitle": "Collections",
   "adminDeleteCollection": "Delete collection",
   "adminDeleteCollectionConfirm": "This collection and all its data will be permanently removed.",
   "adminCollectionsEmptyHeading": "No collections",
   "adminCollectionsEmptyBody": "Collections created by users will appear here.",
-
   "adminBrandingTitle": "Branding",
   "adminAppName": "App name",
   "adminSupportUrl": "Support URL",
   "adminPrivacyUrl": "Privacy URL",
   "adminUploadLogo": "Upload logo",
   "adminDeleteLogo": "Delete logo",
-
   "adminLandingPageTitle": "Landing Page",
   "adminLandingPageHtmlLabel": "HTML Content",
   "adminLandingPageHtmlHelper": "Enter HTML for the public landing page. Preview on the web frontend.",
@@ -1470,7 +1456,6 @@
   "adminUnsavedTitle": "Unsaved changes",
   "adminUnsavedBody": "You have unsaved changes. Leave without saving?",
   "adminDiscard": "Discard",
-
   "adminAuthTitle": "Auth Providers",
   "adminAuthAddProvider": "Add Provider",
   "adminAuthEditProvider": "Edit Provider",
@@ -1480,10 +1465,8 @@
   "adminAuthLoadError": "Failed to load auth providers.",
   "adminAuthDeleteTitle": "Delete provider?",
   "adminAuthDeleteBody": "This will remove the OIDC provider. Users who signed in via this provider will not be able to log in.",
-
   "adminAiTitle": "AI / MCP",
   "adminAiLoadError": "Failed to load AI config.",
-
   "adminBackupTitle": "Backup",
   "adminBackupFilesTab": "Files",
   "adminBackupSchedulesTab": "Schedules",
@@ -1504,14 +1487,11 @@
   "adminBackupEditSchedule": "Edit Schedule",
   "adminBackupDeleteScheduleTitle": "Delete schedule?",
   "adminBackupDeleteScheduleBody": "This scheduled backup will be removed.",
-
   "adminModulesTitle": "Modules",
   "adminModulesEmptyHeading": "No modules",
   "adminModulesEmptyBody": "No configurable modules are available.",
   "adminModulesLoadError": "Failed to load modules.",
-
   "adminSave": "Save",
-
   "forgotPasswordHeading": "Forgot your password?",
   "forgotPasswordBody": "Enter your email address and we''ll send you a reset link.",
   "forgotPasswordSubmit": "Send Reset Link",
@@ -1535,7 +1515,9 @@
   "blockedDeniedBody": "Your request was denied: {reason}\n\nYou may submit a new request below.",
   "@blockedDeniedBody": {
     "placeholders": {
-      "reason": { "type": "String" }
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "loginEmailRequired": "Email is required",
@@ -1551,135 +1533,101 @@
   "registerTermsRequired": "You must accept the Terms of Service to continue",
   "registerTermsLabel": "I agree to the Terms of Service",
   "registerTermsPrefix": "I agree to the ",
-  "termsOfServiceLabel": "Terms of Service",
   "forgotPasswordEmailRequired": "Email is required",
   "forgotPasswordEmailInvalid": "Enter a valid email address",
   "twoFactorCodeRequired": "Please enter your verification code",
   "payActivating": "Activating your subscription…",
   "orContinueWith": "Or continue with",
-
   "notifBell": "Notifications",
-  "@notifBell": { "description": "Tooltip for notification bell icon button" },
-
+  "@notifBell": {
+    "description": "Tooltip for notification bell icon button"
+  },
   "notifScreenTitle": "Notifications",
   "@notifScreenTitle": {},
-
   "notifMarkAllRead": "Mark all read",
   "@notifMarkAllRead": {},
-
   "notifMarkAllReadError": "Could not mark all as read. Try again.",
   "@notifMarkAllReadError": {},
-
   "notifPreferencesTitle": "Notification Preferences",
   "@notifPreferencesTitle": {},
-
   "notifDeleteError": "Could not delete notification. Try again.",
   "@notifDeleteError": {},
-
   "notifEmptyTitle": "All caught up",
   "@notifEmptyTitle": {},
-
   "notifEmptyBody": "No notifications yet. Check back later.",
   "@notifEmptyBody": {},
-
   "notifLoadError": "Could not load notifications. Pull to refresh.",
   "@notifLoadError": {},
-
   "notifPrefEmailLabel": "Email notifications",
   "@notifPrefEmailLabel": {},
-
   "notifPrefPushLabel": "Push notifications",
   "@notifPrefPushLabel": {},
-
   "notifPrefInAppLabel": "In-app notifications",
   "@notifPrefInAppLabel": {},
-
   "groupSwitcherTitle": "Switch Collection",
   "@groupSwitcherTitle": {},
-
   "groupLoadError": "Could not load collections. Try again.",
   "@groupLoadError": {},
-
   "groupSwitchedSuccess": "Switched to {name}",
   "@groupSwitchedSuccess": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
-
   "groupNoOthers": "No other collections",
   "@groupNoOthers": {},
-
   "apiKeyScreenTitle": "API Keys",
   "@apiKeyScreenTitle": {},
-
   "apiKeyCreate": "Create API Key",
   "@apiKeyCreate": {},
-
   "apiKeyNameLabel": "Key Name",
   "@apiKeyNameLabel": {},
-
   "apiKeyNameHint": "e.g. My App Integration",
   "@apiKeyNameHint": {},
-
   "apiKeyNameRequired": "Key name is required",
   "@apiKeyNameRequired": {},
-
   "apiKeyCreatedTitle": "API Key Created",
   "@apiKeyCreatedTitle": {},
-
   "apiKeyCreatedBody": "Copy this key now — it will not be shown again.",
   "@apiKeyCreatedBody": {},
-
   "apiKeyCopyAndClose": "Copy and Close",
   "@apiKeyCopyAndClose": {},
-
   "apiKeyEmptyTitle": "No API keys yet",
   "@apiKeyEmptyTitle": {},
-
   "apiKeyEmptyBody": "Create an API key to integrate with external services.",
   "@apiKeyEmptyBody": {},
-
   "apiKeyDeleteTitle": "Delete API Key?",
   "@apiKeyDeleteTitle": {},
-
   "apiKeyDeleteBody": "This key will stop working immediately. This cannot be undone.",
   "@apiKeyDeleteBody": {},
-
   "apiKeyDeleteConfirm": "Delete",
   "@apiKeyDeleteConfirm": {},
-
   "apiKeyDeleteError": "Could not delete this key. Try again.",
   "@apiKeyDeleteError": {},
-
   "apiKeyCreateError": "Could not create API key. Try again.",
   "@apiKeyCreateError": {},
-
   "apiKeyLoadError": "Could not load API keys. Try again.",
   "@apiKeyLoadError": {},
-
   "apiKeyLastUsedNever": "Never used",
   "@apiKeyLastUsedNever": {},
-
   "apiKeyLastUsed": "Last used {date}",
   "@apiKeyLastUsed": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
-
   "apiKeyCopiedHint": "Keep this key secret — treat it like a password.",
   "@apiKeyCopiedHint": {},
-
   "apiKeyCreateTitle": "New API Key",
   "@apiKeyCreateTitle": {},
-
   "apiKeySettingsTile": "API Keys",
   "@apiKeySettingsTile": {},
-
   "apiKeySettingsTileSubtitle": "Manage API keys for external integrations",
   "@apiKeySettingsTileSubtitle": {},
-
   "globalSearchTooltip": "Search",
   "globalSearchHint": "Search your inventory",
   "globalSearchHintBody": "Find items by name, description, or asset ID",
@@ -1711,19 +1659,10 @@
   "moveHistoryReloadAction": "Retry",
   "moveHistoryLoadMore": "Load more moves",
   "moveHistoryUnknownLocation": "Unknown location",
-  "lifetimeWarrantyLabel": "Lifetime Warranty ✓",
-  "warrantyExpiresLabel": "Expires",
   "noSubItems": "No sub-items",
   "subItemsSectionLabel": "Sub-items",
   "itemQrCardPrintButton": "Print",
   "printQrTooltip": "Print QR label",
-  "duplicateItemCopyChildren": "Copy sub-items",
-  "duplicateItemNameSuffix": "Name suffix",
-  "duplicateItemQuantityBehavior": "Quantity behavior",
-  "duplicateItemQuantityKeep": "Keep original quantity",
-  "duplicateItemQuantityReset": "Set to 1",
-  "insurancePolicyNumberLabel": "Policy number",
-  "insuranceNotesLabel": "Insurance notes",
   "decreaseQuantityTooltip": "Decrease quantity",
   "increaseQuantityTooltip": "Increase quantity",
   "quantityPatchError": "Could not update quantity. Changes reverted.",
@@ -1760,13 +1699,17 @@
   "pantrySuppliesStatsTotalLabel": "{count} items",
   "@pantrySuppliesStatsTotalLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "pantrySuppliesStatsLowStockLabel": "{count} low",
   "@pantrySuppliesStatsLowStockLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "pantrySuppliesDetailLoading": "Loading supply details…",
@@ -1809,7 +1752,9 @@
   "pantryCategoryDeleteDescription": "\"{name}\" will be removed. Items in this category will become uncategorised.",
   "@pantryCategoryDeleteDescription": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "pantryCategoryDeleteSuccess": "Category deleted",
@@ -1865,7 +1810,6 @@
   "mealSlotLunch": "Lunch",
   "mealSlotDinner": "Dinner",
   "mealSlotSnack": "Snack",
-
   "foodDashboardTitle": "Pantry",
   "foodDashboardLoading": "Loading pantry...",
   "foodDashboardError": "Could not load pantry. Try again.",
@@ -1878,7 +1822,6 @@
   "foodSeeAll": "See all",
   "addFoodItemTooltip": "Add food item",
   "viewAllFoodItems": "View all food items",
-
   "foodItemsLoading": "Loading food items...",
   "foodItemsError": "Could not load food items. Check your connection and try again.",
   "foodItemsSearchHint": "Search food items...",
@@ -1887,7 +1830,6 @@
   "foodItemsFilteredEmpty": "No items match your filters",
   "foodItemsFilteredEmptyBody": "Try adjusting or clearing your filters.",
   "foodFilterItemsTooltip": "Filter food items",
-
   "foodCreateTitle": "Add Food Item",
   "foodCreateCta": "Add Food Item",
   "foodCreateBatchSection": "First Batch (optional)",
@@ -1909,7 +1851,6 @@
   "foodBatchManufacturerLabel": "Manufacturer",
   "foodBatchPurchaseDateLabel": "Purchase date",
   "foodBatchNotesLabel": "Batch notes",
-
   "foodDetailLoading": "Loading item...",
   "foodDetailError": "Could not load item.",
   "foodDetailNotFound": "Item not found",
@@ -1925,7 +1866,6 @@
   "foodDeleteItemMenu": "Delete item",
   "foodDeleteSuccess": "Food item deleted",
   "foodDetailRefreshError": "Could not refresh item. Pull to try again.",
-
   "foodConsumeTitle": "Consume Batch",
   "foodConsumeQuantityLabel": "Quantity to consume",
   "foodConsumeCancel": "Keep batch",
@@ -1940,7 +1880,6 @@
       }
     }
   },
-
   "foodCategoriesLoading": "Loading categories...",
   "foodCategoriesError": "Could not load categories.",
   "foodCategoriesEmpty": "No categories yet",
@@ -1958,7 +1897,6 @@
     }
   },
   "foodCategoryDeleteSuccess": "Category deleted",
-
   "foodFilterTitle": "Filter Items",
   "foodFilterCategory": "Category",
   "foodFilterStatus": "Status",
@@ -1967,12 +1905,10 @@
   "foodFilterLowStock": "Low Stock",
   "foodFilterReset": "Reset Filters",
   "foodFilterApply": "Apply Filters",
-
   "foodStatsTotalItems": "Total Items",
   "foodStatsExpiringSoon": "Expiring Soon",
   "foodStatsStockValue": "Stock Value",
   "foodStatsHealthScore": "Health Score",
-
   "foodWarningSafetyTitle": "Safety Warning",
   "foodWarningViewAll": "View all ({count})",
   "@foodWarningViewAll": {
@@ -1982,575 +1918,1055 @@
       }
     }
   },
-
   "foodBarcodeScanning": "Point camera at barcode",
   "foodBarcodeManualEntry": "Enter manually",
-
   "pantrySnapshotTitle": "Pantry Snapshot",
-  "@pantrySnapshotTitle": {"description": "Section header for pantry snapshot on dashboard"},
+  "@pantrySnapshotTitle": {
+    "description": "Section header for pantry snapshot on dashboard"
+  },
   "pantryExpiryWidgetTitle": "Expiring Soon",
-  "@pantryExpiryWidgetTitle": {"description": "Title for food expiry widget"},
+  "@pantryExpiryWidgetTitle": {
+    "description": "Title for food expiry widget"
+  },
   "pantryExpiryEmpty": "No items expiring soon",
-  "@pantryExpiryEmpty": {"description": "Empty state for pantry expiry widget"},
+  "@pantryExpiryEmpty": {
+    "description": "Empty state for pantry expiry widget"
+  },
   "activeShoppingListTitle": "Shopping List",
-  "@activeShoppingListTitle": {"description": "Title for active shopping list widget"},
+  "@activeShoppingListTitle": {
+    "description": "Title for active shopping list widget"
+  },
   "activeShoppingListEmpty": "No active shopping list",
-  "@activeShoppingListEmpty": {"description": "Empty state for active shopping list widget"},
-
+  "@activeShoppingListEmpty": {
+    "description": "Empty state for active shopping list widget"
+  },
   "printingDashboardTitle": "3D Printing",
-  "@printingDashboardTitle": {"description": "AppBar title for the Printing Dashboard screen"},
+  "@printingDashboardTitle": {
+    "description": "AppBar title for the Printing Dashboard screen"
+  },
   "printingMaterialsTooltip": "Materials",
-  "@printingMaterialsTooltip": {"description": "Tooltip for the Materials icon button in Printing Dashboard AppBar"},
+  "@printingMaterialsTooltip": {
+    "description": "Tooltip for the Materials icon button in Printing Dashboard AppBar"
+  },
   "printingAddSpoolTooltip": "Add spool",
-  "@printingAddSpoolTooltip": {"description": "Tooltip for the Add spool icon button in Printing Dashboard AppBar"},
+  "@printingAddSpoolTooltip": {
+    "description": "Tooltip for the Add spool icon button in Printing Dashboard AppBar"
+  },
   "printingFabTooltip": "Add spool",
-  "@printingFabTooltip": {"description": "Tooltip for the FAB on Printing Dashboard"},
+  "@printingFabTooltip": {
+    "description": "Tooltip for the FAB on Printing Dashboard"
+  },
   "printingActiveSpoolsSection": "Active Spools",
-  "@printingActiveSpoolsSection": {"description": "Section header for active spools on dashboard"},
+  "@printingActiveSpoolsSection": {
+    "description": "Section header for active spools on dashboard"
+  },
   "printingSeeAll": "See all",
-  "@printingSeeAll": {"description": "See all action label in Active Spools section"},
+  "@printingSeeAll": {
+    "description": "See all action label in Active Spools section"
+  },
   "printingConsumptionSection": "Consumption",
-  "@printingConsumptionSection": {"description": "Section header for consumption chart"},
+  "@printingConsumptionSection": {
+    "description": "Section header for consumption chart"
+  },
   "printingSpendSection": "Spend",
-  "@printingSpendSection": {"description": "Section header for spend chart"},
+  "@printingSpendSection": {
+    "description": "Section header for spend chart"
+  },
   "printingByMaterialSection": "By Material",
-  "@printingByMaterialSection": {"description": "Section header for material donut chart"},
+  "@printingByMaterialSection": {
+    "description": "Section header for material donut chart"
+  },
   "printingLowStockSection": "Low Stock Alerts",
-  "@printingLowStockSection": {"description": "Section header for low stock rows"},
+  "@printingLowStockSection": {
+    "description": "Section header for low stock rows"
+  },
   "printingLoadingSpools": "Loading spools...",
-  "@printingLoadingSpools": {"description": "Loading message for spool list"},
+  "@printingLoadingSpools": {
+    "description": "Loading message for spool list"
+  },
   "printingEmptyHeading": "No spools yet",
-  "@printingEmptyHeading": {"description": "Empty state heading when no spools exist"},
+  "@printingEmptyHeading": {
+    "description": "Empty state heading when no spools exist"
+  },
   "printingEmptyBody": "Add your first spool to start tracking filament usage.",
-  "@printingEmptyBody": {"description": "Empty state body when no spools exist"},
+  "@printingEmptyBody": {
+    "description": "Empty state body when no spools exist"
+  },
   "printingEmptyCta": "Add spool",
-  "@printingEmptyCta": {"description": "Empty state CTA button label"},
+  "@printingEmptyCta": {
+    "description": "Empty state CTA button label"
+  },
   "printingErrorState": "Could not load printing data. Pull to refresh.",
-  "@printingErrorState": {"description": "Error state message on dashboard"},
-
+  "@printingErrorState": {
+    "description": "Error state message on dashboard"
+  },
   "printingNewSpoolTitle": "New Spool",
-  "@printingNewSpoolTitle": {"description": "AppBar title for Create Spool screen"},
+  "@printingNewSpoolTitle": {
+    "description": "AppBar title for Create Spool screen"
+  },
   "printingSaveSpoolAction": "Save Spool",
-  "@printingSaveSpoolAction": {"description": "Save action button on Create Spool screen"},
+  "@printingSaveSpoolAction": {
+    "description": "Save action button on Create Spool screen"
+  },
   "printingMaterialFieldLabel": "Material / Filament",
-  "@printingMaterialFieldLabel": {"description": "Material field label on spool create screen"},
+  "@printingMaterialFieldLabel": {
+    "description": "Material field label on spool create screen"
+  },
   "printingInitialWeightLabel": "Initial weight (g)",
-  "@printingInitialWeightLabel": {"description": "Initial weight field label on spool create screen"},
+  "@printingInitialWeightLabel": {
+    "description": "Initial weight field label on spool create screen"
+  },
   "printingRemainingWeightLabel": "Remaining weight (g)",
-  "@printingRemainingWeightLabel": {"description": "Remaining weight field label on spool create screen"},
+  "@printingRemainingWeightLabel": {
+    "description": "Remaining weight field label on spool create screen"
+  },
   "printingRemainingWeightHint": "Used to verify entry — not stored separately",
-  "@printingRemainingWeightHint": {"description": "Helper text clarifying remaining weight field is informational only"},
+  "@printingRemainingWeightHint": {
+    "description": "Helper text clarifying remaining weight field is informational only"
+  },
   "printingPriceFieldLabel": "Price (optional)",
-  "@printingPriceFieldLabel": {"description": "Price field label on spool create screen"},
+  "@printingPriceFieldLabel": {
+    "description": "Price field label on spool create screen"
+  },
   "printingPurchasedFieldLabel": "Purchased",
-  "@printingPurchasedFieldLabel": {"description": "Purchased date field label on spool create screen"},
+  "@printingPurchasedFieldLabel": {
+    "description": "Purchased date field label on spool create screen"
+  },
   "printingOpenedFieldLabel": "Opened",
-  "@printingOpenedFieldLabel": {"description": "Opened date field label on spool create screen"},
+  "@printingOpenedFieldLabel": {
+    "description": "Opened date field label on spool create screen"
+  },
   "printingLocationFieldLabel": "Location (optional)",
-  "@printingLocationFieldLabel": {"description": "Location field label on spool create screen"},
+  "@printingLocationFieldLabel": {
+    "description": "Location field label on spool create screen"
+  },
   "printingNotesFieldLabel": "Notes (optional)",
-  "@printingNotesFieldLabel": {"description": "Notes field label on spool create screen"},
+  "@printingNotesFieldLabel": {
+    "description": "Notes field label on spool create screen"
+  },
   "printingValidationNoMaterial": "Select a filament",
-  "@printingValidationNoMaterial": {"description": "Validation error when no material selected"},
+  "@printingValidationNoMaterial": {
+    "description": "Validation error when no material selected"
+  },
   "printingValidationNoWeight": "Enter initial weight",
-  "@printingValidationNoWeight": {"description": "Validation error when no weight entered"},
+  "@printingValidationNoWeight": {
+    "description": "Validation error when no weight entered"
+  },
   "printingValidationWeightExceeds": "Must not exceed initial weight",
-  "@printingValidationWeightExceeds": {"description": "Validation error when remaining weight exceeds initial"},
+  "@printingValidationWeightExceeds": {
+    "description": "Validation error when remaining weight exceeds initial"
+  },
   "printingSpoolAddedSnackbar": "Spool added",
-  "@printingSpoolAddedSnackbar": {"description": "Success snackbar after spool is added"},
+  "@printingSpoolAddedSnackbar": {
+    "description": "Success snackbar after spool is added"
+  },
   "printingSpoolSaveErrorSnackbar": "Could not save spool. Try again.",
-  "@printingSpoolSaveErrorSnackbar": {"description": "Error snackbar when spool save fails"},
-
+  "@printingSpoolSaveErrorSnackbar": {
+    "description": "Error snackbar when spool save fails"
+  },
   "printingSpoolDetailFallbackTitle": "Spool Detail",
-  "@printingSpoolDetailFallbackTitle": {"description": "Fallback AppBar title for Spool Detail screen"},
+  "@printingSpoolDetailFallbackTitle": {
+    "description": "Fallback AppBar title for Spool Detail screen"
+  },
   "printingAdjustWeightTooltip": "Adjust weight",
-  "@printingAdjustWeightTooltip": {"description": "Tooltip for adjust weight icon in Spool Detail AppBar"},
+  "@printingAdjustWeightTooltip": {
+    "description": "Tooltip for adjust weight icon in Spool Detail AppBar"
+  },
   "printingEditSpoolTooltip": "Edit spool",
-  "@printingEditSpoolTooltip": {"description": "Tooltip for edit spool icon in Spool Detail AppBar"},
+  "@printingEditSpoolTooltip": {
+    "description": "Tooltip for edit spool icon in Spool Detail AppBar"
+  },
   "printingDeleteSpoolMenu": "Delete spool",
-  "@printingDeleteSpoolMenu": {"description": "Delete spool option in popup menu"},
+  "@printingDeleteSpoolMenu": {
+    "description": "Delete spool option in popup menu"
+  },
   "printingLoadingSpool": "Loading spool...",
-  "@printingLoadingSpool": {"description": "Loading message for spool detail"},
+  "@printingLoadingSpool": {
+    "description": "Loading message for spool detail"
+  },
   "printingSpoolNotFound": "Spool not found.",
-  "@printingSpoolNotFound": {"description": "Error message when spool not found"},
+  "@printingSpoolNotFound": {
+    "description": "Error message when spool not found"
+  },
   "printingSpoolNotFoundAction": "Go back",
-  "@printingSpoolNotFoundAction": {"description": "Action button when spool not found"},
+  "@printingSpoolNotFoundAction": {
+    "description": "Action button when spool not found"
+  },
   "printingPrintJobsSection": "Print Jobs",
-  "@printingPrintJobsSection": {"description": "Section header for print jobs on spool detail"},
+  "@printingPrintJobsSection": {
+    "description": "Section header for print jobs on spool detail"
+  },
   "printingAddJobTooltip": "Add job",
-  "@printingAddJobTooltip": {"description": "Tooltip for add job icon button"},
+  "@printingAddJobTooltip": {
+    "description": "Tooltip for add job icon button"
+  },
   "printingEmptyJobs": "No jobs yet. Tap + to add.",
-  "@printingEmptyJobs": {"description": "Empty state for print jobs list"},
+  "@printingEmptyJobs": {
+    "description": "Empty state for print jobs list"
+  },
   "printingDeleteSpoolConfirm": "Delete this spool? This cannot be undone.",
-  "@printingDeleteSpoolConfirm": {"description": "Confirmation message for spool deletion"},
+  "@printingDeleteSpoolConfirm": {
+    "description": "Confirmation message for spool deletion"
+  },
   "printingSpoolDeletedSnackbar": "Spool deleted",
-  "@printingSpoolDeletedSnackbar": {"description": "Success snackbar after spool deletion"},
+  "@printingSpoolDeletedSnackbar": {
+    "description": "Success snackbar after spool deletion"
+  },
   "printingDetailInitial": "Initial",
-  "@printingDetailInitial": {"description": "Detail field label for initial weight"},
+  "@printingDetailInitial": {
+    "description": "Detail field label for initial weight"
+  },
   "printingDetailRemaining": "Remaining",
-  "@printingDetailRemaining": {"description": "Detail field label for remaining weight"},
+  "@printingDetailRemaining": {
+    "description": "Detail field label for remaining weight"
+  },
   "printingDetailPrice": "Price",
-  "@printingDetailPrice": {"description": "Detail field label for price"},
+  "@printingDetailPrice": {
+    "description": "Detail field label for price"
+  },
   "printingDetailLocation": "Location",
-  "@printingDetailLocation": {"description": "Detail field label for location"},
+  "@printingDetailLocation": {
+    "description": "Detail field label for location"
+  },
   "printingDetailPurchased": "Purchased",
-  "@printingDetailPurchased": {"description": "Detail field label for purchase date"},
+  "@printingDetailPurchased": {
+    "description": "Detail field label for purchase date"
+  },
   "printingDetailOpened": "Opened",
-  "@printingDetailOpened": {"description": "Detail field label for opened date"},
-
+  "@printingDetailOpened": {
+    "description": "Detail field label for opened date"
+  },
   "printingMaterialsTitle": "Materials",
-  "@printingMaterialsTitle": {"description": "AppBar title for Materials screen"},
+  "@printingMaterialsTitle": {
+    "description": "AppBar title for Materials screen"
+  },
   "printingAddMaterialTooltip": "Add material",
-  "@printingAddMaterialTooltip": {"description": "Tooltip for add material icon button in AppBar"},
+  "@printingAddMaterialTooltip": {
+    "description": "Tooltip for add material icon button in AppBar"
+  },
   "printingAddMaterialFabTooltip": "Add material",
-  "@printingAddMaterialFabTooltip": {"description": "Tooltip for FAB on Materials screen"},
+  "@printingAddMaterialFabTooltip": {
+    "description": "Tooltip for FAB on Materials screen"
+  },
   "printingLoadingMaterials": "Loading materials...",
-  "@printingLoadingMaterials": {"description": "Loading message for materials list"},
+  "@printingLoadingMaterials": {
+    "description": "Loading message for materials list"
+  },
   "printingMaterialsEmptyHeading": "No materials yet",
-  "@printingMaterialsEmptyHeading": {"description": "Empty state heading for materials"},
+  "@printingMaterialsEmptyHeading": {
+    "description": "Empty state heading for materials"
+  },
   "printingMaterialsEmptyBody": "Add filaments and resins to use when creating spools.",
-  "@printingMaterialsEmptyBody": {"description": "Empty state body for materials"},
+  "@printingMaterialsEmptyBody": {
+    "description": "Empty state body for materials"
+  },
   "printingMaterialsEmptyCta": "Add material",
-  "@printingMaterialsEmptyCta": {"description": "Empty state CTA for materials"},
+  "@printingMaterialsEmptyCta": {
+    "description": "Empty state CTA for materials"
+  },
   "printingMaterialsErrorState": "Could not load materials. Try again.",
-  "@printingMaterialsErrorState": {"description": "Error state message on materials screen"},
-
+  "@printingMaterialsErrorState": {
+    "description": "Error state message on materials screen"
+  },
   "printingWeightGaugeSemantics": "Weight gauge: {remaining}g of {initial}g remaining",
   "@printingWeightGaugeSemantics": {
     "description": "Semantics label for weight gauge widget",
     "placeholders": {
-      "remaining": {"type": "String"},
-      "initial": {"type": "String"}
+      "remaining": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
     }
   },
   "printingWeightRemaining": "Weight remaining",
-  "@printingWeightRemaining": {"description": "Label for weight remaining row in weight gauge"},
-
+  "@printingWeightRemaining": {
+    "description": "Label for weight remaining row in weight gauge"
+  },
   "printingWeightAdjustTitle": "Adjust Weight",
-  "@printingWeightAdjustTitle": {"description": "Sheet title for weight adjust sheet"},
+  "@printingWeightAdjustTitle": {
+    "description": "Sheet title for weight adjust sheet"
+  },
   "printingWeightAdjustFieldLabel": "New weight (g)",
-  "@printingWeightAdjustFieldLabel": {"description": "Field label for weight in weight adjust sheet"},
+  "@printingWeightAdjustFieldLabel": {
+    "description": "Field label for weight in weight adjust sheet"
+  },
   "printingWeightAdjustNotesLabel": "Notes (optional)",
-  "@printingWeightAdjustNotesLabel": {"description": "Notes field label in weight adjust sheet"},
+  "@printingWeightAdjustNotesLabel": {
+    "description": "Notes field label in weight adjust sheet"
+  },
   "printingWeightAdjustDismiss": "Dismiss",
-  "@printingWeightAdjustDismiss": {"description": "Dismiss button in weight adjust sheet"},
+  "@printingWeightAdjustDismiss": {
+    "description": "Dismiss button in weight adjust sheet"
+  },
   "printingWeightAdjustSave": "Save weight",
-  "@printingWeightAdjustSave": {"description": "Save button in weight adjust sheet"},
+  "@printingWeightAdjustSave": {
+    "description": "Save button in weight adjust sheet"
+  },
   "printingWeightAdjustSuccess": "Weight updated",
-  "@printingWeightAdjustSuccess": {"description": "Success snackbar after weight adjustment"},
+  "@printingWeightAdjustSuccess": {
+    "description": "Success snackbar after weight adjustment"
+  },
   "printingWeightAdjustError": "Could not update weight. Try again.",
-  "@printingWeightAdjustError": {"description": "Error snackbar when weight adjustment fails"},
+  "@printingWeightAdjustError": {
+    "description": "Error snackbar when weight adjustment fails"
+  },
   "printingWeightAdjustValidationRequired": "Enter a weight",
-  "@printingWeightAdjustValidationRequired": {"description": "Validator when input is empty in weight adjust sheet"},
+  "@printingWeightAdjustValidationRequired": {
+    "description": "Validator when input is empty in weight adjust sheet"
+  },
   "printingWeightAdjustValidationPositive": "Enter a positive number",
-  "@printingWeightAdjustValidationPositive": {"description": "Validator when input is not a non-negative number"},
+  "@printingWeightAdjustValidationPositive": {
+    "description": "Validator when input is not a non-negative number"
+  },
   "printingWeightAdjustValidationCap": "Max {max} g (used {used} of {total})",
   "@printingWeightAdjustValidationCap": {
     "description": "Validator when input exceeds remaining capacity",
     "placeholders": {
-      "max": {"type": "String", "example": "800"},
-      "used": {"type": "String", "example": "200"},
-      "total": {"type": "String", "example": "1000"}
+      "max": {
+        "type": "String",
+        "example": "800"
+      },
+      "used": {
+        "type": "String",
+        "example": "200"
+      },
+      "total": {
+        "type": "String",
+        "example": "1000"
+      }
     }
   },
   "printingWeightAdjustCapacityHint": "Remaining capacity: {max} g (of {total} g total, {used} g used)",
   "@printingWeightAdjustCapacityHint": {
     "description": "Hint text under the weight input showing remaining capacity vs total and used",
     "placeholders": {
-      "max": {"type": "String", "example": "800"},
-      "total": {"type": "String", "example": "1000"},
-      "used": {"type": "String", "example": "200"}
+      "max": {
+        "type": "String",
+        "example": "800"
+      },
+      "total": {
+        "type": "String",
+        "example": "1000"
+      },
+      "used": {
+        "type": "String",
+        "example": "200"
+      }
     }
   },
   "printingWeightAdjustOverCapSnackbar": "Maximum remaining weight is {max} g",
   "@printingWeightAdjustOverCapSnackbar": {
     "description": "Snackbar shown when submit is attempted with input over the cap",
     "placeholders": {
-      "max": {"type": "String", "example": "800"}
+      "max": {
+        "type": "String",
+        "example": "800"
+      }
     }
   },
-
   "printingJobFormTitleCreate": "New Print Job",
-  "@printingJobFormTitleCreate": {"description": "Sheet title for job form (create mode)"},
+  "@printingJobFormTitleCreate": {
+    "description": "Sheet title for job form (create mode)"
+  },
   "printingJobFormTitleEdit": "Edit Job",
-  "@printingJobFormTitleEdit": {"description": "Sheet title for job form (edit mode)"},
+  "@printingJobFormTitleEdit": {
+    "description": "Sheet title for job form (edit mode)"
+  },
   "printingJobFormNameLabel": "Job name",
-  "@printingJobFormNameLabel": {"description": "Job name field label in job form sheet"},
+  "@printingJobFormNameLabel": {
+    "description": "Job name field label in job form sheet"
+  },
   "printingJobFormWeightLabel": "Weight used (g)",
-  "@printingJobFormWeightLabel": {"description": "Weight field label in job form sheet"},
+  "@printingJobFormWeightLabel": {
+    "description": "Weight field label in job form sheet"
+  },
   "printingJobFormDurationLabel": "Duration (minutes)",
-  "@printingJobFormDurationLabel": {"description": "Duration field label in job form sheet"},
+  "@printingJobFormDurationLabel": {
+    "description": "Duration field label in job form sheet"
+  },
   "printingJobFormNotesLabel": "Notes (optional)",
-  "@printingJobFormNotesLabel": {"description": "Notes field label in job form sheet"},
+  "@printingJobFormNotesLabel": {
+    "description": "Notes field label in job form sheet"
+  },
   "printingJobFormDismiss": "Dismiss",
-  "@printingJobFormDismiss": {"description": "Dismiss button in job form sheet"},
+  "@printingJobFormDismiss": {
+    "description": "Dismiss button in job form sheet"
+  },
   "printingJobFormCtaCreate": "Add job",
-  "@printingJobFormCtaCreate": {"description": "Primary CTA in job form sheet (create mode)"},
+  "@printingJobFormCtaCreate": {
+    "description": "Primary CTA in job form sheet (create mode)"
+  },
   "printingJobFormCtaEdit": "Save job",
-  "@printingJobFormCtaEdit": {"description": "Primary CTA in job form sheet (edit mode)"},
+  "@printingJobFormCtaEdit": {
+    "description": "Primary CTA in job form sheet (edit mode)"
+  },
   "printingJobFormSuccessCreate": "Job added",
-  "@printingJobFormSuccessCreate": {"description": "Success snackbar after job creation"},
+  "@printingJobFormSuccessCreate": {
+    "description": "Success snackbar after job creation"
+  },
   "printingJobFormSuccessEdit": "Job updated",
-  "@printingJobFormSuccessEdit": {"description": "Success snackbar after job edit"},
+  "@printingJobFormSuccessEdit": {
+    "description": "Success snackbar after job edit"
+  },
   "printingJobFormError": "Could not save job. Try again.",
-  "@printingJobFormError": {"description": "Error snackbar when job save fails"},
+  "@printingJobFormError": {
+    "description": "Error snackbar when job save fails"
+  },
   "printingJobFormStatusChangeTitle": "Change job status?",
-  "@printingJobFormStatusChangeTitle": {"description": "Dialog title when editing job status across completed boundary"},
+  "@printingJobFormStatusChangeTitle": {
+    "description": "Dialog title when editing job status across completed boundary"
+  },
   "printingJobFormStatusChangeBody": "Changing status to or from completed adjusts the parent spool's weightUsed. The spool's remaining weight will update to match.",
-  "@printingJobFormStatusChangeBody": {"description": "Dialog body warning about spool weight adjustment on completed-boundary change (divergence #17)"},
-
+  "@printingJobFormStatusChangeBody": {
+    "description": "Dialog body warning about spool weight adjustment on completed-boundary change (divergence #17)"
+  },
   "printingJobDeleteMenu": "Delete job",
-  "@printingJobDeleteMenu": {"description": "Delete job option in job tile popup menu"},
+  "@printingJobDeleteMenu": {
+    "description": "Delete job option in job tile popup menu"
+  },
   "printingJobEditMenu": "Edit job",
-  "@printingJobEditMenu": {"description": "Edit job option in job tile popup menu"},
+  "@printingJobEditMenu": {
+    "description": "Edit job option in job tile popup menu"
+  },
   "printingJobDeleteConfirm": "Delete this job? This cannot be undone.",
-  "@printingJobDeleteConfirm": {"description": "Confirmation message for job deletion"},
+  "@printingJobDeleteConfirm": {
+    "description": "Confirmation message for job deletion"
+  },
   "printingJobDeletedSnackbar": "Job deleted",
-  "@printingJobDeletedSnackbar": {"description": "Success snackbar after job deletion"},
-
+  "@printingJobDeletedSnackbar": {
+    "description": "Success snackbar after job deletion"
+  },
   "printingFilamentFormTitleCreate": "New Material",
-  "@printingFilamentFormTitleCreate": {"description": "Dialog title for filament form (create mode)"},
+  "@printingFilamentFormTitleCreate": {
+    "description": "Dialog title for filament form (create mode)"
+  },
   "printingFilamentFormTitleEdit": "Edit Material",
-  "@printingFilamentFormTitleEdit": {"description": "Dialog title for filament form (edit mode)"},
+  "@printingFilamentFormTitleEdit": {
+    "description": "Dialog title for filament form (edit mode)"
+  },
   "printingFilamentFormNameLabel": "Name",
-  "@printingFilamentFormNameLabel": {"description": "Name field label in filament form dialog"},
+  "@printingFilamentFormNameLabel": {
+    "description": "Name field label in filament form dialog"
+  },
   "printingFilamentFormTypeFilament": "Filament",
-  "@printingFilamentFormTypeFilament": {"description": "Type toggle label for filament in filament form"},
+  "@printingFilamentFormTypeFilament": {
+    "description": "Type toggle label for filament in filament form"
+  },
   "printingFilamentFormTypeResin": "Resin",
-  "@printingFilamentFormTypeResin": {"description": "Type toggle label for resin in filament form"},
+  "@printingFilamentFormTypeResin": {
+    "description": "Type toggle label for resin in filament form"
+  },
   "printingFilamentFormManufacturerLabel": "Manufacturer (optional)",
-  "@printingFilamentFormManufacturerLabel": {"description": "Manufacturer field label in filament form"},
+  "@printingFilamentFormManufacturerLabel": {
+    "description": "Manufacturer field label in filament form"
+  },
   "printingFilamentFormMaterialLabel": "Material type (e.g. PLA, ABS)",
-  "@printingFilamentFormMaterialLabel": {"description": "Material type field label in filament form"},
+  "@printingFilamentFormMaterialLabel": {
+    "description": "Material type field label in filament form"
+  },
   "printingFilamentFormColorLabel": "Color (optional)",
-  "@printingFilamentFormColorLabel": {"description": "Color field label in filament form"},
+  "@printingFilamentFormColorLabel": {
+    "description": "Color field label in filament form"
+  },
   "printingFilamentFormNotesLabel": "Notes (optional)",
-  "@printingFilamentFormNotesLabel": {"description": "Notes field label in filament form"},
+  "@printingFilamentFormNotesLabel": {
+    "description": "Notes field label in filament form"
+  },
   "printingFilamentFormCancel": "Dismiss",
-  "@printingFilamentFormCancel": {"description": "Cancel/dismiss action in filament form dialog"},
+  "@printingFilamentFormCancel": {
+    "description": "Cancel/dismiss action in filament form dialog"
+  },
   "printingFilamentFormCtaCreate": "Create Material",
-  "@printingFilamentFormCtaCreate": {"description": "Primary CTA in filament form dialog (create mode)"},
+  "@printingFilamentFormCtaCreate": {
+    "description": "Primary CTA in filament form dialog (create mode)"
+  },
   "printingFilamentFormCtaEdit": "Save Material",
-  "@printingFilamentFormCtaEdit": {"description": "Primary CTA in filament form dialog (edit mode)"},
+  "@printingFilamentFormCtaEdit": {
+    "description": "Primary CTA in filament form dialog (edit mode)"
+  },
   "printingFilamentFormSuccessCreate": "Material added",
-  "@printingFilamentFormSuccessCreate": {"description": "Success snackbar after material creation"},
+  "@printingFilamentFormSuccessCreate": {
+    "description": "Success snackbar after material creation"
+  },
   "printingFilamentFormSuccessEdit": "Material updated",
-  "@printingFilamentFormSuccessEdit": {"description": "Success snackbar after material edit"},
+  "@printingFilamentFormSuccessEdit": {
+    "description": "Success snackbar after material edit"
+  },
   "printingFilamentFormError": "Could not save material. Try again.",
-  "@printingFilamentFormError": {"description": "Error snackbar when material save fails"},
-
+  "@printingFilamentFormError": {
+    "description": "Error snackbar when material save fails"
+  },
   "printingDeleteFilamentConfirm": "Delete \"{name}\"? This cannot be undone.",
   "@printingDeleteFilamentConfirm": {
     "description": "Confirmation message for filament deletion",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingFilamentDeletedSnackbar": "Material deleted",
-  "@printingFilamentDeletedSnackbar": {"description": "Success snackbar after filament deletion"},
-
+  "@printingFilamentDeletedSnackbar": {
+    "description": "Success snackbar after filament deletion"
+  },
   "printingFilamentPickerTitle": "Select Filament",
-  "@printingFilamentPickerTitle": {"description": "Sheet title for filament picker"},
+  "@printingFilamentPickerTitle": {
+    "description": "Sheet title for filament picker"
+  },
   "printingFilamentPickerSearchHint": "Search filaments…",
-  "@printingFilamentPickerSearchHint": {"description": "Search hint in filament picker sheet"},
-
+  "@printingFilamentPickerSearchHint": {
+    "description": "Search hint in filament picker sheet"
+  },
   "printingConsumptionChartTitle": "Monthly Consumption (g)",
-  "@printingConsumptionChartTitle": {"description": "Title for monthly consumption bar chart"},
+  "@printingConsumptionChartTitle": {
+    "description": "Title for monthly consumption bar chart"
+  },
   "printingConsumptionChartSemantics": "Monthly filament consumption bar chart",
-  "@printingConsumptionChartSemantics": {"description": "Semantics label for consumption chart"},
+  "@printingConsumptionChartSemantics": {
+    "description": "Semantics label for consumption chart"
+  },
   "printingSpendChartTitle": "Quarterly Spend",
-  "@printingSpendChartTitle": {"description": "Title for quarterly spend line chart"},
+  "@printingSpendChartTitle": {
+    "description": "Title for quarterly spend line chart"
+  },
   "printingSpendChartSemantics": "Quarterly spend line chart",
-  "@printingSpendChartSemantics": {"description": "Semantics label for spend chart"},
+  "@printingSpendChartSemantics": {
+    "description": "Semantics label for spend chart"
+  },
   "printingMaterialDonutSemantics": "Usage by material type donut chart",
-  "@printingMaterialDonutSemantics": {"description": "Semantics label for material donut chart"},
-
+  "@printingMaterialDonutSemantics": {
+    "description": "Semantics label for material donut chart"
+  },
   "printingSpoolsWidgetHeader": "3D Printing",
-  "@printingSpoolsWidgetHeader": {"description": "Header for PrintingSpoolsWidget on dashboard"},
+  "@printingSpoolsWidgetHeader": {
+    "description": "Header for PrintingSpoolsWidget on dashboard"
+  },
   "printingSpoolsWidgetViewAll": "View all",
-  "@printingSpoolsWidgetViewAll": {"description": "View all action in PrintingSpoolsWidget"},
+  "@printingSpoolsWidgetViewAll": {
+    "description": "View all action in PrintingSpoolsWidget"
+  },
   "printingSpoolsWidgetEmpty": "No active spools.",
-  "@printingSpoolsWidgetEmpty": {"description": "Empty state for PrintingSpoolsWidget"},
-
+  "@printingSpoolsWidgetEmpty": {
+    "description": "Empty state for PrintingSpoolsWidget"
+  },
   "printingStatsTotalSpools": "Total Spools",
-  "@printingStatsTotalSpools": {"description": "Stat card label for total spools count"},
+  "@printingStatsTotalSpools": {
+    "description": "Stat card label for total spools count"
+  },
   "printingStatsActive": "Active",
-  "@printingStatsActive": {"description": "Stat card label for active spools count"},
+  "@printingStatsActive": {
+    "description": "Stat card label for active spools count"
+  },
   "printingStatsTotalSpend": "Total Spend",
-  "@printingStatsTotalSpend": {"description": "Stat card label for total spend"},
+  "@printingStatsTotalSpend": {
+    "description": "Stat card label for total spend"
+  },
   "printingStatsWeightUsed": "Weight Used",
-  "@printingStatsWeightUsed": {"description": "Stat card label for total weight used"},
+  "@printingStatsWeightUsed": {
+    "description": "Stat card label for total weight used"
+  },
   "printingStatsSuccessRate": "Success Rate",
-  "@printingStatsSuccessRate": {"description": "Stat card label for print job success rate"},
-
+  "@printingStatsSuccessRate": {
+    "description": "Stat card label for print job success rate"
+  },
   "printingPrintersTitle": "Printers",
-  "@printingPrintersTitle": {"description": "AppBar title for the Printers list screen"},
+  "@printingPrintersTitle": {
+    "description": "AppBar title for the Printers list screen"
+  },
   "printingPrintersTooltip": "Printers",
-  "@printingPrintersTooltip": {"description": "Tooltip for Printers icon button on the Printing Dashboard AppBar"},
+  "@printingPrintersTooltip": {
+    "description": "Tooltip for Printers icon button on the Printing Dashboard AppBar"
+  },
   "printingPrintersAddTooltip": "Add printer",
-  "@printingPrintersAddTooltip": {"description": "Tooltip for Add printer icon button in Printers AppBar"},
+  "@printingPrintersAddTooltip": {
+    "description": "Tooltip for Add printer icon button in Printers AppBar"
+  },
   "printingPrintersLoading": "Loading printers...",
-  "@printingPrintersLoading": {"description": "Loading message for printers list"},
+  "@printingPrintersLoading": {
+    "description": "Loading message for printers list"
+  },
   "printingPrinterErrorState": "Could not load printers. Try again.",
-  "@printingPrinterErrorState": {"description": "Error state message for printers screen"},
+  "@printingPrinterErrorState": {
+    "description": "Error state message for printers screen"
+  },
   "printingPrintersEmptyHeading": "No printers yet",
-  "@printingPrintersEmptyHeading": {"description": "Empty state heading for printers list"},
+  "@printingPrintersEmptyHeading": {
+    "description": "Empty state heading for printers list"
+  },
   "printingPrintersEmptyBody": "Add a Klipper/Moonraker printer to start tracking jobs.",
-  "@printingPrintersEmptyBody": {"description": "Empty state body for printers list"},
+  "@printingPrintersEmptyBody": {
+    "description": "Empty state body for printers list"
+  },
   "printingPrintersEmptyCta": "Add printer",
-  "@printingPrintersEmptyCta": {"description": "Empty state CTA for printers list"},
+  "@printingPrintersEmptyCta": {
+    "description": "Empty state CTA for printers list"
+  },
   "printingPrinterStatusReady": "Ready",
-  "@printingPrinterStatusReady": {"description": "Status chip label when printer status is ready"},
+  "@printingPrinterStatusReady": {
+    "description": "Status chip label when printer status is ready"
+  },
   "printingPrinterStatusDisconnected": "Disconnected",
-  "@printingPrinterStatusDisconnected": {"description": "Status chip label when printer status is disconnected"},
+  "@printingPrinterStatusDisconnected": {
+    "description": "Status chip label when printer status is disconnected"
+  },
   "printingPrinterStatusConnecting": "Connecting",
-  "@printingPrinterStatusConnecting": {"description": "Status chip label when printer status is connecting"},
+  "@printingPrinterStatusConnecting": {
+    "description": "Status chip label when printer status is connecting"
+  },
   "printingPrinterStatusPrinting": "Printing",
-  "@printingPrinterStatusPrinting": {"description": "Status chip label when printer status is printing"},
+  "@printingPrinterStatusPrinting": {
+    "description": "Status chip label when printer status is printing"
+  },
   "printingPrinterStatusPaused": "Paused",
-  "@printingPrinterStatusPaused": {"description": "Status chip label when printer status is paused"},
+  "@printingPrinterStatusPaused": {
+    "description": "Status chip label when printer status is paused"
+  },
   "printingPrinterStatusError": "Error",
-  "@printingPrinterStatusError": {"description": "Status chip label when printer status is error"},
+  "@printingPrinterStatusError": {
+    "description": "Status chip label when printer status is error"
+  },
   "printingPrinterToggleFailedSnackbar": "Could not toggle monitoring. Try again.",
-  "@printingPrinterToggleFailedSnackbar": {"description": "Snackbar when toggle mutation fails"},
-
+  "@printingPrinterToggleFailedSnackbar": {
+    "description": "Snackbar when toggle mutation fails"
+  },
   "printingPrinterDetailFallbackTitle": "Printer Detail",
-  "@printingPrinterDetailFallbackTitle": {"description": "Fallback AppBar title for printer detail screen"},
+  "@printingPrinterDetailFallbackTitle": {
+    "description": "Fallback AppBar title for printer detail screen"
+  },
   "printingPrinterLoading": "Loading printer...",
-  "@printingPrinterLoading": {"description": "Loading message for printer detail"},
+  "@printingPrinterLoading": {
+    "description": "Loading message for printer detail"
+  },
   "printingPrinterNotFound": "Printer not found.",
-  "@printingPrinterNotFound": {"description": "Error message when printer not found"},
+  "@printingPrinterNotFound": {
+    "description": "Error message when printer not found"
+  },
   "printingPrinterNotFoundAction": "Go back",
-  "@printingPrinterNotFoundAction": {"description": "Action button when printer not found"},
+  "@printingPrinterNotFoundAction": {
+    "description": "Action button when printer not found"
+  },
   "printingPrinterSectionConnection": "Connection",
-  "@printingPrinterSectionConnection": {"description": "Section header for connection section on printer detail"},
+  "@printingPrinterSectionConnection": {
+    "description": "Section header for connection section on printer detail"
+  },
   "printingPrinterSectionActiveSpool": "Active spool",
-  "@printingPrinterSectionActiveSpool": {"description": "Section header for active spool section on printer detail"},
+  "@printingPrinterSectionActiveSpool": {
+    "description": "Section header for active spool section on printer detail"
+  },
   "printingPrinterSectionMonitoring": "Monitoring",
-  "@printingPrinterSectionMonitoring": {"description": "Section header for monitoring section on printer detail"},
+  "@printingPrinterSectionMonitoring": {
+    "description": "Section header for monitoring section on printer detail"
+  },
   "printingPrinterSectionActions": "Actions",
-  "@printingPrinterSectionActions": {"description": "Section header for actions section on printer detail"},
+  "@printingPrinterSectionActions": {
+    "description": "Section header for actions section on printer detail"
+  },
   "printingPrinterFieldName": "Name",
-  "@printingPrinterFieldName": {"description": "Name field label in printer form sheet"},
+  "@printingPrinterFieldName": {
+    "description": "Name field label in printer form sheet"
+  },
   "printingPrinterFieldUrl": "Moonraker URL",
-  "@printingPrinterFieldUrl": {"description": "Moonraker URL field label in printer form sheet"},
+  "@printingPrinterFieldUrl": {
+    "description": "Moonraker URL field label in printer form sheet"
+  },
   "printingPrinterFieldApiKey": "API key",
-  "@printingPrinterFieldApiKey": {"description": "API key field label in printer form sheet"},
+  "@printingPrinterFieldApiKey": {
+    "description": "API key field label in printer form sheet"
+  },
   "printingPrinterFieldActiveSpool": "Active spool",
-  "@printingPrinterFieldActiveSpool": {"description": "Active spool field label in printer form sheet"},
+  "@printingPrinterFieldActiveSpool": {
+    "description": "Active spool field label in printer form sheet"
+  },
   "printingPrinterNoActiveSpool": "No active spool",
-  "@printingPrinterNoActiveSpool": {"description": "Placeholder text when no active spool is set"},
+  "@printingPrinterNoActiveSpool": {
+    "description": "Placeholder text when no active spool is set"
+  },
   "printingPrinterToggleMonitoring": "Enable monitoring",
-  "@printingPrinterToggleMonitoring": {"description": "Switch label for the monitoring toggle in printer form sheet and detail"},
+  "@printingPrinterToggleMonitoring": {
+    "description": "Switch label for the monitoring toggle in printer form sheet and detail"
+  },
   "printingPrinterApiKeyKeep": "Keep existing",
-  "@printingPrinterApiKeyKeep": {"description": "Three-state API key picker option to keep the existing key"},
+  "@printingPrinterApiKeyKeep": {
+    "description": "Three-state API key picker option to keep the existing key"
+  },
   "printingPrinterApiKeySet": "Set new key",
-  "@printingPrinterApiKeySet": {"description": "Three-state API key picker option to set a new key"},
+  "@printingPrinterApiKeySet": {
+    "description": "Three-state API key picker option to set a new key"
+  },
   "printingPrinterApiKeySetHint": "Set a new API key (X-Api-Key header)",
-  "@printingPrinterApiKeySetHint": {"description": "Hint text for the new API key input"},
+  "@printingPrinterApiKeySetHint": {
+    "description": "Hint text for the new API key input"
+  },
   "printingPrinterApiKeyClear": "Clear",
-  "@printingPrinterApiKeyClear": {"description": "Three-state API key picker option to clear the existing key"},
+  "@printingPrinterApiKeyClear": {
+    "description": "Three-state API key picker option to clear the existing key"
+  },
   "printingPrinterApiKeyClearConfirm": "Clear the existing API key?",
-  "@printingPrinterApiKeyClearConfirm": {"description": "Confirmation when clearing the API key on an existing printer"},
+  "@printingPrinterApiKeyClearConfirm": {
+    "description": "Confirmation when clearing the API key on an existing printer"
+  },
   "printingPrinterFormCreateTitle": "Add printer",
-  "@printingPrinterFormCreateTitle": {"description": "Sheet title in create mode"},
+  "@printingPrinterFormCreateTitle": {
+    "description": "Sheet title in create mode"
+  },
   "printingPrinterFormEditTitle": "Edit printer",
-  "@printingPrinterFormEditTitle": {"description": "Sheet title in edit mode"},
+  "@printingPrinterFormEditTitle": {
+    "description": "Sheet title in edit mode"
+  },
   "printingPrinterRestartBanner": "Editing will restart the WebSocket connection.",
-  "@printingPrinterRestartBanner": {"description": "Restart banner shown on the edit form (divergence #7+#19)"},
+  "@printingPrinterRestartBanner": {
+    "description": "Restart banner shown on the edit form (divergence #7+#19)"
+  },
   "printingPrinterTestConnectionButton": "Test connection",
-  "@printingPrinterTestConnectionButton": {"description": "Inline test-connection button label"},
+  "@printingPrinterTestConnectionButton": {
+    "description": "Inline test-connection button label"
+  },
   "printingPrinterUnassignSpool": "Unassign spool",
-  "@printingPrinterUnassignSpool": {"description": "Unassign spool button label in form sheet"},
+  "@printingPrinterUnassignSpool": {
+    "description": "Unassign spool button label in form sheet"
+  },
   "printingPrinterUnassignSpoolConfirm": "Unassign the active spool?",
-  "@printingPrinterUnassignSpoolConfirm": {"description": "Unassign confirmation dialog message"},
+  "@printingPrinterUnassignSpoolConfirm": {
+    "description": "Unassign confirmation dialog message"
+  },
   "printingPrinterEditTooltip": "Edit",
-  "@printingPrinterEditTooltip": {"description": "Tooltip for the edit printer icon button"},
+  "@printingPrinterEditTooltip": {
+    "description": "Tooltip for the edit printer icon button"
+  },
   "printingPrinterTestTooltip": "Test connection",
-  "@printingPrinterTestTooltip": {"description": "Tooltip for the test connection icon button"},
+  "@printingPrinterTestTooltip": {
+    "description": "Tooltip for the test connection icon button"
+  },
   "printingPrinterDeleteTooltip": "Delete",
-  "@printingPrinterDeleteTooltip": {"description": "Tooltip for the delete printer action"},
+  "@printingPrinterDeleteTooltip": {
+    "description": "Tooltip for the delete printer action"
+  },
   "printingPrinterDeleteConfirm": "Delete \"{name}\"? This stops the monitoring goroutine.",
   "@printingPrinterDeleteConfirm": {
     "description": "Confirmation message for printer deletion",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingPrinterTestSuccess": "Connected successfully ({version})",
   "@printingPrinterTestSuccess": {
     "description": "Snackbar when a connection test returns success=true",
     "placeholders": {
-      "version": {"type": "String"}
+      "version": {
+        "type": "String"
+      }
     }
   },
   "printingPrinterTestSuccessNoVersion": "Connected successfully",
-  "@printingPrinterTestSuccessNoVersion": {"description": "Snackbar fallback when version is empty"},
+  "@printingPrinterTestSuccessNoVersion": {
+    "description": "Snackbar fallback when version is empty"
+  },
   "printingPrinterTestFailure": "Test failed",
-  "@printingPrinterTestFailure": {"description": "Prefix on the failure snackbar (followed by server message)"},
+  "@printingPrinterTestFailure": {
+    "description": "Prefix on the failure snackbar (followed by server message)"
+  },
   "printingPrinterDeletedSnackbar": "Printer deleted",
-  "@printingPrinterDeletedSnackbar": {"description": "Success snackbar after printer deletion"},
+  "@printingPrinterDeletedSnackbar": {
+    "description": "Success snackbar after printer deletion"
+  },
   "printingPrinterCreatedSnackbar": "Printer added",
-  "@printingPrinterCreatedSnackbar": {"description": "Success snackbar after printer creation"},
+  "@printingPrinterCreatedSnackbar": {
+    "description": "Success snackbar after printer creation"
+  },
   "printingPrinterUpdatedSnackbar": "Printer updated",
-  "@printingPrinterUpdatedSnackbar": {"description": "Success snackbar after printer update"},
+  "@printingPrinterUpdatedSnackbar": {
+    "description": "Success snackbar after printer update"
+  },
   "printingPrinterSaveErrorSnackbar": "Could not save printer. Try again.",
-  "@printingPrinterSaveErrorSnackbar": {"description": "Error snackbar when printer save fails"},
+  "@printingPrinterSaveErrorSnackbar": {
+    "description": "Error snackbar when printer save fails"
+  },
   "printingPrinterNameRequired": "Name is required",
-  "@printingPrinterNameRequired": {"description": "Validator error when the printer name field is empty"},
+  "@printingPrinterNameRequired": {
+    "description": "Validator error when the printer name field is empty"
+  },
   "printingPrinterUrlRequired": "URL is required",
-  "@printingPrinterUrlRequired": {"description": "Validator error when the printer URL field is empty"},
+  "@printingPrinterUrlRequired": {
+    "description": "Validator error when the printer URL field is empty"
+  },
   "printingPrinterApiKeyStored": "Stored",
-  "@printingPrinterApiKeyStored": {"description": "Indicator value on the printer detail Connection section when an API key is stored"},
+  "@printingPrinterApiKeyStored": {
+    "description": "Indicator value on the printer detail Connection section when an API key is stored"
+  },
   "printingPrinterApiKeyNotSet": "Not set",
-  "@printingPrinterApiKeyNotSet": {"description": "Indicator value on the printer detail Connection section when no API key is stored"},
+  "@printingPrinterApiKeyNotSet": {
+    "description": "Indicator value on the printer detail Connection section when no API key is stored"
+  },
   "printingPrinterPickSpool": "Choose spool",
-  "@printingPrinterPickSpool": {"description": "Label for the spool picker dialog button and dialog title"},
+  "@printingPrinterPickSpool": {
+    "description": "Label for the spool picker dialog button and dialog title"
+  },
   "printingPrinterNoSpoolsAvailable": "No spools available",
-  "@printingPrinterNoSpoolsAvailable": {"description": "Fallback message inside the spool picker when the spools list is empty"},
-
+  "@printingPrinterNoSpoolsAvailable": {
+    "description": "Fallback message inside the spool picker when the spools list is empty"
+  },
   "printingSettingsTooltip": "Settings",
-  "@printingSettingsTooltip": {"description": "Tooltip for the Settings entry icon in the Printing dashboard AppBar"},
-
+  "@printingSettingsTooltip": {
+    "description": "Tooltip for the Settings entry icon in the Printing dashboard AppBar"
+  },
   "printingSettingsSheetTitle": "Printing settings",
-  "@printingSettingsSheetTitle": {"description": "Title of the settings entry sheet on the Printing dashboard"},
+  "@printingSettingsSheetTitle": {
+    "description": "Title of the settings entry sheet on the Printing dashboard"
+  },
   "printingSettingsSheetSettingsEntry": "Module settings",
-  "@printingSettingsSheetSettingsEntry": {"description": "Label for the per-group Printing settings entry on the entry sheet"},
+  "@printingSettingsSheetSettingsEntry": {
+    "description": "Label for the per-group Printing settings entry on the entry sheet"
+  },
   "printingSettingsSheetDashboardEntry": "Dashboard widgets",
-  "@printingSettingsSheetDashboardEntry": {"description": "Label for the per-user dashboard-config entry on the entry sheet"},
-
+  "@printingSettingsSheetDashboardEntry": {
+    "description": "Label for the per-user dashboard-config entry on the entry sheet"
+  },
   "printingSettingsTitle": "Printing settings",
-  "@printingSettingsTitle": {"description": "Title of the Printing settings screen"},
+  "@printingSettingsTitle": {
+    "description": "Title of the Printing settings screen"
+  },
   "printingSettingsLoading": "Loading settings…",
-  "@printingSettingsLoading": {"description": "Loading-state message for the Printing settings screen"},
+  "@printingSettingsLoading": {
+    "description": "Loading-state message for the Printing settings screen"
+  },
   "printingSettingsError": "Could not load settings. Try again.",
-  "@printingSettingsError": {"description": "Error-state message for the Printing settings screen"},
+  "@printingSettingsError": {
+    "description": "Error-state message for the Printing settings screen"
+  },
   "printingSettingsFieldLowStock": "Low-stock threshold",
-  "@printingSettingsFieldLowStock": {"description": "Label for the low-stock threshold slider on the Printing settings screen"},
+  "@printingSettingsFieldLowStock": {
+    "description": "Label for the low-stock threshold slider on the Printing settings screen"
+  },
   "printingSettingsLowStockHelper": "Spools below this remaining percentage are flagged low (drives the printing.spool.low notification).",
-  "@printingSettingsLowStockHelper": {"description": "Helper text below the low-stock threshold slider"},
+  "@printingSettingsLowStockHelper": {
+    "description": "Helper text below the low-stock threshold slider"
+  },
   "printingSettingsFieldAnalyticsWindow": "Analytics window (months)",
-  "@printingSettingsFieldAnalyticsWindow": {"description": "Label for the analytics window months field"},
+  "@printingSettingsFieldAnalyticsWindow": {
+    "description": "Label for the analytics window months field"
+  },
   "printingSettingsFieldRetention": "History retention (months)",
-  "@printingSettingsFieldRetention": {"description": "Label for the spool weight history retention months field"},
+  "@printingSettingsFieldRetention": {
+    "description": "Label for the spool weight history retention months field"
+  },
   "printingSettingsMonthsRequired": "Enter a number of months",
-  "@printingSettingsMonthsRequired": {"description": "Validator when a months field is empty"},
+  "@printingSettingsMonthsRequired": {
+    "description": "Validator when a months field is empty"
+  },
   "printingSettingsMonthsRange": "Enter a value between 1 and 120",
-  "@printingSettingsMonthsRange": {"description": "Validator when a months field is outside the 1-120 bounds"},
+  "@printingSettingsMonthsRange": {
+    "description": "Validator when a months field is outside the 1-120 bounds"
+  },
   "printingSettingsSave": "Save",
-  "@printingSettingsSave": {"description": "Save button label on the Printing settings screen"},
+  "@printingSettingsSave": {
+    "description": "Save button label on the Printing settings screen"
+  },
   "printingSettingsSavedSnackbar": "Settings saved",
-  "@printingSettingsSavedSnackbar": {"description": "Success snackbar after saving Printing settings"},
+  "@printingSettingsSavedSnackbar": {
+    "description": "Success snackbar after saving Printing settings"
+  },
   "printingSettingsSaveError": "Could not save settings. Try again.",
-  "@printingSettingsSaveError": {"description": "Error snackbar when Printing settings save fails"},
-
+  "@printingSettingsSaveError": {
+    "description": "Error snackbar when Printing settings save fails"
+  },
   "printingDashboardConfigTitle": "Dashboard widgets",
-  "@printingDashboardConfigTitle": {"description": "Title of the per-user dashboard-config screen"},
+  "@printingDashboardConfigTitle": {
+    "description": "Title of the per-user dashboard-config screen"
+  },
   "printingDashboardConfigLoading": "Loading layout…",
-  "@printingDashboardConfigLoading": {"description": "Loading-state message for the dashboard-config screen"},
+  "@printingDashboardConfigLoading": {
+    "description": "Loading-state message for the dashboard-config screen"
+  },
   "printingDashboardConfigError": "Could not load layout. Try again.",
-  "@printingDashboardConfigError": {"description": "Error-state message for the dashboard-config screen"},
+  "@printingDashboardConfigError": {
+    "description": "Error-state message for the dashboard-config screen"
+  },
   "printingDashboardConfigSaveError": "Could not save layout. Try again.",
-  "@printingDashboardConfigSaveError": {"description": "Error snackbar when auto-save of a dashboard layout change fails"},
-
+  "@printingDashboardConfigSaveError": {
+    "description": "Error snackbar when auto-save of a dashboard layout change fails"
+  },
   "printingWidgetStatCardsTitle": "Summary stats",
-  "@printingWidgetStatCardsTitle": {"description": "Title for the stat-cards dashboard widget"},
+  "@printingWidgetStatCardsTitle": {
+    "description": "Title for the stat-cards dashboard widget"
+  },
   "printingWidgetConsumptionTitle": "Monthly consumption",
-  "@printingWidgetConsumptionTitle": {"description": "Title for the consumption dashboard widget"},
+  "@printingWidgetConsumptionTitle": {
+    "description": "Title for the consumption dashboard widget"
+  },
   "printingWidgetSpendTitle": "Quarterly spend",
-  "@printingWidgetSpendTitle": {"description": "Title for the spend dashboard widget"},
+  "@printingWidgetSpendTitle": {
+    "description": "Title for the spend dashboard widget"
+  },
   "printingWidgetUsageByTypeTitle": "Spools by material",
-  "@printingWidgetUsageByTypeTitle": {"description": "Title for the material-breakdown dashboard widget"},
+  "@printingWidgetUsageByTypeTitle": {
+    "description": "Title for the material-breakdown dashboard widget"
+  },
   "printingWidgetCostByMaterialTitle": "Cost per gram by material",
-  "@printingWidgetCostByMaterialTitle": {"description": "Title for the cost-by-material dashboard widget"},
+  "@printingWidgetCostByMaterialTitle": {
+    "description": "Title for the cost-by-material dashboard widget"
+  },
   "printingWidgetTimeByMaterialTitle": "Print time by material",
-  "@printingWidgetTimeByMaterialTitle": {"description": "Title for the time-by-material dashboard widget"},
+  "@printingWidgetTimeByMaterialTitle": {
+    "description": "Title for the time-by-material dashboard widget"
+  },
   "printingWidgetTimeByPrinterTitle": "Print time by printer",
-  "@printingWidgetTimeByPrinterTitle": {"description": "Title for the time-by-printer dashboard widget"},
+  "@printingWidgetTimeByPrinterTitle": {
+    "description": "Title for the time-by-printer dashboard widget"
+  },
   "printingWidgetTimeByPrinterNoPrinters": "No printers registered yet",
-  "@printingWidgetTimeByPrinterNoPrinters": {"description": "Empty state for the time-by-printer widget when no printers exist (divergence #24)"},
+  "@printingWidgetTimeByPrinterNoPrinters": {
+    "description": "Empty state for the time-by-printer widget when no printers exist (divergence #24)"
+  },
   "printingWidgetTimeByPrinterNoCompleted": "No completed prints yet",
-  "@printingWidgetTimeByPrinterNoCompleted": {"description": "Empty state for the time-by-printer widget when printers exist but have no completed jobs (divergence #24)"},
+  "@printingWidgetTimeByPrinterNoCompleted": {
+    "description": "Empty state for the time-by-printer widget when printers exist but have no completed jobs (divergence #24)"
+  },
   "printingAnalyticsMaterialsLabel": "materials",
-  "@printingAnalyticsMaterialsLabel": {"description": "Generic label used as the unit for materials in analytics chart semantics"},
-
+  "@printingAnalyticsMaterialsLabel": {
+    "description": "Generic label used as the unit for materials in analytics chart semantics"
+  },
   "printingWeightHistoryTitle": "Weight history",
-  "@printingWeightHistoryTitle": {"description": "AppBar title for the per-spool weight history screen"},
+  "@printingWeightHistoryTitle": {
+    "description": "AppBar title for the per-spool weight history screen"
+  },
   "printingWeightHistoryLoading": "Loading history…",
-  "@printingWeightHistoryLoading": {"description": "Loading-state message for the weight history screen"},
+  "@printingWeightHistoryLoading": {
+    "description": "Loading-state message for the weight history screen"
+  },
   "printingWeightHistoryError": "Could not load history. Try again.",
-  "@printingWeightHistoryError": {"description": "Error-state message for the weight history screen"},
+  "@printingWeightHistoryError": {
+    "description": "Error-state message for the weight history screen"
+  },
   "printingWeightHistoryEmpty": "No weight changes yet for this spool.",
-  "@printingWeightHistoryEmpty": {"description": "Empty state for the weight history screen"},
+  "@printingWeightHistoryEmpty": {
+    "description": "Empty state for the weight history screen"
+  },
   "printingWeightHistoryLoadMore": "Load more",
-  "@printingWeightHistoryLoadMore": {"description": "Footer button label on the weight history screen"},
+  "@printingWeightHistoryLoadMore": {
+    "description": "Footer button label on the weight history screen"
+  },
   "printingWeightHistoryTooltip": "Weight history",
-  "@printingWeightHistoryTooltip": {"description": "AppBar icon tooltip on the spool detail screen that opens the weight history screen (Phase 91)"},
+  "@printingWeightHistoryTooltip": {
+    "description": "AppBar icon tooltip on the spool detail screen that opens the weight history screen (Phase 91)"
+  },
   "printingWeightHistorySourceManual": "Manual",
-  "@printingWeightHistorySourceManual": {"description": "Source label for manual weight adjustments in the weight history list"},
+  "@printingWeightHistorySourceManual": {
+    "description": "Source label for manual weight adjustments in the weight history list"
+  },
   "printingWeightHistorySourcePrintJob": "Print job",
-  "@printingWeightHistorySourcePrintJob": {"description": "Source label for print-job weight changes in the weight history list"},
+  "@printingWeightHistorySourcePrintJob": {
+    "description": "Source label for print-job weight changes in the weight history list"
+  },
   "printingWeightHistorySourceAutoTrack": "Auto-tracked",
-  "@printingWeightHistorySourceAutoTrack": {"description": "Source label for Moonraker auto-tracked weight changes in the weight history list"},
+  "@printingWeightHistorySourceAutoTrack": {
+    "description": "Source label for Moonraker auto-tracked weight changes in the weight history list"
+  },
   "printingWeightHistoryResultingWeight": "{g} g",
   "@printingWeightHistoryResultingWeight": {
     "description": "Resulting weight shown at the end of each weight-history row",
-    "placeholders": {"g": {"type": "String"}}
+    "placeholders": {
+      "g": {
+        "type": "String"
+      }
+    }
   },
-
   "printingBatchCreateTooltip": "Batch create",
-  "@printingBatchCreateTooltip": {"description": "Tooltip for the batch-create icon button on the Printing dashboard AppBar (Phase 91)"},
+  "@printingBatchCreateTooltip": {
+    "description": "Tooltip for the batch-create icon button on the Printing dashboard AppBar (Phase 91)"
+  },
   "printingBatchCreateTitle": "Batch create spools",
-  "@printingBatchCreateTitle": {"description": "Sheet title for the batch spool creation form"},
+  "@printingBatchCreateTitle": {
+    "description": "Sheet title for the batch spool creation form"
+  },
   "printingBatchCreateAddRow": "Add row",
-  "@printingBatchCreateAddRow": {"description": "Button label to add a new row in the batch create form"},
+  "@printingBatchCreateAddRow": {
+    "description": "Button label to add a new row in the batch create form"
+  },
   "printingBatchCreateRemoveRow": "Remove row",
-  "@printingBatchCreateRemoveRow": {"description": "Tooltip for the per-row remove icon in the batch create form"},
+  "@printingBatchCreateRemoveRow": {
+    "description": "Tooltip for the per-row remove icon in the batch create form"
+  },
   "printingBatchCreateCapReached": "Maximum 500 rows reached.",
-  "@printingBatchCreateCapReached": {"description": "Helper text shown at the bottom of the batch form when the 500-row cap is reached"},
+  "@printingBatchCreateCapReached": {
+    "description": "Helper text shown at the bottom of the batch form when the 500-row cap is reached"
+  },
   "printingBatchCreateSubmitCta": "Create {count} spools",
   "@printingBatchCreateSubmitCta": {
     "description": "Primary submit button label in the batch create form",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBatchCreateSuccess": "Created {count} spools",
   "@printingBatchCreateSuccess": {
     "description": "Success snackbar after batch spool creation",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBatchCreateError": "Could not create spools. Try again.",
-  "@printingBatchCreateError": {"description": "Error snackbar when batch spool creation fails"},
+  "@printingBatchCreateError": {
+    "description": "Error snackbar when batch spool creation fails"
+  },
   "printingBatchSpoolWeightRequired": "Enter initial weight",
-  "@printingBatchSpoolWeightRequired": {"description": "Validator when the weight field in a batch row is empty"},
+  "@printingBatchSpoolWeightRequired": {
+    "description": "Validator when the weight field in a batch row is empty"
+  },
   "printingBatchSpoolFilamentRequired": "Select a filament",
-  "@printingBatchSpoolFilamentRequired": {"description": "Validator when the filament picker in a batch row is unset"},
-
+  "@printingBatchSpoolFilamentRequired": {
+    "description": "Validator when the filament picker in a batch row is unset"
+  },
   "printingBulkDeleteAction": "Delete ({count})",
   "@printingBulkDeleteAction": {
     "description": "AppBar action label for the multi-select bulk delete (parenthetical count)",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteCancel": "Cancel",
-  "@printingBulkDeleteCancel": {"description": "Cancel action for the multi-select bulk delete AppBar"},
+  "@printingBulkDeleteCancel": {
+    "description": "Cancel action for the multi-select bulk delete AppBar"
+  },
   "printingBulkDeleteConfirm": "Delete {count} spools? This cannot be undone.",
   "@printingBulkDeleteConfirm": {
     "description": "Confirmation message in the bulk delete sheet (with interpolated count)",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteSnackbarAll": "Removed {count} spools",
   "@printingBulkDeleteSnackbarAll": {
     "description": "Snackbar when the bulk delete removed all selected spools",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteSnackbarPartial": "Removed {affected} of {total}",
   "@printingBulkDeleteSnackbarPartial": {
     "description": "Snackbar when the bulk delete removed some-but-not-all selected spools (divergence #1: 0-affected is not an error)",
     "placeholders": {
-      "affected": {"type": "int"},
-      "total": {"type": "int"}
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
-
   "subTrackerModule": "Subscription Tracker",
   "subTrackerDashboardTitle": "Subscriptions",
   "subTrackerMonthlyTotal": "Monthly Total",
@@ -2681,7 +3097,6 @@
       }
     }
   },
-
   "expensesWalletsTitle": "Wallets",
   "expensesWalletsTabActive": "Active",
   "expensesWalletsTabArchived": "Archived",
@@ -2728,7 +3143,6 @@
   "expensesDeleteWalletCancel": "Keep Wallet",
   "expensesWalletDeletedSuccess": "Wallet deleted",
   "expensesWalletDeleteError": "Could not delete wallet. Try again.",
-
   "expensesCategoriesTitle": "Categories",
   "expensesCategoriesEmpty": "No categories yet",
   "expensesCategoriesEmptyBody": "Add categories to organize your expenses.",
@@ -2747,7 +3161,9 @@
   "expensesCategoryChildCount": "{count, plural, one{1 subcategory} other{{count} subcategories}}",
   "@expensesCategoryChildCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "expensesCategorySave": "Save Category",
@@ -2763,7 +3179,6 @@
   "expensesDeleteCategoryCancel": "Keep Category",
   "expensesDeleteCategorySuccess": "Category deleted",
   "expensesDeleteCategoryError": "Could not delete category. Try again.",
-
   "expensesTransactionTitle": "Transactions",
   "expensesTransactionListEmpty": "No transactions yet",
   "expensesTransactionListEmptyBody": "Record your first transaction to get started.",
@@ -2821,9 +3236,15 @@
   "expensesTransactionFxRateDisplay": "1 {source} = {rate} {dest}",
   "@expensesTransactionFxRateDisplay": {
     "placeholders": {
-      "source": { "type": "String" },
-      "rate": { "type": "String" },
-      "dest": { "type": "String" }
+      "source": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
     }
   },
   "expensesTransactionFxSave": "Create FX Transfer",
@@ -2864,14 +3285,20 @@
   "expensesBudgetProgressLabel": "{percent}% used",
   "@expensesBudgetProgressLabel": {
     "placeholders": {
-      "percent": { "type": "String" }
+      "percent": {
+        "type": "String"
+      }
     }
   },
   "expensesBudgetProgressOf": "{current} of {limit}",
   "@expensesBudgetProgressOf": {
     "placeholders": {
-      "current": { "type": "String" },
-      "limit": { "type": "String" }
+      "current": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
     }
   },
   "expensesRecurringTitle": "Recurring Rules",
@@ -2976,425 +3403,923 @@
   "expensesEventLinkError": "Could not link transaction. Try again.",
   "expensesEventUnlinkSuccess": "Transaction unlinked",
   "expensesEventUnlinkError": "Could not unlink transaction. Try again.",
-
   "printingBackupTitle": "Backup",
-  "@printingBackupTitle": {"description": "Title of the printing backup screen (Phase 92)"},
+  "@printingBackupTitle": {
+    "description": "Title of the printing backup screen (Phase 92)"
+  },
   "printingBackupExportSection": "Export",
-  "@printingBackupExportSection": {"description": "Section header for the export panel on the printing backup screen"},
+  "@printingBackupExportSection": {
+    "description": "Section header for the export panel on the printing backup screen"
+  },
   "printingBackupImportSection": "Import",
-  "@printingBackupImportSection": {"description": "Section header for the import panel on the printing backup screen"},
+  "@printingBackupImportSection": {
+    "description": "Section header for the import panel on the printing backup screen"
+  },
   "printingBackupExportButton": "Export backup",
-  "@printingBackupExportButton": {"description": "Primary button to trigger a backup export"},
+  "@printingBackupExportButton": {
+    "description": "Primary button to trigger a backup export"
+  },
   "printingBackupImportButton": "Import backup",
-  "@printingBackupImportButton": {"description": "Primary button to trigger a backup import"},
+  "@printingBackupImportButton": {
+    "description": "Primary button to trigger a backup import"
+  },
   "printingBackupExporting": "Exporting backup…",
-  "@printingBackupExporting": {"description": "Loading label while the export request is in flight"},
+  "@printingBackupExporting": {
+    "description": "Loading label while the export request is in flight"
+  },
   "printingBackupImporting": "Importing backup…",
-  "@printingBackupImporting": {"description": "Loading label while the import request is in flight"},
+  "@printingBackupImporting": {
+    "description": "Loading label while the import request is in flight"
+  },
   "printingBackupExportSuccess": "Backup exported",
-  "@printingBackupExportSuccess": {"description": "Snackbar after a successful backup export"},
+  "@printingBackupExportSuccess": {
+    "description": "Snackbar after a successful backup export"
+  },
   "printingBackupImportConfirmTitle": "Import this backup?",
-  "@printingBackupImportConfirmTitle": {"description": "Title of the pre-import confirmation dialog"},
+  "@printingBackupImportConfirmTitle": {
+    "description": "Title of the pre-import confirmation dialog"
+  },
   "printingBackupImportConfirmBody": "Existing items with the same UUID will be skipped silently. {count} items will be merged.",
-  "@printingBackupImportConfirmBody": {"description": "Body of the pre-import confirmation dialog (divergence #12 silent dedup)", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupImportConfirmBody": {
+    "description": "Body of the pre-import confirmation dialog (divergence #12 silent dedup)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupImportCta": "Import",
-  "@printingBackupImportCta": {"description": "Confirm button on the import dialog"},
+  "@printingBackupImportCta": {
+    "description": "Confirm button on the import dialog"
+  },
   "printingBackupImportSuccess": "Approximately {imported} items merged",
-  "@printingBackupImportSuccess": {"description": "Snackbar after a successful import (divergence #10 informational count)", "placeholders": {"imported": {"type": "int"}}},
+  "@printingBackupImportSuccess": {
+    "description": "Snackbar after a successful import (divergence #10 informational count)",
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupImportSkipped": "{skipped} skipped",
-  "@printingBackupImportSkipped": {"description": "Optional follow-up snackbar line showing duplicates skipped (divergence #12)", "placeholders": {"skipped": {"type": "int"}}},
+  "@printingBackupImportSkipped": {
+    "description": "Optional follow-up snackbar line showing duplicates skipped (divergence #12)",
+    "placeholders": {
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupImportErrors": "{count} errors",
-  "@printingBackupImportErrors": {"description": "Optional follow-up snackbar line showing server-reported errors", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupImportErrors": {
+    "description": "Optional follow-up snackbar line showing server-reported errors",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupFileTooLarge": "File too large (max 25 MB)",
-  "@printingBackupFileTooLarge": {"description": "Snackbar when the selected import file exceeds the 25 MiB cap (divergence #11)"},
+  "@printingBackupFileTooLarge": {
+    "description": "Snackbar when the selected import file exceeds the 25 MiB cap (divergence #11)"
+  },
   "printingBackupPreviewFilaments": "Filaments: {count}",
-  "@printingBackupPreviewFilaments": {"description": "Pre-import preview line for filament count", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupPreviewFilaments": {
+    "description": "Pre-import preview line for filament count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupPreviewSpools": "Spools: {count}",
-  "@printingBackupPreviewSpools": {"description": "Pre-import preview line for spool count", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupPreviewSpools": {
+    "description": "Pre-import preview line for spool count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupPreviewPrintJobs": "Print jobs: {count}",
-  "@printingBackupPreviewPrintJobs": {"description": "Pre-import preview line for print-job count", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupPreviewPrintJobs": {
+    "description": "Pre-import preview line for print-job count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupPreviewManufacturers": "Manufacturers: {count}",
-  "@printingBackupPreviewManufacturers": {"description": "Pre-import preview line for manufacturer count", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupPreviewManufacturers": {
+    "description": "Pre-import preview line for manufacturer count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupPreviewExtraFieldDefs": "Extra fields: {count}",
-  "@printingBackupPreviewExtraFieldDefs": {"description": "Pre-import preview line for extra-field-def count", "placeholders": {"count": {"type": "int"}}},
+  "@printingBackupPreviewExtraFieldDefs": {
+    "description": "Pre-import preview line for extra-field-def count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "printingBackupPreviewSettings": "Settings included",
-  "@printingBackupPreviewSettings": {"description": "Pre-import preview line indicating the settings block is non-empty"},
+  "@printingBackupPreviewSettings": {
+    "description": "Pre-import preview line indicating the settings block is non-empty"
+  },
   "printingBackupSettingsSheetEntry": "Backup",
-  "@printingBackupSettingsSheetEntry": {"description": "ListTile label in the printing settings sheet that navigates to the backup screen (Phase 92)"},
+  "@printingBackupSettingsSheetEntry": {
+    "description": "ListTile label in the printing settings sheet that navigates to the backup screen (Phase 92)"
+  },
   "printingBackupImportFailed": "Backup import failed. Try again.",
-  "@printingBackupImportFailed": {"description": "Snackbar when the import network call fails"},
+  "@printingBackupImportFailed": {
+    "description": "Snackbar when the import network call fails"
+  },
   "printingBackupExportFailed": "Backup export failed. Try again.",
-  "@printingBackupExportFailed": {"description": "Snackbar when the export network call fails"},
-
+  "@printingBackupExportFailed": {
+    "description": "Snackbar when the export network call fails"
+  },
   "printingSpoolLabelMenu": "Spool label",
-  "@printingSpoolLabelMenu": {"description": "Overflow menu entry on the spool detail screen to open the label preview sheet (Phase 92)"},
+  "@printingSpoolLabelMenu": {
+    "description": "Overflow menu entry on the spool detail screen to open the label preview sheet (Phase 92)"
+  },
   "printingSpoolLabelTitle": "Spool label",
-  "@printingSpoolLabelTitle": {"description": "Title of the label preview bottom sheet"},
+  "@printingSpoolLabelTitle": {
+    "description": "Title of the label preview bottom sheet"
+  },
   "printingSpoolLabelSave": "Save",
-  "@printingSpoolLabelSave": {"description": "Save action button on the label preview sheet"},
+  "@printingSpoolLabelSave": {
+    "description": "Save action button on the label preview sheet"
+  },
   "printingSpoolLabelPrint": "Print",
-  "@printingSpoolLabelPrint": {"description": "Print action button on the label preview sheet"},
+  "@printingSpoolLabelPrint": {
+    "description": "Print action button on the label preview sheet"
+  },
   "printingSpoolLabelPrintSent": "Sent to default printer",
-  "@printingSpoolLabelPrintSent": {"description": "Snackbar after a successful print submission"},
+  "@printingSpoolLabelPrintSent": {
+    "description": "Snackbar after a successful print submission"
+  },
   "printingSpoolLabelPrintError": "Could not send to printer",
-  "@printingSpoolLabelPrintError": {"description": "Snackbar when the print submission fails"},
+  "@printingSpoolLabelPrintError": {
+    "description": "Snackbar when the print submission fails"
+  },
   "printingSpoolLabelSaveError": "Could not save label",
-  "@printingSpoolLabelSaveError": {"description": "Snackbar when the local save/share fails"},
+  "@printingSpoolLabelSaveError": {
+    "description": "Snackbar when the local save/share fails"
+  },
   "printingSpoolLabelLoadError": "Could not load label",
-  "@printingSpoolLabelLoadError": {"description": "Error state when fetching the label image fails"},
+  "@printingSpoolLabelLoadError": {
+    "description": "Error state when fetching the label image fails"
+  },
   "printingSpoolLabelLoading": "Loading label…",
-  "@printingSpoolLabelLoading": {"description": "Loading state shown while the label image is fetched"},
-
+  "@printingSpoolLabelLoading": {
+    "description": "Loading state shown while the label image is fetched"
+  },
   "printingEventSpoolLowTitle": "Spool low",
-  "@printingEventSpoolLowTitle": {"description": "Notification title for the printing.spool.low WS event (Phase 92)"},
+  "@printingEventSpoolLowTitle": {
+    "description": "Notification title for the printing.spool.low WS event (Phase 92)"
+  },
   "printingEventSpoolLowBody": "{name}: {percent}% remaining",
-  "@printingEventSpoolLowBody": {"description": "Notification body for the printing.spool.low WS event", "placeholders": {"name": {"type": "String"}, "percent": {"type": "String"}}},
+  "@printingEventSpoolLowBody": {
+    "description": "Notification body for the printing.spool.low WS event",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "printingEventSpoolEmptyTitle": "Spool empty",
-  "@printingEventSpoolEmptyTitle": {"description": "Notification title for the printing.spool.empty WS event (Phase 92)"},
+  "@printingEventSpoolEmptyTitle": {
+    "description": "Notification title for the printing.spool.empty WS event (Phase 92)"
+  },
   "printingEventSpoolEmptyBody": "{name} is empty",
-  "@printingEventSpoolEmptyBody": {"description": "Notification body for the printing.spool.empty WS event", "placeholders": {"name": {"type": "String"}}},
+  "@printingEventSpoolEmptyBody": {
+    "description": "Notification body for the printing.spool.empty WS event",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "utilities": "Utilities",
-  "@utilities": {"description": "Label for the Utilities module in the app drawer / module list"},
+  "@utilities": {
+    "description": "Label for the Utilities module in the app drawer / module list"
+  },
   "utilitiesTitle": "Utilities",
-  "@utilitiesTitle": {"description": "AppBar title for the Utilities dashboard screen"},
+  "@utilitiesTitle": {
+    "description": "AppBar title for the Utilities dashboard screen"
+  },
   "utilitiesWidgetSectionHeader": "Utilities",
-  "@utilitiesWidgetSectionHeader": {"description": "Section header for the Utilities widget on the dashboard"},
+  "@utilitiesWidgetSectionHeader": {
+    "description": "Section header for the Utilities widget on the dashboard"
+  },
   "utilitiesEmptyHeading": "No meters yet",
-  "@utilitiesEmptyHeading": {"description": "Empty state heading on the Utilities dashboard"},
+  "@utilitiesEmptyHeading": {
+    "description": "Empty state heading on the Utilities dashboard"
+  },
   "utilitiesEmptyBody": "Add a meter to start tracking your electricity, gas, water, and heating usage.",
-  "@utilitiesEmptyBody": {"description": "Empty state body on the Utilities dashboard"},
+  "@utilitiesEmptyBody": {
+    "description": "Empty state body on the Utilities dashboard"
+  },
   "utilitiesEmptyCta": "Add Meter",
-  "@utilitiesEmptyCta": {"description": "Empty state CTA on the Utilities dashboard"},
+  "@utilitiesEmptyCta": {
+    "description": "Empty state CTA on the Utilities dashboard"
+  },
   "utilitiesLoadingMeters": "Loading meters…",
-  "@utilitiesLoadingMeters": {"description": "Loading message on the Utilities dashboard"},
+  "@utilitiesLoadingMeters": {
+    "description": "Loading message on the Utilities dashboard"
+  },
   "utilitiesErrorState": "Could not load utilities. Pull to refresh.",
-  "@utilitiesErrorState": {"description": "Error state message on the Utilities dashboard"},
+  "@utilitiesErrorState": {
+    "description": "Error state message on the Utilities dashboard"
+  },
   "utilitiesRefreshError": "Could not refresh utilities. Try again.",
-  "@utilitiesRefreshError": {"description": "Refresh error snackbar on the Utilities dashboard"},
+  "@utilitiesRefreshError": {
+    "description": "Refresh error snackbar on the Utilities dashboard"
+  },
   "utilitiesAddMeterTooltip": "Add meter",
-  "@utilitiesAddMeterTooltip": {"description": "Tooltip for the add-meter icon button"},
+  "@utilitiesAddMeterTooltip": {
+    "description": "Tooltip for the add-meter icon button"
+  },
   "utilitiesEditMeterTooltip": "Edit meter",
-  "@utilitiesEditMeterTooltip": {"description": "Tooltip for the edit-meter action"},
+  "@utilitiesEditMeterTooltip": {
+    "description": "Tooltip for the edit-meter action"
+  },
   "utilitiesDeleteMeterTooltip": "Delete meter",
-  "@utilitiesDeleteMeterTooltip": {"description": "Tooltip for the delete-meter action"},
+  "@utilitiesDeleteMeterTooltip": {
+    "description": "Tooltip for the delete-meter action"
+  },
   "utilitiesSectionElectricity": "Electricity",
-  "@utilitiesSectionElectricity": {"description": "Section header for electricity meters"},
+  "@utilitiesSectionElectricity": {
+    "description": "Section header for electricity meters"
+  },
   "utilitiesSectionGas": "Gas",
-  "@utilitiesSectionGas": {"description": "Section header for gas meters"},
+  "@utilitiesSectionGas": {
+    "description": "Section header for gas meters"
+  },
   "utilitiesSectionWater": "Water",
-  "@utilitiesSectionWater": {"description": "Section header for water meters"},
+  "@utilitiesSectionWater": {
+    "description": "Section header for water meters"
+  },
   "utilitiesSectionHeating": "Heating",
-  "@utilitiesSectionHeating": {"description": "Section header for heating meters"},
+  "@utilitiesSectionHeating": {
+    "description": "Section header for heating meters"
+  },
   "utilitiesSectionOther": "Other",
-  "@utilitiesSectionOther": {"description": "Section header for other meters"},
+  "@utilitiesSectionOther": {
+    "description": "Section header for other meters"
+  },
   "utilitiesTypeElectricity": "Electricity",
-  "@utilitiesTypeElectricity": {"description": "Meter type label for electricity"},
+  "@utilitiesTypeElectricity": {
+    "description": "Meter type label for electricity"
+  },
   "utilitiesTypeGas": "Gas",
-  "@utilitiesTypeGas": {"description": "Meter type label for gas"},
+  "@utilitiesTypeGas": {
+    "description": "Meter type label for gas"
+  },
   "utilitiesTypeWater": "Water",
-  "@utilitiesTypeWater": {"description": "Meter type label for water"},
+  "@utilitiesTypeWater": {
+    "description": "Meter type label for water"
+  },
   "utilitiesTypeHeating": "Heating",
-  "@utilitiesTypeHeating": {"description": "Meter type label for heating"},
+  "@utilitiesTypeHeating": {
+    "description": "Meter type label for heating"
+  },
   "utilitiesTypeOther": "Other",
-  "@utilitiesTypeOther": {"description": "Meter type label for other"},
+  "@utilitiesTypeOther": {
+    "description": "Meter type label for other"
+  },
   "utilitiesAddMeterTitle": "Add Meter",
-  "@utilitiesAddMeterTitle": {"description": "AppBar title for the add-meter screen"},
+  "@utilitiesAddMeterTitle": {
+    "description": "AppBar title for the add-meter screen"
+  },
   "utilitiesEditMeterTitle": "Edit Meter",
-  "@utilitiesEditMeterTitle": {"description": "AppBar title for the edit-meter screen"},
+  "@utilitiesEditMeterTitle": {
+    "description": "AppBar title for the edit-meter screen"
+  },
   "utilitiesSaveMeter": "Add Meter",
-  "@utilitiesSaveMeter": {"description": "Save button on the meter form when creating"},
+  "@utilitiesSaveMeter": {
+    "description": "Save button on the meter form when creating"
+  },
   "utilitiesSaveChanges": "Save Changes",
-  "@utilitiesSaveChanges": {"description": "Save button on the meter form when editing"},
+  "@utilitiesSaveChanges": {
+    "description": "Save button on the meter form when editing"
+  },
   "utilitiesMeterNameLabel": "Name",
-  "@utilitiesMeterNameLabel": {"description": "Label for the meter name field"},
+  "@utilitiesMeterNameLabel": {
+    "description": "Label for the meter name field"
+  },
   "utilitiesMeterNameHint": "e.g. Kitchen electricity",
-  "@utilitiesMeterNameHint": {"description": "Hint for the meter name field"},
+  "@utilitiesMeterNameHint": {
+    "description": "Hint for the meter name field"
+  },
   "utilitiesMeterNameRequired": "Enter a meter name",
-  "@utilitiesMeterNameRequired": {"description": "Validator error when the meter name is empty"},
+  "@utilitiesMeterNameRequired": {
+    "description": "Validator error when the meter name is empty"
+  },
   "utilitiesMeterUnitLabel": "Unit",
-  "@utilitiesMeterUnitLabel": {"description": "Label for the meter unit field"},
+  "@utilitiesMeterUnitLabel": {
+    "description": "Label for the meter unit field"
+  },
   "utilitiesMeterUnitHint": "e.g. kWh, m³, L",
-  "@utilitiesMeterUnitHint": {"description": "Hint for the meter unit field"},
+  "@utilitiesMeterUnitHint": {
+    "description": "Hint for the meter unit field"
+  },
   "utilitiesMeterUnitRequired": "Enter a unit",
-  "@utilitiesMeterUnitRequired": {"description": "Validator error when the meter unit is empty"},
+  "@utilitiesMeterUnitRequired": {
+    "description": "Validator error when the meter unit is empty"
+  },
   "utilitiesMeterTypeRequired": "Select a meter type",
-  "@utilitiesMeterTypeRequired": {"description": "Validator error when the meter type is unset"},
+  "@utilitiesMeterTypeRequired": {
+    "description": "Validator error when the meter type is unset"
+  },
   "utilitiesMeterNotesLabel": "Notes (optional)",
-  "@utilitiesMeterNotesLabel": {"description": "Label for the meter notes field"},
+  "@utilitiesMeterNotesLabel": {
+    "description": "Label for the meter notes field"
+  },
   "utilitiesMeterNotesHint": "Anything worth remembering about this meter",
-  "@utilitiesMeterNotesHint": {"description": "Hint for the meter notes field"},
+  "@utilitiesMeterNotesHint": {
+    "description": "Hint for the meter notes field"
+  },
   "utilitiesMeterSavedSuccess": "Meter saved",
-  "@utilitiesMeterSavedSuccess": {"description": "Snackbar after a meter is created"},
+  "@utilitiesMeterSavedSuccess": {
+    "description": "Snackbar after a meter is created"
+  },
   "utilitiesMeterUpdatedSuccess": "Meter updated",
-  "@utilitiesMeterUpdatedSuccess": {"description": "Snackbar after a meter is updated"},
+  "@utilitiesMeterUpdatedSuccess": {
+    "description": "Snackbar after a meter is updated"
+  },
   "utilitiesMeterSaveError": "Could not save meter. Try again.",
-  "@utilitiesMeterSaveError": {"description": "Snackbar when the meter save fails"},
+  "@utilitiesMeterSaveError": {
+    "description": "Snackbar when the meter save fails"
+  },
   "utilitiesDeleteMeterSuccess": "Meter deleted",
-  "@utilitiesDeleteMeterSuccess": {"description": "Snackbar after a meter is deleted"},
+  "@utilitiesDeleteMeterSuccess": {
+    "description": "Snackbar after a meter is deleted"
+  },
   "utilitiesDeleteMeterError": "Could not delete meter. Try again.",
-  "@utilitiesDeleteMeterError": {"description": "Snackbar when the meter delete fails"},
+  "@utilitiesDeleteMeterError": {
+    "description": "Snackbar when the meter delete fails"
+  },
   "utilitiesDeleteMeterBody": "This meter and all its readings, devices, and contracts will be permanently removed. This cannot be undone.",
-  "@utilitiesDeleteMeterBody": {"description": "Confirmation body for the delete-meter dialog"},
+  "@utilitiesDeleteMeterBody": {
+    "description": "Confirmation body for the delete-meter dialog"
+  },
   "utilitiesDeleteMeterConfirm": "Delete meter",
-  "@utilitiesDeleteMeterConfirm": {"description": "Confirm action label for the delete-meter dialog"},
+  "@utilitiesDeleteMeterConfirm": {
+    "description": "Confirm action label for the delete-meter dialog"
+  },
   "utilitiesDeleteMeterCancel": "Keep meter",
-  "@utilitiesDeleteMeterCancel": {"description": "Cancel action label for the delete-meter dialog"},
+  "@utilitiesDeleteMeterCancel": {
+    "description": "Cancel action label for the delete-meter dialog"
+  },
   "utilitiesMeterUnitDetailLabel": "Unit",
-  "@utilitiesMeterUnitDetailLabel": {"description": "Detail row label for the unit"},
+  "@utilitiesMeterUnitDetailLabel": {
+    "description": "Detail row label for the unit"
+  },
   "utilitiesMeterIconDetailLabel": "Type",
-  "@utilitiesMeterIconDetailLabel": {"description": "Detail row label for the meter type"},
+  "@utilitiesMeterIconDetailLabel": {
+    "description": "Detail row label for the meter type"
+  },
   "utilitiesMeterNotesDetailLabel": "Notes",
-  "@utilitiesMeterNotesDetailLabel": {"description": "Detail row label for notes"},
+  "@utilitiesMeterNotesDetailLabel": {
+    "description": "Detail row label for notes"
+  },
   "utilitiesHaSectionTitle": "Home Assistant",
-  "@utilitiesHaSectionTitle": {"description": "Section header for the Home Assistant integration on the meter detail screen"},
+  "@utilitiesHaSectionTitle": {
+    "description": "Section header for the Home Assistant integration on the meter detail screen"
+  },
   "utilitiesContractsRowLabel": "Contracts",
-  "@utilitiesContractsRowLabel": {"description": "Row label that opens the contracts list for a meter"},
+  "@utilitiesContractsRowLabel": {
+    "description": "Row label that opens the contracts list for a meter"
+  },
   "utilitiesReadingsRowLabel": "Readings",
-  "@utilitiesReadingsRowLabel": {"description": "Row label that opens the readings list for a meter"},
+  "@utilitiesReadingsRowLabel": {
+    "description": "Row label that opens the readings list for a meter"
+  },
   "utilitiesDevicesRowLabel": "Devices",
-  "@utilitiesDevicesRowLabel": {"description": "Row label that opens the devices list for a meter"},
+  "@utilitiesDevicesRowLabel": {
+    "description": "Row label that opens the devices list for a meter"
+  },
   "utilitiesCostEngineRowLabel": "Cost engine",
-  "@utilitiesCostEngineRowLabel": {"description": "Row label that opens the cost engine screen for a meter"},
+  "@utilitiesCostEngineRowLabel": {
+    "description": "Row label that opens the cost engine screen for a meter"
+  },
   "utilitiesStatsRowLabel": "Stats",
-  "@utilitiesStatsRowLabel": {"description": "Row label that opens the stats screen for a meter"},
+  "@utilitiesStatsRowLabel": {
+    "description": "Row label that opens the stats screen for a meter"
+  },
   "utilitiesAddContractTitle": "Add Contract",
-  "@utilitiesAddContractTitle": {"description": "AppBar title for the add-contract screen"},
+  "@utilitiesAddContractTitle": {
+    "description": "AppBar title for the add-contract screen"
+  },
   "utilitiesEditContractTitle": "Edit Contract",
-  "@utilitiesEditContractTitle": {"description": "AppBar title for the edit-contract screen"},
+  "@utilitiesEditContractTitle": {
+    "description": "AppBar title for the edit-contract screen"
+  },
   "utilitiesContractsTitle": "Contracts",
-  "@utilitiesContractsTitle": {"description": "AppBar title for the contracts list screen"},
+  "@utilitiesContractsTitle": {
+    "description": "AppBar title for the contracts list screen"
+  },
   "utilitiesAddContractCta": "Add Contract",
-  "@utilitiesAddContractCta": {"description": "Floating action button / CTA on the contracts list"},
+  "@utilitiesAddContractCta": {
+    "description": "Floating action button / CTA on the contracts list"
+  },
   "utilitiesContractsEmpty": "No contracts yet",
-  "@utilitiesContractsEmpty": {"description": "Empty heading on the contracts list"},
+  "@utilitiesContractsEmpty": {
+    "description": "Empty heading on the contracts list"
+  },
   "utilitiesContractsEmptyBody": "Add a contract to track rates, allowances, and standing charges for this meter.",
-  "@utilitiesContractsEmptyBody": {"description": "Empty body on the contracts list"},
+  "@utilitiesContractsEmptyBody": {
+    "description": "Empty body on the contracts list"
+  },
   "utilitiesContractLoadError": "Could not load contracts. Pull to refresh.",
-  "@utilitiesContractLoadError": {"description": "Error state on the contracts list"},
+  "@utilitiesContractLoadError": {
+    "description": "Error state on the contracts list"
+  },
   "utilitiesContractSave": "Save",
-  "@utilitiesContractSave": {"description": "Save CTA on the contract form (create)"},
+  "@utilitiesContractSave": {
+    "description": "Save CTA on the contract form (create)"
+  },
   "utilitiesContractSaveChanges": "Save Changes",
-  "@utilitiesContractSaveChanges": {"description": "Save CTA on the contract form (edit)"},
+  "@utilitiesContractSaveChanges": {
+    "description": "Save CTA on the contract form (edit)"
+  },
   "utilitiesContractSavedSuccess": "Contract saved",
-  "@utilitiesContractSavedSuccess": {"description": "Snackbar after a contract is created"},
+  "@utilitiesContractSavedSuccess": {
+    "description": "Snackbar after a contract is created"
+  },
   "utilitiesContractUpdatedSuccess": "Contract updated",
-  "@utilitiesContractUpdatedSuccess": {"description": "Snackbar after a contract is updated"},
+  "@utilitiesContractUpdatedSuccess": {
+    "description": "Snackbar after a contract is updated"
+  },
   "utilitiesContractSaveError": "Could not save contract. Try again.",
-  "@utilitiesContractSaveError": {"description": "Snackbar when the contract save fails"},
+  "@utilitiesContractSaveError": {
+    "description": "Snackbar when the contract save fails"
+  },
   "utilitiesContractBillingCycle": "Billing cycle",
-  "@utilitiesContractBillingCycle": {"description": "Label for the billing cycle selector"},
+  "@utilitiesContractBillingCycle": {
+    "description": "Label for the billing cycle selector"
+  },
   "utilitiesContractBillingCycleRequired": "Select a billing cycle",
-  "@utilitiesContractBillingCycleRequired": {"description": "Validator error for billing cycle"},
+  "@utilitiesContractBillingCycleRequired": {
+    "description": "Validator error for billing cycle"
+  },
   "utilitiesContractBillingMonthly": "Monthly",
-  "@utilitiesContractBillingMonthly": {"description": "Billing cycle option: monthly"},
+  "@utilitiesContractBillingMonthly": {
+    "description": "Billing cycle option: monthly"
+  },
   "utilitiesContractBillingQuarterly": "Quarterly",
-  "@utilitiesContractBillingQuarterly": {"description": "Billing cycle option: quarterly"},
+  "@utilitiesContractBillingQuarterly": {
+    "description": "Billing cycle option: quarterly"
+  },
   "utilitiesContractBillingAnnual": "Annual",
-  "@utilitiesContractBillingAnnual": {"description": "Billing cycle option: annual"},
+  "@utilitiesContractBillingAnnual": {
+    "description": "Billing cycle option: annual"
+  },
   "utilitiesContractBillingCustom": "Custom",
-  "@utilitiesContractBillingCustom": {"description": "Billing cycle option: custom"},
+  "@utilitiesContractBillingCustom": {
+    "description": "Billing cycle option: custom"
+  },
   "utilitiesContractAllowanceAmount": "Allowance",
-  "@utilitiesContractAllowanceAmount": {"description": "Label for the allowance amount field"},
+  "@utilitiesContractAllowanceAmount": {
+    "description": "Label for the allowance amount field"
+  },
   "utilitiesContractAllowanceAmountRequired": "Enter an allowance amount",
-  "@utilitiesContractAllowanceAmountRequired": {"description": "Validator error for allowance amount"},
+  "@utilitiesContractAllowanceAmountRequired": {
+    "description": "Validator error for allowance amount"
+  },
   "utilitiesContractAllowanceUnit": "Unit",
-  "@utilitiesContractAllowanceUnit": {"description": "Label for the allowance unit dropdown"},
+  "@utilitiesContractAllowanceUnit": {
+    "description": "Label for the allowance unit dropdown"
+  },
   "utilitiesContractAllowanceHint": "Units included in the contract (e.g. kWh, m³)",
-  "@utilitiesContractAllowanceHint": {"description": "Hint for the allowance field"},
+  "@utilitiesContractAllowanceHint": {
+    "description": "Hint for the allowance field"
+  },
   "utilitiesContractStandingCharge": "Standing charge",
-  "@utilitiesContractStandingCharge": {"description": "Label for the standing charge field"},
+  "@utilitiesContractStandingCharge": {
+    "description": "Label for the standing charge field"
+  },
   "utilitiesContractStandingChargeInvalid": "Enter a non-negative standing charge",
-  "@utilitiesContractStandingChargeInvalid": {"description": "Validator error for standing charge"},
+  "@utilitiesContractStandingChargeInvalid": {
+    "description": "Validator error for standing charge"
+  },
   "utilitiesContractPrepayment": "Prepayment",
-  "@utilitiesContractPrepayment": {"description": "Label for the prepayment toggle"},
+  "@utilitiesContractPrepayment": {
+    "description": "Label for the prepayment toggle"
+  },
   "utilitiesContractStartDate": "Start date",
-  "@utilitiesContractStartDate": {"description": "Label for the contract start date"},
+  "@utilitiesContractStartDate": {
+    "description": "Label for the contract start date"
+  },
   "utilitiesContractEndDate": "End date",
-  "@utilitiesContractEndDate": {"description": "Label for the contract end date"},
+  "@utilitiesContractEndDate": {
+    "description": "Label for the contract end date"
+  },
   "utilitiesContractEndDateInvalid": "End date must be after the start date",
-  "@utilitiesContractEndDateInvalid": {"description": "Validator error for end date"},
+  "@utilitiesContractEndDateInvalid": {
+    "description": "Validator error for end date"
+  },
   "utilitiesContractCostTierRules": "Cost tier rules",
-  "@utilitiesContractCostTierRules": {"description": "Label for the cost tier rules editor"},
+  "@utilitiesContractCostTierRules": {
+    "description": "Label for the cost tier rules editor"
+  },
   "utilitiesDeleteContractTitle": "Delete contract?",
-  "@utilitiesDeleteContractTitle": {"description": "Title for the delete-contract confirmation"},
+  "@utilitiesDeleteContractTitle": {
+    "description": "Title for the delete-contract confirmation"
+  },
   "utilitiesDeleteContractBody": "This contract will be permanently removed.",
-  "@utilitiesDeleteContractBody": {"description": "Body for the delete-contract confirmation"},
+  "@utilitiesDeleteContractBody": {
+    "description": "Body for the delete-contract confirmation"
+  },
   "utilitiesDeleteContractConfirm": "Delete contract",
-  "@utilitiesDeleteContractConfirm": {"description": "Confirm action label for the delete-contract dialog"},
+  "@utilitiesDeleteContractConfirm": {
+    "description": "Confirm action label for the delete-contract dialog"
+  },
   "utilitiesDeleteContractCancel": "Keep contract",
-  "@utilitiesDeleteContractCancel": {"description": "Cancel action label for the delete-contract dialog"},
+  "@utilitiesDeleteContractCancel": {
+    "description": "Cancel action label for the delete-contract dialog"
+  },
   "utilitiesDeleteContractError": "Could not delete contract. Try again.",
-  "@utilitiesDeleteContractError": {"description": "Snackbar when the contract delete fails"},
+  "@utilitiesDeleteContractError": {
+    "description": "Snackbar when the contract delete fails"
+  },
   "utilitiesReadingsTitle": "Readings",
-  "@utilitiesReadingsTitle": {"description": "AppBar title for the readings list screen"},
+  "@utilitiesReadingsTitle": {
+    "description": "AppBar title for the readings list screen"
+  },
   "utilitiesAddReadingTooltip": "Add reading",
-  "@utilitiesAddReadingTooltip": {"description": "Tooltip for the add-reading icon"},
+  "@utilitiesAddReadingTooltip": {
+    "description": "Tooltip for the add-reading icon"
+  },
   "utilitiesReadingsEmpty": "No readings yet",
-  "@utilitiesReadingsEmpty": {"description": "Empty heading on the readings list"},
+  "@utilitiesReadingsEmpty": {
+    "description": "Empty heading on the readings list"
+  },
   "utilitiesReadingsEmptyBody": "Record your first reading to start tracking consumption for this meter.",
-  "@utilitiesReadingsEmptyBody": {"description": "Empty body on the readings list"},
+  "@utilitiesReadingsEmptyBody": {
+    "description": "Empty body on the readings list"
+  },
   "utilitiesReadingsLoadError": "Could not load readings. Pull to refresh.",
-  "@utilitiesReadingsLoadError": {"description": "Error state on the readings list"},
+  "@utilitiesReadingsLoadError": {
+    "description": "Error state on the readings list"
+  },
   "utilitiesReadingsLoadingMore": "Load more",
-  "@utilitiesReadingsLoadingMore": {"description": "Load-more action on the readings list"},
+  "@utilitiesReadingsLoadingMore": {
+    "description": "Load-more action on the readings list"
+  },
   "utilitiesCsvExportAction": "Export CSV",
-  "@utilitiesCsvExportAction": {"description": "Action label for the CSV export button"},
+  "@utilitiesCsvExportAction": {
+    "description": "Action label for the CSV export button"
+  },
   "utilitiesCsvExportError": "Could not export CSV. Try again.",
-  "@utilitiesCsvExportError": {"description": "Snackbar when the CSV export fails"},
+  "@utilitiesCsvExportError": {
+    "description": "Snackbar when the CSV export fails"
+  },
   "utilitiesAddReadingTitle": "Add reading",
-  "@utilitiesAddReadingTitle": {"description": "Sheet title for the add-reading form"},
+  "@utilitiesAddReadingTitle": {
+    "description": "Sheet title for the add-reading form"
+  },
   "utilitiesReadingMode": "Mode",
-  "@utilitiesReadingMode": {"description": "Label for the reading mode toggle"},
+  "@utilitiesReadingMode": {
+    "description": "Label for the reading mode toggle"
+  },
   "utilitiesReadingModeCumulative": "Cumulative",
-  "@utilitiesReadingModeCumulative": {"description": "Reading mode option: cumulative"},
+  "@utilitiesReadingModeCumulative": {
+    "description": "Reading mode option: cumulative"
+  },
   "utilitiesReadingModeDelta": "Delta",
-  "@utilitiesReadingModeDelta": {"description": "Reading mode option: delta"},
+  "@utilitiesReadingModeDelta": {
+    "description": "Reading mode option: delta"
+  },
   "utilitiesReadingValue": "Value",
-  "@utilitiesReadingValue": {"description": "Label for the reading value field"},
+  "@utilitiesReadingValue": {
+    "description": "Label for the reading value field"
+  },
   "utilitiesReadingValueHint": "0.00",
-  "@utilitiesReadingValueHint": {"description": "Hint for the reading value field"},
+  "@utilitiesReadingValueHint": {
+    "description": "Hint for the reading value field"
+  },
   "utilitiesReadingValueRequired": "Enter a value",
-  "@utilitiesReadingValueRequired": {"description": "Validator error when the value is empty"},
+  "@utilitiesReadingValueRequired": {
+    "description": "Validator error when the value is empty"
+  },
   "utilitiesReadingTimestamp": "Date & time",
-  "@utilitiesReadingTimestamp": {"description": "Label for the reading timestamp field"},
+  "@utilitiesReadingTimestamp": {
+    "description": "Label for the reading timestamp field"
+  },
   "utilitiesReadingNotes": "Notes (optional)",
-  "@utilitiesReadingNotes": {"description": "Label for the reading notes field"},
+  "@utilitiesReadingNotes": {
+    "description": "Label for the reading notes field"
+  },
   "utilitiesReadingNotesHint": "Anything worth remembering about this reading",
-  "@utilitiesReadingNotesHint": {"description": "Hint for the reading notes field"},
+  "@utilitiesReadingNotesHint": {
+    "description": "Hint for the reading notes field"
+  },
   "utilitiesReadingSave": "Save reading",
-  "@utilitiesReadingSave": {"description": "Save button on the add-reading form"},
+  "@utilitiesReadingSave": {
+    "description": "Save button on the add-reading form"
+  },
   "utilitiesReadingSaveError": "Could not save reading. Try again.",
-  "@utilitiesReadingSaveError": {"description": "Snackbar when the reading save fails"},
+  "@utilitiesReadingSaveError": {
+    "description": "Snackbar when the reading save fails"
+  },
   "utilitiesDevicesTitle": "Devices",
-  "@utilitiesDevicesTitle": {"description": "AppBar title for the devices list screen"},
+  "@utilitiesDevicesTitle": {
+    "description": "AppBar title for the devices list screen"
+  },
   "utilitiesAddDeviceTooltip": "Add device",
-  "@utilitiesAddDeviceTooltip": {"description": "Tooltip for the add-device icon"},
+  "@utilitiesAddDeviceTooltip": {
+    "description": "Tooltip for the add-device icon"
+  },
   "utilitiesDevicesEmpty": "No devices yet",
-  "@utilitiesDevicesEmpty": {"description": "Empty heading on the devices list"},
+  "@utilitiesDevicesEmpty": {
+    "description": "Empty heading on the devices list"
+  },
   "utilitiesDevicesEmptyBody": "Add devices attached to this meter to track their power draw.",
-  "@utilitiesDevicesEmptyBody": {"description": "Empty body on the devices list"},
+  "@utilitiesDevicesEmptyBody": {
+    "description": "Empty body on the devices list"
+  },
   "utilitiesDevicesLoadError": "Could not load devices. Pull to refresh.",
-  "@utilitiesDevicesLoadError": {"description": "Error state on the devices list"},
+  "@utilitiesDevicesLoadError": {
+    "description": "Error state on the devices list"
+  },
   "utilitiesDeviceSave": "Save",
-  "@utilitiesDeviceSave": {"description": "Save CTA on the device form"},
+  "@utilitiesDeviceSave": {
+    "description": "Save CTA on the device form"
+  },
   "utilitiesDeviceSaveError": "Could not save device. Try again.",
-  "@utilitiesDeviceSaveError": {"description": "Snackbar when the device save fails"},
+  "@utilitiesDeviceSaveError": {
+    "description": "Snackbar when the device save fails"
+  },
   "utilitiesDeviceAddTitle": "Add device",
-  "@utilitiesDeviceAddTitle": {"description": "Dialog title for the add-device form"},
+  "@utilitiesDeviceAddTitle": {
+    "description": "Dialog title for the add-device form"
+  },
   "utilitiesDeviceRenameTitle": "Rename device",
-  "@utilitiesDeviceRenameTitle": {"description": "Dialog title for the rename-device form"},
+  "@utilitiesDeviceRenameTitle": {
+    "description": "Dialog title for the rename-device form"
+  },
   "utilitiesDeviceNameLabel": "Name",
-  "@utilitiesDeviceNameLabel": {"description": "Label for the device name field"},
+  "@utilitiesDeviceNameLabel": {
+    "description": "Label for the device name field"
+  },
   "utilitiesDeviceNameHint": "e.g. Fridge",
-  "@utilitiesDeviceNameHint": {"description": "Hint for the device name field"},
+  "@utilitiesDeviceNameHint": {
+    "description": "Hint for the device name field"
+  },
   "utilitiesDeviceNameRequired": "Enter a device name",
-  "@utilitiesDeviceNameRequired": {"description": "Validator error when the device name is empty"},
+  "@utilitiesDeviceNameRequired": {
+    "description": "Validator error when the device name is empty"
+  },
   "utilitiesDevicePowerLabel": "Power (W)",
-  "@utilitiesDevicePowerLabel": {"description": "Label for the device power field"},
+  "@utilitiesDevicePowerLabel": {
+    "description": "Label for the device power field"
+  },
   "utilitiesDevicePowerHint": "Typical power draw in watts",
-  "@utilitiesDevicePowerHint": {"description": "Hint for the device power field"},
+  "@utilitiesDevicePowerHint": {
+    "description": "Hint for the device power field"
+  },
   "utilitiesDeviceNotesLabel": "Notes (optional)",
-  "@utilitiesDeviceNotesLabel": {"description": "Label for the device notes field"},
+  "@utilitiesDeviceNotesLabel": {
+    "description": "Label for the device notes field"
+  },
   "utilitiesDeviceNotesHint": "Anything worth remembering about this device",
-  "@utilitiesDeviceNotesHint": {"description": "Hint for the device notes field"},
+  "@utilitiesDeviceNotesHint": {
+    "description": "Hint for the device notes field"
+  },
   "utilitiesDeleteDeviceTitle": "Delete device?",
-  "@utilitiesDeleteDeviceTitle": {"description": "Title for the delete-device confirmation"},
+  "@utilitiesDeleteDeviceTitle": {
+    "description": "Title for the delete-device confirmation"
+  },
   "utilitiesDeleteDeviceBody": "This device will be permanently removed.",
-  "@utilitiesDeleteDeviceBody": {"description": "Body for the delete-device confirmation"},
+  "@utilitiesDeleteDeviceBody": {
+    "description": "Body for the delete-device confirmation"
+  },
   "utilitiesDeleteDeviceConfirm": "Delete device",
-  "@utilitiesDeleteDeviceConfirm": {"description": "Confirm action label for the delete-device dialog"},
+  "@utilitiesDeleteDeviceConfirm": {
+    "description": "Confirm action label for the delete-device dialog"
+  },
   "utilitiesDeleteDeviceCancel": "Keep device",
-  "@utilitiesDeleteDeviceCancel": {"description": "Cancel action label for the delete-device dialog"},
+  "@utilitiesDeleteDeviceCancel": {
+    "description": "Cancel action label for the delete-device dialog"
+  },
   "utilitiesDeleteDeviceError": "Could not delete device. Try again.",
-  "@utilitiesDeleteDeviceError": {"description": "Snackbar when the device delete fails"},
+  "@utilitiesDeleteDeviceError": {
+    "description": "Snackbar when the device delete fails"
+  },
   "utilitiesCostEngineTitle": "Cost engine",
-  "@utilitiesCostEngineTitle": {"description": "AppBar title for the cost engine screen"},
+  "@utilitiesCostEngineTitle": {
+    "description": "AppBar title for the cost engine screen"
+  },
   "utilitiesCostEngineLoadError": "Could not load cost engine. Pull to refresh.",
-  "@utilitiesCostEngineLoadError": {"description": "Error state on the cost engine screen"},
+  "@utilitiesCostEngineLoadError": {
+    "description": "Error state on the cost engine screen"
+  },
   "utilitiesCostEngineConsumed": "Consumed",
-  "@utilitiesCostEngineConsumed": {"description": "Label for the consumed amount on the cost engine"},
+  "@utilitiesCostEngineConsumed": {
+    "description": "Label for the consumed amount on the cost engine"
+  },
   "utilitiesCostEngineCost": "Cost",
-  "@utilitiesCostEngineCost": {"description": "Label for the cost on the cost engine"},
+  "@utilitiesCostEngineCost": {
+    "description": "Label for the cost on the cost engine"
+  },
   "utilitiesCostEnginePrepayBalance": "Prepay balance",
-  "@utilitiesCostEnginePrepayBalance": {"description": "Label for the prepay balance on the cost engine"},
+  "@utilitiesCostEnginePrepayBalance": {
+    "description": "Label for the prepay balance on the cost engine"
+  },
   "utilitiesCostEngineProjection": "Projected",
-  "@utilitiesCostEngineProjection": {"description": "Label for the projected total on the cost engine"},
+  "@utilitiesCostEngineProjection": {
+    "description": "Label for the projected total on the cost engine"
+  },
   "utilitiesCostEngineDaysRemaining": "~{days} days remaining",
-  "@utilitiesCostEngineDaysRemaining": {"description": "Days remaining label on the cost engine", "placeholders": {"days": {"type": "int"}}},
+  "@utilitiesCostEngineDaysRemaining": {
+    "description": "Days remaining label on the cost engine",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "utilitiesMeterCardSemantics": "{meterName}, {meterType}, {meterUnit}",
-  "@utilitiesMeterCardSemantics": {"description": "Semantics label for the meter card", "placeholders": {"meterName": {"type": "String"}, "meterType": {"type": "String"}, "meterUnit": {"type": "String"}}},
+  "@utilitiesMeterCardSemantics": {
+    "description": "Semantics label for the meter card",
+    "placeholders": {
+      "meterName": {
+        "type": "String"
+      },
+      "meterType": {
+        "type": "String"
+      },
+      "meterUnit": {
+        "type": "String"
+      }
+    }
+  },
   "utilitiesTypeIconSemantics": "{meterType} meter",
-  "@utilitiesTypeIconSemantics": {"description": "Semantics label for the meter type icon", "placeholders": {"meterType": {"type": "String"}}},
+  "@utilitiesTypeIconSemantics": {
+    "description": "Semantics label for the meter type icon",
+    "placeholders": {
+      "meterType": {
+        "type": "String"
+      }
+    }
+  },
   "utilitiesStatsTitle": "Stats",
-  "@utilitiesStatsTitle": {"description": "AppBar title for the stats screen"},
+  "@utilitiesStatsTitle": {
+    "description": "AppBar title for the stats screen"
+  },
   "utilitiesStatsPeriod7d": "7D",
-  "@utilitiesStatsPeriod7d": {"description": "Tab label for 7-day period"},
+  "@utilitiesStatsPeriod7d": {
+    "description": "Tab label for 7-day period"
+  },
   "utilitiesStatsPeriod1m": "1M",
-  "@utilitiesStatsPeriod1m": {"description": "Tab label for 1-month period"},
+  "@utilitiesStatsPeriod1m": {
+    "description": "Tab label for 1-month period"
+  },
   "utilitiesStatsPeriod3m": "3M",
-  "@utilitiesStatsPeriod3m": {"description": "Tab label for 3-month period"},
+  "@utilitiesStatsPeriod3m": {
+    "description": "Tab label for 3-month period"
+  },
   "utilitiesStatsPeriod1y": "1Y",
-  "@utilitiesStatsPeriod1y": {"description": "Tab label for 1-year period"},
+  "@utilitiesStatsPeriod1y": {
+    "description": "Tab label for 1-year period"
+  },
   "utilitiesStatsLoadError": "Could not load stats. Pull to refresh.",
-  "@utilitiesStatsLoadError": {"description": "Error state on the stats screen"},
+  "@utilitiesStatsLoadError": {
+    "description": "Error state on the stats screen"
+  },
   "utilitiesStatsEmpty": "No readings in this period",
-  "@utilitiesStatsEmpty": {"description": "Empty state on the stats screen"},
+  "@utilitiesStatsEmpty": {
+    "description": "Empty state on the stats screen"
+  },
   "utilitiesStatsAnomaliesHeading": "Anomalies",
-  "@utilitiesStatsAnomaliesHeading": {"description": "Section header for the anomalies list on the stats screen"},
+  "@utilitiesStatsAnomaliesHeading": {
+    "description": "Section header for the anomalies list on the stats screen"
+  },
   "utilitiesStatsNoAnomalies": "No anomalies detected in this period",
-  "@utilitiesStatsNoAnomalies": {"description": "Empty state for the anomalies list on the stats screen"},
+  "@utilitiesStatsNoAnomalies": {
+    "description": "Empty state for the anomalies list on the stats screen"
+  },
   "scannerManualEntryHint": "Enter a barcode or QR value",
-  "@scannerManualEntryHint": {"description": "Hint for the manual-entry text field on the scanner"},
+  "@scannerManualEntryHint": {
+    "description": "Hint for the manual-entry text field on the scanner"
+  },
   "scannerManualEntrySubmit": "Look up",
-  "@scannerManualEntrySubmit": {"description": "Submit button label for the manual-entry field on the scanner"},
+  "@scannerManualEntrySubmit": {
+    "description": "Submit button label for the manual-entry field on the scanner"
+  },
   "replaceLabelBrandingHint": "Replace the existing label to update its branding.",
-  "@replaceLabelBrandingHint": {"description": "Hint shown when an existing label will be replaced to apply new branding"},
+  "@replaceLabelBrandingHint": {
+    "description": "Hint shown when an existing label will be replaced to apply new branding"
+  },
   "emailInvalidFormat": "Enter a valid email address",
-  "@emailInvalidFormat": {"description": "Validator error for an invalid email address"},
+  "@emailInvalidFormat": {
+    "description": "Validator error for an invalid email address"
+  },
   "passwordTooShort": "Password must be at least 8 characters",
-  "@passwordTooShort": {"description": "Validator error when the password is too short"},
+  "@passwordTooShort": {
+    "description": "Validator error when the password is too short"
+  },
   "fileTooLargeCsv": "CSV file is too large. Try splitting it into smaller files.",
-  "@fileTooLargeCsv": {"description": "Error when an imported CSV exceeds the size limit"},
+  "@fileTooLargeCsv": {
+    "description": "Error when an imported CSV exceeds the size limit"
+  },
   "fileTooLargeAttachment": "Attachment is too large. Try a smaller file.",
-  "@fileTooLargeAttachment": {"description": "Error when an attachment exceeds the size limit"},
+  "@fileTooLargeAttachment": {
+    "description": "Error when an attachment exceeds the size limit"
+  },
   "couldNotLoadLocation": "Could not load location. Pull to refresh.",
-  "@couldNotLoadLocation": {"description": "Error when a single location fails to load"},
+  "@couldNotLoadLocation": {
+    "description": "Error when a single location fails to load"
+  },
   "couldNotLoadTags": "Could not load tags. Pull to refresh.",
-  "@couldNotLoadTags": {"description": "Error when the tags list fails to load"},
+  "@couldNotLoadTags": {
+    "description": "Error when the tags list fails to load"
+  },
   "couldNotLoadTemplate": "Could not load template. Pull to refresh.",
-  "@couldNotLoadTemplate": {"description": "Error when a single template fails to load"},
+  "@couldNotLoadTemplate": {
+    "description": "Error when a single template fails to load"
+  },
   "couldNotLoadCalendarEvents": "Could not load calendar events. Pull to refresh.",
-  "@couldNotLoadCalendarEvents": {"description": "Error when calendar events fail to load"},
+  "@couldNotLoadCalendarEvents": {
+    "description": "Error when calendar events fail to load"
+  },
   "semanticsBarChart": "Bar chart",
-  "@semanticsBarChart": {"description": "Semantic label for a bar chart"},
+  "@semanticsBarChart": {
+    "description": "Semantic label for a bar chart"
+  },
   "semanticsDonutChart": "Donut chart",
-  "@semanticsDonutChart": {"description": "Semantic label for a donut chart"},
+  "@semanticsDonutChart": {
+    "description": "Semantic label for a donut chart"
+  },
   "semanticsLineChart": "Line chart",
-  "@semanticsLineChart": {"description": "Semantic label for a line chart"},
+  "@semanticsLineChart": {
+    "description": "Semantic label for a line chart"
+  },
   "semanticsOpenCalendarEvent": "Open calendar event",
-  "@semanticsOpenCalendarEvent": {"description": "Semantic label for opening a calendar event"},
+  "@semanticsOpenCalendarEvent": {
+    "description": "Semantic label for opening a calendar event"
+  },
   "semanticsOpenActiveShoppingList": "Open active shopping list",
-  "@semanticsOpenActiveShoppingList": {"description": "Semantic label for opening the active shopping list"},
+  "@semanticsOpenActiveShoppingList": {
+    "description": "Semantic label for opening the active shopping list"
+  },
   "semanticsOpenRecentItem": "Open recent item",
-  "@semanticsOpenRecentItem": {"description": "Semantic label for opening a recent item"},
+  "@semanticsOpenRecentItem": {
+    "description": "Semantic label for opening a recent item"
+  },
   "semanticsOpenStatCard": "Open stat card",
-  "@semanticsOpenStatCard": {"description": "Semantic label for opening a stat card"},
+  "@semanticsOpenStatCard": {
+    "description": "Semantic label for opening a stat card"
+  },
   "semanticsSelectTag": "Select tag",
-  "@semanticsSelectTag": {"description": "Semantic label for a tag chip"},
+  "@semanticsSelectTag": {
+    "description": "Semantic label for a tag chip"
+  },
   "semanticsAddSpoolMaterial": "Add spool material",
-  "@semanticsAddSpoolMaterial": {"description": "Semantic label for the add-spool-material button"},
+  "@semanticsAddSpoolMaterial": {
+    "description": "Semantic label for the add-spool-material button"
+  },
   "semanticsOpenMaintenanceEntry": "Open maintenance entry",
-  "@semanticsOpenMaintenanceEntry": {"description": "Semantic label for opening a maintenance entry"},
+  "@semanticsOpenMaintenanceEntry": {
+    "description": "Semantic label for opening a maintenance entry"
+  },
   "semanticsOpenShoppingItem": "Open shopping item",
-  "@semanticsOpenShoppingItem": {"description": "Semantic label for opening a shopping item"},
+  "@semanticsOpenShoppingItem": {
+    "description": "Semantic label for opening a shopping item"
+  },
   "semanticsOpenShoppingTemplate": "Open shopping template",
-  "@semanticsOpenShoppingTemplate": {"description": "Semantic label for opening a shopping template"},
+  "@semanticsOpenShoppingTemplate": {
+    "description": "Semantic label for opening a shopping template"
+  },
   "semanticsOpenSubscription": "Open subscription",
-  "@semanticsOpenSubscription": {"description": "Semantic label for opening a subscription"},
+  "@semanticsOpenSubscription": {
+    "description": "Semantic label for opening a subscription"
+  },
   "semanticsOpenTemplate": "Open template",
-  "@semanticsOpenTemplate": {"description": "Semantic label for opening a template"},
+  "@semanticsOpenTemplate": {
+    "description": "Semantic label for opening a template"
+  },
   "semanticsPauseSubscription": "Pause subscription",
-  "@semanticsPauseSubscription": {"description": "Semantic label for the pause-subscription action"},
+  "@semanticsPauseSubscription": {
+    "description": "Semantic label for the pause-subscription action"
+  },
   "semanticsSwitchCollection": "Switch collection",
-  "@semanticsSwitchCollection": {"description": "Semantic label for the collection switcher"}
+  "@semanticsSwitchCollection": {
+    "description": "Semantic label for the collection switcher"
+  },
+  "lendingSectionActive": "Active",
+  "lendingSectionHistory": "History",
+  "lendingNoActiveLoans": "No active loans",
+  "lendingNoHistory": "No lending history"
 }

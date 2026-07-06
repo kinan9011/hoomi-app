@@ -183,17 +183,25 @@ class ItemDetailScreen extends ConsumerWidget {
                 if (isWideScreen) {
                   // Desktop/Web Layout: NavigationRail on the left, content on the right
                   return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       AnimatedBuilder(
                         animation: tabController,
                         builder: (context, child) {
                           return NavigationRail(
+                            backgroundColor: Theme.of(context).colorScheme.surface,
                             selectedIndex: tabController.index,
                             onDestinationSelected: (index) {
                               tabController.animateTo(index);
                             },
                             labelType: NavigationRailLabelType.all,
+                            selectedLabelTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            unselectedLabelTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
                             destinations: [
                               NavigationRailDestination(
                                 icon: const Icon(Icons.info_outline),
@@ -231,9 +239,33 @@ class ItemDetailScreen extends ConsumerWidget {
                       ),
                       const VerticalDivider(thickness: 1, width: 1),
                       Expanded(
-                        child: TabBarView(
-                          controller: tabController,
-                          children: tabViews,
+                        child: ColoredBox(
+                          color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.3),
+                          child: Padding(
+                            padding: const EdgeInsets.all(24.0),
+                            child: Align(
+                              alignment: Alignment.topCenter,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 1000),
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                    side: BorderSide(
+                                      color: Theme.of(context).colorScheme.outlineVariant,
+                                      width: 1,
+                                    ),
+                                  ),
+                                  clipBehavior: Clip.antiAlias,
+                                  child: TabBarView(
+                                    controller: tabController,
+                                    children: tabViews,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],

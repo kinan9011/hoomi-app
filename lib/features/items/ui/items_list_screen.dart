@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
@@ -42,17 +43,20 @@ class ItemsListScreen extends ConsumerStatefulWidget {
 
 class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
   late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
   String? _lastHandledStaleFilterKey;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -144,14 +148,24 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
       );
     }
 
-    return Scaffold(
-      // Smoothly hide FAB when in Selection Mode to avoid UI clutter
-      floatingActionButton: AnimatedScale(
-        scale: state.isSelectionMode ? 0.0 : 1.0,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        child: const QuickCreateFab(),
-      ),
+    return CallbackShortcuts(
+      bindings: {
+        SingleActivator(
+          LogicalKeyboardKey.keyF,
+          meta: Platform.isMacOS,
+          control: !Platform.isMacOS,
+        ): () => _searchFocusNode.requestFocus(),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          // Smoothly hide FAB when in Selection Mode to avoid UI clutter
+          floatingActionButton: AnimatedScale(
+            scale: state.isSelectionMode ? 0.0 : 1.0,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: const QuickCreateFab(),
+          ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,
@@ -276,7 +290,7 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
           ),
         ),
       ),
-    );
+    )));
   }
 
   Widget _buildSliverAppBar(
@@ -324,17 +338,23 @@ class _ItemsListScreenState extends ConsumerState<ItemsListScreen> {
         preferredSize: const Size.fromHeight(56),
         child: Padding(
           padding: EdgeInsets.fromLTRB(hPad, 0, hPad, HoomiSpacing.sm),
-          child: ItemsSearchField(
-            controller: _searchController,
-            hintText: l10n.itemsSearchHint,
-            filterTooltip: l10n.itemsFilterTooltip,
-            sortTooltip: l10n.itemsSortTooltip,
-            onChanged: controller.updateSearch,
-            onFilterTap: () => _showFilterSheet(context),
-            onSortSelected: controller.applySort,
-            selectedSort: state.query.sort,
-            onInfoTap: () => _showSearchTipsSheet(context),
-            onSubmitted: _onSearchSubmitted,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 800),
+              child: ItemsSearchField(
+                controller: _searchController,
+                focusNode: _searchFocusNode,
+                hintText: l10n.itemsSearchHint,
+                filterTooltip: l10n.itemsFilterTooltip,
+                sortTooltip: l10n.itemsSortTooltip,
+                onChanged: controller.updateSearch,
+                onFilterTap: () => _showFilterSheet(context),
+                onSortSelected: controller.applySort,
+                selectedSort: state.query.sort,
+                onInfoTap: () => _showSearchTipsSheet(context),
+                onSubmitted: _onSearchSubmitted,
+              ),
+            ),
           ),
         ),
       ),

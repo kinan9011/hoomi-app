@@ -10,6 +10,7 @@ class ItemsSearchField extends ConsumerWidget {
   const ItemsSearchField({
     super.key,
     required this.controller,
+    this.focusNode,
     required this.hintText,
     required this.filterTooltip,
     required this.sortTooltip,
@@ -22,6 +23,7 @@ class ItemsSearchField extends ConsumerWidget {
   });
 
   final TextEditingController controller;
+  final FocusNode? focusNode;
   final String hintText;
   final String filterTooltip;
   final String sortTooltip;
@@ -43,6 +45,7 @@ class ItemsSearchField extends ConsumerWidget {
         Expanded(
           child: TextField(
             controller: controller,
+            focusNode: focusNode,
             onChanged: onChanged,
             onSubmitted: onSubmitted,
             decoration: InputDecoration(

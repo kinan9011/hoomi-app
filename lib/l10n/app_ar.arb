@@ -587,7 +587,6 @@
       }
     }
   },
-
   "changePasswordTitle": "تغيير كلمة المرور",
   "changePasswordAction": "تغيير كلمة المرور",
   "updatePassword": "تحديث كلمة المرور",
@@ -601,7 +600,6 @@
   "requiredCurrentPasswordError": "أدخل كلمة مرورك الحالية.",
   "requiredNewPasswordError": "أدخل كلمة مرور جديدة.",
   "requiredConfirmPasswordError": "أكّد كلمة مرورك الجديدة.",
-
   "settingsTitle": "الإعدادات",
   "settingsSectionAccount": "الحساب",
   "settingsSectionAppearance": "المظهر",
@@ -697,19 +695,16 @@
   "payWizardStep3Retry": "إعادة المحاولة",
   "payWizardStep3Back": "رجوع",
   "payWizardFinishSuccessNote": "تم حفظ خادم الاستضافة الذاتية بنجاح.",
-
   "aboutTitle": "حول",
   "appVersionLabel": "الإصدار",
   "openSourceLicensesLabel": "تراخيص المصدر المفتوح",
   "privacyPolicyLabel": "سياسة الخصوصية",
   "termsOfServiceLabel": "شروط الخدمة",
-
   "tabDetails": "التفاصيل",
   "tabMaintenance": "الصيانة",
   "tabLending": "الإعارة",
   "tabActivity": "النشاط",
   "tabConditionHistory": "سجل الحالة",
-
   "maintenanceAddAction": "إضافة صيانة",
   "maintenanceEditAction": "تعديل الصيانة",
   "maintenanceDeleteAction": "حذف الصيانة",
@@ -743,7 +738,6 @@
   "maintenanceMarkCompleteError": "تعذر على هومي تحديث هذا السجل. حاول مرة أخرى.",
   "maintenanceStatusPending": "معلق",
   "maintenanceStatusCompleted": "مكتمل",
-
   "lendingLendAction": "إعارة العنصر",
   "lendingSheetTitle": "إعارة هذا العنصر",
   "lendingSaveAction": "حفظ الإعارة",
@@ -775,7 +769,6 @@
   "lendingSaveError": "تعذر على هومي حفظ سجل الإعارة. راجع الحقول وحاول مرة أخرى.",
   "lendingReturnSuccess": "تم التمييز كمُعاد.",
   "lendingReturnError": "تعذر على هومي تمييز هذا العنصر كمُعاد. حاول مرة أخرى.",
-
   "activityFilterConditionChanges": "تغييرات الحالة",
   "activityFilterAll": "الكل",
   "activityFilterMoves": "التنقلات",
@@ -787,7 +780,6 @@
   "activityEmptyBody": "ستظهر هنا الإجراءات المتخذة على هذا العنصر بمرور الوقت.",
   "activityLoadError": "تعذر على هومي تحميل النشاط. تحقق من الاتصال وحاول مرة أخرى.",
   "activityReloadAction": "إعادة تحميل النشاط",
-
   "conditionNew": "جديد",
   "conditionGood": "جيد",
   "conditionFair": "مقبول",
@@ -796,7 +788,6 @@
   "conditionHistoryEmptyBody": "ستظهر هنا تغييرات حالة هذا العنصر عند تسجيلها.",
   "conditionHistoryLoadError": "تعذر على هومي تحميل سجل الحالة. تحقق من الاتصال وحاول مرة أخرى.",
   "conditionHistoryReloadAction": "إعادة تحميل سجل الحالة",
-
   "soldDetailsSection": "تفاصيل البيع",
   "soldDateLabel": "تاريخ البيع",
   "soldToLabel": "بيع إلى",
@@ -811,7 +802,6 @@
   "attachmentSectionReceipts": "الإيصالات",
   "attachmentSectionOther": "أخرى",
   "nullFieldPlaceholder": "—",
-
   "duplicateItemDialogTitle": "تكرار العنصر",
   "duplicateItemDialogBody": "اختر ما تريد نسخه إلى العنصر الجديد.",
   "duplicateItemCopyMaintenance": "نسخ سجلات الصيانة",
@@ -824,12 +814,10 @@
   "duplicateItemQuantityReset": "إعادة الضبط إلى 1",
   "duplicateItemKeepOriginal": "الاحتفاظ بالأصل",
   "duplicateItemConfirm": "تكرار",
-
   "lifetimeWarrantyLabel": "ضمان مدى الحياة",
   "warrantyExpiresLabel": "انتهاء الضمان",
   "insurancePolicyNumberLabel": "رقم الوثيقة",
   "insuranceNotesLabel": "ملاحظات التأمين",
-
   "hideEmptyFieldsTooltip": "إخفاء الحقول الفارغة",
   "showAllFieldsTooltip": "عرض جميع الحقول",
   "duplicateItemMenuLabel": "تكرار العنصر",
@@ -838,7 +826,6 @@
   "saveAsTemplateSuccess": "تم حفظ القالب.",
   "saveAsTemplateError": "تعذر على هومي حفظ هذا القالب. حاول مرة أخرى.",
   "saveAsTemplateRetry": "إعادة المحاولة",
-
   "itemFormAssetIdLabel": "معرف الأصل",
   "itemFormAssetIdHint": "مثال: SN-00123",
   "itemConditionNew": "جديد",
@@ -900,7 +887,6 @@
   "itemFormSaveError": "تعذر على Hoomi حفظ هذا العنصر. حاول مرة أخرى.",
   "itemFormSaveRetry": "إعادة المحاولة",
   "itemFormDateClearTooltip": "مسح التاريخ",
-
   "itemFormAddAttachment": "إضافة مرفق",
   "attachmentCategorySheetTitle": "اختر الفئة",
   "attachmentCategoryPhoto": "صورة",
@@ -1024,7 +1010,6 @@
   "@itemsTableColCondition": {
     "description": "Table column header: item condition."
   },
-
   "maintenanceModule": "الصيانة",
   "maintenanceTabScheduled": "مجدولة",
   "maintenanceTabCompleted": "مكتملة",
@@ -1047,7 +1032,6 @@
   "maintenanceDeletedSnackbar": "تم حذف الإدخال",
   "maintenanceDeleteErrorSnackbar": "تعذّر حذف الإدخال. حاول مرة أخرى.",
   "maintenanceMarkCompleteErrorSnackbar": "تعذّر وضع علامة مكتمل. حاول مرة أخرى.",
-
   "locationsMoreOptions": "المزيد من الخيارات",
   "locationsExpandAll": "توسيع الكل",
   "locationsCollapseAll": "طي الكل",
@@ -1089,7 +1073,6 @@
   "locationsDeleteFloorPlanDismiss": "الاحتفاظ بمخطط الطابق",
   "locationsFloorPlanUploadError": "تعذّر على هومي تحميل مخطط الطابق. تحقق من الاتصال وأعد المحاولة.",
   "locationsFloorPlanSaveError": "تعذّر على هومي حفظ تغييرات العلامات. أعد المحاولة.",
-
   "templatesModule": "القوالب",
   "templatesCreateAction": "إنشاء قالب",
   "templatesEmptyTitle": "لا توجد قوالب",
@@ -1145,13 +1128,17 @@
   "calendarEventsForDay": "الأحداث في {date}",
   "@calendarEventsForDay": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "calendarNoDayEvents": "لا صيانة في {date}",
   "@calendarNoDayEvents": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
   "calendarSwitchToWeekView": "التبديل إلى عرض الأسبوع",
@@ -1187,7 +1174,6 @@
   "reportsBomDownload": "تنزيل CSV",
   "reportsBomDownloading": "جارٍ التنزيل…",
   "reportsBomError": "تعذّر تنزيل الملف. تحقق من الاتصال وأعد المحاولة.",
-
   "securityTitle": "الأمان",
   "securityLoadError": "فشل تحميل إعدادات الأمان.",
   "securityLoadRetry": "إعادة المحاولة",
@@ -1220,7 +1206,6 @@
   "securityDeleteAccountConfirmLabel": "اكتب عنوان بريدك الإلكتروني للتأكيد:",
   "securityDeleteAccountConfirmHint": "your@email.com",
   "securityDeleteAccountConfirm": "حذف الحساب",
-
   "settingsSectionCollection": "المجموعة",
   "collectionSettingsTile": "المجموعة",
   "collectionSettingsTitle": "إعدادات المجموعة",
@@ -1239,7 +1224,9 @@
   "memberRemoveTitle": "إزالة {name}؟",
   "@memberRemoveTitle": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "memberRemoveBody": "سيفقد هذا العضو الوصول إلى المجموعة.",
@@ -1256,7 +1243,9 @@
   "inviteExpiresIn": "تنتهي خلال {days} أيام",
   "@inviteExpiresIn": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "inviteExpired": "منتهية الصلاحية",
@@ -1300,16 +1289,16 @@
   "shareExpiresIn": "تنتهي خلال {days} أيام",
   "@shareExpiresIn": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "shareExpired": "منتهية الصلاحية",
-
   "settingsSectionData": "البيانات",
   "toolsTile": "الأدوات",
   "trashTile": "المهملات",
   "subscriptionTile": "الاشتراك",
-
   "toolsTitle": "الأدوات",
   "toolsSectionCsv": "استيراد / تصدير CSV",
   "toolsSectionBackup": "النسخ الاحتياطي",
@@ -1343,7 +1332,6 @@
   "toolsWipeConfirm": "مسح كل شيء",
   "toolsWipeSuccess": "تم مسح المخزون.",
   "toolsWipeError": "فشل المسح. حاول مجددًا.",
-
   "subscriptionTitle": "الاشتراك",
   "subscriptionCurrentPlan": "الخطة الحالية",
   "subscriptionPlanFree": "مجانية",
@@ -1377,7 +1365,6 @@
   "subscriptionUpgradeCta": "ترقية الخطة",
   "subscriptionLoadError": "تعذّر تحميل تفاصيل الاشتراك.",
   "subscriptionRetry": "إعادة المحاولة",
-
   "trashTitle": "المهملات",
   "trashEmpty": "المهملات فارغة.",
   "trashEmptyHint": "تظهر العناصر المحذوفة هنا ويمكن استعادتها.",
@@ -1390,7 +1377,6 @@
   "trashRestoreAllConfirm": "استعادة الكل",
   "trashLoadError": "تعذّر تحميل المهملات.",
   "trashRetry": "إعادة المحاولة",
-
   "adminDrawerLabel": "الإدارة",
   "adminPanelTitle": "لوحة الإدارة",
   "adminUsersTitle": "المستخدمون",
@@ -1414,11 +1400,9 @@
   "adminUnblock": "رفع الحظر",
   "adminDelete": "حذف",
   "adminAssign": "تعيين",
-
   "adminSubscriptionsTitle": "الاشتراكات",
   "adminTiersTab": "المستويات",
   "adminUsersTab": "المستخدمون",
-
   "adminAddTier": "إضافة مستوى",
   "adminEditTier": "تعديل المستوى",
   "adminTierName": "الاسم",
@@ -1426,32 +1410,26 @@
   "adminTierPrice": "السعر",
   "adminTierStripeLink": "رابط Stripe",
   "adminSaveChanges": "حفظ التغييرات",
-
   "adminDeleteTier": "حذف المستوى",
   "adminDeleteTierConfirm": "سيتم حذف هذا المستوى نهائيًا.",
   "adminAssignTier": "تعيين المستوى",
   "adminBulkAssign": "تعيين مجمّع",
   "adminApply": "تطبيق",
-
   "adminTiersEmptyHeading": "لا توجد مستويات اشتراك",
   "adminTiersEmptyBody": "أضف مستوى للبدء.",
-
   "adminUsersTabEmptyHeading": "لا توجد اشتراكات للمستخدمين",
   "adminUsersTabEmptyBody": "لم يتم تعيين أي اشتراكات.",
-
   "adminCollectionsTitle": "المجموعات",
   "adminDeleteCollection": "حذف المجموعة",
   "adminDeleteCollectionConfirm": "ستُحذف هذه المجموعة وجميع بياناتها نهائيًا.",
   "adminCollectionsEmptyHeading": "لا توجد مجموعات",
   "adminCollectionsEmptyBody": "ستظهر هنا المجموعات التي أنشأها المستخدمون.",
-
   "adminBrandingTitle": "العلامة التجارية",
   "adminAppName": "اسم التطبيق",
   "adminSupportUrl": "رابط الدعم",
   "adminPrivacyUrl": "رابط الخصوصية",
   "adminUploadLogo": "رفع الشعار",
   "adminDeleteLogo": "حذف الشعار",
-
   "adminLandingPageTitle": "الصفحة الرئيسية",
   "adminLandingPageHtmlLabel": "محتوى HTML",
   "adminLandingPageHtmlHelper": "أدخل كود HTML للصفحة الرئيسية العامة. يمكن معاينتها على الواجهة الأمامية.",
@@ -1459,7 +1437,6 @@
   "adminUnsavedTitle": "تغييرات غير محفوظة",
   "adminUnsavedBody": "لديك تغييرات غير محفوظة. هل تريد المغادرة دون حفظ؟",
   "adminDiscard": "تجاهل",
-
   "adminAuthTitle": "موفرو المصادقة",
   "adminAuthAddProvider": "إضافة موفر",
   "adminAuthEditProvider": "تعديل الموفر",
@@ -1469,10 +1446,8 @@
   "adminAuthLoadError": "فشل تحميل موفري المصادقة.",
   "adminAuthDeleteTitle": "حذف الموفر؟",
   "adminAuthDeleteBody": "سيؤدي هذا إلى إزالة موفر OIDC. لن يتمكن المستخدمون الذين سجلوا دخولهم عبر هذا الموفر من تسجيل الدخول.",
-
   "adminAiTitle": "الذكاء الاصطناعي / MCP",
   "adminAiLoadError": "فشل تحميل إعدادات الذكاء الاصطناعي.",
-
   "adminBackupTitle": "النسخ الاحتياطي",
   "adminBackupFilesTab": "الملفات",
   "adminBackupSchedulesTab": "الجداول الزمنية",
@@ -1493,14 +1468,11 @@
   "adminBackupEditSchedule": "تعديل الجدول",
   "adminBackupDeleteScheduleTitle": "حذف الجدول؟",
   "adminBackupDeleteScheduleBody": "سيتم إزالة هذه النسخة الاحتياطية المجدولة.",
-
   "adminModulesTitle": "الوحدات",
   "adminModulesEmptyHeading": "لا توجد وحدات",
   "adminModulesEmptyBody": "لا توجد وحدات قابلة للتكوين.",
   "adminModulesLoadError": "فشل تحميل الوحدات.",
-
   "adminSave": "حفظ",
-
   "forgotPasswordHeading": "هل نسيت كلمة المرور؟",
   "forgotPasswordBody": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين.",
   "forgotPasswordSubmit": "إرسال رابط إعادة التعيين",
@@ -1519,7 +1491,6 @@
   "blockedSuccessBody": "تم إرسال طلب رفع الحظر. سيراجعه المسؤول.",
   "blockedError": "تعذّر على هومي إرسال طلبك. تحقق من الاتصال وحاول مرة أخرى.",
   "orContinueWith": "أو تابع بـ",
-
   "notifBell": "الإشعارات",
   "notifScreenTitle": "الإشعارات",
   "notifMarkAllRead": "تحديد الكل كمقروء",
@@ -1532,12 +1503,10 @@
   "notifPrefEmailLabel": "إشعارات البريد الإلكتروني",
   "notifPrefPushLabel": "الإشعارات الفورية",
   "notifPrefInAppLabel": "الإشعارات داخل التطبيق",
-
   "groupSwitcherTitle": "تبديل المجموعة",
   "groupLoadError": "تعذّر تحميل المجموعات. حاول مرة أخرى.",
   "groupSwitchedSuccess": "تم التبديل إلى {name}",
   "groupNoOthers": "لا توجد مجموعات أخرى",
-
   "apiKeyScreenTitle": "مفاتيح API",
   "apiKeyCreate": "إنشاء مفتاح API",
   "apiKeyNameLabel": "اسم المفتاح",
@@ -1560,7 +1529,6 @@
   "apiKeyCreateTitle": "مفتاح API جديد",
   "apiKeySettingsTile": "مفاتيح API",
   "apiKeySettingsTileSubtitle": "إدارة مفاتيح API للتكاملات الخارجية",
-
   "globalSearchTooltip": "بحث",
   "globalSearchHint": "ابحث في مخزونك",
   "globalSearchHintBody": "ابحث عن العناصر بالاسم أو الوصف أو رقم الأصل",
@@ -1632,7 +1600,6 @@
   "mealSlotLunch": "الغداء",
   "mealSlotDinner": "العشاء",
   "mealSlotSnack": "وجبة خفيفة",
-
   "printingDashboardTitle": "طباعة ثلاثية الأبعاد",
   "printingMaterialsTooltip": "المواد",
   "printingAddSpoolTooltip": "إضافة بكرة",
@@ -1648,7 +1615,6 @@
   "printingEmptyBody": "أضف أول بكرة لبدء تتبع استخدام الفتيل.",
   "printingEmptyCta": "إضافة بكرة",
   "printingErrorState": "تعذّر تحميل بيانات الطباعة. اسحب لإعادة المحاولة.",
-
   "printingNewSpoolTitle": "بكرة جديدة",
   "printingSaveSpoolAction": "حفظ البكرة",
   "printingMaterialFieldLabel": "المادة / الفتيل",
@@ -1665,7 +1631,6 @@
   "printingValidationWeightExceeds": "يجب ألا يتجاوز الوزن الأولي",
   "printingSpoolAddedSnackbar": "تمت إضافة البكرة",
   "printingSpoolSaveErrorSnackbar": "تعذّر حفظ البكرة. حاول مجدداً.",
-
   "printingSpoolDetailFallbackTitle": "تفاصيل البكرة",
   "printingAdjustWeightTooltip": "ضبط الوزن",
   "printingEditSpoolTooltip": "تعديل البكرة",
@@ -1684,7 +1649,6 @@
   "printingDetailLocation": "الموقع",
   "printingDetailPurchased": "تاريخ الشراء",
   "printingDetailOpened": "تاريخ الفتح",
-
   "printingMaterialsTitle": "المواد",
   "printingAddMaterialTooltip": "إضافة مادة",
   "printingAddMaterialFabTooltip": "إضافة مادة",
@@ -1693,17 +1657,19 @@
   "printingMaterialsEmptyBody": "أضف الفتائل والراتنجات للاستخدام عند إنشاء البكرات.",
   "printingMaterialsEmptyCta": "إضافة مادة",
   "printingMaterialsErrorState": "تعذّر تحميل المواد. حاول مجدداً.",
-
   "printingWeightGaugeSemantics": "مقياس الوزن: {remaining}غ من {initial}غ متبقٍ",
   "@printingWeightGaugeSemantics": {
     "description": "Semantics label for weight gauge widget",
     "placeholders": {
-      "remaining": {"type": "String"},
-      "initial": {"type": "String"}
+      "remaining": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
     }
   },
   "printingWeightRemaining": "الوزن المتبقي",
-
   "printingWeightAdjustTitle": "ضبط الوزن",
   "printingWeightAdjustFieldLabel": "الوزن الجديد (غ)",
   "printingWeightAdjustNotesLabel": "ملاحظات (اختياري)",
@@ -1716,7 +1682,6 @@
   "printingWeightAdjustValidationCap": "الحد الأقصى {max} غ (مستهلك {used} من {total})",
   "printingWeightAdjustCapacityHint": "السعة المتبقية: {max} غ (من إجمالي {total} غ، مستهلك {used} غ)",
   "printingWeightAdjustOverCapSnackbar": "الوزن المتبقي الأقصى هو {max} غ",
-
   "printingJobFormTitleCreate": "مهمة طباعة جديدة",
   "printingJobFormTitleEdit": "تعديل المهمة",
   "printingJobFormNameLabel": "اسم المهمة",
@@ -1731,12 +1696,10 @@
   "printingJobFormError": "تعذّر حفظ المهمة. حاول مجدداً.",
   "printingJobFormStatusChangeTitle": "تغيير حالة المهمة؟",
   "printingJobFormStatusChangeBody": "تغيير الحالة من أو إلى \"مكتملة\" يُعدّل الوزن المستهلك للبكرة الأم. سيتطابق الوزن المتبقي للبكرة مع ذلك.",
-
   "printingJobDeleteMenu": "حذف المهمة",
   "printingJobEditMenu": "تعديل المهمة",
   "printingJobDeleteConfirm": "حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.",
   "printingJobDeletedSnackbar": "تم حذف المهمة",
-
   "printingFilamentFormTitleCreate": "مادة جديدة",
   "printingFilamentFormTitleEdit": "تعديل المادة",
   "printingFilamentFormNameLabel": "الاسم",
@@ -1752,35 +1715,31 @@
   "printingFilamentFormSuccessCreate": "تمت إضافة المادة",
   "printingFilamentFormSuccessEdit": "تم تحديث المادة",
   "printingFilamentFormError": "تعذّر حفظ المادة. حاول مجدداً.",
-
   "printingDeleteFilamentConfirm": "حذف \"{name}\"؟ لا يمكن التراجع عن هذا الإجراء.",
   "@printingDeleteFilamentConfirm": {
     "description": "Confirmation message for filament deletion",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "printingFilamentDeletedSnackbar": "تم حذف المادة",
-
   "printingFilamentPickerTitle": "اختر فتيلاً",
   "printingFilamentPickerSearchHint": "ابحث عن فتائل…",
-
   "printingConsumptionChartTitle": "الاستهلاك الشهري (غ)",
   "printingConsumptionChartSemantics": "مخطط شريطي للاستهلاك الشهري للفتيل",
   "printingSpendChartTitle": "الإنفاق الفصلي",
   "printingSpendChartSemantics": "مخطط خطي للإنفاق الفصلي",
   "printingMaterialDonutSemantics": "مخطط دائري للاستخدام حسب نوع المادة",
-
   "printingSpoolsWidgetHeader": "طباعة ثلاثية الأبعاد",
   "printingSpoolsWidgetViewAll": "عرض الكل",
   "printingSpoolsWidgetEmpty": "لا توجد بكرات نشطة.",
-
   "printingStatsTotalSpools": "إجمالي البكرات",
   "printingStatsActive": "نشط",
   "printingStatsTotalSpend": "إجمالي الإنفاق",
   "printingStatsWeightUsed": "الوزن المستخدم",
   "printingStatsSuccessRate": "معدل النجاح",
-
   "printingPrintersTitle": "الطابعات",
   "printingPrintersTooltip": "الطابعات",
   "printingPrintersAddTooltip": "إضافة طابعة",
@@ -1796,7 +1755,6 @@
   "printingPrinterStatusPaused": "متوقفة",
   "printingPrinterStatusError": "خطأ",
   "printingPrinterToggleFailedSnackbar": "تعذر تبديل المراقبة. حاول مرة أخرى.",
-
   "printingPrinterDetailFallbackTitle": "تفاصيل الطابعة",
   "printingPrinterLoading": "جاري تحميل الطابعة...",
   "printingPrinterNotFound": "الطابعة غير موجودة.",
@@ -1839,12 +1797,10 @@
   "printingPrinterApiKeyNotSet": "غير مضبوط",
   "printingPrinterPickSpool": "اختر بكرة",
   "printingPrinterNoSpoolsAvailable": "لا توجد بكرات متاحة",
-
   "printingSettingsTooltip": "الإعدادات",
   "printingSettingsSheetTitle": "إعدادات الطباعة",
   "printingSettingsSheetSettingsEntry": "إعدادات الوحدة",
   "printingSettingsSheetDashboardEntry": "عناصر لوحة المعلومات",
-
   "printingSettingsTitle": "إعدادات الطباعة",
   "printingSettingsLoading": "جارٍ تحميل الإعدادات…",
   "printingSettingsError": "تعذّر تحميل الإعدادات. حاول مجدداً.",
@@ -1857,12 +1813,10 @@
   "printingSettingsSave": "حفظ",
   "printingSettingsSavedSnackbar": "تم حفظ الإعدادات",
   "printingSettingsSaveError": "تعذّر حفظ الإعدادات. حاول مجدداً.",
-
   "printingDashboardConfigTitle": "عناصر لوحة المعلومات",
   "printingDashboardConfigLoading": "جارٍ تحميل التخطيط…",
   "printingDashboardConfigError": "تعذّر تحميل التخطيط. حاول مجدداً.",
   "printingDashboardConfigSaveError": "تعذّر حفظ التخطيط. حاول مجدداً.",
-
   "printingWidgetStatCardsTitle": "إحصائيات ملخّصة",
   "printingWidgetConsumptionTitle": "الاستهلاك الشهري",
   "printingWidgetSpendTitle": "الإنفاق الفصلي",
@@ -1873,84 +1827,144 @@
   "printingWidgetTimeByPrinterNoPrinters": "لا توجد طابعات مسجلة بعد",
   "printingWidgetTimeByPrinterNoCompleted": "لا توجد مطبوعات مكتملة بعد",
   "printingAnalyticsMaterialsLabel": "مواد",
-
   "printingWeightHistoryTitle": "سجل الوزن",
-  "@printingWeightHistoryTitle": {"description": "عنوان شريط التطبيق لشاشة سجل الوزن لكل بكرة"},
+  "@printingWeightHistoryTitle": {
+    "description": "عنوان شريط التطبيق لشاشة سجل الوزن لكل بكرة"
+  },
   "printingWeightHistoryLoading": "جارٍ تحميل السجل…",
-  "@printingWeightHistoryLoading": {"description": "رسالة حالة التحميل لشاشة سجل الوزن"},
+  "@printingWeightHistoryLoading": {
+    "description": "رسالة حالة التحميل لشاشة سجل الوزن"
+  },
   "printingWeightHistoryError": "تعذّر تحميل السجل. حاول مرة أخرى.",
-  "@printingWeightHistoryError": {"description": "رسالة حالة الخطأ لشاشة سجل الوزن"},
+  "@printingWeightHistoryError": {
+    "description": "رسالة حالة الخطأ لشاشة سجل الوزن"
+  },
   "printingWeightHistoryEmpty": "لا توجد تغييرات في الوزن لهذه البكرة بعد.",
-  "@printingWeightHistoryEmpty": {"description": "حالة فارغة لشاشة سجل الوزن"},
+  "@printingWeightHistoryEmpty": {
+    "description": "حالة فارغة لشاشة سجل الوزن"
+  },
   "printingWeightHistoryLoadMore": "تحميل المزيد",
-  "@printingWeightHistoryLoadMore": {"description": "تسمية زر التذييل على شاشة سجل الوزن"},
+  "@printingWeightHistoryLoadMore": {
+    "description": "تسمية زر التذييل على شاشة سجل الوزن"
+  },
   "printingWeightHistoryTooltip": "سجل الوزن",
-  "@printingWeightHistoryTooltip": {"description": "تلميح أيقونة شريط التطبيق في شاشة تفاصيل البكرة لفتح شاشة سجل الوزن (المرحلة 91)"},
+  "@printingWeightHistoryTooltip": {
+    "description": "تلميح أيقونة شريط التطبيق في شاشة تفاصيل البكرة لفتح شاشة سجل الوزن (المرحلة 91)"
+  },
   "printingWeightHistorySourceManual": "يدوي",
-  "@printingWeightHistorySourceManual": {"description": "تسمية المصدر لتعديلات الوزن اليدوية في قائمة سجل الوزن"},
+  "@printingWeightHistorySourceManual": {
+    "description": "تسمية المصدر لتعديلات الوزن اليدوية في قائمة سجل الوزن"
+  },
   "printingWeightHistorySourcePrintJob": "مهمة طباعة",
-  "@printingWeightHistorySourcePrintJob": {"description": "تسمية المصدر لتغييرات الوزن الناتجة عن مهام الطباعة في قائمة سجل الوزن"},
+  "@printingWeightHistorySourcePrintJob": {
+    "description": "تسمية المصدر لتغييرات الوزن الناتجة عن مهام الطباعة في قائمة سجل الوزن"
+  },
   "printingWeightHistorySourceAutoTrack": "تتبع تلقائي",
-  "@printingWeightHistorySourceAutoTrack": {"description": "تسمية المصدر لتغييرات الوزن المتتبعة تلقائياً بواسطة Moonraker في قائمة سجل الوزن"},
+  "@printingWeightHistorySourceAutoTrack": {
+    "description": "تسمية المصدر لتغييرات الوزن المتتبعة تلقائياً بواسطة Moonraker في قائمة سجل الوزن"
+  },
   "printingWeightHistoryResultingWeight": "{g} غ",
   "@printingWeightHistoryResultingWeight": {
     "description": "الوزن الناتج المعروض في نهاية صف من سجل الوزن",
-    "placeholders": {"g": {"type": "String"}}
+    "placeholders": {
+      "g": {
+        "type": "String"
+      }
+    }
   },
-
   "printingBatchCreateTooltip": "إنشاء دفعة",
-  "@printingBatchCreateTooltip": {"description": "تلميح زر أيقونة الإنشاء بالدفعة في شريط التطبيق للوحة الطباعة ثلاثية الأبعاد (المرحلة 91)"},
+  "@printingBatchCreateTooltip": {
+    "description": "تلميح زر أيقونة الإنشاء بالدفعة في شريط التطبيق للوحة الطباعة ثلاثية الأبعاد (المرحلة 91)"
+  },
   "printingBatchCreateTitle": "إنشاء بكرات دفعةً واحدة",
-  "@printingBatchCreateTitle": {"description": "عنوان ورقة نموذج إنشاء البكرات بالدفعة"},
+  "@printingBatchCreateTitle": {
+    "description": "عنوان ورقة نموذج إنشاء البكرات بالدفعة"
+  },
   "printingBatchCreateAddRow": "إضافة صف",
-  "@printingBatchCreateAddRow": {"description": "تسمية زر إضافة صف جديد في نموذج الإنشاء بالدفعة"},
+  "@printingBatchCreateAddRow": {
+    "description": "تسمية زر إضافة صف جديد في نموذج الإنشاء بالدفعة"
+  },
   "printingBatchCreateRemoveRow": "إزالة الصف",
-  "@printingBatchCreateRemoveRow": {"description": "تلميح أيقونة الإزالة لكل صف في نموذج الإنشاء بالدفعة"},
+  "@printingBatchCreateRemoveRow": {
+    "description": "تلميح أيقونة الإزالة لكل صف في نموذج الإنشاء بالدفعة"
+  },
   "printingBatchCreateCapReached": "تم بلوغ الحد الأقصى وهو 500 صف.",
-  "@printingBatchCreateCapReached": {"description": "نص مساعد يظهر في أسفل نموذج الدفعة عند بلوغ حد 500 صف"},
+  "@printingBatchCreateCapReached": {
+    "description": "نص مساعد يظهر في أسفل نموذج الدفعة عند بلوغ حد 500 صف"
+  },
   "printingBatchCreateSubmitCta": "إنشاء {count} بكرة",
   "@printingBatchCreateSubmitCta": {
     "description": "تسمية زر الإرسال الرئيسي في نموذج الإنشاء بالدفعة",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBatchCreateSuccess": "تم إنشاء {count} بكرة",
   "@printingBatchCreateSuccess": {
     "description": "إشعار نجاح بعد إنشاء البكرات بالدفعة",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBatchCreateError": "تعذّر إنشاء البكرات. حاول مرة أخرى.",
-  "@printingBatchCreateError": {"description": "إشعار خطأ عند فشل إنشاء البكرات بالدفعة"},
+  "@printingBatchCreateError": {
+    "description": "إشعار خطأ عند فشل إنشاء البكرات بالدفعة"
+  },
   "printingBatchSpoolWeightRequired": "أدخل الوزن الابتدائي",
-  "@printingBatchSpoolWeightRequired": {"description": "تحقق من الصحة عندما يكون حقل الوزن في صف الدفعة فارغاً"},
+  "@printingBatchSpoolWeightRequired": {
+    "description": "تحقق من الصحة عندما يكون حقل الوزن في صف الدفعة فارغاً"
+  },
   "printingBatchSpoolFilamentRequired": "اختر فتيلاً",
-  "@printingBatchSpoolFilamentRequired": {"description": "تحقق من الصحة عندما يكون منتقي الفتيل في صف الدفعة غير محدد"},
-
+  "@printingBatchSpoolFilamentRequired": {
+    "description": "تحقق من الصحة عندما يكون منتقي الفتيل في صف الدفعة غير محدد"
+  },
   "printingBulkDeleteAction": "حذف ({count})",
   "@printingBulkDeleteAction": {
     "description": "تسمية إجراء شريط التطبيق للحذف المتعدد بالتحديد المتعدد (العدد بين قوسين)",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteCancel": "إلغاء",
-  "@printingBulkDeleteCancel": {"description": "إجراء الإلغاء في شريط التطبيق للحذف المتعدد بالتحديد المتعدد"},
+  "@printingBulkDeleteCancel": {
+    "description": "إجراء الإلغاء في شريط التطبيق للحذف المتعدد بالتحديد المتعدد"
+  },
   "printingBulkDeleteConfirm": "حذف {count} بكرة؟ لا يمكن التراجع.",
   "@printingBulkDeleteConfirm": {
     "description": "رسالة التأكيد في ورقة الحذف المتعدد (مع العدد المتغير)",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteSnackbarAll": "تمت إزالة {count} بكرة",
   "@printingBulkDeleteSnackbarAll": {
     "description": "إشعار عندما يزيل الحذف المتعدد جميع البكرات المحددة",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "printingBulkDeleteSnackbarPartial": "تمت إزالة {affected} من {total}",
   "@printingBulkDeleteSnackbarPartial": {
     "description": "إشعار عندما يزيل الحذف المتعدد بعض البكرات وليس كلها (الاختلاف #1: المتأثرون=0 ليس خطأ)",
     "placeholders": {
-      "affected": {"type": "int"},
-      "total": {"type": "int"}
+      "affected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
-
   "subTrackerModule": "تتبع الاشتراكات",
   "subTrackerDashboardTitle": "الاشتراكات",
   "subTrackerMonthlyTotal": "الإجمالي الشهري",
@@ -2081,7 +2095,6 @@
       }
     }
   },
-
   "expensesWalletsTitle": "المحافظ",
   "expensesWalletsTabActive": "نشطة",
   "expensesWalletsTabArchived": "مؤرشفة",
@@ -2128,7 +2141,6 @@
   "expensesDeleteWalletCancel": "الاحتفاظ بالمحفظة",
   "expensesWalletDeletedSuccess": "تم حذف المحفظة",
   "expensesWalletDeleteError": "تعذّر حذف المحفظة. حاول مجدداً.",
-
   "expensesCategoriesTitle": "الفئات",
   "expensesCategoriesEmpty": "لا توجد فئات بعد",
   "expensesCategoriesEmptyBody": "أضف فئات لتنظيم نفقاتك.",
@@ -2147,7 +2159,9 @@
   "expensesCategoryChildCount": "{count, plural, one{فئة فرعية واحدة} other{{count} فئات فرعية}}",
   "@expensesCategoryChildCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "expensesCategorySave": "حفظ الفئة",
@@ -2163,7 +2177,6 @@
   "expensesDeleteCategoryCancel": "الاحتفاظ بالفئة",
   "expensesDeleteCategorySuccess": "تم حذف الفئة",
   "expensesDeleteCategoryError": "تعذّر حذف الفئة. حاول مجدداً.",
-
   "expensesTransactionTitle": "المعاملات",
   "expensesTransactionListEmpty": "لا توجد معاملات بعد",
   "expensesTransactionListEmptyBody": "سجّل معاملتك الأولى للبدء.",
@@ -2221,9 +2234,15 @@
   "expensesTransactionFxRateDisplay": "1 {source} = {rate} {dest}",
   "@expensesTransactionFxRateDisplay": {
     "placeholders": {
-      "source": { "type": "String" },
-      "rate": { "type": "String" },
-      "dest": { "type": "String" }
+      "source": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
     }
   },
   "expensesTransactionFxSave": "إنشاء تحويل العملات",
@@ -2264,14 +2283,20 @@
   "expensesBudgetProgressLabel": "{percent}% مستخدم",
   "@expensesBudgetProgressLabel": {
     "placeholders": {
-      "percent": { "type": "String" }
+      "percent": {
+        "type": "String"
+      }
     }
   },
   "expensesBudgetProgressOf": "{current} من {limit}",
   "@expensesBudgetProgressOf": {
     "placeholders": {
-      "current": { "type": "String" },
-      "limit": { "type": "String" }
+      "current": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
     }
   },
   "expensesRecurringTitle": "القواعد المتكررة",
@@ -2376,7 +2401,6 @@
   "expensesEventLinkError": "تعذّر ربط المعاملة. حاول مجدداً.",
   "expensesEventUnlinkSuccess": "تم إلغاء ربط المعاملة",
   "expensesEventUnlinkError": "تعذّر إلغاء ربط المعاملة. حاول مجدداً.",
-
   "printingBackupTitle": "النسخ الاحتياطي",
   "printingBackupExportSection": "تصدير",
   "printingBackupImportSection": "استيراد",
@@ -2401,7 +2425,6 @@
   "printingBackupSettingsSheetEntry": "النسخ الاحتياطي",
   "printingBackupImportFailed": "فشل استيراد النسخة الاحتياطية. حاول مجدداً.",
   "printingBackupExportFailed": "فشل تصدير النسخة الاحتياطية. حاول مجدداً.",
-
   "printingSpoolLabelMenu": "ملصق البكرة",
   "printingSpoolLabelTitle": "ملصق البكرة",
   "printingSpoolLabelSave": "حفظ",
@@ -2411,7 +2434,6 @@
   "printingSpoolLabelSaveError": "تعذّر حفظ الملصق",
   "printingSpoolLabelLoadError": "تعذّر تحميل الملصق",
   "printingSpoolLabelLoading": "جارٍ تحميل الملصق…",
-
   "printingEventSpoolLowTitle": "البكرة منخفضة",
   "printingEventSpoolLowBody": "{name}: {percent}٪ متبقي",
   "printingEventSpoolEmptyTitle": "البكرة فارغة",
@@ -2587,5 +2609,9 @@
   "semanticsOpenSubscription": "فتح الاشتراك",
   "semanticsOpenTemplate": "فتح القالب",
   "semanticsPauseSubscription": "إيقاف الاشتراك مؤقتاً",
-  "semanticsSwitchCollection": "تبديل المجموعة"
+  "semanticsSwitchCollection": "تبديل المجموعة",
+  "lendingSectionActive": "نشط",
+  "lendingSectionHistory": "السجل",
+  "lendingNoActiveLoans": "لا توجد إعارات نشطة",
+  "lendingNoHistory": "لا يوجد سجل إعارات"
 }

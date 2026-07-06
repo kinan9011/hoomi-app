@@ -76,25 +76,30 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               label: Text(l10n.lendingLendAction),
             )
           : null,
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            backgroundColor: colors.surface,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              'Lending',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                backgroundColor: colors.surface,
+                surfaceTintColor: Colors.transparent,
+                elevation: 0,
+                title: Text(
+                  l10n.tabLending,
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: colors.ink,
+                  ),
+                ),
               ),
-            ),
+              ..._buildBody(
+                  context, colors, state, controller, l10n, activeRecords, historyRecords),
+            ],
           ),
-          ..._buildBody(
-              context, colors, state, controller, l10n, activeRecords, historyRecords),
-        ],
+        ),
       ),
     );
   }
@@ -153,7 +158,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           0,
         ),
         sliver: SliverToBoxAdapter(
-          child: SectionHeader(label: 'Active'),
+          child: SectionHeader(label: l10n.lendingSectionActive),
         ),
       ),
       if (activeRecords.isEmpty)
@@ -164,7 +169,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               vertical: HoomiSpacing.sm,
             ),
             child: Text(
-              'No active loans',
+              l10n.lendingNoActiveLoans,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),
@@ -193,7 +198,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
           0,
         ),
         sliver: SliverToBoxAdapter(
-          child: SectionHeader(label: 'History'),
+          child: SectionHeader(label: l10n.lendingSectionHistory),
         ),
       ),
       if (historyRecords.isEmpty)
@@ -204,7 +209,7 @@ class _ItemLendingScreenState extends ConsumerState<ItemLendingScreen> {
               vertical: HoomiSpacing.sm,
             ),
             child: Text(
-              'No lending history',
+              l10n.lendingNoHistory,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
             ),
           ),

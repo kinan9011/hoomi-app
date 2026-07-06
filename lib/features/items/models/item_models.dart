@@ -546,13 +546,13 @@ class LendingRecordCreate with _$LendingRecordCreate {
     required String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? expectedReturnDate,
@@ -635,18 +635,21 @@ class MaintenanceEntryCreate with _$MaintenanceEntryCreate {
     required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
+    @Default(0)
+    num cost,
     @JsonKey(includeIfNull: false) String? description,
+    @Default(0) int recurringIntervalDays,
   }) = _MaintenanceEntryCreate;
 
   factory MaintenanceEntryCreate.fromJson(Map<String, dynamic> json) =>
@@ -659,18 +662,21 @@ class MaintenanceEntryUpdate with _$MaintenanceEntryUpdate {
     required String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) @Default(0) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
+    @Default(0)
+    num cost,
     @JsonKey(includeIfNull: false) String? description,
+    @Default(0) int recurringIntervalDays,
   }) = _MaintenanceEntryUpdate;
 
   factory MaintenanceEntryUpdate.fromJson(Map<String, dynamic> json) =>
@@ -701,6 +707,14 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
+String? _utcDateOnlyToJson(DateTime? value) {
+  if (value == null) return null;
+  final y = value.year.toString().padLeft(4, '0');
+  final m = value.month.toString().padLeft(2, '0');
+  final d = value.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
 num? _nullableNumFromJson(Object? value) {
   if (value == null) {
     return null;
@@ -726,6 +740,8 @@ Object? _nullableNumToJson(num? value) => value;
 num _numFromJson(Object? value) => _nullableNumFromJson(value) ?? 0;
 
 Object _numToJson(num value) => value;
+
+String _numToJsonAsString(num value) => value.toString();
 
 // Phase 12: Actions
 

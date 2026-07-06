@@ -40,24 +40,29 @@ class _ItemActivityScreenState extends ConsumerState<ItemActivityScreen> {
 
     return Scaffold(
       backgroundColor: colors.surface,
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            backgroundColor: colors.surface,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              'Activity',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                color: colors.ink,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                backgroundColor: colors.surface,
+                surfaceTintColor: Colors.transparent,
+                elevation: 0,
+                title: Text(
+                  l10n.tabActivity,
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: colors.ink,
+                  ),
+                ),
               ),
-            ),
+              ..._buildBody(context, colors, state, controller, l10n),
+            ],
           ),
-          ..._buildBody(context, colors, state, controller, l10n),
-        ],
+        ),
       ),
     );
   }

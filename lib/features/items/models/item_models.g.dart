@@ -606,9 +606,9 @@ Map<String, dynamic> _$$LendingRecordCreateImplToJson(
   _$LendingRecordCreateImpl instance,
 ) => <String, dynamic>{
   'borrowerName': instance.borrowerName,
-  if (_nullableDateTimeToJson(instance.lentDate) case final value?)
+  if (_utcDateOnlyToJson(instance.lentDate) case final value?)
     'lentDate': value,
-  if (_nullableDateTimeToJson(instance.expectedReturnDate) case final value?)
+  if (_utcDateOnlyToJson(instance.expectedReturnDate) case final value?)
     'expectedReturnDate': value,
   if (instance.notes case final value?) 'notes': value,
 };
@@ -696,18 +696,20 @@ _$MaintenanceEntryCreateImpl _$$MaintenanceEntryCreateImplFromJson(
   completedDate: _nullableDateTimeFromJson(json['completedDate']),
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
+  recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$MaintenanceEntryCreateImplToJson(
   _$MaintenanceEntryCreateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  if (_nullableDateTimeToJson(instance.scheduledDate) case final value?)
+  if (_utcDateOnlyToJson(instance.scheduledDate) case final value?)
     'scheduledDate': value,
-  if (_nullableDateTimeToJson(instance.completedDate) case final value?)
+  if (_utcDateOnlyToJson(instance.completedDate) case final value?)
     'completedDate': value,
-  'cost': _numToJson(instance.cost),
+  'cost': _numToJsonAsString(instance.cost),
   if (instance.description case final value?) 'description': value,
+  'recurringIntervalDays': instance.recurringIntervalDays,
 };
 
 _$MaintenanceEntryUpdateImpl _$$MaintenanceEntryUpdateImplFromJson(
@@ -718,18 +720,20 @@ _$MaintenanceEntryUpdateImpl _$$MaintenanceEntryUpdateImplFromJson(
   completedDate: _nullableDateTimeFromJson(json['completedDate']),
   cost: json['cost'] == null ? 0 : _numFromJson(json['cost']),
   description: json['description'] as String?,
+  recurringIntervalDays: (json['recurringIntervalDays'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$MaintenanceEntryUpdateImplToJson(
   _$MaintenanceEntryUpdateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
-  if (_nullableDateTimeToJson(instance.scheduledDate) case final value?)
+  if (_utcDateOnlyToJson(instance.scheduledDate) case final value?)
     'scheduledDate': value,
-  if (_nullableDateTimeToJson(instance.completedDate) case final value?)
+  if (_utcDateOnlyToJson(instance.completedDate) case final value?)
     'completedDate': value,
-  'cost': _numToJson(instance.cost),
+  'cost': _numToJsonAsString(instance.cost),
   if (instance.description case final value?) 'description': value,
+  'recurringIntervalDays': instance.recurringIntervalDays,
 };
 
 _$ItemDuplicateRequestImpl _$$ItemDuplicateRequestImplFromJson(

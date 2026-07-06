@@ -7330,4 +7330,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get semanticsSwitchCollection => 'تبديل المجموعة';
+
+  @override
+  String get lendingSectionActive => 'نشط';
+
+  @override
+  String get lendingSectionHistory => 'السجل';
+
+  @override
+  String get lendingNoActiveLoans => 'لا توجد إعارات نشطة';
+
+  @override
+  String get lendingNoHistory => 'لا يوجد سجل إعارات';
 }

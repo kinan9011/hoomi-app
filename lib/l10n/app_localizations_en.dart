@@ -7366,4 +7366,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get semanticsSwitchCollection => 'Switch collection';
+
+  @override
+  String get lendingSectionActive => 'Active';
+
+  @override
+  String get lendingSectionHistory => 'History';
+
+  @override
+  String get lendingNoActiveLoans => 'No active loans';
+
+  @override
+  String get lendingNoHistory => 'No lending history';
 }

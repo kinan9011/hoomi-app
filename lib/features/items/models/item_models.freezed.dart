@@ -7655,13 +7655,13 @@ mixin _$LendingRecordCreate {
   String get borrowerName => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get lentDate => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get expectedReturnDate => throw _privateConstructorUsedError;
@@ -7689,13 +7689,13 @@ abstract class $LendingRecordCreateCopyWith<$Res> {
     String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? expectedReturnDate,
@@ -7760,13 +7760,13 @@ abstract class _$$LendingRecordCreateImplCopyWith<$Res>
     String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? expectedReturnDate,
@@ -7823,13 +7823,13 @@ class _$LendingRecordCreateImpl implements _LendingRecordCreate {
     required this.borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.expectedReturnDate,
@@ -7844,14 +7844,14 @@ class _$LendingRecordCreateImpl implements _LendingRecordCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? lentDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? expectedReturnDate;
@@ -7910,13 +7910,13 @@ abstract class _LendingRecordCreate implements LendingRecordCreate {
     required final String borrowerName,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? lentDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? expectedReturnDate,
@@ -7931,14 +7931,14 @@ abstract class _LendingRecordCreate implements LendingRecordCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get lentDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get expectedReturnDate;
@@ -9042,20 +9042,21 @@ mixin _$MaintenanceEntryCreate {
   String get name => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get scheduledDate => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get completedDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   num get cost => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   String? get description => throw _privateConstructorUsedError;
+  int get recurringIntervalDays => throw _privateConstructorUsedError;
 
   /// Serializes this MaintenanceEntryCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -9078,18 +9079,19 @@ abstract class $MaintenanceEntryCreateCopyWith<$Res> {
     String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) num cost,
     @JsonKey(includeIfNull: false) String? description,
+    int recurringIntervalDays,
   });
 }
 
@@ -9116,6 +9118,7 @@ class _$MaintenanceEntryCreateCopyWithImpl<
     Object? completedDate = freezed,
     Object? cost = null,
     Object? description = freezed,
+    Object? recurringIntervalDays = null,
   }) {
     return _then(
       _value.copyWith(
@@ -9139,6 +9142,10 @@ class _$MaintenanceEntryCreateCopyWithImpl<
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
                       as String?,
+            recurringIntervalDays: null == recurringIntervalDays
+                ? _value.recurringIntervalDays
+                : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -9158,18 +9165,19 @@ abstract class _$$MaintenanceEntryCreateImplCopyWith<$Res>
     String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) num cost,
     @JsonKey(includeIfNull: false) String? description,
+    int recurringIntervalDays,
   });
 }
 
@@ -9193,6 +9201,7 @@ class __$$MaintenanceEntryCreateImplCopyWithImpl<$Res>
     Object? completedDate = freezed,
     Object? cost = null,
     Object? description = freezed,
+    Object? recurringIntervalDays = null,
   }) {
     return _then(
       _$MaintenanceEntryCreateImpl(
@@ -9216,6 +9225,10 @@ class __$$MaintenanceEntryCreateImplCopyWithImpl<$Res>
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
                   as String?,
+        recurringIntervalDays: null == recurringIntervalDays
+            ? _value.recurringIntervalDays
+            : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -9228,18 +9241,19 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
     required this.name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) this.cost = 0,
     @JsonKey(includeIfNull: false) this.description,
+    this.recurringIntervalDays = 0,
   });
 
   factory _$MaintenanceEntryCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -9250,27 +9264,30 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? scheduledDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? completedDate;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   final num cost;
   @override
   @JsonKey(includeIfNull: false)
   final String? description;
+  @override
+  @JsonKey()
+  final int recurringIntervalDays;
 
   @override
   String toString() {
-    return 'MaintenanceEntryCreate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description)';
+    return 'MaintenanceEntryCreate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description, recurringIntervalDays: $recurringIntervalDays)';
   }
 
   @override
@@ -9285,7 +9302,9 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
                 other.completedDate == completedDate) &&
             (identical(other.cost, cost) || other.cost == cost) &&
             (identical(other.description, description) ||
-                other.description == description));
+                other.description == description) &&
+            (identical(other.recurringIntervalDays, recurringIntervalDays) ||
+                other.recurringIntervalDays == recurringIntervalDays));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9297,6 +9316,7 @@ class _$MaintenanceEntryCreateImpl implements _MaintenanceEntryCreate {
     completedDate,
     cost,
     description,
+    recurringIntervalDays,
   );
 
   /// Create a copy of MaintenanceEntryCreate
@@ -9322,18 +9342,19 @@ abstract class _MaintenanceEntryCreate implements MaintenanceEntryCreate {
     required final String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) final num cost,
     @JsonKey(includeIfNull: false) final String? description,
+    final int recurringIntervalDays,
   }) = _$MaintenanceEntryCreateImpl;
 
   factory _MaintenanceEntryCreate.fromJson(Map<String, dynamic> json) =
@@ -9344,23 +9365,25 @@ abstract class _MaintenanceEntryCreate implements MaintenanceEntryCreate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get scheduledDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get completedDate;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   num get cost;
   @override
   @JsonKey(includeIfNull: false)
   String? get description;
+  @override
+  int get recurringIntervalDays;
 
   /// Create a copy of MaintenanceEntryCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -9381,20 +9404,21 @@ mixin _$MaintenanceEntryUpdate {
   String get name => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get scheduledDate => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get completedDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   num get cost => throw _privateConstructorUsedError;
   @JsonKey(includeIfNull: false)
   String? get description => throw _privateConstructorUsedError;
+  int get recurringIntervalDays => throw _privateConstructorUsedError;
 
   /// Serializes this MaintenanceEntryUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -9417,18 +9441,19 @@ abstract class $MaintenanceEntryUpdateCopyWith<$Res> {
     String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) num cost,
     @JsonKey(includeIfNull: false) String? description,
+    int recurringIntervalDays,
   });
 }
 
@@ -9455,6 +9480,7 @@ class _$MaintenanceEntryUpdateCopyWithImpl<
     Object? completedDate = freezed,
     Object? cost = null,
     Object? description = freezed,
+    Object? recurringIntervalDays = null,
   }) {
     return _then(
       _value.copyWith(
@@ -9478,6 +9504,10 @@ class _$MaintenanceEntryUpdateCopyWithImpl<
                 ? _value.description
                 : description // ignore: cast_nullable_to_non_nullable
                       as String?,
+            recurringIntervalDays: null == recurringIntervalDays
+                ? _value.recurringIntervalDays
+                : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -9497,18 +9527,19 @@ abstract class _$$MaintenanceEntryUpdateImplCopyWith<$Res>
     String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) num cost,
     @JsonKey(includeIfNull: false) String? description,
+    int recurringIntervalDays,
   });
 }
 
@@ -9532,6 +9563,7 @@ class __$$MaintenanceEntryUpdateImplCopyWithImpl<$Res>
     Object? completedDate = freezed,
     Object? cost = null,
     Object? description = freezed,
+    Object? recurringIntervalDays = null,
   }) {
     return _then(
       _$MaintenanceEntryUpdateImpl(
@@ -9555,6 +9587,10 @@ class __$$MaintenanceEntryUpdateImplCopyWithImpl<$Res>
             ? _value.description
             : description // ignore: cast_nullable_to_non_nullable
                   as String?,
+        recurringIntervalDays: null == recurringIntervalDays
+            ? _value.recurringIntervalDays
+            : recurringIntervalDays // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -9567,18 +9603,19 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
     required this.name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) this.cost = 0,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) this.cost = 0,
     @JsonKey(includeIfNull: false) this.description,
+    this.recurringIntervalDays = 0,
   });
 
   factory _$MaintenanceEntryUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -9589,27 +9626,30 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? scheduledDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? completedDate;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   final num cost;
   @override
   @JsonKey(includeIfNull: false)
   final String? description;
+  @override
+  @JsonKey()
+  final int recurringIntervalDays;
 
   @override
   String toString() {
-    return 'MaintenanceEntryUpdate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description)';
+    return 'MaintenanceEntryUpdate(name: $name, scheduledDate: $scheduledDate, completedDate: $completedDate, cost: $cost, description: $description, recurringIntervalDays: $recurringIntervalDays)';
   }
 
   @override
@@ -9624,7 +9664,9 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
                 other.completedDate == completedDate) &&
             (identical(other.cost, cost) || other.cost == cost) &&
             (identical(other.description, description) ||
-                other.description == description));
+                other.description == description) &&
+            (identical(other.recurringIntervalDays, recurringIntervalDays) ||
+                other.recurringIntervalDays == recurringIntervalDays));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -9636,6 +9678,7 @@ class _$MaintenanceEntryUpdateImpl implements _MaintenanceEntryUpdate {
     completedDate,
     cost,
     description,
+    recurringIntervalDays,
   );
 
   /// Create a copy of MaintenanceEntryUpdate
@@ -9661,18 +9704,19 @@ abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
     required final String name,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? scheduledDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? completedDate,
-    @JsonKey(fromJson: _numFromJson, toJson: _numToJson) final num cost,
+    @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString) final num cost,
     @JsonKey(includeIfNull: false) final String? description,
+    final int recurringIntervalDays,
   }) = _$MaintenanceEntryUpdateImpl;
 
   factory _MaintenanceEntryUpdate.fromJson(Map<String, dynamic> json) =
@@ -9683,23 +9727,25 @@ abstract class _MaintenanceEntryUpdate implements MaintenanceEntryUpdate {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get scheduledDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get completedDate;
   @override
-  @JsonKey(fromJson: _numFromJson, toJson: _numToJson)
+  @JsonKey(fromJson: _numFromJson, toJson: _numToJsonAsString)
   num get cost;
   @override
   @JsonKey(includeIfNull: false)
   String? get description;
+  @override
+  int get recurringIntervalDays;
 
   /// Create a copy of MaintenanceEntryUpdate
   /// with the given fields replaced by the non-null parameter values.

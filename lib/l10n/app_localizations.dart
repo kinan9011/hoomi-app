@@ -13817,6 +13817,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch collection'**
   String get semanticsSwitchCollection;
+
+  /// No description provided for @lendingSectionActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get lendingSectionActive;
+
+  /// No description provided for @lendingSectionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get lendingSectionHistory;
+
+  /// No description provided for @lendingNoActiveLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'No active loans'**
+  String get lendingNoActiveLoans;
+
+  /// No description provided for @lendingNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No lending history'**
+  String get lendingNoHistory;
 }
 
 class _AppLocalizationsDelegate
