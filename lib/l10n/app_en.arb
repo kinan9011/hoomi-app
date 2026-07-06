@@ -2474,6 +2474,83 @@
   "printingAnalyticsMaterialsLabel": "materials",
   "@printingAnalyticsMaterialsLabel": {"description": "Generic label used as the unit for materials in analytics chart semantics"},
 
+  "printingWeightHistoryTitle": "Weight history",
+  "@printingWeightHistoryTitle": {"description": "AppBar title for the per-spool weight history screen"},
+  "printingWeightHistoryLoading": "Loading history…",
+  "@printingWeightHistoryLoading": {"description": "Loading-state message for the weight history screen"},
+  "printingWeightHistoryError": "Could not load history. Try again.",
+  "@printingWeightHistoryError": {"description": "Error-state message for the weight history screen"},
+  "printingWeightHistoryEmpty": "No weight changes yet for this spool.",
+  "@printingWeightHistoryEmpty": {"description": "Empty state for the weight history screen"},
+  "printingWeightHistoryLoadMore": "Load more",
+  "@printingWeightHistoryLoadMore": {"description": "Footer button label on the weight history screen"},
+  "printingWeightHistoryTooltip": "Weight history",
+  "@printingWeightHistoryTooltip": {"description": "AppBar icon tooltip on the spool detail screen that opens the weight history screen (Phase 91)"},
+  "printingWeightHistorySourceManual": "Manual",
+  "@printingWeightHistorySourceManual": {"description": "Source label for manual weight adjustments in the weight history list"},
+  "printingWeightHistorySourcePrintJob": "Print job",
+  "@printingWeightHistorySourcePrintJob": {"description": "Source label for print-job weight changes in the weight history list"},
+  "printingWeightHistorySourceAutoTrack": "Auto-tracked",
+  "@printingWeightHistorySourceAutoTrack": {"description": "Source label for Moonraker auto-tracked weight changes in the weight history list"},
+  "printingWeightHistoryResultingWeight": "{g} g",
+  "@printingWeightHistoryResultingWeight": {
+    "description": "Resulting weight shown at the end of each weight-history row",
+    "placeholders": {"g": {"type": "String"}}
+  },
+
+  "printingBatchCreateTooltip": "Batch create",
+  "@printingBatchCreateTooltip": {"description": "Tooltip for the batch-create icon button on the Printing dashboard AppBar (Phase 91)"},
+  "printingBatchCreateTitle": "Batch create spools",
+  "@printingBatchCreateTitle": {"description": "Sheet title for the batch spool creation form"},
+  "printingBatchCreateAddRow": "Add row",
+  "@printingBatchCreateAddRow": {"description": "Button label to add a new row in the batch create form"},
+  "printingBatchCreateRemoveRow": "Remove row",
+  "@printingBatchCreateRemoveRow": {"description": "Tooltip for the per-row remove icon in the batch create form"},
+  "printingBatchCreateCapReached": "Maximum 500 rows reached.",
+  "@printingBatchCreateCapReached": {"description": "Helper text shown at the bottom of the batch form when the 500-row cap is reached"},
+  "printingBatchCreateSubmitCta": "Create {count} spools",
+  "@printingBatchCreateSubmitCta": {
+    "description": "Primary submit button label in the batch create form",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBatchCreateSuccess": "Created {count} spools",
+  "@printingBatchCreateSuccess": {
+    "description": "Success snackbar after batch spool creation",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBatchCreateError": "Could not create spools. Try again.",
+  "@printingBatchCreateError": {"description": "Error snackbar when batch spool creation fails"},
+  "printingBatchSpoolWeightRequired": "Enter initial weight",
+  "@printingBatchSpoolWeightRequired": {"description": "Validator when the weight field in a batch row is empty"},
+  "printingBatchSpoolFilamentRequired": "Select a filament",
+  "@printingBatchSpoolFilamentRequired": {"description": "Validator when the filament picker in a batch row is unset"},
+
+  "printingBulkDeleteAction": "Delete ({count})",
+  "@printingBulkDeleteAction": {
+    "description": "AppBar action label for the multi-select bulk delete (parenthetical count)",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteCancel": "Cancel",
+  "@printingBulkDeleteCancel": {"description": "Cancel action for the multi-select bulk delete AppBar"},
+  "printingBulkDeleteConfirm": "Delete {count} spools? This cannot be undone.",
+  "@printingBulkDeleteConfirm": {
+    "description": "Confirmation message in the bulk delete sheet (with interpolated count)",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteSnackbarAll": "Removed {count} spools",
+  "@printingBulkDeleteSnackbarAll": {
+    "description": "Snackbar when the bulk delete removed all selected spools",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteSnackbarPartial": "Removed {affected} of {total}",
+  "@printingBulkDeleteSnackbarPartial": {
+    "description": "Snackbar when the bulk delete removed some-but-not-all selected spools (divergence #1: 0-affected is not an error)",
+    "placeholders": {
+      "affected": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+
   "subTrackerModule": "Subscription Tracker",
   "subTrackerDashboardTitle": "Subscriptions",
   "subTrackerMonthlyTotal": "Monthly Total",

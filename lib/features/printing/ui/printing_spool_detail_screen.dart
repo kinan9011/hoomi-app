@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/logging/logs.dart';
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
@@ -79,6 +80,14 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
+          // Weight history entry (Phase 91)
+          IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: l10n.printingWeightHistoryTooltip,
+            onPressed: () => context.push(
+              AppRoutes.threeDPrintingWeightHistory(spoolId),
+            ),
+          ),
           // Adjust weight icon
           IconButton(
             icon: const Icon(Icons.scale_outlined),

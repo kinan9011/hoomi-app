@@ -1874,6 +1874,83 @@
   "printingWidgetTimeByPrinterNoCompleted": "لا توجد مطبوعات مكتملة بعد",
   "printingAnalyticsMaterialsLabel": "مواد",
 
+  "printingWeightHistoryTitle": "سجل الوزن",
+  "@printingWeightHistoryTitle": {"description": "عنوان شريط التطبيق لشاشة سجل الوزن لكل بكرة"},
+  "printingWeightHistoryLoading": "جارٍ تحميل السجل…",
+  "@printingWeightHistoryLoading": {"description": "رسالة حالة التحميل لشاشة سجل الوزن"},
+  "printingWeightHistoryError": "تعذّر تحميل السجل. حاول مرة أخرى.",
+  "@printingWeightHistoryError": {"description": "رسالة حالة الخطأ لشاشة سجل الوزن"},
+  "printingWeightHistoryEmpty": "لا توجد تغييرات في الوزن لهذه البكرة بعد.",
+  "@printingWeightHistoryEmpty": {"description": "حالة فارغة لشاشة سجل الوزن"},
+  "printingWeightHistoryLoadMore": "تحميل المزيد",
+  "@printingWeightHistoryLoadMore": {"description": "تسمية زر التذييل على شاشة سجل الوزن"},
+  "printingWeightHistoryTooltip": "سجل الوزن",
+  "@printingWeightHistoryTooltip": {"description": "تلميح أيقونة شريط التطبيق في شاشة تفاصيل البكرة لفتح شاشة سجل الوزن (المرحلة 91)"},
+  "printingWeightHistorySourceManual": "يدوي",
+  "@printingWeightHistorySourceManual": {"description": "تسمية المصدر لتعديلات الوزن اليدوية في قائمة سجل الوزن"},
+  "printingWeightHistorySourcePrintJob": "مهمة طباعة",
+  "@printingWeightHistorySourcePrintJob": {"description": "تسمية المصدر لتغييرات الوزن الناتجة عن مهام الطباعة في قائمة سجل الوزن"},
+  "printingWeightHistorySourceAutoTrack": "تتبع تلقائي",
+  "@printingWeightHistorySourceAutoTrack": {"description": "تسمية المصدر لتغييرات الوزن المتتبعة تلقائياً بواسطة Moonraker في قائمة سجل الوزن"},
+  "printingWeightHistoryResultingWeight": "{g} غ",
+  "@printingWeightHistoryResultingWeight": {
+    "description": "الوزن الناتج المعروض في نهاية صف من سجل الوزن",
+    "placeholders": {"g": {"type": "String"}}
+  },
+
+  "printingBatchCreateTooltip": "إنشاء دفعة",
+  "@printingBatchCreateTooltip": {"description": "تلميح زر أيقونة الإنشاء بالدفعة في شريط التطبيق للوحة الطباعة ثلاثية الأبعاد (المرحلة 91)"},
+  "printingBatchCreateTitle": "إنشاء بكرات دفعةً واحدة",
+  "@printingBatchCreateTitle": {"description": "عنوان ورقة نموذج إنشاء البكرات بالدفعة"},
+  "printingBatchCreateAddRow": "إضافة صف",
+  "@printingBatchCreateAddRow": {"description": "تسمية زر إضافة صف جديد في نموذج الإنشاء بالدفعة"},
+  "printingBatchCreateRemoveRow": "إزالة الصف",
+  "@printingBatchCreateRemoveRow": {"description": "تلميح أيقونة الإزالة لكل صف في نموذج الإنشاء بالدفعة"},
+  "printingBatchCreateCapReached": "تم بلوغ الحد الأقصى وهو 500 صف.",
+  "@printingBatchCreateCapReached": {"description": "نص مساعد يظهر في أسفل نموذج الدفعة عند بلوغ حد 500 صف"},
+  "printingBatchCreateSubmitCta": "إنشاء {count} بكرة",
+  "@printingBatchCreateSubmitCta": {
+    "description": "تسمية زر الإرسال الرئيسي في نموذج الإنشاء بالدفعة",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBatchCreateSuccess": "تم إنشاء {count} بكرة",
+  "@printingBatchCreateSuccess": {
+    "description": "إشعار نجاح بعد إنشاء البكرات بالدفعة",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBatchCreateError": "تعذّر إنشاء البكرات. حاول مرة أخرى.",
+  "@printingBatchCreateError": {"description": "إشعار خطأ عند فشل إنشاء البكرات بالدفعة"},
+  "printingBatchSpoolWeightRequired": "أدخل الوزن الابتدائي",
+  "@printingBatchSpoolWeightRequired": {"description": "تحقق من الصحة عندما يكون حقل الوزن في صف الدفعة فارغاً"},
+  "printingBatchSpoolFilamentRequired": "اختر فتيلاً",
+  "@printingBatchSpoolFilamentRequired": {"description": "تحقق من الصحة عندما يكون منتقي الفتيل في صف الدفعة غير محدد"},
+
+  "printingBulkDeleteAction": "حذف ({count})",
+  "@printingBulkDeleteAction": {
+    "description": "تسمية إجراء شريط التطبيق للحذف المتعدد بالتحديد المتعدد (العدد بين قوسين)",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteCancel": "إلغاء",
+  "@printingBulkDeleteCancel": {"description": "إجراء الإلغاء في شريط التطبيق للحذف المتعدد بالتحديد المتعدد"},
+  "printingBulkDeleteConfirm": "حذف {count} بكرة؟ لا يمكن التراجع.",
+  "@printingBulkDeleteConfirm": {
+    "description": "رسالة التأكيد في ورقة الحذف المتعدد (مع العدد المتغير)",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteSnackbarAll": "تمت إزالة {count} بكرة",
+  "@printingBulkDeleteSnackbarAll": {
+    "description": "إشعار عندما يزيل الحذف المتعدد جميع البكرات المحددة",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "printingBulkDeleteSnackbarPartial": "تمت إزالة {affected} من {total}",
+  "@printingBulkDeleteSnackbarPartial": {
+    "description": "إشعار عندما يزيل الحذف المتعدد بعض البكرات وليس كلها (الاختلاف #1: المتأثرون=0 ليس خطأ)",
+    "placeholders": {
+      "affected": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+
   "subTrackerModule": "تتبع الاشتراكات",
   "subTrackerDashboardTitle": "الاشتراكات",
   "subTrackerMonthlyTotal": "الإجمالي الشهري",

@@ -100,6 +100,7 @@ import '../../features/printing/ui/printing_printers_list_screen.dart';
 import '../../features/printing/ui/printing_settings_screen.dart';
 import '../../features/printing/ui/printing_spool_create_screen.dart';
 import '../../features/printing/ui/printing_spool_detail_screen.dart';
+import '../../features/printing/ui/printing_weight_history_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
@@ -603,6 +604,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     builder: (c, s) => PrintingSpoolDetailScreen(
                       spoolId: s.pathParameters['id']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'weight-history',
+                        builder: (c, s) => PrintingWeightHistoryScreen(
+                          spoolId: s.pathParameters['id']!,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -1244,6 +1253,9 @@ abstract final class AppRoutes {
   static const threeDPrintingCreate = '/3d-printing/create';
   static const threeDPrintingMaterials = '/3d-printing/materials';
   static String threeDPrintingDetail(String id) => '/3d-printing/$id';
+  // Weight-history (Phase 91) — appends under the spool-detail route.
+  static String threeDPrintingWeightHistory(String id) =>
+      '/3d-printing/$id/weight-history';
   // Printers (Phase 89). Create + edit are modal sheets, but the URLs
   // exist for deep-link + shareability and resolve to the parent screens.
   static const printers = '/3d-printing/printers';
