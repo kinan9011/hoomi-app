@@ -12757,6 +12757,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading label…'**
   String get printingSpoolLabelLoading;
+
+  /// Notification title for the printing.spool.low WS event (Phase 92)
+  ///
+  /// In en, this message translates to:
+  /// **'Spool low'**
+  String get printingEventSpoolLowTitle;
+
+  /// Notification body for the printing.spool.low WS event
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent}% remaining'**
+  String printingEventSpoolLowBody(String name, String percent);
+
+  /// Notification title for the printing.spool.empty WS event (Phase 92)
+  ///
+  /// In en, this message translates to:
+  /// **'Spool empty'**
+  String get printingEventSpoolEmptyTitle;
+
+  /// Notification body for the printing.spool.empty WS event
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is empty'**
+  String printingEventSpoolEmptyBody(String name);
 }
 
 class _AppLocalizationsDelegate

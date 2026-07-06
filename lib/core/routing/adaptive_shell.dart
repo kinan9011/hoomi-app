@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/auth_controller.dart';
 import '../../features/notifications/controllers/notifications_controller.dart';
+import '../../features/printing/data/printing_spool_event_listener.dart';
 import '../../features/search/ui/global_search_overlay.dart';
 import '../../features/shell/widgets/collection_switcher.dart';
 import '../../features/shell/widgets/keyboard_shortcuts_dialog.dart';
@@ -52,6 +53,11 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
 
   @override
   Widget build(BuildContext context) {
+    // Keep the printing spool event listener alive for the lifetime of
+    // the shell. Watching it here (rather than inside a leaf widget)
+    // ensures the subscription outlives any single route push.
+    ref.watch(printingSpoolEventListenerProvider);
+
     final breakpoint = context.breakpoint;
     final l10n = AppLocalizations.of(context)!;
     final hoomiColors = Theme.of(context).extension<HoomiColors>()!;

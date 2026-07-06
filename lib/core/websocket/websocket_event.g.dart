@@ -111,3 +111,39 @@ _$WsEventRecipeMutatedImpl _$$WsEventRecipeMutatedImplFromJson(
 Map<String, dynamic> _$$WsEventRecipeMutatedImplToJson(
   _$WsEventRecipeMutatedImpl instance,
 ) => <String, dynamic>{'runtimeType': instance.$type};
+
+_$WsEventPrintingSpoolLowImpl _$$WsEventPrintingSpoolLowImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolLowImpl(
+  spoolId: json['spoolId'] as String,
+  filamentName: json['filamentName'] as String,
+  percentRemaining: (json['percentRemaining'] as num?)?.toDouble() ?? 0.0,
+  weightRemaining: (json['weightRemaining'] as num?)?.toDouble() ?? 0.0,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolLowImplToJson(
+  _$WsEventPrintingSpoolLowImpl instance,
+) => <String, dynamic>{
+  'spoolId': instance.spoolId,
+  'filamentName': instance.filamentName,
+  'percentRemaining': instance.percentRemaining,
+  'weightRemaining': instance.weightRemaining,
+  'runtimeType': instance.$type,
+};
+
+_$WsEventPrintingSpoolEmptyImpl _$$WsEventPrintingSpoolEmptyImplFromJson(
+  Map<String, dynamic> json,
+) => _$WsEventPrintingSpoolEmptyImpl(
+  spoolId: json['spoolId'] as String,
+  filamentName: json['filamentName'] as String,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$$WsEventPrintingSpoolEmptyImplToJson(
+  _$WsEventPrintingSpoolEmptyImpl instance,
+) => <String, dynamic>{
+  'spoolId': instance.spoolId,
+  'filamentName': instance.filamentName,
+  'runtimeType': instance.$type,
+};

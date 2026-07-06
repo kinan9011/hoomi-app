@@ -39,6 +39,10 @@ WsEvent _$WsEventFromJson(Map<String, dynamic> json) {
       return WsEventShoppingMutated.fromJson(json);
     case 'recipeMutated':
       return WsEventRecipeMutated.fromJson(json);
+    case 'printingSpoolLow':
+      return WsEventPrintingSpoolLow.fromJson(json);
+    case 'printingSpoolEmpty':
+      return WsEventPrintingSpoolEmpty.fromJson(json);
 
     default:
       throw CheckedFromJsonException(
@@ -65,6 +69,15 @@ mixin _$WsEvent {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
@@ -79,6 +92,14 @@ mixin _$WsEvent {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
@@ -93,6 +114,14 @@ mixin _$WsEvent {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -110,6 +139,9 @@ mixin _$WsEvent {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
@@ -124,6 +156,8 @@ mixin _$WsEvent {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
@@ -138,6 +172,8 @@ mixin _$WsEvent {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 
@@ -257,6 +293,15 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return itemCreated(itemId);
   }
@@ -275,6 +320,14 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return itemCreated?.call(itemId);
   }
@@ -293,6 +346,14 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemCreated != null) {
@@ -317,6 +378,9 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return itemCreated(this);
   }
@@ -335,6 +399,8 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return itemCreated?.call(this);
   }
@@ -353,6 +419,8 @@ class _$WsEventItemCreatedImpl implements WsEventItemCreated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemCreated != null) {
@@ -475,6 +543,15 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return itemUpdated(itemId);
   }
@@ -493,6 +570,14 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return itemUpdated?.call(itemId);
   }
@@ -511,6 +596,14 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemUpdated != null) {
@@ -535,6 +628,9 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return itemUpdated(this);
   }
@@ -553,6 +649,8 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return itemUpdated?.call(this);
   }
@@ -571,6 +669,8 @@ class _$WsEventItemUpdatedImpl implements WsEventItemUpdated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemUpdated != null) {
@@ -693,6 +793,15 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return itemDeleted(itemId);
   }
@@ -711,6 +820,14 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return itemDeleted?.call(itemId);
   }
@@ -729,6 +846,14 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemDeleted != null) {
@@ -753,6 +878,9 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return itemDeleted(this);
   }
@@ -771,6 +899,8 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return itemDeleted?.call(this);
   }
@@ -789,6 +919,8 @@ class _$WsEventItemDeletedImpl implements WsEventItemDeleted {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (itemDeleted != null) {
@@ -882,6 +1014,15 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return locationMutated();
   }
@@ -900,6 +1041,14 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return locationMutated?.call();
   }
@@ -918,6 +1067,14 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (locationMutated != null) {
@@ -942,6 +1099,9 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return locationMutated(this);
   }
@@ -960,6 +1120,8 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return locationMutated?.call(this);
   }
@@ -978,6 +1140,8 @@ class _$WsEventLocationMutatedImpl implements WsEventLocationMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (locationMutated != null) {
@@ -1061,6 +1225,15 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return tagMutated();
   }
@@ -1079,6 +1252,14 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return tagMutated?.call();
   }
@@ -1097,6 +1278,14 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (tagMutated != null) {
@@ -1121,6 +1310,9 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return tagMutated(this);
   }
@@ -1139,6 +1331,8 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return tagMutated?.call(this);
   }
@@ -1157,6 +1351,8 @@ class _$WsEventTagMutatedImpl implements WsEventTagMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (tagMutated != null) {
@@ -1241,6 +1437,15 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return maintenanceMutated();
   }
@@ -1259,6 +1464,14 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return maintenanceMutated?.call();
   }
@@ -1277,6 +1490,14 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (maintenanceMutated != null) {
@@ -1301,6 +1522,9 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return maintenanceMutated(this);
   }
@@ -1319,6 +1543,8 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return maintenanceMutated?.call(this);
   }
@@ -1337,6 +1563,8 @@ class _$WsEventMaintenanceMutatedImpl implements WsEventMaintenanceMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (maintenanceMutated != null) {
@@ -1422,6 +1650,15 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return notificationReceived();
   }
@@ -1440,6 +1677,14 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return notificationReceived?.call();
   }
@@ -1458,6 +1703,14 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (notificationReceived != null) {
@@ -1482,6 +1735,9 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return notificationReceived(this);
   }
@@ -1500,6 +1756,8 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return notificationReceived?.call(this);
   }
@@ -1518,6 +1776,8 @@ class _$WsEventNotificationReceivedImpl implements WsEventNotificationReceived {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (notificationReceived != null) {
@@ -1602,6 +1862,15 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return foodMutated();
   }
@@ -1620,6 +1889,14 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return foodMutated?.call();
   }
@@ -1638,6 +1915,14 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (foodMutated != null) {
@@ -1662,6 +1947,9 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return foodMutated(this);
   }
@@ -1680,6 +1968,8 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return foodMutated?.call(this);
   }
@@ -1698,6 +1988,8 @@ class _$WsEventFoodMutatedImpl implements WsEventFoodMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (foodMutated != null) {
@@ -1782,6 +2074,15 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return suppliesMutated();
   }
@@ -1800,6 +2101,14 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return suppliesMutated?.call();
   }
@@ -1818,6 +2127,14 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (suppliesMutated != null) {
@@ -1842,6 +2159,9 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return suppliesMutated(this);
   }
@@ -1860,6 +2180,8 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return suppliesMutated?.call(this);
   }
@@ -1878,6 +2200,8 @@ class _$WsEventSuppliesMutatedImpl implements WsEventSuppliesMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (suppliesMutated != null) {
@@ -1962,6 +2286,15 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return shoppingMutated();
   }
@@ -1980,6 +2313,14 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return shoppingMutated?.call();
   }
@@ -1998,6 +2339,14 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (shoppingMutated != null) {
@@ -2022,6 +2371,9 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return shoppingMutated(this);
   }
@@ -2040,6 +2392,8 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return shoppingMutated?.call(this);
   }
@@ -2058,6 +2412,8 @@ class _$WsEventShoppingMutatedImpl implements WsEventShoppingMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (shoppingMutated != null) {
@@ -2142,6 +2498,15 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     required TResult Function() suppliesMutated,
     required TResult Function() shoppingMutated,
     required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
   }) {
     return recipeMutated();
   }
@@ -2160,6 +2525,14 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult? Function()? suppliesMutated,
     TResult? Function()? shoppingMutated,
     TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
   }) {
     return recipeMutated?.call();
   }
@@ -2178,6 +2551,14 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult Function()? suppliesMutated,
     TResult Function()? shoppingMutated,
     TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (recipeMutated != null) {
@@ -2202,6 +2583,9 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
     required TResult Function(WsEventShoppingMutated value) shoppingMutated,
     required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
   }) {
     return recipeMutated(this);
   }
@@ -2220,6 +2604,8 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
   }) {
     return recipeMutated?.call(this);
   }
@@ -2238,6 +2624,8 @@ class _$WsEventRecipeMutatedImpl implements WsEventRecipeMutated {
     TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
     TResult Function(WsEventShoppingMutated value)? shoppingMutated,
     TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
     required TResult orElse(),
   }) {
     if (recipeMutated != null) {
@@ -2257,4 +2645,587 @@ abstract class WsEventRecipeMutated implements WsEvent {
 
   factory WsEventRecipeMutated.fromJson(Map<String, dynamic> json) =
       _$WsEventRecipeMutatedImpl.fromJson;
+}
+
+/// @nodoc
+abstract class _$$WsEventPrintingSpoolLowImplCopyWith<$Res> {
+  factory _$$WsEventPrintingSpoolLowImplCopyWith(
+    _$WsEventPrintingSpoolLowImpl value,
+    $Res Function(_$WsEventPrintingSpoolLowImpl) then,
+  ) = __$$WsEventPrintingSpoolLowImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({
+    String spoolId,
+    String filamentName,
+    double percentRemaining,
+    double weightRemaining,
+  });
+}
+
+/// @nodoc
+class __$$WsEventPrintingSpoolLowImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventPrintingSpoolLowImpl>
+    implements _$$WsEventPrintingSpoolLowImplCopyWith<$Res> {
+  __$$WsEventPrintingSpoolLowImplCopyWithImpl(
+    _$WsEventPrintingSpoolLowImpl _value,
+    $Res Function(_$WsEventPrintingSpoolLowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? spoolId = null,
+    Object? filamentName = null,
+    Object? percentRemaining = null,
+    Object? weightRemaining = null,
+  }) {
+    return _then(
+      _$WsEventPrintingSpoolLowImpl(
+        spoolId: null == spoolId
+            ? _value.spoolId
+            : spoolId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filamentName: null == filamentName
+            ? _value.filamentName
+            : filamentName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        percentRemaining: null == percentRemaining
+            ? _value.percentRemaining
+            : percentRemaining // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weightRemaining: null == weightRemaining
+            ? _value.weightRemaining
+            : weightRemaining // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventPrintingSpoolLowImpl implements WsEventPrintingSpoolLow {
+  const _$WsEventPrintingSpoolLowImpl({
+    required this.spoolId,
+    required this.filamentName,
+    this.percentRemaining = 0.0,
+    this.weightRemaining = 0.0,
+    final String? $type,
+  }) : $type = $type ?? 'printingSpoolLow';
+
+  factory _$WsEventPrintingSpoolLowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventPrintingSpoolLowImplFromJson(json);
+
+  @override
+  final String spoolId;
+  @override
+  final String filamentName;
+  @override
+  @JsonKey()
+  final double percentRemaining;
+  @override
+  @JsonKey()
+  final double weightRemaining;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.printingSpoolLow(spoolId: $spoolId, filamentName: $filamentName, percentRemaining: $percentRemaining, weightRemaining: $weightRemaining)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventPrintingSpoolLowImpl &&
+            (identical(other.spoolId, spoolId) || other.spoolId == spoolId) &&
+            (identical(other.filamentName, filamentName) ||
+                other.filamentName == filamentName) &&
+            (identical(other.percentRemaining, percentRemaining) ||
+                other.percentRemaining == percentRemaining) &&
+            (identical(other.weightRemaining, weightRemaining) ||
+                other.weightRemaining == weightRemaining));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    spoolId,
+    filamentName,
+    percentRemaining,
+    weightRemaining,
+  );
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventPrintingSpoolLowImplCopyWith<_$WsEventPrintingSpoolLowImpl>
+  get copyWith =>
+      __$$WsEventPrintingSpoolLowImplCopyWithImpl<
+        _$WsEventPrintingSpoolLowImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+  }) {
+    return printingSpoolLow(
+      spoolId,
+      filamentName,
+      percentRemaining,
+      weightRemaining,
+    );
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+  }) {
+    return printingSpoolLow?.call(
+      spoolId,
+      filamentName,
+      percentRemaining,
+      weightRemaining,
+    );
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    required TResult orElse(),
+  }) {
+    if (printingSpoolLow != null) {
+      return printingSpoolLow(
+        spoolId,
+        filamentName,
+        percentRemaining,
+        weightRemaining,
+      );
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+  }) {
+    return printingSpoolLow(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+  }) {
+    return printingSpoolLow?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    required TResult orElse(),
+  }) {
+    if (printingSpoolLow != null) {
+      return printingSpoolLow(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventPrintingSpoolLowImplToJson(this);
+  }
+}
+
+abstract class WsEventPrintingSpoolLow implements WsEvent {
+  const factory WsEventPrintingSpoolLow({
+    required final String spoolId,
+    required final String filamentName,
+    final double percentRemaining,
+    final double weightRemaining,
+  }) = _$WsEventPrintingSpoolLowImpl;
+
+  factory WsEventPrintingSpoolLow.fromJson(Map<String, dynamic> json) =
+      _$WsEventPrintingSpoolLowImpl.fromJson;
+
+  String get spoolId;
+  String get filamentName;
+  double get percentRemaining;
+  double get weightRemaining;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventPrintingSpoolLowImplCopyWith<_$WsEventPrintingSpoolLowImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$WsEventPrintingSpoolEmptyImplCopyWith<$Res> {
+  factory _$$WsEventPrintingSpoolEmptyImplCopyWith(
+    _$WsEventPrintingSpoolEmptyImpl value,
+    $Res Function(_$WsEventPrintingSpoolEmptyImpl) then,
+  ) = __$$WsEventPrintingSpoolEmptyImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String spoolId, String filamentName});
+}
+
+/// @nodoc
+class __$$WsEventPrintingSpoolEmptyImplCopyWithImpl<$Res>
+    extends _$WsEventCopyWithImpl<$Res, _$WsEventPrintingSpoolEmptyImpl>
+    implements _$$WsEventPrintingSpoolEmptyImplCopyWith<$Res> {
+  __$$WsEventPrintingSpoolEmptyImplCopyWithImpl(
+    _$WsEventPrintingSpoolEmptyImpl _value,
+    $Res Function(_$WsEventPrintingSpoolEmptyImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? spoolId = null, Object? filamentName = null}) {
+    return _then(
+      _$WsEventPrintingSpoolEmptyImpl(
+        spoolId: null == spoolId
+            ? _value.spoolId
+            : spoolId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filamentName: null == filamentName
+            ? _value.filamentName
+            : filamentName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WsEventPrintingSpoolEmptyImpl implements WsEventPrintingSpoolEmpty {
+  const _$WsEventPrintingSpoolEmptyImpl({
+    required this.spoolId,
+    required this.filamentName,
+    final String? $type,
+  }) : $type = $type ?? 'printingSpoolEmpty';
+
+  factory _$WsEventPrintingSpoolEmptyImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WsEventPrintingSpoolEmptyImplFromJson(json);
+
+  @override
+  final String spoolId;
+  @override
+  final String filamentName;
+
+  @JsonKey(name: 'runtimeType')
+  final String $type;
+
+  @override
+  String toString() {
+    return 'WsEvent.printingSpoolEmpty(spoolId: $spoolId, filamentName: $filamentName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WsEventPrintingSpoolEmptyImpl &&
+            (identical(other.spoolId, spoolId) || other.spoolId == spoolId) &&
+            (identical(other.filamentName, filamentName) ||
+                other.filamentName == filamentName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, spoolId, filamentName);
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WsEventPrintingSpoolEmptyImplCopyWith<_$WsEventPrintingSpoolEmptyImpl>
+  get copyWith =>
+      __$$WsEventPrintingSpoolEmptyImplCopyWithImpl<
+        _$WsEventPrintingSpoolEmptyImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String itemId) itemCreated,
+    required TResult Function(String itemId) itemUpdated,
+    required TResult Function(String itemId) itemDeleted,
+    required TResult Function() locationMutated,
+    required TResult Function() tagMutated,
+    required TResult Function() maintenanceMutated,
+    required TResult Function() notificationReceived,
+    required TResult Function() foodMutated,
+    required TResult Function() suppliesMutated,
+    required TResult Function() shoppingMutated,
+    required TResult Function() recipeMutated,
+    required TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )
+    printingSpoolLow,
+    required TResult Function(String spoolId, String filamentName)
+    printingSpoolEmpty,
+  }) {
+    return printingSpoolEmpty(spoolId, filamentName);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String itemId)? itemCreated,
+    TResult? Function(String itemId)? itemUpdated,
+    TResult? Function(String itemId)? itemDeleted,
+    TResult? Function()? locationMutated,
+    TResult? Function()? tagMutated,
+    TResult? Function()? maintenanceMutated,
+    TResult? Function()? notificationReceived,
+    TResult? Function()? foodMutated,
+    TResult? Function()? suppliesMutated,
+    TResult? Function()? shoppingMutated,
+    TResult? Function()? recipeMutated,
+    TResult? Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult? Function(String spoolId, String filamentName)? printingSpoolEmpty,
+  }) {
+    return printingSpoolEmpty?.call(spoolId, filamentName);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String itemId)? itemCreated,
+    TResult Function(String itemId)? itemUpdated,
+    TResult Function(String itemId)? itemDeleted,
+    TResult Function()? locationMutated,
+    TResult Function()? tagMutated,
+    TResult Function()? maintenanceMutated,
+    TResult Function()? notificationReceived,
+    TResult Function()? foodMutated,
+    TResult Function()? suppliesMutated,
+    TResult Function()? shoppingMutated,
+    TResult Function()? recipeMutated,
+    TResult Function(
+      String spoolId,
+      String filamentName,
+      double percentRemaining,
+      double weightRemaining,
+    )?
+    printingSpoolLow,
+    TResult Function(String spoolId, String filamentName)? printingSpoolEmpty,
+    required TResult orElse(),
+  }) {
+    if (printingSpoolEmpty != null) {
+      return printingSpoolEmpty(spoolId, filamentName);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(WsEventItemCreated value) itemCreated,
+    required TResult Function(WsEventItemUpdated value) itemUpdated,
+    required TResult Function(WsEventItemDeleted value) itemDeleted,
+    required TResult Function(WsEventLocationMutated value) locationMutated,
+    required TResult Function(WsEventTagMutated value) tagMutated,
+    required TResult Function(WsEventMaintenanceMutated value)
+    maintenanceMutated,
+    required TResult Function(WsEventNotificationReceived value)
+    notificationReceived,
+    required TResult Function(WsEventFoodMutated value) foodMutated,
+    required TResult Function(WsEventSuppliesMutated value) suppliesMutated,
+    required TResult Function(WsEventShoppingMutated value) shoppingMutated,
+    required TResult Function(WsEventRecipeMutated value) recipeMutated,
+    required TResult Function(WsEventPrintingSpoolLow value) printingSpoolLow,
+    required TResult Function(WsEventPrintingSpoolEmpty value)
+    printingSpoolEmpty,
+  }) {
+    return printingSpoolEmpty(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(WsEventItemCreated value)? itemCreated,
+    TResult? Function(WsEventItemUpdated value)? itemUpdated,
+    TResult? Function(WsEventItemDeleted value)? itemDeleted,
+    TResult? Function(WsEventLocationMutated value)? locationMutated,
+    TResult? Function(WsEventTagMutated value)? tagMutated,
+    TResult? Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult? Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult? Function(WsEventFoodMutated value)? foodMutated,
+    TResult? Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult? Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult? Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult? Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult? Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+  }) {
+    return printingSpoolEmpty?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WsEventItemCreated value)? itemCreated,
+    TResult Function(WsEventItemUpdated value)? itemUpdated,
+    TResult Function(WsEventItemDeleted value)? itemDeleted,
+    TResult Function(WsEventLocationMutated value)? locationMutated,
+    TResult Function(WsEventTagMutated value)? tagMutated,
+    TResult Function(WsEventMaintenanceMutated value)? maintenanceMutated,
+    TResult Function(WsEventNotificationReceived value)? notificationReceived,
+    TResult Function(WsEventFoodMutated value)? foodMutated,
+    TResult Function(WsEventSuppliesMutated value)? suppliesMutated,
+    TResult Function(WsEventShoppingMutated value)? shoppingMutated,
+    TResult Function(WsEventRecipeMutated value)? recipeMutated,
+    TResult Function(WsEventPrintingSpoolLow value)? printingSpoolLow,
+    TResult Function(WsEventPrintingSpoolEmpty value)? printingSpoolEmpty,
+    required TResult orElse(),
+  }) {
+    if (printingSpoolEmpty != null) {
+      return printingSpoolEmpty(this);
+    }
+    return orElse();
+  }
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WsEventPrintingSpoolEmptyImplToJson(this);
+  }
+}
+
+abstract class WsEventPrintingSpoolEmpty implements WsEvent {
+  const factory WsEventPrintingSpoolEmpty({
+    required final String spoolId,
+    required final String filamentName,
+  }) = _$WsEventPrintingSpoolEmptyImpl;
+
+  factory WsEventPrintingSpoolEmpty.fromJson(Map<String, dynamic> json) =
+      _$WsEventPrintingSpoolEmptyImpl.fromJson;
+
+  String get spoolId;
+  String get filamentName;
+
+  /// Create a copy of WsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WsEventPrintingSpoolEmptyImplCopyWith<_$WsEventPrintingSpoolEmptyImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }

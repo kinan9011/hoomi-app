@@ -6773,4 +6773,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printingSpoolLabelLoading => 'جارٍ تحميل الملصق…';
+
+  @override
+  String get printingEventSpoolLowTitle => 'البكرة منخفضة';
+
+  @override
+  String printingEventSpoolLowBody(String name, String percent) {
+    return '$name: $percent٪ متبقي';
+  }
+
+  @override
+  String get printingEventSpoolEmptyTitle => 'البكرة فارغة';
+
+  @override
+  String printingEventSpoolEmptyBody(String name) {
+    return '$name فارغة';
+  }
 }

@@ -2410,5 +2410,10 @@
   "printingSpoolLabelPrintError": "تعذّر الإرسال إلى الطابعة",
   "printingSpoolLabelSaveError": "تعذّر حفظ الملصق",
   "printingSpoolLabelLoadError": "تعذّر تحميل الملصق",
-  "printingSpoolLabelLoading": "جارٍ تحميل الملصق…"
+  "printingSpoolLabelLoading": "جارٍ تحميل الملصق…",
+
+  "printingEventSpoolLowTitle": "البكرة منخفضة",
+  "printingEventSpoolLowBody": "{name}: {percent}٪ متبقي",
+  "printingEventSpoolEmptyTitle": "البكرة فارغة",
+  "printingEventSpoolEmptyBody": "{name} فارغة"
 }

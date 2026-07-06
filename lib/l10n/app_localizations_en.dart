@@ -6794,4 +6794,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printingSpoolLabelLoading => 'Loading label…';
+
+  @override
+  String get printingEventSpoolLowTitle => 'Spool low';
+
+  @override
+  String printingEventSpoolLowBody(String name, String percent) {
+    return '$name: $percent% remaining';
+  }
+
+  @override
+  String get printingEventSpoolEmptyTitle => 'Spool empty';
+
+  @override
+  String printingEventSpoolEmptyBody(String name) {
+    return '$name is empty';
+  }
 }

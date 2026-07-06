@@ -48,6 +48,22 @@ class WsEvent with _$WsEvent {
   /// A recipe, ingredient, step, or meal plan entry was created, updated, or deleted.
   const factory WsEvent.recipeMutated() = WsEventRecipeMutated;
 
+  /// A printing spool crossed below the group's low-stock threshold
+  /// (server topic `printing.spool.low`).
+  const factory WsEvent.printingSpoolLow({
+    required String spoolId,
+    required String filamentName,
+    @Default(0.0) double percentRemaining,
+    @Default(0.0) double weightRemaining,
+  }) = WsEventPrintingSpoolLow;
+
+  /// A printing spool reached 0% remaining (server topic
+  /// `printing.spool.empty`).
+  const factory WsEvent.printingSpoolEmpty({
+    required String spoolId,
+    required String filamentName,
+  }) = WsEventPrintingSpoolEmpty;
+
   factory WsEvent.fromJson(Map<String, dynamic> json) =>
       _$WsEventFromJson(json);
 }

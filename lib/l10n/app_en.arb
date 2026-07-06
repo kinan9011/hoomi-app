@@ -3043,5 +3043,14 @@
   "printingSpoolLabelLoadError": "Could not load label",
   "@printingSpoolLabelLoadError": {"description": "Error state when fetching the label image fails"},
   "printingSpoolLabelLoading": "Loading label…",
-  "@printingSpoolLabelLoading": {"description": "Loading state shown while the label image is fetched"}
+  "@printingSpoolLabelLoading": {"description": "Loading state shown while the label image is fetched"},
+
+  "printingEventSpoolLowTitle": "Spool low",
+  "@printingEventSpoolLowTitle": {"description": "Notification title for the printing.spool.low WS event (Phase 92)"},
+  "printingEventSpoolLowBody": "{name}: {percent}% remaining",
+  "@printingEventSpoolLowBody": {"description": "Notification body for the printing.spool.low WS event", "placeholders": {"name": {"type": "String"}, "percent": {"type": "String"}}},
+  "printingEventSpoolEmptyTitle": "Spool empty",
+  "@printingEventSpoolEmptyTitle": {"description": "Notification title for the printing.spool.empty WS event (Phase 92)"},
+  "printingEventSpoolEmptyBody": "{name} is empty",
+  "@printingEventSpoolEmptyBody": {"description": "Notification body for the printing.spool.empty WS event", "placeholders": {"name": {"type": "String"}}}
 }
