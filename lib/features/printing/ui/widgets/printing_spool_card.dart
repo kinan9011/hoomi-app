@@ -18,10 +18,23 @@ class PrintingSpoolCard extends ConsumerWidget {
     super.key,
     required this.spool,
     required this.onTap,
+    this.onLongPress,
+    this.selectionMode = false,
+    this.selected = false,
   });
 
   final SpoolOut spool;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  /// When true, the trailing chevron is replaced with a checkbox.
+  /// Phase 91: drives the bulk-delete multi-select state on the
+  /// printing dashboard.
+  final bool selectionMode;
+
+  /// Whether this card is currently selected. Ignored when
+  /// [selectionMode] is false.
+  final bool selected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +64,7 @@ class PrintingSpoolCard extends ConsumerWidget {
       label: '$filamentName, ${spool.weightRemaining.toStringAsFixed(0)}g remaining',
       child: HoomiCard(
         onTap: onTap,
+        onLongPress: onLongPress,
         padding: EdgeInsets.all(density.cardPad),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -83,7 +97,15 @@ class PrintingSpoolCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: HoomiSpacing.xs),
-            Icon(Icons.chevron_right, color: colors.inkMuted),
+            if (selectionMode)
+              Icon(
+                selected
+                    ? Icons.check_box
+                    : Icons.check_box_outline_blank,
+                color: selected ? colors.accent : colors.inkMuted,
+              )
+            else
+              Icon(Icons.chevron_right, color: colors.inkMuted),
           ],
         ),
       ),

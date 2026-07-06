@@ -182,6 +182,21 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
     await load();
   }
 
+  /// Bulk-delete many spools in one round-trip, then re-list so the
+  /// local cache matches whatever the server actually removed. Returns
+  /// the `affected` count from the server (`0` is not an error — see
+  /// divergence #1: foreign / cross-tenant IDs are silently ignored
+  /// to avoid existence leaks). The caller drives the snackbar text.
+  Future<int> bulkDeleteSpools(List<String> ids) async {
+    if (ids.isEmpty) return 0;
+    final result = await _repository.bulkDeleteSpools(
+      ids,
+      cancelToken: _cancelToken,
+    );
+    await load();
+    return result.affected;
+  }
+
   void _applyFilters() {
     final query = state.searchQuery.toLowerCase().trim();
     if (query.isEmpty) {

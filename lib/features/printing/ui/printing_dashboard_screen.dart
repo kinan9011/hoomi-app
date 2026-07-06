@@ -6,6 +6,7 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -16,6 +17,7 @@ import '../data/printing_analytics_controller.dart';
 import '../data/printing_dashboard_config_controller.dart';
 import '../data/printing_spools_controller.dart';
 import '../models/printing_models.dart';
+import 'widgets/printing_batch_spool_form_sheet.dart';
 import 'widgets/printing_consumption_chart.dart';
 import 'widgets/printing_cost_by_material_chart.dart';
 import 'widgets/printing_low_stock_row.dart';
@@ -32,11 +34,123 @@ import 'widgets/printing_time_by_printer_chart.dart';
 /// Assembles all 7 dashboard widgets (per the per-user config) plus spool
 /// cards and low-stock alerts. Widgets are gated by `visible` from the
 /// dashboard config; their order is taken from the config's `order` field.
-class PrintingDashboardScreen extends ConsumerWidget {
+///
+/// Selection mode (Phase 91): long-press a spool card to enter multi-select
+/// for bulk delete. While selecting, the AppBar swaps to contextual actions
+/// and a checkbox appears on each card.
+class PrintingDashboardScreen extends ConsumerStatefulWidget {
   const PrintingDashboardScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PrintingDashboardScreen> createState() =>
+      _PrintingDashboardScreenState();
+}
+
+class _PrintingDashboardScreenState
+    extends ConsumerState<PrintingDashboardScreen> {
+  final Set<String> _selectedIds = <String>{};
+  bool _selecting = false;
+  bool _bulkBusy = false;
+
+  void _enterSelection(String id) {
+    setState(() {
+      _selecting = true;
+      _selectedIds
+        ..clear()
+        ..add(id);
+    });
+  }
+
+  void _toggleSelected(String id) {
+    setState(() {
+      if (_selectedIds.contains(id)) {
+        _selectedIds.remove(id);
+        if (_selectedIds.isEmpty) _selecting = false;
+      } else {
+        _selectedIds.add(id);
+      }
+    });
+  }
+
+  void _exitSelection() {
+    setState(() {
+      _selectedIds.clear();
+      _selecting = false;
+    });
+  }
+
+  Future<void> _confirmBulkDelete() async {
+    if (_selectedIds.isEmpty) return;
+    final l10n = AppLocalizations.of(context)!;
+    final count = _selectedIds.length;
+    final ids = List<String>.unmodifiable(_selectedIds);
+
+    await showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (sheetCtx) => ConfirmDeleteSheet(
+        icon: Icons.delete_outline,
+        title: l10n.printingBulkDeleteConfirm(count),
+        description: '',
+        destructiveLabel: l10n.printingBulkDeleteAction(count),
+        keepLabel: l10n.printingBulkDeleteCancel,
+        onConfirm: () async {
+          Navigator.of(sheetCtx).pop();
+          await _runBulkDelete(ids);
+        },
+      ),
+    );
+  }
+
+  Future<void> _runBulkDelete(List<String> ids) async {
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _bulkBusy = true);
+    try {
+      final affected = await ref
+          .read(printingSpoolsControllerProvider.notifier)
+          .bulkDeleteSpools(ids);
+      if (!mounted) return;
+      _exitSelection();
+      final message = affected >= ids.length
+          ? l10n.printingBulkDeleteSnackbarAll(affected)
+          : l10n.printingBulkDeleteSnackbarPartial(affected, ids.length);
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    } catch (_) {
+      if (!mounted) return;
+      // Keep the selection so the user can retry; show a generic error.
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          const SnackBar(content: Text('Bulk delete failed. Try again.')),
+        );
+    } finally {
+      if (mounted) {
+        setState(() => _bulkBusy = false);
+      }
+    }
+  }
+
+  void _showBatchSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (_) => const PrintingBatchSpoolFormSheet(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final spoolsState = ref.watch(printingSpoolsControllerProvider);
     final controller = ref.read(printingSpoolsControllerProvider.notifier);
@@ -107,11 +221,13 @@ class PrintingDashboardScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.printingFabTooltip,
-        onPressed: () => context.push(AppRoutes.threeDPrintingCreate),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: _selecting
+          ? null
+          : FloatingActionButton(
+              tooltip: l10n.printingFabTooltip,
+              onPressed: () => context.push(AppRoutes.threeDPrintingCreate),
+              child: const Icon(Icons.add),
+            ),
       body: SafeArea(
         child: RefreshIndicator(
           semanticsLabel: l10n.dashboardRefreshing,
@@ -139,30 +255,66 @@ class PrintingDashboardScreen extends ConsumerWidget {
                         color: colors.ink,
                       ),
                     ),
-                    actions: [
-                      IconButton(
-                        icon: const Icon(Icons.category_outlined),
-                        tooltip: l10n.printingMaterialsTooltip,
-                        onPressed: () =>
-                            context.push(AppRoutes.threeDPrintingMaterials),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.print_outlined),
-                        tooltip: l10n.printingPrintersTooltip,
-                        onPressed: () => context.push(AppRoutes.printers),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.tune),
-                        tooltip: l10n.printingSettingsTooltip,
-                        onPressed: () => showPrintingSettingsSheet(context),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.add_outlined),
-                        tooltip: l10n.printingAddSpoolTooltip,
-                        onPressed: () =>
-                            context.push(AppRoutes.threeDPrintingCreate),
-                      ),
-                    ],
+                    actions: _selecting
+                        ? [
+                            TextButton(
+                              onPressed: _bulkBusy ? null : _exitSelection,
+                              child: Text(l10n.printingBulkDeleteCancel),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: HoomiSpacing.sm,
+                              ),
+                              child: TextButton(
+                                onPressed: (_bulkBusy || _selectedIds.isEmpty)
+                                    ? null
+                                    : _confirmBulkDelete,
+                                child: Text(
+                                  l10n.printingBulkDeleteAction(
+                                    _selectedIds.length,
+                                  ),
+                                  style: TextStyle(
+                                    color: _selectedIds.isEmpty
+                                        ? colors.inkMuted
+                                        : colors.danger,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ]
+                        : [
+                            IconButton(
+                              icon: const Icon(Icons.category_outlined),
+                              tooltip: l10n.printingMaterialsTooltip,
+                              onPressed: () => context.push(
+                                AppRoutes.threeDPrintingMaterials,
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.print_outlined),
+                              tooltip: l10n.printingPrintersTooltip,
+                              onPressed: () => context.push(AppRoutes.printers),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.tune),
+                              tooltip: l10n.printingSettingsTooltip,
+                              onPressed: () =>
+                                  showPrintingSettingsSheet(context),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.playlist_add),
+                              tooltip: l10n.printingBatchCreateTooltip,
+                              onPressed: _showBatchSheet,
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.add_outlined),
+                              tooltip: l10n.printingAddSpoolTooltip,
+                              onPressed: () => context.push(
+                                AppRoutes.threeDPrintingCreate,
+                              ),
+                            ),
+                          ],
                   ),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(
@@ -190,7 +342,7 @@ class PrintingDashboardScreen extends ConsumerWidget {
                           SizedBox(height: density.gap),
                         ],
 
-                        // Spool cards list
+                        // Spool cards list — Phase 91: multi-select aware
                         ...spoolsState.allSpools.map(
                           (s) => Padding(
                             padding: const EdgeInsets.only(
@@ -198,9 +350,20 @@ class PrintingDashboardScreen extends ConsumerWidget {
                             ),
                             child: PrintingSpoolCard(
                               spool: s,
-                              onTap: () => context.push(
-                                AppRoutes.threeDPrintingDetail(s.id),
-                              ),
+                              selected: _selectedIds.contains(s.id),
+                              selectionMode: _selecting,
+                              onTap: _selecting
+                                  ? () => _toggleSelected(s.id)
+                                  : () => context.push(
+                                        AppRoutes.threeDPrintingDetail(s.id),
+                                      ),
+                              onLongPress: () {
+                                if (_selecting) {
+                                  _toggleSelected(s.id);
+                                } else {
+                                  _enterSelection(s.id);
+                                }
+                              },
                             ),
                           ),
                         ),

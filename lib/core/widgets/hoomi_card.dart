@@ -15,12 +15,14 @@ class HoomiCard extends ConsumerWidget {
     this.style = HoomiCardStyle.elevated,
     this.padding,
     this.onTap,
+    this.onLongPress,
   });
 
   final Widget child;
   final HoomiCardStyle style;
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,9 +60,14 @@ class HoomiCard extends ConsumerWidget {
       color: Colors.transparent,
       child: Ink(
         decoration: decoration,
-        child: onTap == null
+        child: (onTap == null && onLongPress == null)
             ? content
-            : InkWell(onTap: onTap, borderRadius: radius, child: content),
+            : InkWell(
+                onTap: onTap,
+                onLongPress: onLongPress,
+                borderRadius: radius,
+                child: content,
+              ),
       ),
     );
   }
