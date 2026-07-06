@@ -503,6 +503,8 @@
   },
   "deleteItemBody": "هل تريد حذف هذا العنصر من مخزونك؟ لا يمكن التراجع عن هذا الإجراء.",
   "deleteItemAction": "حذف العنصر",
+  "deleteItemSuccess": "تم حذف العنصر",
+  "deleteItemError": "تعذر حذف العنصر",
   "itemPhotosSection": "صور العنصر",
   "noItemPhotosYet": "لا توجد صور لهذا العنصر بعد",
   "addItemPhoto": "إضافة صورة للعنصر",

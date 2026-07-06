@@ -510,6 +510,8 @@
   },
   "deleteItemBody": "Delete this item from your inventory? This action cannot be undone.",
   "deleteItemAction": "Delete Item",
+  "deleteItemSuccess": "Item deleted",
+  "deleteItemError": "Could not delete item",
   "itemPhotosSection": "Item Photos",
   "noItemPhotosYet": "No item photos yet",
   "addItemPhoto": "Add Item Photo",
@@ -1652,19 +1654,41 @@
   "shortcutsSearch": "Open search",
   "shortcutsHelp": "Show keyboard shortcuts",
   "shortcutsEscape": "Close overlay or dialog",
-  "tabMoveHistory": "Moves",
-  "moveHistoryEmpty": "No moves yet",
-  "moveHistoryEmptyBody": "Location changes will appear here when this item is moved.",
-  "moveHistoryLoadError": "Could not load move history. Pull to refresh.",
-  "moveHistoryReloadAction": "Retry",
-  "moveHistoryLoadMore": "Load more moves",
-  "moveHistoryUnknownLocation": "Unknown location",
   "noSubItems": "No sub-items",
   "subItemsSectionLabel": "Sub-items",
   "itemQrCardPrintButton": "Print",
   "printQrTooltip": "Print QR label",
   "decreaseQuantityTooltip": "Decrease quantity",
   "increaseQuantityTooltip": "Increase quantity",
+  "copyItemLinkTooltip": "Copy item link",
+  "printLabelTooltip": "Print label",
+  "labelMakerDialogTitle": "Print label",
+  "labelMakerDialogDescription": "Preview the label, then download or print.",
+  "labelMakerDownloadAction": "Download PNG",
+  "labelMakerPrintAction": "Print",
+  "labelMakerServerPrintAction": "Send to printer",
+  "labelMakerDownloadSuccess": "Label saved.",
+  "labelMakerDownloadError": "Could not save label.",
+  "labelMakerServerPrintSuccess": "Sent to printer.",
+  "labelMakerServerPrintError": "Could not send to printer.",
+  "labelMakerLoading": "Loading label\u2026",
+  "labelMakerLoadError": "Could not load label.",
+  "itemCreatedAt": "Created {dateTime}",
+  "@itemCreatedAt": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
+  "itemUpdatedAt": "Updated {dateTime}",
+  "@itemUpdatedAt": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
   "quantityPatchError": "Could not update quantity. Changes reverted.",
   "qrPrintError": "Could not open print dialog. Try again.",
   "foodModule": "Food",

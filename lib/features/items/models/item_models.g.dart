@@ -875,39 +875,3 @@ Map<String, dynamic> _$$OcrReceiptResultImplToJson(
   'vendor': instance.vendor,
   'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
 };
-
-_$ItemMoveEventImpl _$$ItemMoveEventImplFromJson(Map<String, dynamic> json) =>
-    _$ItemMoveEventImpl(
-      id: json['id'] as String,
-      fromLocation: json['fromLocation'] == null
-          ? null
-          : ItemLocationSummary.fromJson(
-              json['fromLocation'] as Map<String, dynamic>,
-            ),
-      toLocation: ItemLocationSummary.fromJson(
-        json['toLocation'] as Map<String, dynamic>,
-      ),
-      movedAt: DateTime.parse(json['movedAt'] as String),
-    );
-
-Map<String, dynamic> _$$ItemMoveEventImplToJson(_$ItemMoveEventImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'fromLocation': instance.fromLocation,
-      'toLocation': instance.toLocation,
-      'movedAt': instance.movedAt.toIso8601String(),
-    };
-
-_$ItemMovesPageImpl _$$ItemMovesPageImplFromJson(Map<String, dynamic> json) =>
-    _$ItemMovesPageImpl(
-      items: (json['items'] as List<dynamic>)
-          .map((e) => ItemMoveEvent.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      nextCursor: json['nextCursor'] as String?,
-    );
-
-Map<String, dynamic> _$$ItemMovesPageImplToJson(_$ItemMovesPageImpl instance) =>
-    <String, dynamic>{
-      'items': instance.items,
-      'nextCursor': instance.nextCursor,
-    };

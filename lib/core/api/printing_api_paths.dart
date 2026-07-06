@@ -64,6 +64,12 @@ abstract final class PrintingApiPaths {
   /// Spool label PNG image.
   static String spoolLabel(String id) => '/api/v1/labelmaker/spool/$id';
 
+  /// Item label PNG image (Vue parity). Returns PNG bytes.
+  static String itemLabel(String id) => '/api/v1/labelmaker/item/$id';
+
+  /// Asset label PNG image (Vue parity). Returns PNG bytes.
+  static String assetLabel(String id) => '/api/v1/labelmaker/asset/$id';
+
   // --- Manufacturers ---
 
   /// List / create manufacturers.

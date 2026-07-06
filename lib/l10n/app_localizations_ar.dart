@@ -1248,6 +1248,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteItemAction => 'حذف العنصر';
 
   @override
+  String get deleteItemSuccess => 'تم حذف العنصر';
+
+  @override
+  String get deleteItemError => 'تعذر حذف العنصر';
+
+  @override
   String get itemPhotosSection => 'صور العنصر';
 
   @override
@@ -3966,29 +3972,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shortcutsEscape => 'إغلاق النافذة المنبثقة أو الحوار';
 
   @override
-  String get tabMoveHistory => 'Moves';
-
-  @override
-  String get moveHistoryEmpty => 'No moves yet';
-
-  @override
-  String get moveHistoryEmptyBody =>
-      'Location changes will appear here when this item is moved.';
-
-  @override
-  String get moveHistoryLoadError =>
-      'Could not load move history. Pull to refresh.';
-
-  @override
-  String get moveHistoryReloadAction => 'Retry';
-
-  @override
-  String get moveHistoryLoadMore => 'Load more moves';
-
-  @override
-  String get moveHistoryUnknownLocation => 'Unknown location';
-
-  @override
   String get noSubItems => 'No sub-items';
 
   @override
@@ -4005,6 +3988,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get increaseQuantityTooltip => 'Increase quantity';
+
+  @override
+  String get copyItemLinkTooltip => 'Copy item link';
+
+  @override
+  String get printLabelTooltip => 'Print label';
+
+  @override
+  String get labelMakerDialogTitle => 'Print label';
+
+  @override
+  String get labelMakerDialogDescription =>
+      'Preview the label, then download or print.';
+
+  @override
+  String get labelMakerDownloadAction => 'Download PNG';
+
+  @override
+  String get labelMakerPrintAction => 'Print';
+
+  @override
+  String get labelMakerServerPrintAction => 'Send to printer';
+
+  @override
+  String get labelMakerDownloadSuccess => 'Label saved.';
+
+  @override
+  String get labelMakerDownloadError => 'Could not save label.';
+
+  @override
+  String get labelMakerServerPrintSuccess => 'Sent to printer.';
+
+  @override
+  String get labelMakerServerPrintError => 'Could not send to printer.';
+
+  @override
+  String get labelMakerLoading => 'Loading label…';
+
+  @override
+  String get labelMakerLoadError => 'Could not load label.';
+
+  @override
+  String itemCreatedAt(String dateTime) {
+    return 'Created $dateTime';
+  }
+
+  @override
+  String itemUpdatedAt(String dateTime) {
+    return 'Updated $dateTime';
+  }
 
   @override
   String get quantityPatchError =>

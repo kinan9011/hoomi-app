@@ -28,7 +28,8 @@ class ActivityFilterChipRow extends StatelessWidget {
       return FilterChip(
         label: Text(label),
         selected: isSelected,
-        onSelected: (_) => onFilterChanged(filterValue),
+        onSelected: (selected) =>
+            onFilterChanged(selected ? filterValue : null),
         backgroundColor: isSelected ? colorScheme.primaryContainer : null,
         labelStyle: isSelected
             ? TextStyle(color: colorScheme.primary)
@@ -47,16 +48,16 @@ class ActivityFilterChipRow extends StatelessWidget {
         children: [
           chip(label: l10n.activityFilterAll, filterValue: null),
           const SizedBox(width: HoomiSpacing.sm),
-          chip(label: l10n.activityFilterMoves, filterValue: 'EventTypeMove'),
+          chip(label: l10n.activityFilterMoves, filterValue: 'move'),
           const SizedBox(width: HoomiSpacing.sm),
           chip(
             label: l10n.activityFilterFieldChanges,
-            filterValue: 'EventTypeFieldChange',
+            filterValue: 'field_change',
           ),
           const SizedBox(width: HoomiSpacing.sm),
           chip(
             label: l10n.activityFilterConditionChanges,
-            filterValue: 'EventTypeConditionChange',
+            filterValue: 'condition_change',
           ),
         ],
       ),

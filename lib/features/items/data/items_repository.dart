@@ -324,27 +324,6 @@ class ItemsRepository {
     return ActivityLogPage.fromJson(response.data ?? const {});
   }
 
-  // Phase 42: Move History
-
-  Future<ItemMovesPage> fetchMoveHistory(
-    String itemId, {
-    String? cursor,
-    int limit = 25,
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        '/api/v1/items/$itemId/moves',
-        queryParameters: <String, dynamic>{
-          'limit': limit,
-          'cursor': cursor,
-        }..removeWhere((_, v) => v == null),
-        cancelToken: cancelToken,
-      ),
-    );
-    return ItemMovesPage.fromJson(response.data ?? const {});
-  }
-
   // Phase 11: Condition History
 
   Future<List<ConditionEntry>> fetchConditionEntries(String itemId, {CancelToken? cancelToken}) async {

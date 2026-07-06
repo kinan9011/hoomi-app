@@ -5,18 +5,21 @@ import 'package:go_router/go_router.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../auth/auth_controller.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/item_detail_controller.dart';
 import 'widgets/duplicate_item_dialog.dart';
+import 'widgets/item_delete_dialog.dart';
+import 'widgets/item_header_card.dart';
+import 'widgets/label_maker_dialog.dart';
 import 'widgets/tabs/activity_tab_view.dart';
 import 'widgets/tabs/condition_history_tab_view.dart';
 import 'widgets/tabs/details_tab_view.dart';
 import 'widgets/tabs/lending_tab_view.dart';
 import 'widgets/tabs/maintenance_tab_view.dart';
-import 'widgets/tabs/move_history_tab_view.dart';
 
 final showAllFieldsProvider = StateProvider.autoDispose<bool>((ref) => true);
 
@@ -74,10 +77,13 @@ class ItemDetailScreen extends ConsumerWidget {
 
     final user = ref.watch(authControllerProvider).user;
     final canWrite = user?.can('items:write') ?? false;
+    final canEdit = canWrite || (user?.can('items:edit') ?? false);
+    final canDelete = user?.can('items:delete') ?? false;
+    final showMenu = canEdit || canDelete || canWrite;
     final isActionInFlight = state.actionStatus == ItemActionStatus.submitting;
 
     return DefaultTabController(
-      length: 6,
+      length: 5,
       child: Builder(
         builder: (context) {
           // Access the TabController provided by DefaultTabController
@@ -94,25 +100,36 @@ class ItemDetailScreen extends ConsumerWidget {
                   : null,
               actions: [
                 IconButton(
-                  icon: Icon(
-                    showAll ? Icons.visibility : Icons.visibility_off,
-                    color: showAll ? null : Theme.of(context).colorScheme.primary,
-                  ),
-                  tooltip: showAll ? l10n.hideEmptyFieldsTooltip : l10n.showAllFieldsTooltip,
+                  icon: const Icon(Icons.label_outline),
+                  tooltip: l10n.printLabelTooltip,
                   onPressed: () {
-                    ref.read(showAllFieldsProvider.notifier).state = !showAll;
+                    final useAsset = detail.assetId.isNotEmpty;
+                    final path = useAsset
+                        ? '/api/v1/labelmaker/asset/${detail.assetId}'
+                        : '/api/v1/labelmaker/item/${detail.id}';
+                    LabelMakerDialog.show(
+                      context,
+                      labelPath: path,
+                      title: detail.name,
+                    );
                   },
                 ),
-                if (canWrite)
+                if (showMenu)
                   PopupMenuButton<String>(
                     enabled: !isActionInFlight,
                     onSelected: (value) async {
                       switch (value) {
+                        case 'edit':
+                          if (context.mounted) {
+                            context.push(AppRoutes.itemEdit(itemId));
+                          }
                         case 'duplicate':
-                          await showDialog<void>(
-                            context: context,
-                            builder: (_) => DuplicateItemDialog(itemId: itemId),
-                          );
+                          if (context.mounted) {
+                            await showDialog<void>(
+                              context: context,
+                              builder: (_) => DuplicateItemDialog(itemId: itemId),
+                            );
+                          }
                         case 'subitem':
                           if (context.mounted) {
                             context.push(
@@ -123,11 +140,10 @@ class ItemDetailScreen extends ConsumerWidget {
                             );
                           }
                         case 'template':
-                          final scaffoldMessenger = ScaffoldMessenger.of(context);
+                          if (!context.mounted) return;
+                          final messenger = ScaffoldMessenger.of(context);
                           final success = await controller.saveAsTemplate();
-
-                          // Use captured scaffoldMessenger to prevent context.mounted issues across async gaps
-                          scaffoldMessenger.showSnackBar(
+                          messenger.showSnackBar(
                             SnackBar(
                               content: Text(
                                 success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
@@ -135,26 +151,100 @@ class ItemDetailScreen extends ConsumerWidget {
                               action: success
                                   ? null
                                   : SnackBarAction(
-                                label: l10n.saveAsTemplateRetry,
-                                onPressed: () => controller.saveAsTemplate(),
-                              ),
+                                      label: l10n.saveAsTemplateRetry,
+                                      onPressed: () => controller.saveAsTemplate(),
+                                    ),
                             ),
+                          );
+                        case 'delete':
+                          if (!context.mounted) return;
+                          final messenger = ScaffoldMessenger.of(context);
+                          final router = GoRouter.of(context);
+                          await ItemDeleteDialog.show(
+                            context,
+                            itemName: detail.name,
+                            onConfirm: () async {
+                              await controller.deleteItem();
+                              if (!context.mounted) return;
+                              final ok = ref.read(itemDetailControllerProvider(itemId)).deleteStatus ==
+                                  ItemDeleteStatus.success;
+                              messenger.showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    ok ? l10n.deleteItemSuccess : l10n.deleteItemError,
+                                  ),
+                                ),
+                              );
+                              if (ok) {
+                                final locId = detail.location?.id;
+                                router.push(locId != null ? '/location/$locId' : '/home');
+                              }
+                            },
                           );
                       }
                     },
                     itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 'duplicate',
-                        child: Text(l10n.duplicateItemMenuLabel),
-                      ),
-                      PopupMenuItem(
-                        value: 'subitem',
-                        child: Text(l10n.createSubItemMenuLabel),
-                      ),
-                      PopupMenuItem(
-                        value: 'template',
-                        child: Text(l10n.saveAsTemplateMenuLabel),
-                      ),
+                      if (canEdit)
+                        PopupMenuItem(
+                          value: 'edit',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.edit_outlined, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.itemEditTooltip),
+                            ],
+                          ),
+                        ),
+                      if (canWrite) ...[
+                        PopupMenuItem(
+                          value: 'duplicate',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.copy_all_outlined, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.duplicateItemMenuLabel),
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'subitem',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.add_box_outlined, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.createSubItemMenuLabel),
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'template',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.save_outlined, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.saveAsTemplateMenuLabel),
+                            ],
+                          ),
+                        ),
+                      ],
+                      if (canDelete)
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.delete_outline,
+                                size: 18,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                l10n.itemDeleteTooltip,
+                                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                              ),
+                            ],
+                          ),
+                        ),
                     ],
                   ),
               ],
@@ -177,7 +267,6 @@ class ItemDetailScreen extends ConsumerWidget {
                   LendingTabView(itemId: itemId),
                   ActivityTabView(itemId: itemId),
                   ConditionHistoryTabView(itemId: itemId),
-                  MoveHistoryTabView(itemId: itemId),
                 ];
 
                 if (isWideScreen) {
@@ -228,11 +317,6 @@ class ItemDetailScreen extends ConsumerWidget {
                                 selectedIcon: const Icon(Icons.fact_check),
                                 label: Text(l10n.tabConditionHistory),
                               ),
-                              NavigationRailDestination(
-                                icon: const Icon(Icons.local_shipping_outlined),
-                                selectedIcon: const Icon(Icons.local_shipping),
-                                label: Text(l10n.tabMoveHistory),
-                              ),
                             ],
                           );
                         },
@@ -241,27 +325,44 @@ class ItemDetailScreen extends ConsumerWidget {
                       Expanded(
                         child: ColoredBox(
                           color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.3),
-                          child: Padding(
+                          child: SingleChildScrollView(
                             padding: const EdgeInsets.all(24.0),
                             child: Align(
                               alignment: Alignment.topCenter,
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 1000),
-                                child: Card(
-                                  margin: EdgeInsets.zero,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                    side: BorderSide(
-                                      color: Theme.of(context).colorScheme.outlineVariant,
-                                      width: 1,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    ItemHeaderCard(
+                                      item: detail,
+                                      path: state.path,
+                                      showAll: showAll,
+                                      onShowAllChanged: (v) {
+                                        ref.read(showAllFieldsProvider.notifier).state = v;
+                                      },
                                     ),
-                                  ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: TabBarView(
-                                    controller: tabController,
-                                    children: tabViews,
-                                  ),
+                                    const SizedBox(height: HoomiSpacing.lg),
+                                    Card(
+                                      margin: EdgeInsets.zero,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                        side: BorderSide(
+                                          color: Theme.of(context).colorScheme.outlineVariant,
+                                          width: 1,
+                                        ),
+                                      ),
+                                      clipBehavior: Clip.antiAlias,
+                                      child: SizedBox(
+                                        height: 600,
+                                        child: TabBarView(
+                                          controller: tabController,
+                                          children: tabViews,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -275,6 +376,22 @@ class ItemDetailScreen extends ConsumerWidget {
                 // Mobile Layout: Standard Column with TabBar and TabBarView
                 return Column(
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        HoomiSpacing.md,
+                        HoomiSpacing.md,
+                        HoomiSpacing.md,
+                        0,
+                      ),
+                      child: ItemHeaderCard(
+                        item: detail,
+                        path: state.path,
+                        showAll: showAll,
+                        onShowAllChanged: (v) {
+                          ref.read(showAllFieldsProvider.notifier).state = v;
+                        },
+                      ),
+                    ),
                     TabBar(
                       controller: tabController,
                       labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -292,7 +409,6 @@ class ItemDetailScreen extends ConsumerWidget {
                         Tab(text: l10n.tabLending),
                         Tab(text: l10n.tabActivity),
                         Tab(text: l10n.tabConditionHistory),
-                        Tab(text: l10n.tabMoveHistory),
                       ],
                     ),
                     Expanded(

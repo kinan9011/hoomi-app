@@ -4,9 +4,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import 'features/auth/auth_controller.dart';
 import 'features/payments/data/payment_repository.dart';
 import 'features/payments/data/subscription_status_notifier.dart';
 import 'features/payments/models/subscription_models.dart';
@@ -25,11 +23,7 @@ class HoomiApp extends ConsumerStatefulWidget {
   ConsumerState<HoomiApp> createState() => _HoomiAppState();
 }
 
-class _HoomiAppState extends ConsumerState<HoomiApp>
-    with WidgetsBindingObserver {
-  static const _kSessionTimeoutKey = 'last_active_timestamp';
-  static const _kTimeoutMs = 15 * 60 * 1000;
-
+class _HoomiAppState extends ConsumerState<HoomiApp> {
   final _appLinks = AppLinks();
   StreamSubscription<Uri>? _deepLinkSub;
   late final PaymentRepository _paymentRepository;
@@ -37,45 +31,11 @@ class _HoomiAppState extends ConsumerState<HoomiApp>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     _paymentRepository = ref.read(paymentRepositoryProvider);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializePayments();
       _initializeDeepLinks();
     });
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive) {
-      _writeTimestamp();
-    } else if (state == AppLifecycleState.resumed) {
-      _checkSessionTimeout();
-    }
-  }
-
-  Future<void> _writeTimestamp() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(
-      _kSessionTimeoutKey,
-      DateTime.now().millisecondsSinceEpoch,
-    );
-  }
-
-  Future<void> _checkSessionTimeout() async {
-    final authStatus = ref.read(authControllerProvider).status;
-    if (authStatus != AuthStatus.authenticated) return;
-
-    final prefs = await SharedPreferences.getInstance();
-    final stored = prefs.getInt(_kSessionTimeoutKey);
-    if (stored == null) return;
-
-    final elapsed = DateTime.now().millisecondsSinceEpoch - stored;
-    if (elapsed > _kTimeoutMs) {
-      await ref.read(authControllerProvider.notifier).logout();
-    }
   }
 
   Future<void> _initializePayments() async {
@@ -169,7 +129,6 @@ class _HoomiAppState extends ConsumerState<HoomiApp>
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _deepLinkSub?.cancel();
     _paymentRepository.dispose();
     super.dispose();

@@ -2366,6 +2366,18 @@ abstract class AppLocalizations {
   /// **'Delete Item'**
   String get deleteItemAction;
 
+  /// No description provided for @deleteItemSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get deleteItemSuccess;
+
+  /// No description provided for @deleteItemError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete item'**
+  String get deleteItemError;
+
   /// No description provided for @itemPhotosSection.
   ///
   /// In en, this message translates to:
@@ -7454,48 +7466,6 @@ abstract class AppLocalizations {
   /// **'Close overlay or dialog'**
   String get shortcutsEscape;
 
-  /// No description provided for @tabMoveHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Moves'**
-  String get tabMoveHistory;
-
-  /// No description provided for @moveHistoryEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No moves yet'**
-  String get moveHistoryEmpty;
-
-  /// No description provided for @moveHistoryEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Location changes will appear here when this item is moved.'**
-  String get moveHistoryEmptyBody;
-
-  /// No description provided for @moveHistoryLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load move history. Pull to refresh.'**
-  String get moveHistoryLoadError;
-
-  /// No description provided for @moveHistoryReloadAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get moveHistoryReloadAction;
-
-  /// No description provided for @moveHistoryLoadMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Load more moves'**
-  String get moveHistoryLoadMore;
-
-  /// No description provided for @moveHistoryUnknownLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown location'**
-  String get moveHistoryUnknownLocation;
-
   /// No description provided for @noSubItems.
   ///
   /// In en, this message translates to:
@@ -7531,6 +7501,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase quantity'**
   String get increaseQuantityTooltip;
+
+  /// No description provided for @copyItemLinkTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy item link'**
+  String get copyItemLinkTooltip;
+
+  /// No description provided for @printLabelTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Print label'**
+  String get printLabelTooltip;
+
+  /// No description provided for @labelMakerDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Print label'**
+  String get labelMakerDialogTitle;
+
+  /// No description provided for @labelMakerDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the label, then download or print.'**
+  String get labelMakerDialogDescription;
+
+  /// No description provided for @labelMakerDownloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PNG'**
+  String get labelMakerDownloadAction;
+
+  /// No description provided for @labelMakerPrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get labelMakerPrintAction;
+
+  /// No description provided for @labelMakerServerPrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to printer'**
+  String get labelMakerServerPrintAction;
+
+  /// No description provided for @labelMakerDownloadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Label saved.'**
+  String get labelMakerDownloadSuccess;
+
+  /// No description provided for @labelMakerDownloadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save label.'**
+  String get labelMakerDownloadError;
+
+  /// No description provided for @labelMakerServerPrintSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to printer.'**
+  String get labelMakerServerPrintSuccess;
+
+  /// No description provided for @labelMakerServerPrintError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send to printer.'**
+  String get labelMakerServerPrintError;
+
+  /// No description provided for @labelMakerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading label…'**
+  String get labelMakerLoading;
+
+  /// No description provided for @labelMakerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load label.'**
+  String get labelMakerLoadError;
+
+  /// No description provided for @itemCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {dateTime}'**
+  String itemCreatedAt(String dateTime);
+
+  /// No description provided for @itemUpdatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {dateTime}'**
+  String itemUpdatedAt(String dateTime);
 
   /// No description provided for @quantityPatchError.
   ///

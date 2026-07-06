@@ -13,9 +13,13 @@ final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>
 });
 
 class AuthRepository {
-  const AuthRepository(this._dio);
+  AuthRepository(this._dio);
 
   final Dio _dio;
+
+  // ponytail: memoized per-repo OIDC-disabled flag; backend reports oidc.enabled=false
+  // in /status when OIDC is not configured, so the /auth/providers call returns 404.
+  bool _oidcDisabled = false;
 
   Future<bool> checkServerStatus({CancelToken? cancelToken}) async {
     final response = await _guard(
@@ -90,6 +94,19 @@ class AuthRepository {
   }
 
   Future<List<OidcProvider>> fetchOidcProviders() async {
+    if (_oidcDisabled) return const [];
+
+    try {
+      final status = await _dio.get<Map<String, dynamic>>('/api/v1/status');
+      final oidc = (status.data?['oidc'] as Map?)?.cast<String, dynamic>();
+      if (oidc != null && oidc['enabled'] == false) {
+        _oidcDisabled = true;
+        return const [];
+      }
+    } catch (_) {
+      // Status probe failed (offline / unexpected schema) — fall through to providers call.
+    }
+
     try {
       final r = await _guard(
         () => _dio.get<dynamic>('/api/v1/auth/providers'),

@@ -854,27 +854,3 @@ class OcrReceiptResult with _$OcrReceiptResult {
   factory OcrReceiptResult.fromJson(Map<String, dynamic> json) =>
       _$OcrReceiptResultFromJson(json);
 }
-
-@freezed
-class ItemMoveEvent with _$ItemMoveEvent {
-  const factory ItemMoveEvent({
-    required String id,
-    ItemLocationSummary? fromLocation,
-    required ItemLocationSummary toLocation,
-    required DateTime movedAt,
-  }) = _ItemMoveEvent;
-
-  factory ItemMoveEvent.fromJson(Map<String, dynamic> json) =>
-      _$ItemMoveEventFromJson(json);
-}
-
-@freezed
-class ItemMovesPage with _$ItemMovesPage {
-  const factory ItemMovesPage({
-    required List<ItemMoveEvent> items,
-    String? nextCursor,
-  }) = _ItemMovesPage;
-
-  factory ItemMovesPage.fromJson(Map<String, dynamic> json) =>
-      _$ItemMovesPageFromJson(json);
-}
