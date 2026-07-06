@@ -5,28 +5,66 @@ import 'package:go_router/go_router.dart';
 import '../../../l10n/app_localizations.dart';
 
 import '../../../core/routing/app_router.dart';
+import '../../../core/routing/page_header_provider.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../items/ui/widgets/item_card.dart';
 import '../data/location_detail_controller.dart';
+import '../models/location_models.dart';
 import 'widgets/location_delete_dialog.dart';
 import 'widgets/location_form_sheet.dart';
 
-class LocationDetailScreen extends ConsumerWidget {
+class LocationDetailScreen extends ConsumerStatefulWidget {
   const LocationDetailScreen({super.key, required this.locationId});
 
   final String locationId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(locationDetailControllerProvider(locationId));
+  ConsumerState<LocationDetailScreen> createState() =>
+      _LocationDetailScreenState();
+}
+
+class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
+  @override
+  void dispose() {
+    ref.read(pageHeaderProvider.notifier).clear();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(locationDetailControllerProvider(widget.locationId));
     final controller =
-        ref.read(locationDetailControllerProvider(locationId).notifier);
+        ref.read(locationDetailControllerProvider(widget.locationId).notifier);
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final textTheme = theme.textTheme;
+
+    // Keep the page header in sync with the loaded location. Post-frame so
+    // we never mutate state during build (avoids rebuild loops with the
+    // shell, which also watches pageHeaderProvider).
+    final loadedLocation = state.location;
+    if (loadedLocation != null) {
+      final header = PageHeader(
+        title: loadedLocation.name,
+        leading: const BackButton(),
+        actions: [
+          _LocationActionsMenu(
+            locationId: widget.locationId,
+            location: loadedLocation,
+          ),
+        ],
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Only re-set when changed — guards against redundant rebuilds.
+        final current = ref.read(pageHeaderProvider);
+        if (current?.title != header.title) {
+          ref.read(pageHeaderProvider.notifier).set(header);
+        }
+      });
+    }
 
     if (state.status == LocationDetailStatus.loading &&
         state.location == null) {
@@ -86,59 +124,6 @@ class LocationDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      appBar: AppBar(
-        title: Text(location.name, style: textTheme.titleLarge),
-        backgroundColor: colors.bgRaised,
-        elevation: 0,
-        actions: [
-          PopupMenuButton<String>(
-            onSelected: (value) async {
-              switch (value) {
-                case 'edit':
-                  await showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (_) => LocationFormSheet(
-                      editingLocationId: locationId,
-                      initialName: location.name,
-                      initialParentId: location.parent?.id,
-                    ),
-                  );
-                  if (context.mounted) controller.reload();
-                case 'delete':
-                  LocationDeleteDialog.show(
-                    context,
-                    locationName: location.name,
-                    childCount: location.children.length,
-                    itemCount: location.itemCount,
-                    onConfirm: () => controller.deleteLocation(context),
-                  );
-              }
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: 'edit',
-                child: Row(children: [
-                  Icon(Icons.edit_outlined, size: 18, color: colors.ink),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  const Text('Edit location'),
-                ]),
-              ),
-              PopupMenuItem(
-                value: 'delete',
-                child: Row(children: [
-                  Icon(Icons.delete_outline, size: 18, color: colors.danger),
-                  const SizedBox(width: HoomiSpacing.sm),
-                  Text(
-                    'Delete location',
-                    style: TextStyle(color: colors.danger),
-                  ),
-                ]),
-              ),
-            ],
-          ),
-        ],
-      ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
@@ -152,7 +137,7 @@ class LocationDetailScreen extends ConsumerWidget {
         onPressed: () => context.push(
           Uri(
             path: AppRoutes.itemsNew,
-            queryParameters: {'locationId': locationId},
+            queryParameters: {'locationId': widget.locationId},
           ).toString(),
         ),
       ),
@@ -208,7 +193,8 @@ class LocationDetailScreen extends ConsumerWidget {
                             size: 16, color: colors.accent),
                         const SizedBox(width: 4),
                         InkWell(
-                          onTap: () => _openFloorPlan(context, state.location?.name),
+                          onTap: () => _openFloorPlan(
+                              context, state.location?.name),
                           child: Text(
                             'View floor plan',
                             style: textTheme.bodyMedium?.copyWith(
@@ -244,10 +230,12 @@ class LocationDetailScreen extends ConsumerWidget {
                       vertical: HoomiSpacing.sm,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+                      borderRadius:
+                          BorderRadius.circular(HoomiSpacing.radiusMd),
                     ),
                   ),
-                  onPressed: () => context.push(AppRoutes.floorPlan(locationId)),
+                  onPressed: () =>
+                      context.push(AppRoutes.floorPlan(widget.locationId)),
                 ),
               ),
             ),
@@ -271,8 +259,8 @@ class LocationDetailScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   'No sub-locations',
-                  style:
-                      textTheme.bodyMedium?.copyWith(color: colors.inkMuted),
+                  style: textTheme.bodyMedium
+                      ?.copyWith(color: colors.inkMuted),
                 ),
               ),
             )
@@ -346,7 +334,8 @@ class LocationDetailScreen extends ConsumerWidget {
                   ),
                   Text(
                     '${state.total} items',
-                    style: textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                    style:
+                        textTheme.bodySmall?.copyWith(color: colors.inkMuted),
                   ),
                 ],
               ),
@@ -354,7 +343,8 @@ class LocationDetailScreen extends ConsumerWidget {
           ),
 
           // Items list — loading (no items yet and status == loading)
-          if (state.status == LocationDetailStatus.loading && state.items.isEmpty)
+          if (state.status == LocationDetailStatus.loading &&
+              state.items.isEmpty)
             const SliverFillRemaining(
               child: Center(child: CircularProgressIndicator()),
             )
@@ -364,7 +354,8 @@ class LocationDetailScreen extends ConsumerWidget {
               child: EmptyStateView(
                 icon: Icons.inventory_2_outlined,
                 title: 'No items at this location',
-                subtitle: 'Create an item here or move one to this location.',
+                subtitle:
+                    'Create an item here or move one to this location.',
               ),
             )
           // Items list — loaded with items
@@ -387,7 +378,8 @@ class LocationDetailScreen extends ConsumerWidget {
           if (state.hasMore)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
+                padding:
+                    const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
                 child: state.isLoadingMore
                     ? LinearProgressIndicator(color: colors.accent)
                     : Center(
@@ -407,6 +399,70 @@ class LocationDetailScreen extends ConsumerWidget {
   }
 
   void _openFloorPlan(BuildContext context, String? locationName) {
-    context.push(AppRoutes.floorPlan(locationId), extra: locationName);
+    context.push(AppRoutes.floorPlan(widget.locationId), extra: locationName);
+  }
+}
+
+class _LocationActionsMenu extends ConsumerWidget {
+  const _LocationActionsMenu({
+    required this.locationId,
+    required this.location,
+  });
+
+  final String locationId;
+  final LocationSummary location;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final controller =
+        ref.read(locationDetailControllerProvider(locationId).notifier);
+
+    return PopupMenuButton<String>(
+      onSelected: (value) async {
+        switch (value) {
+          case 'edit':
+            await showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) => LocationFormSheet(
+                editingLocationId: locationId,
+                initialName: location.name,
+                initialParentId: location.parent?.id,
+              ),
+            );
+            if (context.mounted) controller.reload();
+          case 'delete':
+            LocationDeleteDialog.show(
+              context,
+              locationName: location.name,
+              childCount: location.children.length,
+              itemCount: location.itemCount,
+              onConfirm: () => controller.deleteLocation(context),
+            );
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: 'edit',
+          child: Row(children: [
+            Icon(Icons.edit_outlined, size: 18, color: colors.ink),
+            const SizedBox(width: HoomiSpacing.sm),
+            const Text('Edit location'),
+          ]),
+        ),
+        PopupMenuItem(
+          value: 'delete',
+          child: Row(children: [
+            Icon(Icons.delete_outline, size: 18, color: colors.danger),
+            const SizedBox(width: HoomiSpacing.sm),
+            Text(
+              'Delete location',
+              style: TextStyle(color: colors.danger),
+            ),
+          ]),
+        ),
+      ],
+    );
   }
 }
