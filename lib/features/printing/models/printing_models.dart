@@ -642,6 +642,17 @@ class WeightHistoryList with _$WeightHistoryList {
 // Source: docs/api/backup-and-bulk.md (per divergence mapping — see 88-CONTEXT.md)
 
 @freezed
+class SpoolCreateList with _$SpoolCreateList {
+  @JsonSerializable(explicitToJson: true)
+  const factory SpoolCreateList({
+    required List<SpoolCreate> spools,
+  }) = _SpoolCreateList;
+
+  factory SpoolCreateList.fromJson(Map<String, dynamic> json) =>
+      _$SpoolCreateListFromJson(json);
+}
+
+@freezed
 class BulkSpoolAction with _$BulkSpoolAction {
   const factory BulkSpoolAction({
     /// One of `delete`, `archive`, `unarchive`.

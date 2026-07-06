@@ -9081,6 +9081,169 @@ abstract class _WeightHistoryList implements WeightHistoryList {
       throw _privateConstructorUsedError;
 }
 
+SpoolCreateList _$SpoolCreateListFromJson(Map<String, dynamic> json) {
+  return _SpoolCreateList.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolCreateList {
+  List<SpoolCreate> get spools => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolCreateList to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolCreateList
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolCreateListCopyWith<SpoolCreateList> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolCreateListCopyWith<$Res> {
+  factory $SpoolCreateListCopyWith(
+    SpoolCreateList value,
+    $Res Function(SpoolCreateList) then,
+  ) = _$SpoolCreateListCopyWithImpl<$Res, SpoolCreateList>;
+  @useResult
+  $Res call({List<SpoolCreate> spools});
+}
+
+/// @nodoc
+class _$SpoolCreateListCopyWithImpl<$Res, $Val extends SpoolCreateList>
+    implements $SpoolCreateListCopyWith<$Res> {
+  _$SpoolCreateListCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolCreateList
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? spools = null}) {
+    return _then(
+      _value.copyWith(
+            spools: null == spools
+                ? _value.spools
+                : spools // ignore: cast_nullable_to_non_nullable
+                      as List<SpoolCreate>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolCreateListImplCopyWith<$Res>
+    implements $SpoolCreateListCopyWith<$Res> {
+  factory _$$SpoolCreateListImplCopyWith(
+    _$SpoolCreateListImpl value,
+    $Res Function(_$SpoolCreateListImpl) then,
+  ) = __$$SpoolCreateListImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<SpoolCreate> spools});
+}
+
+/// @nodoc
+class __$$SpoolCreateListImplCopyWithImpl<$Res>
+    extends _$SpoolCreateListCopyWithImpl<$Res, _$SpoolCreateListImpl>
+    implements _$$SpoolCreateListImplCopyWith<$Res> {
+  __$$SpoolCreateListImplCopyWithImpl(
+    _$SpoolCreateListImpl _value,
+    $Res Function(_$SpoolCreateListImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolCreateList
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? spools = null}) {
+    return _then(
+      _$SpoolCreateListImpl(
+        spools: null == spools
+            ? _value._spools
+            : spools // ignore: cast_nullable_to_non_nullable
+                  as List<SpoolCreate>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$SpoolCreateListImpl implements _SpoolCreateList {
+  const _$SpoolCreateListImpl({required final List<SpoolCreate> spools})
+    : _spools = spools;
+
+  factory _$SpoolCreateListImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolCreateListImplFromJson(json);
+
+  final List<SpoolCreate> _spools;
+  @override
+  List<SpoolCreate> get spools {
+    if (_spools is EqualUnmodifiableListView) return _spools;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_spools);
+  }
+
+  @override
+  String toString() {
+    return 'SpoolCreateList(spools: $spools)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolCreateListImpl &&
+            const DeepCollectionEquality().equals(other._spools, _spools));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_spools));
+
+  /// Create a copy of SpoolCreateList
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolCreateListImplCopyWith<_$SpoolCreateListImpl> get copyWith =>
+      __$$SpoolCreateListImplCopyWithImpl<_$SpoolCreateListImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolCreateListImplToJson(this);
+  }
+}
+
+abstract class _SpoolCreateList implements SpoolCreateList {
+  const factory _SpoolCreateList({required final List<SpoolCreate> spools}) =
+      _$SpoolCreateListImpl;
+
+  factory _SpoolCreateList.fromJson(Map<String, dynamic> json) =
+      _$SpoolCreateListImpl.fromJson;
+
+  @override
+  List<SpoolCreate> get spools;
+
+  /// Create a copy of SpoolCreateList
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolCreateListImplCopyWith<_$SpoolCreateListImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 BulkSpoolAction _$BulkSpoolActionFromJson(Map<String, dynamic> json) {
   return _BulkSpoolAction.fromJson(json);
 }

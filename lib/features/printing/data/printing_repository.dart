@@ -568,6 +568,69 @@ class PrintingRepository {
     return DashboardConfigOut.fromJson(response.data ?? const {});
   }
 
+  // ─── Spool Weight History + Bulk + Batch (Phase 91) ───────────────────────
+  // docs/api/weight-history.md + docs/api/backup-and-bulk.md
+  // (spools/bulk, spools/batch). Divergence #1: bulk `delete` returning
+  // `affected=0` for foreign IDs is by design — caller reconciles by
+  // re-listing; see also `bulkDeleteSpools` below.
+
+  /// GET /spools/{id}/weight-history?page=&limit= — newest first.
+  /// Limit is server-clamped to 1..200. We default to
+  /// [kPrintingDefaultPageSize] (50) to match the rest of the module;
+  /// the weight-history screen requests 20 to keep render work small.
+  Future<WeightHistoryList> fetchSpoolWeightHistory(
+    String spoolId, {
+    int page = 1,
+    int limit = kPrintingDefaultPageSize,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.spoolWeightHistory(spoolId),
+        queryParameters: <String, dynamic>{'page': page, 'limit': limit},
+        cancelToken: cancelToken,
+      ),
+    );
+    return WeightHistoryList.fromJson(response.data ?? const {});
+  }
+
+  /// POST /spools/bulk with `{action: 'delete', ids}` — returns
+  /// `{affected: N}`. Foreign IDs silently count as 0 (divergence #1).
+  Future<BulkOperationResult> bulkDeleteSpools(
+    List<String> ids, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.spoolsBulk,
+        data: BulkOperationRequest(spoolIds: ids, action: 'delete').toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BulkOperationResult.fromJson(response.data ?? const {});
+  }
+
+  /// POST /spools/batch with `{spools: [...]}`. Caller enforces a
+  /// 500-row client cap (server hard-limit is the same — divergence
+  /// not yet documented, defensive on the client).
+  Future<List<SpoolOut>> batchCreateSpools(
+    List<SpoolCreate> spools, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<List<dynamic>>(
+        PrintingApiPaths.spoolsBatch,
+        data: SpoolCreateList(spools: spools).toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(SpoolOut.fromJson)
+        .toList(growable: false);
+  }
+
   // ─── Guard ──────────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(

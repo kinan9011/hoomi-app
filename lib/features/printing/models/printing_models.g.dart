@@ -731,6 +731,20 @@ Map<String, dynamic> _$$WeightHistoryListImplToJson(
   'entries': instance.entries.map((e) => e.toJson()).toList(),
 };
 
+_$SpoolCreateListImpl _$$SpoolCreateListImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolCreateListImpl(
+  spools: (json['spools'] as List<dynamic>)
+      .map((e) => SpoolCreate.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$$SpoolCreateListImplToJson(
+  _$SpoolCreateListImpl instance,
+) => <String, dynamic>{
+  'spools': instance.spools.map((e) => e.toJson()).toList(),
+};
+
 _$BulkSpoolActionImpl _$$BulkSpoolActionImplFromJson(
   Map<String, dynamic> json,
 ) => _$BulkSpoolActionImpl(action: json['action'] as String);
