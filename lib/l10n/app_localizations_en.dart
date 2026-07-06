@@ -6810,4 +6810,560 @@ class AppLocalizationsEn extends AppLocalizations {
   String printingEventSpoolEmptyBody(String name) {
     return '$name is empty';
   }
+
+  @override
+  String get utilities => 'Utilities';
+
+  @override
+  String get utilitiesTitle => 'Utilities';
+
+  @override
+  String get utilitiesWidgetSectionHeader => 'Utilities';
+
+  @override
+  String get utilitiesEmptyHeading => 'No meters yet';
+
+  @override
+  String get utilitiesEmptyBody =>
+      'Add a meter to start tracking your electricity, gas, water, and heating usage.';
+
+  @override
+  String get utilitiesEmptyCta => 'Add Meter';
+
+  @override
+  String get utilitiesLoadingMeters => 'Loading meters…';
+
+  @override
+  String get utilitiesErrorState =>
+      'Could not load utilities. Pull to refresh.';
+
+  @override
+  String get utilitiesRefreshError => 'Could not refresh utilities. Try again.';
+
+  @override
+  String get utilitiesAddMeterTooltip => 'Add meter';
+
+  @override
+  String get utilitiesEditMeterTooltip => 'Edit meter';
+
+  @override
+  String get utilitiesDeleteMeterTooltip => 'Delete meter';
+
+  @override
+  String get utilitiesSectionElectricity => 'Electricity';
+
+  @override
+  String get utilitiesSectionGas => 'Gas';
+
+  @override
+  String get utilitiesSectionWater => 'Water';
+
+  @override
+  String get utilitiesSectionHeating => 'Heating';
+
+  @override
+  String get utilitiesSectionOther => 'Other';
+
+  @override
+  String get utilitiesTypeElectricity => 'Electricity';
+
+  @override
+  String get utilitiesTypeGas => 'Gas';
+
+  @override
+  String get utilitiesTypeWater => 'Water';
+
+  @override
+  String get utilitiesTypeHeating => 'Heating';
+
+  @override
+  String get utilitiesTypeOther => 'Other';
+
+  @override
+  String get utilitiesAddMeterTitle => 'Add Meter';
+
+  @override
+  String get utilitiesEditMeterTitle => 'Edit Meter';
+
+  @override
+  String get utilitiesSaveMeter => 'Add Meter';
+
+  @override
+  String get utilitiesSaveChanges => 'Save Changes';
+
+  @override
+  String get utilitiesMeterNameLabel => 'Name';
+
+  @override
+  String get utilitiesMeterNameHint => 'e.g. Kitchen electricity';
+
+  @override
+  String get utilitiesMeterNameRequired => 'Enter a meter name';
+
+  @override
+  String get utilitiesMeterUnitLabel => 'Unit';
+
+  @override
+  String get utilitiesMeterUnitHint => 'e.g. kWh, m³, L';
+
+  @override
+  String get utilitiesMeterUnitRequired => 'Enter a unit';
+
+  @override
+  String get utilitiesMeterTypeRequired => 'Select a meter type';
+
+  @override
+  String get utilitiesMeterNotesLabel => 'Notes (optional)';
+
+  @override
+  String get utilitiesMeterNotesHint =>
+      'Anything worth remembering about this meter';
+
+  @override
+  String get utilitiesMeterSavedSuccess => 'Meter saved';
+
+  @override
+  String get utilitiesMeterUpdatedSuccess => 'Meter updated';
+
+  @override
+  String get utilitiesMeterSaveError => 'Could not save meter. Try again.';
+
+  @override
+  String get utilitiesDeleteMeterSuccess => 'Meter deleted';
+
+  @override
+  String get utilitiesDeleteMeterError => 'Could not delete meter. Try again.';
+
+  @override
+  String get utilitiesDeleteMeterBody =>
+      'This meter and all its readings, devices, and contracts will be permanently removed. This cannot be undone.';
+
+  @override
+  String get utilitiesDeleteMeterConfirm => 'Delete meter';
+
+  @override
+  String get utilitiesDeleteMeterCancel => 'Keep meter';
+
+  @override
+  String get utilitiesMeterUnitDetailLabel => 'Unit';
+
+  @override
+  String get utilitiesMeterIconDetailLabel => 'Type';
+
+  @override
+  String get utilitiesMeterNotesDetailLabel => 'Notes';
+
+  @override
+  String get utilitiesHaSectionTitle => 'Home Assistant';
+
+  @override
+  String get utilitiesContractsRowLabel => 'Contracts';
+
+  @override
+  String get utilitiesReadingsRowLabel => 'Readings';
+
+  @override
+  String get utilitiesDevicesRowLabel => 'Devices';
+
+  @override
+  String get utilitiesCostEngineRowLabel => 'Cost engine';
+
+  @override
+  String get utilitiesStatsRowLabel => 'Stats';
+
+  @override
+  String get utilitiesAddContractTitle => 'Add Contract';
+
+  @override
+  String get utilitiesEditContractTitle => 'Edit Contract';
+
+  @override
+  String get utilitiesContractsTitle => 'Contracts';
+
+  @override
+  String get utilitiesAddContractCta => 'Add Contract';
+
+  @override
+  String get utilitiesContractsEmpty => 'No contracts yet';
+
+  @override
+  String get utilitiesContractsEmptyBody =>
+      'Add a contract to track rates, allowances, and standing charges for this meter.';
+
+  @override
+  String get utilitiesContractLoadError =>
+      'Could not load contracts. Pull to refresh.';
+
+  @override
+  String get utilitiesContractSave => 'Save';
+
+  @override
+  String get utilitiesContractSaveChanges => 'Save Changes';
+
+  @override
+  String get utilitiesContractSavedSuccess => 'Contract saved';
+
+  @override
+  String get utilitiesContractUpdatedSuccess => 'Contract updated';
+
+  @override
+  String get utilitiesContractSaveError =>
+      'Could not save contract. Try again.';
+
+  @override
+  String get utilitiesContractBillingCycle => 'Billing cycle';
+
+  @override
+  String get utilitiesContractBillingCycleRequired => 'Select a billing cycle';
+
+  @override
+  String get utilitiesContractBillingMonthly => 'Monthly';
+
+  @override
+  String get utilitiesContractBillingQuarterly => 'Quarterly';
+
+  @override
+  String get utilitiesContractBillingAnnual => 'Annual';
+
+  @override
+  String get utilitiesContractBillingCustom => 'Custom';
+
+  @override
+  String get utilitiesContractAllowanceAmount => 'Allowance';
+
+  @override
+  String get utilitiesContractAllowanceAmountRequired =>
+      'Enter an allowance amount';
+
+  @override
+  String get utilitiesContractAllowanceUnit => 'Unit';
+
+  @override
+  String get utilitiesContractAllowanceHint =>
+      'Units included in the contract (e.g. kWh, m³)';
+
+  @override
+  String get utilitiesContractStandingCharge => 'Standing charge';
+
+  @override
+  String get utilitiesContractStandingChargeInvalid =>
+      'Enter a non-negative standing charge';
+
+  @override
+  String get utilitiesContractPrepayment => 'Prepayment';
+
+  @override
+  String get utilitiesContractStartDate => 'Start date';
+
+  @override
+  String get utilitiesContractEndDate => 'End date';
+
+  @override
+  String get utilitiesContractEndDateInvalid =>
+      'End date must be after the start date';
+
+  @override
+  String get utilitiesContractCostTierRules => 'Cost tier rules';
+
+  @override
+  String get utilitiesDeleteContractTitle => 'Delete contract?';
+
+  @override
+  String get utilitiesDeleteContractBody =>
+      'This contract will be permanently removed.';
+
+  @override
+  String get utilitiesDeleteContractConfirm => 'Delete contract';
+
+  @override
+  String get utilitiesDeleteContractCancel => 'Keep contract';
+
+  @override
+  String get utilitiesDeleteContractError =>
+      'Could not delete contract. Try again.';
+
+  @override
+  String get utilitiesReadingsTitle => 'Readings';
+
+  @override
+  String get utilitiesAddReadingTooltip => 'Add reading';
+
+  @override
+  String get utilitiesReadingsEmpty => 'No readings yet';
+
+  @override
+  String get utilitiesReadingsEmptyBody =>
+      'Record your first reading to start tracking consumption for this meter.';
+
+  @override
+  String get utilitiesReadingsLoadError =>
+      'Could not load readings. Pull to refresh.';
+
+  @override
+  String get utilitiesReadingsLoadingMore => 'Load more';
+
+  @override
+  String get utilitiesCsvExportAction => 'Export CSV';
+
+  @override
+  String get utilitiesCsvExportError => 'Could not export CSV. Try again.';
+
+  @override
+  String get utilitiesAddReadingTitle => 'Add reading';
+
+  @override
+  String get utilitiesReadingMode => 'Mode';
+
+  @override
+  String get utilitiesReadingModeCumulative => 'Cumulative';
+
+  @override
+  String get utilitiesReadingModeDelta => 'Delta';
+
+  @override
+  String get utilitiesReadingValue => 'Value';
+
+  @override
+  String get utilitiesReadingValueHint => '0.00';
+
+  @override
+  String get utilitiesReadingValueRequired => 'Enter a value';
+
+  @override
+  String get utilitiesReadingTimestamp => 'Date & time';
+
+  @override
+  String get utilitiesReadingNotes => 'Notes (optional)';
+
+  @override
+  String get utilitiesReadingNotesHint =>
+      'Anything worth remembering about this reading';
+
+  @override
+  String get utilitiesReadingSave => 'Save reading';
+
+  @override
+  String get utilitiesReadingSaveError => 'Could not save reading. Try again.';
+
+  @override
+  String get utilitiesDevicesTitle => 'Devices';
+
+  @override
+  String get utilitiesAddDeviceTooltip => 'Add device';
+
+  @override
+  String get utilitiesDevicesEmpty => 'No devices yet';
+
+  @override
+  String get utilitiesDevicesEmptyBody =>
+      'Add devices attached to this meter to track their power draw.';
+
+  @override
+  String get utilitiesDevicesLoadError =>
+      'Could not load devices. Pull to refresh.';
+
+  @override
+  String get utilitiesDeviceSave => 'Save';
+
+  @override
+  String get utilitiesDeviceSaveError => 'Could not save device. Try again.';
+
+  @override
+  String get utilitiesDeviceAddTitle => 'Add device';
+
+  @override
+  String get utilitiesDeviceRenameTitle => 'Rename device';
+
+  @override
+  String get utilitiesDeviceNameLabel => 'Name';
+
+  @override
+  String get utilitiesDeviceNameHint => 'e.g. Fridge';
+
+  @override
+  String get utilitiesDeviceNameRequired => 'Enter a device name';
+
+  @override
+  String get utilitiesDevicePowerLabel => 'Power (W)';
+
+  @override
+  String get utilitiesDevicePowerHint => 'Typical power draw in watts';
+
+  @override
+  String get utilitiesDeviceNotesLabel => 'Notes (optional)';
+
+  @override
+  String get utilitiesDeviceNotesHint =>
+      'Anything worth remembering about this device';
+
+  @override
+  String get utilitiesDeleteDeviceTitle => 'Delete device?';
+
+  @override
+  String get utilitiesDeleteDeviceBody =>
+      'This device will be permanently removed.';
+
+  @override
+  String get utilitiesDeleteDeviceConfirm => 'Delete device';
+
+  @override
+  String get utilitiesDeleteDeviceCancel => 'Keep device';
+
+  @override
+  String get utilitiesDeleteDeviceError =>
+      'Could not delete device. Try again.';
+
+  @override
+  String get utilitiesCostEngineTitle => 'Cost engine';
+
+  @override
+  String get utilitiesCostEngineLoadError =>
+      'Could not load cost engine. Pull to refresh.';
+
+  @override
+  String get utilitiesCostEngineConsumed => 'Consumed';
+
+  @override
+  String get utilitiesCostEngineCost => 'Cost';
+
+  @override
+  String get utilitiesCostEnginePrepayBalance => 'Prepay balance';
+
+  @override
+  String get utilitiesCostEngineProjection => 'Projected';
+
+  @override
+  String utilitiesCostEngineDaysRemaining(int days) {
+    return '~$days days remaining';
+  }
+
+  @override
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  ) {
+    return '$meterName, $meterType, $meterUnit';
+  }
+
+  @override
+  String utilitiesTypeIconSemantics(String meterType) {
+    return '$meterType meter';
+  }
+
+  @override
+  String get utilitiesStatsTitle => 'Stats';
+
+  @override
+  String get utilitiesStatsPeriod7d => '7D';
+
+  @override
+  String get utilitiesStatsPeriod1m => '1M';
+
+  @override
+  String get utilitiesStatsPeriod3m => '3M';
+
+  @override
+  String get utilitiesStatsPeriod1y => '1Y';
+
+  @override
+  String get utilitiesStatsLoadError =>
+      'Could not load stats. Pull to refresh.';
+
+  @override
+  String get utilitiesStatsEmpty => 'No readings in this period';
+
+  @override
+  String get utilitiesStatsAnomaliesHeading => 'Anomalies';
+
+  @override
+  String get utilitiesStatsNoAnomalies =>
+      'No anomalies detected in this period';
+
+  @override
+  String get scannerManualEntryHint => 'Enter a barcode or QR value';
+
+  @override
+  String get scannerManualEntrySubmit => 'Look up';
+
+  @override
+  String get replaceLabelBrandingHint =>
+      'Replace the existing label to update its branding.';
+
+  @override
+  String get emailInvalidFormat => 'Enter a valid email address';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get fileTooLargeCsv =>
+      'CSV file is too large. Try splitting it into smaller files.';
+
+  @override
+  String get fileTooLargeAttachment =>
+      'Attachment is too large. Try a smaller file.';
+
+  @override
+  String get couldNotLoadLocation =>
+      'Could not load location. Pull to refresh.';
+
+  @override
+  String get couldNotLoadTags => 'Could not load tags. Pull to refresh.';
+
+  @override
+  String get couldNotLoadTemplate =>
+      'Could not load template. Pull to refresh.';
+
+  @override
+  String get couldNotLoadCalendarEvents =>
+      'Could not load calendar events. Pull to refresh.';
+
+  @override
+  String get semanticsBarChart => 'Bar chart';
+
+  @override
+  String get semanticsDonutChart => 'Donut chart';
+
+  @override
+  String get semanticsLineChart => 'Line chart';
+
+  @override
+  String get semanticsOpenCalendarEvent => 'Open calendar event';
+
+  @override
+  String get semanticsOpenActiveShoppingList => 'Open active shopping list';
+
+  @override
+  String get semanticsOpenRecentItem => 'Open recent item';
+
+  @override
+  String get semanticsOpenStatCard => 'Open stat card';
+
+  @override
+  String get semanticsSelectTag => 'Select tag';
+
+  @override
+  String get semanticsAddSpoolMaterial => 'Add spool material';
+
+  @override
+  String get semanticsOpenMaintenanceEntry => 'Open maintenance entry';
+
+  @override
+  String get semanticsOpenShoppingItem => 'Open shopping item';
+
+  @override
+  String get semanticsOpenShoppingTemplate => 'Open shopping template';
+
+  @override
+  String get semanticsOpenSubscription => 'Open subscription';
+
+  @override
+  String get semanticsOpenTemplate => 'Open template';
+
+  @override
+  String get semanticsPauseSubscription => 'Pause subscription';
+
+  @override
+  String get semanticsSwitchCollection => 'Switch collection';
 }

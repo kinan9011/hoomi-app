@@ -12781,6 +12781,1042 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is empty'**
   String printingEventSpoolEmptyBody(String name);
+
+  /// Label for the Utilities module in the app drawer / module list
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilities;
+
+  /// AppBar title for the Utilities dashboard screen
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilitiesTitle;
+
+  /// Section header for the Utilities widget on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Utilities'**
+  String get utilitiesWidgetSectionHeader;
+
+  /// Empty state heading on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'No meters yet'**
+  String get utilitiesEmptyHeading;
+
+  /// Empty state body on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meter to start tracking your electricity, gas, water, and heating usage.'**
+  String get utilitiesEmptyBody;
+
+  /// Empty state CTA on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meter'**
+  String get utilitiesEmptyCta;
+
+  /// Loading message on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Loading meters…'**
+  String get utilitiesLoadingMeters;
+
+  /// Error state message on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load utilities. Pull to refresh.'**
+  String get utilitiesErrorState;
+
+  /// Refresh error snackbar on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh utilities. Try again.'**
+  String get utilitiesRefreshError;
+
+  /// Tooltip for the add-meter icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Add meter'**
+  String get utilitiesAddMeterTooltip;
+
+  /// Tooltip for the edit-meter action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit meter'**
+  String get utilitiesEditMeterTooltip;
+
+  /// Tooltip for the delete-meter action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meter'**
+  String get utilitiesDeleteMeterTooltip;
+
+  /// Section header for electricity meters
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get utilitiesSectionElectricity;
+
+  /// Section header for gas meters
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get utilitiesSectionGas;
+
+  /// Section header for water meters
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get utilitiesSectionWater;
+
+  /// Section header for heating meters
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get utilitiesSectionHeating;
+
+  /// Section header for other meters
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get utilitiesSectionOther;
+
+  /// Meter type label for electricity
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get utilitiesTypeElectricity;
+
+  /// Meter type label for gas
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get utilitiesTypeGas;
+
+  /// Meter type label for water
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get utilitiesTypeWater;
+
+  /// Meter type label for heating
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get utilitiesTypeHeating;
+
+  /// Meter type label for other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get utilitiesTypeOther;
+
+  /// AppBar title for the add-meter screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meter'**
+  String get utilitiesAddMeterTitle;
+
+  /// AppBar title for the edit-meter screen
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Meter'**
+  String get utilitiesEditMeterTitle;
+
+  /// Save button on the meter form when creating
+  ///
+  /// In en, this message translates to:
+  /// **'Add Meter'**
+  String get utilitiesSaveMeter;
+
+  /// Save button on the meter form when editing
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get utilitiesSaveChanges;
+
+  /// Label for the meter name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get utilitiesMeterNameLabel;
+
+  /// Hint for the meter name field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Kitchen electricity'**
+  String get utilitiesMeterNameHint;
+
+  /// Validator error when the meter name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a meter name'**
+  String get utilitiesMeterNameRequired;
+
+  /// Label for the meter unit field
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get utilitiesMeterUnitLabel;
+
+  /// Hint for the meter unit field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. kWh, m³, L'**
+  String get utilitiesMeterUnitHint;
+
+  /// Validator error when the meter unit is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a unit'**
+  String get utilitiesMeterUnitRequired;
+
+  /// Validator error when the meter type is unset
+  ///
+  /// In en, this message translates to:
+  /// **'Select a meter type'**
+  String get utilitiesMeterTypeRequired;
+
+  /// Label for the meter notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get utilitiesMeterNotesLabel;
+
+  /// Hint for the meter notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering about this meter'**
+  String get utilitiesMeterNotesHint;
+
+  /// Snackbar after a meter is created
+  ///
+  /// In en, this message translates to:
+  /// **'Meter saved'**
+  String get utilitiesMeterSavedSuccess;
+
+  /// Snackbar after a meter is updated
+  ///
+  /// In en, this message translates to:
+  /// **'Meter updated'**
+  String get utilitiesMeterUpdatedSuccess;
+
+  /// Snackbar when the meter save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save meter. Try again.'**
+  String get utilitiesMeterSaveError;
+
+  /// Snackbar after a meter is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Meter deleted'**
+  String get utilitiesDeleteMeterSuccess;
+
+  /// Snackbar when the meter delete fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete meter. Try again.'**
+  String get utilitiesDeleteMeterError;
+
+  /// Confirmation body for the delete-meter dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This meter and all its readings, devices, and contracts will be permanently removed. This cannot be undone.'**
+  String get utilitiesDeleteMeterBody;
+
+  /// Confirm action label for the delete-meter dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meter'**
+  String get utilitiesDeleteMeterConfirm;
+
+  /// Cancel action label for the delete-meter dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Keep meter'**
+  String get utilitiesDeleteMeterCancel;
+
+  /// Detail row label for the unit
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get utilitiesMeterUnitDetailLabel;
+
+  /// Detail row label for the meter type
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get utilitiesMeterIconDetailLabel;
+
+  /// Detail row label for notes
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesMeterNotesDetailLabel;
+
+  /// Section header for the Home Assistant integration on the meter detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Home Assistant'**
+  String get utilitiesHaSectionTitle;
+
+  /// Row label that opens the contracts list for a meter
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get utilitiesContractsRowLabel;
+
+  /// Row label that opens the readings list for a meter
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get utilitiesReadingsRowLabel;
+
+  /// Row label that opens the devices list for a meter
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get utilitiesDevicesRowLabel;
+
+  /// Row label that opens the cost engine screen for a meter
+  ///
+  /// In en, this message translates to:
+  /// **'Cost engine'**
+  String get utilitiesCostEngineRowLabel;
+
+  /// Row label that opens the stats screen for a meter
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get utilitiesStatsRowLabel;
+
+  /// AppBar title for the add-contract screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contract'**
+  String get utilitiesAddContractTitle;
+
+  /// AppBar title for the edit-contract screen
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Contract'**
+  String get utilitiesEditContractTitle;
+
+  /// AppBar title for the contracts list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get utilitiesContractsTitle;
+
+  /// Floating action button / CTA on the contracts list
+  ///
+  /// In en, this message translates to:
+  /// **'Add Contract'**
+  String get utilitiesAddContractCta;
+
+  /// Empty heading on the contracts list
+  ///
+  /// In en, this message translates to:
+  /// **'No contracts yet'**
+  String get utilitiesContractsEmpty;
+
+  /// Empty body on the contracts list
+  ///
+  /// In en, this message translates to:
+  /// **'Add a contract to track rates, allowances, and standing charges for this meter.'**
+  String get utilitiesContractsEmptyBody;
+
+  /// Error state on the contracts list
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load contracts. Pull to refresh.'**
+  String get utilitiesContractLoadError;
+
+  /// Save CTA on the contract form (create)
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get utilitiesContractSave;
+
+  /// Save CTA on the contract form (edit)
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get utilitiesContractSaveChanges;
+
+  /// Snackbar after a contract is created
+  ///
+  /// In en, this message translates to:
+  /// **'Contract saved'**
+  String get utilitiesContractSavedSuccess;
+
+  /// Snackbar after a contract is updated
+  ///
+  /// In en, this message translates to:
+  /// **'Contract updated'**
+  String get utilitiesContractUpdatedSuccess;
+
+  /// Snackbar when the contract save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save contract. Try again.'**
+  String get utilitiesContractSaveError;
+
+  /// Label for the billing cycle selector
+  ///
+  /// In en, this message translates to:
+  /// **'Billing cycle'**
+  String get utilitiesContractBillingCycle;
+
+  /// Validator error for billing cycle
+  ///
+  /// In en, this message translates to:
+  /// **'Select a billing cycle'**
+  String get utilitiesContractBillingCycleRequired;
+
+  /// Billing cycle option: monthly
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get utilitiesContractBillingMonthly;
+
+  /// Billing cycle option: quarterly
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get utilitiesContractBillingQuarterly;
+
+  /// Billing cycle option: annual
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get utilitiesContractBillingAnnual;
+
+  /// Billing cycle option: custom
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get utilitiesContractBillingCustom;
+
+  /// Label for the allowance amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance'**
+  String get utilitiesContractAllowanceAmount;
+
+  /// Validator error for allowance amount
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an allowance amount'**
+  String get utilitiesContractAllowanceAmountRequired;
+
+  /// Label for the allowance unit dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get utilitiesContractAllowanceUnit;
+
+  /// Hint for the allowance field
+  ///
+  /// In en, this message translates to:
+  /// **'Units included in the contract (e.g. kWh, m³)'**
+  String get utilitiesContractAllowanceHint;
+
+  /// Label for the standing charge field
+  ///
+  /// In en, this message translates to:
+  /// **'Standing charge'**
+  String get utilitiesContractStandingCharge;
+
+  /// Validator error for standing charge
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a non-negative standing charge'**
+  String get utilitiesContractStandingChargeInvalid;
+
+  /// Label for the prepayment toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment'**
+  String get utilitiesContractPrepayment;
+
+  /// Label for the contract start date
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get utilitiesContractStartDate;
+
+  /// Label for the contract end date
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get utilitiesContractEndDate;
+
+  /// Validator error for end date
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be after the start date'**
+  String get utilitiesContractEndDateInvalid;
+
+  /// Label for the cost tier rules editor
+  ///
+  /// In en, this message translates to:
+  /// **'Cost tier rules'**
+  String get utilitiesContractCostTierRules;
+
+  /// Title for the delete-contract confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Delete contract?'**
+  String get utilitiesDeleteContractTitle;
+
+  /// Body for the delete-contract confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'This contract will be permanently removed.'**
+  String get utilitiesDeleteContractBody;
+
+  /// Confirm action label for the delete-contract dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete contract'**
+  String get utilitiesDeleteContractConfirm;
+
+  /// Cancel action label for the delete-contract dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Keep contract'**
+  String get utilitiesDeleteContractCancel;
+
+  /// Snackbar when the contract delete fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete contract. Try again.'**
+  String get utilitiesDeleteContractError;
+
+  /// AppBar title for the readings list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get utilitiesReadingsTitle;
+
+  /// Tooltip for the add-reading icon
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get utilitiesAddReadingTooltip;
+
+  /// Empty heading on the readings list
+  ///
+  /// In en, this message translates to:
+  /// **'No readings yet'**
+  String get utilitiesReadingsEmpty;
+
+  /// Empty body on the readings list
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first reading to start tracking consumption for this meter.'**
+  String get utilitiesReadingsEmptyBody;
+
+  /// Error state on the readings list
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load readings. Pull to refresh.'**
+  String get utilitiesReadingsLoadError;
+
+  /// Load-more action on the readings list
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get utilitiesReadingsLoadingMore;
+
+  /// Action label for the CSV export button
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get utilitiesCsvExportAction;
+
+  /// Snackbar when the CSV export fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export CSV. Try again.'**
+  String get utilitiesCsvExportError;
+
+  /// Sheet title for the add-reading form
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get utilitiesAddReadingTitle;
+
+  /// Label for the reading mode toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get utilitiesReadingMode;
+
+  /// Reading mode option: cumulative
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative'**
+  String get utilitiesReadingModeCumulative;
+
+  /// Reading mode option: delta
+  ///
+  /// In en, this message translates to:
+  /// **'Delta'**
+  String get utilitiesReadingModeDelta;
+
+  /// Label for the reading value field
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get utilitiesReadingValue;
+
+  /// Hint for the reading value field
+  ///
+  /// In en, this message translates to:
+  /// **'0.00'**
+  String get utilitiesReadingValueHint;
+
+  /// Validator error when the value is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value'**
+  String get utilitiesReadingValueRequired;
+
+  /// Label for the reading timestamp field
+  ///
+  /// In en, this message translates to:
+  /// **'Date & time'**
+  String get utilitiesReadingTimestamp;
+
+  /// Label for the reading notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get utilitiesReadingNotes;
+
+  /// Hint for the reading notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering about this reading'**
+  String get utilitiesReadingNotesHint;
+
+  /// Save button on the add-reading form
+  ///
+  /// In en, this message translates to:
+  /// **'Save reading'**
+  String get utilitiesReadingSave;
+
+  /// Snackbar when the reading save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save reading. Try again.'**
+  String get utilitiesReadingSaveError;
+
+  /// AppBar title for the devices list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get utilitiesDevicesTitle;
+
+  /// Tooltip for the add-device icon
+  ///
+  /// In en, this message translates to:
+  /// **'Add device'**
+  String get utilitiesAddDeviceTooltip;
+
+  /// Empty heading on the devices list
+  ///
+  /// In en, this message translates to:
+  /// **'No devices yet'**
+  String get utilitiesDevicesEmpty;
+
+  /// Empty body on the devices list
+  ///
+  /// In en, this message translates to:
+  /// **'Add devices attached to this meter to track their power draw.'**
+  String get utilitiesDevicesEmptyBody;
+
+  /// Error state on the devices list
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load devices. Pull to refresh.'**
+  String get utilitiesDevicesLoadError;
+
+  /// Save CTA on the device form
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get utilitiesDeviceSave;
+
+  /// Snackbar when the device save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save device. Try again.'**
+  String get utilitiesDeviceSaveError;
+
+  /// Dialog title for the add-device form
+  ///
+  /// In en, this message translates to:
+  /// **'Add device'**
+  String get utilitiesDeviceAddTitle;
+
+  /// Dialog title for the rename-device form
+  ///
+  /// In en, this message translates to:
+  /// **'Rename device'**
+  String get utilitiesDeviceRenameTitle;
+
+  /// Label for the device name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get utilitiesDeviceNameLabel;
+
+  /// Hint for the device name field
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Fridge'**
+  String get utilitiesDeviceNameHint;
+
+  /// Validator error when the device name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a device name'**
+  String get utilitiesDeviceNameRequired;
+
+  /// Label for the device power field
+  ///
+  /// In en, this message translates to:
+  /// **'Power (W)'**
+  String get utilitiesDevicePowerLabel;
+
+  /// Hint for the device power field
+  ///
+  /// In en, this message translates to:
+  /// **'Typical power draw in watts'**
+  String get utilitiesDevicePowerHint;
+
+  /// Label for the device notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get utilitiesDeviceNotesLabel;
+
+  /// Hint for the device notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering about this device'**
+  String get utilitiesDeviceNotesHint;
+
+  /// Title for the delete-device confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Delete device?'**
+  String get utilitiesDeleteDeviceTitle;
+
+  /// Body for the delete-device confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'This device will be permanently removed.'**
+  String get utilitiesDeleteDeviceBody;
+
+  /// Confirm action label for the delete-device dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete device'**
+  String get utilitiesDeleteDeviceConfirm;
+
+  /// Cancel action label for the delete-device dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Keep device'**
+  String get utilitiesDeleteDeviceCancel;
+
+  /// Snackbar when the device delete fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete device. Try again.'**
+  String get utilitiesDeleteDeviceError;
+
+  /// AppBar title for the cost engine screen
+  ///
+  /// In en, this message translates to:
+  /// **'Cost engine'**
+  String get utilitiesCostEngineTitle;
+
+  /// Error state on the cost engine screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load cost engine. Pull to refresh.'**
+  String get utilitiesCostEngineLoadError;
+
+  /// Label for the consumed amount on the cost engine
+  ///
+  /// In en, this message translates to:
+  /// **'Consumed'**
+  String get utilitiesCostEngineConsumed;
+
+  /// Label for the cost on the cost engine
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get utilitiesCostEngineCost;
+
+  /// Label for the prepay balance on the cost engine
+  ///
+  /// In en, this message translates to:
+  /// **'Prepay balance'**
+  String get utilitiesCostEnginePrepayBalance;
+
+  /// Label for the projected total on the cost engine
+  ///
+  /// In en, this message translates to:
+  /// **'Projected'**
+  String get utilitiesCostEngineProjection;
+
+  /// Days remaining label on the cost engine
+  ///
+  /// In en, this message translates to:
+  /// **'~{days} days remaining'**
+  String utilitiesCostEngineDaysRemaining(int days);
+
+  /// Semantics label for the meter card
+  ///
+  /// In en, this message translates to:
+  /// **'{meterName}, {meterType}, {meterUnit}'**
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  );
+
+  /// Semantics label for the meter type icon
+  ///
+  /// In en, this message translates to:
+  /// **'{meterType} meter'**
+  String utilitiesTypeIconSemantics(String meterType);
+
+  /// AppBar title for the stats screen
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get utilitiesStatsTitle;
+
+  /// Tab label for 7-day period
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get utilitiesStatsPeriod7d;
+
+  /// Tab label for 1-month period
+  ///
+  /// In en, this message translates to:
+  /// **'1M'**
+  String get utilitiesStatsPeriod1m;
+
+  /// Tab label for 3-month period
+  ///
+  /// In en, this message translates to:
+  /// **'3M'**
+  String get utilitiesStatsPeriod3m;
+
+  /// Tab label for 1-year period
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get utilitiesStatsPeriod1y;
+
+  /// Error state on the stats screen
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stats. Pull to refresh.'**
+  String get utilitiesStatsLoadError;
+
+  /// Empty state on the stats screen
+  ///
+  /// In en, this message translates to:
+  /// **'No readings in this period'**
+  String get utilitiesStatsEmpty;
+
+  /// Section header for the anomalies list on the stats screen
+  ///
+  /// In en, this message translates to:
+  /// **'Anomalies'**
+  String get utilitiesStatsAnomaliesHeading;
+
+  /// Empty state for the anomalies list on the stats screen
+  ///
+  /// In en, this message translates to:
+  /// **'No anomalies detected in this period'**
+  String get utilitiesStatsNoAnomalies;
+
+  /// Hint for the manual-entry text field on the scanner
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a barcode or QR value'**
+  String get scannerManualEntryHint;
+
+  /// Submit button label for the manual-entry field on the scanner
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get scannerManualEntrySubmit;
+
+  /// Hint shown when an existing label will be replaced to apply new branding
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the existing label to update its branding.'**
+  String get replaceLabelBrandingHint;
+
+  /// Validator error for an invalid email address
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get emailInvalidFormat;
+
+  /// Validator error when the password is too short
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordTooShort;
+
+  /// Error when an imported CSV exceeds the size limit
+  ///
+  /// In en, this message translates to:
+  /// **'CSV file is too large. Try splitting it into smaller files.'**
+  String get fileTooLargeCsv;
+
+  /// Error when an attachment exceeds the size limit
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment is too large. Try a smaller file.'**
+  String get fileTooLargeAttachment;
+
+  /// Error when a single location fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load location. Pull to refresh.'**
+  String get couldNotLoadLocation;
+
+  /// Error when the tags list fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tags. Pull to refresh.'**
+  String get couldNotLoadTags;
+
+  /// Error when a single template fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load template. Pull to refresh.'**
+  String get couldNotLoadTemplate;
+
+  /// Error when calendar events fail to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load calendar events. Pull to refresh.'**
+  String get couldNotLoadCalendarEvents;
+
+  /// Semantic label for a bar chart
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart'**
+  String get semanticsBarChart;
+
+  /// Semantic label for a donut chart
+  ///
+  /// In en, this message translates to:
+  /// **'Donut chart'**
+  String get semanticsDonutChart;
+
+  /// Semantic label for a line chart
+  ///
+  /// In en, this message translates to:
+  /// **'Line chart'**
+  String get semanticsLineChart;
+
+  /// Semantic label for opening a calendar event
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar event'**
+  String get semanticsOpenCalendarEvent;
+
+  /// Semantic label for opening the active shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'Open active shopping list'**
+  String get semanticsOpenActiveShoppingList;
+
+  /// Semantic label for opening a recent item
+  ///
+  /// In en, this message translates to:
+  /// **'Open recent item'**
+  String get semanticsOpenRecentItem;
+
+  /// Semantic label for opening a stat card
+  ///
+  /// In en, this message translates to:
+  /// **'Open stat card'**
+  String get semanticsOpenStatCard;
+
+  /// Semantic label for a tag chip
+  ///
+  /// In en, this message translates to:
+  /// **'Select tag'**
+  String get semanticsSelectTag;
+
+  /// Semantic label for the add-spool-material button
+  ///
+  /// In en, this message translates to:
+  /// **'Add spool material'**
+  String get semanticsAddSpoolMaterial;
+
+  /// Semantic label for opening a maintenance entry
+  ///
+  /// In en, this message translates to:
+  /// **'Open maintenance entry'**
+  String get semanticsOpenMaintenanceEntry;
+
+  /// Semantic label for opening a shopping item
+  ///
+  /// In en, this message translates to:
+  /// **'Open shopping item'**
+  String get semanticsOpenShoppingItem;
+
+  /// Semantic label for opening a shopping template
+  ///
+  /// In en, this message translates to:
+  /// **'Open shopping template'**
+  String get semanticsOpenShoppingTemplate;
+
+  /// Semantic label for opening a subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Open subscription'**
+  String get semanticsOpenSubscription;
+
+  /// Semantic label for opening a template
+  ///
+  /// In en, this message translates to:
+  /// **'Open template'**
+  String get semanticsOpenTemplate;
+
+  /// Semantic label for the pause-subscription action
+  ///
+  /// In en, this message translates to:
+  /// **'Pause subscription'**
+  String get semanticsPauseSubscription;
+
+  /// Semantic label for the collection switcher
+  ///
+  /// In en, this message translates to:
+  /// **'Switch collection'**
+  String get semanticsSwitchCollection;
 }
 
 class _AppLocalizationsDelegate

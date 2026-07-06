@@ -6789,4 +6789,545 @@ class AppLocalizationsAr extends AppLocalizations {
   String printingEventSpoolEmptyBody(String name) {
     return '$name فارغة';
   }
+
+  @override
+  String get utilities => 'المرافق';
+
+  @override
+  String get utilitiesTitle => 'المرافق';
+
+  @override
+  String get utilitiesWidgetSectionHeader => 'المرافق';
+
+  @override
+  String get utilitiesEmptyHeading => 'لا توجد عدّادات بعد';
+
+  @override
+  String get utilitiesEmptyBody =>
+      'أضف عدّاداً لبدء تتبع استهلاك الكهرباء والغاز والماء والتدفئة.';
+
+  @override
+  String get utilitiesEmptyCta => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesLoadingMeters => 'جارٍ تحميل العدّادات…';
+
+  @override
+  String get utilitiesErrorState => 'تعذّر تحميل المرافق. اسحب للتحديث.';
+
+  @override
+  String get utilitiesRefreshError => 'تعذّر تحديث المرافق. حاول مجدداً.';
+
+  @override
+  String get utilitiesAddMeterTooltip => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesEditMeterTooltip => 'تعديل العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterTooltip => 'حذف العدّاد';
+
+  @override
+  String get utilitiesSectionElectricity => 'الكهرباء';
+
+  @override
+  String get utilitiesSectionGas => 'الغاز';
+
+  @override
+  String get utilitiesSectionWater => 'الماء';
+
+  @override
+  String get utilitiesSectionHeating => 'التدفئة';
+
+  @override
+  String get utilitiesSectionOther => 'أخرى';
+
+  @override
+  String get utilitiesTypeElectricity => 'كهرباء';
+
+  @override
+  String get utilitiesTypeGas => 'غاز';
+
+  @override
+  String get utilitiesTypeWater => 'ماء';
+
+  @override
+  String get utilitiesTypeHeating => 'تدفئة';
+
+  @override
+  String get utilitiesTypeOther => 'أخرى';
+
+  @override
+  String get utilitiesAddMeterTitle => 'إضافة عدّاد';
+
+  @override
+  String get utilitiesEditMeterTitle => 'تعديل العدّاد';
+
+  @override
+  String get utilitiesSaveMeter => 'إضافة العدّاد';
+
+  @override
+  String get utilitiesSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesMeterNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesMeterNameHint => 'مثال: كهرباء المطبخ';
+
+  @override
+  String get utilitiesMeterNameRequired => 'أدخل اسم العدّاد';
+
+  @override
+  String get utilitiesMeterUnitLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterUnitHint => 'مثال: كيلوواط/ساعة، م³، لتر';
+
+  @override
+  String get utilitiesMeterUnitRequired => 'أدخل الوحدة';
+
+  @override
+  String get utilitiesMeterTypeRequired => 'اختر نوع العدّاد';
+
+  @override
+  String get utilitiesMeterNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesMeterNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذا العدّاد';
+
+  @override
+  String get utilitiesMeterSavedSuccess => 'تم حفظ العدّاد';
+
+  @override
+  String get utilitiesMeterUpdatedSuccess => 'تم تحديث العدّاد';
+
+  @override
+  String get utilitiesMeterSaveError => 'تعذّر حفظ العدّاد. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteMeterSuccess => 'تم حذف العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterError => 'تعذّر حذف العدّاد. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeleteMeterBody =>
+      'سيتم حذف هذا العدّاد وجميع قراءاته وأجهزته وعقوده نهائياً. لا يمكن التراجع.';
+
+  @override
+  String get utilitiesDeleteMeterConfirm => 'حذف العدّاد';
+
+  @override
+  String get utilitiesDeleteMeterCancel => 'إبقاء العدّاد';
+
+  @override
+  String get utilitiesMeterUnitDetailLabel => 'الوحدة';
+
+  @override
+  String get utilitiesMeterIconDetailLabel => 'النوع';
+
+  @override
+  String get utilitiesMeterNotesDetailLabel => 'ملاحظات';
+
+  @override
+  String get utilitiesHaSectionTitle => 'Home Assistant';
+
+  @override
+  String get utilitiesContractsRowLabel => 'العقود';
+
+  @override
+  String get utilitiesReadingsRowLabel => 'القراءات';
+
+  @override
+  String get utilitiesDevicesRowLabel => 'الأجهزة';
+
+  @override
+  String get utilitiesCostEngineRowLabel => 'محرك التكلفة';
+
+  @override
+  String get utilitiesStatsRowLabel => 'الإحصائيات';
+
+  @override
+  String get utilitiesAddContractTitle => 'إضافة عقد';
+
+  @override
+  String get utilitiesEditContractTitle => 'تعديل العقد';
+
+  @override
+  String get utilitiesContractsTitle => 'العقود';
+
+  @override
+  String get utilitiesAddContractCta => 'إضافة عقد';
+
+  @override
+  String get utilitiesContractsEmpty => 'لا توجد عقود بعد';
+
+  @override
+  String get utilitiesContractsEmptyBody =>
+      'أضف عقداً لتتبع الأسعار والبدلات والرسوم الثابتة لهذا العدّاد.';
+
+  @override
+  String get utilitiesContractLoadError => 'تعذّر تحميل العقود. اسحب للتحديث.';
+
+  @override
+  String get utilitiesContractSave => 'حفظ';
+
+  @override
+  String get utilitiesContractSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get utilitiesContractSavedSuccess => 'تم حفظ العقد';
+
+  @override
+  String get utilitiesContractUpdatedSuccess => 'تم تحديث العقد';
+
+  @override
+  String get utilitiesContractSaveError => 'تعذّر حفظ العقد. حاول مجدداً.';
+
+  @override
+  String get utilitiesContractBillingCycle => 'دورة الفوترة';
+
+  @override
+  String get utilitiesContractBillingCycleRequired => 'اختر دورة فوترة';
+
+  @override
+  String get utilitiesContractBillingMonthly => 'شهري';
+
+  @override
+  String get utilitiesContractBillingQuarterly => 'ربعي';
+
+  @override
+  String get utilitiesContractBillingAnnual => 'سنوي';
+
+  @override
+  String get utilitiesContractBillingCustom => 'مخصص';
+
+  @override
+  String get utilitiesContractAllowanceAmount => 'البدل';
+
+  @override
+  String get utilitiesContractAllowanceAmountRequired => 'أدخل مبلغ البدل';
+
+  @override
+  String get utilitiesContractAllowanceUnit => 'الوحدة';
+
+  @override
+  String get utilitiesContractAllowanceHint =>
+      'الوحدات المشمولة في العقد (مثال: كيلوواط/ساعة، م³)';
+
+  @override
+  String get utilitiesContractStandingCharge => 'الرسوم الثابتة';
+
+  @override
+  String get utilitiesContractStandingChargeInvalid =>
+      'أدخل رسوماً ثابتة غير سالبة';
+
+  @override
+  String get utilitiesContractPrepayment => 'الدفع المسبق';
+
+  @override
+  String get utilitiesContractStartDate => 'تاريخ البدء';
+
+  @override
+  String get utilitiesContractEndDate => 'تاريخ الانتهاء';
+
+  @override
+  String get utilitiesContractEndDateInvalid =>
+      'يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء';
+
+  @override
+  String get utilitiesContractCostTierRules => 'قواعد شرائح التكلفة';
+
+  @override
+  String get utilitiesDeleteContractTitle => 'حذف العقد؟';
+
+  @override
+  String get utilitiesDeleteContractBody => 'سيتم حذف هذا العقد نهائياً.';
+
+  @override
+  String get utilitiesDeleteContractConfirm => 'حذف العقد';
+
+  @override
+  String get utilitiesDeleteContractCancel => 'إبقاء العقد';
+
+  @override
+  String get utilitiesDeleteContractError => 'تعذّر حذف العقد. حاول مجدداً.';
+
+  @override
+  String get utilitiesReadingsTitle => 'القراءات';
+
+  @override
+  String get utilitiesAddReadingTooltip => 'إضافة قراءة';
+
+  @override
+  String get utilitiesReadingsEmpty => 'لا توجد قراءات بعد';
+
+  @override
+  String get utilitiesReadingsEmptyBody =>
+      'سجّل أول قراءة لبدء تتبع الاستهلاك لهذا العدّاد.';
+
+  @override
+  String get utilitiesReadingsLoadError => 'تعذّر تحميل القراءات. اسحب للتحدث.';
+
+  @override
+  String get utilitiesReadingsLoadingMore => 'تحميل المزيد';
+
+  @override
+  String get utilitiesCsvExportAction => 'تصدير CSV';
+
+  @override
+  String get utilitiesCsvExportError => 'تعذّر تصدير CSV. حاول مجدداً.';
+
+  @override
+  String get utilitiesAddReadingTitle => 'إضافة قراءة';
+
+  @override
+  String get utilitiesReadingMode => 'الوضع';
+
+  @override
+  String get utilitiesReadingModeCumulative => 'تراكمي';
+
+  @override
+  String get utilitiesReadingModeDelta => 'فارق';
+
+  @override
+  String get utilitiesReadingValue => 'القيمة';
+
+  @override
+  String get utilitiesReadingValueHint => '0.00';
+
+  @override
+  String get utilitiesReadingValueRequired => 'أدخل قيمة';
+
+  @override
+  String get utilitiesReadingTimestamp => 'التاريخ والوقت';
+
+  @override
+  String get utilitiesReadingNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesReadingNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذه القراءة';
+
+  @override
+  String get utilitiesReadingSave => 'حفظ القراءة';
+
+  @override
+  String get utilitiesReadingSaveError => 'تعذّر حفظ القراءة. حاول مجدداً.';
+
+  @override
+  String get utilitiesDevicesTitle => 'الأجهزة';
+
+  @override
+  String get utilitiesAddDeviceTooltip => 'إضافة جهاز';
+
+  @override
+  String get utilitiesDevicesEmpty => 'لا توجد أجهزة بعد';
+
+  @override
+  String get utilitiesDevicesEmptyBody =>
+      'أضف الأجهزة المتصلة بهذا العدّاد لتتبع استهلاكها للطاقة.';
+
+  @override
+  String get utilitiesDevicesLoadError => 'تعذّر تحميل الأجهزة. اسحب للتحديث.';
+
+  @override
+  String get utilitiesDeviceSave => 'حفظ';
+
+  @override
+  String get utilitiesDeviceSaveError => 'تعذّر حفظ الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesDeviceAddTitle => 'إضافة جهاز';
+
+  @override
+  String get utilitiesDeviceRenameTitle => 'إعادة تسمية الجهاز';
+
+  @override
+  String get utilitiesDeviceNameLabel => 'الاسم';
+
+  @override
+  String get utilitiesDeviceNameHint => 'مثال: الثلاجة';
+
+  @override
+  String get utilitiesDeviceNameRequired => 'أدخل اسم الجهاز';
+
+  @override
+  String get utilitiesDevicePowerLabel => 'القدرة (واط)';
+
+  @override
+  String get utilitiesDevicePowerHint => 'متوسط استهلاك الجهاز بالواط';
+
+  @override
+  String get utilitiesDeviceNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get utilitiesDeviceNotesHint =>
+      'أي ملاحظات تستحق التذكر عن هذا الجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceTitle => 'حذف الجهاز؟';
+
+  @override
+  String get utilitiesDeleteDeviceBody => 'سيتم حذف هذا الجهاز نهائياً.';
+
+  @override
+  String get utilitiesDeleteDeviceConfirm => 'حذف الجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceCancel => 'إبقاء الجهاز';
+
+  @override
+  String get utilitiesDeleteDeviceError => 'تعذّر حذف الجهاز. حاول مجدداً.';
+
+  @override
+  String get utilitiesCostEngineTitle => 'محرك التكلفة';
+
+  @override
+  String get utilitiesCostEngineLoadError =>
+      'تعذّر تحميل محرك التكلفة. اسحب للتحديث.';
+
+  @override
+  String get utilitiesCostEngineConsumed => 'المستهلك';
+
+  @override
+  String get utilitiesCostEngineCost => 'التكلفة';
+
+  @override
+  String get utilitiesCostEnginePrepayBalance => 'رصيد الدفع المسبق';
+
+  @override
+  String get utilitiesCostEngineProjection => 'متوقع';
+
+  @override
+  String utilitiesCostEngineDaysRemaining(int days) {
+    return '~$days يوم متبقٍ';
+  }
+
+  @override
+  String utilitiesMeterCardSemantics(
+    String meterName,
+    String meterType,
+    String meterUnit,
+  ) {
+    return '$meterName، $meterType، $meterUnit';
+  }
+
+  @override
+  String utilitiesTypeIconSemantics(String meterType) {
+    return 'عداد $meterType';
+  }
+
+  @override
+  String get utilitiesStatsTitle => 'الإحصائيات';
+
+  @override
+  String get utilitiesStatsPeriod7d => '٧ أيام';
+
+  @override
+  String get utilitiesStatsPeriod1m => 'شهر';
+
+  @override
+  String get utilitiesStatsPeriod3m => '٣ أشهر';
+
+  @override
+  String get utilitiesStatsPeriod1y => 'سنة';
+
+  @override
+  String get utilitiesStatsLoadError => 'تعذّر تحميل الإحصائيات. اسحب للتحديث.';
+
+  @override
+  String get utilitiesStatsEmpty => 'لا توجد قراءات في هذه الفترة';
+
+  @override
+  String get utilitiesStatsAnomaliesHeading => 'الشذوذ';
+
+  @override
+  String get utilitiesStatsNoAnomalies => 'لم يتم اكتشاف شذوذ في هذه الفترة';
+
+  @override
+  String get scannerManualEntryHint => 'أدخل رمز باركود أو QR';
+
+  @override
+  String get scannerManualEntrySubmit => 'بحث';
+
+  @override
+  String get replaceLabelBrandingHint =>
+      'استبدل الملصق الحالي لتحديث علامته التجارية.';
+
+  @override
+  String get emailInvalidFormat => 'أدخل عنوان بريد إلكتروني صالح';
+
+  @override
+  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
+
+  @override
+  String get fileTooLargeCsv =>
+      'ملف CSV كبير جداً. حاول تقسيمه إلى ملفات أصغر.';
+
+  @override
+  String get fileTooLargeAttachment => 'المرفق كبير جداً. حاول ملفاً أصغر.';
+
+  @override
+  String get couldNotLoadLocation => 'تعذّر تحميل الموقع. اسحب للتحديث.';
+
+  @override
+  String get couldNotLoadTags => 'تعذّر تحميل الوسوم. اسحب للتحديث.';
+
+  @override
+  String get couldNotLoadTemplate => 'تعذّر تحميل القالب. اسحب للتحديث.';
+
+  @override
+  String get couldNotLoadCalendarEvents =>
+      'تعذّر تحميل أحداث التقويم. اسحب للتحديث.';
+
+  @override
+  String get semanticsBarChart => 'مخطط شريطي';
+
+  @override
+  String get semanticsDonutChart => 'مخطط دائري';
+
+  @override
+  String get semanticsLineChart => 'مخطط خطي';
+
+  @override
+  String get semanticsOpenCalendarEvent => 'فتح حدث التقويم';
+
+  @override
+  String get semanticsOpenActiveShoppingList => 'فتح قائمة التسوق النشطة';
+
+  @override
+  String get semanticsOpenRecentItem => 'فتح العنصر الأخير';
+
+  @override
+  String get semanticsOpenStatCard => 'فتح بطاقة الإحصائية';
+
+  @override
+  String get semanticsSelectTag => 'اختر الوسم';
+
+  @override
+  String get semanticsAddSpoolMaterial => 'إضافة مادة البكرة';
+
+  @override
+  String get semanticsOpenMaintenanceEntry => 'فتح سجل الصيانة';
+
+  @override
+  String get semanticsOpenShoppingItem => 'فتح عنصر التسوق';
+
+  @override
+  String get semanticsOpenShoppingTemplate => 'فتح قالب التسوق';
+
+  @override
+  String get semanticsOpenSubscription => 'فتح الاشتراك';
+
+  @override
+  String get semanticsOpenTemplate => 'فتح القالب';
+
+  @override
+  String get semanticsPauseSubscription => 'إيقاف الاشتراك مؤقتاً';
+
+  @override
+  String get semanticsSwitchCollection => 'تبديل المجموعة';
 }
