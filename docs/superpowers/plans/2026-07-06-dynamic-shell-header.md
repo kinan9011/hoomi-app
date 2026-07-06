@@ -237,6 +237,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hoomi_app/app.dart';
 import 'package:hoomi_app/core/api/auth_token_store.dart';
 import 'package:hoomi_app/core/api/server_config_provider.dart';
@@ -367,6 +368,11 @@ Future<void> _pumpCompact(WidgetTester tester, {PageHeader? header, String initi
 }
 
 void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
   testWidgets('AppBar renders CollectionSwitcherTitle when header is null', (tester) async {
     await _pumpCompact(tester);
     expect(find.byType(IconButton), findsWidgets); // drawer + search + bell present
