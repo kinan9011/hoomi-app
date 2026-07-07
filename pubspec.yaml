@@ -52,7 +52,7 @@ dependencies:
   web_socket_channel: ^3.0.3
   connectivity_plus: ^7.1.1
   dio_cache_interceptor: ^4.0.6
-  sentry_flutter: ^8.13.2
+  sentry_flutter: ^9.0.0
   firebase_core: ^4.10.0
   firebase_analytics: ^12.4.2
   firebase_messaging: ^16.3.0

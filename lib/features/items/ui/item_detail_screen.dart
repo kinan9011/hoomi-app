@@ -373,51 +373,46 @@ class ItemDetailScreen extends ConsumerWidget {
                   );
                 }
 
-                // Mobile Layout: Standard Column with TabBar and TabBarView
-                return Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        HoomiSpacing.md,
-                        HoomiSpacing.md,
-                        HoomiSpacing.md,
-                        0,
-                      ),
-                      child: ItemHeaderCard(
-                        item: detail,
-                        path: state.path,
-                        showAll: showAll,
-                        onShowAllChanged: (v) {
-                          ref.read(showAllFieldsProvider.notifier).state = v;
-                        },
+                // Mobile Layout: NestedScrollView so the header collapses when
+                // scrolling and the TabBar stays pinned.
+                return NestedScrollView(
+                  headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          HoomiSpacing.md,
+                          HoomiSpacing.md,
+                          HoomiSpacing.md,
+                          0,
+                        ),
+                        child: ItemHeaderCard(
+                          item: detail,
+                          path: state.path,
+                          showAll: showAll,
+                          onShowAllChanged: (v) {
+                            ref.read(showAllFieldsProvider.notifier).state = v;
+                          },
+                        ),
                       ),
                     ),
-                    TabBar(
-                      controller: tabController,
-                      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                      indicatorColor: Theme.of(context).colorScheme.primary,
-                      indicatorWeight: 2.0,
-                      labelColor: Theme.of(context).colorScheme.primary,
-                      unselectedLabelColor: Theme.of(context).colorScheme.onSurfaceVariant,
-                      isScrollable: true,
-                      tabAlignment: TabAlignment.start,
-                      tabs: [
-                        Tab(text: l10n.tabDetails),
-                        Tab(text: l10n.tabMaintenance),
-                        Tab(text: l10n.tabLending),
-                        Tab(text: l10n.tabActivity),
-                        Tab(text: l10n.tabConditionHistory),
-                      ],
-                    ),
-                    Expanded(
-                      child: TabBarView(
-                        controller: tabController,
-                        children: tabViews,
+                    SliverPersistentHeader(
+                      pinned: true,
+                      delegate: _TabBarDelegate(
+                        tabController: tabController,
+                        tabLabels: [
+                          l10n.tabDetails,
+                          l10n.tabMaintenance,
+                          l10n.tabLending,
+                          l10n.tabActivity,
+                          l10n.tabConditionHistory,
+                        ],
                       ),
                     ),
                   ],
+                  body: TabBarView(
+                    controller: tabController,
+                    children: tabViews,
+                  ),
                 );
               },
             ),
@@ -426,4 +421,50 @@ class ItemDetailScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _TabBarDelegate extends SliverPersistentHeaderDelegate {
+  _TabBarDelegate({required this.tabController, required this.tabLabels});
+
+  final TabController tabController;
+  final List<String> tabLabels;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: Theme.of(context).appBarTheme.backgroundColor ?? colors.surface,
+      elevation: overlapsContent ? 1 : 0,
+      child: TabBar(
+        controller: tabController,
+        labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+        indicatorColor: colors.primary,
+        indicatorWeight: 2.0,
+        labelColor: colors.primary,
+        unselectedLabelColor: colors.onSurfaceVariant,
+        isScrollable: true,
+        tabAlignment: TabAlignment.start,
+        tabs: [
+          for (final label in tabLabels) Tab(text: label),
+        ],
+      ),
+    );
+  }
+
+  @override
+  double get maxExtent => kTextTabBarHeight;
+
+  @override
+  double get minExtent => kTextTabBarHeight;
+
+  @override
+  bool shouldRebuild(covariant _TabBarDelegate oldDelegate) =>
+      oldDelegate.tabController != tabController ||
+      oldDelegate.tabLabels != tabLabels;
 }
