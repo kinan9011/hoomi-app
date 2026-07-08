@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/items/data/items_controller.dart';
@@ -51,7 +52,10 @@ void main() {
 
   setUp(() {
     repository = _MockItemsRepository();
-    controller = ItemsController(repository: repository);
+    controller = ItemsController(
+      repository: repository,
+      cancelToken: CancelToken(),
+    );
   });
 
   test('load fetches first page with default page size 25', () async {

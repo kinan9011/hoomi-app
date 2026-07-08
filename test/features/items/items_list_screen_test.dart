@@ -32,7 +32,7 @@ class _FakeTagsRepository extends TagsRepository {
 
 class _ScreenItemsController extends ItemsController {
   _ScreenItemsController({required ItemsState initialState})
-    : super(repository: _FakeItemsRepository()) {
+    : super(repository: _FakeItemsRepository(), cancelToken: CancelToken()) {
     state = initialState;
   }
 
