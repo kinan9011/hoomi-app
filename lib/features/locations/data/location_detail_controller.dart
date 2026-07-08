@@ -430,6 +430,63 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     }
   }
 
+  Future<void> bulkSetLocation(String locationId) async {
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    await _itemsRepo.bulkEdit(
+      BulkEditRequest(
+        itemIds: ids,
+        action: BulkEditAction.setLocation,
+        value: locationId,
+      ),
+      cancelToken: _cancelToken,
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
+  Future<void> bulkAddTags(List<String> tagIds) =>
+      _bulkTags(BulkEditAction.addTags, tagIds);
+
+  Future<void> bulkRemoveTags(List<String> tagIds) =>
+      _bulkTags(BulkEditAction.removeTags, tagIds);
+
+  Future<void> _bulkTags(BulkEditAction action, List<String> tagIds) async {
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty || tagIds.isEmpty) return;
+    await _itemsRepo.bulkEdit(
+      BulkEditRequest(
+        itemIds: ids,
+        action: action,
+        value: tagIds.join(','),
+      ),
+      cancelToken: _cancelToken,
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
+  Future<void> bulkSetField(String quantityValue) async {
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    await _itemsRepo.bulkEdit(
+      BulkEditRequest(
+        itemIds: ids,
+        action: BulkEditAction.setField,
+        value: 'quantity:$quantityValue',
+      ),
+      cancelToken: _cancelToken,
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
   Future<void> _runBulk({
     required List<String> ids,
     required String Function(String) labelFor,
