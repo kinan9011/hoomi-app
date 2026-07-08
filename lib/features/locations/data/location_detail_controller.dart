@@ -486,4 +486,12 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   void setItemsViewModeForTest(ItemsViewMode mode) {
     state = state.copyWith(viewMode: mode);
   }
+
+  @visibleForTesting
+  void setBulkProgressForTest(BulkProgress? progress) {
+    state = state.copyWith(
+      bulkProgress: progress,
+      clearBulkProgress: progress == null,
+    );
+  }
 }
