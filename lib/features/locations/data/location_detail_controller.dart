@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/api/app_exception.dart';
+import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../items/data/items_controller.dart';
 import '../../items/data/items_repository.dart';
 import '../../items/models/item_models.dart';
 import '../models/location_models.dart';
+import 'items_sort.dart';
 import 'locations_repository.dart';
 
 enum LocationDetailStatus { initial, loading, loaded, notFound, failure }
@@ -115,10 +120,10 @@ class LocationDetailState {
     BulkProgress? bulkProgress,
     bool clearBulkProgress = false,
   }) {
+    // locationIds is locked to [locationId]; ignore any incoming change.
     final nextQuery = (query ?? this.query).copyWith(
           locationIds: (query ?? this.query).locationIds,
         );
-    // locationIds is locked to [locationId]; ignore any incoming change.
     return LocationDetailState(
       locationId: locationId,
       status: status ?? this.status,
@@ -148,7 +153,7 @@ final locationDetailControllerProvider = StateNotifierProvider.autoDispose.famil
     repository: ref.read(locationsRepositoryProvider),
     itemsRepository: ref.read(itemsRepositoryProvider),
     cancelToken: cancelToken,
-  )..load();
+  ).._loadInitial();
 });
 
 class LocationDetailController extends StateNotifier<LocationDetailState> {
@@ -165,115 +170,233 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   final LocationsRepository _repository;
   final ItemsRepository _itemsRepo;
   final CancelToken _cancelToken;
+  SharedPreferencesAsync? _prefsInst;
+  SharedPreferencesAsync get _prefs => _prefsInst ??= SharedPreferencesAsync();
+  Timer? _searchDebounce;
+  int _requestId = 0;
 
-  Future<void> load() async {
-    state = state.copyWith(status: LocationDetailStatus.loading, clearError: true);
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadInitial() async {
+    await _loadPrefsViewMode();
+    await _loadLocation();
+    await _loadPage(state.query, showLoading: true);
+  }
+
+  /// Public retry hook — alias for [reload]. Kept so the screen's
+  /// `onRetry: controller.load` (existing pre-Task-4 call site) keeps working.
+  Future<void> load() => reload();
+
+  Future<void> _loadPrefsViewMode() async {
     try {
-      final location = await _repository.getLocation(state.locationId, cancelToken: _cancelToken);
-      FloorPlan? floorPlan;
-      try {
-        floorPlan = await _repository.fetchFloorPlan(state.locationId, cancelToken: _cancelToken);
-      } on DioException catch (e) {
-        if (e.type == DioExceptionType.cancel) return;
-        // fetchFloorPlan already returns null on 404 via its own try/catch,
-        // but any other error also results in no floor plan (non-blocking).
-        printLog('[LocationDetailController] fetchFloorPlan non-blocking error: $e');
-        floorPlan = null;
-      } catch (e) {
-        // fetchFloorPlan already returns null on 404 via its own try/catch,
-        // but any other error also results in no floor plan (non-blocking).
-        printLog('[LocationDetailController] fetchFloorPlan non-blocking error: $e');
-        floorPlan = null;
+      final stored = await _prefs.getString(Env.keyItemsViewMode);
+      if (stored == 'table') {
+        state = state.copyWith(viewMode: ItemsViewMode.table);
       }
-      final itemsPage = await _itemsRepo.fetchItems(
-        ItemsQuery(locationIds: [state.locationId], page: 1, pageSize: 25),
-        cancelToken: _cancelToken,
-      );
+    } catch (_) {
+      // keep default grid
+    }
+  }
+
+  Future<void> _loadLocation() async {
+    try {
+      final loc = await _repository.getLocation(state.locationId, cancelToken: _cancelToken);
+      FloorPlan? fp;
+      try {
+        fp = await _repository.fetchFloorPlan(state.locationId, cancelToken: _cancelToken);
+      } catch (e) {
+        printLog('[LocationDetailController] fetchFloorPlan: $e');
+      }
       if (mounted) {
         state = state.copyWith(
           status: LocationDetailStatus.loaded,
-          location: location,
-          floorPlan: floorPlan,
-          items: itemsPage.items,
-          total: itemsPage.total,
-          page: 1,
-        );
-      }
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[LocationDetailController] load failed');
-      if (mounted) {
-        state = state.copyWith(
-          status: LocationDetailStatus.failure,
-          error: e,
+          location: loc,
+          floorPlan: fp,
         );
       }
     } on NotFoundException {
       if (mounted) state = state.copyWith(status: LocationDetailStatus.notFound);
-    } catch (error) {
-      printError(error, null, '[LocationDetailController] load failed');
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (mounted) state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+    } catch (e) {
+      if (mounted) state = state.copyWith(status: LocationDetailStatus.failure, error: e);
+    }
+  }
+
+  Future<void> _loadPage(ItemsQuery query, {required bool showLoading}) async {
+    final requestId = ++_requestId;
+    if (showLoading) {
+      state = state.copyWith(
+        query: query,
+        status: state.items.isEmpty ? LocationDetailStatus.loading : state.status,
+        clearError: true,
+      );
+    } else {
+      state = state.copyWith(query: query, clearError: true);
+    }
+    try {
+      final page = await _itemsRepo.fetchItems(query, cancelToken: _cancelToken);
+      if (requestId != _requestId) return;
+      final items = sortItemsClient(page.items, query.sort);
+      state = state.copyWith(
+        query: query,
+        items: items,
+        total: page.total,
+        page: query.page,
+        status: items.isEmpty ? LocationDetailStatus.loaded : state.status,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (requestId != _requestId) return;
       if (mounted) {
         state = state.copyWith(
-          status: LocationDetailStatus.failure,
-          error: error,
+          status: state.items.isEmpty ? LocationDetailStatus.failure : state.status,
+          error: e,
+        );
+      }
+    } catch (e) {
+      if (requestId != _requestId) return;
+      if (mounted) {
+        state = state.copyWith(
+          status: state.items.isEmpty ? LocationDetailStatus.failure : state.status,
+          error: e,
         );
       }
     }
   }
 
+  void updateSearch(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: Env.searchDebounceMsec), () {
+      _loadPage(state.query.copyWith(search: value.trim(), page: 1), showLoading: false);
+    });
+  }
+
+  Future<void> applyFilters({
+    // locationIds ignored — locked to [state.locationId] via LocationDetailState.copyWith
+    // ignore: avoid_unused_constructor_parameters
+    List<String>? locationIds,
+    List<String>? tagIds,
+    bool? includeArchived,
+    PhotoFilter? photoFilter,
+    int? pageSize,
+    bool? negateTags,
+    List<String>? customFieldFilters,
+  }) async {
+    await _loadPage(
+      state.query.copyWith(
+        tagIds: tagIds ?? state.query.tagIds,
+        includeArchived: includeArchived ?? state.query.includeArchived,
+        photoFilter: photoFilter ?? state.query.photoFilter,
+        pageSize: pageSize ?? state.query.pageSize,
+        negateTags: negateTags ?? state.query.negateTags,
+        customFieldFilters: customFieldFilters ?? state.query.customFieldFilters,
+        page: 1,
+      ),
+      showLoading: false,
+    );
+  }
+
+  Future<void> applySort(ItemsSort sort) async {
+    await _loadPage(state.query.copyWith(sort: sort, page: 1), showLoading: false);
+  }
+
+  Future<void> clearFilters() async {
+    await _loadPage(
+      state.query.copyWith(
+        search: '',
+        tagIds: const <String>[],
+        includeArchived: false,
+        photoFilter: PhotoFilter.any,
+        sort: ItemsSort.newest,
+        pageSize: 25,
+        negateTags: false,
+        customFieldFilters: const <String>[],
+        page: 1,
+      ),
+      showLoading: false,
+    );
+  }
+
+  Future<void> setViewMode(ItemsViewMode mode) async {
+    state = state.copyWith(viewMode: mode);
+    await _prefs.setString(Env.keyItemsViewMode, mode.name);
+  }
+
   Future<void> loadMore() async {
     if (state.isLoadingMore || !state.hasMore) return;
-    state = state.copyWith(isLoadingMore: true);
+    state = state.copyWith(isLoadingMore: true, clearError: true);
+    final nextQuery = state.query.copyWith(page: state.page + 1);
     try {
-      final nextPage = state.page + 1;
-      final itemsPage = await _itemsRepo.fetchItems(
-        ItemsQuery(locationIds: [state.locationId], page: nextPage, pageSize: 25),
-        cancelToken: _cancelToken,
+      final page = await _itemsRepo.fetchItems(nextQuery, cancelToken: _cancelToken);
+      final combined = sortItemsClient([...state.items, ...page.items], nextQuery.sort);
+      state = state.copyWith(
+        query: nextQuery,
+        items: combined,
+        total: page.total,
+        page: nextQuery.page,
+        isLoadingMore: false,
       );
-      if (mounted) {
-        state = state.copyWith(
-          items: [...state.items, ...itemsPage.items],
-          total: itemsPage.total,
-          page: nextPage,
-          isLoadingMore: false,
-        );
-      }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[LocationDetailController] loadMore failed');
-      if (mounted) state = state.copyWith(isLoadingMore: false, error: e);
-    } catch (error) {
-      printError(error, null, '[LocationDetailController] loadMore failed');
-      if (mounted) state = state.copyWith(isLoadingMore: false, error: error);
+      state = state.copyWith(isLoadingMore: false, error: e);
+    } catch (e) {
+      state = state.copyWith(isLoadingMore: false, error: e);
     }
+  }
+
+  void enterSelection(String id) {
+    state = state.copyWith(selectedItemIds: {id});
+  }
+
+  void toggleSelection(String id) {
+    final next = {...state.selectedItemIds};
+    if (!next.add(id)) next.remove(id);
+    state = state.copyWith(selectedItemIds: next);
+  }
+
+  void clearSelection() {
+    state = state.copyWith(selectedItemIds: const <String>{});
+  }
+
+  Future<void> reload() async {
+    _searchDebounce?.cancel();
+    state = LocationDetailState.initial(state.locationId);
+    await _loadPrefsViewMode();
+    await _loadLocation();
+    await _loadPage(state.query, showLoading: true);
   }
 
   Future<void> deleteLocation(BuildContext context) async {
     try {
       await _repository.deleteLocation(state.locationId, cancelToken: _cancelToken);
       if (mounted && context.mounted) Navigator.of(context).maybePop();
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      printError(e, null, '[LocationDetailController] deleteLocation failed');
-      if (mounted) {
-        state = state.copyWith(
-          status: LocationDetailStatus.failure,
-          error: e,
-        );
-      }
-    } catch (error) {
-      printError(error, null, '[LocationDetailController] deleteLocation failed');
-      if (mounted) {
-        state = state.copyWith(
-          status: LocationDetailStatus.failure,
-          error: error,
-        );
-      }
+    } catch (e) {
+      state = state.copyWith(error: e);
     }
   }
 
-  Future<void> reload() async {
-    state = LocationDetailState.initial(state.locationId);
-    await load();
+  @visibleForTesting
+  void setItemsForTest(List<ItemSummary> items) {
+    state = state.copyWith(
+      items: items,
+      total: items.length,
+      status: LocationDetailStatus.loaded,
+    );
+  }
+
+  @visibleForTesting
+  void setTotalForTest(int total) {
+    state = state.copyWith(total: total);
+  }
+
+  @visibleForTesting
+  void setItemsViewModeForTest(ItemsViewMode mode) {
+    state = state.copyWith(viewMode: mode);
   }
 }
