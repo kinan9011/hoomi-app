@@ -11,6 +11,7 @@ import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
 import '../models/item_models.dart';
+import '../../locations/data/items_sort.dart';
 import 'items_repository.dart';
 
 enum ItemsStatus { initial, loading, loaded, empty, failure }
@@ -534,27 +535,8 @@ class ItemsController extends StateNotifier<ItemsState> {
     }
   }
 
-  List<ItemSummary> _sortItems(List<ItemSummary> items, ItemsSort sort) {
-    final sorted = [...items];
-
-    num itemValue(ItemSummary item) =>
-        item.insuranceValue ?? item.purchasePrice ?? 0;
-
-    switch (sort) {
-      case ItemsSort.valueHigh:
-        sorted.sort((a, b) => itemValue(b).compareTo(itemValue(a)));
-      case ItemsSort.valueLow:
-        sorted.sort((a, b) => itemValue(a).compareTo(itemValue(b)));
-      case ItemsSort.name:
-        sorted.sort(
-          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-        );
-      case ItemsSort.newest || ItemsSort.updated:
-        break;
-    }
-
-    return sorted;
-  }
+  List<ItemSummary> _sortItems(List<ItemSummary> items, ItemsSort sort) =>
+      sortItemsClient(items, sort);
 
   bool _isSupportedSetFieldValue(String value) {
     final parts = value.split(':');
