@@ -13901,6 +13901,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lending history'**
   String get lendingNoHistory;
+
+  /// No description provided for @locationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items at this location'**
+  String get locationSearchHint;
+
+  /// No description provided for @locationFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get locationFilterTooltip;
+
+  /// No description provided for @locationSortTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get locationSortTooltip;
+
+  /// No description provided for @locationViewToggleGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get locationViewToggleGrid;
+
+  /// No description provided for @locationViewToggleTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Table view'**
+  String get locationViewToggleTable;
+
+  /// No description provided for @locationLabelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print location label'**
+  String get locationLabelAction;
+
+  /// No description provided for @locationLabelDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location label'**
+  String get locationLabelDialogTitle;
+
+  /// No description provided for @locationLabelDownloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PNG'**
+  String get locationLabelDownloadAction;
+
+  /// No description provided for @locationLabelPrintAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get locationLabelPrintAction;
+
+  /// No description provided for @locationBreadcrumbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Path'**
+  String get locationBreadcrumbLabel;
+
+  /// No description provided for @locationItemCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0 {No items} =1 {1 item} other {{count} items}}'**
+  String locationItemCountLabel(int count);
+
+  /// No description provided for @locationBulkMaintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create maintenance entry'**
+  String get locationBulkMaintenanceTitle;
+
+  /// No description provided for @locationBulkDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate items'**
+  String get locationBulkDuplicateTitle;
+
+  /// No description provided for @locationBulkDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}'**
+  String locationBulkDeleteConfirm(int count);
+
+  /// No description provided for @locationBulkDeleteDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the selected items.'**
+  String get locationBulkDeleteDescription;
+
+  /// No description provided for @locationBulkProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String locationBulkProgressLabel(int done, int total);
+
+  /// No description provided for @locationBulkCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get locationBulkCancel;
+
+  /// No description provided for @locationBulkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1 {1 item processed} other {{count} items processed}}'**
+  String locationBulkDone(int count);
+
+  /// No description provided for @locationBulkPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} succeeded, {failed} failed'**
+  String locationBulkPartial(int done, int failed);
+
+  /// No description provided for @locationBulkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk action could not be completed.'**
+  String get locationBulkFailed;
+
+  /// No description provided for @locationBulkMaintenanceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get locationBulkMaintenanceName;
+
+  /// No description provided for @locationBulkMaintenanceCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get locationBulkMaintenanceCost;
+
+  /// No description provided for @locationBulkMaintenanceNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get locationBulkMaintenanceNotes;
+
+  /// No description provided for @locationBulkMaintenanceScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled date'**
+  String get locationBulkMaintenanceScheduled;
+
+  /// No description provided for @locationBulkMaintenanceApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to {count} items'**
+  String locationBulkMaintenanceApply(int count);
+
+  /// No description provided for @locationBulkDuplicateCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How many copies per item?'**
+  String get locationBulkDuplicateCountLabel;
+
+  /// No description provided for @locationBulkDuplicateSuffixLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name suffix (optional)'**
+  String get locationBulkDuplicateSuffixLabel;
+
+  /// No description provided for @locationBulkDuplicateApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate {count} items'**
+  String locationBulkDuplicateApply(int count);
 }
 
 class _AppLocalizationsDelegate

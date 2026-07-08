@@ -7411,4 +7411,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lendingNoHistory => 'No lending history';
+
+  @override
+  String get locationSearchHint => 'Search items at this location';
+
+  @override
+  String get locationFilterTooltip => 'Filter';
+
+  @override
+  String get locationSortTooltip => 'Sort';
+
+  @override
+  String get locationViewToggleGrid => 'Grid view';
+
+  @override
+  String get locationViewToggleTable => 'Table view';
+
+  @override
+  String get locationLabelAction => 'Print location label';
+
+  @override
+  String get locationLabelDialogTitle => 'Location label';
+
+  @override
+  String get locationLabelDownloadAction => 'Download PNG';
+
+  @override
+  String get locationLabelPrintAction => 'Print';
+
+  @override
+  String get locationBreadcrumbLabel => 'Path';
+
+  @override
+  String locationItemCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationBulkMaintenanceTitle => 'Create maintenance entry';
+
+  @override
+  String get locationBulkDuplicateTitle => 'Duplicate items';
+
+  @override
+  String locationBulkDeleteConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count items?',
+      one: 'Delete 1 item?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationBulkDeleteDescription =>
+      'This permanently removes the selected items.';
+
+  @override
+  String locationBulkProgressLabel(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get locationBulkCancel => 'Cancel';
+
+  @override
+  String locationBulkDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items processed',
+      one: '1 item processed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationBulkPartial(int done, int failed) {
+    return '$done succeeded, $failed failed';
+  }
+
+  @override
+  String get locationBulkFailed => 'Bulk action could not be completed.';
+
+  @override
+  String get locationBulkMaintenanceName => 'Task name';
+
+  @override
+  String get locationBulkMaintenanceCost => 'Cost';
+
+  @override
+  String get locationBulkMaintenanceNotes => 'Notes';
+
+  @override
+  String get locationBulkMaintenanceScheduled => 'Scheduled date';
+
+  @override
+  String locationBulkMaintenanceApply(int count) {
+    return 'Apply to $count items';
+  }
+
+  @override
+  String get locationBulkDuplicateCountLabel => 'How many copies per item?';
+
+  @override
+  String get locationBulkDuplicateSuffixLabel => 'Name suffix (optional)';
+
+  @override
+  String locationBulkDuplicateApply(int count) {
+    return 'Duplicate $count items';
+  }
 }

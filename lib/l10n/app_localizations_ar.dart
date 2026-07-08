@@ -7375,4 +7375,122 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lendingNoHistory => 'لا يوجد سجل إعارات';
+
+  @override
+  String get locationSearchHint => 'ابحث في عناصر هذا الموقع';
+
+  @override
+  String get locationFilterTooltip => 'تصفية';
+
+  @override
+  String get locationSortTooltip => 'ترتيب';
+
+  @override
+  String get locationViewToggleGrid => 'عرض شبكي';
+
+  @override
+  String get locationViewToggleTable => 'عرض جدولي';
+
+  @override
+  String get locationLabelAction => 'طباعة ملصق الموقع';
+
+  @override
+  String get locationLabelDialogTitle => 'ملصق الموقع';
+
+  @override
+  String get locationLabelDownloadAction => 'تنزيل PNG';
+
+  @override
+  String get locationLabelPrintAction => 'طباعة';
+
+  @override
+  String get locationBreadcrumbLabel => 'المسار';
+
+  @override
+  String locationItemCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationBulkMaintenanceTitle => 'إنشاء مهمة صيانة';
+
+  @override
+  String get locationBulkDuplicateTitle => 'تكرار العناصر';
+
+  @override
+  String locationBulkDeleteConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حذف $count عناصر؟',
+      one: 'حذف عنصر واحد؟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get locationBulkDeleteDescription =>
+      'سيؤدي ذلك إلى إزالة العناصر المحددة نهائيًا.';
+
+  @override
+  String locationBulkProgressLabel(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get locationBulkCancel => 'إلغاء';
+
+  @override
+  String locationBulkDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم معالجة $count عناصر',
+      one: 'تم معالجة عنصر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String locationBulkPartial(int done, int failed) {
+    return 'نجح $done وفشل $failed';
+  }
+
+  @override
+  String get locationBulkFailed => 'تعذر إكمال الإجراء المجمع.';
+
+  @override
+  String get locationBulkMaintenanceName => 'اسم المهمة';
+
+  @override
+  String get locationBulkMaintenanceCost => 'التكلفة';
+
+  @override
+  String get locationBulkMaintenanceNotes => 'ملاحظات';
+
+  @override
+  String get locationBulkMaintenanceScheduled => 'تاريخ الجدولة';
+
+  @override
+  String locationBulkMaintenanceApply(int count) {
+    return 'تطبيق على $count عناصر';
+  }
+
+  @override
+  String get locationBulkDuplicateCountLabel => 'كم نسخة لكل عنصر؟';
+
+  @override
+  String get locationBulkDuplicateSuffixLabel => 'لاحقة الاسم (اختياري)';
+
+  @override
+  String locationBulkDuplicateApply(int count) {
+    return 'تكرار $count عناصر';
+  }
 }

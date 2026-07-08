@@ -4345,5 +4345,54 @@
   "lendingSectionActive": "Active",
   "lendingSectionHistory": "History",
   "lendingNoActiveLoans": "No active loans",
-  "lendingNoHistory": "No lending history"
+  "lendingNoHistory": "No lending history",
+  "locationSearchHint": "Search items at this location",
+  "locationFilterTooltip": "Filter",
+  "locationSortTooltip": "Sort",
+  "locationViewToggleGrid": "Grid view",
+  "locationViewToggleTable": "Table view",
+  "locationLabelAction": "Print location label",
+  "locationLabelDialogTitle": "Location label",
+  "locationLabelDownloadAction": "Download PNG",
+  "locationLabelPrintAction": "Print",
+  "locationBreadcrumbLabel": "Path",
+  "locationItemCountLabel": "{count, plural, =0 {No items} =1 {1 item} other {{count} items}}",
+  "@locationItemCountLabel": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "locationBulkMaintenanceTitle": "Create maintenance entry",
+  "locationBulkDuplicateTitle": "Duplicate items",
+  "locationBulkDeleteConfirm": "{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}",
+  "@locationBulkDeleteConfirm": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "locationBulkDeleteDescription": "This permanently removes the selected items.",
+  "locationBulkProgressLabel": "{done} of {total}",
+  "@locationBulkProgressLabel": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "locationBulkCancel": "Cancel",
+  "locationBulkDone": "{count, plural, =1 {1 item processed} other {{count} items processed}}",
+  "@locationBulkDone": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "locationBulkPartial": "{done} succeeded, {failed} failed",
+  "@locationBulkPartial": {
+    "placeholders": { "done": { "type": "int" }, "failed": { "type": "int" } }
+  },
+  "locationBulkFailed": "Bulk action could not be completed.",
+  "locationBulkMaintenanceName": "Task name",
+  "locationBulkMaintenanceCost": "Cost",
+  "locationBulkMaintenanceNotes": "Notes",
+  "locationBulkMaintenanceScheduled": "Scheduled date",
+  "locationBulkMaintenanceApply": "Apply to {count} items",
+  "@locationBulkMaintenanceApply": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "locationBulkDuplicateCountLabel": "How many copies per item?",
+  "locationBulkDuplicateSuffixLabel": "Name suffix (optional)",
+  "locationBulkDuplicateApply": "Duplicate {count} items",
+  "@locationBulkDuplicateApply": {
+    "placeholders": { "count": { "type": "int" } }
+  }
 }
