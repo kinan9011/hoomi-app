@@ -122,7 +122,7 @@ class LocationDetailState {
   }) {
     // locationIds is locked to [locationId]; ignore any incoming change.
     final nextQuery = (query ?? this.query).copyWith(
-          locationIds: (query ?? this.query).locationIds,
+          locationIds: this.query.locationIds,
         );
     return LocationDetailState(
       locationId: locationId,
@@ -194,7 +194,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   Future<void> _loadPrefsViewMode() async {
     try {
       final stored = await _prefs.getString(Env.keyItemsViewMode);
-      if (stored == 'table') {
+      if (stored == ItemsViewMode.table.name) {
         state = state.copyWith(viewMode: ItemsViewMode.table);
       }
     } catch (_) {
@@ -366,6 +366,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
 
   Future<void> reload() async {
     _searchDebounce?.cancel();
+    _requestId++;
     state = LocationDetailState.initial(state.locationId);
     await _loadPrefsViewMode();
     await _loadLocation();

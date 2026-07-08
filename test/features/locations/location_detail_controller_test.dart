@@ -41,6 +41,13 @@ void main() {
     expect(s.query.locationIds, ['loc-1']);
   });
 
+  test('copyWith enforces locked locationIds even when caller supplies different value', () {
+    final s = controller.state.copyWith(
+      query: controller.state.query.copyWith(locationIds: const ['evil-id']),
+    );
+    expect(s.query.locationIds, ['loc-1']);
+  });
+
   final items = [
     ItemSummary(
       id: 'item-1',
