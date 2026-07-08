@@ -382,6 +382,92 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     }
   }
 
+  Future<void> bulkDelete() async {
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    await _runBulk(
+      ids: ids,
+      labelFor: (id) => _labelForId(id),
+      action: (id) => _itemsRepo.deleteItem(id, cancelToken: _cancelToken),
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
+  Future<void> bulkDuplicate({int count = 1, String? nameSuffix}) async {
+    // ponytail: count parameter reserved for future server-side bulk endpoint.
+    // Client-loop path issues one duplicate request per selected item.
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    await _runBulk(
+      ids: ids,
+      labelFor: (id) => _labelForId(id),
+      action: (id) => _itemsRepo.duplicateItem(
+        id,
+        ItemDuplicateRequest(nameSuffix: nameSuffix),
+        cancelToken: _cancelToken,
+      ),
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
+  Future<void> bulkCreateMaintenance(MaintenanceEntryCreate body) async {
+    final ids = state.selectedItemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    await _runBulk(
+      ids: ids,
+      labelFor: (id) => _labelForId(id),
+      action: (id) => _itemsRepo.createMaintenanceEntry(id, body, cancelToken: _cancelToken),
+    );
+    if (mounted) {
+      state = state.copyWith(selectedItemIds: const <String>{});
+      await reload();
+    }
+  }
+
+  Future<void> _runBulk({
+    required List<String> ids,
+    required String Function(String) labelFor,
+    required Future<void> Function(String) action,
+  }) async {
+    for (var i = 0; i < ids.length; i++) {
+      if (state.bulkProgress?.status == BulkProgressStatus.cancelling) break;
+      final id = ids[i];
+      state = state.copyWith(
+        bulkProgress: BulkProgress(
+          done: i,
+          total: ids.length,
+          currentLabel: labelFor(id),
+          status: BulkProgressStatus.running,
+        ),
+      );
+      try {
+        await action(id);
+      } catch (e) {
+        printLog('[LocationDetailController] bulk op failed for $id: $e');
+      }
+    }
+    state = state.copyWith(clearBulkProgress: true);
+  }
+
+  void cancelBulkProgress() {
+    final p = state.bulkProgress;
+    if (p == null) return;
+    state = state.copyWith(
+      bulkProgress: p.copyWith(status: BulkProgressStatus.cancelling),
+    );
+  }
+
+  String _labelForId(String id) {
+    if (state.items.isEmpty) return id;
+    return state.items.firstWhere((i) => i.id == id, orElse: () => state.items.first).name;
+  }
+
   @visibleForTesting
   void setItemsForTest(List<ItemSummary> items) {
     state = state.copyWith(

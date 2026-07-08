@@ -6,6 +6,7 @@ import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/locations/data/location_detail_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockItemsRepository extends Mock implements ItemsRepository {}
 
@@ -14,6 +15,9 @@ class _FakeLocationsRepository extends Fake implements LocationsRepository {}
 void main() {
   setUpAll(() {
     registerFallbackValue(const ItemsQuery());
+    registerFallbackValue(const ItemDuplicateRequest());
+    registerFallbackValue(const MaintenanceEntryCreate(name: 'x'));
+    SharedPreferences.setMockInitialValues({});
   });
 
   late _MockItemsRepository itemsRepo;
@@ -141,5 +145,117 @@ void main() {
     await controller.loadMore();
     expect(controller.state.items.length, 3);
     expect(controller.state.selectedItemIds.contains('item-1'), isTrue);
+  });
+
+  // Task 5: bulk delete / duplicate / maintenance
+
+  test('bulkDelete loops, clears selection on done', () async {
+    controller.setItemsForTest(items);
+    controller.toggleSelection('item-1');
+    controller.toggleSelection('item-2');
+    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
+        .thenAnswer((_) async {});
+    await controller.bulkDelete();
+    verify(() => itemsRepo.deleteItem('item-1', cancelToken: any(named: 'cancelToken')))
+        .called(1);
+    verify(() => itemsRepo.deleteItem('item-2', cancelToken: any(named: 'cancelToken')))
+        .called(1);
+    expect(controller.state.selectedItemIds, isEmpty);
+    expect(controller.state.bulkProgress, isNull);
+  });
+
+  test('bulkDelete continues after per-item failure', () async {
+    controller.setItemsForTest(items);
+    controller.toggleSelection('item-1');
+    controller.toggleSelection('item-2');
+    var calls = 0;
+    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
+        .thenAnswer((_) async {
+      calls++;
+      if (calls == 1) throw DioException(requestOptions: RequestOptions(path: '/'));
+    });
+    await controller.bulkDelete();
+    expect(calls, 2);
+    expect(controller.state.selectedItemIds, isEmpty);
+  });
+
+  test('bulkDuplicate calls duplicateItem once per selected item with nameSuffix', () async {
+    controller.setItemsForTest(items);
+    controller.toggleSelection('item-1');
+    controller.toggleSelection('item-2');
+    when(
+      () => itemsRepo.duplicateItem(
+        any(),
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => ItemDetail(
+          id: 'new',
+          assetId: 'A-001',
+          name: 'X',
+          quantity: 1,
+          createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-02T09:45:00.000Z'),
+        ));
+    await controller.bulkDuplicate(nameSuffix: ' (Copy)');
+    final captured = verify(() => itemsRepo.duplicateItem(
+          captureAny(),
+          captureAny(),
+          cancelToken: any(named: 'cancelToken'),
+        )).captured;
+    expect(captured.length, 4);
+    final ids = captured.whereType<String>().toList();
+    final reqs = captured.whereType<ItemDuplicateRequest>().toList();
+    expect(ids, containsAll(['item-1', 'item-2']));
+    expect(reqs.every((r) => r.nameSuffix == ' (Copy)'), isTrue);
+    expect(controller.state.selectedItemIds, isEmpty);
+  });
+
+  test('bulkCreateMaintenance posts same body to each item', () async {
+    controller.setItemsForTest(items);
+    controller.toggleSelection('item-1');
+    controller.toggleSelection('item-2');
+    const body = MaintenanceEntryCreate(name: 'Oil change');
+    when(() => itemsRepo.createMaintenanceEntry(
+          any(),
+          any(),
+          cancelToken: any(named: 'cancelToken'),
+        )).thenAnswer((_) async => MaintenanceEntrySummary(
+          id: 'm-1',
+          itemId: 'item-1',
+          name: 'Oil change',
+        ));
+    await controller.bulkCreateMaintenance(body);
+    verify(() => itemsRepo.createMaintenanceEntry(
+          'item-1',
+          body,
+          cancelToken: any(named: 'cancelToken'),
+        )).called(1);
+    verify(() => itemsRepo.createMaintenanceEntry(
+          'item-2',
+          body,
+          cancelToken: any(named: 'cancelToken'),
+        )).called(1);
+    expect(controller.state.selectedItemIds, isEmpty);
+  });
+
+  test('cancelBulkProgress stops new dispatch during delete loop', () async {
+    controller.setItemsForTest(items);
+    controller.toggleSelection('item-1');
+    controller.toggleSelection('item-2');
+    controller.toggleSelection('item-3');
+    when(() => itemsRepo.deleteItem(any(), cancelToken: any(named: 'cancelToken')))
+        .thenAnswer((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    });
+    final fut = controller.bulkDelete();
+    await Future<void>.delayed(const Duration(milliseconds: 1));
+    controller.cancelBulkProgress();
+    await fut;
+    final calls = verify(() => itemsRepo.deleteItem(
+          captureAny(),
+          cancelToken: any(named: 'cancelToken'),
+        )).captured.length;
+    expect(calls, lessThan(3));
   });
 }
