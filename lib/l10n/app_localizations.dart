@@ -14075,6 +14075,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duplicate {count} items'**
   String locationBulkDuplicateApply(int count);
+
+  /// Label for the new-tag FAB on the tags list
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get tagsNewTag;
+
+  /// Tooltip / menu label to edit a tag from the tags list
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tag'**
+  String get tagsMenuEdit;
+
+  /// Tooltip / menu label to delete a tag from the tags list
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get tagsMenuDelete;
 }
 
 class _AppLocalizationsDelegate

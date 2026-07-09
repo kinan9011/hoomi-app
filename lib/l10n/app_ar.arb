@@ -2644,5 +2644,8 @@
   "locationBulkDuplicateCountLabel": "كم نسخة لكل عنصر؟",
   "locationBulkDuplicateSuffixLabel": "لاحقة الاسم (اختياري)",
   "locationBulkDuplicateDefaultSuffix": " (نسخة)",
-  "locationBulkDuplicateApply": "تكرار {count} عناصر"
+  "locationBulkDuplicateApply": "تكرار {count} عناصر",
+  "tagsNewTag": "علامة جديدة",
+  "tagsMenuEdit": "تعديل العلامة",
+  "tagsMenuDelete": "حذف العلامة"
 }

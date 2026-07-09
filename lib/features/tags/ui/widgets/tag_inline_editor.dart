@@ -118,12 +118,16 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
             Row(
               children: [
                 TextButton(
-                  onPressed: isSubmitting ? null : widget.onDone,
+                  onPressed: isSubmitting ? null : () {
+                    Navigator.of(context).pop();
+                    widget.onDone?.call();
+                  },
                   child: const Text('Cancel'),
                 ),
                 const Spacer(),
                 FilledButton(
                   onPressed: isSubmitting ? null : () async {
+                    final navigator = Navigator.of(context);
                     final color = _hexController.text.trim();
                     if (color.isNotEmpty && !isValidTagHexColor(color)) {
                       setState(() => _hexError = 'Invalid hex');
@@ -151,6 +155,7 @@ class _TagInlineEditorState extends ConsumerState<TagInlineEditor> {
                     if (mounted &&
                         ref.read(taxonomyControllerProvider).mutationStatus ==
                             TaxonomyMutationStatus.success) {
+                      navigator.pop();
                       widget.onDone?.call();
                     }
                   },

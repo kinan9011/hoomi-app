@@ -4395,5 +4395,17 @@
   "locationBulkDuplicateApply": "Duplicate {count} items",
   "@locationBulkDuplicateApply": {
     "placeholders": { "count": { "type": "int" } }
+  },
+  "tagsNewTag": "New tag",
+  "@tagsNewTag": {
+    "description": "Label for the new-tag FAB on the tags list"
+  },
+  "tagsMenuEdit": "Edit tag",
+  "@tagsMenuEdit": {
+    "description": "Tooltip / menu label to edit a tag from the tags list"
+  },
+  "tagsMenuDelete": "Delete tag",
+  "@tagsMenuDelete": {
+    "description": "Tooltip / menu label to delete a tag from the tags list"
   }
 }

@@ -7496,4 +7496,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String locationBulkDuplicateApply(int count) {
     return 'تكرار $count عناصر';
   }
+
+  @override
+  String get tagsNewTag => 'علامة جديدة';
+
+  @override
+  String get tagsMenuEdit => 'تعديل العلامة';
+
+  @override
+  String get tagsMenuDelete => 'حذف العلامة';
 }

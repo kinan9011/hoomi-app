@@ -7532,4 +7532,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String locationBulkDuplicateApply(int count) {
     return 'Duplicate $count items';
   }
+
+  @override
+  String get tagsNewTag => 'New tag';
+
+  @override
+  String get tagsMenuEdit => 'Edit tag';
+
+  @override
+  String get tagsMenuDelete => 'Delete tag';
 }
