@@ -36,8 +36,9 @@ class DetailsTabView extends StatelessWidget {
       builder: (context, ref, _) {
         final l10n = AppLocalizations.of(context)!;
         final state = ref.watch(itemDetailControllerProvider(itemId));
-        final controller =
-            ref.read(itemDetailControllerProvider(itemId).notifier);
+        final controller = ref.read(
+          itemDetailControllerProvider(itemId).notifier,
+        );
 
         return RefreshIndicator(
           onRefresh: controller.refresh,
@@ -48,7 +49,7 @@ class DetailsTabView extends StatelessWidget {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ItemPhotoGallery(photos: detail.photos),
+                        ItemPhotoGallery(itemId: itemId, photos: detail.photos),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailHeader(item: detail),
                         const SizedBox(height: HoomiSpacing.md),
@@ -67,7 +68,10 @@ class DetailsTabView extends StatelessWidget {
                           flex: 5,
                           child: Column(
                             children: [
-                              ItemPhotoGallery(photos: detail.photos),
+                              ItemPhotoGallery(
+                                itemId: itemId,
+                                photos: detail.photos,
+                              ),
                             ],
                           ),
                         ),
@@ -145,5 +149,4 @@ class DetailsTabView extends StatelessWidget {
       },
     );
   }
-
 }

@@ -1,13 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../api/dio_provider.dart';
 import '../theme/hoomi_colors.dart';
 import 'shimmer_box.dart';
 
 /// Wraps [CachedNetworkImage] with a shimmer placeholder, error fallback, and
 /// optional thumbnail resize parameters (`?w=WIDTH&q=QUALITY`) appended to the
-/// URL when the backend supports image resizing.
-class HoomiNetworkImage extends StatelessWidget {
+/// URL when the backend supports image resizing. Sends the active auth token
+/// as a Bearer header so attachment endpoints return the image instead of 401.
+class HoomiNetworkImage extends ConsumerWidget {
   const HoomiNetworkImage({
     super.key,
     required this.url,
@@ -38,10 +41,15 @@ class HoomiNetworkImage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final token = ref.watch(activeAuthTokenProvider);
+    final headers = token != null
+        ? <String, String>{'Authorization': 'Bearer $token'}
+        : const <String, String>{};
     return CachedNetworkImage(
       imageUrl: _resolvedUrl,
+      httpHeaders: headers,
       width: width,
       height: height,
       fit: fit,
@@ -60,10 +68,7 @@ class HoomiNetworkImage extends StatelessWidget {
             width: width,
             height: height,
             color: colors.surfaceAlt,
-            child: Icon(
-              Icons.broken_image_outlined,
-              color: colors.inkMuted,
-            ),
+            child: Icon(Icons.broken_image_outlined, color: colors.inkMuted),
           ),
     );
   }

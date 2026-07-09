@@ -292,6 +292,15 @@ void main() {
         },
       ]);
 
+      final blankUpdate = const ItemUpdateRequest(
+        name: 'Lamp',
+        locationId: 'loc-1',
+      ).toJson();
+      expect(blankUpdate, isNot(contains('insuranceValue')));
+      expect(blankUpdate, isNot(contains('purchasePrice')));
+      expect(blankUpdate, isNot(contains('soldPrice')));
+      expect(blankUpdate, isNot(contains('barcode')));
+
       final patchRequest = ItemPatchRequest(
         quantity: 4,
         locationId: 'loc-2',

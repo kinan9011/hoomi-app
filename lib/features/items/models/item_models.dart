@@ -52,7 +52,7 @@ class ItemSummary with _$ItemSummary {
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? warrantyExpires,
     String? barcode,
@@ -128,7 +128,7 @@ class ItemDetail with _$ItemDetail {
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? purchaseTime,
     String? purchaseFrom,
@@ -139,19 +139,19 @@ class ItemDetail with _$ItemDetail {
     String? insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     @Default(false) bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? warrantyExpires,
     String? warrantyDetails,
@@ -171,7 +171,7 @@ class ItemDetail with _$ItemDetail {
     @Default(false) bool syncChildItemsLocations,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? soldTime,
     String? soldTo,
@@ -348,12 +348,12 @@ class MaintenanceEntrySummary with _$MaintenanceEntrySummary {
     required String itemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? completedDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? scheduledDate,
     required String name,
@@ -415,17 +415,21 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceEndDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? insuranceValue,
     @Default('') String insuranceNotes,
     @Default(false) bool archived,
@@ -438,28 +442,36 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default(false) bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? warrantyExpires,
     @Default('') String warrantyDetails,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? purchaseTime,
     @Default('') String purchaseFrom,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? soldTime,
     @Default('') String soldTo,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? soldPrice,
     @Default('') String soldNotes,
     @Default('') String notes,
@@ -468,7 +480,7 @@ class ItemUpdateRequest with _$ItemUpdateRequest {
     @Default('') String condition,
     @Default(0) int lowStockThreshold,
     @Default(false) bool skipDuplicateCheck,
-    @Default('') String barcode,
+    @JsonKey(includeIfNull: false) String? barcode,
   }) = _ItemUpdateRequest;
 
   factory ItemUpdateRequest.fromJson(Map<String, dynamic> json) =>
@@ -523,14 +535,26 @@ class LendingRecord with _$LendingRecord {
     required String id,
     required String itemId,
     required String borrowerName,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
     DateTime? lentDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
     DateTime? expectedReturnDate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
     DateTime? returnedDate,
     String? notes,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
     DateTime? createdAt,
   }) = _LendingRecord;
 
@@ -583,7 +607,10 @@ class ActivityLogEntry with _$ActivityLogEntry {
     String? oldValue,
     String? newValue,
     String? userId,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _utcDateOnlyToJson,
+    )
     DateTime? createdAt,
   }) = _ActivityLogEntry;
 
@@ -608,19 +635,19 @@ class ActivityLogPage with _$ActivityLogPage {
 class ConditionEntry with _$ConditionEntry {
   const factory ConditionEntry({
     required String id,
-    @JsonKey(name: 'item_id') required String itemId,
+    @JsonKey(name: 'item_id') String? itemId,
     required String condition,
     String? notes,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? updatedAt,
   }) = _ConditionEntry;
@@ -705,8 +732,6 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
-
 String? _utcDateOnlyToJson(DateTime? value) {
   if (value == null) return null;
   final y = value.year.toString().padLeft(4, '0');
@@ -762,9 +787,8 @@ class ItemDuplicateRequest with _$ItemDuplicateRequest {
 
 @freezed
 class TemplateCreateRequest with _$TemplateCreateRequest {
-  const factory TemplateCreateRequest({
-    required String itemId,
-  }) = _TemplateCreateRequest;
+  const factory TemplateCreateRequest({required String itemId}) =
+      _TemplateCreateRequest;
 
   factory TemplateCreateRequest.fromJson(Map<String, dynamic> json) =>
       _$TemplateCreateRequestFromJson(json);
@@ -846,7 +870,7 @@ class OcrReceiptResult with _$OcrReceiptResult {
     String? vendor,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? purchaseDate,
   }) = _OcrReceiptResult;

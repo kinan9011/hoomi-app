@@ -2600,6 +2600,24 @@ abstract class AppLocalizations {
   /// **'Item Type'**
   String get itemFormTypeLabel;
 
+  /// No description provided for @itemFormTypeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get itemFormTypeNone;
+
+  /// No description provided for @itemFormTypeDurable.
+  ///
+  /// In en, this message translates to:
+  /// **'Durable'**
+  String get itemFormTypeDurable;
+
+  /// No description provided for @itemFormTypeConsumable.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumable'**
+  String get itemFormTypeConsumable;
+
   /// No description provided for @itemFormLowStockThresholdLabel.
   ///
   /// In en, this message translates to:

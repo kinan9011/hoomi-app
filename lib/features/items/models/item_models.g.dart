@@ -82,7 +82,7 @@ Map<String, dynamic> _$$ItemSummaryImplToJson(_$ItemSummaryImpl instance) =>
       'tags': instance.tags,
       'imageId': instance.imageId,
       'thumbnailId': instance.thumbnailId,
-      'warrantyExpires': _nullableDateTimeToJson(instance.warrantyExpires),
+      'warrantyExpires': _utcDateOnlyToJson(instance.warrantyExpires),
       'barcode': instance.barcode,
     };
 
@@ -217,49 +217,48 @@ _$ItemDetailImpl _$$ItemDetailImplFromJson(
   barcode: json['barcode'] as String?,
 );
 
-Map<String, dynamic> _$$ItemDetailImplToJson(
-  _$ItemDetailImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'assetId': instance.assetId,
-  'name': instance.name,
-  'description': instance.description,
-  'quantity': instance.quantity,
-  'createdAt': instance.createdAt.toIso8601String(),
-  'updatedAt': instance.updatedAt.toIso8601String(),
-  'purchasePrice': _nullableNumToJson(instance.purchasePrice),
-  'purchaseTime': _nullableDateTimeToJson(instance.purchaseTime),
-  'purchaseFrom': instance.purchaseFrom,
-  'insuranceValue': _nullableNumToJson(instance.insuranceValue),
-  'insured': instance.insured,
-  'insuranceProvider': instance.insuranceProvider,
-  'insurancePolicyNumber': instance.insurancePolicyNumber,
-  'insuranceStartDate': _nullableDateTimeToJson(instance.insuranceStartDate),
-  'insuranceEndDate': _nullableDateTimeToJson(instance.insuranceEndDate),
-  'insuranceNotes': instance.insuranceNotes,
-  'lifetimeWarranty': instance.lifetimeWarranty,
-  'warrantyExpires': _nullableDateTimeToJson(instance.warrantyExpires),
-  'warrantyDetails': instance.warrantyDetails,
-  'serialNumber': instance.serialNumber,
-  'modelNumber': instance.modelNumber,
-  'manufacturer': instance.manufacturer,
-  'itemType': instance.itemType,
-  'condition': instance.condition,
-  'lowStockThreshold': instance.lowStockThreshold,
-  'notes': instance.notes,
-  'location': instance.location,
-  'tags': instance.tags,
-  'parent': instance.parent,
-  'attachments': instance.attachments,
-  'fields': instance.fields,
-  'archived': instance.archived,
-  'syncChildItemsLocations': instance.syncChildItemsLocations,
-  'soldTime': _nullableDateTimeToJson(instance.soldTime),
-  'soldTo': instance.soldTo,
-  'soldPrice': _nullableNumToJson(instance.soldPrice),
-  'soldNotes': instance.soldNotes,
-  'barcode': instance.barcode,
-};
+Map<String, dynamic> _$$ItemDetailImplToJson(_$ItemDetailImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'assetId': instance.assetId,
+      'name': instance.name,
+      'description': instance.description,
+      'quantity': instance.quantity,
+      'createdAt': instance.createdAt.toIso8601String(),
+      'updatedAt': instance.updatedAt.toIso8601String(),
+      'purchasePrice': _nullableNumToJson(instance.purchasePrice),
+      'purchaseTime': _utcDateOnlyToJson(instance.purchaseTime),
+      'purchaseFrom': instance.purchaseFrom,
+      'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+      'insured': instance.insured,
+      'insuranceProvider': instance.insuranceProvider,
+      'insurancePolicyNumber': instance.insurancePolicyNumber,
+      'insuranceStartDate': _utcDateOnlyToJson(instance.insuranceStartDate),
+      'insuranceEndDate': _utcDateOnlyToJson(instance.insuranceEndDate),
+      'insuranceNotes': instance.insuranceNotes,
+      'lifetimeWarranty': instance.lifetimeWarranty,
+      'warrantyExpires': _utcDateOnlyToJson(instance.warrantyExpires),
+      'warrantyDetails': instance.warrantyDetails,
+      'serialNumber': instance.serialNumber,
+      'modelNumber': instance.modelNumber,
+      'manufacturer': instance.manufacturer,
+      'itemType': instance.itemType,
+      'condition': instance.condition,
+      'lowStockThreshold': instance.lowStockThreshold,
+      'notes': instance.notes,
+      'location': instance.location,
+      'tags': instance.tags,
+      'parent': instance.parent,
+      'attachments': instance.attachments,
+      'fields': instance.fields,
+      'archived': instance.archived,
+      'syncChildItemsLocations': instance.syncChildItemsLocations,
+      'soldTime': _utcDateOnlyToJson(instance.soldTime),
+      'soldTo': instance.soldTo,
+      'soldPrice': _nullableNumToJson(instance.soldPrice),
+      'soldNotes': instance.soldNotes,
+      'barcode': instance.barcode,
+    };
 
 _$ItemsPageImpl _$$ItemsPageImplFromJson(Map<String, dynamic> json) =>
     _$ItemsPageImpl(
@@ -355,8 +354,8 @@ Map<String, dynamic> _$$MaintenanceEntrySummaryImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'itemId': instance.itemId,
-  'completedDate': _nullableDateTimeToJson(instance.completedDate),
-  'scheduledDate': _nullableDateTimeToJson(instance.scheduledDate),
+  'completedDate': _utcDateOnlyToJson(instance.completedDate),
+  'scheduledDate': _utcDateOnlyToJson(instance.scheduledDate),
   'name': instance.name,
   'description': instance.description,
   'cost': _numToJson(instance.cost),
@@ -467,7 +466,7 @@ _$ItemUpdateRequestImpl _$$ItemUpdateRequestImplFromJson(
   condition: json['condition'] as String? ?? '',
   lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 0,
   skipDuplicateCheck: json['skipDuplicateCheck'] as bool? ?? false,
-  barcode: json['barcode'] as String? ?? '',
+  barcode: json['barcode'] as String?,
 );
 
 Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
@@ -481,11 +480,12 @@ Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
   'insured': instance.insured,
   'insuranceProvider': instance.insuranceProvider,
   'insurancePolicyNumber': instance.insurancePolicyNumber,
-  if (_nullableDateTimeToJson(instance.insuranceStartDate) case final value?)
+  if (_utcDateOnlyToJson(instance.insuranceStartDate) case final value?)
     'insuranceStartDate': value,
-  if (_nullableDateTimeToJson(instance.insuranceEndDate) case final value?)
+  if (_utcDateOnlyToJson(instance.insuranceEndDate) case final value?)
     'insuranceEndDate': value,
-  'insuranceValue': _nullableNumToJson(instance.insuranceValue),
+  if (_nullableNumToJson(instance.insuranceValue) case final value?)
+    'insuranceValue': value,
   'insuranceNotes': instance.insuranceNotes,
   'archived': instance.archived,
   'syncChildItemsLocations': instance.syncChildItemsLocations,
@@ -495,17 +495,19 @@ Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
   'modelNumber': instance.modelNumber,
   'manufacturer': instance.manufacturer,
   'lifetimeWarranty': instance.lifetimeWarranty,
-  if (_nullableDateTimeToJson(instance.warrantyExpires) case final value?)
+  if (_utcDateOnlyToJson(instance.warrantyExpires) case final value?)
     'warrantyExpires': value,
   'warrantyDetails': instance.warrantyDetails,
-  if (_nullableDateTimeToJson(instance.purchaseTime) case final value?)
+  if (_utcDateOnlyToJson(instance.purchaseTime) case final value?)
     'purchaseTime': value,
   'purchaseFrom': instance.purchaseFrom,
-  'purchasePrice': _nullableNumToJson(instance.purchasePrice),
-  if (_nullableDateTimeToJson(instance.soldTime) case final value?)
+  if (_nullableNumToJson(instance.purchasePrice) case final value?)
+    'purchasePrice': value,
+  if (_utcDateOnlyToJson(instance.soldTime) case final value?)
     'soldTime': value,
   'soldTo': instance.soldTo,
-  'soldPrice': _nullableNumToJson(instance.soldPrice),
+  if (_nullableNumToJson(instance.soldPrice) case final value?)
+    'soldPrice': value,
   'soldNotes': instance.soldNotes,
   'notes': instance.notes,
   'fields': instance.fields.map((e) => e.toJson()).toList(),
@@ -513,7 +515,7 @@ Map<String, dynamic> _$$ItemUpdateRequestImplToJson(
   'condition': instance.condition,
   'lowStockThreshold': instance.lowStockThreshold,
   'skipDuplicateCheck': instance.skipDuplicateCheck,
-  'barcode': instance.barcode,
+  if (instance.barcode case final value?) 'barcode': value,
 };
 
 _$ItemPatchRequestImpl _$$ItemPatchRequestImplFromJson(
@@ -580,18 +582,17 @@ _$LendingRecordImpl _$$LendingRecordImplFromJson(Map<String, dynamic> json) =>
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
     );
 
-Map<String, dynamic> _$$LendingRecordImplToJson(
-  _$LendingRecordImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'itemId': instance.itemId,
-  'borrowerName': instance.borrowerName,
-  'lentDate': _nullableDateTimeToJson(instance.lentDate),
-  'expectedReturnDate': _nullableDateTimeToJson(instance.expectedReturnDate),
-  'returnedDate': _nullableDateTimeToJson(instance.returnedDate),
-  'notes': instance.notes,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
-};
+Map<String, dynamic> _$$LendingRecordImplToJson(_$LendingRecordImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'itemId': instance.itemId,
+      'borrowerName': instance.borrowerName,
+      'lentDate': _utcDateOnlyToJson(instance.lentDate),
+      'expectedReturnDate': _utcDateOnlyToJson(instance.expectedReturnDate),
+      'returnedDate': _utcDateOnlyToJson(instance.returnedDate),
+      'notes': instance.notes,
+      'createdAt': _utcDateOnlyToJson(instance.createdAt),
+    };
 
 _$LendingRecordCreateImpl _$$LendingRecordCreateImplFromJson(
   Map<String, dynamic> json,
@@ -644,7 +645,7 @@ Map<String, dynamic> _$$ActivityLogEntryImplToJson(
   'oldValue': instance.oldValue,
   'newValue': instance.newValue,
   'userId': instance.userId,
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'createdAt': _utcDateOnlyToJson(instance.createdAt),
 };
 
 _$ActivityLogPageImpl _$$ActivityLogPageImplFromJson(
@@ -670,7 +671,7 @@ Map<String, dynamic> _$$ActivityLogPageImplToJson(
 _$ConditionEntryImpl _$$ConditionEntryImplFromJson(Map<String, dynamic> json) =>
     _$ConditionEntryImpl(
       id: json['id'] as String,
-      itemId: json['item_id'] as String,
+      itemId: json['item_id'] as String?,
       condition: json['condition'] as String,
       notes: json['notes'] as String?,
       createdAt: _nullableDateTimeFromJson(json['created_at']),
@@ -684,8 +685,8 @@ Map<String, dynamic> _$$ConditionEntryImplToJson(
   'item_id': instance.itemId,
   'condition': instance.condition,
   'notes': instance.notes,
-  'created_at': _nullableDateTimeToJson(instance.createdAt),
-  'updated_at': _nullableDateTimeToJson(instance.updatedAt),
+  'created_at': _utcDateOnlyToJson(instance.createdAt),
+  'updated_at': _utcDateOnlyToJson(instance.updatedAt),
 };
 
 _$MaintenanceEntryCreateImpl _$$MaintenanceEntryCreateImplFromJson(
@@ -873,5 +874,5 @@ Map<String, dynamic> _$$OcrReceiptResultImplToJson(
 ) => <String, dynamic>{
   'purchasePrice': instance.purchasePrice,
   'vendor': instance.vendor,
-  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+  'purchaseDate': _utcDateOnlyToJson(instance.purchaseDate),
 };

@@ -87,8 +87,14 @@ class ApiErrorMapper {
   }
 
   static String? _extractMessage(Map<String, dynamic>? data) {
-    final value = data?['message'];
-    return value is String && value.trim().isNotEmpty ? value : null;
+    if (data == null) return null;
+    for (final key in const ['message', 'error']) {
+      final value = data[key];
+      if (value is String && value.trim().isNotEmpty) {
+        return value;
+      }
+    }
+    return null;
   }
 
   static String? _extractCode(Map<String, dynamic>? data) {

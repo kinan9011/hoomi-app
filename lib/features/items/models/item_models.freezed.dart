@@ -402,7 +402,7 @@ mixin _$ItemSummary {
   String? get imageId => throw _privateConstructorUsedError;
   @JsonKey(name: 'thumbnailId')
   String? get thumbnailId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get warrantyExpires => throw _privateConstructorUsedError;
   String? get barcode => throw _privateConstructorUsedError;
 
@@ -443,10 +443,7 @@ abstract class $ItemSummaryCopyWith<$Res> {
     List<ItemTagSummary> tags,
     String? imageId,
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? warrantyExpires,
     String? barcode,
   });
@@ -616,10 +613,7 @@ abstract class _$$ItemSummaryImplCopyWith<$Res>
     List<ItemTagSummary> tags,
     String? imageId,
     @JsonKey(name: 'thumbnailId') String? thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? warrantyExpires,
     String? barcode,
   });
@@ -768,10 +762,7 @@ class _$ItemSummaryImpl implements _ItemSummary {
     final List<ItemTagSummary> tags = const <ItemTagSummary>[],
     this.imageId,
     @JsonKey(name: 'thumbnailId') this.thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.warrantyExpires,
     this.barcode,
   }) : _tags = tags;
@@ -826,7 +817,7 @@ class _$ItemSummaryImpl implements _ItemSummary {
   @JsonKey(name: 'thumbnailId')
   final String? thumbnailId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? warrantyExpires;
   @override
   final String? barcode;
@@ -935,10 +926,7 @@ abstract class _ItemSummary implements ItemSummary {
     final List<ItemTagSummary> tags,
     final String? imageId,
     @JsonKey(name: 'thumbnailId') final String? thumbnailId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? warrantyExpires,
     final String? barcode,
   }) = _$ItemSummaryImpl;
@@ -984,7 +972,7 @@ abstract class _ItemSummary implements ItemSummary {
   @JsonKey(name: 'thumbnailId')
   String? get thumbnailId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get warrantyExpires;
   @override
   String? get barcode;
@@ -1880,7 +1868,7 @@ mixin _$ItemDetail {
   DateTime get updatedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get purchasePrice => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get purchaseTime => throw _privateConstructorUsedError;
   String? get purchaseFrom => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -1888,13 +1876,13 @@ mixin _$ItemDetail {
   bool get insured => throw _privateConstructorUsedError;
   String? get insuranceProvider => throw _privateConstructorUsedError;
   String? get insurancePolicyNumber => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get insuranceStartDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get insuranceEndDate => throw _privateConstructorUsedError;
   String? get insuranceNotes => throw _privateConstructorUsedError;
   bool get lifetimeWarranty => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get warrantyExpires => throw _privateConstructorUsedError;
   String? get warrantyDetails => throw _privateConstructorUsedError;
   String? get serialNumber => throw _privateConstructorUsedError;
@@ -1911,7 +1899,7 @@ mixin _$ItemDetail {
   List<ItemCustomField> get fields => throw _privateConstructorUsedError;
   bool get archived => throw _privateConstructorUsedError;
   bool get syncChildItemsLocations => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get soldTime => throw _privateConstructorUsedError;
   String? get soldTo => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -1946,10 +1934,7 @@ abstract class $ItemDetailCopyWith<$Res> {
     DateTime updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? purchasePrice,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? purchaseTime,
     String? purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -1957,22 +1942,13 @@ abstract class $ItemDetailCopyWith<$Res> {
     bool insured,
     String? insuranceProvider,
     String? insurancePolicyNumber,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? insuranceStartDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     bool lifetimeWarranty,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? warrantyExpires,
     String? warrantyDetails,
     String? serialNumber,
@@ -1989,10 +1965,7 @@ abstract class $ItemDetailCopyWith<$Res> {
     List<ItemCustomField> fields,
     bool archived,
     bool syncChildItemsLocations,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? soldTime,
     String? soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2271,10 +2244,7 @@ abstract class _$$ItemDetailImplCopyWith<$Res>
     DateTime updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? purchasePrice,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? purchaseTime,
     String? purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2282,22 +2252,13 @@ abstract class _$$ItemDetailImplCopyWith<$Res>
     bool insured,
     String? insuranceProvider,
     String? insurancePolicyNumber,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? insuranceStartDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? insuranceEndDate,
     String? insuranceNotes,
     bool lifetimeWarranty,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? warrantyExpires,
     String? warrantyDetails,
     String? serialNumber,
@@ -2314,10 +2275,7 @@ abstract class _$$ItemDetailImplCopyWith<$Res>
     List<ItemCustomField> fields,
     bool archived,
     bool syncChildItemsLocations,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? soldTime,
     String? soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2562,10 +2520,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     required this.updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     this.purchasePrice,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.purchaseTime,
     this.purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2573,22 +2528,13 @@ class _$ItemDetailImpl extends _ItemDetail {
     this.insured = false,
     this.insuranceProvider,
     this.insurancePolicyNumber,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.insuranceStartDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.insuranceEndDate,
     this.insuranceNotes,
     this.lifetimeWarranty = false,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.warrantyExpires,
     this.warrantyDetails,
     this.serialNumber,
@@ -2605,10 +2551,7 @@ class _$ItemDetailImpl extends _ItemDetail {
     final List<ItemCustomField> fields = const <ItemCustomField>[],
     this.archived = false,
     this.syncChildItemsLocations = false,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.soldTime,
     this.soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2641,7 +2584,7 @@ class _$ItemDetailImpl extends _ItemDetail {
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   final num? purchasePrice;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? purchaseTime;
   @override
   final String? purchaseFrom;
@@ -2656,10 +2599,10 @@ class _$ItemDetailImpl extends _ItemDetail {
   @override
   final String? insurancePolicyNumber;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? insuranceStartDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? insuranceEndDate;
   @override
   final String? insuranceNotes;
@@ -2667,7 +2610,7 @@ class _$ItemDetailImpl extends _ItemDetail {
   @JsonKey()
   final bool lifetimeWarranty;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? warrantyExpires;
   @override
   final String? warrantyDetails;
@@ -2724,7 +2667,7 @@ class _$ItemDetailImpl extends _ItemDetail {
   @JsonKey()
   final bool syncChildItemsLocations;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? soldTime;
   @override
   final String? soldTo;
@@ -2891,10 +2834,7 @@ abstract class _ItemDetail extends ItemDetail {
     required final DateTime updatedAt,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     final num? purchasePrice,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? purchaseTime,
     final String? purchaseFrom,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2902,22 +2842,13 @@ abstract class _ItemDetail extends ItemDetail {
     final bool insured,
     final String? insuranceProvider,
     final String? insurancePolicyNumber,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? insuranceStartDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? insuranceEndDate,
     final String? insuranceNotes,
     final bool lifetimeWarranty,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? warrantyExpires,
     final String? warrantyDetails,
     final String? serialNumber,
@@ -2934,10 +2865,7 @@ abstract class _ItemDetail extends ItemDetail {
     final List<ItemCustomField> fields,
     final bool archived,
     final bool syncChildItemsLocations,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? soldTime,
     final String? soldTo,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2968,7 +2896,7 @@ abstract class _ItemDetail extends ItemDetail {
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get purchasePrice;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get purchaseTime;
   @override
   String? get purchaseFrom;
@@ -2982,17 +2910,17 @@ abstract class _ItemDetail extends ItemDetail {
   @override
   String? get insurancePolicyNumber;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get insuranceStartDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get insuranceEndDate;
   @override
   String? get insuranceNotes;
   @override
   bool get lifetimeWarranty;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get warrantyExpires;
   @override
   String? get warrantyDetails;
@@ -3025,7 +2953,7 @@ abstract class _ItemDetail extends ItemDetail {
   @override
   bool get syncChildItemsLocations;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get soldTime;
   @override
   String? get soldTo;
@@ -4262,9 +4190,9 @@ MaintenanceEntrySummary _$MaintenanceEntrySummaryFromJson(
 mixin _$MaintenanceEntrySummary {
   String get id => throw _privateConstructorUsedError;
   String get itemId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get completedDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get scheduledDate => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
@@ -4294,15 +4222,9 @@ abstract class $MaintenanceEntrySummaryCopyWith<$Res> {
   $Res call({
     String id,
     String itemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? completedDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? scheduledDate,
     String name,
     String? description,
@@ -4402,15 +4324,9 @@ abstract class _$$MaintenanceEntrySummaryImplCopyWith<$Res>
   $Res call({
     String id,
     String itemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? completedDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? scheduledDate,
     String name,
     String? description,
@@ -4503,15 +4419,9 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
   const _$MaintenanceEntrySummaryImpl({
     required this.id,
     required this.itemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.completedDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.scheduledDate,
     required this.name,
     this.description,
@@ -4529,10 +4439,10 @@ class _$MaintenanceEntrySummaryImpl implements _MaintenanceEntrySummary {
   @override
   final String itemId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? completedDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? scheduledDate;
   @override
   final String name;
@@ -4613,15 +4523,9 @@ abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
   const factory _MaintenanceEntrySummary({
     required final String id,
     required final String itemId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? completedDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? scheduledDate,
     required final String name,
     final String? description,
@@ -4639,10 +4543,10 @@ abstract class _MaintenanceEntrySummary implements MaintenanceEntrySummary {
   @override
   String get itemId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get completedDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get scheduledDate;
   @override
   String get name;
@@ -5333,17 +5237,21 @@ mixin _$ItemUpdateRequest {
   String get insurancePolicyNumber => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get insuranceStartDate => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get insuranceEndDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get insuranceValue => throw _privateConstructorUsedError;
   String get insuranceNotes => throw _privateConstructorUsedError;
   bool get archived => throw _privateConstructorUsedError;
@@ -5356,28 +5264,36 @@ mixin _$ItemUpdateRequest {
   bool get lifetimeWarranty => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get warrantyExpires => throw _privateConstructorUsedError;
   String get warrantyDetails => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get purchaseTime => throw _privateConstructorUsedError;
   String get purchaseFrom => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get purchasePrice => throw _privateConstructorUsedError;
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get soldTime => throw _privateConstructorUsedError;
   String get soldTo => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get soldPrice => throw _privateConstructorUsedError;
   String get soldNotes => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
@@ -5386,7 +5302,8 @@ mixin _$ItemUpdateRequest {
   String get condition => throw _privateConstructorUsedError;
   int get lowStockThreshold => throw _privateConstructorUsedError;
   bool get skipDuplicateCheck => throw _privateConstructorUsedError;
-  String get barcode => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get barcode => throw _privateConstructorUsedError;
 
   /// Serializes this ItemUpdateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -5416,17 +5333,21 @@ abstract class $ItemUpdateRequestCopyWith<$Res> {
     String insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceEndDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? insuranceValue,
     String insuranceNotes,
     bool archived,
@@ -5439,28 +5360,36 @@ abstract class $ItemUpdateRequestCopyWith<$Res> {
     bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? warrantyExpires,
     String warrantyDetails,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? purchaseTime,
     String purchaseFrom,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? soldTime,
     String soldTo,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? soldPrice,
     String soldNotes,
     String notes,
@@ -5469,7 +5398,7 @@ abstract class $ItemUpdateRequestCopyWith<$Res> {
     String condition,
     int lowStockThreshold,
     bool skipDuplicateCheck,
-    String barcode,
+    @JsonKey(includeIfNull: false) String? barcode,
   });
 }
 
@@ -5523,7 +5452,7 @@ class _$ItemUpdateRequestCopyWithImpl<$Res, $Val extends ItemUpdateRequest>
     Object? condition = null,
     Object? lowStockThreshold = null,
     Object? skipDuplicateCheck = null,
-    Object? barcode = null,
+    Object? barcode = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -5667,10 +5596,10 @@ class _$ItemUpdateRequestCopyWithImpl<$Res, $Val extends ItemUpdateRequest>
                 ? _value.skipDuplicateCheck
                 : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                       as bool,
-            barcode: null == barcode
+            barcode: freezed == barcode
                 ? _value.barcode
                 : barcode // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
           )
           as $Val,
     );
@@ -5697,17 +5626,21 @@ abstract class _$$ItemUpdateRequestImplCopyWith<$Res>
     String insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? insuranceEndDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? insuranceValue,
     String insuranceNotes,
     bool archived,
@@ -5720,28 +5653,36 @@ abstract class _$$ItemUpdateRequestImplCopyWith<$Res>
     bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? warrantyExpires,
     String warrantyDetails,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? purchaseTime,
     String purchaseFrom,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     DateTime? soldTime,
     String soldTo,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     num? soldPrice,
     String soldNotes,
     String notes,
@@ -5750,7 +5691,7 @@ abstract class _$$ItemUpdateRequestImplCopyWith<$Res>
     String condition,
     int lowStockThreshold,
     bool skipDuplicateCheck,
-    String barcode,
+    @JsonKey(includeIfNull: false) String? barcode,
   });
 }
 
@@ -5803,7 +5744,7 @@ class __$$ItemUpdateRequestImplCopyWithImpl<$Res>
     Object? condition = null,
     Object? lowStockThreshold = null,
     Object? skipDuplicateCheck = null,
-    Object? barcode = null,
+    Object? barcode = freezed,
   }) {
     return _then(
       _$ItemUpdateRequestImpl(
@@ -5947,10 +5888,10 @@ class __$$ItemUpdateRequestImplCopyWithImpl<$Res>
             ? _value.skipDuplicateCheck
             : skipDuplicateCheck // ignore: cast_nullable_to_non_nullable
                   as bool,
-        barcode: null == barcode
+        barcode: freezed == barcode
             ? _value.barcode
             : barcode // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
       ),
     );
   }
@@ -5971,17 +5912,21 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
     this.insurancePolicyNumber = '',
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.insuranceEndDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     this.insuranceValue,
     this.insuranceNotes = '',
     this.archived = false,
@@ -5994,28 +5939,36 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
     this.lifetimeWarranty = false,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.warrantyExpires,
     this.warrantyDetails = '',
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.purchaseTime,
     this.purchaseFrom = '',
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     this.purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     this.soldTime,
     this.soldTo = '',
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     this.soldPrice,
     this.soldNotes = '',
     this.notes = '',
@@ -6024,7 +5977,7 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
     this.condition = '',
     this.lowStockThreshold = 0,
     this.skipDuplicateCheck = false,
-    this.barcode = '',
+    @JsonKey(includeIfNull: false) this.barcode,
   }) : _tagIds = tagIds,
        _fields = fields;
 
@@ -6057,19 +6010,23 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? insuranceStartDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? insuranceEndDate;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   final num? insuranceValue;
   @override
   @JsonKey()
@@ -6106,7 +6063,7 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? warrantyExpires;
@@ -6116,7 +6073,7 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? purchaseTime;
@@ -6124,12 +6081,16 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @JsonKey()
   final String purchaseFrom;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   final num? purchasePrice;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   final DateTime? soldTime;
@@ -6137,7 +6098,11 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @JsonKey()
   final String soldTo;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   final num? soldPrice;
   @override
   @JsonKey()
@@ -6167,8 +6132,8 @@ class _$ItemUpdateRequestImpl implements _ItemUpdateRequest {
   @JsonKey()
   final bool skipDuplicateCheck;
   @override
-  @JsonKey()
-  final String barcode;
+  @JsonKey(includeIfNull: false)
+  final String? barcode;
 
   @override
   String toString() {
@@ -6320,17 +6285,21 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
     final String insurancePolicyNumber,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? insuranceStartDate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? insuranceEndDate,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     final num? insuranceValue,
     final String insuranceNotes,
     final bool archived,
@@ -6343,28 +6312,36 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
     final bool lifetimeWarranty,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? warrantyExpires,
     final String warrantyDetails,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? purchaseTime,
     final String purchaseFrom,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     final num? purchasePrice,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
       includeIfNull: false,
     )
     final DateTime? soldTime,
     final String soldTo,
-    @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+    @JsonKey(
+      fromJson: _nullableNumFromJson,
+      toJson: _nullableNumToJson,
+      includeIfNull: false,
+    )
     final num? soldPrice,
     final String soldNotes,
     final String notes,
@@ -6373,7 +6350,7 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
     final String condition,
     final int lowStockThreshold,
     final bool skipDuplicateCheck,
-    final String barcode,
+    @JsonKey(includeIfNull: false) final String? barcode,
   }) = _$ItemUpdateRequestImpl;
 
   factory _ItemUpdateRequest.fromJson(Map<String, dynamic> json) =
@@ -6400,19 +6377,23 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get insuranceStartDate;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get insuranceEndDate;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get insuranceValue;
   @override
   String get insuranceNotes;
@@ -6435,7 +6416,7 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get warrantyExpires;
@@ -6444,26 +6425,34 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get purchaseTime;
   @override
   String get purchaseFrom;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get purchasePrice;
   @override
   @JsonKey(
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
     includeIfNull: false,
   )
   DateTime? get soldTime;
   @override
   String get soldTo;
   @override
-  @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
+  @JsonKey(
+    fromJson: _nullableNumFromJson,
+    toJson: _nullableNumToJson,
+    includeIfNull: false,
+  )
   num? get soldPrice;
   @override
   String get soldNotes;
@@ -6480,7 +6469,8 @@ abstract class _ItemUpdateRequest implements ItemUpdateRequest {
   @override
   bool get skipDuplicateCheck;
   @override
-  String get barcode;
+  @JsonKey(includeIfNull: false)
+  String? get barcode;
 
   /// Create a copy of ItemUpdateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -7260,14 +7250,14 @@ mixin _$LendingRecord {
   String get id => throw _privateConstructorUsedError;
   String get itemId => throw _privateConstructorUsedError;
   String get borrowerName => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get lentDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get expectedReturnDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get returnedDate => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this LendingRecord to a JSON map.
@@ -7291,26 +7281,14 @@ abstract class $LendingRecordCopyWith<$Res> {
     String id,
     String itemId,
     String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? expectedReturnDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? returnedDate,
     String? notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? createdAt,
   });
 }
@@ -7392,26 +7370,14 @@ abstract class _$$LendingRecordImplCopyWith<$Res>
     String id,
     String itemId,
     String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? expectedReturnDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? returnedDate,
     String? notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? createdAt,
   });
 }
@@ -7485,26 +7451,14 @@ class _$LendingRecordImpl extends _LendingRecord {
     required this.id,
     required this.itemId,
     required this.borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.expectedReturnDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.returnedDate,
     this.notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.createdAt,
   }) : super._();
 
@@ -7518,18 +7472,18 @@ class _$LendingRecordImpl extends _LendingRecord {
   @override
   final String borrowerName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? lentDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? expectedReturnDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? returnedDate;
   @override
   final String? notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? createdAt;
 
   @override
@@ -7590,26 +7544,14 @@ abstract class _LendingRecord extends LendingRecord {
     required final String id,
     required final String itemId,
     required final String borrowerName,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? lentDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? expectedReturnDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? returnedDate,
     final String? notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? createdAt,
   }) = _$LendingRecordImpl;
   const _LendingRecord._() : super._();
@@ -7624,18 +7566,18 @@ abstract class _LendingRecord extends LendingRecord {
   @override
   String get borrowerName;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get lentDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get expectedReturnDate;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get returnedDate;
   @override
   String? get notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get createdAt;
 
   /// Create a copy of LendingRecord
@@ -8126,7 +8068,7 @@ mixin _$ActivityLogEntry {
   String? get oldValue => throw _privateConstructorUsedError;
   String? get newValue => throw _privateConstructorUsedError;
   String? get userId => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this ActivityLogEntry to a JSON map.
@@ -8154,10 +8096,7 @@ abstract class $ActivityLogEntryCopyWith<$Res> {
     String? oldValue,
     String? newValue,
     String? userId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? createdAt,
   });
 }
@@ -8243,10 +8182,7 @@ abstract class _$$ActivityLogEntryImplCopyWith<$Res>
     String? oldValue,
     String? newValue,
     String? userId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? createdAt,
   });
 }
@@ -8324,10 +8260,7 @@ class _$ActivityLogEntryImpl implements _ActivityLogEntry {
     this.oldValue,
     this.newValue,
     this.userId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.createdAt,
   });
 
@@ -8349,7 +8282,7 @@ class _$ActivityLogEntryImpl implements _ActivityLogEntry {
   @override
   final String? userId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? createdAt;
 
   @override
@@ -8417,10 +8350,7 @@ abstract class _ActivityLogEntry implements ActivityLogEntry {
     final String? oldValue,
     final String? newValue,
     final String? userId,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? createdAt,
   }) = _$ActivityLogEntryImpl;
 
@@ -8442,7 +8372,7 @@ abstract class _ActivityLogEntry implements ActivityLogEntry {
   @override
   String? get userId;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get createdAt;
 
   /// Create a copy of ActivityLogEntry
@@ -8689,19 +8619,19 @@ ConditionEntry _$ConditionEntryFromJson(Map<String, dynamic> json) {
 mixin _$ConditionEntry {
   String get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'item_id')
-  String get itemId => throw _privateConstructorUsedError;
+  String? get itemId => throw _privateConstructorUsedError;
   String get condition => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
   @JsonKey(
     name: 'created_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(
     name: 'updated_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
@@ -8724,19 +8654,19 @@ abstract class $ConditionEntryCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'item_id') String itemId,
+    @JsonKey(name: 'item_id') String? itemId,
     String condition,
     String? notes,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? updatedAt,
   });
@@ -8758,7 +8688,7 @@ class _$ConditionEntryCopyWithImpl<$Res, $Val extends ConditionEntry>
   @override
   $Res call({
     Object? id = null,
-    Object? itemId = null,
+    Object? itemId = freezed,
     Object? condition = null,
     Object? notes = freezed,
     Object? createdAt = freezed,
@@ -8770,10 +8700,10 @@ class _$ConditionEntryCopyWithImpl<$Res, $Val extends ConditionEntry>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            itemId: null == itemId
+            itemId: freezed == itemId
                 ? _value.itemId
                 : itemId // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             condition: null == condition
                 ? _value.condition
                 : condition // ignore: cast_nullable_to_non_nullable
@@ -8807,19 +8737,19 @@ abstract class _$$ConditionEntryImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'item_id') String itemId,
+    @JsonKey(name: 'item_id') String? itemId,
     String condition,
     String? notes,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     DateTime? updatedAt,
   });
@@ -8840,7 +8770,7 @@ class __$$ConditionEntryImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? itemId = null,
+    Object? itemId = freezed,
     Object? condition = null,
     Object? notes = freezed,
     Object? createdAt = freezed,
@@ -8852,10 +8782,10 @@ class __$$ConditionEntryImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        itemId: null == itemId
+        itemId: freezed == itemId
             ? _value.itemId
             : itemId // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         condition: null == condition
             ? _value.condition
             : condition // ignore: cast_nullable_to_non_nullable
@@ -8882,19 +8812,19 @@ class __$$ConditionEntryImplCopyWithImpl<$Res>
 class _$ConditionEntryImpl implements _ConditionEntry {
   const _$ConditionEntryImpl({
     required this.id,
-    @JsonKey(name: 'item_id') required this.itemId,
+    @JsonKey(name: 'item_id') this.itemId,
     required this.condition,
     this.notes,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     this.createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     this.updatedAt,
   });
@@ -8906,7 +8836,7 @@ class _$ConditionEntryImpl implements _ConditionEntry {
   final String id;
   @override
   @JsonKey(name: 'item_id')
-  final String itemId;
+  final String? itemId;
   @override
   final String condition;
   @override
@@ -8915,14 +8845,14 @@ class _$ConditionEntryImpl implements _ConditionEntry {
   @JsonKey(
     name: 'created_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   final DateTime? createdAt;
   @override
   @JsonKey(
     name: 'updated_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   final DateTime? updatedAt;
 
@@ -8979,19 +8909,19 @@ class _$ConditionEntryImpl implements _ConditionEntry {
 abstract class _ConditionEntry implements ConditionEntry {
   const factory _ConditionEntry({
     required final String id,
-    @JsonKey(name: 'item_id') required final String itemId,
+    @JsonKey(name: 'item_id') final String? itemId,
     required final String condition,
     final String? notes,
     @JsonKey(
       name: 'created_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     final DateTime? createdAt,
     @JsonKey(
       name: 'updated_at',
       fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
+      toJson: _utcDateOnlyToJson,
     )
     final DateTime? updatedAt,
   }) = _$ConditionEntryImpl;
@@ -9003,7 +8933,7 @@ abstract class _ConditionEntry implements ConditionEntry {
   String get id;
   @override
   @JsonKey(name: 'item_id')
-  String get itemId;
+  String? get itemId;
   @override
   String get condition;
   @override
@@ -9012,14 +8942,14 @@ abstract class _ConditionEntry implements ConditionEntry {
   @JsonKey(
     name: 'created_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   DateTime? get createdAt;
   @override
   @JsonKey(
     name: 'updated_at',
     fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
+    toJson: _utcDateOnlyToJson,
   )
   DateTime? get updatedAt;
 
@@ -11373,7 +11303,7 @@ OcrReceiptResult _$OcrReceiptResultFromJson(Map<String, dynamic> json) {
 mixin _$OcrReceiptResult {
   String? get purchasePrice => throw _privateConstructorUsedError;
   String? get vendor => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
 
   /// Serializes this OcrReceiptResult to a JSON map.
@@ -11396,10 +11326,7 @@ abstract class $OcrReceiptResultCopyWith<$Res> {
   $Res call({
     String? purchasePrice,
     String? vendor,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? purchaseDate,
   });
 }
@@ -11455,10 +11382,7 @@ abstract class _$$OcrReceiptResultImplCopyWith<$Res>
   $Res call({
     String? purchasePrice,
     String? vendor,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     DateTime? purchaseDate,
   });
 }
@@ -11506,10 +11430,7 @@ class _$OcrReceiptResultImpl implements _OcrReceiptResult {
   const _$OcrReceiptResultImpl({
     this.purchasePrice,
     this.vendor,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     this.purchaseDate,
   });
 
@@ -11521,7 +11442,7 @@ class _$OcrReceiptResultImpl implements _OcrReceiptResult {
   @override
   final String? vendor;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   final DateTime? purchaseDate;
 
   @override
@@ -11567,10 +11488,7 @@ abstract class _OcrReceiptResult implements OcrReceiptResult {
   const factory _OcrReceiptResult({
     final String? purchasePrice,
     final String? vendor,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
     final DateTime? purchaseDate,
   }) = _$OcrReceiptResultImpl;
 
@@ -11582,7 +11500,7 @@ abstract class _OcrReceiptResult implements OcrReceiptResult {
   @override
   String? get vendor;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _utcDateOnlyToJson)
   DateTime? get purchaseDate;
 
   /// Create a copy of OcrReceiptResult

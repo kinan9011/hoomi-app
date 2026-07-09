@@ -93,9 +93,7 @@ class ItemFormFields extends ConsumerWidget {
 
     // Parent set in editable state (not locked from args).
     final hasEditableParent =
-        !isParentLocked &&
-        state.parentId != null &&
-        state.parentId!.isNotEmpty;
+        !isParentLocked && state.parentId != null && state.parentId!.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -287,10 +285,21 @@ class ItemFormFields extends ConsumerWidget {
         const SizedBox(height: HoomiSpacing.md),
 
         // Item Type
-        TextFormField(
+        DropdownButtonFormField<String>(
           initialValue: state.itemType,
+          isExpanded: true,
           decoration: fieldDecoration(label: l10n.itemFormTypeLabel),
-          onChanged: (value) => onChanged(itemType: value),
+          items: [
+            DropdownMenuItem<String>(
+              value: 'durable',
+              child: Text(l10n.itemFormTypeDurable),
+            ),
+            DropdownMenuItem<String>(
+              value: 'consumable',
+              child: Text(l10n.itemFormTypeConsumable),
+            ),
+          ],
+          onChanged: (value) => onChanged(itemType: value ?? ''),
         ),
         const SizedBox(height: HoomiSpacing.md),
 

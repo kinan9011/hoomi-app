@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -66,31 +67,33 @@ class ItemFormScreen extends ConsumerWidget {
         if (next == null) return;
         final scaffoldMessenger = ScaffoldMessenger.of(context);
         scaffoldMessenger.hideCurrentMaterialBanner();
-        scaffoldMessenger.showMaterialBanner(MaterialBanner(
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          leading: const Icon(Icons.document_scanner_outlined, size: 20),
-          content: Text(l10n.ocrSuccessBannerText),
-          actions: [
-            TextButton(
-              onPressed: () {
-                ref
-                    .read(itemFormControllerProvider(args).notifier)
-                    .undoOcrFill();
-                scaffoldMessenger.hideCurrentMaterialBanner();
-              },
-              child: Text(l10n.ocrSuccessBannerUndo),
-            ),
-            TextButton(
-              onPressed: () {
-                ref
-                    .read(itemFormControllerProvider(args).notifier)
-                    .clearOcrResult();
-                scaffoldMessenger.hideCurrentMaterialBanner();
-              },
-              child: Text(l10n.ocrSuccessBannerDismiss),
-            ),
-          ],
-        ));
+        scaffoldMessenger.showMaterialBanner(
+          MaterialBanner(
+            backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+            leading: const Icon(Icons.document_scanner_outlined, size: 20),
+            content: Text(l10n.ocrSuccessBannerText),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  ref
+                      .read(itemFormControllerProvider(args).notifier)
+                      .undoOcrFill();
+                  scaffoldMessenger.hideCurrentMaterialBanner();
+                },
+                child: Text(l10n.ocrSuccessBannerUndo),
+              ),
+              TextButton(
+                onPressed: () {
+                  ref
+                      .read(itemFormControllerProvider(args).notifier)
+                      .clearOcrResult();
+                  scaffoldMessenger.hideCurrentMaterialBanner();
+                },
+                child: Text(l10n.ocrSuccessBannerDismiss),
+              ),
+            ],
+          ),
+        );
         // Auto-dismiss after 8 seconds
         Future.delayed(const Duration(seconds: 8), () {
           scaffoldMessenger.hideCurrentMaterialBanner();
@@ -99,21 +102,21 @@ class ItemFormScreen extends ConsumerWidget {
     );
 
     // OCR failure snackbar listener
-    ref.listen(
-      itemFormControllerProvider(args).select((s) => s.ocrFailed),
-      (previous, next) {
-        if (next != true) return;
-        ref
-            .read(itemFormControllerProvider(args).notifier)
-            .clearOcrFailed();
-        ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(SnackBar(
+    ref.listen(itemFormControllerProvider(args).select((s) => s.ocrFailed), (
+      previous,
+      next,
+    ) {
+      if (next != true) return;
+      ref.read(itemFormControllerProvider(args).notifier).clearOcrFailed();
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
             content: Text(l10n.ocrFailureSnackbar),
             duration: const Duration(seconds: 4),
-          ));
-      },
-    );
+          ),
+        );
+    });
 
     Future<void> doSave() async {
       await controller.save();
@@ -124,39 +127,55 @@ class ItemFormScreen extends ConsumerWidget {
       // 409 conflict snackbar
       if (postState.conflictItemId != null) {
         ScaffoldMessenger.of(context).clearSnackBars();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(l10n.itemForm409Conflict),
-          duration: const Duration(seconds: 6),
-          action: SnackBarAction(
-            label: l10n.itemForm409ViewItem,
-            onPressed: () {
-              if (context.mounted) {
-                context.go(AppRoutes.itemDetail(postState.conflictItemId!));
-              }
-            },
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.itemForm409Conflict),
+            duration: const Duration(seconds: 6),
+            action: SnackBarAction(
+              label: l10n.itemForm409ViewItem,
+              onPressed: () {
+                if (context.mounted) {
+                  context.go(AppRoutes.itemDetail(postState.conflictItemId!));
+                }
+              },
+            ),
           ),
-        ));
+        );
         return;
       }
 
       // Generic failure snackbar
       if (postState.status == ItemFormStatus.failure &&
           postState.savedItemId == null) {
+        final err = postState.error;
+        String message = l10n.itemFormSaveError;
+        if (err is DioException) {
+          final status = err.response?.statusCode ?? 0;
+          if (status >= 500) {
+            final body = err.response?.data;
+            final bodyStr = body is String ? body : body?.toString() ?? '';
+            if (bodyStr.isNotEmpty) {
+              message = '${l10n.itemFormSaveError}\n$bodyStr';
+            }
+          }
+        }
         ScaffoldMessenger.of(context).clearSnackBars();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(l10n.itemFormSaveError),
-          duration: const Duration(seconds: 6),
-          action: SnackBarAction(
-            label: l10n.itemFormSaveRetry,
-            onPressed: () async {
-              if (context.mounted) {
-                await ref
-                    .read(itemFormControllerProvider(args).notifier)
-                    .save();
-              }
-            },
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(message),
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(
+              label: l10n.itemFormSaveRetry,
+              onPressed: () async {
+                if (context.mounted) {
+                  await ref
+                      .read(itemFormControllerProvider(args).notifier)
+                      .save();
+                }
+              },
+            ),
           ),
-        ));
+        );
         return;
       }
 
@@ -173,7 +192,8 @@ class ItemFormScreen extends ConsumerWidget {
       }
     }
 
-    final isDesktop = !kIsWeb &&
+    final isDesktop =
+        !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.macOS ||
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.windows);
@@ -195,7 +215,7 @@ class ItemFormScreen extends ConsumerWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final isWideScreen = constraints.maxWidth >= 900;
-            
+
             final failureWarning = state.hasPartialMediaFailure
                 ? Padding(
                     padding: const EdgeInsets.only(bottom: HoomiSpacing.md),
@@ -215,25 +235,25 @@ class ItemFormScreen extends ConsumerWidget {
               queuedMediaByCategory: state.queuedMediaByCategory,
               savedAttachments: state.savedAttachments,
               uploadingDraftIds: state.uploadingDraftIds,
-              onAddQueued: (cat, draft) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .addQueuedMedia(cat, draft),
-              onRemoveQueued: (cat, draftId) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .removeQueuedMedia(cat, draftId),
-              onRenameQueued: (cat, draftId, title) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .renameQueuedMedia(cat, draftId, title),
-              onReorderQueuedPhotos: (oldIdx, newIdx) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .reorderQueuedPhotos(oldIdx, newIdx),
-              onRenameSaved: (attachmentId, title) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .renameSavedAttachment(
-                        args.itemId ?? state.savedItemId ?? '',
-                        attachmentId,
-                        title,
-                      ),
+              onAddQueued: (cat, draft) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .addQueuedMedia(cat, draft),
+              onRemoveQueued: (cat, draftId) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .removeQueuedMedia(cat, draftId),
+              onRenameQueued: (cat, draftId, title) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .renameQueuedMedia(cat, draftId, title),
+              onReorderQueuedPhotos: (oldIdx, newIdx) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .reorderQueuedPhotos(oldIdx, newIdx),
+              onRenameSaved: (attachmentId, title) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .renameSavedAttachment(
+                    args.itemId ?? state.savedItemId ?? '',
+                    attachmentId,
+                    title,
+                  ),
               onDeleteSaved: (attachmentId) async {
                 try {
                   await ref
@@ -244,129 +264,135 @@ class ItemFormScreen extends ConsumerWidget {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context)
                       ..clearSnackBars()
-                      ..showSnackBar(SnackBar(
-                        content: Text(l10n.itemFormSaveError),
-                        duration: const Duration(seconds: 4),
-                      ));
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.itemFormSaveError),
+                          duration: const Duration(seconds: 4),
+                        ),
+                      );
                   }
                 }
               },
-              onUndoDeleteSaved: (attachment) =>
-                  ref.read(itemFormControllerProvider(args).notifier)
-                      .undoDeleteAttachment(
-                        args.itemId ?? state.savedItemId ?? '',
-                        attachment,
-                      ),
+              onUndoDeleteSaved: (attachment) => ref
+                  .read(itemFormControllerProvider(args).notifier)
+                  .undoDeleteAttachment(
+                    args.itemId ?? state.savedItemId ?? '',
+                    attachment,
+                  ),
             );
 
             final formFieldsSection = ItemFormFields(
               state: state,
-              onChanged: ({
-                String? name,
-                String? locationId,
-                String? quantityText,
-                String? valueText,
-                List<String>? tagIds,
-                String? condition,
-                String? description,
-                String? barcode,
-                String? serialNumber,
-                String? modelNumber,
-                String? manufacturer,
-                String? itemType,
-                String? lowStockThresholdText,
-                String? assetId,
-                String? parentId,
-                String? parentName,
-                bool? clearParent,
-                bool? syncChildItemsLocations,
-              }) {
-                controller.updateForm(
-                  name: name,
-                  locationId: locationId,
-                  quantityText: quantityText,
-                  valueText: valueText,
-                  tagIds: tagIds,
-                  condition: condition,
-                  description: description,
-                  barcode: barcode,
-                  serialNumber: serialNumber,
-                  modelNumber: modelNumber,
-                  manufacturer: manufacturer,
-                  itemType: itemType,
-                  lowStockThresholdText: lowStockThresholdText,
-                  assetId: assetId,
-                  parentId: clearParent == true ? null : parentId,
-                  clearParentId: clearParent == true,
-                  parentName: clearParent == true ? null : parentName,
-                  clearParentName: clearParent == true,
-                  syncChildItemsLocations: syncChildItemsLocations,
-                );
-              },
+              onChanged:
+                  ({
+                    String? name,
+                    String? locationId,
+                    String? quantityText,
+                    String? valueText,
+                    List<String>? tagIds,
+                    String? condition,
+                    String? description,
+                    String? barcode,
+                    String? serialNumber,
+                    String? modelNumber,
+                    String? manufacturer,
+                    String? itemType,
+                    String? lowStockThresholdText,
+                    String? assetId,
+                    String? parentId,
+                    String? parentName,
+                    bool? clearParent,
+                    bool? syncChildItemsLocations,
+                  }) {
+                    controller.updateForm(
+                      name: name,
+                      locationId: locationId,
+                      quantityText: quantityText,
+                      valueText: valueText,
+                      tagIds: tagIds,
+                      condition: condition,
+                      description: description,
+                      barcode: barcode,
+                      serialNumber: serialNumber,
+                      modelNumber: modelNumber,
+                      manufacturer: manufacturer,
+                      itemType: itemType,
+                      lowStockThresholdText: lowStockThresholdText,
+                      assetId: assetId,
+                      parentId: clearParent == true ? null : parentId,
+                      clearParentId: clearParent == true,
+                      parentName: clearParent == true ? null : parentName,
+                      clearParentName: clearParent == true,
+                      syncChildItemsLocations: syncChildItemsLocations,
+                    );
+                  },
             );
 
             final advancedSection = ItemFormAdvancedSections(
               state: state,
-              onChanged: ({
-                String? purchaseFrom,
-                DateTime? purchaseTime,
-                bool setPurchaseTime = false,
-                DateTime? insuranceStartDate,
-                bool setInsuranceStartDate = false,
-                DateTime? insuranceEndDate,
-                bool setInsuranceEndDate = false,
-                String? insuranceProvider,
-                String? insurancePolicyNumber,
-                String? insuranceValueText,
-                String? insuranceNotes,
-                bool? insured,
-                bool? lifetimeWarranty,
-                DateTime? warrantyExpires,
-                bool setWarrantyExpires = false,
-                String? warrantyDetails,
-                bool? archived,
-                String? soldTo,
-                String? soldPriceText,
-                DateTime? soldDate,
-                bool setSoldDate = false,
-                String? soldNotes,
-                List<ItemCustomField>? customFields,
-                String? notes,
-              }) {
-                controller.updateForm(
-                  purchaseFrom: purchaseFrom,
-                  purchaseTime: purchaseTime,
-                  setPurchaseTime: setPurchaseTime,
-                  insuranceStartDate: insuranceStartDate,
-                  setInsuranceStartDate: setInsuranceStartDate,
-                  insuranceEndDate: insuranceEndDate,
-                  setInsuranceEndDate: setInsuranceEndDate,
-                  insuranceProvider: insuranceProvider,
-                  insurancePolicyNumber: insurancePolicyNumber,
-                  insuranceValueText: insuranceValueText,
-                  insuranceNotes: insuranceNotes,
-                  insured: insured,
-                  lifetimeWarranty: lifetimeWarranty,
-                  warrantyExpires: warrantyExpires,
-                  setWarrantyExpires: setWarrantyExpires,
-                  warrantyDetails: warrantyDetails,
-                  archived: archived,
-                  soldTo: soldTo,
-                  soldPriceText: soldPriceText,
-                  soldDate: soldDate,
-                  setSoldDate: setSoldDate,
-                  soldNotes: soldNotes,
-                  customFields: customFields,
-                  notes: notes,
-                );
-              },
+              onChanged:
+                  ({
+                    String? purchaseFrom,
+                    DateTime? purchaseTime,
+                    bool setPurchaseTime = false,
+                    DateTime? insuranceStartDate,
+                    bool setInsuranceStartDate = false,
+                    DateTime? insuranceEndDate,
+                    bool setInsuranceEndDate = false,
+                    String? insuranceProvider,
+                    String? insurancePolicyNumber,
+                    String? insuranceValueText,
+                    String? insuranceNotes,
+                    bool? insured,
+                    bool? lifetimeWarranty,
+                    DateTime? warrantyExpires,
+                    bool setWarrantyExpires = false,
+                    String? warrantyDetails,
+                    bool? archived,
+                    String? soldTo,
+                    String? soldPriceText,
+                    DateTime? soldDate,
+                    bool setSoldDate = false,
+                    String? soldNotes,
+                    List<ItemCustomField>? customFields,
+                    String? notes,
+                  }) {
+                    controller.updateForm(
+                      purchaseFrom: purchaseFrom,
+                      purchaseTime: purchaseTime,
+                      setPurchaseTime: setPurchaseTime,
+                      insuranceStartDate: insuranceStartDate,
+                      setInsuranceStartDate: setInsuranceStartDate,
+                      insuranceEndDate: insuranceEndDate,
+                      setInsuranceEndDate: setInsuranceEndDate,
+                      insuranceProvider: insuranceProvider,
+                      insurancePolicyNumber: insurancePolicyNumber,
+                      insuranceValueText: insuranceValueText,
+                      insuranceNotes: insuranceNotes,
+                      insured: insured,
+                      lifetimeWarranty: lifetimeWarranty,
+                      warrantyExpires: warrantyExpires,
+                      setWarrantyExpires: setWarrantyExpires,
+                      warrantyDetails: warrantyDetails,
+                      archived: archived,
+                      soldTo: soldTo,
+                      soldPriceText: soldPriceText,
+                      soldDate: soldDate,
+                      setSoldDate: setSoldDate,
+                      soldNotes: soldNotes,
+                      customFields: customFields,
+                      notes: notes,
+                    );
+                  },
             );
 
             return SingleChildScrollView(
               padding: const EdgeInsets.all(HoomiSpacing.lg),
               child: Center(
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isWideScreen ? 1400 : 960),
+                  constraints: BoxConstraints(
+                    maxWidth: isWideScreen ? 1400 : 960,
+                  ),
                   child: isWideScreen
                       ? Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -388,9 +414,7 @@ class ItemFormScreen extends ConsumerWidget {
                               flex: 4,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  advancedSection,
-                                ],
+                                children: [advancedSection],
                               ),
                             ),
                           ],
@@ -434,10 +458,7 @@ class ItemFormScreen extends ConsumerWidget {
             },
           ),
         },
-        child: Focus(
-          autofocus: true,
-          child: scaffold,
-        ),
+        child: Focus(autofocus: true, child: scaffold),
       ),
     );
   }

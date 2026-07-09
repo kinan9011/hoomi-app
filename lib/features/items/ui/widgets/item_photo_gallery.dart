@@ -1,19 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
+import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
-class ItemPhotoGallery extends StatelessWidget {
-  const ItemPhotoGallery({super.key, required this.photos, this.onAddPhoto});
+String attachmentImageUrl(String baseUrl, String itemId, String attachmentId) =>
+    '$baseUrl/api/v1/items/$itemId/attachments/$attachmentId';
 
+class ItemPhotoGallery extends ConsumerWidget {
+  const ItemPhotoGallery({
+    super.key,
+    required this.itemId,
+    required this.photos,
+    this.onAddPhoto,
+  });
+
+  final String itemId;
   final List<ItemAttachment> photos;
   final VoidCallback? onAddPhoto;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final baseUrl = ref.watch(currentBaseUrlProvider);
+
     if (photos.isEmpty) {
       return HoomiCard(
         child: SizedBox(
@@ -51,31 +65,48 @@ class ItemPhotoGallery extends StatelessWidget {
               itemCount: photos.length,
               itemBuilder: (context, index) {
                 final photo = photos[index];
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.surfaceContainerHighest,
-                  ),
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.photo_outlined, size: 48),
-                      const SizedBox(height: HoomiSpacing.sm),
-                      Text(
-                        photo.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
+                final url = attachmentImageUrl(baseUrl, itemId, photo.id);
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    HoomiNetworkImage(
+                      url: url,
+                      fit: BoxFit.contain,
+                      thumbWidth: 800,
+                      thumbQuality: 90,
+                    ),
+                    Positioned(
+                      left: HoomiSpacing.md,
+                      right: HoomiSpacing.md,
+                      bottom: HoomiSpacing.md,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            photo.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  shadows: const [
+                                    Shadow(
+                                      offset: Offset(0, 1),
+                                      blurRadius: 3,
+                                      color: Colors.black54,
+                                    ),
+                                  ],
+                                ),
+                          ),
+                          if (photo.primary) ...[
+                            const SizedBox(height: HoomiSpacing.xs),
+                            Chip(label: Text(l10n.primaryPhoto)),
+                          ],
+                        ],
                       ),
-                      if (photo.primary) ...[
-                        const SizedBox(height: HoomiSpacing.xs),
-                        Chip(label: Text(l10n.primaryPhoto)),
-                      ],
-                    ],
-                  ),
+                    ),
+                  ],
                 );
               },
             ),

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../models/item_models.dart';
+import 'item_photo_gallery.dart';
 
 class ItemDetailHeader extends ConsumerWidget {
-  const ItemDetailHeader({
-    super.key,
-    required this.item,
-  });
+  const ItemDetailHeader({super.key, required this.item});
 
   final ItemDetail item;
 
@@ -18,13 +17,14 @@ class ItemDetailHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final primaryPhoto = item.primaryPhoto;
+    final baseUrl = ref.watch(currentBaseUrlProvider);
 
     return SizedBox(
       height: 220,
       width: double.infinity,
       child: primaryPhoto != null
           ? HoomiNetworkImage(
-              url: primaryPhoto.path,
+              url: attachmentImageUrl(baseUrl, item.id, primaryPhoto.id),
               fit: BoxFit.cover,
               thumbWidth: 800,
               thumbQuality: 90,
@@ -81,17 +81,17 @@ class ItemDetailRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: colors.onSurface,
-                    ),
+                  fontWeight: FontWeight.w800,
+                  color: colors.onSurface,
+                ),
               ),
             ],
           ),

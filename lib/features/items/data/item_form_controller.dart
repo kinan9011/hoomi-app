@@ -50,7 +50,8 @@ class ItemFormArgs {
   }
 
   @override
-  int get hashCode => Object.hash(mode, itemId, initialBarcode, parentId, parentName);
+  int get hashCode =>
+      Object.hash(mode, itemId, initialBarcode, parentId, parentName);
 }
 
 class ItemFormValidationErrors {
@@ -165,7 +166,7 @@ class ItemFormState {
       serialNumber = '',
       modelNumber = '',
       manufacturer = '',
-      itemType = '',
+      itemType = 'durable',
       lowStockThresholdText = '',
       insured = false,
       insuranceProvider = '',
@@ -414,27 +415,35 @@ class ItemFormState {
       soldPriceText: soldPriceText ?? this.soldPriceText,
       soldDate: setSoldDate ? soldDate : (soldDate ?? this.soldDate),
       soldNotes: soldNotes ?? this.soldNotes,
-      conflictItemId: clearConflictItemId ? null : (conflictItemId ?? this.conflictItemId),
-      queuedMediaByCategory: queuedMediaByCategory ?? this.queuedMediaByCategory,
+      conflictItemId: clearConflictItemId
+          ? null
+          : (conflictItemId ?? this.conflictItemId),
+      queuedMediaByCategory:
+          queuedMediaByCategory ?? this.queuedMediaByCategory,
       savedAttachments: savedAttachments ?? this.savedAttachments,
       uploadingDraftIds: uploadingDraftIds ?? this.uploadingDraftIds,
       ocrFillApplied: ocrFillApplied ?? this.ocrFillApplied,
-      preOcrPurchasePrice: clearPreOcrPurchasePrice ? null : (preOcrPurchasePrice ?? this.preOcrPurchasePrice),
-      preOcrVendor: clearPreOcrVendor ? null : (preOcrVendor ?? this.preOcrVendor),
-      preOcrPurchaseDate: clearPreOcrPurchaseDate ? null : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
-      ocrSuccessResult: clearOcrSuccessResult ? null : (ocrSuccessResult ?? this.ocrSuccessResult),
+      preOcrPurchasePrice: clearPreOcrPurchasePrice
+          ? null
+          : (preOcrPurchasePrice ?? this.preOcrPurchasePrice),
+      preOcrVendor: clearPreOcrVendor
+          ? null
+          : (preOcrVendor ?? this.preOcrVendor),
+      preOcrPurchaseDate: clearPreOcrPurchaseDate
+          ? null
+          : (preOcrPurchaseDate ?? this.preOcrPurchaseDate),
+      ocrSuccessResult: clearOcrSuccessResult
+          ? null
+          : (ocrSuccessResult ?? this.ocrSuccessResult),
       ocrFailed: ocrFailed ?? this.ocrFailed,
-      ocrChangedPurchaseDate: ocrChangedPurchaseDate ?? this.ocrChangedPurchaseDate,
+      ocrChangedPurchaseDate:
+          ocrChangedPurchaseDate ?? this.ocrChangedPurchaseDate,
     );
   }
 }
 
-final itemFormControllerProvider =
-    StateNotifierProvider.autoDispose.family<
-      ItemFormController,
-      ItemFormState,
-      ItemFormArgs
-    >((ref, args) {
+final itemFormControllerProvider = StateNotifierProvider.autoDispose
+    .family<ItemFormController, ItemFormState, ItemFormArgs>((ref, args) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ItemFormController(
@@ -470,7 +479,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     state = state.copyWith(status: ItemFormStatus.loading, clearError: true);
 
     try {
-      final detail = await _repository.fetchItem(state.args.itemId!, cancelToken: _cancelToken);
+      final detail = await _repository.fetchItem(
+        state.args.itemId!,
+        cancelToken: _cancelToken,
+      );
       state = _stateFromDetail(detail);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -597,7 +609,9 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   /// ATT-01: Append a draft to the given category, assigning draftId if absent.
   void addQueuedMedia(String category, ItemMediaUploadDraft draft) {
     final withId = draft.draftId == null
-        ? draft.copyWith(draftId: DateTime.now().microsecondsSinceEpoch.toString())
+        ? draft.copyWith(
+            draftId: DateTime.now().microsecondsSinceEpoch.toString(),
+          )
         : draft;
     final current = Map<String, List<ItemMediaUploadDraft>>.from(
       state.queuedMediaByCategory,
@@ -688,7 +702,11 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     if (index < 0) return;
     // Capture index only after the network call succeeds so that a failed
     // delete does not poison the undo index for a subsequent undo.
-    await _repository.deleteAttachment(itemId, attachmentId, cancelToken: _cancelToken);
+    await _repository.deleteAttachment(
+      itemId,
+      attachmentId,
+      cancelToken: _cancelToken,
+    );
     _deletedAttachmentIndices[attachmentId] = index;
     final updated = List<ItemAttachment>.from(list)..removeAt(index);
     state = state.copyWith(savedAttachments: updated);
@@ -708,7 +726,11 @@ class ItemFormController extends StateNotifier<ItemFormState> {
   /// purchasePrice/vendor/purchaseDate fields and stores pre-fill snapshots.
   Future<void> _ocrReceiptSilent(String itemId, String attachmentId) async {
     try {
-      final result = await _repository.ocrReceipt(itemId, attachmentId, cancelToken: _cancelToken);
+      final result = await _repository.ocrReceipt(
+        itemId,
+        attachmentId,
+        cancelToken: _cancelToken,
+      );
 
       // purchasePrice: always overwrite if OCR has a value (receipt is authoritative)
       // vendor/purchaseDate: only fill if currently empty (T-14-04 guard)
@@ -837,6 +859,12 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       );
     } catch (error) {
       printError(error, null, '[ItemFormController] save failed');
+      if (error is DioException) {
+        printLog(
+          '[ItemFormController] save response body: '
+          '${error.response?.data}',
+        );
+      }
       String? conflictId;
       if (error is DioException && error.response?.statusCode == 409) {
         final data = error.response?.data;
@@ -862,7 +890,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         locationId: state.locationId.trim(),
         tagIds: state.tagIds,
         serialNumber: state.serialNumber.trim(),
-        itemType: state.itemType.trim(),
+        itemType: _normalizeItemType(state.itemType),
         condition: state.condition.trim(),
         barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
         parentId: state.parentId,
@@ -870,13 +898,15 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       cancelToken: _cancelToken,
     );
 
+    // Upload media (including OCR receipt scan) first so the OCR-detected
+    // purchase price/vendor/date land in `state` BEFORE the PUT body is built.
+    await _uploadQueuedMedia(created.id);
+
     final updated = await _repository.updateItem(
       created.id,
       _buildUpdateRequest(itemId: created.id, assetId: created.assetId),
       cancelToken: _cancelToken,
     );
-
-    await _uploadQueuedMedia(updated.id);
     return updated.id;
   }
 
@@ -886,13 +916,15 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       throw StateError('Edit mode requires an item ID.');
     }
 
+    // Upload media first so OCR auto-fill mutates state before the PUT body
+    // is built; otherwise OCR-derived values would be silently dropped on save.
+    await _uploadQueuedMedia(itemId);
+
     final updated = await _repository.updateItem(
       itemId,
       _buildUpdateRequest(itemId: itemId),
       cancelToken: _cancelToken,
     );
-
-    await _uploadQueuedMedia(updated.id);
     return updated.id;
   }
 
@@ -901,7 +933,9 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     String? assetId,
   }) {
     return ItemUpdateRequest(
-      assetId: assetId ?? (state.assetId.trim().isEmpty ? null : state.assetId.trim()),
+      assetId:
+          assetId ??
+          (state.assetId.trim().isEmpty ? null : state.assetId.trim()),
       parentId: state.parentId,
       name: state.name.trim(),
       description: state.description.trim(),
@@ -928,10 +962,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       purchasePrice: _parseNum(state.valueText),
       notes: state.notes.trim(),
       fields: state.customFields,
-      itemType: state.itemType.trim(),
+      itemType: _normalizeItemType(state.itemType),
       condition: state.condition.trim(),
       lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
-      barcode: state.barcode.trim(),
+      barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
       soldTo: state.soldTo.trim(),
       soldPrice: _parseNum(state.soldPriceText),
       soldTime: state.soldDate,
@@ -960,7 +994,14 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         );
       }
       try {
-        final detail = await _repository.uploadAttachment(itemId, draft, cancelToken: _cancelToken);
+        final detail = await _repository.uploadAttachment(
+          itemId,
+          draft,
+          cancelToken: _cancelToken,
+        );
+        // Refresh saved attachments so the UI reflects the just-uploaded
+        // file without needing to leave and re-enter the form.
+        state = state.copyWith(savedAttachments: detail.attachments);
         // After successful receipt upload, trigger OCR silently
         if (draft.type == 'receipt') {
           final uploadedAtt = detail.attachments
@@ -1037,6 +1078,10 @@ class ItemFormController extends StateNotifier<ItemFormState> {
 
   num? _parseNum(String value) => num.tryParse(value.trim());
 
+  String _normalizeItemType(String? value) {
+    return value?.trim() == 'consumable' ? 'consumable' : 'durable';
+  }
+
   ItemFormState _stateFromDetail(ItemDetail detail) {
     return state.copyWith(
       status: ItemFormStatus.ready,
@@ -1056,7 +1101,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       serialNumber: detail.serialNumber ?? '',
       modelNumber: detail.modelNumber ?? '',
       manufacturer: detail.manufacturer ?? '',
-      itemType: detail.itemType ?? '',
+      itemType: _normalizeItemType(detail.itemType),
       lowStockThresholdText: detail.lowStockThreshold == 0
           ? ''
           : detail.lowStockThreshold.toString(),

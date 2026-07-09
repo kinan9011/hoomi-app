@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/server_config_provider.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/items/models/item_models.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_attachment_sheet.dart';
 import 'package:hoomi_app/features/items/ui/widgets/item_photo_gallery.dart';
@@ -31,20 +34,36 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: ItemPhotoGallery(photos: [])),
+      ProviderScope(
+        overrides: [
+          currentBaseUrlProvider.overrideWithValue('https://example.test'),
+        ],
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: ItemPhotoGallery(itemId: 'item-1', photos: []),
+          ),
+        ),
       ),
     );
     expect(find.text('No item photos yet'), findsOneWidget);
     expect(find.text('Add Item Photo'), findsOneWidget);
 
     await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: ItemPhotoGallery(photos: [photo])),
+      ProviderScope(
+        overrides: [
+          currentBaseUrlProvider.overrideWithValue('https://example.test'),
+        ],
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ItemPhotoGallery(itemId: 'item-1', photos: [photo]),
+          ),
+        ),
       ),
     );
     expect(find.text('photo.jpg'), findsOneWidget);
@@ -56,6 +75,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: ItemAttachmentSheet(attachments: [attachment])),

@@ -1380,6 +1380,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemFormTypeLabel => 'نوع العنصر';
 
   @override
+  String get itemFormTypeNone => 'بلا';
+
+  @override
+  String get itemFormTypeDurable => 'متين';
+
+  @override
+  String get itemFormTypeConsumable => 'مستهلك';
+
+  @override
   String get itemFormLowStockThresholdLabel => 'حد انخفاض المخزون';
 
   @override

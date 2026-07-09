@@ -1373,6 +1373,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemFormTypeLabel => 'Item Type';
 
   @override
+  String get itemFormTypeNone => 'None';
+
+  @override
+  String get itemFormTypeDurable => 'Durable';
+
+  @override
+  String get itemFormTypeConsumable => 'Consumable';
+
+  @override
   String get itemFormLowStockThresholdLabel => 'Low-Stock Threshold';
 
   @override
