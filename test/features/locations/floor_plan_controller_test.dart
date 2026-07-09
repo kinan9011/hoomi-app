@@ -1,48 +1,47 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/locations/data/floor_plan_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 
 class _FakeLocationsRepository extends LocationsRepository {
-  _FakeLocationsRepository({
-    this.floorPlanToReturn,
-    this.throwOnFetch = false,
-    this.throwOnUpload = false,
-    this.throwOnUpdate = false,
-  }) : super(Dio());
+  _FakeLocationsRepository({this.floorPlanToReturn}) : super(Dio());
 
   FloorPlan? floorPlanToReturn;
-  final bool throwOnFetch;
-  final bool throwOnUpload;
-  final bool throwOnUpdate;
 
   @override
-  Future<FloorPlan?> fetchFloorPlan(String locationId) async {
-    if (throwOnFetch) throw Exception('fetch error');
+  Future<FloorPlan?> fetchFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async {
     return floorPlanToReturn;
   }
 
   @override
-  Future<FloorPlan> uploadFloorPlan(String locationId, String filePath) async {
-    if (throwOnUpload) throw Exception('upload error');
+  Future<FloorPlan> uploadFloorPlan(
+    String locationId,
+    String filePath, {
+    CancelToken? cancelToken,
+  }) async {
     return floorPlanToReturn!;
   }
 
   @override
   Future<FloorPlan> updateFloorPlanMarkers(
     String locationId,
-    List<FloorPlanMarker> markers,
-  ) async {
-    if (throwOnUpdate) throw Exception('update error');
+    List<FloorPlanMarker> markers, {
+    CancelToken? cancelToken,
+  }) async {
     final updated = floorPlanToReturn!.copyWith(markers: markers);
     floorPlanToReturn = updated;
     return updated;
   }
 
   @override
-  Future<void> deleteFloorPlan(String locationId) async {}
+  Future<void> deleteFloorPlan(
+    String locationId, {
+    CancelToken? cancelToken,
+  }) async {}
 }
 
 FloorPlanController _makeController(
@@ -52,6 +51,7 @@ FloorPlanController _makeController(
   return FloorPlanController(
     repository: repo,
     locationId: locationId,
+    cancelToken: CancelToken(),
   );
 }
 
@@ -64,15 +64,18 @@ const _testPlan = FloorPlan(
 
 void main() {
   group('FloorPlanController', () {
-    test('FP-01: load() sets loadStatus.loaded when API returns floor plan', () async {
-      final fake = _FakeLocationsRepository(floorPlanToReturn: _testPlan);
-      final controller = _makeController(fake);
+    test(
+      'FP-01: load() sets loadStatus.loaded when API returns floor plan',
+      () async {
+        final fake = _FakeLocationsRepository(floorPlanToReturn: _testPlan);
+        final controller = _makeController(fake);
 
-      await controller.load();
+        await controller.load();
 
-      expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
-      expect(controller.state.floorPlan, _testPlan);
-    });
+        expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
+        expect(controller.state.floorPlan, _testPlan);
+      },
+    );
 
     test('FP-02: load() sets loadStatus.empty when API returns 404', () async {
       final fake = _FakeLocationsRepository(floorPlanToReturn: null);
@@ -84,40 +87,52 @@ void main() {
       expect(controller.state.floorPlan, isNull);
     });
 
-    test('FP-03: uploadFloorPlan sets mutationStatus.success on completion', () async {
-      final fake = _FakeLocationsRepository(floorPlanToReturn: _testPlan);
-      final controller = _makeController(fake);
+    test(
+      'FP-03: uploadFloorPlan sets mutationStatus.success on completion',
+      () async {
+        final fake = _FakeLocationsRepository(floorPlanToReturn: _testPlan);
+        final controller = _makeController(fake);
 
-      await controller.uploadFloorPlan('/path/to/image.jpg');
+        await controller.uploadFloorPlan('/path/to/image.jpg');
 
-      expect(controller.state.mutationStatus, FloorPlanMutationStatus.success);
-      expect(controller.state.floorPlan, _testPlan);
-      expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
-    });
+        expect(
+          controller.state.mutationStatus,
+          FloorPlanMutationStatus.success,
+        );
+        expect(controller.state.floorPlan, _testPlan);
+        expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
+      },
+    );
 
-    test('FP-04: addMarker calls PUT markers endpoint and updates state', () async {
-      const initialPlan = FloorPlan(
-        id: 'fp-1',
-        locationId: 'loc-1',
-        imageUrl: 'https://example.com/floor.png',
-        markers: [],
-      );
-      final fake = _FakeLocationsRepository(floorPlanToReturn: initialPlan);
-      final controller = _makeController(fake);
-      // Seed loaded state
-      await controller.load();
-      expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
+    test(
+      'FP-04: addMarker calls PUT markers endpoint and updates state',
+      () async {
+        const initialPlan = FloorPlan(
+          id: 'fp-1',
+          locationId: 'loc-1',
+          imageUrl: 'https://example.com/floor.png',
+          markers: [],
+        );
+        final fake = _FakeLocationsRepository(floorPlanToReturn: initialPlan);
+        final controller = _makeController(fake);
+        // Seed loaded state
+        await controller.load();
+        expect(controller.state.loadStatus, FloorPlanLoadStatus.loaded);
 
-      await controller.addMarker(
-        const Offset(0.5, 0.5),
-        'item-1',
-        'Test Item',
-      );
+        await controller.addMarker(
+          const Offset(0.5, 0.5),
+          'item-1',
+          'Test Item',
+        );
 
-      expect(controller.state.mutationStatus, FloorPlanMutationStatus.success);
-      expect(controller.state.floorPlan!.markers, hasLength(1));
-      expect(controller.state.floorPlan!.markers.first.itemId, 'item-1');
-    });
+        expect(
+          controller.state.mutationStatus,
+          FloorPlanMutationStatus.success,
+        );
+        expect(controller.state.floorPlan!.markers, hasLength(1));
+        expect(controller.state.floorPlan!.markers.first.itemId, 'item-1');
+      },
+    );
 
     test('FP-05: deleteMarker removes marker from state', () async {
       const marker1 = FloorPlanMarker(

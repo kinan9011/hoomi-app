@@ -5,12 +5,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hoomi_app/core/routing/app_router.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/items/data/items_controller.dart';
 import 'package:hoomi_app/features/items/data/items_repository.dart';
+import 'package:hoomi_app/features/items/models/item_models.dart';
+import 'package:hoomi_app/features/items/ui/widgets/bulk_selection_bar.dart';
+import 'package:hoomi_app/features/items/ui/widgets/items_search_field.dart';
 import 'package:hoomi_app/features/locations/data/location_detail_controller.dart';
+import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
 import 'package:hoomi_app/features/locations/ui/location_detail_screen.dart';
+import 'package:hoomi_app/features/locations/ui/widgets/location_label_dialog.dart';
+import 'package:hoomi_app/features/tags/data/tags_repository.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 LocationSummary _buildLocation({String id = 'loc-1', String name = 'Bedroom'}) {
   return LocationSummary(
@@ -28,6 +38,9 @@ LocationDetailState _buildLoadedState(LocationSummary location) {
     locationId: location.id,
     status: LocationDetailStatus.loaded,
     location: location,
+    query: ItemsQuery(locationIds: [location.id]),
+    viewMode: ItemsViewMode.grid,
+    selectedItemIds: const <String>{},
     items: const [],
     total: 0,
     page: 1,
@@ -36,6 +49,12 @@ LocationDetailState _buildLoadedState(LocationSummary location) {
 }
 
 void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    SharedPreferences.setMockInitialValues({});
+  });
+
   Future<void> pumpScreen(
     WidgetTester tester, {
     required LocationDetailState state,
@@ -51,9 +70,8 @@ void main() {
           routes: [
             GoRoute(
               path: ':id',
-              builder: (context, state) => LocationDetailScreen(
-                locationId: state.pathParameters['id']!,
-              ),
+              builder: (context, state) =>
+                  LocationDetailScreen(locationId: state.pathParameters['id']!),
             ),
           ],
         ),
@@ -67,11 +85,12 @@ void main() {
           locationDetailControllerProvider.overrideWith(
             (ref, id) => _StubController(state),
           ),
+          taxonomyControllerProvider.overrideWith(
+            (ref) => _StubTaxonomyController(),
+          ),
         ],
         child: MaterialApp.router(
-          theme: ThemeData.light().copyWith(
-            extensions: [HoomiColors.light],
-          ),
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           routerConfig: router,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -111,6 +130,48 @@ void main() {
 
     expect(find.widgetWithText(AppBar, 'Bedroom'), findsOneWidget);
   });
+
+  testWidgets('search field appears under app bar', (tester) async {
+    final loc = _buildLocation();
+    await pumpScreen(tester, state: _buildLoadedState(loc));
+
+    expect(find.byType(ItemsSearchField), findsOneWidget);
+  });
+
+  testWidgets('long-press enters selection mode and shows BulkSelectionBar', (
+    tester,
+  ) async {
+    final loc = _buildLocation();
+    final state = _buildLoadedState(loc).copyWith(
+      items: [
+        ItemSummary(
+          id: 'item-1',
+          assetId: 'A-1',
+          name: 'Lamp',
+          quantity: 1,
+          createdAt: DateTime(2026),
+          updatedAt: DateTime(2026),
+        ),
+      ],
+      total: 1,
+    );
+    await pumpScreen(tester, state: state);
+
+    await tester.longPress(find.text('Lamp'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BulkSelectionBar), findsOneWidget);
+  });
+
+  testWidgets('QR icon in app bar opens LocationLabelDialog', (tester) async {
+    final loc = _buildLocation();
+    await pumpScreen(tester, state: _buildLoadedState(loc));
+
+    await tester.tap(find.byIcon(Icons.qr_code_2));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LocationLabelDialog), findsOneWidget);
+  });
 }
 
 class _StubController extends LocationDetailController {
@@ -134,4 +195,33 @@ class _FakeLocationsRepository extends LocationsRepository {
 
 class _FakeItemsRepository extends ItemsRepository {
   _FakeItemsRepository() : super(Dio());
+}
+
+class _FakeTagsRepository extends TagsRepository {
+  _FakeTagsRepository() : super(Dio());
+}
+
+class _StubTaxonomyController extends TaxonomyController {
+  _StubTaxonomyController()
+    : super(
+        locationsRepository: _FakeLocationsRepository(),
+        tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
+      ) {
+    state = const TaxonomyState(
+      locationTree: [],
+      tags: [],
+      locationsStatus: TaxonomyLoadStatus.empty,
+      tagsStatus: TaxonomyLoadStatus.empty,
+      isRefreshing: false,
+      mutationStatus: TaxonomyMutationStatus.idle,
+      expandedLocationIds: <String>{},
+    );
+  }
+
+  @override
+  Future<void> load() async {}
+
+  @override
+  Future<void> refresh() async {}
 }

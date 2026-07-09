@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
@@ -27,11 +29,7 @@ void main() {
       name: 'Home',
       recursiveItemCount: 3,
       children: [
-        LocationTreeNode(
-          id: 'child',
-          name: 'Garage',
-          recursiveItemCount: 1,
-        ),
+        LocationTreeNode(id: 'child', name: 'Garage', recursiveItemCount: 1),
       ],
     ),
   ];
@@ -52,10 +50,18 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(
-      const LocationCreateInput(name: 'Kitchen', description: '', parentId: null),
+      const LocationCreateInput(
+        name: 'Kitchen',
+        description: '',
+        parentId: null,
+      ),
     );
     registerFallbackValue(
-      const LocationUpdateInput(name: 'Kitchen', description: '', parentId: null),
+      const LocationUpdateInput(
+        name: 'Kitchen',
+        description: '',
+        parentId: null,
+      ),
     );
     registerFallbackValue(
       const TagCreateInput(name: 'Fragile', description: '', color: ''),
@@ -63,6 +69,7 @@ void main() {
     registerFallbackValue(
       const TagUpdateInput(name: 'Fragile', description: '', color: ''),
     );
+    registerFallbackValue(CancelToken());
   });
 
   setUp(() async {
@@ -74,14 +81,20 @@ void main() {
     controller = TaxonomyController(
       locationsRepository: locationsRepository,
       tagsRepository: tagsRepository,
+      cancelToken: CancelToken(),
     );
   });
 
   test('load populates location tree and tags with loaded statuses', () async {
     when(
-      () => locationsRepository.fetchLocationTree(),
+      () => locationsRepository.fetchLocationTree(
+        withItems: any(named: 'withItems'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+    when(
+      () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => tags);
 
     await controller.load();
 
@@ -93,17 +106,27 @@ void main() {
 
   test('refresh preserves existing data while isRefreshing is true', () async {
     when(
-      () => locationsRepository.fetchLocationTree(),
+      () => locationsRepository.fetchLocationTree(
+        withItems: any(named: 'withItems'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+    when(
+      () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => tags);
     await controller.load();
 
     final locationCompleter = Completer<List<LocationTreeNode>>();
     final tagsCompleter = Completer<List<InventoryTag>>();
     when(
-      () => locationsRepository.fetchLocationTree(),
+      () => locationsRepository.fetchLocationTree(
+        withItems: any(named: 'withItems'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) => locationCompleter.future);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) => tagsCompleter.future);
+    when(
+      () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) => tagsCompleter.future);
 
     final refreshFuture = controller.refresh();
     await Future<void>.delayed(Duration.zero);
@@ -127,85 +150,129 @@ void main() {
     expect(controller.state.expandedLocationIds, isEmpty);
   });
 
-  test('successful deleteLocation refreshes taxonomy and prunes removed expanded IDs', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
-    await controller.load();
-    controller.toggleExpanded('root');
-    controller.toggleExpanded('child');
+  test(
+    'successful deleteLocation refreshes taxonomy and prunes removed expanded IDs',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      await controller.load();
+      controller.toggleExpanded('root');
+      controller.toggleExpanded('child');
 
-    when(() => locationsRepository.deleteLocation('child')).thenAnswer((_) async {});
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => prunedLocationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+      when(
+        () => locationsRepository.deleteLocation('child'),
+      ).thenAnswer((_) async {});
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => prunedLocationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
 
-    await controller.deleteLocation('child');
+      await controller.deleteLocation('child');
 
-    expect(controller.state.mutationStatus, TaxonomyMutationStatus.success);
-    expect(controller.state.expandedLocationIds, {'root'});
-    expect(
-      controller.state.mutationNote?.type,
-      TaxonomyMutationNoteType.success,
-    );
-  });
+      expect(controller.state.mutationStatus, TaxonomyMutationStatus.success);
+      expect(controller.state.expandedLocationIds, {'root'});
+      expect(
+        controller.state.mutationNote?.type,
+        TaxonomyMutationNoteType.success,
+      );
+    },
+  );
 
-  test('deleteTag exposes stale active filter IDs through note and helper', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
-    await controller.load();
+  test(
+    'deleteTag exposes stale active filter IDs through note and helper',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      await controller.load();
 
-    when(() => tagsRepository.deleteTag('tag-1')).thenAnswer((_) async {});
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => const []);
+      when(() => tagsRepository.deleteTag('tag-1')).thenAnswer((_) async {});
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => const []);
 
-    await controller.deleteTag(
-      'tag-1',
-      activeLocationFilterIds: const ['missing-location', 'root'],
-      activeTagFilterIds: const ['tag-1', 'tag-2'],
-    );
+      await controller.deleteTag(
+        'tag-1',
+        activeLocationFilterIds: const ['missing-location', 'root'],
+        activeTagFilterIds: const ['tag-1', 'tag-2'],
+      );
 
-    expect(
-      controller.state.mutationNote?.type,
-      TaxonomyMutationNoteType.staleFiltersPruned,
-    );
-    expect(controller.state.lastStaleIds.locationIds, ['missing-location']);
-    expect(controller.state.lastStaleIds.tagIds, ['tag-1', 'tag-2']);
+      expect(
+        controller.state.mutationNote?.type,
+        TaxonomyMutationNoteType.staleFiltersPruned,
+      );
+      expect(controller.state.lastStaleIds.locationIds, ['missing-location']);
+      expect(controller.state.lastStaleIds.tagIds, ['tag-1', 'tag-2']);
 
-    final stale = controller.findStaleFilterIds(
-      activeLocationIds: const ['root', 'ghost'],
-      activeTagIds: const ['ghost-tag'],
-    );
-    expect(stale.locationIds, ['ghost']);
-    expect(stale.tagIds, ['ghost-tag']);
-  });
+      final stale = controller.findStaleFilterIds(
+        activeLocationIds: const ['root', 'ghost'],
+        activeTagIds: const ['ghost-tag'],
+      );
+      expect(stale.locationIds, ['ghost']);
+      expect(stale.tagIds, ['ghost-tag']);
+    },
+  );
 
   // Phase 17 TREE-01 to TREE-04 tests
 
-  test('TREE-01: expandAll sets all location IDs in expandedLocationIds', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
-    await controller.load();
+  test(
+    'TREE-01: expandAll sets all location IDs in expandedLocationIds',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      await controller.load();
 
-    controller.expandAll();
+      controller.expandAll();
 
-    expect(controller.state.expandedLocationIds, containsAll(['root', 'child']));
-    expect(controller.state.expandedLocationIds.length, 2);
-  });
+      expect(
+        controller.state.expandedLocationIds,
+        containsAll(['root', 'child']),
+      );
+      expect(controller.state.expandedLocationIds.length, 2);
+    },
+  );
 
   test('TREE-02: collapseAll clears expandedLocationIds', () async {
     when(
-      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
+      () => locationsRepository.fetchLocationTree(
+        withItems: any(named: 'withItems'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+    when(
+      () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => tags);
     await controller.load();
 
     controller.toggleExpanded('root');
@@ -217,86 +284,126 @@ void main() {
     expect(controller.state.expandedLocationIds, isEmpty);
   });
 
-  test('TREE-03: showItems defaults to true and toggle persists to SharedPreferences', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+  test(
+    'TREE-03: showItems defaults to true and toggle persists to SharedPreferences',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
 
-    expect(controller.state.showItems, isTrue);
+      expect(controller.state.showItems, isTrue);
 
-    await controller.toggleShowItems();
+      await controller.toggleShowItems();
 
-    expect(controller.state.showItems, isFalse);
-    // Verify the value was persisted in SharedPreferencesAsync backend
-    final asyncPrefs = SharedPreferencesAsync();
-    expect(await asyncPrefs.getBool('locations_show_items'), isFalse);
-  });
+      expect(controller.state.showItems, isFalse);
+      // Verify the value was persisted in SharedPreferencesAsync backend
+      final asyncPrefs = SharedPreferencesAsync();
+      expect(await asyncPrefs.getBool('locations_show_items'), isFalse);
+    },
+  );
 
-  test('TREE-04: toggleShowItems triggers fetchLocationTree with withItems param', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(withItems: any(named: 'withItems')),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+  test(
+    'TREE-04: toggleShowItems triggers fetchLocationTree with withItems param',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
 
-    await controller.toggleShowItems();
+      await controller.toggleShowItems();
 
-    verify(
-      () => locationsRepository.fetchLocationTree(withItems: false),
-    ).called(1);
-  });
+      verify(
+        () => locationsRepository.fetchLocationTree(
+          withItems: false,
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    },
+  );
 
-  test('mutation failure preserves loaded data and exposes mutationError', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
-    await controller.load();
+  test(
+    'mutation failure preserves loaded data and exposes mutationError',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      await controller.load();
 
-    when(
-      () => tagsRepository.createTag(any()),
-    ).thenThrow(const NetworkException(message: 'offline'));
+      when(
+        () => tagsRepository.createTag(any()),
+      ).thenThrow(const NetworkException(message: 'offline'));
 
-    await controller.createTag(
-      const TagCreateInput(name: 'New', description: '', color: '#2563EB'),
-    );
+      await controller.createTag(
+        const TagCreateInput(name: 'New', description: '', color: '#2563EB'),
+      );
 
-    expect(controller.state.mutationStatus, TaxonomyMutationStatus.failure);
-    expect(controller.state.mutationError, isA<NetworkException>());
-    expect(controller.state.tags, isNotEmpty);
-  });
+      expect(controller.state.mutationStatus, TaxonomyMutationStatus.failure);
+      expect(controller.state.mutationError, isA<NetworkException>());
+      expect(controller.state.tags, isNotEmpty);
+    },
+  );
 
-  test('successful mutation with failed refresh keeps prior data and notes refresh failure', () async {
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenAnswer((_) async => locationTree);
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
-    await controller.load();
+  test(
+    'successful mutation with failed refresh keeps prior data and notes refresh failure',
+    () async {
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((_) async => locationTree);
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
+      await controller.load();
 
-    when(() => locationsRepository.updateLocation('root', any())).thenAnswer(
-      (_) async => LocationSummary(
-        id: 'root',
-        name: 'Home',
-        createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
-        updatedAt: DateTime.parse('2026-05-02T08:30:00.000Z'),
-      ),
-    );
-    when(
-      () => locationsRepository.fetchLocationTree(),
-    ).thenThrow(const NetworkException(message: 'offline'));
-    when(() => tagsRepository.fetchTags()).thenAnswer((_) async => tags);
+      when(() => locationsRepository.updateLocation('root', any())).thenAnswer(
+        (_) async => LocationSummary(
+          id: 'root',
+          name: 'Home',
+          createdAt: DateTime.parse('2026-05-01T08:30:00.000Z'),
+          updatedAt: DateTime.parse('2026-05-02T08:30:00.000Z'),
+        ),
+      );
+      when(
+        () => locationsRepository.fetchLocationTree(
+          withItems: any(named: 'withItems'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(const NetworkException(message: 'offline'));
+      when(
+        () => tagsRepository.fetchTags(cancelToken: any(named: 'cancelToken')),
+      ).thenAnswer((_) async => tags);
 
-    await controller.updateLocation(
-      'root',
-      const LocationUpdateInput(name: 'Home Updated'),
-    );
+      await controller.updateLocation(
+        'root',
+        const LocationUpdateInput(name: 'Home Updated'),
+      );
 
-    expect(controller.state.mutationStatus, TaxonomyMutationStatus.success);
-    expect(
-      controller.state.mutationNote?.type,
-      TaxonomyMutationNoteType.refreshFailure,
-    );
-    expect(controller.state.locationTree.single.id, 'root');
-    expect(controller.state.locationsStatus, TaxonomyLoadStatus.failure);
-  });
+      expect(controller.state.mutationStatus, TaxonomyMutationStatus.success);
+      expect(
+        controller.state.mutationNote?.type,
+        TaxonomyMutationNoteType.refreshFailure,
+      );
+      expect(controller.state.locationTree.single.id, 'root');
+      expect(controller.state.locationsStatus, TaxonomyLoadStatus.failure);
+    },
+  );
 }

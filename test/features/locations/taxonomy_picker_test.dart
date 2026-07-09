@@ -22,10 +22,11 @@ class _FakeTagsRepository extends TagsRepository {
 
 class _PickerHarnessController extends TaxonomyController {
   _PickerHarnessController()
-      : super(
-          locationsRepository: _FakeLocationsRepository(),
-          tagsRepository: _FakeTagsRepository(),
-        ) {
+    : super(
+        locationsRepository: _FakeLocationsRepository(),
+        tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
+      ) {
     state = TaxonomyState(
       locationTree: const [
         LocationTreeNode(
@@ -72,10 +73,7 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
   });
 
-  Future<void> pumpPicker(
-    WidgetTester tester,
-    Widget child,
-  ) async {
+  Future<void> pumpPicker(WidgetTester tester, Widget child) async {
     final controller = _PickerHarnessController();
     await tester.pumpWidget(
       ProviderScope(
@@ -88,7 +86,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('LocationMultiSelectPicker supports search and selected ids', (tester) async {
+  testWidgets('LocationMultiSelectPicker supports search and selected ids', (
+    tester,
+  ) async {
     List<String>? applied;
 
     await pumpPicker(
@@ -131,34 +131,37 @@ void main() {
     expect(applied, ['tag-1']);
   });
 
-  testWidgets('TaxonomyPickerField renders removable chips and stale fallback', (tester) async {
-    String? removedId;
+  testWidgets(
+    'TaxonomyPickerField renders removable chips and stale fallback',
+    (tester) async {
+      String? removedId;
 
-    await pumpPicker(
-      tester,
-      TaxonomyPickerField(
-        label: 'Locations',
-        selectedItems: const [
-          TaxonomyPickerSelection(id: 'loc-root', label: 'Home'),
-          TaxonomyPickerSelection(
-            id: 'loc-stale',
-            label: 'loc-stale',
-            isStale: true,
-          ),
-        ],
-        onOpenPicker: () {},
-        onRemove: (id) => removedId = id,
-      ),
-    );
+      await pumpPicker(
+        tester,
+        TaxonomyPickerField(
+          label: 'Locations',
+          selectedItems: const [
+            TaxonomyPickerSelection(id: 'loc-root', label: 'Home'),
+            TaxonomyPickerSelection(
+              id: 'loc-stale',
+              label: 'loc-stale',
+              isStale: true,
+            ),
+          ],
+          onOpenPicker: () {},
+          onRemove: (id) => removedId = id,
+        ),
+      );
 
-    expect(find.byType(InputChip), findsNWidgets(2));
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('loc-stale'), findsOneWidget);
-    expect(find.text('Select'), findsOneWidget);
+      expect(find.byType(InputChip), findsNWidgets(2));
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('loc-stale'), findsOneWidget);
+      expect(find.text('Select'), findsOneWidget);
 
-    final firstChip = tester.widget<InputChip>(find.byType(InputChip).first);
-    firstChip.onDeleted!.call();
-    await tester.pump();
-    expect(removedId, 'loc-root');
-  });
+      final firstChip = tester.widget<InputChip>(find.byType(InputChip).first);
+      firstChip.onDeleted!.call();
+      await tester.pump();
+      expect(removedId, 'loc-root');
+    },
+  );
 }

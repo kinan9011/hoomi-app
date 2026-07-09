@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/locations/data/locations_repository.dart';
 import 'package:hoomi_app/features/locations/data/taxonomy_controller.dart';
 import 'package:hoomi_app/features/locations/models/location_models.dart';
@@ -25,6 +26,7 @@ class _LocationsScreenController extends TaxonomyController {
     : super(
         locationsRepository: _FakeLocationsRepository(),
         tagsRepository: _FakeTagsRepository(),
+        cancelToken: CancelToken(),
       ) {
     state = initialState;
   }
@@ -51,12 +53,18 @@ void main() {
     required TaxonomyState state,
   }) async {
     final controller = _LocationsScreenController(initialState: state);
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           taxonomyControllerProvider.overrideWith((ref) => controller),
         ],
         child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const LocationsScreen(),
@@ -92,7 +100,9 @@ void main() {
     );
   }
 
-  testWidgets('loaded roots are collapsed initially and expand on tap', (tester) async {
+  testWidgets('loaded roots are collapsed initially and expand on tap', (
+    tester,
+  ) async {
     await pumpScreen(tester, state: buildLoadedState());
 
     expect(find.text('Home'), findsOneWidget);
@@ -130,13 +140,15 @@ void main() {
     expect(find.text('Location Name'), findsOneWidget);
   });
 
-  testWidgets('delete action opens confirmation before controller delete', (tester) async {
+  testWidgets('delete action opens confirmation before controller delete', (
+    tester,
+  ) async {
     await pumpScreen(tester, state: buildLoadedState());
 
     await tester.tap(find.byTooltip('Delete Location'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Delete Location'), findsWidgets);
+    expect(find.text('Delete location?'), findsOneWidget);
   });
 
   testWidgets('refresh indicator path keeps rows visible', (tester) async {
