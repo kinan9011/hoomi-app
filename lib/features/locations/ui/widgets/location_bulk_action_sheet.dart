@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/location_detail_controller.dart';
+import '../../data/taxonomy_controller.dart';
+import '../../models/location_models.dart';
 import 'location_bulk_duplicate_sheet.dart';
 import 'location_bulk_maintenance_sheet.dart';
+import 'taxonomy_picker.dart';
 import 'taxonomy_picker_field.dart';
 
 enum _LocationBulkAction {
@@ -51,6 +54,7 @@ class _LocationBulkActionSheetState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final taxonomyState = ref.watch(taxonomyControllerProvider);
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
     return Padding(
@@ -129,14 +133,13 @@ class _LocationBulkActionSheetState
                 emptyLabel: _action == _LocationBulkAction.setLocation
                     ? l10n.itemsNoLocations
                     : l10n.itemsNoTags,
-                selectedItems: const [],
-                onOpenPicker: () async {
-                  // ponytail: picker integration simplified here — server-bulk
-                  // actions route through this sheet but the picker UX is wired
-                  // in items/bulk_action_sheet.dart. Wire full picker in
-                  // follow-up if location-scoped bulk editing is exposed.
-                },
-                onRemove: (_) {},
+                selectedItems: _selectedItems(taxonomyState),
+                onOpenPicker: () => _showPicker(context, l10n),
+                onRemove: (id) => setState(() {
+                  _selectedIds = _selectedIds
+                      .where((value) => value != id)
+                      .toList(growable: false);
+                }),
               )
             else if (_action == _LocationBulkAction.setField)
               TextField(
@@ -220,5 +223,75 @@ class _LocationBulkActionSheetState
     }
 
     if (context.mounted) Navigator.of(context).pop();
+  }
+
+  List<TaxonomyPickerSelection> _selectedItems(TaxonomyState state) {
+    final labelsById = switch (_action) {
+      _LocationBulkAction.setLocation => _locationLabels(state),
+      _LocationBulkAction.addTags ||
+      _LocationBulkAction.removeTags => _tagLabels(state),
+      _ => const <String, String>{},
+    };
+
+    return _selectedIds
+        .map(
+          (id) => TaxonomyPickerSelection(
+            id: id,
+            label: labelsById[id] ?? id,
+            isStale: !labelsById.containsKey(id),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  Map<String, String> _locationLabels(TaxonomyState state) {
+    final labels = <String, String>{};
+    void visit(List<LocationTreeNode> nodes) {
+      for (final node in nodes) {
+        labels[node.id] = node.name;
+        visit(node.children);
+      }
+    }
+
+    visit(state.locationTree);
+    return labels;
+  }
+
+  Map<String, String> _tagLabels(TaxonomyState state) {
+    return {for (final tag in state.tags) tag.id: tag.name};
+  }
+
+  Future<void> _showPicker(BuildContext context, AppLocalizations l10n) {
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (sheetContext) {
+        return switch (_action) {
+          _LocationBulkAction.setLocation => LocationSingleSelectPicker(
+            initialSelectedId: _selectedIds.isEmpty ? null : _selectedIds.first,
+            title: l10n.itemsBulkSetLocation,
+            applyLabel: l10n.itemsBulkApply,
+            onApply: (id) => setState(() {
+              _selectedIds = id == null ? const <String>[] : <String>[id];
+            }),
+          ),
+          _LocationBulkAction.addTags ||
+          _LocationBulkAction.removeTags => TagMultiSelectPicker(
+            initialSelectedIds: _selectedIds,
+            title: _action == _LocationBulkAction.addTags
+                ? l10n.itemsBulkAddTags
+                : l10n.itemsBulkRemoveTags,
+            applyLabel: l10n.itemsBulkApply,
+            onApply: (ids) => setState(() => _selectedIds = ids),
+          ),
+          _ => const SizedBox.shrink(),
+        };
+      },
+    );
   }
 }
