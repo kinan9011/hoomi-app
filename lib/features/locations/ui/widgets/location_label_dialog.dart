@@ -58,6 +58,7 @@ class LocationLabelDialog extends StatelessWidget {
               width: 240, height: 240,
               child: QrImageView(
                 data: 'hoomi://location/${location.id}',
+                backgroundColor: Colors.white,
                 version: QrVersions.auto,
                 errorCorrectionLevel: QrErrorCorrectLevel.M,
               ),

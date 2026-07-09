@@ -28,38 +28,6 @@ class LocationTreeSection extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Location Tree',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      '${state.locationTree.length} root locations',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                tooltip: 'Refresh Taxonomy',
-                onPressed: onRefresh,
-                icon: const Icon(Icons.refresh),
-              ),
-              const SizedBox(width: HoomiSpacing.xs),
-              FilledButton.icon(
-                onPressed: onCreateLocation,
-                icon: const Icon(Icons.add),
-                label: const Text('Create Location'),
-              ),
-            ],
-          ),
-          const SizedBox(height: HoomiSpacing.md),
           if (state.mutationNote != null) ...[
             _MutationNote(note: state.mutationNote!),
             const SizedBox(height: HoomiSpacing.md),

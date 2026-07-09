@@ -155,58 +155,39 @@ class LocationsScreen extends ConsumerWidget {
                     ],
                   ),
                   SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        horizontalPadding,
-                        HoomiSpacing.sm,
-                        // Reduced slightly to account for the animated indicator
-                        horizontalPadding,
-                        // Give extra bottom padding so the FAB doesn't obscure content
-                        HoomiSpacing.xl + 80.0,
-                      ),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1120),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Smooth animated transition for the loading bar to prevent layout jumps
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeInOut,
-                                child: state.isRefreshing
-                                    ? const Padding(
-                                        padding: EdgeInsets.only(
-                                          bottom: HoomiSpacing.md,
-                                        ),
-                                        child: LinearProgressIndicator(
-                                          borderRadius: BorderRadius.all(
-                                            Radius.circular(4),
-                                          ),
-                                        ),
-                                      )
-                                    : const SizedBox.shrink(),
-                              ),
-                              Text(
-                                'Where things live',
-                                // TODO(l10n): Move to AppLocalizations
-                                style: Theme.of(context).textTheme.bodyLarge
-                                    ?.copyWith(
-                                      // Soften the subtitle so it doesn't compete with main data
-                                      color: colors.ink.withValues(alpha: 0.6),
-                                    ),
-                              ),
-                              const SizedBox(height: HoomiSpacing.lg),
-                              LocationTreeSection(
-                                state: state,
-                                onRefresh: controller.refresh,
-                                onCreateLocation: () =>
-                                    _showLocationSheet(context),
-                              ),
-                              const SizedBox(height: HoomiSpacing.lg),
-                              const TagBoardSection(),
-                            ],
-                          ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1120),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Smooth animated transition for the loading bar to prevent layout jumps
+                            AnimatedSize(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                              child: state.isRefreshing
+                                  ? const Padding(
+                                padding: EdgeInsets.only(
+                                  bottom: HoomiSpacing.md,
+                                ),
+                                child: LinearProgressIndicator(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(4),
+                                  ),
+                                ),
+                              )
+                                  : const SizedBox.shrink(),
+                            ),
+                            const SizedBox(height: HoomiSpacing.lg),
+                            LocationTreeSection(
+                              state: state,
+                              onRefresh: controller.refresh,
+                              onCreateLocation: () =>
+                                  _showLocationSheet(context),
+                            ),
+                            const SizedBox(height: HoomiSpacing.lg),
+                            const TagBoardSection(),
+                          ],
                         ),
                       ),
                     ),

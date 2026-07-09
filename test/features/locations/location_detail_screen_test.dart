@@ -163,6 +163,53 @@ void main() {
     expect(find.byType(BulkSelectionBar), findsOneWidget);
   });
 
+  testWidgets('initial state with null location shows spinner, not crash', (
+    tester,
+  ) async {
+    final initial = LocationDetailState.initial('loc-1');
+    final router = GoRouter(
+      initialLocation: '${AppRoutes.locations}/loc-1',
+      routes: [
+        GoRoute(
+          path: AppRoutes.locations,
+          builder: (context, state) =>
+              const Scaffold(body: Text('locations-root')),
+          routes: [
+            GoRoute(
+              path: ':id',
+              builder: (context, state) =>
+                  LocationDetailScreen(locationId: state.pathParameters['id']!),
+            ),
+          ],
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          locationDetailControllerProvider.overrideWith(
+            (ref, id) => _StubController(initial),
+          ),
+          taxonomyControllerProvider.overrideWith(
+            (ref) => _StubTaxonomyController(),
+          ),
+        ],
+        child: MaterialApp.router(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
   testWidgets('QR icon in app bar opens LocationLabelDialog', (tester) async {
     final loc = _buildLocation();
     await pumpScreen(tester, state: _buildLoadedState(loc));

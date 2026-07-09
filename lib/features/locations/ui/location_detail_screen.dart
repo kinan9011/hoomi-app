@@ -83,7 +83,8 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
       },
     );
 
-    if (state.status == LocationDetailStatus.loading &&
+    if ((state.status == LocationDetailStatus.initial ||
+            state.status == LocationDetailStatus.loading) &&
         state.location == null) {
       return Scaffold(
         backgroundColor: colors.bg,
