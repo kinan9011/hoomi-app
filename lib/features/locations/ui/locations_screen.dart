@@ -193,7 +193,7 @@ class LocationsScreen extends ConsumerWidget {
                                 style: Theme.of(context).textTheme.bodyLarge
                                     ?.copyWith(
                                       // Soften the subtitle so it doesn't compete with main data
-                                      color: colors.ink.withOpacity(0.6),
+                                      color: colors.ink.withValues(alpha: 0.6),
                                     ),
                               ),
                               const SizedBox(height: HoomiSpacing.lg),
