@@ -1,8 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/env.dart';
 import '../../../core/logging/logs.dart';
 import '../../../core/websocket/websocket_event.dart';
 import '../../../core/websocket/websocket_provider.dart';
@@ -53,7 +51,8 @@ class TaxonomyState {
     required this.expandedLocationIds,
     this.mutationNote,
     this.lastStaleIds = const TaxonomyStaleIds(),
-    this.showItems = true,
+    this.parentOfId = const <String, String>{},
+
   });
 
   const TaxonomyState.initial()
@@ -69,7 +68,7 @@ class TaxonomyState {
       expandedLocationIds = const <String>{},
       mutationNote = null,
       lastStaleIds = const TaxonomyStaleIds(),
-      showItems = true;
+      parentOfId = const <String, String>{};
 
   final List<LocationTreeNode> locationTree;
   final List<InventoryTag> tags;
@@ -83,7 +82,8 @@ class TaxonomyState {
   final Set<String> expandedLocationIds;
   final TaxonomyMutationNote? mutationNote;
   final TaxonomyStaleIds lastStaleIds;
-  final bool showItems;
+  final Map<String, String> parentOfId;
+
 
   bool get hasAnyData => locationTree.isNotEmpty || tags.isNotEmpty;
 
@@ -104,7 +104,8 @@ class TaxonomyState {
     TaxonomyMutationNote? mutationNote,
     bool clearMutationNote = false,
     TaxonomyStaleIds? lastStaleIds,
-    bool? showItems,
+    Map<String, String>? parentOfId,
+
   }) {
     return TaxonomyState(
       locationTree: locationTree ?? this.locationTree,
@@ -123,7 +124,8 @@ class TaxonomyState {
       expandedLocationIds: expandedLocationIds ?? this.expandedLocationIds,
       mutationNote: clearMutationNote ? null : (mutationNote ?? this.mutationNote),
       lastStaleIds: lastStaleIds ?? this.lastStaleIds,
-      showItems: showItems ?? this.showItems,
+      parentOfId: parentOfId ?? this.parentOfId,
+
     );
   }
 }
@@ -136,7 +138,7 @@ final taxonomyControllerProvider =
         locationsRepository: ref.read(locationsRepositoryProvider),
         tagsRepository: ref.read(tagsRepositoryProvider),
         cancelToken: cancelToken,
-      )..load().._loadShowItems();
+      )..load();
 
       ref.listen<AsyncValue<WsEvent>>(wsEventStreamProvider, (_, next) {
         next.whenData((event) {
@@ -155,17 +157,14 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     required LocationsRepository locationsRepository,
     required TagsRepository tagsRepository,
     required CancelToken cancelToken,
-    SharedPreferencesAsync? prefs,
   }) : _locationsRepository = locationsRepository,
        _tagsRepository = tagsRepository,
        _cancelToken = cancelToken,
-       _prefs = prefs ?? SharedPreferencesAsync(),
        super(const TaxonomyState.initial());
 
   final LocationsRepository _locationsRepository;
   final TagsRepository _tagsRepository;
   final CancelToken _cancelToken;
-  final SharedPreferencesAsync _prefs;
 
   Future<void> load() async {
     state = state.copyWith(
@@ -288,13 +287,6 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     state = state.copyWith(expandedLocationIds: const <String>{});
   }
 
-  Future<void> toggleShowItems() async {
-    final next = !state.showItems;
-    state = state.copyWith(showItems: next);
-    await _prefs.setBool(Env.keyShowItems, next);
-    await _reloadData();
-  }
-
   TaxonomyStaleIds findStaleFilterIds({
     required Iterable<String> activeLocationIds,
     required Iterable<String> activeTagIds,
@@ -316,15 +308,6 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     );
   }
 
-  Future<void> _loadShowItems() async {
-    try {
-      final stored = await _prefs.getBool(Env.keyShowItems) ?? false;
-      state = state.copyWith(showItems: stored);
-    } catch (e) {
-      printLog('[TaxonomyController] _loadShowItems failed: $e');
-    }
-  }
-
   Future<void> _reloadData() async {
     final previousExpanded = state.expandedLocationIds;
     List<LocationTreeNode>? nextLocationTree;
@@ -333,7 +316,7 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     Object? tagsError;
 
     try {
-      nextLocationTree = await _locationsRepository.fetchLocationTree(withItems: state.showItems, cancelToken: _cancelToken);
+      nextLocationTree = await _locationsRepository.fetchLocationTree(cancelToken: _cancelToken);
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
       printError(e, null, '[TaxonomyController] fetchLocationTree failed');
@@ -357,10 +340,15 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
     final resolvedLocationTree = nextLocationTree ?? state.locationTree;
     final resolvedTags = nextTags ?? state.tags;
     final prunedExpanded = _pruneExpandedIds(previousExpanded, resolvedLocationTree);
+    final parentIndex = nextLocationTree != null
+        ? _buildParentIndex(nextLocationTree)
+        : state.parentOfId;
+
 
     state = state.copyWith(
       locationTree: resolvedLocationTree,
       tags: resolvedTags,
+      parentOfId: parentIndex,
       locationsStatus: _resolveStatus(
         dataIsEmpty: resolvedLocationTree.isEmpty,
         error: locationsError,
@@ -456,4 +444,24 @@ class TaxonomyController extends StateNotifier<TaxonomyState> {
 
     return ids;
   }
+
+  Map<String, String> _buildParentIndex(List<LocationTreeNode> roots) {
+    final index = <String, String>{};
+
+    void visit(LocationTreeNode node, String? parentId) {
+      if (parentId != null) {
+        index[node.id] = parentId;
+      }
+      for (final child in node.children) {
+        visit(child, node.id);
+      }
+    }
+
+    for (final root in roots) {
+      visit(root, null);
+    }
+
+    return index;
+  }
+
 }

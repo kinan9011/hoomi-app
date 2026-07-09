@@ -1,9 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/dio_provider.dart';
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../models/location_models.dart';
 
-class FloorPlanCanvas extends StatelessWidget {
+/// Builds the viewable URL for a floor plan image. The backend stores the
+/// image bytes in blob storage and exposes them at this endpoint; the auth
+/// token is passed via the `access_token` query parameter because
+/// `CachedNetworkImage` cannot attach custom headers to the image request.
+String floorPlanImageUrl({
+  required String baseUrl,
+  required String locationId,
+  required String? authToken,
+}) {
+  final uri = Uri.parse('$baseUrl/api/v1/locations/$locationId/floor-plan/image');
+  return uri
+      .replace(
+    queryParameters: (authToken == null || authToken.isEmpty)
+        ? null
+        : {'access_token': authToken},
+  )
+      .toString();
+}
+
+class FloorPlanCanvas extends ConsumerWidget {
   const FloorPlanCanvas({
     super.key,
     required this.floorPlan,
@@ -22,11 +44,22 @@ class FloorPlanCanvas extends StatelessWidget {
   final ValueChanged<String> onDeleteMarker; // markerId
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final baseUrl = ref.watch(currentBaseUrlProvider);
+    final authToken = ref.watch(activeAuthTokenProvider);
+    final locationId = floorPlan.locationId;
+    final imageUrl = (locationId == null || locationId.isEmpty)
+        ? null
+        : floorPlanImageUrl(
+      baseUrl: baseUrl,
+      locationId: locationId,
+      authToken: authToken,
+    );
+
     // Resolve natural image dimensions after first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (imageSize != null) return;
-      final imageStream = NetworkImage(floorPlan.imageUrl).resolve(
+      if (imageSize != null || imageUrl == null) return;
+      final imageStream = NetworkImage(imageUrl).resolve(
         ImageConfiguration.empty,
       );
       imageStream.addListener(
@@ -63,12 +96,15 @@ class FloorPlanCanvas extends StatelessWidget {
         },
         child: Stack(
           children: [
-            HoomiNetworkImage(
-              url: floorPlan.imageUrl,
-              fit: BoxFit.contain,
-              thumbWidth: 1200,
-              thumbQuality: 85,
-            ),
+            if (imageUrl != null)
+              HoomiNetworkImage(
+                url: imageUrl,
+                fit: BoxFit.contain,
+                thumbWidth: 1200,
+                thumbQuality: 85,
+              )
+            else
+              const ColoredBox(color: Colors.black12),
             if (imageSize != null)
               for (final marker in floorPlan.markers)
                 Positioned(

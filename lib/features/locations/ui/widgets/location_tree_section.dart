@@ -56,6 +56,7 @@ class LocationTreeSection extends ConsumerWidget {
             for (final node in state.locationTree) ...[
               LocationTreeRow(
                 node: node,
+                parentId: state.parentOfId[node.id],
                 expandedIds: state.expandedLocationIds,
                 onToggleExpanded: controller.toggleExpanded,
               ),

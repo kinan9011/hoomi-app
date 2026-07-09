@@ -1952,9 +1952,13 @@ FloorPlan _$FloorPlanFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FloorPlan {
-  String get id => throw _privateConstructorUsedError;
-  String get locationId => throw _privateConstructorUsedError;
-  String get imageUrl => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
+  String? get locationId =>
+      throw _privateConstructorUsedError; // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
+  @JsonKey(name: 'imagePath')
+  String? get imageUrl => throw _privateConstructorUsedError; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
+  // not a JSON array — custom decoder handles both shapes.
+  @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers => throw _privateConstructorUsedError;
 
   /// Serializes this FloorPlan to a JSON map.
@@ -1973,10 +1977,10 @@ abstract class $FloorPlanCopyWith<$Res> {
       _$FloorPlanCopyWithImpl<$Res, FloorPlan>;
   @useResult
   $Res call({
-    String id,
-    String locationId,
-    String imageUrl,
-    List<FloorPlanMarker> markers,
+    String? id,
+    String? locationId,
+    @JsonKey(name: 'imagePath') String? imageUrl,
+    @JsonKey(fromJson: _markersFromJson) List<FloorPlanMarker> markers,
   });
 }
 
@@ -1995,25 +1999,25 @@ class _$FloorPlanCopyWithImpl<$Res, $Val extends FloorPlan>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? locationId = null,
-    Object? imageUrl = null,
+    Object? id = freezed,
+    Object? locationId = freezed,
+    Object? imageUrl = freezed,
     Object? markers = null,
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
+            id: freezed == id
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            locationId: null == locationId
+                      as String?,
+            locationId: freezed == locationId
                 ? _value.locationId
                 : locationId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            imageUrl: null == imageUrl
+                      as String?,
+            imageUrl: freezed == imageUrl
                 ? _value.imageUrl
                 : imageUrl // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             markers: null == markers
                 ? _value.markers
                 : markers // ignore: cast_nullable_to_non_nullable
@@ -2034,10 +2038,10 @@ abstract class _$$FloorPlanImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String locationId,
-    String imageUrl,
-    List<FloorPlanMarker> markers,
+    String? id,
+    String? locationId,
+    @JsonKey(name: 'imagePath') String? imageUrl,
+    @JsonKey(fromJson: _markersFromJson) List<FloorPlanMarker> markers,
   });
 }
 
@@ -2055,25 +2059,25 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? locationId = null,
-    Object? imageUrl = null,
+    Object? id = freezed,
+    Object? locationId = freezed,
+    Object? imageUrl = freezed,
     Object? markers = null,
   }) {
     return _then(
       _$FloorPlanImpl(
-        id: null == id
+        id: freezed == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        locationId: null == locationId
+                  as String?,
+        locationId: freezed == locationId
             ? _value.locationId
             : locationId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        imageUrl: null == imageUrl
+                  as String?,
+        imageUrl: freezed == imageUrl
             ? _value.imageUrl
             : imageUrl // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         markers: null == markers
             ? _value._markers
             : markers // ignore: cast_nullable_to_non_nullable
@@ -2087,9 +2091,10 @@ class __$$FloorPlanImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$FloorPlanImpl implements _FloorPlan {
   const _$FloorPlanImpl({
-    required this.id,
-    required this.locationId,
-    required this.imageUrl,
+    this.id,
+    this.locationId,
+    @JsonKey(name: 'imagePath') this.imageUrl,
+    @JsonKey(fromJson: _markersFromJson)
     final List<FloorPlanMarker> markers = const <FloorPlanMarker>[],
   }) : _markers = markers;
 
@@ -2097,14 +2102,20 @@ class _$FloorPlanImpl implements _FloorPlan {
       _$$FloorPlanImplFromJson(json);
 
   @override
-  final String id;
+  final String? id;
   @override
-  final String locationId;
+  final String? locationId;
+  // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
   @override
-  final String imageUrl;
+  @JsonKey(name: 'imagePath')
+  final String? imageUrl;
+  // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
+  // not a JSON array — custom decoder handles both shapes.
   final List<FloorPlanMarker> _markers;
+  // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
+  // not a JSON array — custom decoder handles both shapes.
   @override
-  @JsonKey()
+  @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers {
     if (_markers is EqualUnmodifiableListView) return _markers;
     // ignore: implicit_dynamic_type
@@ -2155,22 +2166,25 @@ class _$FloorPlanImpl implements _FloorPlan {
 
 abstract class _FloorPlan implements FloorPlan {
   const factory _FloorPlan({
-    required final String id,
-    required final String locationId,
-    required final String imageUrl,
-    final List<FloorPlanMarker> markers,
+    final String? id,
+    final String? locationId,
+    @JsonKey(name: 'imagePath') final String? imageUrl,
+    @JsonKey(fromJson: _markersFromJson) final List<FloorPlanMarker> markers,
   }) = _$FloorPlanImpl;
 
   factory _FloorPlan.fromJson(Map<String, dynamic> json) =
       _$FloorPlanImpl.fromJson;
 
   @override
-  String get id;
+  String? get id;
   @override
-  String get locationId;
+  String? get locationId; // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
   @override
-  String get imageUrl;
+  @JsonKey(name: 'imagePath')
+  String? get imageUrl; // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
+  // not a JSON array — custom decoder handles both shapes.
   @override
+  @JsonKey(fromJson: _markersFromJson)
   List<FloorPlanMarker> get markers;
 
   /// Create a copy of FloorPlan

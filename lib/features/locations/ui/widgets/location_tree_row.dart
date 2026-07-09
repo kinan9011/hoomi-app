@@ -17,12 +17,14 @@ class LocationTreeRow extends ConsumerWidget {
     required this.node,
     required this.expandedIds,
     required this.onToggleExpanded,
+    this.parentId,
     this.level = 0,
   });
 
   final LocationTreeNode node;
   final Set<String> expandedIds;
   final ValueChanged<String> onToggleExpanded;
+  final String? parentId;
   final int level;
 
   @override
@@ -107,6 +109,7 @@ class LocationTreeRow extends ConsumerWidget {
                     ),
                     builder: (context) => LocationFormSheet(
                       initialName: node.name,
+                      initialParentId: parentId,
                       editingLocationId: node.id,
                     ),
                   ),
@@ -139,6 +142,13 @@ class LocationTreeRow extends ConsumerWidget {
         if (expanded) ...[
           for (final child in node.children) ...[
             const SizedBox(height: HoomiSpacing.sm),
+            LocationTreeRow(
+              node: child,
+              parentId: node.id,
+              expandedIds: expandedIds,
+              onToggleExpanded: onToggleExpanded,
+              level: level + 1,
+            ),
             LocationTreeRow(
               node: child,
               expandedIds: expandedIds,

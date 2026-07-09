@@ -78,7 +78,10 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
       if (plan == null) {
         state = state.copyWith(loadStatus: FloorPlanLoadStatus.empty);
       } else {
-        state = state.copyWith(loadStatus: FloorPlanLoadStatus.loaded, floorPlan: plan);
+        state = state.copyWith(
+          loadStatus: FloorPlanLoadStatus.loaded,
+          floorPlan: plan.copyWith(locationId: _locationId),
+        );
       }
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -96,7 +99,7 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
       final result = await _repository.uploadFloorPlan(_locationId, filePath, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
-        floorPlan: result,
+        floorPlan: result.copyWith(locationId: _locationId),
         loadStatus: FloorPlanLoadStatus.loaded,
       );
     } on DioException catch (e) {
@@ -131,10 +134,10 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final updatedMarkers = [...existing, newMarker];
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      final result = await _repository.updateFloorPlanMarkers(_locationId, updatedMarkers, cancelToken: _cancelToken);
+      await _repository.updateFloorPlanMarkers(_locationId, updatedMarkers, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
-        floorPlan: result,
+        floorPlan: state.floorPlan?.copyWith(markers: updatedMarkers),
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;
@@ -157,10 +160,10 @@ class FloorPlanController extends StateNotifier<FloorPlanState> {
     final filteredMarkers = existing.where((m) => m.id != markerId).toList(growable: false);
     state = state.copyWith(mutationStatus: FloorPlanMutationStatus.saving);
     try {
-      final result = await _repository.updateFloorPlanMarkers(_locationId, filteredMarkers, cancelToken: _cancelToken);
+      await _repository.updateFloorPlanMarkers(_locationId, filteredMarkers, cancelToken: _cancelToken);
       state = state.copyWith(
         mutationStatus: FloorPlanMutationStatus.success,
-        floorPlan: result,
+        floorPlan: state.floorPlan?.copyWith(markers: filteredMarkers),
       );
     } on DioException catch (e) {
       if (e.type == DioExceptionType.cancel) return;

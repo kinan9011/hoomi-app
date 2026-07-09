@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/breakpoints.dart';
 import '../../../core/theme/hoomi_colors.dart';
@@ -8,11 +9,14 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/taxonomy_controller.dart';
-import '../../tags/ui/widgets/tag_board_section.dart';
 import 'widgets/location_form_sheet.dart';
 import 'widgets/location_tree_section.dart';
 
-enum _LocationMenuAction { expandAll, collapseAll, toggleShowItems }
+enum _LocationMenuAction {
+  expandAll,
+  collapseAll,
+  openTags,
+}
 
 class LocationsScreen extends ConsumerWidget {
   const LocationsScreen({super.key});
@@ -123,8 +127,8 @@ class LocationsScreen extends ConsumerWidget {
                               controller.expandAll();
                             case _LocationMenuAction.collapseAll:
                               controller.collapseAll();
-                            case _LocationMenuAction.toggleShowItems:
-                              controller.toggleShowItems();
+                            case _LocationMenuAction.openTags:
+                              context.push('/locations/tags');
                           }
                         },
                         itemBuilder: (_) => [
@@ -145,10 +149,13 @@ class LocationsScreen extends ConsumerWidget {
                             ),
                           ),
                           const PopupMenuDivider(),
-                          CheckedPopupMenuItem(
-                            value: _LocationMenuAction.toggleShowItems,
-                            checked: state.showItems,
-                            child: Text(l10n.locationsShowItems),
+                          PopupMenuItem(
+                            value: _LocationMenuAction.openTags,
+                            child: ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: const Icon(Icons.sell_outlined),
+                              title: const Text('Tags'),
+                            ),
                           ),
                         ],
                       ),
@@ -156,41 +163,36 @@ class LocationsScreen extends ConsumerWidget {
                   ),
                   SliverToBoxAdapter(
                     child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1120),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Smooth animated transition for the loading bar to prevent layout jumps
-                            AnimatedSize(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                              child: state.isRefreshing
-                                  ? const Padding(
-                                padding: EdgeInsets.only(
-                                  bottom: HoomiSpacing.md,
-                                ),
-                                child: LinearProgressIndicator(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(4),
-                                  ),
-                                ),
-                              )
-                                  : const SizedBox.shrink(),
-                            ),
-                            const SizedBox(height: HoomiSpacing.lg),
-                            LocationTreeSection(
-                              state: state,
-                              onRefresh: controller.refresh,
-                              onCreateLocation: () =>
-                                  _showLocationSheet(context),
-                            ),
-                            const SizedBox(height: HoomiSpacing.lg),
-                            const TagBoardSection(),
-                          ],
-                        ),
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Smooth animated transition for the loading bar to prevent layout jumps
+                              AnimatedSize(
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                                child: state.isRefreshing
+                                    ? const Padding(
+                                        padding: EdgeInsets.only(
+                                          bottom: HoomiSpacing.md,
+                                        ),
+                                        child: LinearProgressIndicator(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(4),
+                                          ),
+                                        ),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                              const SizedBox(height: HoomiSpacing.lg),
+                              LocationTreeSection(
+                                state: state,
+                                onRefresh: controller.refresh,
+                                onCreateLocation: () =>
+                                    _showLocationSheet(context),
+                              ),
+                            ],
+                          ),
                       ),
-                    ),
                   ),
                 ],
               );

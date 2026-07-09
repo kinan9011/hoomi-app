@@ -8,7 +8,10 @@ import '../../../items/data/items_repository.dart';
 import '../../../items/models/item_models.dart';
 import '../../models/location_models.dart';
 
-Future<ItemTreeNode?> showItemSearchSheet(BuildContext context) {
+Future<ItemTreeNode?> showItemSearchSheet(
+  BuildContext context, {
+  required String locationId,
+}) {
   return showModalBottomSheet<ItemTreeNode?>(
     context: context,
     isScrollControlled: true,
@@ -17,12 +20,14 @@ Future<ItemTreeNode?> showItemSearchSheet(BuildContext context) {
         top: Radius.circular(HoomiSpacing.radiusLg),
       ),
     ),
-    builder: (context) => const _ItemSearchSheetContent(),
+    builder: (context) => _ItemSearchSheetContent(locationId: locationId),
   );
 }
 
 class _ItemSearchSheetContent extends ConsumerStatefulWidget {
-  const _ItemSearchSheetContent();
+  const _ItemSearchSheetContent({required this.locationId});
+
+  final String locationId;
 
   @override
   ConsumerState<_ItemSearchSheetContent> createState() =>
@@ -43,7 +48,11 @@ class _ItemSearchSheetContentState
     try {
       final repo = ref.read(itemsRepositoryProvider);
       final page = await repo.fetchItems(
-        ItemsQuery(search: query, pageSize: 25),
+        ItemsQuery(
+          search: query,
+          pageSize: 25,
+          locationIds: [widget.locationId],
+        ),
       );
       if (mounted) {
         setState(() {
@@ -119,9 +128,9 @@ class _ItemSearchSheetContentState
                   return ListTile(
                     title: Text(item.name),
                     onTap: () {
-                      Navigator.of(context).pop(
-                        ItemTreeNode(id: item.id, name: item.name),
-                      );
+                      Navigator.of(
+                        context,
+                      ).pop(ItemTreeNode(id: item.id, name: item.name));
                     },
                   );
                 },

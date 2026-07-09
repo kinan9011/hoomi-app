@@ -103,13 +103,29 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
     final file = await picker.pickImage(source: ImageSource.gallery);
     if (file == null) return;
     await controller.uploadFloorPlan(file.path);
+    if (!mounted) return;
+    final state = ref.read(floorPlanControllerProvider(widget.locationId));
+    if (state.mutationStatus == FloorPlanMutationStatus.failure) {
+      final detail = state.mutationError?.toString() ?? 'unknown error';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text('Floor plan upload failed: $detail'),
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+          ),
+        );
+      controller.resetMutationStatus();
+    }
+
   }
 
   Future<void> _onCanvasTap(Offset normalized) async {
     final controller =
         ref.read(floorPlanControllerProvider(widget.locationId).notifier);
     controller.togglePlacementMode(); // exit placement mode
-    final item = await showItemSearchSheet(context);
+    final item = await showItemSearchSheet(context, locationId: widget.locationId);
     if (item == null || !mounted) return;
     await controller.addMarker(normalized, item.id, item.name);
   }

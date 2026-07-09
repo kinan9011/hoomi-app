@@ -67,6 +67,20 @@ void main() {
       expect(garage.children, isEmpty);
     });
 
+    test('FloorPlan.fromJson accepts missing id (upload response shape)', () {
+      final plan = FloorPlan.fromJson({
+        'locationId': 'loc-1',
+        'imageUrl': 'https://example.com/floor.png',
+        'markers': [],
+      });
+
+      expect(plan.id, isNull);
+      expect(plan.locationId, 'loc-1');
+      expect(plan.imageUrl, 'https://example.com/floor.png');
+      expect(plan.markers, isEmpty);
+    });
+
+
     test('DESC-01: description propagated from LocationTreeApiNode to LocationTreeNode via normalization', () {
       final apiNodes = [
         LocationTreeApiNode.fromJson({

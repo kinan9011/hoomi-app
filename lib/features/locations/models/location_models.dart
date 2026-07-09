@@ -1,5 +1,7 @@
 // ignore_for_file: invalid_annotation_target
 
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'location_models.freezed.dart';
@@ -116,14 +118,29 @@ class FloorPlanMarker with _$FloorPlanMarker {
 @freezed
 class FloorPlan with _$FloorPlan {
   const factory FloorPlan({
-    required String id,
-    required String locationId,
-    required String imageUrl,
+    String? id,
+    String? locationId,
+    // ponytail: server field is `imagePath`, Flutter field renamed/stayed `imageUrl`
+    @JsonKey(name: 'imagePath') String? imageUrl,
+    // ponytail: server stores `markers` as a JSON-encoded string ("[]"),
+    // not a JSON array — custom decoder handles both shapes.
+    @JsonKey(fromJson: _markersFromJson)
     @Default(<FloorPlanMarker>[]) List<FloorPlanMarker> markers,
   }) = _FloorPlan;
 
+
   factory FloorPlan.fromJson(Map<String, dynamic> json) =>
       _$FloorPlanFromJson(json);
+}
+
+List<FloorPlanMarker> _markersFromJson(dynamic raw) {
+  if (raw == null) return const <FloorPlanMarker>[];
+  final decoded = raw is String ? json.decode(raw) : raw;
+  if (decoded is! List) return const <FloorPlanMarker>[];
+  return decoded
+      .whereType<Map<String, dynamic>>()
+      .map(FloorPlanMarker.fromJson)
+      .toList(growable: false);
 }
 
 List<LocationTreeNode> normalizeLocationTree(List<LocationTreeApiNode> nodes) {

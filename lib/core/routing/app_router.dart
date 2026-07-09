@@ -1075,6 +1075,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const LocationsScreen(),
                 routes: [
                   GoRoute(
+                    path: 'tags',
+                    builder: (context, state) => const TagsListScreen(),
+                  ),
+                  GoRoute(
                     path: ':id',
                     builder: (context, state) => LocationDetailScreen(
                       locationId: state.pathParameters['id']!,

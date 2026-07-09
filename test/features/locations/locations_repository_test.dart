@@ -93,7 +93,7 @@ void main() {
       },
     ];
 
-    final tree = await repository.fetchLocationTree(withItems: true);
+    final tree = await repository.fetchLocationTree();
 
     expect(adapter.lastRequest?.path, '/api/v1/locations/tree');
     expect(adapter.lastRequest?.queryParameters, {'withItems': true});

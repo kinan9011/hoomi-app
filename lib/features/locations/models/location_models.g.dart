@@ -171,20 +171,18 @@ Map<String, dynamic> _$$FloorPlanMarkerImplToJson(
 
 _$FloorPlanImpl _$$FloorPlanImplFromJson(Map<String, dynamic> json) =>
     _$FloorPlanImpl(
-      id: json['id'] as String,
-      locationId: json['locationId'] as String,
-      imageUrl: json['imageUrl'] as String,
-      markers:
-          (json['markers'] as List<dynamic>?)
-              ?.map((e) => FloorPlanMarker.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const <FloorPlanMarker>[],
+      id: json['id'] as String?,
+      locationId: json['locationId'] as String?,
+      imageUrl: json['imagePath'] as String?,
+      markers: json['markers'] == null
+          ? const <FloorPlanMarker>[]
+          : _markersFromJson(json['markers']),
     );
 
 Map<String, dynamic> _$$FloorPlanImplToJson(_$FloorPlanImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'locationId': instance.locationId,
-      'imageUrl': instance.imageUrl,
+      'imagePath': instance.imageUrl,
       'markers': instance.markers,
     };

@@ -16,11 +16,11 @@ class LocationsRepository {
 
   final Dio _dio;
 
-  Future<List<LocationTreeNode>> fetchLocationTree({bool withItems = false, CancelToken? cancelToken}) async {
+  Future<List<LocationTreeNode>> fetchLocationTree({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
         '/api/v1/locations/tree',
-        queryParameters: withItems ? const {'withItems': true} : null,
+        queryParameters: const {'withItems': true},
         cancelToken: cancelToken,
       ),
     );
@@ -117,29 +117,30 @@ class LocationsRepository {
       filePath,
       filename: filePath.split('/').last,
     );
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/locations/$locationId/floor-plan',
-        data: FormData.fromMap({'file': multipartFile}),
-        cancelToken: cancelToken,
-      ),
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/api/v1/locations/$locationId/floor-plan',
+      data: FormData.fromMap({'file': multipartFile}),
+      cancelToken: cancelToken,
+      options: Options(contentType: 'multipart/form-data'),
     );
     return FloorPlan.fromJson(response.data ?? const {});
   }
 
-  Future<FloorPlan> updateFloorPlanMarkers(
+  Future<void> updateFloorPlanMarkers(
     String locationId,
     List<FloorPlanMarker> markers, {
     CancelToken? cancelToken,
   }) async {
-    final response = await _guard(
-      () => _dio.put<Map<String, dynamic>>(
+    // ponytail: marker PUT response shape varies (204 / partial). Controller
+    // already holds the full FloorPlan in state and the exact marker list it
+    // just sent, so it builds the new state locally — no response parsing.
+    await _guard(
+      () => _dio.put<void>(
         '/api/v1/locations/$locationId/floor-plan/markers',
         data: {'markers': markers.map((m) => m.toJson()).toList()},
         cancelToken: cancelToken,
       ),
     );
-    return FloorPlan.fromJson(response.data ?? const {});
   }
 
   Future<void> deleteFloorPlan(String locationId, {CancelToken? cancelToken}) async {
