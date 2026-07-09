@@ -109,9 +109,8 @@ void main() {
     expect(controller.state.query.locationIds, ['loc-1']);
   });
 
-  test('applyFilters ignores incoming locationIds and keeps [locationId]', () async {
+  test('applyFilters keeps [locationId] locked and applies other filters', () async {
     await controller.applyFilters(
-      locationIds: const ['someone-elses-loc'],
       tagIds: const ['tag-1'],
     );
     expect(controller.state.query.locationIds, ['loc-1']);

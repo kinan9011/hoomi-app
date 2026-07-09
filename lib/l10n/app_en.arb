@@ -4353,7 +4353,7 @@
   "locationViewToggleTable": "Table view",
   "locationLabelAction": "Print location label",
   "locationLabelDialogTitle": "Location label",
-  "locationLabelDownloadAction": "Download PNG",
+  "locationLabelShareAction": "Share",
   "locationLabelPrintAction": "Print",
   "locationBreadcrumbLabel": "Path",
   "locationItemCountLabel": "{count, plural, =0 {No items} =1 {1 item} other {{count} items}}",
@@ -4391,6 +4391,7 @@
   },
   "locationBulkDuplicateCountLabel": "How many copies per item?",
   "locationBulkDuplicateSuffixLabel": "Name suffix (optional)",
+  "locationBulkDuplicateDefaultSuffix": " (Copy)",
   "locationBulkDuplicateApply": "Duplicate {count} items",
   "@locationBulkDuplicateApply": {
     "placeholders": { "count": { "type": "int" } }

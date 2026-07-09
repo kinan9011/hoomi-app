@@ -7434,7 +7434,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationLabelDialogTitle => 'Location label';
 
   @override
-  String get locationLabelDownloadAction => 'Download PNG';
+  String get locationLabelShareAction => 'Share';
 
   @override
   String get locationLabelPrintAction => 'Print';
@@ -7524,6 +7524,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationBulkDuplicateSuffixLabel => 'Name suffix (optional)';
+
+  @override
+  String get locationBulkDuplicateDefaultSuffix => ' (Copy)';
 
   @override
   String locationBulkDuplicateApply(int count) {

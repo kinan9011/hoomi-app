@@ -2623,7 +2623,7 @@
   "locationViewToggleTable": "عرض جدولي",
   "locationLabelAction": "طباعة ملصق الموقع",
   "locationLabelDialogTitle": "ملصق الموقع",
-  "locationLabelDownloadAction": "تنزيل PNG",
+  "locationLabelShareAction": "مشاركة",
   "locationLabelPrintAction": "طباعة",
   "locationBreadcrumbLabel": "المسار",
   "locationItemCountLabel": "{count, plural, =0 {لا توجد عناصر} =1 {عنصر واحد} other {{count} عناصر}}",
@@ -2643,5 +2643,6 @@
   "locationBulkMaintenanceApply": "تطبيق على {count} عناصر",
   "locationBulkDuplicateCountLabel": "كم نسخة لكل عنصر؟",
   "locationBulkDuplicateSuffixLabel": "لاحقة الاسم (اختياري)",
+  "locationBulkDuplicateDefaultSuffix": " (نسخة)",
   "locationBulkDuplicateApply": "تكرار {count} عناصر"
 }

@@ -252,6 +252,7 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
                               const SizedBox(height: HoomiSpacing.sm),
                               ActiveFilterChips(
                                 query: state.query,
+                                // Location is locked to this screen's locationId; chip cannot be removed.
                                 onRemoveLocation: (_) {},
                                 onRemoveTag: (id) => controller.applyFilters(
                                   tagIds: state.query.tagIds
@@ -384,7 +385,6 @@ class _LocationDetailScreenState extends ConsumerState<LocationDetailScreen> {
               required bool negateTags,
               required List<String> customFieldFilters,
             }) => controller.applyFilters(
-              locationIds: [widget.locationId],
               tagIds: tagIds,
               includeArchived: includeArchived,
               photoFilter: photoFilter,

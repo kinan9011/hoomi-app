@@ -13944,11 +13944,11 @@ abstract class AppLocalizations {
   /// **'Location label'**
   String get locationLabelDialogTitle;
 
-  /// No description provided for @locationLabelDownloadAction.
+  /// No description provided for @locationLabelShareAction.
   ///
   /// In en, this message translates to:
-  /// **'Download PNG'**
-  String get locationLabelDownloadAction;
+  /// **'Share'**
+  String get locationLabelShareAction;
 
   /// No description provided for @locationLabelPrintAction.
   ///
@@ -14063,6 +14063,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name suffix (optional)'**
   String get locationBulkDuplicateSuffixLabel;
+
+  /// No description provided for @locationBulkDuplicateDefaultSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **' (Copy)'**
+  String get locationBulkDuplicateDefaultSuffix;
 
   /// No description provided for @locationBulkDuplicateApply.
   ///

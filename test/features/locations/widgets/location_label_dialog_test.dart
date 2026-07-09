@@ -33,7 +33,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Bedroom'), findsOneWidget);
     expect(find.text('Home / Bedroom'), findsOneWidget);
-    expect(find.text('Download PNG'), findsOneWidget);
+    expect(find.text('Share'), findsOneWidget);
     expect(find.text('Print'), findsOneWidget);
   });
 }

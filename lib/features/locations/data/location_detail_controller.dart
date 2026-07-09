@@ -278,9 +278,6 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
   }
 
   Future<void> applyFilters({
-    // locationIds ignored — locked to [state.locationId] via LocationDetailState.copyWith
-    // ignore: avoid_unused_constructor_parameters
-    List<String>? locationIds,
     List<String>? tagIds,
     bool? includeArchived,
     PhotoFilter? photoFilter,
@@ -396,9 +393,7 @@ class LocationDetailController extends StateNotifier<LocationDetailState> {
     }
   }
 
-  Future<void> bulkDuplicate({int count = 1, String? nameSuffix}) async {
-    // ponytail: count parameter reserved for future server-side bulk endpoint.
-    // Client-loop path issues one duplicate request per selected item.
+  Future<void> bulkDuplicate({String? nameSuffix}) async {
     final ids = state.selectedItemIds.toList(growable: false);
     if (ids.isEmpty) return;
     await _runBulk(

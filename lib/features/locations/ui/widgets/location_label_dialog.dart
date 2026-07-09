@@ -69,8 +69,8 @@ class LocationLabelDialog extends StatelessWidget {
       ),
       actions: [
         TextButton(
-          onPressed: () => _downloadQr(context, l10n),
-          child: Text(l10n.locationLabelDownloadAction),
+          onPressed: () => _shareQr(context, l10n),
+          child: Text(l10n.locationLabelShareAction),
         ),
         FilledButton(
           onPressed: () => _print(context, l10n),
@@ -90,7 +90,7 @@ class LocationLabelDialog extends StatelessWidget {
     return data?.buffer.asUint8List();
   }
 
-  Future<void> _downloadQr(BuildContext context, AppLocalizations l10n) async {
+  Future<void> _shareQr(BuildContext context, AppLocalizations l10n) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final bytes = await _qrBytes();
@@ -100,7 +100,7 @@ class LocationLabelDialog extends StatelessWidget {
       await file.writeAsBytes(bytes, flush: true);
       await Share.shareXFiles([XFile(file.path, mimeType: 'image/png')], text: location.name);
     } catch (e) {
-      printLog('[LocationLabelDialog] download: $e');
+      printLog('[LocationLabelDialog] share: $e');
       messenger.showSnackBar(SnackBar(content: Text(l10n.labelMakerDownloadError)));
     }
   }

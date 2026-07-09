@@ -22,17 +22,21 @@ class LocationBulkDuplicateSheet extends ConsumerStatefulWidget {
 
 class _LocationBulkDuplicateSheetState
     extends ConsumerState<LocationBulkDuplicateSheet> {
-  final _suffix = TextEditingController(text: ' (Copy)');
+  TextEditingController? _suffix;
 
   @override
   void dispose() {
-    _suffix.dispose();
+    _suffix?.dispose();
     super.dispose();
   }
+
+  TextEditingController _ensureSuffix(AppLocalizations l10n) =>
+      _suffix ??= TextEditingController(text: l10n.locationBulkDuplicateDefaultSuffix);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final suffix = _ensureSuffix(l10n);
     final viewInsets = MediaQuery.viewInsetsOf(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -48,14 +52,14 @@ class _LocationBulkDuplicateSheetState
             const SizedBox(height: HoomiSpacing.md),
             TextField(
               key: const Key('suffixField'),
-              controller: _suffix,
+              controller: suffix,
               decoration: InputDecoration(labelText: l10n.locationBulkDuplicateSuffixLabel),
             ),
             const SizedBox(height: HoomiSpacing.lg),
             FilledButton(
               key: const Key('applyButton'),
               onPressed: () => widget.onSubmit(ItemDuplicateRequest(
-                nameSuffix: _suffix.text.isEmpty ? null : _suffix.text,
+                nameSuffix: suffix.text.isEmpty ? null : suffix.text,
               )),
               child: Text(l10n.locationBulkDuplicateApply(widget.count)),
             ),

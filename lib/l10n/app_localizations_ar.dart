@@ -7398,7 +7398,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationLabelDialogTitle => 'ملصق الموقع';
 
   @override
-  String get locationLabelDownloadAction => 'تنزيل PNG';
+  String get locationLabelShareAction => 'مشاركة';
 
   @override
   String get locationLabelPrintAction => 'طباعة';
@@ -7488,6 +7488,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationBulkDuplicateSuffixLabel => 'لاحقة الاسم (اختياري)';
+
+  @override
+  String get locationBulkDuplicateDefaultSuffix => ' (نسخة)';
 
   @override
   String locationBulkDuplicateApply(int count) {
