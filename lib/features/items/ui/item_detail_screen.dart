@@ -174,15 +174,19 @@ class ItemDetailScreen extends ConsumerWidget {
                     );
                   },
                 ),
+                if (canEdit)
+                IconButton(
+                  icon: const Icon(Icons.edit),
+                  tooltip: l10n.edit,
+                  onPressed: () {
+                    context.push(AppRoutes.itemEdit(itemId));
+                  },
+                ),
                 if (showMenu)
                   PopupMenuButton<String>(
                     enabled: !isActionInFlight,
                     onSelected: (value) async {
                       switch (value) {
-                        case 'edit':
-                          if (context.mounted) {
-                            context.push(AppRoutes.itemEdit(itemId));
-                          }
                         case 'duplicate':
                           if (context.mounted) {
                             await showDialog<void>(
@@ -264,17 +268,6 @@ class ItemDetailScreen extends ConsumerWidget {
                       }
                     },
                     itemBuilder: (context) => [
-                      if (canEdit)
-                        PopupMenuItem(
-                          value: 'edit',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.edit_outlined, size: 18),
-                              const SizedBox(width: 8),
-                              Text(l10n.itemEditTooltip),
-                            ],
-                          ),
-                        ),
                       PopupMenuItem(
                         value: 'link',
                         child: Row(
