@@ -13292,6 +13292,90 @@ abstract class AppLocalizations {
   /// **'Stats'**
   String get utilitiesStatsRowLabel;
 
+  /// Hint text for the search field on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Search meters'**
+  String get utilitiesSearchHint;
+
+  /// Tooltip for the clear-search button on the Utilities dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get utilitiesClearSearchTooltip;
+
+  /// Empty state title when filters/search produce no results
+  ///
+  /// In en, this message translates to:
+  /// **'No matching meters'**
+  String get utilitiesNoMatchesTitle;
+
+  /// Empty state body when filters/search produce no results
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing filters or adjusting your search.'**
+  String get utilitiesNoMatchesBody;
+
+  /// Action that clears active type filters and search on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get utilitiesClearFilters;
+
+  /// Semantics label for the meter-type FilterChip row on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by type'**
+  String get utilitiesFilterByType;
+
+  /// Meter card consumption line, e.g. '120 kWh'
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String utilitiesCardConsumed(String value, String unit);
+
+  /// Meter card balance line, e.g. 'Balance +12.34'
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {value}'**
+  String utilitiesCardBalance(String value);
+
+  /// Balance status badge: prepaid balance is comfortably positive
+  ///
+  /// In en, this message translates to:
+  /// **'On track'**
+  String get utilitiesCardBalanceOk;
+
+  /// Balance status badge: prepaid balance is near zero
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get utilitiesCardBalanceWarning;
+
+  /// Balance status badge: prepaid balance has gone negative
+  ///
+  /// In en, this message translates to:
+  /// **'Shortfall'**
+  String get utilitiesCardBalanceShortfall;
+
+  /// Balance status badge: stats not yet loaded
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get utilitiesCardBalanceUnknown;
+
+  /// Meter card cost-to-date line, e.g. 'Cost 12.34'
+  ///
+  /// In en, this message translates to:
+  /// **'Cost {value}'**
+  String utilitiesCardCostToDate(String value);
+
+  /// Placeholder text shown on the meter card while stats are loading
+  ///
+  /// In en, this message translates to:
+  /// **'Loading stats…'**
+  String get utilitiesCardLoadingStats;
+
   /// AppBar title for the add-contract screen
   ///
   /// In en, this message translates to:

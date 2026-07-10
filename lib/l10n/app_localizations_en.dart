@@ -7086,6 +7086,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesStatsRowLabel => 'Stats';
 
   @override
+  String get utilitiesSearchHint => 'Search meters';
+
+  @override
+  String get utilitiesClearSearchTooltip => 'Clear search';
+
+  @override
+  String get utilitiesNoMatchesTitle => 'No matching meters';
+
+  @override
+  String get utilitiesNoMatchesBody =>
+      'Try clearing filters or adjusting your search.';
+
+  @override
+  String get utilitiesClearFilters => 'Clear filters';
+
+  @override
+  String get utilitiesFilterByType => 'Filter by type';
+
+  @override
+  String utilitiesCardConsumed(String value, String unit) {
+    return '$value $unit';
+  }
+
+  @override
+  String utilitiesCardBalance(String value) {
+    return 'Balance $value';
+  }
+
+  @override
+  String get utilitiesCardBalanceOk => 'On track';
+
+  @override
+  String get utilitiesCardBalanceWarning => 'Low';
+
+  @override
+  String get utilitiesCardBalanceShortfall => 'Shortfall';
+
+  @override
+  String get utilitiesCardBalanceUnknown => '—';
+
+  @override
+  String utilitiesCardCostToDate(String value) {
+    return 'Cost $value';
+  }
+
+  @override
+  String get utilitiesCardLoadingStats => 'Loading stats…';
+
+  @override
   String get utilitiesAddContractTitle => 'Add Contract';
 
   @override

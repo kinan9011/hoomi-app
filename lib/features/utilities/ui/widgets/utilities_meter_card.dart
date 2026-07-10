@@ -40,30 +40,30 @@ String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
   MeterType.other => l10n.utilitiesTypeOther,
 };
 
-enum _BalanceStatus { ok, warning, shortfall, unknown }
+enum MeterBalanceStatus { ok, warning, shortfall, unknown }
 
-_BalanceStatus balanceStatusFor(MeterStatsOut? stats) {
-  if (stats == null) return _BalanceStatus.unknown;
-  if (stats.balance < 0) return _BalanceStatus.shortfall;
-  if (stats.balance == 0) return _BalanceStatus.warning;
-  return _BalanceStatus.ok;
+MeterBalanceStatus balanceStatusFor(MeterStatsOut? stats) {
+  if (stats == null) return MeterBalanceStatus.unknown;
+  if (stats.balance < 0) return MeterBalanceStatus.shortfall;
+  if (stats.balance == 0) return MeterBalanceStatus.warning;
+  return MeterBalanceStatus.ok;
 }
 
-Color balanceStatusColor(HoomiColors colors, _BalanceStatus status) {
+Color balanceStatusColor(HoomiColors colors, MeterBalanceStatus status) {
   return switch (status) {
-    _BalanceStatus.ok => colors.success,
-    _BalanceStatus.warning => colors.warning,
-    _BalanceStatus.shortfall => colors.danger,
-    _BalanceStatus.unknown => colors.inkMuted,
+    MeterBalanceStatus.ok => colors.success,
+    MeterBalanceStatus.warning => colors.warning,
+    MeterBalanceStatus.shortfall => colors.danger,
+    MeterBalanceStatus.unknown => colors.inkMuted,
   };
 }
 
-String balanceStatusLabel(AppLocalizations l10n, _BalanceStatus status) {
+String balanceStatusLabel(AppLocalizations l10n, MeterBalanceStatus status) {
   return switch (status) {
-    _BalanceStatus.ok => l10n.utilitiesCardBalanceOk,
-    _BalanceStatus.warning => l10n.utilitiesCardBalanceWarning,
-    _BalanceStatus.shortfall => l10n.utilitiesCardBalanceShortfall,
-    _BalanceStatus.unknown => l10n.utilitiesCardBalanceUnknown,
+    MeterBalanceStatus.ok => l10n.utilitiesCardBalanceOk,
+    MeterBalanceStatus.warning => l10n.utilitiesCardBalanceWarning,
+    MeterBalanceStatus.shortfall => l10n.utilitiesCardBalanceShortfall,
+    MeterBalanceStatus.unknown => l10n.utilitiesCardBalanceUnknown,
   };
 }
 

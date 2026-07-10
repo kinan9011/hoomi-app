@@ -114,7 +114,7 @@ class UtilitiesMetersController extends StateNotifier<UtilitiesMetersState> {
         meters.map(
           (m) => _repository
               .fetchMeterStats(m.id, cancelToken: _cancelToken)
-              .onError<MeterStatsOut>((_, __) => _placeholderStats(m.id)),
+              .onError<MeterStatsOut>((_, _) => _placeholderStats(m.id)),
         ),
       );
       if (!mounted) return;
