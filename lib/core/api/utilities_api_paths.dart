@@ -13,14 +13,29 @@ abstract final class UtilitiesApiPaths {
       '/api/v1/utilities/meters/$meterId/contracts';
 
   /// GET / PUT / DELETE a single contract.
-  static String contract(String meterId, String contractId) =>
-      '/api/v1/utilities/meters/$meterId/contracts/$contractId';
+  static String contract(String contractId) =>
+      '/api/v1/utilities/contracts/$contractId';
+
+  /// List / create prepayments for a contract.
+  static String prepayments(String contractId) =>
+      '/api/v1/utilities/contracts/$contractId/prepayments';
+
+  /// GET / PUT / DELETE a single prepayment.
+  static String prepayment(String id) =>
+      '/api/v1/utilities/prepayments/$id';
+
+  /// List / create payments for a contract.
+  static String payments(String contractId) =>
+      '/api/v1/utilities/contracts/$contractId/payments';
+
+  /// GET / PUT / DELETE a single payment.
+  static String payment(String id) => '/api/v1/utilities/payments/$id';
 
   /// List / create readings for a meter.
   static String readings(String meterId) =>
       '/api/v1/utilities/meters/$meterId/readings';
 
-  /// GET / DELETE a single reading.
+  /// GET / PATCH / DELETE a single reading.
   static String reading(String meterId, String readingId) =>
       '/api/v1/utilities/meters/$meterId/readings/$readingId';
 
@@ -29,15 +44,21 @@ abstract final class UtilitiesApiPaths {
       '/api/v1/utilities/meters/$meterId/devices';
 
   /// GET / PUT / DELETE a single device.
-  static String device(String meterId, String deviceId) =>
-      '/api/v1/utilities/meters/$meterId/devices/$deviceId';
+  static String device(String deviceId) =>
+      '/api/v1/utilities/devices/$deviceId';
 
-  static String costEngine(String meterId) =>
-      '/api/v1/utilities/meters/$meterId/cost-engine';
+  /// CSV export of a meter's readings.
+  static String readingsCsv(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/readings/csv';
 
+  /// CSV import of readings for a meter.
+  static String readingsImport(String meterId) =>
+      '/api/v1/utilities/meters/$meterId/readings/import';
+
+  /// Meter stats projection.
   static String meterStats(String meterId) =>
       '/api/v1/utilities/meters/$meterId/stats';
 
-  static String haIngestion(String meterId) =>
-      '/api/v1/utilities/meters/$meterId/ha-ingestion';
+  /// X-API-Key Home Assistant ingest endpoint.
+  static const String ingest = '/api/v1/utilities/ingest';
 }
