@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/dio_provider.dart';
+import '../logging/logs.dart';
 import '../theme/hoomi_colors.dart';
 import 'shimmer_box.dart';
 
 /// Wraps [CachedNetworkImage] with a shimmer placeholder, error fallback, and
 /// optional thumbnail resize parameters (`?w=WIDTH&q=QUALITY`) appended to the
-/// URL when the backend supports image resizing. Sends the active auth token
-/// as a Bearer header so attachment endpoints return the image instead of 401.
+/// URL when the backend supports image resizing. Passes the auth token as the
+/// `access_token` query parameter — the backend's attachment endpoints accept
+/// it explicitly, and it's reliable across `http`/`CachedNetworkImage` which
+/// can't run Dio interceptors that would attach Authorization headers.
 class HoomiNetworkImage extends ConsumerWidget {
   const HoomiNetworkImage({
     super.key,
@@ -35,21 +38,25 @@ class HoomiNetworkImage extends ConsumerWidget {
   /// Custom error widget. Defaults to a broken-image icon on [HoomiColors.surfaceAlt].
   final Widget? errorWidget;
 
-  String get _resolvedUrl {
-    if (thumbWidth == null || url.contains('?')) return url;
-    return '$url?w=$thumbWidth&q=$thumbQuality';
+  String _resolvedUrl({String? accessToken}) {
+    final uri = Uri.parse(url);
+    final query = <String, String>{
+      ...uri.queryParameters,
+      if (thumbWidth != null) 'w': '$thumbWidth',
+      'q': '$thumbQuality',
+      if (accessToken != null && accessToken.isNotEmpty) 'access_token': accessToken,
+    };
+    return uri.replace(queryParameters: query).toString();
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final token = ref.watch(activeAuthTokenProvider);
-    final headers = token != null
-        ? <String, String>{'Authorization': 'Bearer $token'}
-        : const <String, String>{};
+    final resolvedUrl = _resolvedUrl(accessToken: token);
+    printLog('[HoomiNetworkImage] url=$resolvedUrl token=${token == null ? "null" : "set (${token.length} chars)"}');
     return CachedNetworkImage(
-      imageUrl: _resolvedUrl,
-      httpHeaders: headers,
+      imageUrl: resolvedUrl,
       width: width,
       height: height,
       fit: fit,
@@ -62,14 +69,16 @@ class HoomiNetworkImage extends ConsumerWidget {
           color: colors.surfaceAlt,
         ),
       ),
-      errorWidget: (context, url, error) =>
-          errorWidget ??
-          Container(
-            width: width,
-            height: height,
-            color: colors.surfaceAlt,
-            child: Icon(Icons.broken_image_outlined, color: colors.inkMuted),
-          ),
+      errorWidget: (context, url, error) {
+        printError(error, null, '[HoomiNetworkImage] failed to load $url');
+        return errorWidget ??
+            Container(
+              width: width,
+              height: height,
+              color: colors.surfaceAlt,
+              child: Icon(Icons.broken_image_outlined, color: colors.inkMuted),
+            );
+      },
     );
   }
 }

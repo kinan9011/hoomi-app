@@ -23,6 +23,7 @@ class ItemPhotoGallery extends ConsumerWidget {
   final List<ItemAttachment> photos;
   final VoidCallback? onAddPhoto;
 
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;

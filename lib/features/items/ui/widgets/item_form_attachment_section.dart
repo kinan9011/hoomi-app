@@ -37,6 +37,7 @@ const List<String> _kCategoryOrder = [
 class ItemFormAttachmentSection extends StatefulWidget {
   const ItemFormAttachmentSection({
     super.key,
+    required this.itemId,
     required this.queuedMediaByCategory,
     required this.savedAttachments,
     required this.uploadingDraftIds,
@@ -48,6 +49,8 @@ class ItemFormAttachmentSection extends StatefulWidget {
     required this.onDeleteSaved,
     required this.onUndoDeleteSaved,
   });
+
+  final String itemId;
 
   /// Queued (not yet uploaded) drafts grouped by category string.
   final Map<String, List<ItemMediaUploadDraft>> queuedMediaByCategory;
@@ -224,6 +227,7 @@ class _ItemFormAttachmentSectionState
           (attachment) => AttachmentSavedRow(
             key: ValueKey('saved_photo_${attachment.id}'),
             attachment: attachment,
+            itemId: widget.itemId,
             onRename: (title) =>
                 widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),
@@ -267,6 +271,7 @@ class _ItemFormAttachmentSectionState
           (attachment) => AttachmentSavedRow(
             key: ValueKey('saved_${attachment.id}'),
             attachment: attachment,
+            itemId: widget.itemId,
             onRename: (title) =>
                 widget.onRenameSaved(attachment.id, title),
             onDelete: () => widget.onDeleteSaved(attachment.id),

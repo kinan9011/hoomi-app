@@ -1,32 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
+import 'item_photo_gallery.dart';
 
 /// A row widget for a saved (already-uploaded) attachment.
 /// Supports swipe-to-dismiss with undo snackbar and inline rename.
-class AttachmentSavedRow extends StatefulWidget {
+class AttachmentSavedRow extends ConsumerStatefulWidget {
   const AttachmentSavedRow({
     super.key,
     required this.attachment,
+    required this.itemId,
     required this.onRename,
     required this.onDelete,
     this.onUndo,
   });
 
   final ItemAttachment attachment;
+  final String itemId;
   final void Function(String newTitle) onRename;
   final VoidCallback onDelete;
   final VoidCallback? onUndo;
 
   @override
-  State<AttachmentSavedRow> createState() => _AttachmentSavedRowState();
+  ConsumerState<AttachmentSavedRow> createState() => _AttachmentSavedRowState();
 }
 
-class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
+class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
   bool _isRenaming = false;
   late TextEditingController _nameController;
   late FocusNode _focusNode;
@@ -102,6 +107,7 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final baseUrl = ref.watch(currentBaseUrlProvider);
 
     return Dismissible(
       key: ValueKey('saved_${widget.attachment.id}'),
@@ -130,12 +136,11 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
                   height: 48,
                   child: widget.attachment.isPhoto
                       ? HoomiNetworkImage(
-                          // Prefer the smaller thumbnail when the backend
-                          // provides one; otherwise fall back to the full
-                          // attachment path so just-uploaded photos (which
-                          // do not yet have a thumbnail record) still render.
-                          url: widget.attachment.thumbnail?.path ??
-                              widget.attachment.path,
+                          url: attachmentImageUrl(
+                            baseUrl,
+                            widget.itemId,
+                            widget.attachment.id,
+                          ),
                           width: 48,
                           height: 48,
                           thumbWidth: 96,

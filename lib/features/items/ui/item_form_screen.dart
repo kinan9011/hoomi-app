@@ -232,6 +232,7 @@ class ItemFormScreen extends ConsumerWidget {
                 : const SizedBox.shrink();
 
             final attachmentSection = ItemFormAttachmentSection(
+              itemId: args.itemId ?? state.savedItemId ?? '',
               queuedMediaByCategory: state.queuedMediaByCategory,
               savedAttachments: state.savedAttachments,
               uploadingDraftIds: state.uploadingDraftIds,

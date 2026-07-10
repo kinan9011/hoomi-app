@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
+import 'item_photo_gallery.dart';
 
-class PhotoCardWithStar extends StatelessWidget {
+class PhotoCardWithStar extends ConsumerWidget {
   const PhotoCardWithStar({
     super.key,
     required this.attachment,
@@ -18,24 +21,22 @@ class PhotoCardWithStar extends StatelessWidget {
   final VoidCallback onSetPrimary;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final isPrimary = attachment.primary;
-
+    final baseUrl = ref.watch(currentBaseUrlProvider);
     return Stack(
       children: [
         SizedBox(
           width: 80,
           height: 80,
-          child: attachment.thumbnail != null
-              ? HoomiNetworkImage(
-                  url: attachment.thumbnail!.path,
-                  width: 80,
-                  height: 80,
-                  thumbWidth: 160,
-                  errorWidget: const _PlaceholderPhoto(),
-                )
-              : const _PlaceholderPhoto(),
+          child: HoomiNetworkImage(
+            url: attachmentImageUrl(baseUrl, itemId, attachment.id),
+            width: 80,
+            height: 80,
+            thumbWidth: 160,
+            errorWidget: const _PlaceholderPhoto(),
+          ),
         ),
         Positioned.directional(
           textDirection: Directionality.of(context),
