@@ -3880,6 +3880,72 @@
   "@utilitiesStatsRowLabel": {
     "description": "Row label that opens the stats screen for a meter"
   },
+  "utilitiesSearchHint": "Search meters",
+  "@utilitiesSearchHint": {
+    "description": "Hint text for the search field on the Utilities dashboard"
+  },
+  "utilitiesClearSearchTooltip": "Clear search",
+  "@utilitiesClearSearchTooltip": {
+    "description": "Tooltip for the clear-search button on the Utilities dashboard"
+  },
+  "utilitiesNoMatchesTitle": "No matching meters",
+  "@utilitiesNoMatchesTitle": {
+    "description": "Empty state title when filters/search produce no results"
+  },
+  "utilitiesNoMatchesBody": "Try clearing filters or adjusting your search.",
+  "@utilitiesNoMatchesBody": {
+    "description": "Empty state body when filters/search produce no results"
+  },
+  "utilitiesClearFilters": "Clear filters",
+  "@utilitiesClearFilters": {
+    "description": "Action that clears active type filters and search on the dashboard"
+  },
+  "utilitiesFilterByType": "Filter by type",
+  "@utilitiesFilterByType": {
+    "description": "Semantics label for the meter-type FilterChip row on the dashboard"
+  },
+  "utilitiesCardConsumed": "{value} {unit}",
+  "@utilitiesCardConsumed": {
+    "description": "Meter card consumption line, e.g. '120 kWh'",
+    "placeholders": {
+      "value": {"type": "String"},
+      "unit": {"type": "String"}
+    }
+  },
+  "utilitiesCardBalance": "Balance {value}",
+  "@utilitiesCardBalance": {
+    "description": "Meter card balance line, e.g. 'Balance +12.34'",
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "utilitiesCardBalanceOk": "On track",
+  "@utilitiesCardBalanceOk": {
+    "description": "Balance status badge: prepaid balance is comfortably positive"
+  },
+  "utilitiesCardBalanceWarning": "Low",
+  "@utilitiesCardBalanceWarning": {
+    "description": "Balance status badge: prepaid balance is near zero"
+  },
+  "utilitiesCardBalanceShortfall": "Shortfall",
+  "@utilitiesCardBalanceShortfall": {
+    "description": "Balance status badge: prepaid balance has gone negative"
+  },
+  "utilitiesCardBalanceUnknown": "—",
+  "@utilitiesCardBalanceUnknown": {
+    "description": "Balance status badge: stats not yet loaded"
+  },
+  "utilitiesCardCostToDate": "Cost {value}",
+  "@utilitiesCardCostToDate": {
+    "description": "Meter card cost-to-date line, e.g. 'Cost 12.34'",
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  },
+  "utilitiesCardLoadingStats": "Loading stats…",
+  "@utilitiesCardLoadingStats": {
+    "description": "Placeholder text shown on the meter card while stats are loading"
+  },
   "utilitiesAddContractTitle": "Add Contract",
   "@utilitiesAddContractTitle": {
     "description": "AppBar title for the add-contract screen"

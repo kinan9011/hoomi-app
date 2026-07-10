@@ -40,16 +40,54 @@ String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
   MeterType.other => l10n.utilitiesTypeOther,
 };
 
+enum _BalanceStatus { ok, warning, shortfall, unknown }
+
+_BalanceStatus balanceStatusFor(MeterStatsOut? stats) {
+  if (stats == null) return _BalanceStatus.unknown;
+  if (stats.balance < 0) return _BalanceStatus.shortfall;
+  if (stats.balance == 0) return _BalanceStatus.warning;
+  return _BalanceStatus.ok;
+}
+
+Color balanceStatusColor(HoomiColors colors, _BalanceStatus status) {
+  return switch (status) {
+    _BalanceStatus.ok => colors.success,
+    _BalanceStatus.warning => colors.warning,
+    _BalanceStatus.shortfall => colors.danger,
+    _BalanceStatus.unknown => colors.inkMuted,
+  };
+}
+
+String balanceStatusLabel(AppLocalizations l10n, _BalanceStatus status) {
+  return switch (status) {
+    _BalanceStatus.ok => l10n.utilitiesCardBalanceOk,
+    _BalanceStatus.warning => l10n.utilitiesCardBalanceWarning,
+    _BalanceStatus.shortfall => l10n.utilitiesCardBalanceShortfall,
+    _BalanceStatus.unknown => l10n.utilitiesCardBalanceUnknown,
+  };
+}
+
+String signedAmount(double value) {
+  final formatted = value.abs().toStringAsFixed(2);
+  if (value > 0) return '+$formatted';
+  if (value < 0) return '-$formatted';
+  return formatted;
+}
+
 /// Tappable card representing a single utility meter.
 class UtilitiesMeterCard extends ConsumerWidget {
   const UtilitiesMeterCard({
     super.key,
     required this.meter,
     required this.onTap,
+    this.stats,
+    this.statsLoading = false,
   });
 
   final MeterOut meter;
   final VoidCallback onTap;
+  final MeterStatsOut? stats;
+  final bool statsLoading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,6 +98,10 @@ class UtilitiesMeterCard extends ConsumerWidget {
     final typeIcon = meterTypeIcon(meter.type);
     final typeColor = meterTypeColor(colors, meter.type);
     final typeStr = meterTypeLabel(l10n, meter.type);
+
+    final status = balanceStatusFor(stats);
+    final statusColor = balanceStatusColor(colors, status);
+    final statusLabel = balanceStatusLabel(l10n, status);
 
     return Semantics(
       label: l10n.utilitiesMeterCardSemantics(meter.name, typeStr, meter.unit),
@@ -102,23 +144,98 @@ class UtilitiesMeterCard extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: HoomiSpacing.xs),
-                    Text(
-                      meter.unit,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            typeStr,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: colors.inkSoft,
+                            ),
+                          ),
+                        ),
+                        if (statsLoading)
+                          Text(
+                            l10n.utilitiesCardLoadingStats,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: colors.inkMuted,
+                            ),
+                          )
+                        else if (stats != null)
+                          Text(
+                            l10n.utilitiesCardConsumed(
+                              _formatConsumed(stats!.consumed),
+                              meter.unit,
+                            ),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: colors.inkMuted,
+                            ),
+                          ),
+                      ],
                     ),
-                    if (meter.notes.isNotEmpty) ...[
+                    const SizedBox(height: HoomiSpacing.xs),
+                    Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: statusColor,
+                          ),
+                        ),
+                        const SizedBox(width: HoomiSpacing.xs),
+                        Expanded(
+                          child: Text(
+                            stats == null
+                                ? statusLabel
+                                : l10n.utilitiesCardBalance(
+                                    signedAmount(stats!.balance),
+                                  ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: colors.ink,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: HoomiSpacing.sm),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: HoomiSpacing.xs,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: statusColor.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(
+                              HoomiSpacing.radiusXs,
+                            ),
+                          ),
+                          child: Text(
+                            statusLabel,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: statusColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (stats != null) ...[
                       const SizedBox(height: HoomiSpacing.xs),
                       Text(
-                        meter.notes,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        l10n.utilitiesCardCostToDate(
+                          stats!.costToDate.total.toStringAsFixed(2),
+                        ),
                         style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
+                          fontSize: 11,
                           color: colors.inkMuted,
                         ),
                       ),
@@ -126,11 +243,18 @@ class UtilitiesMeterCard extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: HoomiSpacing.sm),
               Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
             ],
           ),
         ),
       ),
     );
+  }
+
+  String _formatConsumed(double value) {
+    if (value.abs() >= 100) return value.toStringAsFixed(0);
+    if (value.abs() >= 10) return value.toStringAsFixed(1);
+    return value.toStringAsFixed(2);
   }
 }
