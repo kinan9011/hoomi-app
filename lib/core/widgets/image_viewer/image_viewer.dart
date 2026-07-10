@@ -19,6 +19,7 @@ class ImageViewerScreen extends StatefulWidget {
     required this.images,
     required this.initialIndex,
     this.onEdit,
+    this.onSetPrimary,
   });
 
   final List<ViewerImage> images;
@@ -31,6 +32,12 @@ class ImageViewerScreen extends StatefulWidget {
   /// cache itself — do not call [ImageEditResult.apply] / [ImageEditResult.revert]
   /// from this callback.
   final Future<bool> Function(ImageEditResult result)? onEdit;
+
+  /// Called when the user taps the AppBar star on the currently-visible
+  /// image. The viewer pops itself after the future resolves so the caller
+  /// can re-render with the updated primary state. When `null` the star is
+  /// hidden — callers without a primary-photo concept should leave this null.
+  final Future<void> Function()? onSetPrimary;
 
   @override
   State<ImageViewerScreen> createState() => _ImageViewerScreenState();
@@ -88,6 +95,14 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   Future<void> _onDownload() =>
       saveImageToGallery(context, image: _current);
 
+  Future<void> _onSetPrimary() async {
+    final cb = widget.onSetPrimary;
+    if (cb == null) return;
+    await cb();
+    if (!mounted) return;
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -105,6 +120,17 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
+          if (widget.onSetPrimary != null)
+            IconButton(
+              tooltip: _current.isPrimary
+                  ? l10n.primaryPhotoTooltip
+                  : l10n.setPrimaryPhotoTooltip,
+              icon: Icon(
+                _current.isPrimary ? Icons.star : Icons.star_border,
+                color: Colors.amber,
+              ),
+              onPressed: _onSetPrimary,
+            ),
           IconButton(
             tooltip: l10n.imageViewerEditTooltip,
             icon: const Icon(Icons.crop_rotate),

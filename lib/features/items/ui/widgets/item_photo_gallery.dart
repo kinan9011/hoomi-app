@@ -39,6 +39,7 @@ Future<bool> _pushEdit(
     title: attachment.title,
     bytes: croppedBytes,
     filename: filename,
+    primary: attachment.primary,
   );
   messenger.clearSnackBars();
   messenger.showSnackBar(
@@ -114,6 +115,8 @@ class ItemPhotoGallery extends ConsumerWidget {
                       attachmentImageUrl(baseUrl, itemId, p.id),
                       heroTag: 'item-$itemId-photo-${p.id}',
                       accessToken: token,
+                      wasPrimary: p.primary,
+                      isPrimary: p.primary,
                     ),
                 ];
                 return Stack(
@@ -136,6 +139,9 @@ class ItemPhotoGallery extends ConsumerWidget {
                           attachment: photo,
                           result: result,
                         ),
+                        onSetPrimary: () => ref
+                            .read(itemDetailControllerProvider(itemId).notifier)
+                            .setPrimaryPhoto(photo.id),
                       ),
                     ),
                     Positioned(

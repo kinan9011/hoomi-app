@@ -130,6 +130,7 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
       title: attachment.title,
       bytes: croppedBytes,
       filename: filename,
+      primary: attachment.primary,
     );
     messenger.clearSnackBars();
     messenger.showSnackBar(
@@ -185,6 +186,8 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                             heroTag:
                                 'item-${widget.itemId}-attach-${widget.attachment.id}',
                             accessToken: ref.watch(activeAuthTokenProvider),
+                            wasPrimary: widget.attachment.primary,
+                            isPrimary: widget.attachment.primary,
                           );
                           final attachment = widget.attachment;
                           final itemId = widget.itemId;
@@ -204,6 +207,9 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                                 attachment: attachment,
                                 result: result,
                               ),
+                              onSetPrimary: () => ref
+                                  .read(itemDetailControllerProvider(itemId).notifier)
+                                  .setPrimaryPhoto(attachment.id),
                             ),
                             errorWidget: Icon(
                               Icons.insert_drive_file_outlined,

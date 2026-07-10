@@ -220,6 +220,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     required String title,
     required List<int> bytes,
     required String filename,
+    bool primary = false,
   }) async {
     await uploadAttachment(
       ItemMediaUploadDraft(
@@ -227,6 +228,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         filePath: '',
         type: type,
         bytes: bytes,
+        primary: primary,
       ),
     );
     if (state.mediaMutationStatus != ItemMediaMutationStatus.success) {

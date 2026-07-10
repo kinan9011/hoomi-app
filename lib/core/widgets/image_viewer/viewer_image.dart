@@ -11,12 +11,21 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 /// disk from a draft picker). Exactly one of [url] / [filePath] must be set.
 @immutable
 class ViewerImage {
-  const ViewerImage.url(this.url, {this.heroTag, this.accessToken})
-    : filePath = null;
+  const ViewerImage.url(
+    this.url, {
+    this.heroTag,
+    this.accessToken,
+    this.wasPrimary = false,
+    this.isPrimary = false,
+  }) : filePath = null;
 
-  const ViewerImage.file(this.filePath, {this.heroTag})
-    : url = null,
-      accessToken = null;
+  const ViewerImage.file(
+    this.filePath, {
+    this.heroTag,
+    this.wasPrimary = false,
+    this.isPrimary = false,
+  }) : url = null,
+       accessToken = null;
 
   final String? url;
   final String? filePath;
@@ -25,6 +34,17 @@ class ViewerImage {
   /// Hero tag shared between the thumbnail and the fullscreen viewer.
   /// Optional — only needed when the caller wants the shared-element animation.
   final Object? heroTag;
+
+  /// True if the source attachment was the item's primary photo at the time
+  /// the viewer was opened. The viewer forwards this to the edit callback so
+  /// the upload path can preserve the primary flag (replace-by-upload would
+  /// otherwise drop it).
+  final bool wasPrimary;
+
+  /// True if the source attachment is currently the item's primary photo. The
+  /// viewer uses this to render the AppBar star as filled vs outlined. Callers
+  /// that have no primary concept can leave it `false`.
+  final bool isPrimary;
 
   bool get isNetwork => url != null;
   bool get isLocal => filePath != null;
@@ -35,10 +55,13 @@ class ViewerImage {
       other.url == url &&
       other.filePath == filePath &&
       other.accessToken == accessToken &&
-      other.heroTag == heroTag;
+      other.heroTag == heroTag &&
+      other.wasPrimary == wasPrimary &&
+      other.isPrimary == isPrimary;
 
   @override
-  int get hashCode => Object.hash(url, filePath, accessToken, heroTag);
+  int get hashCode =>
+      Object.hash(url, filePath, accessToken, heroTag, wasPrimary, isPrimary);
 }
 
 /// Resolves the on-disk path used by the viewer for download/edit.

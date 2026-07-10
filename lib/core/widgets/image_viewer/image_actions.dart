@@ -23,6 +23,7 @@ class ImageEditResult {
     required this.canonicalFile,
     required this.originalBytes,
     required this.heroTag,
+    required this.wasPrimary,
   });
 
   factory ImageEditResult.fromParts({
@@ -30,18 +31,26 @@ class ImageEditResult {
     required File canonicalFile,
     required Uint8List originalBytes,
     required Object? heroTag,
+    required bool wasPrimary,
   }) =>
       ImageEditResult._(
         croppedFile: croppedFile,
         canonicalFile: canonicalFile,
         originalBytes: originalBytes,
         heroTag: heroTag,
+        wasPrimary: wasPrimary,
       );
 
   final File croppedFile;
   final File canonicalFile;
   final Uint8List originalBytes;
   final Object? heroTag;
+
+  /// True if the attachment being edited was the item's primary photo. The
+  /// caller's upload path forwards this into the `primary` form field so the
+  /// replacement attachment inherits primary status — without it, the upload
+  /// defaults to non-primary and the item ends up with no primary photo.
+  final bool wasPrimary;
 
   /// Write the cropped bytes over the canonical file.
   Future<void> apply() async {
@@ -125,6 +134,7 @@ Future<ImageEditResult?> editImageCropRotate(
       canonicalFile: canonical,
       originalBytes: originalBytes,
       heroTag: image.heroTag,
+      wasPrimary: image.wasPrimary,
     );
   } catch (e, st) {
     printError(e, st, '[ImageViewer] editImageCropRotate');

@@ -333,4 +333,66 @@ void main() {
       ),
     );
   });
+
+  test('replaceAttachmentBytes forwards primary flag to upload draft',
+      () async {
+    final newAttachment = ItemAttachment(
+      id: 'att-2',
+      createdAt: DateTime.parse('2026-07-10T00:00:00.000Z'),
+      updatedAt: DateTime.parse('2026-07-10T00:00:00.000Z'),
+      type: 'photo',
+      path: '/api/v1/items/item-1/attachments/att-2',
+      title: 'photo.jpg',
+    );
+    final uploadedDetail = detail.copyWith(attachments: [newAttachment]);
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => uploadedDetail);
+    when(
+      () => repository.fetchItemPath(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const <ItemPathEntry>[]);
+    when(
+      () => repository.uploadAttachment(
+        'item-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => uploadedDetail);
+    when(
+      () => repository.deleteAttachment(
+        'item-1',
+        'att-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
+
+    await controller.load();
+
+    final ok = await controller.replaceAttachmentBytes(
+      'att-1',
+      type: 'photo',
+      title: 'photo.jpg',
+      bytes: const [0x01, 0x02, 0x03],
+      filename: 'photo.jpg',
+      primary: true,
+    );
+    expect(ok, isTrue);
+
+    final captured =
+        verify(
+          () => repository.uploadAttachment(
+            'item-1',
+            captureAny(),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).captured.cast<ItemMediaUploadDraft>();
+    expect(captured.last.primary, isTrue);
+    expect(captured.last.bytes, equals(const [0x01, 0x02, 0x03]));
+  });
 }

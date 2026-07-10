@@ -16,6 +16,7 @@ class ImageViewer {
     required List<ViewerImage> images,
     int initialIndex = 0,
     Future<bool> Function(ImageEditResult result)? onEdit,
+    Future<void> Function()? onSetPrimary,
   }) {
     assert(images.isNotEmpty, 'ImageViewer.open needs at least one image');
     return Navigator.of(context, rootNavigator: true).push(
@@ -28,6 +29,7 @@ class ImageViewer {
           images: images,
           initialIndex: initialIndex,
           onEdit: onEdit,
+          onSetPrimary: onSetPrimary,
         ),
         transitionsBuilder: (_, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
@@ -40,6 +42,12 @@ class ImageViewer {
     BuildContext context, {
     required ViewerImage image,
     Future<bool> Function(ImageEditResult result)? onEdit,
+    Future<void> Function()? onSetPrimary,
   }) =>
-      open(context, images: [image], onEdit: onEdit);
+      open(
+        context,
+        images: [image],
+        onEdit: onEdit,
+        onSetPrimary: onSetPrimary,
+      );
 }
