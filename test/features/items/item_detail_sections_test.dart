@@ -13,6 +13,45 @@ class _FakeItemsRepository extends ItemsRepository {
   _FakeItemsRepository() : super(Dio());
 }
 
+class _LeakyRepository extends ItemsRepository {
+  _LeakyRepository() : super(Dio());
+
+  @override
+  Future<ItemsPage> fetchItems(ItemsQuery query, {CancelToken? cancelToken}) async {
+    return ItemsPage(
+      items: [
+        ItemSummary(
+          id: 'parent-id',
+          assetId: 'P',
+          name: 'Parent',
+          quantity: 1,
+          createdAt: DateTime(2024),
+          updatedAt: DateTime(2024),
+        ),
+        ItemSummary(
+          id: 'child-1',
+          assetId: 'C1',
+          name: 'Child One',
+          quantity: 1,
+          createdAt: DateTime(2024),
+          updatedAt: DateTime(2024),
+        ),
+        ItemSummary(
+          id: 'child-2',
+          assetId: 'C2',
+          name: 'Child Two',
+          quantity: 1,
+          createdAt: DateTime(2024),
+          updatedAt: DateTime(2024),
+        ),
+      ],
+      page: 1,
+      pageSize: 25,
+      total: 3,
+    );
+  }
+}
+
 class _StubItemDetailController extends ItemDetailController {
   _StubItemDetailController(String itemId)
     : super(
@@ -325,6 +364,24 @@ void main() {
       );
       // Icon is gated on `canWrite` and never builds — no scrolling needed.
       expect(find.byIcon(Icons.add_a_photo_outlined), findsNothing);
+    });
+  });
+
+  group('itemSubItemsProvider self-exclusion', () {
+    test('parent id never appears in returned list', () async {
+      final container = ProviderContainer(
+        overrides: [
+          itemsRepositoryProvider.overrideWith(
+            (ref) => _LeakyRepository(),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final result = await container.read(
+        itemSubItemsProvider('parent-id').future,
+      );
+      expect(result.map((s) => s.id), ['child-1', 'child-2']);
+      expect(result.any((s) => s.id == 'parent-id'), isFalse);
     });
   });
 }

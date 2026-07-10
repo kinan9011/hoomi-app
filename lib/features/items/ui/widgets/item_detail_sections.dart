@@ -21,7 +21,7 @@ final itemSubItemsProvider = FutureProvider.autoDispose
       final page = await repo.fetchItems(
         const ItemsQuery().copyWith(parentId: itemId, pageSize: 25),
       );
-      return page.items;
+      return page.items.where((i) => i.id != itemId).toList(growable: false);
     });
 
 class ItemDetailSections extends ConsumerWidget {
