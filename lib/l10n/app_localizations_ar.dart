@@ -3142,6 +3142,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trashTile => 'المهملات';
 
   @override
+  String get importsTile => 'الاستيراد / التصدير';
+
+  @override
+  String get importsTitle => 'الاستيراد / التصدير';
+
+  @override
+  String get importsExportTitle => 'تصدير العناصر';
+
+  @override
+  String get importsExportDescription => 'حمّل عناصر كملف CSV.';
+
+  @override
+  String get importsExportAction => 'تصدير CSV';
+
+  @override
+  String get importsExportSuccess => 'تم تصدير العناصر.';
+
+  @override
+  String get importsExportError => 'فشل التصدير. حاول مرة أخرى.';
+
+  @override
+  String get importsImportTitle => 'استيراد العناصر';
+
+  @override
+  String get importsImportDescription =>
+      'ارفع ملف CSV لإضافة العناصر أو دمجها.';
+
+  @override
+  String get importsImportAction => 'اختر ملف CSV';
+
+  @override
+  String importsImportSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count عناصر.',
+      one: 'تم استيراد عنصر واحد.',
+      zero: 'لم يتم استيراد عناصر.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importsImportError =>
+      'فشل الاستيراد. تحقق من الملف وحاول مرة أخرى.';
+
+  @override
+  String get importsHint =>
+      'تستخدم عملية الاستيراد نفس تنسيق CSV الخاص بالتصدير.';
+
+  @override
   String get subscriptionTile => 'الاشتراك';
 
   @override

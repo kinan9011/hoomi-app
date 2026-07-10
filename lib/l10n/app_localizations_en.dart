@@ -3143,6 +3143,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trashTile => 'Trash';
 
   @override
+  String get importsTile => 'Imports / Exports';
+
+  @override
+  String get importsTitle => 'Imports / Exports';
+
+  @override
+  String get importsExportTitle => 'Export items';
+
+  @override
+  String get importsExportDescription =>
+      'Download your items as a CSV spreadsheet.';
+
+  @override
+  String get importsExportAction => 'Export CSV';
+
+  @override
+  String get importsExportSuccess => 'Items exported.';
+
+  @override
+  String get importsExportError => 'Export failed. Try again.';
+
+  @override
+  String get importsImportTitle => 'Import items';
+
+  @override
+  String get importsImportDescription =>
+      'Upload a CSV file to add or merge items.';
+
+  @override
+  String get importsImportAction => 'Choose CSV file';
+
+  @override
+  String importsImportSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count items.',
+      one: 'Imported 1 item.',
+      zero: 'No items imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importsImportError =>
+      'Import failed. Check the file and try again.';
+
+  @override
+  String get importsHint => 'Imports use the same CSV format as exports.';
+
+  @override
   String get subscriptionTile => 'Subscription';
 
   @override

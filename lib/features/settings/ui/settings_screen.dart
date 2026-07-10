@@ -171,6 +171,13 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => context.push(AppRoutes.settingsTools),
             ),
             ListTile(
+              leading: iconContainer(Icons.swap_horiz),
+              title: Text(l10n.importsTile,
+                  style: theme.textTheme.bodyMedium),
+              trailing: chevron(),
+              onTap: () => context.push(AppRoutes.settingsImports),
+            ),
+            ListTile(
               leading: iconContainer(Icons.delete_outline),
               title: Text(l10n.trashTile,
                   style: theme.textTheme.bodyMedium),

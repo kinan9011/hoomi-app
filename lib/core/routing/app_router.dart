@@ -80,6 +80,7 @@ import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/settings/ui/about_screen.dart';
 import '../../features/settings/ui/change_password_screen.dart';
 import '../../features/settings/ui/collection_screen.dart';
+import '../../features/settings/ui/imports_screen.dart';
 import '../../features/settings/ui/invites_screen.dart';
 import '../../features/settings/ui/members_screen.dart';
 import '../../features/settings/ui/notifiers_screen.dart';
@@ -336,6 +337,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'trash',
                     builder: (context, state) => const TrashScreen(),
+                  ),
+                  GoRoute(
+                    path: 'imports',
+                    builder: (context, state) => const ImportsScreen(),
                   ),
                   GoRoute(
                     path: 'notification-log',
@@ -1219,6 +1224,7 @@ abstract final class AppRoutes {
   static const settingsTools = '/settings/tools';
   static const settingsSubscription = '/settings/subscription';
   static const settingsTrash = '/settings/trash';
+  static const settingsImports = '/settings/imports';
   static const settingsNotificationLog = '/settings/notification-log';
   static const pantry = '/pantry';
   static const shopping = '/shopping';

@@ -5876,6 +5876,84 @@ abstract class AppLocalizations {
   /// **'Trash'**
   String get trashTile;
 
+  /// Settings screen imports tile label
+  ///
+  /// In en, this message translates to:
+  /// **'Imports / Exports'**
+  String get importsTile;
+
+  /// No description provided for @importsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Imports / Exports'**
+  String get importsTitle;
+
+  /// No description provided for @importsExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export items'**
+  String get importsExportTitle;
+
+  /// No description provided for @importsExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your items as a CSV spreadsheet.'**
+  String get importsExportDescription;
+
+  /// No description provided for @importsExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get importsExportAction;
+
+  /// No description provided for @importsExportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Items exported.'**
+  String get importsExportSuccess;
+
+  /// No description provided for @importsExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Try again.'**
+  String get importsExportError;
+
+  /// No description provided for @importsImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import items'**
+  String get importsImportTitle;
+
+  /// No description provided for @importsImportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a CSV file to add or merge items.'**
+  String get importsImportDescription;
+
+  /// No description provided for @importsImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose CSV file'**
+  String get importsImportAction;
+
+  /// No description provided for @importsImportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items imported.} =1{Imported 1 item.} other{Imported {count} items.}}'**
+  String importsImportSuccess(int count);
+
+  /// No description provided for @importsImportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed. Check the file and try again.'**
+  String get importsImportError;
+
+  /// No description provided for @importsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Imports use the same CSV format as exports.'**
+  String get importsHint;
+
   /// Settings screen subscription tile label
   ///
   /// In en, this message translates to:

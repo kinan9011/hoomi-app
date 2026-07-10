@@ -1321,6 +1321,29 @@
   "@trashTile": {
     "description": "Settings screen trash tile label"
   },
+  "importsTile": "Imports / Exports",
+  "@importsTile": {
+    "description": "Settings screen imports tile label"
+  },
+  "importsTitle": "Imports / Exports",
+  "importsExportTitle": "Export items",
+  "importsExportDescription": "Download your items as a CSV spreadsheet.",
+  "importsExportAction": "Export CSV",
+  "importsExportSuccess": "Items exported.",
+  "importsExportError": "Export failed. Try again.",
+  "importsImportTitle": "Import items",
+  "importsImportDescription": "Upload a CSV file to add or merge items.",
+  "importsImportAction": "Choose CSV file",
+  "importsImportSuccess": "{count, plural, =0{No items imported.} =1{Imported 1 item.} other{Imported {count} items.}}",
+  "@importsImportSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importsImportError": "Import failed. Check the file and try again.",
+  "importsHint": "Imports use the same CSV format as exports.",
   "subscriptionTile": "Subscription",
   "@subscriptionTile": {
     "description": "Settings screen subscription tile label"
