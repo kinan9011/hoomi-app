@@ -17,13 +17,12 @@ import 'photo_card_with_star.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
     .family<List<ItemSummary>, String>((ref, itemId) async {
-  final repo = ref.read(itemsRepositoryProvider);
-  final page = await repo.fetchItems(
-    const ItemsQuery().copyWith(parentId: itemId, pageSize: 25),
-  );
-  return page.items;
-});
-
+      final repo = ref.read(itemsRepositoryProvider);
+      final page = await repo.fetchItems(
+        const ItemsQuery().copyWith(parentId: itemId, pageSize: 25),
+      );
+      return page.items;
+    });
 
 class ItemDetailSections extends ConsumerWidget {
   const ItemDetailSections({
@@ -32,18 +31,22 @@ class ItemDetailSections extends ConsumerWidget {
     required this.path,
     required this.showAll,
     this.onSetPrimary,
+    this.canWrite = true,
     this.onPreviewAttachment,
     this.onDownloadAttachment,
     this.onDeleteAttachment,
+    this.onAddAttachment,
   });
 
   final ItemDetail item;
   final List<ItemPathEntry> path;
   final bool showAll;
   final void Function(String attachmentId)? onSetPrimary;
+  final bool canWrite;
   final void Function(ItemAttachment)? onPreviewAttachment;
   final void Function(ItemAttachment)? onDownloadAttachment;
   final void Function(ItemAttachment)? onDeleteAttachment;
+  final ValueChanged<String>? onAddAttachment;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,22 +88,22 @@ class ItemDetailSections extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if ((item.description ?? '').isNotEmpty)
-        HoomiCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.description,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: HoomiSpacing.sm),
-              Text(
-                item.description!,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
+          HoomiCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.description,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                Text(
+                  item.description!,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ),
           ),
-        ),
         // ── Location section ───────────────────────────────────────────────
         HoomiCard(
           child: Column(
@@ -143,7 +146,6 @@ class ItemDetailSections extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
-
 
         // ── Information section ────────────────────────────────────────────
         HoomiCard(
@@ -262,11 +264,12 @@ class ItemDetailSections extends ConsumerWidget {
                 ),
                 child: Chip(
                   label: Text(l10n.lifetimeWarrantyLabel),
-                  backgroundColor:
-                      Theme.of(context).extension<HoomiColors>()!.primaryContainer,
+                  backgroundColor: Theme.of(
+                    context,
+                  ).extension<HoomiColors>()!.primaryContainer,
                   labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: Theme.of(context).extension<HoomiColors>()!.primary,
-                      ),
+                    color: Theme.of(context).extension<HoomiColors>()!.primary,
+                  ),
                 ),
               ),
             _SectionText(
@@ -399,8 +402,8 @@ class ItemDetailSections extends ConsumerWidget {
                     field.textValue.isNotEmpty
                         ? field.textValue
                         : field.numberValue != 0
-                            ? field.numberValue.toString()
-                            : field.booleanValue.toString(),
+                        ? field.numberValue.toString()
+                        : field.booleanValue.toString(),
                   ),
                 ),
           ],
@@ -447,11 +450,20 @@ class ItemDetailSections extends ConsumerWidget {
             },
           ),
 
-
         // ── Photos section ─────────────────────────────────────────────────
         if (item.photos.isNotEmpty)
           ExpansionTile(
-            title: Text(l10n.primaryPhoto),
+            title: Row(
+              children: [
+                Expanded(child: Text(l10n.primaryPhoto)),
+                if (onAddAttachment != null && canWrite)
+                  IconButton(
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    tooltip: l10n.addItemPhotoTooltip,
+                    onPressed: () => onAddAttachment!('photo'),
+                  ),
+              ],
+            ),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -481,10 +493,20 @@ class ItemDetailSections extends ConsumerWidget {
         ),
 
         // ── Categorized non-photo attachment sections ───────────────────────
-        for (final type in attachmentOrder)
+        for (final type in attachmentOrder) ...[
           if ((grouped[type] ?? []).isNotEmpty) ...[
             const SizedBox(height: HoomiSpacing.md),
-            SectionHeader(label: labelForType(type)),
+            Row(
+              children: [
+                Expanded(child: SectionHeader(label: labelForType(type))),
+                if (onAddAttachment != null && canWrite)
+                  IconButton(
+                    icon: const Icon(Icons.add_outlined),
+                    tooltip: l10n.addItemAttachmentTooltip,
+                    onPressed: () => onAddAttachment!(type),
+                  ),
+              ],
+            ),
             for (final attachment in grouped[type]!)
               ItemAttachmentRow(
                 key: ValueKey(attachment.id),
@@ -499,7 +521,17 @@ class ItemDetailSections extends ConsumerWidget {
                     ? () => onDeleteAttachment!(attachment)
                     : null,
               ),
+          ] else if (onAddAttachment != null && canWrite) ...[
+            const SizedBox(height: HoomiSpacing.md),
+            Center(
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.add_outlined),
+                label: Text(l10n.itemFormAddAttachment),
+                onPressed: () => onAddAttachment!(type),
+              ),
+            ),
           ],
+        ],
       ],
     );
   }
@@ -542,17 +574,17 @@ class _DetailRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      color: colors.onSurface,
-                    ),
+                  fontWeight: FontWeight.w800,
+                  color: colors.onSurface,
+                ),
               ),
             ],
           ),
