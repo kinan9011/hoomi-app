@@ -187,4 +187,118 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
     );
     await load();
   }
+
+  /// Optimistically remove a reading and call the repository. Rolls back on
+  /// failure.
+  Future<void> deleteReading(String meterId, String readingId) async {
+    final prev = state.readings;
+    state = state.copyWith(
+      readings: prev
+          .where((r) => r.id != readingId)
+          .toList(growable: false),
+      totalCount: state.totalCount > 0 ? state.totalCount - 1 : 0,
+    );
+    try {
+      await _repository.deleteReading(
+        meterId,
+        readingId,
+        cancelToken: _cancelToken,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ReadingHistoryController] deleteReading failed',
+      );
+      state = state.copyWith(
+        readings: prev,
+        totalCount: state.totalCount + 1,
+        status: ReadingHistoryStatus.loaded,
+        error: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ReadingHistoryController] deleteReading failed',
+      );
+      state = state.copyWith(
+        readings: prev,
+        totalCount: state.totalCount + 1,
+        status: ReadingHistoryStatus.loaded,
+        error: error,
+      );
+    }
+  }
+
+  /// Replace a reading in-place with the server response. On failure the
+  /// previous reading value is restored.
+  Future<void> patchReading(
+    String meterId,
+    String readingId, {
+    double? value,
+    DateTime? readingAt,
+  }) async {
+    if (value == null && readingAt == null) {
+      throw ArgumentError(
+        'patchReading requires at least one of value or readingAt',
+      );
+    }
+    final prev = state.readings;
+    MeterReadingOut? previous;
+    for (final r in prev) {
+      if (r.id == readingId) {
+        previous = r;
+        break;
+      }
+    }
+    try {
+      final updated = await _repository.patchReading(
+        meterId,
+        readingId,
+        MeterReadingUpdate(value: value, readingAt: readingAt),
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        readings: state.readings
+            .map((r) => r.id == readingId ? updated : r)
+            .toList(growable: false),
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ReadingHistoryController] patchReading failed',
+      );
+      if (previous != null) {
+        state = state.copyWith(
+          readings: prev,
+          error: error,
+        );
+      } else {
+        state = state.copyWith(error: error);
+      }
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[ReadingHistoryController] patchReading failed',
+      );
+      if (previous != null) {
+        state = state.copyWith(
+          readings: prev,
+          error: error,
+        );
+      } else {
+        state = state.copyWith(error: error);
+      }
+    }
+  }
 }
