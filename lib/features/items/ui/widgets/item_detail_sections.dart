@@ -13,7 +13,6 @@ import '../../data/item_detail_controller.dart';
 import '../../data/items_repository.dart';
 import '../../models/item_models.dart';
 import 'item_attachment_row.dart';
-import 'item_qr_card.dart';
 import 'photo_card_with_star.dart';
 
 final itemSubItemsProvider = FutureProvider.autoDispose
@@ -144,12 +143,6 @@ class ItemDetailSections extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: HoomiSpacing.md),
-
-        // ── QR card (shown when item has an assetId) ───────────────────────
-        if (item.assetId.isNotEmpty) ...[
-          ItemQrCard(assetId: item.assetId, itemName: item.name),
-          const SizedBox(height: HoomiSpacing.md),
-        ],
 
 
         // ── Information section ────────────────────────────────────────────

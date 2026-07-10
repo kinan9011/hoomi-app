@@ -1668,6 +1668,7 @@
   "copyItemLinkTooltip": "Copy item link",
   "printLabelTooltip": "Print label",
   "labelMakerDialogTitle": "Print label",
+  "labelTabLabel": "Label",
   "labelMakerDialogDescription": "Preview the label, then download or print.",
   "labelMakerDownloadAction": "Download PNG",
   "labelMakerPrintAction": "Print",

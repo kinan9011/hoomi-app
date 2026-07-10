@@ -7550,6 +7550,12 @@ abstract class AppLocalizations {
   /// **'Print label'**
   String get labelMakerDialogTitle;
 
+  /// No description provided for @labelTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get labelTabLabel;
+
   /// No description provided for @labelMakerDialogDescription.
   ///
   /// In en, this message translates to:

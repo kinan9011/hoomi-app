@@ -8,36 +8,48 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/logging/logs.dart';
 import '../../../../l10n/app_localizations.dart';
 
-/// Vue `LabelMaker` parity — opens a dialog showing the PNG label backend
-/// generates, with actions to Print (browser print dialog via PDF) or
-/// Download PNG (shares the file out via the platform share sheet).
+/// Vue `LabelMaker` parity — dialog with two tabs:
+/// - QR code: generated locally from [qrPayload] (assetId or item id).
+/// - Label: PNG fetched from backend `GET /api/v1/labelmaker/...`.
 ///
-/// Backend: `GET /api/v1/labelmaker/item/{id}` returns a PNG (auth-gated by
-/// `labels:view`). For assetId-backed items the caller can build the URL via
-/// [LabelMakerDialog.forAsset].
+/// Both tabs share Print / Download PNG actions that act on the active tab.
 class LabelMakerDialog extends ConsumerStatefulWidget {
   const LabelMakerDialog._({
-    required this.labelPath,
+    required this.qrPayload,
     required this.title,
+    required this.labelPath,
   });
 
-  final String labelPath;
+  /// Value encoded in the QR code (assetId if present, otherwise item id).
+  final String qrPayload;
+
+  /// Human title shown in the dialog header and used as filename / share text.
   final String title;
+
+  /// Backend route returning the PNG label, e.g.
+  /// `/api/v1/labelmaker/item/{id}` or `/api/v1/labelmaker/asset/{id}`.
+  final String labelPath;
 
   static Future<void> show(
     BuildContext context, {
-    required String labelPath,
+    required String qrPayload,
     required String title,
+    required String labelPath,
   }) {
     return showDialog<void>(
       context: context,
-      builder: (_) => LabelMakerDialog._(labelPath: labelPath, title: title),
+      builder: (_) => LabelMakerDialog._(
+        qrPayload: qrPayload,
+        title: title,
+        labelPath: labelPath,
+      ),
     );
   }
 
@@ -45,17 +57,39 @@ class LabelMakerDialog extends ConsumerStatefulWidget {
   ConsumerState<LabelMakerDialog> createState() => _LabelMakerDialogState();
 }
 
-class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog> {
-  Uint8List? _bytes;
-  Object? _error;
+class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
+    with TickerProviderStateMixin {
+  Uint8List? _labelBytes;
+  Object? _labelError;
+  late final TabController _tabController;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (mounted) setState(() {});
+      });
+    _loadLabel();
   }
 
-  Future<void> _load() async {
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  Future<Uint8List?> _generateQrBytes() async {
+    final painter = QrPainter(
+      data: widget.qrPayload,
+      version: QrVersions.auto,
+      errorCorrectionLevel: QrErrorCorrectLevel.M,
+    );
+    final imageData = await painter.toImageData(200);
+    return imageData?.buffer.asUint8List();
+  }
+
+  Future<void> _loadLabel() async {
     try {
       final dio = ref.read(dioProvider);
       final resp = await dio.get<List<int>>(
@@ -65,22 +99,26 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog> {
       final data = resp.data;
       if (!mounted) return;
       if (data == null) {
-        setState(() => _error = StateError('empty response'));
+        setState(() => _labelError = StateError('empty response'));
         return;
       }
       setState(() {
-        _bytes = Uint8List.fromList(data);
-        _error = null;
+        _labelBytes = Uint8List.fromList(data);
+        _labelError = null;
       });
     } catch (e) {
       printLog('[LabelMakerDialog] load failed: $e');
       if (!mounted) return;
-      setState(() => _error = e);
+      setState(() => _labelError = e);
     }
   }
 
+  Future<Uint8List?> _activeBytes() async {
+    return _tabController.index == 0 ? _generateQrBytes() : _labelBytes;
+  }
+
   Future<void> _print() async {
-    final bytes = _bytes;
+    final bytes = await _activeBytes();
     if (bytes == null) return;
     final l10n = AppLocalizations.of(context)!;
     try {
@@ -102,14 +140,14 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog> {
     } catch (e) {
       printLog('[LabelMakerDialog] print failed: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.qrPrintError)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.qrPrintError)));
     }
   }
 
   Future<void> _download() async {
-    final bytes = _bytes;
+    final bytes = await _activeBytes();
     if (bytes == null) return;
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
@@ -117,10 +155,9 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/label-${widget.title}.png');
       await file.writeAsBytes(bytes, flush: true);
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: 'image/png')],
-        text: widget.title,
-      );
+      await Share.shareXFiles([
+        XFile(file.path, mimeType: 'image/png'),
+      ], text: widget.title);
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.labelMakerDownloadSuccess)),
       );
@@ -139,43 +176,76 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog> {
       title: Text(l10n.labelMakerDialogTitle),
       content: SizedBox(
         width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.labelMakerDialogDescription,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 16),
-            AspectRatio(
-              aspectRatio: 1,
-              child: _bytes != null
-                  ? Image.memory(_bytes!, fit: BoxFit.contain)
-                  : _error != null
-                      ? Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Text(
-                              l10n.labelMakerLoadError,
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        )
-                      : const Center(child: CircularProgressIndicator()),
-            ),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 12),
+              TabBar(
+                controller: _tabController,
+                tabs: [
+                  Tab(text: l10n.qrLabelTitle),
+                  Tab(text: l10n.labelTabLabel),
+                ],
+              ),
+              const SizedBox(height: 12),
+              AspectRatio(
+                aspectRatio: 1,
+                child: IndexedStack(
+                  index: _tabController.index,
+                  children: [_buildQrTab(), _buildLabelTab()],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       actions: [
         TextButton(
-          onPressed: _bytes == null ? null : _download,
+          onPressed: _download,
           child: Text(l10n.labelMakerDownloadAction),
         ),
         FilledButton(
-          onPressed: _bytes == null ? null : _print,
+          onPressed: _print,
           child: Text(l10n.labelMakerPrintAction),
         ),
       ],
     );
+  }
+
+  Widget _buildQrTab() {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        QrImageView(
+          data: widget.qrPayload,
+          size: 180,
+          backgroundColor: Colors.white,
+        ),
+        const SizedBox(height: 8),
+        Text(widget.qrPayload, style: Theme.of(context).textTheme.labelSmall),
+        Text(l10n.qrLabelTitle, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    );
+  }
+
+  Widget _buildLabelTab() {
+    final l10n = AppLocalizations.of(context)!;
+    final bytes = _labelBytes;
+    if (bytes != null) {
+      return Image.memory(bytes, fit: BoxFit.contain);
+    }
+    if (_labelError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(l10n.labelMakerLoadError, textAlign: TextAlign.center),
+        ),
+      );
+    }
+    return const Center(child: CircularProgressIndicator());
   }
 }

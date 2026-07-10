@@ -4014,6 +4014,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labelMakerDialogTitle => 'Print label';
 
   @override
+  String get labelTabLabel => 'ملصق';
+
+  @override
   String get labelMakerDialogDescription =>
       'Preview the label, then download or print.';
 

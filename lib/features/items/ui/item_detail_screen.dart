@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/permissions/auth_user_permissions.dart';
 import '../../auth/auth_controller.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -14,7 +13,6 @@ import '../../../l10n/app_localizations.dart';
 import '../data/item_detail_controller.dart';
 import 'widgets/duplicate_item_dialog.dart';
 import 'widgets/item_delete_dialog.dart';
-import 'widgets/item_header_card.dart';
 import 'widgets/label_maker_dialog.dart';
 import 'widgets/tabs/activity_tab_view.dart';
 import 'widgets/tabs/condition_history_tab_view.dart';
@@ -119,6 +117,7 @@ class ItemDetailScreen extends ConsumerWidget {
                         : '/api/v1/labelmaker/item/${detail.id}';
                     LabelMakerDialog.show(
                       context,
+                      qrPayload: useAsset ? detail.assetId : detail.id,
                       labelPath: path,
                       title: detail.name,
                     );
@@ -145,8 +144,8 @@ class ItemDetailScreen extends ConsumerWidget {
                             _copyLink(context, l10n);
                           }
                         case 'showAll':
-                          if (context.mounted) {
-                          }
+                          ref.read(showAllFieldsProvider.notifier).state =
+                              !showAll;
                         case 'subitem':
                           if (context.mounted) {
                             context.push(
@@ -226,7 +225,12 @@ class ItemDetailScreen extends ConsumerWidget {
                           value: 'showAll',
                           child: Row(
                             children: [
-                              const Icon(Icons.expand, size: 18),
+                              Icon(
+                                showAll
+                                    ? Icons.check_box
+                                    : Icons.check_box_outline_blank,
+                                size: 18,
+                              ),
                               const SizedBox(width: 8),
                               Text(l10n.showAllFieldsTooltip),
                             ],
@@ -371,15 +375,6 @@ class ItemDetailScreen extends ConsumerWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
                                   children: [
-                                    ItemHeaderCard(
-                                      item: detail,
-                                      path: state.path,
-                                      showAll: showAll,
-                                      onShowAllChanged: (v) {
-                                        ref.read(showAllFieldsProvider.notifier).state = v;
-                                      },
-                                    ),
-                                    const SizedBox(height: HoomiSpacing.lg),
                                     Card(
                                       margin: EdgeInsets.zero,
                                       elevation: 0,
@@ -414,24 +409,6 @@ class ItemDetailScreen extends ConsumerWidget {
                 // scrolling and the TabBar stays pinned.
                 return NestedScrollView(
                   headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          HoomiSpacing.md,
-                          0,
-                        ),
-                        child: ItemHeaderCard(
-                          item: detail,
-                          path: state.path,
-                          showAll: showAll,
-                          onShowAllChanged: (v) {
-                            ref.read(showAllFieldsProvider.notifier).state = v;
-                          },
-                        ),
-                      ),
-                    ),
                     SliverPersistentHeader(
                       pinned: true,
                       delegate: _TabBarDelegate(
