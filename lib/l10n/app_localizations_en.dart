@@ -7476,6 +7476,118 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesStatsPeriod1y => '1Y';
 
   @override
+  String get utilitiesStatsPeriod1d => '1D';
+
+  @override
+  String get utilitiesStatsPeriodYear => 'Year';
+
+  @override
+  String get utilitiesStatsPeriodMax => 'Max';
+
+  @override
+  String get utilitiesStatsPeriodCustom => 'Custom';
+
+  @override
+  String utilitiesStatsGranularityLabel(String value) {
+    return 'Granularity: $value';
+  }
+
+  @override
+  String get utilitiesStatsGranularityDay => 'Day';
+
+  @override
+  String get utilitiesStatsGranularityWeek => 'Week';
+
+  @override
+  String get utilitiesStatsGranularityMonth => 'Month';
+
+  @override
+  String get utilitiesStatsGranularityQuarter => 'Quarter';
+
+  @override
+  String get utilitiesStatsGranularityYear => 'Year';
+
+  @override
+  String get utilitiesStatsCustomRangeTitle => 'Custom date range';
+
+  @override
+  String get utilitiesStatsCustomFrom => 'From';
+
+  @override
+  String get utilitiesStatsCustomTo => 'To';
+
+  @override
+  String get utilitiesStatsCustomApply => 'Apply';
+
+  @override
+  String get utilitiesStatsCustomInvalid =>
+      'From must be before To and not in the future';
+
+  @override
+  String get utilitiesStatsTotalUsage => 'Total usage';
+
+  @override
+  String get utilitiesStatsAverageBucket => 'Average per bucket';
+
+  @override
+  String get utilitiesStatsPeakUsage => 'Peak usage';
+
+  @override
+  String utilitiesStatsPeakOn(String value, String date) {
+    return 'Peak: $value on $date';
+  }
+
+  @override
+  String get utilitiesStatsShowCost => 'Show cost';
+
+  @override
+  String utilitiesStatsBucketCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count buckets',
+      one: '1 bucket',
+      zero: 'No buckets',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsDeviceBreakdown => 'Device breakdown';
+
+  @override
+  String get utilitiesStatsNoDevices => 'No device breakdown available';
+
+  @override
+  String get utilitiesStatsComparePrior => 'Compare to prior period';
+
+  @override
+  String get utilitiesStatsDeltaConsumption => 'Consumption vs prior';
+
+  @override
+  String get utilitiesStatsDeltaCost => 'Cost vs prior';
+
+  @override
+  String utilitiesStatsAnomaliesBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anomalies',
+      one: '1 anomaly',
+      zero: 'No anomalies',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsPeriodTabsSemantics => 'Period selector';
+
+  @override
+  String utilitiesStatsPeriodTabSemantics(String label) {
+    return '$label period';
+  }
+
+  @override
   String get utilitiesStatsLoadError =>
       'Could not load stats. Pull to refresh.';
 
@@ -7755,4 +7867,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String imageViewerPageLabel(int index, int total) {
     return 'Image $index of $total';
   }
+
+  @override
+  String get utilitiesContractCancel => 'Cancel';
+
+  @override
+  String get utilitiesContractSaving => 'Saving…';
+
+  @override
+  String get utilitiesContractNumberTooLong => 'Maximum 64 characters';
+
+  @override
+  String get utilitiesContractNotesTooLong => 'Maximum 500 characters';
+
+  @override
+  String get utilitiesContractActive => 'Active';
+
+  @override
+  String get utilitiesContractInactive => 'Inactive';
+
+  @override
+  String utilitiesContractActiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  ) {
+    return '$provider, $billingModel, $cycle, active';
+  }
+
+  @override
+  String utilitiesContractInactiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  ) {
+    return '$provider, $billingModel, $cycle, inactive';
+  }
+
+  @override
+  String get utilitiesBillingModelPerUnitDesc => 'Charge per unit consumed.';
+
+  @override
+  String get utilitiesBillingModelAllowanceDesc =>
+      'Fixed allowance with overage above the included units.';
+
+  @override
+  String get utilitiesBillingModelFlatRateDesc =>
+      'Single flat price for the whole period.';
+
+  @override
+  String get utilitiesContractBasePriceDesc =>
+      'Recurring base price for this contract.';
+
+  @override
+  String get utilitiesContractIncludedUnitsDesc =>
+      'Units included before overage kicks in.';
+
+  @override
+  String get utilitiesContractUnitRateDesc =>
+      'Cost per additional unit (above the allowance).';
+
+  @override
+  String get utilitiesContractStandingChargeDesc =>
+      'Recurring fixed fee charged by the provider.';
+
+  @override
+  String get utilitiesContractPrepaymentDesc =>
+      'Installment amount (Abschlag) paid each cycle.';
+
+  @override
+  String utilitiesContractAllowanceWarnDesc(int percent) {
+    return 'Warn when $percent% of the allowance is used.';
+  }
+
+  @override
+  String get utilitiesContractCurrencyEur => 'EUR — Euro';
+
+  @override
+  String get utilitiesContractCurrencyUsd => 'USD — US Dollar';
+
+  @override
+  String get utilitiesContractCurrencyGbp => 'GBP — British Pound';
+
+  @override
+  String get utilitiesContractCurrencyChf => 'CHF — Swiss Franc';
+
+  @override
+  String get utilitiesContractCurrencyCustom => 'Other — enter a 3-letter code';
+
+  @override
+  String get utilitiesContractOverageRate => 'Overage rate';
+
+  @override
+  String get utilitiesContractValidUntilInPastError =>
+      'Cannot be earlier than valid from';
+
+  @override
+  String get utilitiesContractValidFromFutureError => 'Cannot be in the future';
 }

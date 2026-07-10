@@ -4381,6 +4381,150 @@
   "@utilitiesStatsPeriod1y": {
     "description": "Tab label for 1-year period"
   },
+  "utilitiesStatsPeriod1d": "1D",
+  "@utilitiesStatsPeriod1d": {
+    "description": "Tab label for 1-day period"
+  },
+  "utilitiesStatsPeriodYear": "Year",
+  "@utilitiesStatsPeriodYear": {
+    "description": "Tab label for calendar year period"
+  },
+  "utilitiesStatsPeriodMax": "Max",
+  "@utilitiesStatsPeriodMax": {
+    "description": "Tab label for maximum available period"
+  },
+  "utilitiesStatsPeriodCustom": "Custom",
+  "@utilitiesStatsPeriodCustom": {
+    "description": "Tab label for custom date range"
+  },
+  "utilitiesStatsGranularityLabel": "Granularity: {value}",
+  "@utilitiesStatsGranularityLabel": {
+    "description": "Label describing the active granularity selection",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesStatsGranularityDay": "Day",
+  "@utilitiesStatsGranularityDay": {
+    "description": "Granularity option for daily buckets"
+  },
+  "utilitiesStatsGranularityWeek": "Week",
+  "@utilitiesStatsGranularityWeek": {
+    "description": "Granularity option for weekly buckets"
+  },
+  "utilitiesStatsGranularityMonth": "Month",
+  "@utilitiesStatsGranularityMonth": {
+    "description": "Granularity option for monthly buckets"
+  },
+  "utilitiesStatsGranularityQuarter": "Quarter",
+  "@utilitiesStatsGranularityQuarter": {
+    "description": "Granularity option for quarterly buckets"
+  },
+  "utilitiesStatsGranularityYear": "Year",
+  "@utilitiesStatsGranularityYear": {
+    "description": "Granularity option for yearly buckets"
+  },
+  "utilitiesStatsCustomRangeTitle": "Custom date range",
+  "@utilitiesStatsCustomRangeTitle": {
+    "description": "Title of the custom date range dialog"
+  },
+  "utilitiesStatsCustomFrom": "From",
+  "@utilitiesStatsCustomFrom": {
+    "description": "Label for the from-date field in custom range dialog"
+  },
+  "utilitiesStatsCustomTo": "To",
+  "@utilitiesStatsCustomTo": {
+    "description": "Label for the to-date field in custom range dialog"
+  },
+  "utilitiesStatsCustomApply": "Apply",
+  "@utilitiesStatsCustomApply": {
+    "description": "Apply button label in custom range dialog"
+  },
+  "utilitiesStatsCustomInvalid": "From must be before To and not in the future",
+  "@utilitiesStatsCustomInvalid": {
+    "description": "Validation error for custom range dialog"
+  },
+  "utilitiesStatsTotalUsage": "Total usage",
+  "@utilitiesStatsTotalUsage": {
+    "description": "Tile label for total consumption in the selected period"
+  },
+  "utilitiesStatsAverageBucket": "Average per bucket",
+  "@utilitiesStatsAverageBucket": {
+    "description": "Tile label for average consumption per bucket"
+  },
+  "utilitiesStatsPeakUsage": "Peak usage",
+  "@utilitiesStatsPeakUsage": {
+    "description": "Tile label for peak bucket consumption"
+  },
+  "utilitiesStatsPeakOn": "Peak: {value} on {date}",
+  "@utilitiesStatsPeakOn": {
+    "description": "Semantic label for the peak usage tile including date",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesStatsShowCost": "Show cost",
+  "@utilitiesStatsShowCost": {
+    "description": "Toggle label for the cost overlay on the chart"
+  },
+  "utilitiesStatsBucketCount": "{count, plural, =0{No buckets} =1{1 bucket} other{{count} buckets}}",
+  "@utilitiesStatsBucketCount": {
+    "description": "Caption below the chart showing the number of time-series buckets",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesStatsDeviceBreakdown": "Device breakdown",
+  "@utilitiesStatsDeviceBreakdown": {
+    "description": "Section header for per-device consumption breakdown"
+  },
+  "utilitiesStatsNoDevices": "No device breakdown available",
+  "@utilitiesStatsNoDevices": {
+    "description": "Empty state for the device breakdown panel"
+  },
+  "utilitiesStatsComparePrior": "Compare to prior period",
+  "@utilitiesStatsComparePrior": {
+    "description": "Toggle label for prior-period comparison"
+  },
+  "utilitiesStatsDeltaConsumption": "Consumption vs prior",
+  "@utilitiesStatsDeltaConsumption": {
+    "description": "Label for the consumption delta strip in prior-period comparison"
+  },
+  "utilitiesStatsDeltaCost": "Cost vs prior",
+  "@utilitiesStatsDeltaCost": {
+    "description": "Label for the cost delta strip in prior-period comparison"
+  },
+  "utilitiesStatsAnomaliesBadge": "{count, plural, =0{No anomalies} =1{1 anomaly} other{{count} anomalies}}",
+  "@utilitiesStatsAnomaliesBadge": {
+    "description": "Badge text for the anomalies section showing the count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesStatsPeriodTabsSemantics": "Period selector",
+  "@utilitiesStatsPeriodTabsSemantics": {
+    "description": "Semantic label for the period tabs row"
+  },
+  "utilitiesStatsPeriodTabSemantics": "{label} period",
+  "@utilitiesStatsPeriodTabSemantics": {
+    "description": "Semantic label for an individual period tab",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "utilitiesStatsLoadError": "Could not load stats. Pull to refresh.",
   "@utilitiesStatsLoadError": {
     "description": "Error state on the stats screen"
@@ -4660,5 +4804,132 @@
         "type": "int"
       }
     }
+  },
+  "utilitiesContractCancel": "Cancel",
+  "@utilitiesContractCancel": {
+    "description": "Cancel button on the contract form"
+  },
+  "utilitiesContractSaving": "Saving…",
+  "@utilitiesContractSaving": {
+    "description": "Submitting indicator on the contract form"
+  },
+  "utilitiesContractNumberTooLong": "Maximum 64 characters",
+  "@utilitiesContractNumberTooLong": {
+    "description": "Validation error when contract number exceeds 64 chars"
+  },
+  "utilitiesContractNotesTooLong": "Maximum 500 characters",
+  "@utilitiesContractNotesTooLong": {
+    "description": "Validation error when notes exceed 500 chars"
+  },
+  "utilitiesContractActive": "Active",
+  "@utilitiesContractActive": {
+    "description": "Badge shown on the currently-active contract in the list"
+  },
+  "utilitiesContractInactive": "Inactive",
+  "@utilitiesContractInactive": {
+    "description": "Badge shown on past or future contracts in the list"
+  },
+  "utilitiesContractActiveBadgeSemantics": "{provider}, {billingModel}, {cycle}, active",
+  "@utilitiesContractActiveBadgeSemantics": {
+    "description": "Semantic label for the active contract card",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "billingModel": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesContractInactiveBadgeSemantics": "{provider}, {billingModel}, {cycle}, inactive",
+  "@utilitiesContractInactiveBadgeSemantics": {
+    "description": "Semantic label for an inactive contract card",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "billingModel": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesBillingModelPerUnitDesc": "Charge per unit consumed.",
+  "@utilitiesBillingModelPerUnitDesc": {
+    "description": "Description of the per-unit billing model"
+  },
+  "utilitiesBillingModelAllowanceDesc": "Fixed allowance with overage above the included units.",
+  "@utilitiesBillingModelAllowanceDesc": {
+    "description": "Description of the allowance billing model"
+  },
+  "utilitiesBillingModelFlatRateDesc": "Single flat price for the whole period.",
+  "@utilitiesBillingModelFlatRateDesc": {
+    "description": "Description of the flat-rate billing model"
+  },
+  "utilitiesContractBasePriceDesc": "Recurring base price for this contract.",
+  "@utilitiesContractBasePriceDesc": {
+    "description": "Helper text under the base price field"
+  },
+  "utilitiesContractIncludedUnitsDesc": "Units included before overage kicks in.",
+  "@utilitiesContractIncludedUnitsDesc": {
+    "description": "Helper text under the included units field"
+  },
+  "utilitiesContractUnitRateDesc": "Cost per additional unit (above the allowance).",
+  "@utilitiesContractUnitRateDesc": {
+    "description": "Helper text under the unit rate field"
+  },
+  "utilitiesContractStandingChargeDesc": "Recurring fixed fee charged by the provider.",
+  "@utilitiesContractStandingChargeDesc": {
+    "description": "Helper text under the standing charge field"
+  },
+  "utilitiesContractPrepaymentDesc": "Installment amount (Abschlag) paid each cycle.",
+  "@utilitiesContractPrepaymentDesc": {
+    "description": "Helper text under the prepayment field"
+  },
+  "utilitiesContractAllowanceWarnDesc": "Warn when {percent}% of the allowance is used.",
+  "@utilitiesContractAllowanceWarnDesc": {
+    "description": "Helper text under the allowance warning slider",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesContractCurrencyEur": "EUR — Euro",
+  "@utilitiesContractCurrencyEur": {
+    "description": "Currency preset option for Euro"
+  },
+  "utilitiesContractCurrencyUsd": "USD — US Dollar",
+  "@utilitiesContractCurrencyUsd": {
+    "description": "Currency preset option for US Dollar"
+  },
+  "utilitiesContractCurrencyGbp": "GBP — British Pound",
+  "@utilitiesContractCurrencyGbp": {
+    "description": "Currency preset option for British Pound"
+  },
+  "utilitiesContractCurrencyChf": "CHF — Swiss Franc",
+  "@utilitiesContractCurrencyChf": {
+    "description": "Currency preset option for Swiss Franc"
+  },
+  "utilitiesContractCurrencyCustom": "Other — enter a 3-letter code",
+  "@utilitiesContractCurrencyCustom": {
+    "description": "Currency preset option for custom ISO-4217 code"
+  },
+  "utilitiesContractOverageRate": "Overage rate",
+  "@utilitiesContractOverageRate": {
+    "description": "Unit rate label when billing model is allowance"
+  },
+  "utilitiesContractValidUntilInPastError": "Cannot be earlier than valid from",
+  "@utilitiesContractValidUntilInPastError": {
+    "description": "Validation error when validUntil precedes validFrom"
+  },
+  "utilitiesContractValidFromFutureError": "Cannot be in the future",
+  "@utilitiesContractValidFromFutureError": {
+    "description": "Validation error when validFrom is later than today"
   }
 }

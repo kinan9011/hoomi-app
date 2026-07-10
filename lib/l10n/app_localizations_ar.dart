@@ -7444,6 +7444,124 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesStatsPeriod1y => 'سنة';
 
   @override
+  String get utilitiesStatsPeriod1d => 'يوم';
+
+  @override
+  String get utilitiesStatsPeriodYear => 'سنة كاملة';
+
+  @override
+  String get utilitiesStatsPeriodMax => 'الحد الأقصى';
+
+  @override
+  String get utilitiesStatsPeriodCustom => 'مخصص';
+
+  @override
+  String utilitiesStatsGranularityLabel(String value) {
+    return 'الدقة: $value';
+  }
+
+  @override
+  String get utilitiesStatsGranularityDay => 'يوم';
+
+  @override
+  String get utilitiesStatsGranularityWeek => 'أسبوع';
+
+  @override
+  String get utilitiesStatsGranularityMonth => 'شهر';
+
+  @override
+  String get utilitiesStatsGranularityQuarter => 'ربع سنة';
+
+  @override
+  String get utilitiesStatsGranularityYear => 'سنة';
+
+  @override
+  String get utilitiesStatsCustomRangeTitle => 'نطاق تاريخ مخصص';
+
+  @override
+  String get utilitiesStatsCustomFrom => 'من';
+
+  @override
+  String get utilitiesStatsCustomTo => 'إلى';
+
+  @override
+  String get utilitiesStatsCustomApply => 'تطبيق';
+
+  @override
+  String get utilitiesStatsCustomInvalid =>
+      'يجب أن يكون \"من\" قبل \"إلى\" وليس في المستقبل';
+
+  @override
+  String get utilitiesStatsTotalUsage => 'إجمالي الاستهلاك';
+
+  @override
+  String get utilitiesStatsAverageBucket => 'متوسط الحصة';
+
+  @override
+  String get utilitiesStatsPeakUsage => 'ذروة الاستهلاك';
+
+  @override
+  String utilitiesStatsPeakOn(String value, String date) {
+    return 'ذروة: $value في $date';
+  }
+
+  @override
+  String get utilitiesStatsShowCost => 'إظهار التكلفة';
+
+  @override
+  String utilitiesStatsBucketCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حصة',
+      many: '$count حصة',
+      few: '$count حصص',
+      two: 'حِصَتان',
+      one: 'حصة واحدة',
+      zero: 'لا توجد حصص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsDeviceBreakdown => 'تفصيل الأجهزة';
+
+  @override
+  String get utilitiesStatsNoDevices => 'لا يوجد تفصيل للأجهزة';
+
+  @override
+  String get utilitiesStatsComparePrior => 'المقارنة بالفترة السابقة';
+
+  @override
+  String get utilitiesStatsDeltaConsumption => 'الاستهلاك مقارنة بالسابق';
+
+  @override
+  String get utilitiesStatsDeltaCost => 'التكلفة مقارنة بالسابق';
+
+  @override
+  String utilitiesStatsAnomaliesBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شذوذ',
+      many: '$count شذوذاً',
+      few: '$count شذوذات',
+      two: 'شذوذان',
+      one: 'شذوذ واحد',
+      zero: 'لا شذوذ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesStatsPeriodTabsSemantics => 'منتقي الفترة';
+
+  @override
+  String utilitiesStatsPeriodTabSemantics(String label) {
+    return 'فترة $label';
+  }
+
+  @override
   String get utilitiesStatsLoadError => 'تعذّر تحميل الإحصائيات. اسحب للتحديث.';
 
   @override
@@ -7718,4 +7836,101 @@ class AppLocalizationsAr extends AppLocalizations {
   String imageViewerPageLabel(int index, int total) {
     return 'Image $index of $total';
   }
+
+  @override
+  String get utilitiesContractCancel => 'إلغاء';
+
+  @override
+  String get utilitiesContractSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get utilitiesContractNumberTooLong => 'الحد الأقصى 64 حرفاً';
+
+  @override
+  String get utilitiesContractNotesTooLong => 'الحد الأقصى 500 حرف';
+
+  @override
+  String get utilitiesContractActive => 'نشط';
+
+  @override
+  String get utilitiesContractInactive => 'غير نشط';
+
+  @override
+  String utilitiesContractActiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  ) {
+    return '$provider، $billingModel، $cycle، نشط';
+  }
+
+  @override
+  String utilitiesContractInactiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  ) {
+    return '$provider، $billingModel، $cycle، غير نشط';
+  }
+
+  @override
+  String get utilitiesBillingModelPerUnitDesc => 'فوترة لكل وحدة مستهلكة.';
+
+  @override
+  String get utilitiesBillingModelAllowanceDesc =>
+      'بدل ثابت مع رسوم على الزيادة فوق الحد المشمول.';
+
+  @override
+  String get utilitiesBillingModelFlatRateDesc => 'سعر موحّد لكامل الدورة.';
+
+  @override
+  String get utilitiesContractBasePriceDesc =>
+      'السعر الأساسي المتكرر لهذا العقد.';
+
+  @override
+  String get utilitiesContractIncludedUnitsDesc =>
+      'الوحدات المشمولة قبل احتساب الزيادة.';
+
+  @override
+  String get utilitiesContractUnitRateDesc =>
+      'تكلفة كل وحدة إضافية (فوق البدل).';
+
+  @override
+  String get utilitiesContractStandingChargeDesc =>
+      'رسم ثابت متكرر يفرضه المزوّد.';
+
+  @override
+  String get utilitiesContractPrepaymentDesc =>
+      'قيمة القسط (Abschlag) المدفوع في كل دورة.';
+
+  @override
+  String utilitiesContractAllowanceWarnDesc(int percent) {
+    return 'تنبيه عند استخدام $percent% من البدل.';
+  }
+
+  @override
+  String get utilitiesContractCurrencyEur => 'EUR — يورو';
+
+  @override
+  String get utilitiesContractCurrencyUsd => 'USD — دولار أمريكي';
+
+  @override
+  String get utilitiesContractCurrencyGbp => 'GBP — جنيه إسترليني';
+
+  @override
+  String get utilitiesContractCurrencyChf => 'CHF — فرنك سويسري';
+
+  @override
+  String get utilitiesContractCurrencyCustom => 'أخرى — أدخل رمزاً من 3 أحرف';
+
+  @override
+  String get utilitiesContractOverageRate => 'سعر الزيادة';
+
+  @override
+  String get utilitiesContractValidUntilInPastError =>
+      'لا يمكن أن يسبق تاريخ السريان';
+
+  @override
+  String get utilitiesContractValidFromFutureError =>
+      'لا يمكن أن يكون في المستقبل';
 }

@@ -14016,6 +14016,180 @@ abstract class AppLocalizations {
   /// **'1Y'**
   String get utilitiesStatsPeriod1y;
 
+  /// Tab label for 1-day period
+  ///
+  /// In en, this message translates to:
+  /// **'1D'**
+  String get utilitiesStatsPeriod1d;
+
+  /// Tab label for calendar year period
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get utilitiesStatsPeriodYear;
+
+  /// Tab label for maximum available period
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get utilitiesStatsPeriodMax;
+
+  /// Tab label for custom date range
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get utilitiesStatsPeriodCustom;
+
+  /// Label describing the active granularity selection
+  ///
+  /// In en, this message translates to:
+  /// **'Granularity: {value}'**
+  String utilitiesStatsGranularityLabel(String value);
+
+  /// Granularity option for daily buckets
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get utilitiesStatsGranularityDay;
+
+  /// Granularity option for weekly buckets
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get utilitiesStatsGranularityWeek;
+
+  /// Granularity option for monthly buckets
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get utilitiesStatsGranularityMonth;
+
+  /// Granularity option for quarterly buckets
+  ///
+  /// In en, this message translates to:
+  /// **'Quarter'**
+  String get utilitiesStatsGranularityQuarter;
+
+  /// Granularity option for yearly buckets
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get utilitiesStatsGranularityYear;
+
+  /// Title of the custom date range dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Custom date range'**
+  String get utilitiesStatsCustomRangeTitle;
+
+  /// Label for the from-date field in custom range dialog
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get utilitiesStatsCustomFrom;
+
+  /// Label for the to-date field in custom range dialog
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get utilitiesStatsCustomTo;
+
+  /// Apply button label in custom range dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get utilitiesStatsCustomApply;
+
+  /// Validation error for custom range dialog
+  ///
+  /// In en, this message translates to:
+  /// **'From must be before To and not in the future'**
+  String get utilitiesStatsCustomInvalid;
+
+  /// Tile label for total consumption in the selected period
+  ///
+  /// In en, this message translates to:
+  /// **'Total usage'**
+  String get utilitiesStatsTotalUsage;
+
+  /// Tile label for average consumption per bucket
+  ///
+  /// In en, this message translates to:
+  /// **'Average per bucket'**
+  String get utilitiesStatsAverageBucket;
+
+  /// Tile label for peak bucket consumption
+  ///
+  /// In en, this message translates to:
+  /// **'Peak usage'**
+  String get utilitiesStatsPeakUsage;
+
+  /// Semantic label for the peak usage tile including date
+  ///
+  /// In en, this message translates to:
+  /// **'Peak: {value} on {date}'**
+  String utilitiesStatsPeakOn(String value, String date);
+
+  /// Toggle label for the cost overlay on the chart
+  ///
+  /// In en, this message translates to:
+  /// **'Show cost'**
+  String get utilitiesStatsShowCost;
+
+  /// Caption below the chart showing the number of time-series buckets
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No buckets} =1{1 bucket} other{{count} buckets}}'**
+  String utilitiesStatsBucketCount(int count);
+
+  /// Section header for per-device consumption breakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Device breakdown'**
+  String get utilitiesStatsDeviceBreakdown;
+
+  /// Empty state for the device breakdown panel
+  ///
+  /// In en, this message translates to:
+  /// **'No device breakdown available'**
+  String get utilitiesStatsNoDevices;
+
+  /// Toggle label for prior-period comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Compare to prior period'**
+  String get utilitiesStatsComparePrior;
+
+  /// Label for the consumption delta strip in prior-period comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption vs prior'**
+  String get utilitiesStatsDeltaConsumption;
+
+  /// Label for the cost delta strip in prior-period comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Cost vs prior'**
+  String get utilitiesStatsDeltaCost;
+
+  /// Badge text for the anomalies section showing the count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No anomalies} =1{1 anomaly} other{{count} anomalies}}'**
+  String utilitiesStatsAnomaliesBadge(int count);
+
+  /// Semantic label for the period tabs row
+  ///
+  /// In en, this message translates to:
+  /// **'Period selector'**
+  String get utilitiesStatsPeriodTabsSemantics;
+
+  /// Semantic label for an individual period tab
+  ///
+  /// In en, this message translates to:
+  /// **'{label} period'**
+  String utilitiesStatsPeriodTabSemantics(String label);
+
   /// Error state on the stats screen
   ///
   /// In en, this message translates to:
@@ -14489,6 +14663,164 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image {index} of {total}'**
   String imageViewerPageLabel(int index, int total);
+
+  /// Cancel button on the contract form
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get utilitiesContractCancel;
+
+  /// Submitting indicator on the contract form
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get utilitiesContractSaving;
+
+  /// Validation error when contract number exceeds 64 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 64 characters'**
+  String get utilitiesContractNumberTooLong;
+
+  /// Validation error when notes exceed 500 chars
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 500 characters'**
+  String get utilitiesContractNotesTooLong;
+
+  /// Badge shown on the currently-active contract in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get utilitiesContractActive;
+
+  /// Badge shown on past or future contracts in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get utilitiesContractInactive;
+
+  /// Semantic label for the active contract card
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}, {billingModel}, {cycle}, active'**
+  String utilitiesContractActiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  );
+
+  /// Semantic label for an inactive contract card
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}, {billingModel}, {cycle}, inactive'**
+  String utilitiesContractInactiveBadgeSemantics(
+    String provider,
+    String billingModel,
+    String cycle,
+  );
+
+  /// Description of the per-unit billing model
+  ///
+  /// In en, this message translates to:
+  /// **'Charge per unit consumed.'**
+  String get utilitiesBillingModelPerUnitDesc;
+
+  /// Description of the allowance billing model
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed allowance with overage above the included units.'**
+  String get utilitiesBillingModelAllowanceDesc;
+
+  /// Description of the flat-rate billing model
+  ///
+  /// In en, this message translates to:
+  /// **'Single flat price for the whole period.'**
+  String get utilitiesBillingModelFlatRateDesc;
+
+  /// Helper text under the base price field
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring base price for this contract.'**
+  String get utilitiesContractBasePriceDesc;
+
+  /// Helper text under the included units field
+  ///
+  /// In en, this message translates to:
+  /// **'Units included before overage kicks in.'**
+  String get utilitiesContractIncludedUnitsDesc;
+
+  /// Helper text under the unit rate field
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per additional unit (above the allowance).'**
+  String get utilitiesContractUnitRateDesc;
+
+  /// Helper text under the standing charge field
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring fixed fee charged by the provider.'**
+  String get utilitiesContractStandingChargeDesc;
+
+  /// Helper text under the prepayment field
+  ///
+  /// In en, this message translates to:
+  /// **'Installment amount (Abschlag) paid each cycle.'**
+  String get utilitiesContractPrepaymentDesc;
+
+  /// Helper text under the allowance warning slider
+  ///
+  /// In en, this message translates to:
+  /// **'Warn when {percent}% of the allowance is used.'**
+  String utilitiesContractAllowanceWarnDesc(int percent);
+
+  /// Currency preset option for Euro
+  ///
+  /// In en, this message translates to:
+  /// **'EUR — Euro'**
+  String get utilitiesContractCurrencyEur;
+
+  /// Currency preset option for US Dollar
+  ///
+  /// In en, this message translates to:
+  /// **'USD — US Dollar'**
+  String get utilitiesContractCurrencyUsd;
+
+  /// Currency preset option for British Pound
+  ///
+  /// In en, this message translates to:
+  /// **'GBP — British Pound'**
+  String get utilitiesContractCurrencyGbp;
+
+  /// Currency preset option for Swiss Franc
+  ///
+  /// In en, this message translates to:
+  /// **'CHF — Swiss Franc'**
+  String get utilitiesContractCurrencyChf;
+
+  /// Currency preset option for custom ISO-4217 code
+  ///
+  /// In en, this message translates to:
+  /// **'Other — enter a 3-letter code'**
+  String get utilitiesContractCurrencyCustom;
+
+  /// Unit rate label when billing model is allowance
+  ///
+  /// In en, this message translates to:
+  /// **'Overage rate'**
+  String get utilitiesContractOverageRate;
+
+  /// Validation error when validUntil precedes validFrom
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be earlier than valid from'**
+  String get utilitiesContractValidUntilInPastError;
+
+  /// Validation error when validFrom is later than today
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be in the future'**
+  String get utilitiesContractValidFromFutureError;
 }
 
 class _AppLocalizationsDelegate
