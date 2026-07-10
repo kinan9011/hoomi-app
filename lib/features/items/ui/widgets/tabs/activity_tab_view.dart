@@ -59,8 +59,12 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
       );
     }
 
-    // Empty state after successful load with no results.
-    if (state.entries.isEmpty && state.status == ActivityTabStatus.loaded) {
+    // Empty state after successful load with no results — only when no
+    // filter is active. Otherwise keep the chip row visible so the user can
+    // switch back to "All" or another chip when the active filter yields zero.
+    if (state.entries.isEmpty &&
+        state.status == ActivityTabStatus.loaded &&
+        state.selectedFilter == null) {
       return Center(
         child: EmptyStateView(
           icon: Icons.history_outlined,
@@ -78,7 +82,15 @@ class _ActivityTabViewState extends ConsumerState<ActivityTabView>
           onFilterChanged: (filter) => controller.setFilter(filter),
         ),
         Expanded(
-          child: ListView.separated(
+          child: state.entries.isEmpty
+              ? Center(
+                  child: EmptyStateView(
+                    icon: Icons.history_outlined,
+                    title: l10n.activityEmptyTitle,
+                    subtitle: l10n.activityEmptyBody,
+                  ),
+                )
+              : ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: HoomiSpacing.md),
             itemCount: state.entries.length + 1, // +1 for footer slot
             separatorBuilder: (context, _) => const Divider(height: 1),

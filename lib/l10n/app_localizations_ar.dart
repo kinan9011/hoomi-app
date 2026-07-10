@@ -1162,6 +1162,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get itemTagsSection => 'Item Tags';
+
+  @override
   String get itemLocationSection => 'موقع العنصر';
 
   @override
@@ -1363,6 +1366,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemFormDescriptionLabel => 'الوصف';
+
+  @override
+  String get description => 'Description';
 
   @override
   String get itemFormBarcodeLabel => 'الباركود';
@@ -4039,9 +4045,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labelMakerLoadError => 'Could not load label.';
 
   @override
+  String get createdAt => 'Created';
+
+  @override
   String itemCreatedAt(String dateTime) {
     return 'Created $dateTime';
   }
+
+  @override
+  String get updatedAt => 'Updated';
 
   @override
   String itemUpdatedAt(String dateTime) {

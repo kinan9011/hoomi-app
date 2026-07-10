@@ -2228,6 +2228,12 @@ abstract class AppLocalizations {
   /// **'Asset ID: {assetId}'**
   String itemAssetId(String assetId);
 
+  /// No description provided for @itemTagsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Tags'**
+  String get itemTagsSection;
+
   /// No description provided for @itemLocationSection.
   ///
   /// In en, this message translates to:
@@ -2569,6 +2575,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Description'**
   String get itemFormDescriptionLabel;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
 
   /// No description provided for @itemFormBarcodeLabel.
   ///
@@ -7598,11 +7610,23 @@ abstract class AppLocalizations {
   /// **'Could not load label.'**
   String get labelMakerLoadError;
 
+  /// No description provided for @createdAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get createdAt;
+
   /// No description provided for @itemCreatedAt.
   ///
   /// In en, this message translates to:
   /// **'Created {dateTime}'**
   String itemCreatedAt(String dateTime);
+
+  /// No description provided for @updatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get updatedAt;
 
   /// No description provided for @itemUpdatedAt.
   ///

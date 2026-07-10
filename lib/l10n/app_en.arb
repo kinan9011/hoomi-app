@@ -431,6 +431,7 @@
       }
     }
   },
+  "itemTagsSection": "Item Tags",
   "itemLocationSection": "Item Location",
   "itemInformationSection": "Item Information",
   "itemSerialLabel": "Serial: {value}",
@@ -551,6 +552,7 @@
   "itemFormNoTagsSelected": "No tags selected",
   "itemFormConditionLabel": "Condition",
   "itemFormDescriptionLabel": "Description",
+  "description": "Description",
   "itemFormBarcodeLabel": "Barcode",
   "itemFormSerialNumberLabel": "Serial Number",
   "itemFormModelNumberLabel": "Model Number",
@@ -1676,6 +1678,7 @@
   "labelMakerServerPrintError": "Could not send to printer.",
   "labelMakerLoading": "Loading label\u2026",
   "labelMakerLoadError": "Could not load label.",
+  "createdAt": "Created",
   "itemCreatedAt": "Created {dateTime}",
   "@itemCreatedAt": {
     "placeholders": {
@@ -1684,6 +1687,7 @@
       }
     }
   },
+  "updatedAt": "Updated",
   "itemUpdatedAt": "Updated {dateTime}",
   "@itemUpdatedAt": {
     "placeholders": {

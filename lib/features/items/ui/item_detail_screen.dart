@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,6 +28,15 @@ class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.itemId});
 
   final String itemId;
+
+  Future<void> _copyLink(BuildContext context, AppLocalizations l10n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final path = Uri.parse('/items/${itemId}').toString();
+    await Clipboard.setData(ClipboardData(text: path));
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.shareLinkCopied)),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -100,7 +110,7 @@ class ItemDetailScreen extends ConsumerWidget {
                   : null,
               actions: [
                 IconButton(
-                  icon: const Icon(Icons.label_outline),
+                  icon: const Icon(Icons.qr_code),
                   tooltip: l10n.printLabelTooltip,
                   onPressed: () {
                     final useAsset = detail.assetId.isNotEmpty;
@@ -129,6 +139,13 @@ class ItemDetailScreen extends ConsumerWidget {
                               context: context,
                               builder: (_) => DuplicateItemDialog(itemId: itemId),
                             );
+                          }
+                        case 'link':
+                          if (context.mounted) {
+                            _copyLink(context, l10n);
+                          }
+                        case 'showAll':
+                          if (context.mounted) {
                           }
                         case 'subitem':
                           if (context.mounted) {
@@ -192,6 +209,26 @@ class ItemDetailScreen extends ConsumerWidget {
                               const Icon(Icons.edit_outlined, size: 18),
                               const SizedBox(width: 8),
                               Text(l10n.itemEditTooltip),
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'link',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.link, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.copyItemLinkTooltip),
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'showAll',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.expand, size: 18),
+                              const SizedBox(width: 8),
+                              Text(l10n.showAllFieldsTooltip),
                             ],
                           ),
                         ),

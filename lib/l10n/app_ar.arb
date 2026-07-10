@@ -424,6 +424,7 @@
       }
     }
   },
+  "itemTagsSection": "Item Tags",
   "itemLocationSection": "موقع العنصر",
   "itemInformationSection": "معلومات العنصر",
   "itemSerialLabel": "الرقم التسلسلي: {value}",

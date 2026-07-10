@@ -52,6 +52,7 @@ class ItemDetailSections extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final currency = NumberFormat.simpleCurrency(locale: locale);
+    final dateFmt = DateFormat.yMd(locale).add_jm();
 
     // Group non-photo attachments by type — unknown types fall into 'other' (T-12-04-01)
     const attachmentOrder = ['warranty', 'manual', 'receipt', 'other'];
@@ -84,6 +85,23 @@ class ItemDetailSections extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if ((item.description ?? '').isNotEmpty)
+        HoomiCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.description,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Text(
+                item.description!,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        ),
         // ── Location section ───────────────────────────────────────────────
         HoomiCard(
           child: Column(
@@ -98,6 +116,27 @@ class ItemDetailSections extends ConsumerWidget {
                 spacing: HoomiSpacing.xs,
                 runSpacing: HoomiSpacing.xs,
                 children: path
+                    .map((entry) => Chip(label: Text(entry.name)))
+                    .toList(growable: false),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: HoomiSpacing.md),
+
+        HoomiCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.itemTagsSection,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: HoomiSpacing.sm),
+              Wrap(
+                spacing: HoomiSpacing.xs,
+                runSpacing: HoomiSpacing.xs,
+                children: item.tags
                     .map((entry) => Chip(label: Text(entry.name)))
                     .toList(growable: false),
               ),
@@ -160,6 +199,18 @@ class ItemDetailSections extends ConsumerWidget {
                   Icons.star_outline,
                   l10n.itemFormConditionLabel,
                   item.condition!,
+                ),
+              if ((dateFmt.format(item.createdAt) ?? '').isNotEmpty)
+                detailRow(
+                  Icons.star_outline,
+                  l10n.createdAt,
+                  dateFmt.format(item.createdAt.toLocal()),
+                ),
+              if ((dateFmt.format(item.updatedAt) ?? '').isNotEmpty)
+                detailRow(
+                  Icons.star_outline,
+                  l10n.updatedAt,
+                  dateFmt.format(item.updatedAt.toLocal()),
                 ),
               // ── Inline quantity control (ITEM-09) ──────────────────────
               const SizedBox(height: HoomiSpacing.sm),
