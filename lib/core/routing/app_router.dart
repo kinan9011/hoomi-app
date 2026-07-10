@@ -135,7 +135,6 @@ import '../../features/utilities/ui/utilities_meter_form_screen.dart';
 import '../../features/utilities/ui/utilities_meter_detail_screen.dart';
 import '../../features/utilities/ui/utilities_device_list_screen.dart';
 import '../../features/utilities/ui/utilities_reading_history_screen.dart';
-import '../../features/utilities/ui/utilities_cost_engine_screen.dart';
 import '../../features/utilities/ui/utilities_stats_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_list_screen.dart';
 import '../../features/tags/ui/tag_detail_screen.dart';
@@ -686,12 +685,6 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                       GoRoute(
                         path: 'devices',
                         builder: (c, s) => UtilitiesDeviceListScreen(
-                          meterId: s.pathParameters['id']!,
-                        ),
-                      ),
-                      GoRoute(
-                        path: 'cost-engine',
-                        builder: (c, s) => UtilitiesCostEngineScreen(
                           meterId: s.pathParameters['id']!,
                         ),
                       ),

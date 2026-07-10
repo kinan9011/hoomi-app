@@ -6,7 +6,6 @@ import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
-import '../../../core/widgets/hoomi_card.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_meter_form_controller.dart';
@@ -19,12 +18,6 @@ import 'widgets/utilities_meter_card.dart';
 final _meterDetailProvider = FutureProvider.autoDispose
     .family<MeterOut, String>(
       (ref, id) => ref.watch(utilitiesRepositoryProvider).fetchMeter(id),
-    );
-
-final _haIngestionProvider = FutureProvider.autoDispose
-    .family<HaIngestionOut?, String>(
-      (ref, meterId) =>
-          ref.watch(utilitiesRepositoryProvider).fetchHaIngestion(meterId),
     );
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
@@ -238,16 +231,6 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
                 ),
                 onTap: () => context.push(AppRoutes.utilitiesStats(meterId)),
               ),
-              ref.watch(_haIngestionProvider(meterId)).when(
-                    loading: () => const SizedBox.shrink(),
-                    error: (_, _) => const SizedBox.shrink(),
-                    data: (ha) {
-                      if (ha == null || ha.devices.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return _HaIngestionCard(ha: ha);
-                    },
-                  ),
             ],
           ),
         ),
@@ -378,42 +361,6 @@ class _DetailRow extends StatelessWidget {
           ),
           Expanded(flex: 2, child: value),
         ],
-      ),
-    );
-  }
-}
-
-class _HaIngestionCard extends StatelessWidget {
-  const _HaIngestionCard({required this.ha});
-
-  final HaIngestionOut ha;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colors = Theme.of(context).extension<HoomiColors>()!;
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(top: HoomiSpacing.md),
-      child: HoomiCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.utilitiesHaSectionTitle, style: theme.textTheme.titleMedium),
-            const SizedBox(height: HoomiSpacing.sm),
-            ...ha.devices.map(
-              (device) => _DetailRow(
-                label: device.deviceName,
-                value: Text(
-                  '${device.consumptionKwh.toStringAsFixed(2)} kWh '
-                  '(${device.percentageShare.toStringAsFixed(0)}%)',
-                  style: TextStyle(fontSize: 14, color: colors.ink),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
