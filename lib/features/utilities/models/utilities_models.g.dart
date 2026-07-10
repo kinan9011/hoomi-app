@@ -512,6 +512,131 @@ const _$ReadingSourceEnumMap = {
   ReadingSource.import: 'import',
 };
 
+_$MeterReadingUpdateImpl _$$MeterReadingUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$MeterReadingUpdateImpl(
+  value: (json['value'] as num?)?.toDouble(),
+  readingAt: _nullableDateTimeFromJson(json['readingAt']),
+);
+
+Map<String, dynamic> _$$MeterReadingUpdateImplToJson(
+  _$MeterReadingUpdateImpl instance,
+) => <String, dynamic>{
+  'value': instance.value,
+  'readingAt': _nullableDateTimeToJson(instance.readingAt),
+};
+
+_$ImportReadingRowImpl _$$ImportReadingRowImplFromJson(
+  Map<String, dynamic> json,
+) => _$ImportReadingRowImpl(
+  readingAt: _dateTimeFromJson(json['readingAt']),
+  value: (json['value'] as num).toDouble(),
+  readingType: $enumDecode(_$ReadingTypeEnumMap, json['readingType']),
+  source:
+      $enumDecodeNullable(_$ReadingSourceEnumMap, json['source']) ??
+      ReadingSource.manual,
+  deviceId: json['deviceId'] as String?,
+  note: json['note'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$ImportReadingRowImplToJson(
+  _$ImportReadingRowImpl instance,
+) => <String, dynamic>{
+  'readingAt': _dateTimeToJson(instance.readingAt),
+  'value': instance.value,
+  'readingType': _$ReadingTypeEnumMap[instance.readingType]!,
+  'source': _$ReadingSourceEnumMap[instance.source]!,
+  'deviceId': instance.deviceId,
+  'note': instance.note,
+};
+
+_$ImportReadingsResultImpl _$$ImportReadingsResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$ImportReadingsResultImpl(
+  imported: (json['imported'] as num?)?.toInt() ?? 0,
+  failed:
+      (json['failed'] as List<dynamic>?)
+          ?.map((e) => ImportRowError.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$$ImportReadingsResultImplToJson(
+  _$ImportReadingsResultImpl instance,
+) => <String, dynamic>{
+  'imported': instance.imported,
+  'failed': instance.failed,
+};
+
+_$ImportRowErrorImpl _$$ImportRowErrorImplFromJson(Map<String, dynamic> json) =>
+    _$ImportRowErrorImpl(
+      row: (json['row'] as num).toInt(),
+      error: json['error'] as String,
+    );
+
+Map<String, dynamic> _$$ImportRowErrorImplToJson(
+  _$ImportRowErrorImpl instance,
+) => <String, dynamic>{'row': instance.row, 'error': instance.error};
+
+_$IngestReadingItemImpl _$$IngestReadingItemImplFromJson(
+  Map<String, dynamic> json,
+) => _$IngestReadingItemImpl(
+  meterId: json['meter_id'] as String,
+  externalId: json['external_id'] as String?,
+  type: json['type'] as String,
+  value: (json['value'] as num).toDouble(),
+  at: DateTime.parse(json['at'] as String),
+  source: json['source'] as String?,
+);
+
+Map<String, dynamic> _$$IngestReadingItemImplToJson(
+  _$IngestReadingItemImpl instance,
+) => <String, dynamic>{
+  'meter_id': instance.meterId,
+  'external_id': instance.externalId,
+  'type': instance.type,
+  'value': instance.value,
+  'at': instance.at.toIso8601String(),
+  'source': instance.source,
+};
+
+_$IngestItemResultImpl _$$IngestItemResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$IngestItemResultImpl(
+  index: (json['index'] as num).toInt(),
+  status: json['status'] as String,
+  error: json['error'] as String?,
+);
+
+Map<String, dynamic> _$$IngestItemResultImplToJson(
+  _$IngestItemResultImpl instance,
+) => <String, dynamic>{
+  'index': instance.index,
+  'status': instance.status,
+  'error': instance.error,
+};
+
+_$IngestResponseImpl _$$IngestResponseImplFromJson(Map<String, dynamic> json) =>
+    _$IngestResponseImpl(
+      accepted: (json['accepted'] as num?)?.toInt() ?? 0,
+      duplicate: (json['duplicate'] as num?)?.toInt() ?? 0,
+      errors: (json['errors'] as num?)?.toInt() ?? 0,
+      results:
+          (json['results'] as List<dynamic>?)
+              ?.map((e) => IngestItemResult.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$$IngestResponseImplToJson(
+  _$IngestResponseImpl instance,
+) => <String, dynamic>{
+  'accepted': instance.accepted,
+  'duplicate': instance.duplicate,
+  'errors': instance.errors,
+  'results': instance.results,
+};
+
 _$MeterReadingOutImpl _$$MeterReadingOutImplFromJson(
   Map<String, dynamic> json,
 ) => _$MeterReadingOutImpl(

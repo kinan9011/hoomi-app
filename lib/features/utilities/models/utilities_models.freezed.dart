@@ -5746,6 +5746,1568 @@ abstract class _MeterReadingCreate implements MeterReadingCreate {
       throw _privateConstructorUsedError;
 }
 
+MeterReadingUpdate _$MeterReadingUpdateFromJson(Map<String, dynamic> json) {
+  return _MeterReadingUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MeterReadingUpdate {
+  double? get value => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get readingAt => throw _privateConstructorUsedError;
+
+  /// Serializes this MeterReadingUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MeterReadingUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MeterReadingUpdateCopyWith<MeterReadingUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MeterReadingUpdateCopyWith<$Res> {
+  factory $MeterReadingUpdateCopyWith(
+    MeterReadingUpdate value,
+    $Res Function(MeterReadingUpdate) then,
+  ) = _$MeterReadingUpdateCopyWithImpl<$Res, MeterReadingUpdate>;
+  @useResult
+  $Res call({
+    double? value,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? readingAt,
+  });
+}
+
+/// @nodoc
+class _$MeterReadingUpdateCopyWithImpl<$Res, $Val extends MeterReadingUpdate>
+    implements $MeterReadingUpdateCopyWith<$Res> {
+  _$MeterReadingUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MeterReadingUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? value = freezed, Object? readingAt = freezed}) {
+    return _then(
+      _value.copyWith(
+            value: freezed == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            readingAt: freezed == readingAt
+                ? _value.readingAt
+                : readingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MeterReadingUpdateImplCopyWith<$Res>
+    implements $MeterReadingUpdateCopyWith<$Res> {
+  factory _$$MeterReadingUpdateImplCopyWith(
+    _$MeterReadingUpdateImpl value,
+    $Res Function(_$MeterReadingUpdateImpl) then,
+  ) = __$$MeterReadingUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double? value,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? readingAt,
+  });
+}
+
+/// @nodoc
+class __$$MeterReadingUpdateImplCopyWithImpl<$Res>
+    extends _$MeterReadingUpdateCopyWithImpl<$Res, _$MeterReadingUpdateImpl>
+    implements _$$MeterReadingUpdateImplCopyWith<$Res> {
+  __$$MeterReadingUpdateImplCopyWithImpl(
+    _$MeterReadingUpdateImpl _value,
+    $Res Function(_$MeterReadingUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MeterReadingUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? value = freezed, Object? readingAt = freezed}) {
+    return _then(
+      _$MeterReadingUpdateImpl(
+        value: freezed == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        readingAt: freezed == readingAt
+            ? _value.readingAt
+            : readingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MeterReadingUpdateImpl implements _MeterReadingUpdate {
+  const _$MeterReadingUpdateImpl({
+    this.value,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.readingAt,
+  });
+
+  factory _$MeterReadingUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterReadingUpdateImplFromJson(json);
+
+  @override
+  final double? value;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? readingAt;
+
+  @override
+  String toString() {
+    return 'MeterReadingUpdate(value: $value, readingAt: $readingAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeterReadingUpdateImpl &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.readingAt, readingAt) ||
+                other.readingAt == readingAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, value, readingAt);
+
+  /// Create a copy of MeterReadingUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeterReadingUpdateImplCopyWith<_$MeterReadingUpdateImpl> get copyWith =>
+      __$$MeterReadingUpdateImplCopyWithImpl<_$MeterReadingUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MeterReadingUpdateImplToJson(this);
+  }
+}
+
+abstract class _MeterReadingUpdate implements MeterReadingUpdate {
+  const factory _MeterReadingUpdate({
+    final double? value,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? readingAt,
+  }) = _$MeterReadingUpdateImpl;
+
+  factory _MeterReadingUpdate.fromJson(Map<String, dynamic> json) =
+      _$MeterReadingUpdateImpl.fromJson;
+
+  @override
+  double? get value;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get readingAt;
+
+  /// Create a copy of MeterReadingUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MeterReadingUpdateImplCopyWith<_$MeterReadingUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportReadingRow _$ImportReadingRowFromJson(Map<String, dynamic> json) {
+  return _ImportReadingRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportReadingRow {
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt => throw _privateConstructorUsedError;
+  double get value => throw _privateConstructorUsedError;
+  ReadingType get readingType => throw _privateConstructorUsedError;
+  ReadingSource get source => throw _privateConstructorUsedError;
+  String? get deviceId => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportReadingRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportReadingRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportReadingRowCopyWith<ImportReadingRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportReadingRowCopyWith<$Res> {
+  factory $ImportReadingRowCopyWith(
+    ImportReadingRow value,
+    $Res Function(ImportReadingRow) then,
+  ) = _$ImportReadingRowCopyWithImpl<$Res, ImportReadingRow>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    double value,
+    ReadingType readingType,
+    ReadingSource source,
+    String? deviceId,
+    String note,
+  });
+}
+
+/// @nodoc
+class _$ImportReadingRowCopyWithImpl<$Res, $Val extends ImportReadingRow>
+    implements $ImportReadingRowCopyWith<$Res> {
+  _$ImportReadingRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportReadingRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? readingAt = null,
+    Object? value = null,
+    Object? readingType = null,
+    Object? source = null,
+    Object? deviceId = freezed,
+    Object? note = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            readingAt: null == readingAt
+                ? _value.readingAt
+                : readingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as double,
+            readingType: null == readingType
+                ? _value.readingType
+                : readingType // ignore: cast_nullable_to_non_nullable
+                      as ReadingType,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as ReadingSource,
+            deviceId: freezed == deviceId
+                ? _value.deviceId
+                : deviceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportReadingRowImplCopyWith<$Res>
+    implements $ImportReadingRowCopyWith<$Res> {
+  factory _$$ImportReadingRowImplCopyWith(
+    _$ImportReadingRowImpl value,
+    $Res Function(_$ImportReadingRowImpl) then,
+  ) = __$$ImportReadingRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    double value,
+    ReadingType readingType,
+    ReadingSource source,
+    String? deviceId,
+    String note,
+  });
+}
+
+/// @nodoc
+class __$$ImportReadingRowImplCopyWithImpl<$Res>
+    extends _$ImportReadingRowCopyWithImpl<$Res, _$ImportReadingRowImpl>
+    implements _$$ImportReadingRowImplCopyWith<$Res> {
+  __$$ImportReadingRowImplCopyWithImpl(
+    _$ImportReadingRowImpl _value,
+    $Res Function(_$ImportReadingRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportReadingRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? readingAt = null,
+    Object? value = null,
+    Object? readingType = null,
+    Object? source = null,
+    Object? deviceId = freezed,
+    Object? note = null,
+  }) {
+    return _then(
+      _$ImportReadingRowImpl(
+        readingAt: null == readingAt
+            ? _value.readingAt
+            : readingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as double,
+        readingType: null == readingType
+            ? _value.readingType
+            : readingType // ignore: cast_nullable_to_non_nullable
+                  as ReadingType,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as ReadingSource,
+        deviceId: freezed == deviceId
+            ? _value.deviceId
+            : deviceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportReadingRowImpl implements _ImportReadingRow {
+  const _$ImportReadingRowImpl({
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.readingAt,
+    required this.value,
+    required this.readingType,
+    this.source = ReadingSource.manual,
+    this.deviceId,
+    this.note = '',
+  });
+
+  factory _$ImportReadingRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportReadingRowImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime readingAt;
+  @override
+  final double value;
+  @override
+  final ReadingType readingType;
+  @override
+  @JsonKey()
+  final ReadingSource source;
+  @override
+  final String? deviceId;
+  @override
+  @JsonKey()
+  final String note;
+
+  @override
+  String toString() {
+    return 'ImportReadingRow(readingAt: $readingAt, value: $value, readingType: $readingType, source: $source, deviceId: $deviceId, note: $note)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportReadingRowImpl &&
+            (identical(other.readingAt, readingAt) ||
+                other.readingAt == readingAt) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.readingType, readingType) ||
+                other.readingType == readingType) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.deviceId, deviceId) ||
+                other.deviceId == deviceId) &&
+            (identical(other.note, note) || other.note == note));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    readingAt,
+    value,
+    readingType,
+    source,
+    deviceId,
+    note,
+  );
+
+  /// Create a copy of ImportReadingRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportReadingRowImplCopyWith<_$ImportReadingRowImpl> get copyWith =>
+      __$$ImportReadingRowImplCopyWithImpl<_$ImportReadingRowImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportReadingRowImplToJson(this);
+  }
+}
+
+abstract class _ImportReadingRow implements ImportReadingRow {
+  const factory _ImportReadingRow({
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime readingAt,
+    required final double value,
+    required final ReadingType readingType,
+    final ReadingSource source,
+    final String? deviceId,
+    final String note,
+  }) = _$ImportReadingRowImpl;
+
+  factory _ImportReadingRow.fromJson(Map<String, dynamic> json) =
+      _$ImportReadingRowImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt;
+  @override
+  double get value;
+  @override
+  ReadingType get readingType;
+  @override
+  ReadingSource get source;
+  @override
+  String? get deviceId;
+  @override
+  String get note;
+
+  /// Create a copy of ImportReadingRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportReadingRowImplCopyWith<_$ImportReadingRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportReadingsResult _$ImportReadingsResultFromJson(Map<String, dynamic> json) {
+  return _ImportReadingsResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportReadingsResult {
+  int get imported => throw _privateConstructorUsedError;
+  List<ImportRowError> get failed => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportReadingsResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportReadingsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportReadingsResultCopyWith<ImportReadingsResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportReadingsResultCopyWith<$Res> {
+  factory $ImportReadingsResultCopyWith(
+    ImportReadingsResult value,
+    $Res Function(ImportReadingsResult) then,
+  ) = _$ImportReadingsResultCopyWithImpl<$Res, ImportReadingsResult>;
+  @useResult
+  $Res call({int imported, List<ImportRowError> failed});
+}
+
+/// @nodoc
+class _$ImportReadingsResultCopyWithImpl<
+  $Res,
+  $Val extends ImportReadingsResult
+>
+    implements $ImportReadingsResultCopyWith<$Res> {
+  _$ImportReadingsResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportReadingsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? imported = null, Object? failed = null}) {
+    return _then(
+      _value.copyWith(
+            imported: null == imported
+                ? _value.imported
+                : imported // ignore: cast_nullable_to_non_nullable
+                      as int,
+            failed: null == failed
+                ? _value.failed
+                : failed // ignore: cast_nullable_to_non_nullable
+                      as List<ImportRowError>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportReadingsResultImplCopyWith<$Res>
+    implements $ImportReadingsResultCopyWith<$Res> {
+  factory _$$ImportReadingsResultImplCopyWith(
+    _$ImportReadingsResultImpl value,
+    $Res Function(_$ImportReadingsResultImpl) then,
+  ) = __$$ImportReadingsResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int imported, List<ImportRowError> failed});
+}
+
+/// @nodoc
+class __$$ImportReadingsResultImplCopyWithImpl<$Res>
+    extends _$ImportReadingsResultCopyWithImpl<$Res, _$ImportReadingsResultImpl>
+    implements _$$ImportReadingsResultImplCopyWith<$Res> {
+  __$$ImportReadingsResultImplCopyWithImpl(
+    _$ImportReadingsResultImpl _value,
+    $Res Function(_$ImportReadingsResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportReadingsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? imported = null, Object? failed = null}) {
+    return _then(
+      _$ImportReadingsResultImpl(
+        imported: null == imported
+            ? _value.imported
+            : imported // ignore: cast_nullable_to_non_nullable
+                  as int,
+        failed: null == failed
+            ? _value._failed
+            : failed // ignore: cast_nullable_to_non_nullable
+                  as List<ImportRowError>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportReadingsResultImpl implements _ImportReadingsResult {
+  const _$ImportReadingsResultImpl({
+    this.imported = 0,
+    final List<ImportRowError> failed = const [],
+  }) : _failed = failed;
+
+  factory _$ImportReadingsResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportReadingsResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int imported;
+  final List<ImportRowError> _failed;
+  @override
+  @JsonKey()
+  List<ImportRowError> get failed {
+    if (_failed is EqualUnmodifiableListView) return _failed;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_failed);
+  }
+
+  @override
+  String toString() {
+    return 'ImportReadingsResult(imported: $imported, failed: $failed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportReadingsResultImpl &&
+            (identical(other.imported, imported) ||
+                other.imported == imported) &&
+            const DeepCollectionEquality().equals(other._failed, _failed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    imported,
+    const DeepCollectionEquality().hash(_failed),
+  );
+
+  /// Create a copy of ImportReadingsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportReadingsResultImplCopyWith<_$ImportReadingsResultImpl>
+  get copyWith =>
+      __$$ImportReadingsResultImplCopyWithImpl<_$ImportReadingsResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportReadingsResultImplToJson(this);
+  }
+}
+
+abstract class _ImportReadingsResult implements ImportReadingsResult {
+  const factory _ImportReadingsResult({
+    final int imported,
+    final List<ImportRowError> failed,
+  }) = _$ImportReadingsResultImpl;
+
+  factory _ImportReadingsResult.fromJson(Map<String, dynamic> json) =
+      _$ImportReadingsResultImpl.fromJson;
+
+  @override
+  int get imported;
+  @override
+  List<ImportRowError> get failed;
+
+  /// Create a copy of ImportReadingsResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportReadingsResultImplCopyWith<_$ImportReadingsResultImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ImportRowError _$ImportRowErrorFromJson(Map<String, dynamic> json) {
+  return _ImportRowError.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportRowError {
+  int get row => throw _privateConstructorUsedError;
+  String get error => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportRowError to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportRowErrorCopyWith<ImportRowError> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportRowErrorCopyWith<$Res> {
+  factory $ImportRowErrorCopyWith(
+    ImportRowError value,
+    $Res Function(ImportRowError) then,
+  ) = _$ImportRowErrorCopyWithImpl<$Res, ImportRowError>;
+  @useResult
+  $Res call({int row, String error});
+}
+
+/// @nodoc
+class _$ImportRowErrorCopyWithImpl<$Res, $Val extends ImportRowError>
+    implements $ImportRowErrorCopyWith<$Res> {
+  _$ImportRowErrorCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? row = null, Object? error = null}) {
+    return _then(
+      _value.copyWith(
+            row: null == row
+                ? _value.row
+                : row // ignore: cast_nullable_to_non_nullable
+                      as int,
+            error: null == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportRowErrorImplCopyWith<$Res>
+    implements $ImportRowErrorCopyWith<$Res> {
+  factory _$$ImportRowErrorImplCopyWith(
+    _$ImportRowErrorImpl value,
+    $Res Function(_$ImportRowErrorImpl) then,
+  ) = __$$ImportRowErrorImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int row, String error});
+}
+
+/// @nodoc
+class __$$ImportRowErrorImplCopyWithImpl<$Res>
+    extends _$ImportRowErrorCopyWithImpl<$Res, _$ImportRowErrorImpl>
+    implements _$$ImportRowErrorImplCopyWith<$Res> {
+  __$$ImportRowErrorImplCopyWithImpl(
+    _$ImportRowErrorImpl _value,
+    $Res Function(_$ImportRowErrorImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? row = null, Object? error = null}) {
+    return _then(
+      _$ImportRowErrorImpl(
+        row: null == row
+            ? _value.row
+            : row // ignore: cast_nullable_to_non_nullable
+                  as int,
+        error: null == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportRowErrorImpl implements _ImportRowError {
+  const _$ImportRowErrorImpl({required this.row, required this.error});
+
+  factory _$ImportRowErrorImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportRowErrorImplFromJson(json);
+
+  @override
+  final int row;
+  @override
+  final String error;
+
+  @override
+  String toString() {
+    return 'ImportRowError(row: $row, error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportRowErrorImpl &&
+            (identical(other.row, row) || other.row == row) &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, row, error);
+
+  /// Create a copy of ImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportRowErrorImplCopyWith<_$ImportRowErrorImpl> get copyWith =>
+      __$$ImportRowErrorImplCopyWithImpl<_$ImportRowErrorImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportRowErrorImplToJson(this);
+  }
+}
+
+abstract class _ImportRowError implements ImportRowError {
+  const factory _ImportRowError({
+    required final int row,
+    required final String error,
+  }) = _$ImportRowErrorImpl;
+
+  factory _ImportRowError.fromJson(Map<String, dynamic> json) =
+      _$ImportRowErrorImpl.fromJson;
+
+  @override
+  int get row;
+  @override
+  String get error;
+
+  /// Create a copy of ImportRowError
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportRowErrorImplCopyWith<_$ImportRowErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+IngestReadingItem _$IngestReadingItemFromJson(Map<String, dynamic> json) {
+  return _IngestReadingItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$IngestReadingItem {
+  @JsonKey(name: 'meter_id')
+  String get meterId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'external_id')
+  String? get externalId => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  double get value => throw _privateConstructorUsedError;
+  DateTime get at => throw _privateConstructorUsedError;
+  String? get source => throw _privateConstructorUsedError;
+
+  /// Serializes this IngestReadingItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of IngestReadingItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $IngestReadingItemCopyWith<IngestReadingItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $IngestReadingItemCopyWith<$Res> {
+  factory $IngestReadingItemCopyWith(
+    IngestReadingItem value,
+    $Res Function(IngestReadingItem) then,
+  ) = _$IngestReadingItemCopyWithImpl<$Res, IngestReadingItem>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'meter_id') String meterId,
+    @JsonKey(name: 'external_id') String? externalId,
+    String type,
+    double value,
+    DateTime at,
+    String? source,
+  });
+}
+
+/// @nodoc
+class _$IngestReadingItemCopyWithImpl<$Res, $Val extends IngestReadingItem>
+    implements $IngestReadingItemCopyWith<$Res> {
+  _$IngestReadingItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of IngestReadingItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? externalId = freezed,
+    Object? type = null,
+    Object? value = null,
+    Object? at = null,
+    Object? source = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as double,
+            at: null == at
+                ? _value.at
+                : at // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            source: freezed == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$IngestReadingItemImplCopyWith<$Res>
+    implements $IngestReadingItemCopyWith<$Res> {
+  factory _$$IngestReadingItemImplCopyWith(
+    _$IngestReadingItemImpl value,
+    $Res Function(_$IngestReadingItemImpl) then,
+  ) = __$$IngestReadingItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'meter_id') String meterId,
+    @JsonKey(name: 'external_id') String? externalId,
+    String type,
+    double value,
+    DateTime at,
+    String? source,
+  });
+}
+
+/// @nodoc
+class __$$IngestReadingItemImplCopyWithImpl<$Res>
+    extends _$IngestReadingItemCopyWithImpl<$Res, _$IngestReadingItemImpl>
+    implements _$$IngestReadingItemImplCopyWith<$Res> {
+  __$$IngestReadingItemImplCopyWithImpl(
+    _$IngestReadingItemImpl _value,
+    $Res Function(_$IngestReadingItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of IngestReadingItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? meterId = null,
+    Object? externalId = freezed,
+    Object? type = null,
+    Object? value = null,
+    Object? at = null,
+    Object? source = freezed,
+  }) {
+    return _then(
+      _$IngestReadingItemImpl(
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as double,
+        at: null == at
+            ? _value.at
+            : at // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        source: freezed == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$IngestReadingItemImpl implements _IngestReadingItem {
+  const _$IngestReadingItemImpl({
+    @JsonKey(name: 'meter_id') required this.meterId,
+    @JsonKey(name: 'external_id') this.externalId,
+    required this.type,
+    required this.value,
+    required this.at,
+    this.source,
+  });
+
+  factory _$IngestReadingItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$IngestReadingItemImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'meter_id')
+  final String meterId;
+  @override
+  @JsonKey(name: 'external_id')
+  final String? externalId;
+  @override
+  final String type;
+  @override
+  final double value;
+  @override
+  final DateTime at;
+  @override
+  final String? source;
+
+  @override
+  String toString() {
+    return 'IngestReadingItem(meterId: $meterId, externalId: $externalId, type: $type, value: $value, at: $at, source: $source)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$IngestReadingItemImpl &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.at, at) || other.at == at) &&
+            (identical(other.source, source) || other.source == source));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, meterId, externalId, type, value, at, source);
+
+  /// Create a copy of IngestReadingItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$IngestReadingItemImplCopyWith<_$IngestReadingItemImpl> get copyWith =>
+      __$$IngestReadingItemImplCopyWithImpl<_$IngestReadingItemImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$IngestReadingItemImplToJson(this);
+  }
+}
+
+abstract class _IngestReadingItem implements IngestReadingItem {
+  const factory _IngestReadingItem({
+    @JsonKey(name: 'meter_id') required final String meterId,
+    @JsonKey(name: 'external_id') final String? externalId,
+    required final String type,
+    required final double value,
+    required final DateTime at,
+    final String? source,
+  }) = _$IngestReadingItemImpl;
+
+  factory _IngestReadingItem.fromJson(Map<String, dynamic> json) =
+      _$IngestReadingItemImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'meter_id')
+  String get meterId;
+  @override
+  @JsonKey(name: 'external_id')
+  String? get externalId;
+  @override
+  String get type;
+  @override
+  double get value;
+  @override
+  DateTime get at;
+  @override
+  String? get source;
+
+  /// Create a copy of IngestReadingItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$IngestReadingItemImplCopyWith<_$IngestReadingItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+IngestItemResult _$IngestItemResultFromJson(Map<String, dynamic> json) {
+  return _IngestItemResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$IngestItemResult {
+  int get index => throw _privateConstructorUsedError;
+  String get status => throw _privateConstructorUsedError;
+  String? get error => throw _privateConstructorUsedError;
+
+  /// Serializes this IngestItemResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of IngestItemResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $IngestItemResultCopyWith<IngestItemResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $IngestItemResultCopyWith<$Res> {
+  factory $IngestItemResultCopyWith(
+    IngestItemResult value,
+    $Res Function(IngestItemResult) then,
+  ) = _$IngestItemResultCopyWithImpl<$Res, IngestItemResult>;
+  @useResult
+  $Res call({int index, String status, String? error});
+}
+
+/// @nodoc
+class _$IngestItemResultCopyWithImpl<$Res, $Val extends IngestItemResult>
+    implements $IngestItemResultCopyWith<$Res> {
+  _$IngestItemResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of IngestItemResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? index = null,
+    Object? status = null,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            index: null == index
+                ? _value.index
+                : index // ignore: cast_nullable_to_non_nullable
+                      as int,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$IngestItemResultImplCopyWith<$Res>
+    implements $IngestItemResultCopyWith<$Res> {
+  factory _$$IngestItemResultImplCopyWith(
+    _$IngestItemResultImpl value,
+    $Res Function(_$IngestItemResultImpl) then,
+  ) = __$$IngestItemResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int index, String status, String? error});
+}
+
+/// @nodoc
+class __$$IngestItemResultImplCopyWithImpl<$Res>
+    extends _$IngestItemResultCopyWithImpl<$Res, _$IngestItemResultImpl>
+    implements _$$IngestItemResultImplCopyWith<$Res> {
+  __$$IngestItemResultImplCopyWithImpl(
+    _$IngestItemResultImpl _value,
+    $Res Function(_$IngestItemResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of IngestItemResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? index = null,
+    Object? status = null,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _$IngestItemResultImpl(
+        index: null == index
+            ? _value.index
+            : index // ignore: cast_nullable_to_non_nullable
+                  as int,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$IngestItemResultImpl implements _IngestItemResult {
+  const _$IngestItemResultImpl({
+    required this.index,
+    required this.status,
+    this.error,
+  });
+
+  factory _$IngestItemResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$IngestItemResultImplFromJson(json);
+
+  @override
+  final int index;
+  @override
+  final String status;
+  @override
+  final String? error;
+
+  @override
+  String toString() {
+    return 'IngestItemResult(index: $index, status: $status, error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$IngestItemResultImpl &&
+            (identical(other.index, index) || other.index == index) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, index, status, error);
+
+  /// Create a copy of IngestItemResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$IngestItemResultImplCopyWith<_$IngestItemResultImpl> get copyWith =>
+      __$$IngestItemResultImplCopyWithImpl<_$IngestItemResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$IngestItemResultImplToJson(this);
+  }
+}
+
+abstract class _IngestItemResult implements IngestItemResult {
+  const factory _IngestItemResult({
+    required final int index,
+    required final String status,
+    final String? error,
+  }) = _$IngestItemResultImpl;
+
+  factory _IngestItemResult.fromJson(Map<String, dynamic> json) =
+      _$IngestItemResultImpl.fromJson;
+
+  @override
+  int get index;
+  @override
+  String get status;
+  @override
+  String? get error;
+
+  /// Create a copy of IngestItemResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$IngestItemResultImplCopyWith<_$IngestItemResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+IngestResponse _$IngestResponseFromJson(Map<String, dynamic> json) {
+  return _IngestResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$IngestResponse {
+  int get accepted => throw _privateConstructorUsedError;
+  int get duplicate => throw _privateConstructorUsedError;
+  int get errors => throw _privateConstructorUsedError;
+  List<IngestItemResult> get results => throw _privateConstructorUsedError;
+
+  /// Serializes this IngestResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of IngestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $IngestResponseCopyWith<IngestResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $IngestResponseCopyWith<$Res> {
+  factory $IngestResponseCopyWith(
+    IngestResponse value,
+    $Res Function(IngestResponse) then,
+  ) = _$IngestResponseCopyWithImpl<$Res, IngestResponse>;
+  @useResult
+  $Res call({
+    int accepted,
+    int duplicate,
+    int errors,
+    List<IngestItemResult> results,
+  });
+}
+
+/// @nodoc
+class _$IngestResponseCopyWithImpl<$Res, $Val extends IngestResponse>
+    implements $IngestResponseCopyWith<$Res> {
+  _$IngestResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of IngestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? accepted = null,
+    Object? duplicate = null,
+    Object? errors = null,
+    Object? results = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            accepted: null == accepted
+                ? _value.accepted
+                : accepted // ignore: cast_nullable_to_non_nullable
+                      as int,
+            duplicate: null == duplicate
+                ? _value.duplicate
+                : duplicate // ignore: cast_nullable_to_non_nullable
+                      as int,
+            errors: null == errors
+                ? _value.errors
+                : errors // ignore: cast_nullable_to_non_nullable
+                      as int,
+            results: null == results
+                ? _value.results
+                : results // ignore: cast_nullable_to_non_nullable
+                      as List<IngestItemResult>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$IngestResponseImplCopyWith<$Res>
+    implements $IngestResponseCopyWith<$Res> {
+  factory _$$IngestResponseImplCopyWith(
+    _$IngestResponseImpl value,
+    $Res Function(_$IngestResponseImpl) then,
+  ) = __$$IngestResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int accepted,
+    int duplicate,
+    int errors,
+    List<IngestItemResult> results,
+  });
+}
+
+/// @nodoc
+class __$$IngestResponseImplCopyWithImpl<$Res>
+    extends _$IngestResponseCopyWithImpl<$Res, _$IngestResponseImpl>
+    implements _$$IngestResponseImplCopyWith<$Res> {
+  __$$IngestResponseImplCopyWithImpl(
+    _$IngestResponseImpl _value,
+    $Res Function(_$IngestResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of IngestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? accepted = null,
+    Object? duplicate = null,
+    Object? errors = null,
+    Object? results = null,
+  }) {
+    return _then(
+      _$IngestResponseImpl(
+        accepted: null == accepted
+            ? _value.accepted
+            : accepted // ignore: cast_nullable_to_non_nullable
+                  as int,
+        duplicate: null == duplicate
+            ? _value.duplicate
+            : duplicate // ignore: cast_nullable_to_non_nullable
+                  as int,
+        errors: null == errors
+            ? _value.errors
+            : errors // ignore: cast_nullable_to_non_nullable
+                  as int,
+        results: null == results
+            ? _value._results
+            : results // ignore: cast_nullable_to_non_nullable
+                  as List<IngestItemResult>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$IngestResponseImpl implements _IngestResponse {
+  const _$IngestResponseImpl({
+    this.accepted = 0,
+    this.duplicate = 0,
+    this.errors = 0,
+    final List<IngestItemResult> results = const [],
+  }) : _results = results;
+
+  factory _$IngestResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$IngestResponseImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int accepted;
+  @override
+  @JsonKey()
+  final int duplicate;
+  @override
+  @JsonKey()
+  final int errors;
+  final List<IngestItemResult> _results;
+  @override
+  @JsonKey()
+  List<IngestItemResult> get results {
+    if (_results is EqualUnmodifiableListView) return _results;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_results);
+  }
+
+  @override
+  String toString() {
+    return 'IngestResponse(accepted: $accepted, duplicate: $duplicate, errors: $errors, results: $results)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$IngestResponseImpl &&
+            (identical(other.accepted, accepted) ||
+                other.accepted == accepted) &&
+            (identical(other.duplicate, duplicate) ||
+                other.duplicate == duplicate) &&
+            (identical(other.errors, errors) || other.errors == errors) &&
+            const DeepCollectionEquality().equals(other._results, _results));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    accepted,
+    duplicate,
+    errors,
+    const DeepCollectionEquality().hash(_results),
+  );
+
+  /// Create a copy of IngestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$IngestResponseImplCopyWith<_$IngestResponseImpl> get copyWith =>
+      __$$IngestResponseImplCopyWithImpl<_$IngestResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$IngestResponseImplToJson(this);
+  }
+}
+
+abstract class _IngestResponse implements IngestResponse {
+  const factory _IngestResponse({
+    final int accepted,
+    final int duplicate,
+    final int errors,
+    final List<IngestItemResult> results,
+  }) = _$IngestResponseImpl;
+
+  factory _IngestResponse.fromJson(Map<String, dynamic> json) =
+      _$IngestResponseImpl.fromJson;
+
+  @override
+  int get accepted;
+  @override
+  int get duplicate;
+  @override
+  int get errors;
+  @override
+  List<IngestItemResult> get results;
+
+  /// Create a copy of IngestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$IngestResponseImplCopyWith<_$IngestResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 MeterReadingOut _$MeterReadingOutFromJson(Map<String, dynamic> json) {
   return _MeterReadingOut.fromJson(json);
 }

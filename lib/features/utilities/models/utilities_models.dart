@@ -460,6 +460,99 @@ class MeterReadingCreate with _$MeterReadingCreate {
 }
 
 @freezed
+class MeterReadingUpdate with _$MeterReadingUpdate {
+  const factory MeterReadingUpdate({
+    double? value,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? readingAt,
+  }) = _MeterReadingUpdate;
+
+  factory MeterReadingUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MeterReadingUpdateFromJson(json);
+}
+
+@freezed
+class ImportReadingRow with _$ImportReadingRow {
+  const factory ImportReadingRow({
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime readingAt,
+    required double value,
+    required ReadingType readingType,
+    @Default(ReadingSource.manual) ReadingSource source,
+    String? deviceId,
+    @Default('') String note,
+  }) = _ImportReadingRow;
+
+  factory ImportReadingRow.fromJson(Map<String, dynamic> json) =>
+      _$ImportReadingRowFromJson(json);
+}
+
+@freezed
+class ImportReadingsResult with _$ImportReadingsResult {
+  const factory ImportReadingsResult({
+    @Default(0) int imported,
+    @Default([]) List<ImportRowError> failed,
+  }) = _ImportReadingsResult;
+
+  factory ImportReadingsResult.fromJson(Map<String, dynamic> json) =>
+      _$ImportReadingsResultFromJson(json);
+}
+
+@freezed
+class ImportRowError with _$ImportRowError {
+  const factory ImportRowError({
+    required int row,
+    required String error,
+  }) = _ImportRowError;
+
+  factory ImportRowError.fromJson(Map<String, dynamic> json) =>
+      _$ImportRowErrorFromJson(json);
+}
+
+@freezed
+class IngestReadingItem with _$IngestReadingItem {
+  const factory IngestReadingItem({
+    @JsonKey(name: 'meter_id') required String meterId,
+    @JsonKey(name: 'external_id') String? externalId,
+    required String type,
+    required double value,
+    required DateTime at,
+    String? source,
+  }) = _IngestReadingItem;
+
+  factory IngestReadingItem.fromJson(Map<String, dynamic> json) =>
+      _$IngestReadingItemFromJson(json);
+}
+
+@freezed
+class IngestItemResult with _$IngestItemResult {
+  const factory IngestItemResult({
+    required int index,
+    required String status,
+    String? error,
+  }) = _IngestItemResult;
+
+  factory IngestItemResult.fromJson(Map<String, dynamic> json) =>
+      _$IngestItemResultFromJson(json);
+}
+
+@freezed
+class IngestResponse with _$IngestResponse {
+  const factory IngestResponse({
+    @Default(0) int accepted,
+    @Default(0) int duplicate,
+    @Default(0) int errors,
+    @Default([]) List<IngestItemResult> results,
+  }) = _IngestResponse;
+
+  factory IngestResponse.fromJson(Map<String, dynamic> json) =>
+      _$IngestResponseFromJson(json);
+}
+
+@freezed
 class MeterReadingOut with _$MeterReadingOut {
   const factory MeterReadingOut({
     required String id,
