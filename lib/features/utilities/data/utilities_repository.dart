@@ -167,8 +167,8 @@ class UtilitiesRepository {
         UtilitiesApiPaths.readings(meterId),
         queryParameters: {
           'page': page,
-          'limit': limit,
-          'orderBy': 'recordedAt',
+          'pageSize': limit,
+          'orderBy': 'readingAt',
           'order': 'desc',
         },
         cancelToken: cancelToken,
@@ -180,7 +180,14 @@ class UtilitiesRepository {
         .map(MeterReadingOut.fromJson)
         .toList(growable: false);
     final total = (data['total'] as int?) ?? 0;
-    return ReadingsPage(readings: items, total: total);
+    final respPage = (data['page'] as int?) ?? page;
+    final respSize = (data['pageSize'] as int?) ?? limit;
+    return ReadingsPage(
+      page: respPage,
+      pageSize: respSize,
+      total: total,
+      items: items,
+    );
   }
 
   Future<MeterReadingOut> createReading(
@@ -276,20 +283,26 @@ class UtilitiesRepository {
 
   Future<MeterStatsOut> fetchMeterStats(
     String meterId,
-    MeterStatsPeriod period, {
+    StatsQuery query, {
     CancelToken? cancelToken,
   }) async {
+    final params = <String, dynamic>{};
+    if (query.granularity != null) {
+      params['granularity'] = switch (query.granularity!) {
+        StatsGranularity.day => 'day',
+        StatsGranularity.week => 'week',
+        StatsGranularity.month => 'month',
+        StatsGranularity.quarter => 'quarter',
+        StatsGranularity.year => 'year',
+      };
+    }
+    if (query.from != null) params['from'] = query.from!.toIso8601String();
+    if (query.to != null) params['to'] = query.to!.toIso8601String();
+    if (query.compare != null) params['compare'] = query.compare;
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         UtilitiesApiPaths.meterStats(meterId),
-        queryParameters: {
-          'period': switch (period) {
-            MeterStatsPeriod.d7 => '7d',
-            MeterStatsPeriod.m1 => '1m',
-            MeterStatsPeriod.m3 => '3m',
-            MeterStatsPeriod.y1 => '1y',
-          },
-        },
+        queryParameters: params,
         cancelToken: cancelToken,
       ),
     );

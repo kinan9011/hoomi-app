@@ -118,10 +118,10 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
         cancelToken: _cancelToken,
       );
       state = state.copyWith(
-        status: page.readings.isEmpty
+        status: page.items.isEmpty
             ? ReadingHistoryStatus.empty
             : ReadingHistoryStatus.loaded,
-        readings: page.readings,
+        readings: page.items,
         currentPage: 1,
         totalCount: page.total,
       );
@@ -152,7 +152,7 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
         cancelToken: _cancelToken,
       );
       state = state.copyWith(
-        readings: [...state.readings, ...page.readings],
+        readings: [...state.readings, ...page.items],
         currentPage: nextPage,
         totalCount: page.total,
         isLoadingMore: false,

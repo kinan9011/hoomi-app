@@ -20,7 +20,7 @@ final utilitiesPrimaryMeterProvider =
       );
       final meterStats = await repo.fetchMeterStats(
         primary.id,
-        MeterStatsPeriod.m1,
+        const StatsQuery(granularity: StatsGranularity.month),
       );
       return PrimaryMeterData(meter: primary, meterStats: meterStats);
     });
