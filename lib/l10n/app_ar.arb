@@ -2652,5 +2652,13 @@
   "locationBulkDuplicateApply": "تكرار {count} عناصر",
   "tagsNewTag": "علامة جديدة",
   "tagsMenuEdit": "تعديل العلامة",
-  "tagsMenuDelete": "حذف العلامة"
+  "tagsMenuDelete": "حذف العلامة",
+  "addItemPhotoTooltip": "إضافة صورة",
+  "@addItemPhotoTooltip": {
+    "description": "Tooltip for the add-photo button on the item detail view."
+  },
+  "addItemAttachmentTooltip": "إضافة مرفق",
+  "@addItemAttachmentTooltip": {
+    "description": "Tooltip for the add-attachment button on non-photo category sections of the item detail view."
+  }
 }

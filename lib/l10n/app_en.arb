@@ -4415,5 +4415,13 @@
   "tagsMenuDelete": "Delete tag",
   "@tagsMenuDelete": {
     "description": "Tooltip / menu label to delete a tag from the tags list"
+  },
+  "addItemPhotoTooltip": "Add photo",
+  "@addItemPhotoTooltip": {
+    "description": "Tooltip for the add-photo button on the item detail view."
+  },
+  "addItemAttachmentTooltip": "Add attachment",
+  "@addItemAttachmentTooltip": {
+    "description": "Tooltip for the add-attachment button on non-photo category sections of the item detail view."
   }
 }

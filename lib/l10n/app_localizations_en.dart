@@ -7565,4 +7565,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tagsMenuDelete => 'Delete tag';
+
+  @override
+  String get addItemPhotoTooltip => 'Add photo';
+
+  @override
+  String get addItemAttachmentTooltip => 'Add attachment';
 }

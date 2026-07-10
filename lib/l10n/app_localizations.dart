@@ -14141,6 +14141,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete tag'**
   String get tagsMenuDelete;
+
+  /// Tooltip for the add-photo button on the item detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addItemPhotoTooltip;
+
+  /// Tooltip for the add-attachment button on non-photo category sections of the item detail view.
+  ///
+  /// In en, this message translates to:
+  /// **'Add attachment'**
+  String get addItemAttachmentTooltip;
 }
 
 class _AppLocalizationsDelegate

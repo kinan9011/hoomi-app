@@ -7529,4 +7529,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tagsMenuDelete => 'حذف العلامة';
+
+  @override
+  String get addItemPhotoTooltip => 'إضافة صورة';
+
+  @override
+  String get addItemAttachmentTooltip => 'إضافة مرفق';
 }
