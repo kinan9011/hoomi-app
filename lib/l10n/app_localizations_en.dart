@@ -7591,6 +7591,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageViewerEditFailed => 'Couldn’t open editor';
 
   @override
+  String get imageViewerEditConfirm => 'Done';
+
+  @override
   String imageViewerPageLabel(int index, int total) {
     return 'Image $index of $total';
   }

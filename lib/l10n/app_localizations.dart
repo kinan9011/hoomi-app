@@ -14190,6 +14190,12 @@ abstract class AppLocalizations {
   /// **'Couldn’t open editor'**
   String get imageViewerEditFailed;
 
+  /// Confirm button on the in-app cropper screen
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get imageViewerEditConfirm;
+
   /// Semantic label describing the current image in the viewer
   ///
   /// In en, this message translates to:

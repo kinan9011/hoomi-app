@@ -4482,6 +4482,10 @@
   "@imageViewerEditFailed": {
     "description": "Snackbar text when the cropper fails to open or returns an error"
   },
+  "imageViewerEditConfirm": "Done",
+  "@imageViewerEditConfirm": {
+    "description": "Confirm button on the in-app cropper screen"
+  },
   "imageViewerPageLabel": "Image {index} of {total}",
   "@imageViewerPageLabel": {
     "description": "Semantic label describing the current image in the viewer",

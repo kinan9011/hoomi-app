@@ -167,15 +167,10 @@ class _ViewerImageView extends StatelessWidget {
       return Image.file(File(image.filePath!), fit: BoxFit.contain);
     }
     // Network: hand PhotoView the resolved network URL with the access_token
-    // query string so the backend lets the request through.
-    final uri = Uri.parse(image.url!);
-    final query = <String, String>{
-      ...uri.queryParameters,
-      if (image.accessToken != null && image.accessToken!.isNotEmpty)
-        'access_token': image.accessToken!,
-    };
+    // query string so the backend lets the request through. Same URL builder
+    // that `resolveLocalFile` uses — keep them in sync via `resolveNetworkUrl`.
     return Image.network(
-      uri.replace(queryParameters: query).toString(),
+      resolveNetworkUrl(image),
       fit: BoxFit.contain,
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;

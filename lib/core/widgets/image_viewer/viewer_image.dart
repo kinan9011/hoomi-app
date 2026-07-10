@@ -48,8 +48,24 @@ Future<File> resolveLocalFile(ViewerImage image) async {
     return File(image.filePath!);
   }
   // Network → reuse cached_network_image's default manager so we don't
-  // re-download if the thumbnail already populated the cache.
+  // re-download if the thumbnail already populated the cache. The URL must
+  // include access_token — without it the backend's attachment endpoint
+  // returns 401 (same trick HoomiNetworkImage uses when displaying).
   final cache = DefaultCacheManager();
-  final file = await cache.getSingleFile(image.url!);
+  final file = await cache.getSingleFile(resolveNetworkUrl(image));
   return file;
+}
+
+/// Builds the network URL for [image] with `access_token` appended when the
+/// image carries one. Kept as a top-level helper so the display path
+/// (`_ViewerImageView`) and the cache path (`resolveLocalFile`) cannot drift.
+String resolveNetworkUrl(ViewerImage image) {
+  assert(image.isNetwork, 'resolveNetworkUrl called on a local ViewerImage');
+  final uri = Uri.parse(image.url!);
+  final query = <String, String>{
+    ...uri.queryParameters,
+    if (image.accessToken != null && image.accessToken!.isNotEmpty)
+      'access_token': image.accessToken!,
+  };
+  return uri.replace(queryParameters: query).toString();
 }
