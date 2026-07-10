@@ -11,8 +11,8 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/utilities_contract_list_controller.dart';
 import '../models/utilities_models.dart';
+import 'utilities_contract_form_screen.dart';
 
-/// Lists all contracts for a meter with FAB to add and swipe-to-delete.
 class UtilitiesContractListScreen extends ConsumerWidget {
   const UtilitiesContractListScreen({super.key, required this.meterId});
 
@@ -24,7 +24,6 @@ class UtilitiesContractListScreen extends ConsumerWidget {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final state = ref.watch(contractListControllerProvider(meterId));
 
-    // Background error SnackBar
     if (state.backgroundError) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
@@ -115,7 +114,20 @@ class UtilitiesContractListScreen extends ConsumerWidget {
   }
 }
 
-// ─── Contract Card ────────────────────────────────────────────────────────────
+bool _isContractActive(MeterContractOut c, DateTime now) {
+  if (c.validFrom.isAfter(now)) return false;
+  if (c.validUntil != null && c.validUntil!.isBefore(now)) return false;
+  return true;
+}
+
+String _formatCurrency(double amount, String currencyCode) {
+  try {
+    final fmt = NumberFormat.simpleCurrency(name: currencyCode);
+    return fmt.format(amount);
+  } catch (_) {
+    return '$amount $currencyCode';
+  }
+}
 
 class _ContractCard extends StatelessWidget {
   const _ContractCard({
@@ -132,29 +144,67 @@ class _ContractCard extends StatelessWidget {
   final HoomiColors colors;
   final VoidCallback onDelete;
 
-  String _periodLabel() {
-    switch (contract.periodKind) {
-      case PeriodKind.monthly:
-        return l10n.utilitiesContractBillingMonthly;
-      case PeriodKind.quarterly:
-        return l10n.utilitiesContractBillingQuarterly;
-      case PeriodKind.yearly:
-        return l10n.utilitiesContractBillingAnnual;
-    }
-  }
+  String _billingLabel() => billingModelLabel(l10n, contract.billingModel);
+
+  String _cycleLabel() => periodKindLabel(l10n, contract.periodKind);
 
   String _dateRange() {
     final fmt = DateFormat('d MMM yyyy');
     if (contract.validUntil == null) {
-      return 'From ${fmt.format(contract.validFrom)}';
+      return '${fmt.format(contract.validFrom)} →';
     }
     return '${fmt.format(contract.validFrom)} – ${fmt.format(contract.validUntil!)}';
   }
 
+  List<_ContractSummaryRow> _summaryRows() {
+    final rows = <_ContractSummaryRow>[];
+    if (contract.basePrice > 0) {
+      rows.add(
+        _ContractSummaryRow(
+          label: l10n.utilitiesContractBasePrice,
+          value: _formatCurrency(contract.basePrice, contract.currency),
+        ),
+      );
+    }
+    if (contract.unitRate > 0) {
+      final label = contract.billingModel == BillingModel.allowance
+          ? l10n.utilitiesContractOverageRate
+          : l10n.utilitiesContractUnitRate;
+      rows.add(
+        _ContractSummaryRow(
+          label: label,
+          value: _formatCurrency(contract.unitRate, contract.currency),
+        ),
+      );
+    }
+    if (contract.standingCharge > 0) {
+      rows.add(
+        _ContractSummaryRow(
+          label: l10n.utilitiesContractStandingCharge,
+          value: _formatCurrency(contract.standingCharge, contract.currency),
+        ),
+      );
+    }
+    return rows;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final periodLabel = _periodLabel();
-    final dateRange = _dateRange();
+    final active = _isContractActive(contract, DateTime.now());
+    final billingLabel = _billingLabel();
+    final cycleLabel = _cycleLabel();
+    final summary = _summaryRows();
+    final semanticsLabel = active
+        ? l10n.utilitiesContractActiveBadgeSemantics(
+            contract.provider,
+            billingLabel,
+            cycleLabel,
+          )
+        : l10n.utilitiesContractInactiveBadgeSemantics(
+            contract.provider,
+            billingLabel,
+            cycleLabel,
+          );
 
     return Dismissible(
       key: ValueKey(contract.id),
@@ -168,47 +218,91 @@ class _ContractCard extends StatelessWidget {
       confirmDismiss: (_) async => _showDeleteSheet(context),
       onDismissed: (_) => onDelete(),
       child: Semantics(
-        label: '$periodLabel, ${contract.provider}',
+        label: semanticsLabel,
         button: true,
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: HoomiSpacing.md,
-            vertical: HoomiSpacing.sm,
-          ),
-          title: Text(
-            periodLabel,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: colors.ink,
-            ),
-          ),
-          subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                contract.provider,
-                style: TextStyle(fontSize: 13, color: colors.inkSoft),
-              ),
-              if (dateRange.isNotEmpty)
-                Text(
-                  dateRange,
-                  style: TextStyle(fontSize: 13, color: colors.inkMuted),
-                ),
-              Text(
-                '${contract.unitRate} ${contract.currency}',
-                style: TextStyle(fontSize: 13, color: colors.inkSoft),
-              ),
-              if (contract.standingCharge > 0)
-                Text(
-                  'Standing: ${contract.standingCharge}',
-                  style: TextStyle(fontSize: 13, color: colors.inkSoft),
-                ),
-            ],
-          ),
-          trailing: Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
+        child: InkWell(
           onTap: () => context.push(
             AppRoutes.utilitiesContractEdit(meterId, contract.id),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.md,
+              vertical: HoomiSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        contract.provider,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: colors.ink,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (active)
+                      _StatusBadge(
+                        label: l10n.utilitiesContractActive,
+                        color: colors.accent,
+                        textColor: colors.accentInk,
+                      )
+                    else
+                      _StatusBadge(
+                        label: l10n.utilitiesContractInactive,
+                        color: colors.hairline,
+                        textColor: colors.inkMuted,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: HoomiSpacing.xs),
+                Row(
+                  children: [
+                    _TagPill(label: billingLabel, colors: colors),
+                    const SizedBox(width: HoomiSpacing.xs),
+                    _TagPill(label: cycleLabel, colors: colors),
+                    const Spacer(),
+                    Text(
+                      _dateRange(),
+                      style: TextStyle(fontSize: 12, color: colors.inkMuted),
+                    ),
+                  ],
+                ),
+                if (summary.isNotEmpty) ...[
+                  const SizedBox(height: HoomiSpacing.sm),
+                  for (final row in summary)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              row.label,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: colors.inkSoft,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            row.value,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: colors.ink,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ],
+            ),
           ),
         ),
       ),
@@ -269,6 +363,73 @@ class _ContractCard extends StatelessWidget {
             ),
             const SizedBox(height: HoomiSpacing.lg),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContractSummaryRow {
+  const _ContractSummaryRow({required this.label, required this.value});
+  final String label;
+  final String value;
+}
+
+class _StatusBadge extends StatelessWidget {
+  const _StatusBadge({
+    required this.label,
+    required this.color,
+    required this.textColor,
+  });
+
+  final String label;
+  final Color color;
+  final Color textColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.sm,
+        vertical: 2,
+      ),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: textColor,
+        ),
+      ),
+    );
+  }
+}
+
+class _TagPill extends StatelessWidget {
+  const _TagPill({required this.label, required this.colors});
+
+  final String label;
+  final HoomiColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: colors.surfaceAlt,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+        border: Border.all(color: colors.hairline),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: colors.inkSoft,
         ),
       ),
     );
