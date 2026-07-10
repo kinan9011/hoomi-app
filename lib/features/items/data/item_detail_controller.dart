@@ -206,6 +206,36 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     });
   }
 
+  /// Replace an attachment's bytes. The server's PUT endpoint only accepts
+  /// JSON metadata, so the bytes are replaced by uploading a new attachment
+  /// and deleting the old one in sequence. Returns `true` only when both
+  /// mutations reach the success state — callers use that to decide whether
+  /// to keep the locally cropped bytes (apply) or restore the pre-edit
+  /// bytes (revert). On partial failure the orphan attachment (the new
+  /// upload if delete fails, or the old one if upload fails) is left in
+  /// place to avoid losing data.
+  Future<bool> replaceAttachmentBytes(
+    String attachmentId, {
+    required String type,
+    required String title,
+    required List<int> bytes,
+    required String filename,
+  }) async {
+    await uploadAttachment(
+      ItemMediaUploadDraft(
+        name: filename,
+        filePath: '',
+        type: type,
+        bytes: bytes,
+      ),
+    );
+    if (state.mediaMutationStatus != ItemMediaMutationStatus.success) {
+      return false;
+    }
+    await deleteAttachment(attachmentId);
+    return state.mediaMutationStatus == ItemMediaMutationStatus.success;
+  }
+
   Future<void> deleteAttachment(String attachmentId) {
     return _runMediaMutation(() async {
       await _repository.deleteAttachment(

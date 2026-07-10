@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/image_viewer/image_actions.dart';
 import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/expenses_repository.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -273,7 +277,10 @@ class _TransactionDetailBody extends StatelessWidget {
             const SizedBox(height: HoomiSpacing.sm),
             Card(
               clipBehavior: Clip.antiAlias,
-              child: _AttachmentWidget(url: transaction.attachmentUrl!),
+              child: _AttachmentWidget(
+                transactionId: transaction.id,
+                url: transaction.attachmentUrl!,
+              ),
             ),
           ],
         ],
@@ -284,9 +291,41 @@ class _TransactionDetailBody extends StatelessWidget {
 
 // ─── Attachment Widget ────────────────────────────────────────────────────────
 
-class _AttachmentWidget extends StatelessWidget {
-  const _AttachmentWidget({required this.url});
+Future<bool> _pushExpenseEdit(
+  BuildContext context, {
+  required WidgetRef ref,
+  required String transactionId,
+  required ImageEditResult result,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final repository = ref.read(expensesRepositoryProvider);
+  final filename = p.basename(result.croppedFile.path);
+  try {
+    await repository.uploadAttachment(
+      transactionId,
+      result.croppedFile.path,
+      filename,
+    );
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.imageViewerEditSynced)),
+    );
+    return true;
+  } catch (e) {
+    printError(e, null, '[ExpensesDetail] replace attachment failed');
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.imageViewerEditSyncFailed)),
+    );
+    return false;
+  }
+}
 
+class _AttachmentWidget extends ConsumerWidget {
+  const _AttachmentWidget({required this.transactionId, required this.url});
+
+  final String transactionId;
   final String url;
 
   bool get _isImage {
@@ -299,12 +338,18 @@ class _AttachmentWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (_isImage) {
       return GestureDetector(
         onTap: () => ImageViewer.openOne(
           context,
           image: ViewerImage.url(url, heroTag: 'expense-attachment-$url'),
+          onEdit: (result) => _pushExpenseEdit(
+            context,
+            ref: ref,
+            transactionId: transactionId,
+            result: result,
+          ),
         ),
         child: Hero(
           tag: 'expense-attachment-$url',

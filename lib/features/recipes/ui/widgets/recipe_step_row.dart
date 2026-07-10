@@ -1,17 +1,58 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
+import 'package:hoomi_app/core/widgets/image_viewer/image_actions.dart';
 import 'package:hoomi_app/core/widgets/image_viewer/image_viewer_entry.dart';
 import 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+
+import '../../data/recipe_detail_controller.dart';
+
+Future<bool> _pushStepEdit(
+  BuildContext context, {
+  required WidgetRef ref,
+  required String recipeId,
+  required RecipeStepOut step,
+  required ImageEditResult result,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final ext = p.extension(step.imagePath);
+  final filename = 'step_${step.position}${ext.isEmpty ? '.jpg' : ext}';
+  final controller = ref.read(
+    recipeDetailControllerProvider(recipeId).notifier,
+  );
+  final croppedBytes = await result.croppedFile.readAsBytes();
+  final ok = await controller.replaceStepPhoto(
+    step.id,
+    bytes: croppedBytes,
+    filename: filename,
+  );
+  messenger.clearSnackBars();
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(
+        ok ? l10n.imageViewerEditSynced : l10n.imageViewerEditSyncFailed,
+      ),
+    ),
+  );
+  return ok;
+}
 
 class RecipeStepRow extends ConsumerWidget {
-  const RecipeStepRow({super.key, required this.step});
+  const RecipeStepRow({
+    super.key,
+    required this.recipeId,
+    required this.step,
+  });
 
+  final String recipeId;
   final RecipeStepOut step;
 
   @override
@@ -74,6 +115,13 @@ class RecipeStepRow extends ConsumerWidget {
                     step.imagePath,
                     heroTag: 'recipe-step-${step.id}',
                     accessToken: ref.read(activeAuthTokenProvider),
+                  ),
+                  onEdit: (result) => _pushStepEdit(
+                    context,
+                    ref: ref,
+                    recipeId: recipeId,
+                    step: step,
+                    result: result,
                   ),
                 ),
               ),

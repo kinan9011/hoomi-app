@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:crop_image/crop_image.dart';
@@ -12,12 +13,57 @@ import '../../../l10n/app_localizations.dart';
 import '../../logging/logs.dart';
 import 'viewer_image.dart';
 
-/// Result of an edit (crop/rotate) action — the new file plus a hero tag so
-/// the caller can refresh its thumbnail.
+/// Result of an edit (crop/rotate) action. The viewer owns the cache lifecycle:
+/// it captures the canonical path + pre-edit bytes up front, then calls
+/// [apply] on success or [revert] on failure. [dispose] cleans the cropped
+/// temp file when the viewer is done.
 class ImageEditResult {
-  const ImageEditResult({required this.file, required this.heroTag});
-  final File file;
+  ImageEditResult._({
+    required this.croppedFile,
+    required this.canonicalFile,
+    required this.originalBytes,
+    required this.heroTag,
+  });
+
+  factory ImageEditResult.fromParts({
+    required File croppedFile,
+    required File canonicalFile,
+    required Uint8List originalBytes,
+    required Object? heroTag,
+  }) =>
+      ImageEditResult._(
+        croppedFile: croppedFile,
+        canonicalFile: canonicalFile,
+        originalBytes: originalBytes,
+        heroTag: heroTag,
+      );
+
+  final File croppedFile;
+  final File canonicalFile;
+  final Uint8List originalBytes;
   final Object? heroTag;
+
+  /// Write the cropped bytes over the canonical file.
+  Future<void> apply() async {
+    await canonicalFile.writeAsBytes(
+      await croppedFile.readAsBytes(),
+      flush: true,
+    );
+  }
+
+  /// Restore the bytes captured before the edit.
+  Future<void> revert() async {
+    await canonicalFile.writeAsBytes(originalBytes, flush: true);
+  }
+
+  /// Best-effort cleanup of the cropped temp file.
+  Future<void> dispose() async {
+    try {
+      if (await croppedFile.exists()) await croppedFile.delete();
+    } catch (e, st) {
+      printError(e, st, '[ImageViewer] edit dispose');
+    }
+  }
 }
 
 /// Save the image to the device gallery. Surfaces success/failure via a
@@ -49,15 +95,18 @@ Future<void> saveImageToGallery(
   }
 }
 
-/// Open the in-app cropper and return the cropped file, or null if cancelled.
+/// Open the in-app cropper and return a pending [ImageEditResult], or null if
+/// cancelled. The viewer (not this function) decides whether to [apply] or
+/// [revert] based on whether the caller-managed backend upload succeeded.
 Future<ImageEditResult?> editImageCropRotate(
   BuildContext context, {
   required ViewerImage image,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   try {
-    final source = await resolveLocalFile(image);
-    final tmp = await _copyToTemp(source);
+    final canonical = await resolveLocalFile(image);
+    final originalBytes = await canonical.readAsBytes();
+    final tmp = await _copyToTemp(canonical);
     if (!context.mounted) return null;
     final cropped = await Navigator.of(context).push<File?>(
       MaterialPageRoute(
@@ -65,8 +114,18 @@ Future<ImageEditResult?> editImageCropRotate(
         builder: (_) => _CropScreen(source: tmp, l10n: l10n),
       ),
     );
-    if (cropped == null) return null;
-    return ImageEditResult(file: cropped, heroTag: image.heroTag);
+    if (cropped == null) {
+      try {
+        if (await tmp.exists()) await tmp.delete();
+      } catch (_) {}
+      return null;
+    }
+    return ImageEditResult.fromParts(
+      croppedFile: cropped,
+      canonicalFile: canonical,
+      originalBytes: originalBytes,
+      heroTag: image.heroTag,
+    );
   } catch (e, st) {
     printError(e, st, '[ImageViewer] editImageCropRotate');
     if (!context.mounted) return null;

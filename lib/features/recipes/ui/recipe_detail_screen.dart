@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../core/api/dio_provider.dart';
 import '../../../core/routing/app_router.dart';
@@ -8,11 +9,13 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/hoomi_network_image.dart';
+import '../../../core/widgets/image_viewer/image_actions.dart';
 import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/recipe_detail_controller.dart';
 import '../models/recipe_models.dart';
 import 'widgets/recipe_add_to_list_sheet.dart';
@@ -22,6 +25,39 @@ import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
 import 'widgets/recipe_tag_row.dart';
 import 'widgets/recipe_card.dart';
+
+Future<bool> _pushCoverEdit(
+  BuildContext context, {
+  required WidgetRef ref,
+  required String recipeId,
+  required RecipePhotoOut photo,
+  required ImageEditResult result,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final filename = (photo.caption?.isNotEmpty ?? false)
+      ? photo.caption!
+      : p.basename(result.croppedFile.path);
+  final controller = ref.read(
+    recipeDetailControllerProvider(recipeId).notifier,
+  );
+  final croppedBytes = await result.croppedFile.readAsBytes();
+  final ok = await controller.replacePhotoBytes(
+    photo.id,
+    caption: photo.caption,
+    bytes: croppedBytes,
+    filename: filename,
+  );
+  messenger.clearSnackBars();
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(
+        ok ? l10n.imageViewerEditSynced : l10n.imageViewerEditSyncFailed,
+      ),
+    ),
+  );
+  return ok;
+}
 
 class RecipeDetailScreen extends ConsumerWidget {
   const RecipeDetailScreen({super.key, required this.recipeId});
@@ -207,14 +243,30 @@ class RecipeDetailScreen extends ConsumerWidget {
                     thumbWidth: 800,
                     thumbQuality: 90,
                     heroTag: 'recipe-${recipe.id}-cover',
-                    onTap: () => ImageViewer.openOne(
-                      context,
-                      image: ViewerImage.url(
+                    onTap: () {
+                      final coverPhoto = recipe.photos
+                          .where((p) => p.isCover)
+                          .cast<RecipePhotoOut?>()
+                          .firstWhere((_) => true, orElse: () => null);
+                      final image = ViewerImage.url(
                         recipe.coverUrl!,
                         heroTag: 'recipe-${recipe.id}-cover',
                         accessToken: ref.read(activeAuthTokenProvider),
-                      ),
-                    ),
+                      );
+                      ImageViewer.openOne(
+                        context,
+                        image: image,
+                        onEdit: coverPhoto == null
+                            ? null
+                            : (result) => _pushCoverEdit(
+                                context,
+                                ref: ref,
+                                recipeId: recipe.id,
+                                photo: coverPhoto,
+                                result: result,
+                              ),
+                      );
+                    },
                   ),
                 )
               : AspectRatio(
@@ -352,7 +404,7 @@ class RecipeDetailScreen extends ConsumerWidget {
               key: ValueKey(step.id),
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: RecipeStepRow(step: step)),
+                Expanded(child: RecipeStepRow(recipeId: recipe.id, step: step)),
                 IconButton(
                   icon: const Icon(Icons.edit_outlined, size: 20),
                   onPressed: () => _showEditStepDialog(context, controller, step),
@@ -571,7 +623,7 @@ class RecipeDetailScreen extends ConsumerWidget {
       children: [
         const SectionHeader(label: 'Gallery'),
         const SizedBox(height: HoomiSpacing.md),
-        RecipeGalleryStrip(photos: recipe.photos),
+        RecipeGalleryStrip(recipeId: recipe.id, photos: recipe.photos),
       ],
     );
   }

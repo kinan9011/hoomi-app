@@ -1,18 +1,55 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
+import '../../../../core/widgets/image_viewer/image_actions.dart';
 import '../../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/item_detail_controller.dart';
 import '../../models/item_models.dart';
 
 String attachmentImageUrl(String baseUrl, String itemId, String attachmentId) =>
     '$baseUrl/api/v1/items/$itemId/attachments/$attachmentId';
+
+Future<bool> _pushEdit(
+  BuildContext context, {
+  required WidgetRef ref,
+  required String itemId,
+  required ItemAttachment attachment,
+  required ImageEditResult result,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  final filename = attachment.title.isNotEmpty
+      ? attachment.title
+      : p.basename(result.croppedFile.path);
+  final controller = ref.read(
+    itemDetailControllerProvider(itemId).notifier,
+  );
+  final croppedBytes = await result.croppedFile.readAsBytes();
+  final ok = await controller.replaceAttachmentBytes(
+    attachment.id,
+    type: attachment.type,
+    title: attachment.title,
+    bytes: croppedBytes,
+    filename: filename,
+  );
+  messenger.clearSnackBars();
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(
+        ok ? l10n.imageViewerEditSynced : l10n.imageViewerEditSyncFailed,
+      ),
+    ),
+  );
+  return ok;
+}
 
 class ItemPhotoGallery extends ConsumerWidget {
   const ItemPhotoGallery({
@@ -92,6 +129,13 @@ class ItemPhotoGallery extends ConsumerWidget {
                         context,
                         images: viewerImages,
                         initialIndex: index,
+                        onEdit: (result) => _pushEdit(
+                          context,
+                          ref: ref,
+                          itemId: itemId,
+                          attachment: photo,
+                          result: result,
+                        ),
                       ),
                     ),
                     Positioned(

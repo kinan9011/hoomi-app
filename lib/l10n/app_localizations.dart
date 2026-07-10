@@ -14196,6 +14196,18 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get imageViewerEditConfirm;
 
+  /// Snackbar text when a cropped image is saved to the server
+  ///
+  /// In en, this message translates to:
+  /// **'Image updated'**
+  String get imageViewerEditSynced;
+
+  /// Snackbar text when the cropped image could not be pushed to the server; the original bytes are restored locally
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sync edits'**
+  String get imageViewerEditSyncFailed;
+
   /// Semantic label describing the current image in the viewer
   ///
   /// In en, this message translates to:

@@ -7594,6 +7594,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageViewerEditConfirm => 'Done';
 
   @override
+  String get imageViewerEditSynced => 'Image updated';
+
+  @override
+  String get imageViewerEditSyncFailed => 'Couldn\'t sync edits';
+
+  @override
   String imageViewerPageLabel(int index, int total) {
     return 'Image $index of $total';
   }

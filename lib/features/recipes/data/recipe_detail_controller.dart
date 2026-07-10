@@ -288,6 +288,26 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
         () => _repository.uploadStepPhoto(state.recipeId, stepId, formData, cancelToken: _cancelToken),
       );
 
+  /// Replace a step photo (server treats POST .../step/{sid}/photo as
+  /// upsert). Returns `true` on success — caller uses the bool to decide
+  /// whether to apply or revert the locally cropped bytes.
+  Future<bool> replaceStepPhoto(
+    String stepId, {
+    required List<int> bytes,
+    required String filename,
+    String mimeType = 'image/jpeg',
+  }) async {
+    final formData = FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+        contentType: DioMediaType.parse(mimeType),
+      ),
+    });
+    await uploadStepPhoto(stepId, formData);
+    return state.stepStatus == RecipeMutationStatus.success;
+  }
+
   void clearStepFeedback() {
     state = state.copyWith(
       stepStatus: RecipeMutationStatus.idle,
@@ -306,6 +326,30 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       _runPhotoMutation(
         () => _repository.updatePhoto(state.recipeId, photoId, request, cancelToken: _cancelToken),
       );
+
+  /// Replace a recipe photo's bytes. The server's PATCH endpoint only accepts
+  /// JSON metadata, so the bytes are replaced by uploading a new photo and
+  /// deleting the old one. Returns `true` only when both mutations reach the
+  /// success state — callers use the bool to decide whether to apply or
+  /// revert the locally cropped bytes. On partial failure the orphan photo
+  /// is left in place to avoid losing data.
+  Future<bool> replacePhotoBytes(
+    String photoId, {
+    String? caption,
+    required List<int> bytes,
+    required String filename,
+  }) async {
+    final formData = FormData.fromMap({
+      'file': MultipartFile.fromBytes(bytes, filename: filename),
+      if (caption != null) 'caption': caption,
+    });
+    await uploadPhoto(formData);
+    if (state.photoStatus != RecipeMutationStatus.success) {
+      return false;
+    }
+    await deletePhoto(photoId);
+    return state.photoStatus == RecipeMutationStatus.success;
+  }
 
   Future<void> deletePhoto(String photoId) =>
       _runPhotoMutation(

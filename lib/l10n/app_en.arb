@@ -4486,6 +4486,14 @@
   "@imageViewerEditConfirm": {
     "description": "Confirm button on the in-app cropper screen"
   },
+  "imageViewerEditSynced": "Image updated",
+  "@imageViewerEditSynced": {
+    "description": "Snackbar text when a cropped image is saved to the server"
+  },
+  "imageViewerEditSyncFailed": "Couldn't sync edits",
+  "@imageViewerEditSyncFailed": {
+    "description": "Snackbar text when the cropped image could not be pushed to the server; the original bytes are restored locally"
+  },
   "imageViewerPageLabel": "Image {index} of {total}",
   "@imageViewerPageLabel": {
     "description": "Semantic label describing the current image in the viewer",

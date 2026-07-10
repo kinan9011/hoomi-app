@@ -2,10 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../logging/logs.dart';
 import 'image_actions.dart';
 import 'viewer_image.dart';
 
@@ -16,10 +18,19 @@ class ImageViewerScreen extends StatefulWidget {
     super.key,
     required this.images,
     required this.initialIndex,
+    this.onEdit,
   });
 
   final List<ViewerImage> images;
   final int initialIndex;
+
+  /// Called after a successful crop. Implementations push the new bytes to
+  /// the backend and return `true` on success. Returning `false` (or
+  /// throwing) makes the viewer restore the pre-edit bytes from
+  /// [ImageEditResult.originalBytes]. The viewer applies / reverts the local
+  /// cache itself — do not call [ImageEditResult.apply] / [ImageEditResult.revert]
+  /// from this callback.
+  final Future<bool> Function(ImageEditResult result)? onEdit;
 
   @override
   State<ImageViewerScreen> createState() => _ImageViewerScreenState();
@@ -28,9 +39,6 @@ class ImageViewerScreen extends StatefulWidget {
 class _ImageViewerScreenState extends State<ImageViewerScreen> {
   late final PageController _controller;
   late int _index;
-  // File overrides keyed by heroTag — when the user crops an image, swap its
-  // bytes locally without touching the original list.
-  final Map<Object, File> _localOverrides = {};
 
   @override
   void initState() {
@@ -55,9 +63,26 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   Future<void> _onEdit() async {
     final result = await editImageCropRotate(context, image: _current);
     if (result == null || !mounted) return;
-    if (result.heroTag != null) {
-      setState(() => _localOverrides[result.heroTag!] = result.file);
+    bool ok = true;
+    try {
+      ok = await (widget.onEdit?.call(result) ?? Future.value(true));
+    } catch (e, st) {
+      printError(e, st, '[ImageViewer] onEdit threw');
+      ok = false;
     }
+    try {
+      if (ok) {
+        await result.apply();
+        if (_current.isNetwork) {
+          await DefaultCacheManager().removeFile(resolveNetworkUrl(_current));
+        }
+      } else {
+        await result.revert();
+      }
+    } finally {
+      await result.dispose();
+    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _onDownload() =>
@@ -106,12 +131,7 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
                 : null,
             minScale: PhotoViewComputedScale.contained,
             maxScale: PhotoViewComputedScale.covered * 4,
-            child: _ViewerImageView(
-              image: image,
-              localOverride: image.heroTag != null
-                  ? _localOverrides[image.heroTag!]
-                  : null,
-            ),
+            child: _ViewerImageView(image: image),
           );
         },
       ),
@@ -147,22 +167,19 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   }
 }
 
-/// Resolves [ViewerImage] → either a local override file (post-edit), the
-/// on-disk file, or the network cache. We bypass `CachedNetworkImage`'s
-/// widget and use `Image.file` / `Image.network` directly because PhotoView
-/// needs an `ImageProvider`, and the simplest way to get one for both modes
-/// is to point at the cached file from `resolveLocalFile`.
+/// Resolves [ViewerImage] → the on-disk file or the network cache. We bypass
+/// `CachedNetworkImage`'s widget and use `Image.file` / `Image.network`
+/// directly because PhotoView needs an `ImageProvider`, and the simplest way
+/// to get one for both modes is to point at the cached file from
+/// `resolveLocalFile`. Edits write to that same path, so this view picks up
+/// new bytes on rebuild without any extra plumbing.
 class _ViewerImageView extends StatelessWidget {
-  const _ViewerImageView({required this.image, this.localOverride});
+  const _ViewerImageView({required this.image});
 
   final ViewerImage image;
-  final File? localOverride;
 
   @override
   Widget build(BuildContext context) {
-    if (localOverride != null) {
-      return Image.file(localOverride!, fit: BoxFit.contain);
-    }
     if (image.isLocal) {
       return Image.file(File(image.filePath!), fit: BoxFit.contain);
     }

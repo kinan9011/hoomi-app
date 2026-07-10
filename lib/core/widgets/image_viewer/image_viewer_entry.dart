@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'image_actions.dart';
 import 'image_viewer.dart';
 import 'viewer_image.dart';
 
@@ -14,6 +15,7 @@ class ImageViewer {
     BuildContext context, {
     required List<ViewerImage> images,
     int initialIndex = 0,
+    Future<bool> Function(ImageEditResult result)? onEdit,
   }) {
     assert(images.isNotEmpty, 'ImageViewer.open needs at least one image');
     return Navigator.of(context, rootNavigator: true).push(
@@ -22,8 +24,11 @@ class ImageViewer {
         barrierColor: Colors.black,
         transitionDuration: const Duration(milliseconds: 220),
         reverseTransitionDuration: const Duration(milliseconds: 180),
-        pageBuilder: (_, _, _) =>
-            ImageViewerScreen(images: images, initialIndex: initialIndex),
+        pageBuilder: (_, _, _) => ImageViewerScreen(
+          images: images,
+          initialIndex: initialIndex,
+          onEdit: onEdit,
+        ),
         transitionsBuilder: (_, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
       ),
@@ -34,6 +39,7 @@ class ImageViewer {
   static Future<void> openOne(
     BuildContext context, {
     required ViewerImage image,
+    Future<bool> Function(ImageEditResult result)? onEdit,
   }) =>
-      open(context, images: [image]);
+      open(context, images: [image], onEdit: onEdit);
 }

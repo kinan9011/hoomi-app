@@ -2247,6 +2247,10 @@ RecipePhotoUpdate _$RecipePhotoUpdateFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$RecipePhotoUpdate {
   String? get caption => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get name => throw _privateConstructorUsedError;
 
   /// Serializes this RecipePhotoUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2265,7 +2269,11 @@ abstract class $RecipePhotoUpdateCopyWith<$Res> {
     $Res Function(RecipePhotoUpdate) then,
   ) = _$RecipePhotoUpdateCopyWithImpl<$Res, RecipePhotoUpdate>;
   @useResult
-  $Res call({String? caption});
+  $Res call({
+    String? caption,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
+  });
 }
 
 /// @nodoc
@@ -2282,12 +2290,24 @@ class _$RecipePhotoUpdateCopyWithImpl<$Res, $Val extends RecipePhotoUpdate>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? caption = freezed}) {
+  $Res call({
+    Object? caption = freezed,
+    Object? bytes = freezed,
+    Object? name = freezed,
+  }) {
     return _then(
       _value.copyWith(
             caption: freezed == caption
                 ? _value.caption
                 : caption // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            bytes: freezed == bytes
+                ? _value.bytes
+                : bytes // ignore: cast_nullable_to_non_nullable
+                      as List<int>?,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
                       as String?,
           )
           as $Val,
@@ -2304,7 +2324,11 @@ abstract class _$$RecipePhotoUpdateImplCopyWith<$Res>
   ) = __$$RecipePhotoUpdateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? caption});
+  $Res call({
+    String? caption,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
+  });
 }
 
 /// @nodoc
@@ -2320,12 +2344,24 @@ class __$$RecipePhotoUpdateImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? caption = freezed}) {
+  $Res call({
+    Object? caption = freezed,
+    Object? bytes = freezed,
+    Object? name = freezed,
+  }) {
     return _then(
       _$RecipePhotoUpdateImpl(
         caption: freezed == caption
             ? _value.caption
             : caption // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        bytes: freezed == bytes
+            ? _value._bytes
+            : bytes // ignore: cast_nullable_to_non_nullable
+                  as List<int>?,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
                   as String?,
       ),
     );
@@ -2335,17 +2371,36 @@ class __$$RecipePhotoUpdateImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$RecipePhotoUpdateImpl implements _RecipePhotoUpdate {
-  const _$RecipePhotoUpdateImpl({this.caption});
+  const _$RecipePhotoUpdateImpl({
+    this.caption,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) this.name,
+  }) : _bytes = bytes;
 
   factory _$RecipePhotoUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$RecipePhotoUpdateImplFromJson(json);
 
   @override
   final String? caption;
+  final List<int>? _bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes {
+    final value = _bytes;
+    if (value == null) return null;
+    if (_bytes is EqualUnmodifiableListView) return _bytes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? name;
 
   @override
   String toString() {
-    return 'RecipePhotoUpdate(caption: $caption)';
+    return 'RecipePhotoUpdate(caption: $caption, bytes: $bytes, name: $name)';
   }
 
   @override
@@ -2353,12 +2408,19 @@ class _$RecipePhotoUpdateImpl implements _RecipePhotoUpdate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$RecipePhotoUpdateImpl &&
-            (identical(other.caption, caption) || other.caption == caption));
+            (identical(other.caption, caption) || other.caption == caption) &&
+            const DeepCollectionEquality().equals(other._bytes, _bytes) &&
+            (identical(other.name, name) || other.name == name));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, caption);
+  int get hashCode => Object.hash(
+    runtimeType,
+    caption,
+    const DeepCollectionEquality().hash(_bytes),
+    name,
+  );
 
   /// Create a copy of RecipePhotoUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2378,14 +2440,24 @@ class _$RecipePhotoUpdateImpl implements _RecipePhotoUpdate {
 }
 
 abstract class _RecipePhotoUpdate implements RecipePhotoUpdate {
-  const factory _RecipePhotoUpdate({final String? caption}) =
-      _$RecipePhotoUpdateImpl;
+  const factory _RecipePhotoUpdate({
+    final String? caption,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) final String? name,
+  }) = _$RecipePhotoUpdateImpl;
 
   factory _RecipePhotoUpdate.fromJson(Map<String, dynamic> json) =
       _$RecipePhotoUpdateImpl.fromJson;
 
   @override
   String? get caption;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get name;
 
   /// Create a copy of RecipePhotoUpdate
   /// with the given fields replaced by the non-null parameter values.

@@ -6717,6 +6717,10 @@ mixin _$ItemAttachmentUpdateRequest {
   String get type => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
   bool get primary => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes => throw _privateConstructorUsedError;
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get name => throw _privateConstructorUsedError;
 
   /// Serializes this ItemAttachmentUpdateRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -6739,7 +6743,13 @@ abstract class $ItemAttachmentUpdateRequestCopyWith<$Res> {
         ItemAttachmentUpdateRequest
       >;
   @useResult
-  $Res call({String type, String title, bool primary});
+  $Res call({
+    String type,
+    String title,
+    bool primary,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
+  });
 }
 
 /// @nodoc
@@ -6763,6 +6773,8 @@ class _$ItemAttachmentUpdateRequestCopyWithImpl<
     Object? type = null,
     Object? title = null,
     Object? primary = null,
+    Object? bytes = freezed,
+    Object? name = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -6778,6 +6790,14 @@ class _$ItemAttachmentUpdateRequestCopyWithImpl<
                 ? _value.primary
                 : primary // ignore: cast_nullable_to_non_nullable
                       as bool,
+            bytes: freezed == bytes
+                ? _value.bytes
+                : bytes // ignore: cast_nullable_to_non_nullable
+                      as List<int>?,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -6793,7 +6813,13 @@ abstract class _$$ItemAttachmentUpdateRequestImplCopyWith<$Res>
   ) = __$$ItemAttachmentUpdateRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String type, String title, bool primary});
+  $Res call({
+    String type,
+    String title,
+    bool primary,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
+  });
 }
 
 /// @nodoc
@@ -6817,6 +6843,8 @@ class __$$ItemAttachmentUpdateRequestImplCopyWithImpl<$Res>
     Object? type = null,
     Object? title = null,
     Object? primary = null,
+    Object? bytes = freezed,
+    Object? name = freezed,
   }) {
     return _then(
       _$ItemAttachmentUpdateRequestImpl(
@@ -6832,6 +6860,14 @@ class __$$ItemAttachmentUpdateRequestImplCopyWithImpl<$Res>
             ? _value.primary
             : primary // ignore: cast_nullable_to_non_nullable
                   as bool,
+        bytes: freezed == bytes
+            ? _value._bytes
+            : bytes // ignore: cast_nullable_to_non_nullable
+                  as List<int>?,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -6845,7 +6881,10 @@ class _$ItemAttachmentUpdateRequestImpl
     required this.type,
     required this.title,
     this.primary = false,
-  });
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) this.name,
+  }) : _bytes = bytes;
 
   factory _$ItemAttachmentUpdateRequestImpl.fromJson(
     Map<String, dynamic> json,
@@ -6858,10 +6897,24 @@ class _$ItemAttachmentUpdateRequestImpl
   @override
   @JsonKey()
   final bool primary;
+  final List<int>? _bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes {
+    final value = _bytes;
+    if (value == null) return null;
+    if (_bytes is EqualUnmodifiableListView) return _bytes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final String? name;
 
   @override
   String toString() {
-    return 'ItemAttachmentUpdateRequest(type: $type, title: $title, primary: $primary)';
+    return 'ItemAttachmentUpdateRequest(type: $type, title: $title, primary: $primary, bytes: $bytes, name: $name)';
   }
 
   @override
@@ -6871,12 +6924,21 @@ class _$ItemAttachmentUpdateRequestImpl
             other is _$ItemAttachmentUpdateRequestImpl &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.title, title) || other.title == title) &&
-            (identical(other.primary, primary) || other.primary == primary));
+            (identical(other.primary, primary) || other.primary == primary) &&
+            const DeepCollectionEquality().equals(other._bytes, _bytes) &&
+            (identical(other.name, name) || other.name == name));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, type, title, primary);
+  int get hashCode => Object.hash(
+    runtimeType,
+    type,
+    title,
+    primary,
+    const DeepCollectionEquality().hash(_bytes),
+    name,
+  );
 
   /// Create a copy of ItemAttachmentUpdateRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -6901,6 +6963,9 @@ abstract class _ItemAttachmentUpdateRequest
     required final String type,
     required final String title,
     final bool primary,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    final List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) final String? name,
   }) = _$ItemAttachmentUpdateRequestImpl;
 
   factory _ItemAttachmentUpdateRequest.fromJson(Map<String, dynamic> json) =
@@ -6912,6 +6977,12 @@ abstract class _ItemAttachmentUpdateRequest
   String get title;
   @override
   bool get primary;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  List<int>? get bytes;
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? get name;
 
   /// Create a copy of ItemAttachmentUpdateRequest
   /// with the given fields replaced by the non-null parameter values.

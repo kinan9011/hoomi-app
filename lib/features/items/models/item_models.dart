@@ -505,6 +505,8 @@ class ItemAttachmentUpdateRequest with _$ItemAttachmentUpdateRequest {
     required String type,
     required String title,
     @Default(false) bool primary,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
   }) = _ItemAttachmentUpdateRequest;
 
   factory ItemAttachmentUpdateRequest.fromJson(Map<String, dynamic> json) =>

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../../core/api/dio_provider.dart';
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
+import '../../../../core/widgets/image_viewer/image_actions.dart';
 import '../../../../core/widgets/image_viewer/image_viewer_entry.dart';
 import '../../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/item_detail_controller.dart';
 import '../../models/item_models.dart';
 import 'item_photo_gallery.dart';
 
@@ -105,6 +108,40 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
     );
   }
 
+  Future<bool> _pushEdit(
+    BuildContext context, {
+    required WidgetRef ref,
+    required String itemId,
+    required ItemAttachment attachment,
+    required ImageEditResult result,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final filename = attachment.title.isNotEmpty
+        ? attachment.title
+        : p.basename(result.croppedFile.path);
+    final controller = ref.read(
+      itemDetailControllerProvider(itemId).notifier,
+    );
+    final croppedBytes = await result.croppedFile.readAsBytes();
+    final ok = await controller.replaceAttachmentBytes(
+      attachment.id,
+      type: attachment.type,
+      title: attachment.title,
+      bytes: croppedBytes,
+      filename: filename,
+    );
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          ok ? l10n.imageViewerEditSynced : l10n.imageViewerEditSyncFailed,
+        ),
+      ),
+    );
+    return ok;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -149,6 +186,8 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                                 'item-${widget.itemId}-attach-${widget.attachment.id}',
                             accessToken: ref.watch(activeAuthTokenProvider),
                           );
+                          final attachment = widget.attachment;
+                          final itemId = widget.itemId;
                           return HoomiNetworkImage(
                             url: viewerImage.url!,
                             width: 48,
@@ -158,6 +197,13 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                             onTap: () => ImageViewer.openOne(
                               context,
                               image: viewerImage,
+                              onEdit: (result) => _pushEdit(
+                                context,
+                                ref: ref,
+                                itemId: itemId,
+                                attachment: attachment,
+                                result: result,
+                              ),
                             ),
                             errorWidget: Icon(
                               Icons.insert_drive_file_outlined,

@@ -194,6 +194,8 @@ class RecipePhotoOut with _$RecipePhotoOut {
 class RecipePhotoUpdate with _$RecipePhotoUpdate {
   const factory RecipePhotoUpdate({
     String? caption,
+    @JsonKey(includeFromJson: false, includeToJson: false) List<int>? bytes,
+    @JsonKey(includeFromJson: false, includeToJson: false) String? name,
   }) = _RecipePhotoUpdate;
 
   factory RecipePhotoUpdate.fromJson(Map<String, dynamic> json) =>
