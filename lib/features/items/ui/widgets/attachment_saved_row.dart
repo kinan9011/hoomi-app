@@ -128,10 +128,14 @@ class _AttachmentSavedRowState extends State<AttachmentSavedRow> {
                 child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: widget.attachment.isPhoto &&
-                          widget.attachment.thumbnail?.path != null
+                  child: widget.attachment.isPhoto
                       ? HoomiNetworkImage(
-                          url: widget.attachment.thumbnail!.path,
+                          // Prefer the smaller thumbnail when the backend
+                          // provides one; otherwise fall back to the full
+                          // attachment path so just-uploaded photos (which
+                          // do not yet have a thumbnail record) still render.
+                          url: widget.attachment.thumbnail?.path ??
+                              widget.attachment.path,
                           width: 48,
                           height: 48,
                           thumbWidth: 96,

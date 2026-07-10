@@ -891,7 +891,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
         tagIds: state.tagIds,
         serialNumber: state.serialNumber.trim(),
         itemType: _normalizeItemType(state.itemType),
-        condition: state.condition.trim(),
+        condition: _normalizeCondition(state.condition),
         barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
         parentId: state.parentId,
       ),
@@ -963,7 +963,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       notes: state.notes.trim(),
       fields: state.customFields,
       itemType: _normalizeItemType(state.itemType),
-      condition: state.condition.trim(),
+      condition: _normalizeCondition(state.condition),
       lowStockThreshold: _parseInt(state.lowStockThresholdText) ?? 0,
       barcode: state.barcode.trim().isEmpty ? null : state.barcode.trim(),
       soldTo: state.soldTo.trim(),
@@ -1082,6 +1082,19 @@ class ItemFormController extends StateNotifier<ItemFormState> {
     return value?.trim() == 'consumable' ? 'consumable' : 'durable';
   }
 
+  // Backend stores condition as a lowercase enum string ('new'|'good'|'fair'|
+  // 'poor'). Form segment values are normalized to lowercase on save, and any
+  // value loaded from the backend is normalized to the same lowercase form so
+  // the SegmentedButton can match it on initial render.
+  static const _allowedConditions = {'new', 'good', 'fair', 'poor'};
+
+  String _normalizeCondition(String? value) {
+    if (value == null) return '';
+    final lower = value.trim().toLowerCase();
+    if (lower.isEmpty) return '';
+    return _allowedConditions.contains(lower) ? lower : value.trim();
+  }
+
   ItemFormState _stateFromDetail(ItemDetail detail) {
     return state.copyWith(
       status: ItemFormStatus.ready,
@@ -1091,7 +1104,7 @@ class ItemFormController extends StateNotifier<ItemFormState> {
       quantityText: detail.quantity.toString(),
       valueText: detail.purchasePrice?.toString() ?? '',
       tagIds: detail.tags.map((tag) => tag.id).toList(growable: false),
-      condition: detail.condition ?? '',
+      condition: _normalizeCondition(detail.condition),
       description: detail.description ?? '',
       barcode: detail.barcode ?? '',
       notes: detail.notes ?? '',

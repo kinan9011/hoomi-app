@@ -14,7 +14,7 @@ import '../../../tags/models/tag_models.dart';
 import '../../data/item_form_controller.dart';
 import 'item_parent_picker.dart';
 
-class ItemFormFields extends ConsumerWidget {
+class ItemFormFields extends ConsumerStatefulWidget {
   const ItemFormFields({
     super.key,
     required this.state,
@@ -45,7 +45,84 @@ class ItemFormFields extends ConsumerWidget {
   onChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ItemFormFields> createState() => _ItemFormFieldsState();
+}
+
+class _ItemFormFieldsState extends ConsumerState<ItemFormFields> {
+  // TextEditingControllers keep TextFormField in sync with state when state
+  // is replaced by _stateFromDetail after async load. TextFormField ignores
+  // initialValue changes after the widget is mounted, so without controllers
+  // fields stay blank after edit-mode hydration.
+  late final TextEditingController _nameCtrl;
+  late final TextEditingController _assetIdCtrl;
+  late final TextEditingController _quantityCtrl;
+  late final TextEditingController _valueCtrl;
+  late final TextEditingController _descriptionCtrl;
+  late final TextEditingController _barcodeCtrl;
+  late final TextEditingController _serialCtrl;
+  late final TextEditingController _modelCtrl;
+  late final TextEditingController _manufacturerCtrl;
+  late final TextEditingController _thresholdCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameCtrl = TextEditingController(text: widget.state.name);
+    _assetIdCtrl = TextEditingController(text: widget.state.assetId);
+    _quantityCtrl = TextEditingController(text: widget.state.quantityText);
+    _valueCtrl = TextEditingController(text: widget.state.valueText);
+    _descriptionCtrl = TextEditingController(text: widget.state.description);
+    _barcodeCtrl = TextEditingController(text: widget.state.barcode);
+    _serialCtrl = TextEditingController(text: widget.state.serialNumber);
+    _modelCtrl = TextEditingController(text: widget.state.modelNumber);
+    _manufacturerCtrl = TextEditingController(text: widget.state.manufacturer);
+    _thresholdCtrl =
+        TextEditingController(text: widget.state.lowStockThresholdText);
+  }
+
+  @override
+  void didUpdateWidget(covariant ItemFormFields oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncIfChanged(_nameCtrl, widget.state.name);
+    _syncIfChanged(_assetIdCtrl, widget.state.assetId);
+    _syncIfChanged(_quantityCtrl, widget.state.quantityText);
+    _syncIfChanged(_valueCtrl, widget.state.valueText);
+    _syncIfChanged(_descriptionCtrl, widget.state.description);
+    _syncIfChanged(_barcodeCtrl, widget.state.barcode);
+    _syncIfChanged(_serialCtrl, widget.state.serialNumber);
+    _syncIfChanged(_modelCtrl, widget.state.modelNumber);
+    _syncIfChanged(_manufacturerCtrl, widget.state.manufacturer);
+    _syncIfChanged(_thresholdCtrl, widget.state.lowStockThresholdText);
+  }
+
+  void _syncIfChanged(TextEditingController controller, String next) {
+    if (controller.text != next) {
+      controller.value = TextEditingValue(
+        text: next,
+        selection: TextSelection.collapsed(offset: next.length),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _assetIdCtrl.dispose();
+    _quantityCtrl.dispose();
+    _valueCtrl.dispose();
+    _descriptionCtrl.dispose();
+    _barcodeCtrl.dispose();
+    _serialCtrl.dispose();
+    _modelCtrl.dispose();
+    _manufacturerCtrl.dispose();
+    _thresholdCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    final onChanged = widget.onChanged;
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -88,12 +165,30 @@ class ItemFormFields extends ConsumerWidget {
       );
     }
 
+    String? errorText(ItemFormValidationError? error) {
+      switch (error) {
+        case ItemFormValidationError.requiredName:
+          return l10n.itemValidationNameRequired;
+        case ItemFormValidationError.requiredLocation:
+          return l10n.itemValidationLocationRequired;
+        case ItemFormValidationError.requiredQuantity:
+          return l10n.itemValidationQuantityRequired;
+        case ItemFormValidationError.requiredValue:
+          return l10n.itemValidationValueRequired;
+        case null:
+          return null;
+      }
+    }
+
     // Locked parent: args.parentId is pre-filled — show banner, hide picker row.
     final isParentLocked = state.args.parentId != null;
 
     // Parent set in editable state (not locked from args).
     final hasEditableParent =
         !isParentLocked && state.parentId != null && state.parentId!.isNotEmpty;
+
+    // Bug 1 fix: low-stock threshold is only meaningful for consumables.
+    final isConsumable = state.itemType == 'consumable';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,10 +235,10 @@ class ItemFormFields extends ConsumerWidget {
 
         // Name
         TextFormField(
-          initialValue: state.name,
+          controller: _nameCtrl,
           decoration: fieldDecoration(
             label: l10n.itemNameLabel,
-            errorText: _errorText(l10n, state.validationErrors.name),
+            errorText: errorText(state.validationErrors.name),
           ),
           onChanged: (value) => onChanged(name: value),
         ),
@@ -151,7 +246,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Asset ID
         TextFormField(
-          initialValue: state.assetId,
+          controller: _assetIdCtrl,
           decoration: fieldDecoration(
             label: l10n.itemFormAssetIdLabel,
             hint: l10n.itemFormAssetIdHint,
@@ -165,13 +260,13 @@ class ItemFormFields extends ConsumerWidget {
           children: [
             Expanded(
               child: TextFormField(
-                initialValue: state.quantityText,
+                controller: _quantityCtrl,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: false,
                 ),
                 decoration: fieldDecoration(
                   label: l10n.itemFormQuantityLabel,
-                  errorText: _errorText(l10n, state.validationErrors.quantity),
+                  errorText: errorText(state.validationErrors.quantity),
                 ),
                 onChanged: (value) => onChanged(quantityText: value),
               ),
@@ -179,13 +274,13 @@ class ItemFormFields extends ConsumerWidget {
             const SizedBox(width: HoomiSpacing.md),
             Expanded(
               child: TextFormField(
-                initialValue: state.valueText,
+                controller: _valueCtrl,
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 decoration: fieldDecoration(
                   label: l10n.itemFormValueLabel,
-                  errorText: _errorText(l10n, state.validationErrors.value),
+                  errorText: errorText(state.validationErrors.value),
                 ),
                 onChanged: (value) => onChanged(valueText: value),
               ),
@@ -213,25 +308,25 @@ class ItemFormFields extends ConsumerWidget {
                 multiSelectionEnabled: false,
                 segments: [
                   ButtonSegment(
-                    value: 'New',
+                    value: 'new',
                     label: Text(l10n.itemConditionNew),
                   ),
                   ButtonSegment(
-                    value: 'Good',
+                    value: 'good',
                     label: Text(l10n.itemConditionGood),
                   ),
                   ButtonSegment(
-                    value: 'Fair',
+                    value: 'fair',
                     label: Text(l10n.itemConditionFair),
                   ),
                   ButtonSegment(
-                    value: 'Poor',
+                    value: 'poor',
                     label: Text(l10n.itemConditionPoor),
                   ),
                 ],
                 selected: state.condition.isEmpty
                     ? <String>{}
-                    : {state.condition},
+                    : {state.condition.toLowerCase()},
                 onSelectionChanged: (Set<String> selection) {
                   onChanged(
                     condition: selection.isEmpty ? '' : selection.first,
@@ -245,7 +340,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Description
         TextFormField(
-          initialValue: state.description,
+          controller: _descriptionCtrl,
           decoration: fieldDecoration(label: l10n.itemFormDescriptionLabel),
           maxLines: 3,
           onChanged: (value) => onChanged(description: value),
@@ -254,7 +349,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Barcode
         TextFormField(
-          initialValue: state.barcode,
+          controller: _barcodeCtrl,
           decoration: fieldDecoration(label: l10n.itemFormBarcodeLabel),
           onChanged: (value) => onChanged(barcode: value),
         ),
@@ -262,7 +357,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Serial Number
         TextFormField(
-          initialValue: state.serialNumber,
+          controller: _serialCtrl,
           decoration: fieldDecoration(label: l10n.itemFormSerialNumberLabel),
           onChanged: (value) => onChanged(serialNumber: value),
         ),
@@ -270,7 +365,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Model Number
         TextFormField(
-          initialValue: state.modelNumber,
+          controller: _modelCtrl,
           decoration: fieldDecoration(label: l10n.itemFormModelNumberLabel),
           onChanged: (value) => onChanged(modelNumber: value),
         ),
@@ -278,7 +373,7 @@ class ItemFormFields extends ConsumerWidget {
 
         // Manufacturer
         TextFormField(
-          initialValue: state.manufacturer,
+          controller: _manufacturerCtrl,
           decoration: fieldDecoration(label: l10n.itemFormManufacturerLabel),
           onChanged: (value) => onChanged(manufacturer: value),
         ),
@@ -303,15 +398,17 @@ class ItemFormFields extends ConsumerWidget {
         ),
         const SizedBox(height: HoomiSpacing.md),
 
-        // Low-Stock Threshold
-        TextFormField(
-          initialValue: state.lowStockThresholdText,
-          keyboardType: const TextInputType.numberWithOptions(decimal: false),
-          decoration: fieldDecoration(
-            label: l10n.itemFormLowStockThresholdLabel,
+        // Bug 1 fix: low-stock threshold only applies to consumable items.
+        if (isConsumable)
+          TextFormField(
+            controller: _thresholdCtrl,
+            keyboardType:
+                const TextInputType.numberWithOptions(decimal: false),
+            decoration: fieldDecoration(
+              label: l10n.itemFormLowStockThresholdLabel,
+            ),
+            onChanged: (value) => onChanged(lowStockThresholdText: value),
           ),
-          onChanged: (value) => onChanged(lowStockThresholdText: value),
-        ),
 
         // Section: Location & Category
         const SizedBox(height: HoomiSpacing.lg),
@@ -331,7 +428,7 @@ class ItemFormFields extends ConsumerWidget {
         if (state.validationErrors.locationId != null) ...[
           const SizedBox(height: HoomiSpacing.xs),
           Text(
-            _errorText(l10n, state.validationErrors.locationId)!,
+            errorText(state.validationErrors.locationId)!,
             style: TextStyle(color: theme.colorScheme.error),
           ),
         ],
@@ -430,21 +527,6 @@ class ItemFormFields extends ConsumerWidget {
     );
   }
 
-  String? _errorText(AppLocalizations l10n, ItemFormValidationError? error) {
-    switch (error) {
-      case ItemFormValidationError.requiredName:
-        return l10n.itemValidationNameRequired;
-      case ItemFormValidationError.requiredLocation:
-        return l10n.itemValidationLocationRequired;
-      case ItemFormValidationError.requiredQuantity:
-        return l10n.itemValidationQuantityRequired;
-      case ItemFormValidationError.requiredValue:
-        return l10n.itemValidationValueRequired;
-      case null:
-        return null;
-    }
-  }
-
   List<TaxonomyPickerSelection> _selectedLocations(
     List<LocationTreeNode> nodes,
     String locationId,
@@ -493,8 +575,9 @@ class ItemFormFields extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       builder: (context) => LocationSingleSelectPicker(
-        initialSelectedId: state.locationId.isEmpty ? null : state.locationId,
-        onApply: (value) => onChanged(locationId: value ?? ''),
+        initialSelectedId:
+            widget.state.locationId.isEmpty ? null : widget.state.locationId,
+        onApply: (value) => widget.onChanged(locationId: value ?? ''),
       ),
     );
   }
@@ -504,8 +587,8 @@ class ItemFormFields extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       builder: (context) => TagMultiSelectPicker(
-        initialSelectedIds: state.tagIds,
-        onApply: (value) => onChanged(tagIds: value),
+        initialSelectedIds: widget.state.tagIds,
+        onApply: (value) => widget.onChanged(tagIds: value),
       ),
     );
   }
@@ -515,9 +598,10 @@ class ItemFormFields extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       builder: (context) => ItemParentPicker(
-        currentParentId: state.parentId,
-        excludeItemId: state.itemId,
-        onSelect: (id, name) => onChanged(parentId: id, parentName: name),
+        currentParentId: widget.state.parentId,
+        excludeItemId: widget.state.itemId,
+        onSelect: (id, name) =>
+            widget.onChanged(parentId: id, parentName: name),
       ),
     );
   }
