@@ -111,8 +111,8 @@ class ItemDetailState {
   }
 }
 
-final itemDetailControllerProvider = StateNotifierProvider.autoDispose.family
-    <ItemDetailController, ItemDetailState, String>((ref, itemId) {
+final itemDetailControllerProvider = StateNotifierProvider.autoDispose
+    .family<ItemDetailController, ItemDetailState, String>((ref, itemId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ItemDetailController(
@@ -177,10 +177,19 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
   Future<void> uploadPhoto(ItemMediaUploadDraft draft) {
     return _runMediaMutation(() async {
-      final detail = await _repository.uploadAttachment(state.itemId, draft, cancelToken: _cancelToken);
+      final detail = await _repository.uploadAttachment(
+        state.itemId,
+        draft,
+        cancelToken: _cancelToken,
+      );
       return detail;
     });
   }
+
+  /// Alias for [uploadPhoto] that signals intent at call sites (any attachment
+  /// type, not only photos). Delegates to the same repository call.
+  Future<void> uploadAttachment(ItemMediaUploadDraft draft) =>
+      uploadPhoto(draft);
 
   Future<void> updateAttachment(
     String attachmentId,
@@ -199,7 +208,11 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
   Future<void> deleteAttachment(String attachmentId) {
     return _runMediaMutation(() async {
-      await _repository.deleteAttachment(state.itemId, attachmentId, cancelToken: _cancelToken);
+      await _repository.deleteAttachment(
+        state.itemId,
+        attachmentId,
+        cancelToken: _cancelToken,
+      );
       return _repository.fetchItem(state.itemId, cancelToken: _cancelToken);
     });
   }
@@ -227,7 +240,11 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     );
 
     try {
-      final newItem = await _repository.duplicateItem(state.itemId, request, cancelToken: _cancelToken);
+      final newItem = await _repository.duplicateItem(
+        state.itemId,
+        request,
+        cancelToken: _cancelToken,
+      );
       state = state.copyWith(actionStatus: ItemActionStatus.success);
       return newItem;
     } on DioException catch (e) {
@@ -290,7 +307,9 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
       primaryPhotoStatus: ItemPrimaryPhotoStatus.submitting,
     );
 
-    final attachment = previousAttachments.firstWhere((a) => a.id == attachmentId);
+    final attachment = previousAttachments.firstWhere(
+      (a) => a.id == attachmentId,
+    );
 
     try {
       await _repository.updateAttachment(
@@ -331,7 +350,11 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     final newQty = (current + delta).clamp(1, 9999);
     state = state.copyWith(detail: detail.copyWith(quantity: newQty));
     try {
-      await _repository.patchItem(state.itemId, ItemPatchRequest(quantity: newQty), cancelToken: _cancelToken);
+      await _repository.patchItem(
+        state.itemId,
+        ItemPatchRequest(quantity: newQty),
+        cancelToken: _cancelToken,
+      );
     } catch (e) {
       printLog('[ItemDetailController] patchQuantity: $e');
       state = state.copyWith(detail: detail.copyWith(quantity: current));
@@ -354,8 +377,14 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
 
   Future<void> _loadDetail({required bool refreshing}) async {
     try {
-      final detail = await _repository.fetchItem(state.itemId, cancelToken: _cancelToken);
-      final path = await _repository.fetchItemPath(state.itemId, cancelToken: _cancelToken);
+      final detail = await _repository.fetchItem(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
+      final path = await _repository.fetchItemPath(
+        state.itemId,
+        cancelToken: _cancelToken,
+      );
 
       state = state.copyWith(
         status: ItemDetailStatus.loaded,
@@ -403,9 +432,7 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
     }
   }
 
-  Future<void> _runMediaMutation(
-    Future<ItemDetail> Function() action,
-  ) async {
+  Future<void> _runMediaMutation(Future<ItemDetail> Function() action) async {
     state = state.copyWith(
       mediaMutationStatus: ItemMediaMutationStatus.submitting,
       clearMediaMutationError: true,
@@ -418,7 +445,11 @@ class ItemDetailController extends StateNotifier<ItemDetailState> {
         mediaMutationStatus: ItemMediaMutationStatus.success,
       );
     } catch (error) {
-      printError(error, null, '[ItemDetailController] _runMediaMutation failed');
+      printError(
+        error,
+        null,
+        '[ItemDetailController] _runMediaMutation failed',
+      );
       state = state.copyWith(
         mediaMutationStatus: ItemMediaMutationStatus.failure,
         mediaMutationError: error,

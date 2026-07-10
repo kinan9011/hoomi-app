@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/app_exception.dart';
 import 'package:hoomi_app/features/items/data/item_detail_controller.dart';
@@ -32,21 +33,32 @@ void main() {
       ),
     );
     registerFallbackValue(
-      const ItemAttachmentUpdateRequest(
-        type: 'photo',
-        title: 'Updated',
-      ),
+      const ItemAttachmentUpdateRequest(type: 'photo', title: 'Updated'),
     );
   });
 
   setUp(() {
     repository = _MockItemsRepository();
-    controller = ItemDetailController(itemId: 'item-1', repository: repository);
+    controller = ItemDetailController(
+      itemId: 'item-1',
+      repository: repository,
+      cancelToken: CancelToken(),
+    );
   });
 
   test('load fetches item, path, and maintenance', () async {
-    when(() => repository.fetchItem('item-1')).thenAnswer((_) async => detail);
-    when(() => repository.fetchItemPath('item-1')).thenAnswer(
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => detail);
+    when(
+      () => repository.fetchItemPath(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer(
       (_) async => const [
         ItemPathEntry(
           type: ItemPathEntryType.location,
@@ -74,7 +86,10 @@ void main() {
 
   test('typed not found becomes notFound state', () async {
     when(
-      () => repository.fetchItem('item-1'),
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(const NotFoundException(message: 'missing'));
 
     await controller.load();
@@ -83,17 +98,30 @@ void main() {
   });
 
   test('refresh preserve previous detail during failure', () async {
-    when(() => repository.fetchItem('item-1')).thenAnswer((_) async => detail);
-    when(() => repository.fetchItemPath('item-1')).thenAnswer(
-      (_) async => const [],
-    );
-    when(() => repository.fetchItemMaintenance('item-1')).thenAnswer(
-      (_) async => const [],
-    );
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => detail);
+    when(
+      () => repository.fetchItemPath(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const []);
+    when(
+      () => repository.fetchItemMaintenance('item-1'),
+    ).thenAnswer((_) async => const []);
     await controller.load();
 
     final completer = Completer<ItemDetail>();
-    when(() => repository.fetchItem('item-1')).thenAnswer((_) => completer.future);
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) => completer.future);
 
     final refreshFuture = controller.refresh();
     await Future<void>.delayed(Duration.zero);
@@ -109,7 +137,12 @@ void main() {
   });
 
   test('deleteItem updates success state', () async {
-    when(() => repository.deleteItem('item-1')).thenAnswer((_) async {});
+    when(
+      () => repository.deleteItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async {});
 
     await controller.deleteItem();
 
@@ -117,15 +150,27 @@ void main() {
   });
 
   test('media mutation failure preserves saved item detail', () async {
-    when(() => repository.fetchItem('item-1')).thenAnswer((_) async => detail);
-    when(() => repository.fetchItemPath('item-1')).thenAnswer(
-      (_) async => const [],
-    );
-    when(() => repository.fetchItemMaintenance('item-1')).thenAnswer(
-      (_) async => const [],
-    );
     when(
-      () => repository.uploadAttachment('item-1', any()),
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => detail);
+    when(
+      () => repository.fetchItemPath(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const []);
+    when(
+      () => repository.fetchItemMaintenance('item-1'),
+    ).thenAnswer((_) async => const []);
+    when(
+      () => repository.uploadAttachment(
+        'item-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
     ).thenThrow(const NetworkException(message: 'offline'));
     await controller.load();
 
@@ -138,7 +183,66 @@ void main() {
     );
 
     expect(controller.state.detail?.id, 'item-1');
-    expect(controller.state.mediaMutationStatus, ItemMediaMutationStatus.failure);
+    expect(
+      controller.state.mediaMutationStatus,
+      ItemMediaMutationStatus.failure,
+    );
     expect(controller.state.mediaMutationError, isA<NetworkException>());
+  });
+
+  test('uploadAttachment delegates to repository and updates detail', () async {
+    final updatedDetail = detail.copyWith(
+      attachments: [
+        ItemAttachment(
+          id: 'att-1',
+          createdAt: DateTime.parse('2026-07-10T00:00:00.000Z'),
+          updatedAt: DateTime.parse('2026-07-10T00:00:00.000Z'),
+          type: 'photo',
+          path: '/api/v1/items/item-1/attachments/att-1',
+          title: 'photo.jpg',
+        ),
+      ],
+    );
+    when(
+      () => repository.fetchItem(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => detail);
+    when(
+      () => repository.fetchItemPath(
+        'item-1',
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const <ItemPathEntry>[]);
+    when(
+      () => repository.uploadAttachment(
+        'item-1',
+        any(),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => updatedDetail);
+
+    await controller.load();
+    final draft = const ItemMediaUploadDraft(
+      name: 'photo.jpg',
+      filePath: '/tmp/photo.jpg',
+      type: 'photo',
+    );
+
+    await controller.uploadAttachment(draft);
+
+    verify(
+      () => repository.uploadAttachment(
+        'item-1',
+        draft,
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).called(1);
+    expect(controller.state.detail?.attachments.single.id, 'att-1');
+    expect(
+      controller.state.mediaMutationStatus,
+      ItemMediaMutationStatus.success,
+    );
   });
 }
