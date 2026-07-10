@@ -25,7 +25,9 @@ mixin _$MeterCreate {
   MeterType get type => throw _privateConstructorUsedError;
   String get unit => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
+  String? get meterNumber => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
+  bool get active => throw _privateConstructorUsedError;
 
   /// Serializes this MeterCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -49,7 +51,9 @@ abstract class $MeterCreateCopyWith<$Res> {
     MeterType type,
     String unit,
     String icon,
+    String? meterNumber,
     String notes,
+    bool active,
   });
 }
 
@@ -72,7 +76,9 @@ class _$MeterCreateCopyWithImpl<$Res, $Val extends MeterCreate>
     Object? type = null,
     Object? unit = null,
     Object? icon = null,
+    Object? meterNumber = freezed,
     Object? notes = null,
+    Object? active = null,
   }) {
     return _then(
       _value.copyWith(
@@ -92,10 +98,18 @@ class _$MeterCreateCopyWithImpl<$Res, $Val extends MeterCreate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String,
+            meterNumber: freezed == meterNumber
+                ? _value.meterNumber
+                : meterNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
             notes: null == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String,
+            active: null == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -116,7 +130,9 @@ abstract class _$$MeterCreateImplCopyWith<$Res>
     MeterType type,
     String unit,
     String icon,
+    String? meterNumber,
     String notes,
+    bool active,
   });
 }
 
@@ -138,7 +154,9 @@ class __$$MeterCreateImplCopyWithImpl<$Res>
     Object? type = null,
     Object? unit = null,
     Object? icon = null,
+    Object? meterNumber = freezed,
     Object? notes = null,
+    Object? active = null,
   }) {
     return _then(
       _$MeterCreateImpl(
@@ -158,10 +176,18 @@ class __$$MeterCreateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String,
+        meterNumber: freezed == meterNumber
+            ? _value.meterNumber
+            : meterNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
         notes: null == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String,
+        active: null == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -175,7 +201,9 @@ class _$MeterCreateImpl implements _MeterCreate {
     required this.type,
     required this.unit,
     this.icon = 'bolt',
+    this.meterNumber,
     this.notes = '',
+    this.active = true,
   });
 
   factory _$MeterCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -191,12 +219,17 @@ class _$MeterCreateImpl implements _MeterCreate {
   @JsonKey()
   final String icon;
   @override
+  final String? meterNumber;
+  @override
   @JsonKey()
   final String notes;
+  @override
+  @JsonKey()
+  final bool active;
 
   @override
   String toString() {
-    return 'MeterCreate(name: $name, type: $type, unit: $unit, icon: $icon, notes: $notes)';
+    return 'MeterCreate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active)';
   }
 
   @override
@@ -208,12 +241,24 @@ class _$MeterCreateImpl implements _MeterCreate {
             (identical(other.type, type) || other.type == type) &&
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.meterNumber, meterNumber) ||
+                other.meterNumber == meterNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.active, active) || other.active == active));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, type, unit, icon, notes);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    type,
+    unit,
+    icon,
+    meterNumber,
+    notes,
+    active,
+  );
 
   /// Create a copy of MeterCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -235,7 +280,9 @@ abstract class _MeterCreate implements MeterCreate {
     required final MeterType type,
     required final String unit,
     final String icon,
+    final String? meterNumber,
     final String notes,
+    final bool active,
   }) = _$MeterCreateImpl;
 
   factory _MeterCreate.fromJson(Map<String, dynamic> json) =
@@ -250,7 +297,11 @@ abstract class _MeterCreate implements MeterCreate {
   @override
   String get icon;
   @override
+  String? get meterNumber;
+  @override
   String get notes;
+  @override
+  bool get active;
 
   /// Create a copy of MeterCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -270,7 +321,9 @@ mixin _$MeterUpdate {
   MeterType? get type => throw _privateConstructorUsedError;
   String? get unit => throw _privateConstructorUsedError;
   String? get icon => throw _privateConstructorUsedError;
+  String? get meterNumber => throw _privateConstructorUsedError;
   String? get notes => throw _privateConstructorUsedError;
+  bool? get active => throw _privateConstructorUsedError;
 
   /// Serializes this MeterUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -294,7 +347,9 @@ abstract class $MeterUpdateCopyWith<$Res> {
     MeterType? type,
     String? unit,
     String? icon,
+    String? meterNumber,
     String? notes,
+    bool? active,
   });
 }
 
@@ -317,7 +372,9 @@ class _$MeterUpdateCopyWithImpl<$Res, $Val extends MeterUpdate>
     Object? type = freezed,
     Object? unit = freezed,
     Object? icon = freezed,
+    Object? meterNumber = freezed,
     Object? notes = freezed,
+    Object? active = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -337,10 +394,18 @@ class _$MeterUpdateCopyWithImpl<$Res, $Val extends MeterUpdate>
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
                       as String?,
+            meterNumber: freezed == meterNumber
+                ? _value.meterNumber
+                : meterNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
             notes: freezed == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String?,
+            active: freezed == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -361,7 +426,9 @@ abstract class _$$MeterUpdateImplCopyWith<$Res>
     MeterType? type,
     String? unit,
     String? icon,
+    String? meterNumber,
     String? notes,
+    bool? active,
   });
 }
 
@@ -383,7 +450,9 @@ class __$$MeterUpdateImplCopyWithImpl<$Res>
     Object? type = freezed,
     Object? unit = freezed,
     Object? icon = freezed,
+    Object? meterNumber = freezed,
     Object? notes = freezed,
+    Object? active = freezed,
   }) {
     return _then(
       _$MeterUpdateImpl(
@@ -403,10 +472,18 @@ class __$$MeterUpdateImplCopyWithImpl<$Res>
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
                   as String?,
+        meterNumber: freezed == meterNumber
+            ? _value.meterNumber
+            : meterNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
         notes: freezed == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String?,
+        active: freezed == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -420,7 +497,9 @@ class _$MeterUpdateImpl implements _MeterUpdate {
     this.type,
     this.unit,
     this.icon,
+    this.meterNumber,
     this.notes,
+    this.active,
   });
 
   factory _$MeterUpdateImpl.fromJson(Map<String, dynamic> json) =>
@@ -435,11 +514,15 @@ class _$MeterUpdateImpl implements _MeterUpdate {
   @override
   final String? icon;
   @override
+  final String? meterNumber;
+  @override
   final String? notes;
+  @override
+  final bool? active;
 
   @override
   String toString() {
-    return 'MeterUpdate(name: $name, type: $type, unit: $unit, icon: $icon, notes: $notes)';
+    return 'MeterUpdate(name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active)';
   }
 
   @override
@@ -451,12 +534,24 @@ class _$MeterUpdateImpl implements _MeterUpdate {
             (identical(other.type, type) || other.type == type) &&
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.meterNumber, meterNumber) ||
+                other.meterNumber == meterNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.active, active) || other.active == active));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, type, unit, icon, notes);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    type,
+    unit,
+    icon,
+    meterNumber,
+    notes,
+    active,
+  );
 
   /// Create a copy of MeterUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -478,7 +573,9 @@ abstract class _MeterUpdate implements MeterUpdate {
     final MeterType? type,
     final String? unit,
     final String? icon,
+    final String? meterNumber,
     final String? notes,
+    final bool? active,
   }) = _$MeterUpdateImpl;
 
   factory _MeterUpdate.fromJson(Map<String, dynamic> json) =
@@ -493,7 +590,11 @@ abstract class _MeterUpdate implements MeterUpdate {
   @override
   String? get icon;
   @override
+  String? get meterNumber;
+  @override
   String? get notes;
+  @override
+  bool? get active;
 
   /// Create a copy of MeterUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -510,15 +611,20 @@ MeterOut _$MeterOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterOut {
   String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  MeterType get type => throw _privateConstructorUsedError;
+  String get unit => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  String? get meterNumber => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  bool get active => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  MeterType get type => throw _privateConstructorUsedError;
-  String get unit => throw _privateConstructorUsedError;
-  String get icon => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastReadingAt => throw _privateConstructorUsedError;
 
   /// Serializes this MeterOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -537,6 +643,14 @@ abstract class $MeterOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
+    String groupId,
+    String name,
+    MeterType type,
+    String unit,
+    String? icon,
+    String? meterNumber,
+    String notes,
+    bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -547,11 +661,11 @@ abstract class $MeterOutCopyWith<$Res> {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
-    String name,
-    MeterType type,
-    String unit,
-    String icon,
-    String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastReadingAt,
   });
 }
 
@@ -571,13 +685,17 @@ class _$MeterOutCopyWithImpl<$Res, $Val extends MeterOut>
   @override
   $Res call({
     Object? id = null,
-    Object? createdAt = freezed,
-    Object? updatedAt = freezed,
+    Object? groupId = null,
     Object? name = null,
     Object? type = null,
     Object? unit = null,
-    Object? icon = null,
+    Object? icon = freezed,
+    Object? meterNumber = freezed,
     Object? notes = null,
+    Object? active = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? lastReadingAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -585,14 +703,10 @@ class _$MeterOutCopyWithImpl<$Res, $Val extends MeterOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            createdAt: freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            updatedAt: freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -605,14 +719,34 @@ class _$MeterOutCopyWithImpl<$Res, $Val extends MeterOut>
                 ? _value.unit
                 : unit // ignore: cast_nullable_to_non_nullable
                       as String,
-            icon: null == icon
+            icon: freezed == icon
                 ? _value.icon
                 : icon // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
+            meterNumber: freezed == meterNumber
+                ? _value.meterNumber
+                : meterNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
             notes: null == notes
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String,
+            active: null == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            lastReadingAt: freezed == lastReadingAt
+                ? _value.lastReadingAt
+                : lastReadingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
           )
           as $Val,
     );
@@ -630,6 +764,14 @@ abstract class _$$MeterOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
+    String groupId,
+    String name,
+    MeterType type,
+    String unit,
+    String? icon,
+    String? meterNumber,
+    String notes,
+    bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -640,11 +782,11 @@ abstract class _$$MeterOutImplCopyWith<$Res>
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
-    String name,
-    MeterType type,
-    String unit,
-    String icon,
-    String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastReadingAt,
   });
 }
 
@@ -663,13 +805,17 @@ class __$$MeterOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? createdAt = freezed,
-    Object? updatedAt = freezed,
+    Object? groupId = null,
     Object? name = null,
     Object? type = null,
     Object? unit = null,
-    Object? icon = null,
+    Object? icon = freezed,
+    Object? meterNumber = freezed,
     Object? notes = null,
+    Object? active = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? lastReadingAt = freezed,
   }) {
     return _then(
       _$MeterOutImpl(
@@ -677,14 +823,10 @@ class __$$MeterOutImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        createdAt: freezed == createdAt
-            ? _value.createdAt
-            : createdAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        updatedAt: freezed == updatedAt
-            ? _value.updatedAt
-            : updatedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -697,14 +839,34 @@ class __$$MeterOutImplCopyWithImpl<$Res>
             ? _value.unit
             : unit // ignore: cast_nullable_to_non_nullable
                   as String,
-        icon: null == icon
+        icon: freezed == icon
             ? _value.icon
             : icon // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
+        meterNumber: freezed == meterNumber
+            ? _value.meterNumber
+            : meterNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
         notes: null == notes
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String,
+        active: null == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        lastReadingAt: freezed == lastReadingAt
+            ? _value.lastReadingAt
+            : lastReadingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
       ),
     );
   }
@@ -715,6 +877,14 @@ class __$$MeterOutImplCopyWithImpl<$Res>
 class _$MeterOutImpl implements _MeterOut {
   const _$MeterOutImpl({
     required this.id,
+    required this.groupId,
+    required this.name,
+    required this.type,
+    required this.unit,
+    this.icon,
+    this.meterNumber,
+    this.notes = '',
+    this.active = true,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -725,11 +895,11 @@ class _$MeterOutImpl implements _MeterOut {
       toJson: _nullableDateTimeToJson,
     )
     this.updatedAt,
-    required this.name,
-    required this.type,
-    required this.unit,
-    this.icon = 'bolt',
-    this.notes = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.lastReadingAt,
   });
 
   factory _$MeterOutImpl.fromJson(Map<String, dynamic> json) =>
@@ -738,11 +908,7 @@ class _$MeterOutImpl implements _MeterOut {
   @override
   final String id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? createdAt;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? updatedAt;
+  final String groupId;
   @override
   final String name;
   @override
@@ -750,15 +916,28 @@ class _$MeterOutImpl implements _MeterOut {
   @override
   final String unit;
   @override
-  @JsonKey()
-  final String icon;
+  final String? icon;
+  @override
+  final String? meterNumber;
   @override
   @JsonKey()
   final String notes;
+  @override
+  @JsonKey()
+  final bool active;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? lastReadingAt;
 
   @override
   String toString() {
-    return 'MeterOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, type: $type, unit: $unit, icon: $icon, notes: $notes)';
+    return 'MeterOut(id: $id, groupId: $groupId, name: $name, type: $type, unit: $unit, icon: $icon, meterNumber: $meterNumber, notes: $notes, active: $active, createdAt: $createdAt, updatedAt: $updatedAt, lastReadingAt: $lastReadingAt)';
   }
 
   @override
@@ -767,15 +946,21 @@ class _$MeterOutImpl implements _MeterOut {
         (other.runtimeType == runtimeType &&
             other is _$MeterOutImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.unit, unit) || other.unit == unit) &&
             (identical(other.icon, icon) || other.icon == icon) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.meterNumber, meterNumber) ||
+                other.meterNumber == meterNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.active, active) || other.active == active) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.lastReadingAt, lastReadingAt) ||
+                other.lastReadingAt == lastReadingAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -783,13 +968,17 @@ class _$MeterOutImpl implements _MeterOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    createdAt,
-    updatedAt,
+    groupId,
     name,
     type,
     unit,
     icon,
+    meterNumber,
     notes,
+    active,
+    createdAt,
+    updatedAt,
+    lastReadingAt,
   );
 
   /// Create a copy of MeterOut
@@ -809,6 +998,14 @@ class _$MeterOutImpl implements _MeterOut {
 abstract class _MeterOut implements MeterOut {
   const factory _MeterOut({
     required final String id,
+    required final String groupId,
+    required final String name,
+    required final MeterType type,
+    required final String unit,
+    final String? icon,
+    final String? meterNumber,
+    final String notes,
+    final bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -819,11 +1016,11 @@ abstract class _MeterOut implements MeterOut {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? updatedAt,
-    required final String name,
-    required final MeterType type,
-    required final String unit,
-    final String icon,
-    final String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? lastReadingAt,
   }) = _$MeterOutImpl;
 
   factory _MeterOut.fromJson(Map<String, dynamic> json) =
@@ -832,11 +1029,7 @@ abstract class _MeterOut implements MeterOut {
   @override
   String get id;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get createdAt;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get updatedAt;
+  String get groupId;
   @override
   String get name;
   @override
@@ -844,9 +1037,22 @@ abstract class _MeterOut implements MeterOut {
   @override
   String get unit;
   @override
-  String get icon;
+  String? get icon;
+  @override
+  String? get meterNumber;
   @override
   String get notes;
+  @override
+  bool get active;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastReadingAt;
 
   /// Create a copy of MeterOut
   /// with the given fields replaced by the non-null parameter values.
@@ -862,16 +1068,27 @@ MeterContractCreate _$MeterContractCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeterContractCreate {
-  double get allowanceAmount => throw _privateConstructorUsedError;
-  String get allowanceUnit => throw _privateConstructorUsedError;
-  String get costTierRules => throw _privateConstructorUsedError;
+  BillingModel get billingModel => throw _privateConstructorUsedError;
+  String get provider => throw _privateConstructorUsedError;
+  String? get contractNumber => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  PeriodKind get periodKind => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get validFrom => throw _privateConstructorUsedError;
+  DateTime? get validUntil => throw _privateConstructorUsedError;
+  bool get autoRenew => throw _privateConstructorUsedError;
+  double get basePrice => throw _privateConstructorUsedError;
+  double get includedUnits => throw _privateConstructorUsedError;
+  double get unitRate => throw _privateConstructorUsedError;
   double get standingCharge => throw _privateConstructorUsedError;
-  double? get prepaymentAmount => throw _privateConstructorUsedError;
-  BillingCycle get billingCycle => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  StandingChargeCycle get standingChargeCycle =>
+      throw _privateConstructorUsedError;
+  double get prepaymentAmount => throw _privateConstructorUsedError;
+  PrepaymentCycle get prepaymentCycle => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  double get allowanceWarnPercent => throw _privateConstructorUsedError;
 
   /// Serializes this MeterContractCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -891,22 +1108,26 @@ abstract class $MeterContractCreateCopyWith<$Res> {
   ) = _$MeterContractCreateCopyWithImpl<$Res, MeterContractCreate>;
   @useResult
   $Res call({
-    double allowanceAmount,
-    String allowanceUnit,
-    String costTierRules,
+    BillingModel billingModel,
+    String provider,
+    String? contractNumber,
+    String currency,
+    PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime validFrom,
+    DateTime? validUntil,
+    bool autoRenew,
+    double basePrice,
+    double includedUnits,
+    double unitRate,
     double standingCharge,
-    double? prepaymentAmount,
-    BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    StandingChargeCycle standingChargeCycle,
+    double prepaymentAmount,
+    PrepaymentCycle prepaymentCycle,
+    String notes,
+    double allowanceWarnPercent,
   });
 }
 
@@ -925,49 +1146,99 @@ class _$MeterContractCreateCopyWithImpl<$Res, $Val extends MeterContractCreate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? allowanceAmount = null,
-    Object? allowanceUnit = null,
-    Object? costTierRules = null,
+    Object? billingModel = null,
+    Object? provider = null,
+    Object? contractNumber = freezed,
+    Object? currency = null,
+    Object? periodKind = null,
+    Object? periodStart = null,
+    Object? validFrom = null,
+    Object? validUntil = freezed,
+    Object? autoRenew = null,
+    Object? basePrice = null,
+    Object? includedUnits = null,
+    Object? unitRate = null,
     Object? standingCharge = null,
-    Object? prepaymentAmount = freezed,
-    Object? billingCycle = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? standingChargeCycle = null,
+    Object? prepaymentAmount = null,
+    Object? prepaymentCycle = null,
+    Object? notes = null,
+    Object? allowanceWarnPercent = null,
   }) {
     return _then(
       _value.copyWith(
-            allowanceAmount: null == allowanceAmount
-                ? _value.allowanceAmount
-                : allowanceAmount // ignore: cast_nullable_to_non_nullable
+            billingModel: null == billingModel
+                ? _value.billingModel
+                : billingModel // ignore: cast_nullable_to_non_nullable
+                      as BillingModel,
+            provider: null == provider
+                ? _value.provider
+                : provider // ignore: cast_nullable_to_non_nullable
+                      as String,
+            contractNumber: freezed == contractNumber
+                ? _value.contractNumber
+                : contractNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodKind: null == periodKind
+                ? _value.periodKind
+                : periodKind // ignore: cast_nullable_to_non_nullable
+                      as PeriodKind,
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            validFrom: null == validFrom
+                ? _value.validFrom
+                : validFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            validUntil: freezed == validUntil
+                ? _value.validUntil
+                : validUntil // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            autoRenew: null == autoRenew
+                ? _value.autoRenew
+                : autoRenew // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            basePrice: null == basePrice
+                ? _value.basePrice
+                : basePrice // ignore: cast_nullable_to_non_nullable
                       as double,
-            allowanceUnit: null == allowanceUnit
-                ? _value.allowanceUnit
-                : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                      as String,
-            costTierRules: null == costTierRules
-                ? _value.costTierRules
-                : costTierRules // ignore: cast_nullable_to_non_nullable
-                      as String,
+            includedUnits: null == includedUnits
+                ? _value.includedUnits
+                : includedUnits // ignore: cast_nullable_to_non_nullable
+                      as double,
+            unitRate: null == unitRate
+                ? _value.unitRate
+                : unitRate // ignore: cast_nullable_to_non_nullable
+                      as double,
             standingCharge: null == standingCharge
                 ? _value.standingCharge
                 : standingCharge // ignore: cast_nullable_to_non_nullable
                       as double,
-            prepaymentAmount: freezed == prepaymentAmount
+            standingChargeCycle: null == standingChargeCycle
+                ? _value.standingChargeCycle
+                : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                      as StandingChargeCycle,
+            prepaymentAmount: null == prepaymentAmount
                 ? _value.prepaymentAmount
                 : prepaymentAmount // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            billingCycle: null == billingCycle
-                ? _value.billingCycle
-                : billingCycle // ignore: cast_nullable_to_non_nullable
-                      as BillingCycle,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+                      as double,
+            prepaymentCycle: null == prepaymentCycle
+                ? _value.prepaymentCycle
+                : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                      as PrepaymentCycle,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            allowanceWarnPercent: null == allowanceWarnPercent
+                ? _value.allowanceWarnPercent
+                : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                      as double,
           )
           as $Val,
     );
@@ -984,22 +1255,26 @@ abstract class _$$MeterContractCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    double allowanceAmount,
-    String allowanceUnit,
-    String costTierRules,
+    BillingModel billingModel,
+    String provider,
+    String? contractNumber,
+    String currency,
+    PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime validFrom,
+    DateTime? validUntil,
+    bool autoRenew,
+    double basePrice,
+    double includedUnits,
+    double unitRate,
     double standingCharge,
-    double? prepaymentAmount,
-    BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    StandingChargeCycle standingChargeCycle,
+    double prepaymentAmount,
+    PrepaymentCycle prepaymentCycle,
+    String notes,
+    double allowanceWarnPercent,
   });
 }
 
@@ -1017,49 +1292,99 @@ class __$$MeterContractCreateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? allowanceAmount = null,
-    Object? allowanceUnit = null,
-    Object? costTierRules = null,
+    Object? billingModel = null,
+    Object? provider = null,
+    Object? contractNumber = freezed,
+    Object? currency = null,
+    Object? periodKind = null,
+    Object? periodStart = null,
+    Object? validFrom = null,
+    Object? validUntil = freezed,
+    Object? autoRenew = null,
+    Object? basePrice = null,
+    Object? includedUnits = null,
+    Object? unitRate = null,
     Object? standingCharge = null,
-    Object? prepaymentAmount = freezed,
-    Object? billingCycle = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? standingChargeCycle = null,
+    Object? prepaymentAmount = null,
+    Object? prepaymentCycle = null,
+    Object? notes = null,
+    Object? allowanceWarnPercent = null,
   }) {
     return _then(
       _$MeterContractCreateImpl(
-        allowanceAmount: null == allowanceAmount
-            ? _value.allowanceAmount
-            : allowanceAmount // ignore: cast_nullable_to_non_nullable
+        billingModel: null == billingModel
+            ? _value.billingModel
+            : billingModel // ignore: cast_nullable_to_non_nullable
+                  as BillingModel,
+        provider: null == provider
+            ? _value.provider
+            : provider // ignore: cast_nullable_to_non_nullable
+                  as String,
+        contractNumber: freezed == contractNumber
+            ? _value.contractNumber
+            : contractNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodKind: null == periodKind
+            ? _value.periodKind
+            : periodKind // ignore: cast_nullable_to_non_nullable
+                  as PeriodKind,
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        validFrom: null == validFrom
+            ? _value.validFrom
+            : validFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        validUntil: freezed == validUntil
+            ? _value.validUntil
+            : validUntil // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        autoRenew: null == autoRenew
+            ? _value.autoRenew
+            : autoRenew // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        basePrice: null == basePrice
+            ? _value.basePrice
+            : basePrice // ignore: cast_nullable_to_non_nullable
                   as double,
-        allowanceUnit: null == allowanceUnit
-            ? _value.allowanceUnit
-            : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                  as String,
-        costTierRules: null == costTierRules
-            ? _value.costTierRules
-            : costTierRules // ignore: cast_nullable_to_non_nullable
-                  as String,
+        includedUnits: null == includedUnits
+            ? _value.includedUnits
+            : includedUnits // ignore: cast_nullable_to_non_nullable
+                  as double,
+        unitRate: null == unitRate
+            ? _value.unitRate
+            : unitRate // ignore: cast_nullable_to_non_nullable
+                  as double,
         standingCharge: null == standingCharge
             ? _value.standingCharge
             : standingCharge // ignore: cast_nullable_to_non_nullable
                   as double,
-        prepaymentAmount: freezed == prepaymentAmount
+        standingChargeCycle: null == standingChargeCycle
+            ? _value.standingChargeCycle
+            : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                  as StandingChargeCycle,
+        prepaymentAmount: null == prepaymentAmount
             ? _value.prepaymentAmount
             : prepaymentAmount // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        billingCycle: null == billingCycle
-            ? _value.billingCycle
-            : billingCycle // ignore: cast_nullable_to_non_nullable
-                  as BillingCycle,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+                  as double,
+        prepaymentCycle: null == prepaymentCycle
+            ? _value.prepaymentCycle
+            : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                  as PrepaymentCycle,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        allowanceWarnPercent: null == allowanceWarnPercent
+            ? _value.allowanceWarnPercent
+            : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                  as double,
       ),
     );
   }
@@ -1069,51 +1394,85 @@ class __$$MeterContractCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeterContractCreateImpl implements _MeterContractCreate {
   const _$MeterContractCreateImpl({
-    required this.allowanceAmount,
-    required this.allowanceUnit,
-    this.costTierRules = '',
+    required this.billingModel,
+    this.provider = '',
+    this.contractNumber,
+    this.currency = 'EUR',
+    required this.periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.validFrom,
+    this.validUntil,
+    this.autoRenew = false,
+    this.basePrice = 0.0,
+    this.includedUnits = 0.0,
+    this.unitRate = 0.0,
     this.standingCharge = 0.0,
-    this.prepaymentAmount,
-    required this.billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    this.standingChargeCycle = StandingChargeCycle.none,
+    this.prepaymentAmount = 0.0,
+    this.prepaymentCycle = PrepaymentCycle.monthly,
+    this.notes = '',
+    this.allowanceWarnPercent = 90.0,
   });
 
   factory _$MeterContractCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeterContractCreateImplFromJson(json);
 
   @override
-  final double allowanceAmount;
-  @override
-  final String allowanceUnit;
+  final BillingModel billingModel;
   @override
   @JsonKey()
-  final String costTierRules;
+  final String provider;
+  @override
+  final String? contractNumber;
+  @override
+  @JsonKey()
+  final String currency;
+  @override
+  final PeriodKind periodKind;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime periodStart;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime validFrom;
+  @override
+  final DateTime? validUntil;
+  @override
+  @JsonKey()
+  final bool autoRenew;
+  @override
+  @JsonKey()
+  final double basePrice;
+  @override
+  @JsonKey()
+  final double includedUnits;
+  @override
+  @JsonKey()
+  final double unitRate;
   @override
   @JsonKey()
   final double standingCharge;
   @override
-  final double? prepaymentAmount;
+  @JsonKey()
+  final StandingChargeCycle standingChargeCycle;
   @override
-  final BillingCycle billingCycle;
+  @JsonKey()
+  final double prepaymentAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  @JsonKey()
+  final PrepaymentCycle prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final double allowanceWarnPercent;
 
   @override
   String toString() {
-    return 'MeterContractCreate(allowanceAmount: $allowanceAmount, allowanceUnit: $allowanceUnit, costTierRules: $costTierRules, standingCharge: $standingCharge, prepaymentAmount: $prepaymentAmount, billingCycle: $billingCycle, startDate: $startDate, endDate: $endDate)';
+    return 'MeterContractCreate(billingModel: $billingModel, provider: $provider, contractNumber: $contractNumber, currency: $currency, periodKind: $periodKind, periodStart: $periodStart, validFrom: $validFrom, validUntil: $validUntil, autoRenew: $autoRenew, basePrice: $basePrice, includedUnits: $includedUnits, unitRate: $unitRate, standingCharge: $standingCharge, standingChargeCycle: $standingChargeCycle, prepaymentAmount: $prepaymentAmount, prepaymentCycle: $prepaymentCycle, notes: $notes, allowanceWarnPercent: $allowanceWarnPercent)';
   }
 
   @override
@@ -1121,35 +1480,65 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MeterContractCreateImpl &&
-            (identical(other.allowanceAmount, allowanceAmount) ||
-                other.allowanceAmount == allowanceAmount) &&
-            (identical(other.allowanceUnit, allowanceUnit) ||
-                other.allowanceUnit == allowanceUnit) &&
-            (identical(other.costTierRules, costTierRules) ||
-                other.costTierRules == costTierRules) &&
+            (identical(other.billingModel, billingModel) ||
+                other.billingModel == billingModel) &&
+            (identical(other.provider, provider) ||
+                other.provider == provider) &&
+            (identical(other.contractNumber, contractNumber) ||
+                other.contractNumber == contractNumber) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodKind, periodKind) ||
+                other.periodKind == periodKind) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.validFrom, validFrom) ||
+                other.validFrom == validFrom) &&
+            (identical(other.validUntil, validUntil) ||
+                other.validUntil == validUntil) &&
+            (identical(other.autoRenew, autoRenew) ||
+                other.autoRenew == autoRenew) &&
+            (identical(other.basePrice, basePrice) ||
+                other.basePrice == basePrice) &&
+            (identical(other.includedUnits, includedUnits) ||
+                other.includedUnits == includedUnits) &&
+            (identical(other.unitRate, unitRate) ||
+                other.unitRate == unitRate) &&
             (identical(other.standingCharge, standingCharge) ||
                 other.standingCharge == standingCharge) &&
+            (identical(other.standingChargeCycle, standingChargeCycle) ||
+                other.standingChargeCycle == standingChargeCycle) &&
             (identical(other.prepaymentAmount, prepaymentAmount) ||
                 other.prepaymentAmount == prepaymentAmount) &&
-            (identical(other.billingCycle, billingCycle) ||
-                other.billingCycle == billingCycle) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
+            (identical(other.prepaymentCycle, prepaymentCycle) ||
+                other.prepaymentCycle == prepaymentCycle) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.allowanceWarnPercent, allowanceWarnPercent) ||
+                other.allowanceWarnPercent == allowanceWarnPercent));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    allowanceAmount,
-    allowanceUnit,
-    costTierRules,
+    billingModel,
+    provider,
+    contractNumber,
+    currency,
+    periodKind,
+    periodStart,
+    validFrom,
+    validUntil,
+    autoRenew,
+    basePrice,
+    includedUnits,
+    unitRate,
     standingCharge,
+    standingChargeCycle,
     prepaymentAmount,
-    billingCycle,
-    startDate,
-    endDate,
+    prepaymentCycle,
+    notes,
+    allowanceWarnPercent,
   );
 
   /// Create a copy of MeterContractCreate
@@ -1171,45 +1560,69 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
 
 abstract class _MeterContractCreate implements MeterContractCreate {
   const factory _MeterContractCreate({
-    required final double allowanceAmount,
-    required final String allowanceUnit,
-    final String costTierRules,
+    required final BillingModel billingModel,
+    final String provider,
+    final String? contractNumber,
+    final String currency,
+    required final PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime validFrom,
+    final DateTime? validUntil,
+    final bool autoRenew,
+    final double basePrice,
+    final double includedUnits,
+    final double unitRate,
     final double standingCharge,
-    final double? prepaymentAmount,
-    required final BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    final StandingChargeCycle standingChargeCycle,
+    final double prepaymentAmount,
+    final PrepaymentCycle prepaymentCycle,
+    final String notes,
+    final double allowanceWarnPercent,
   }) = _$MeterContractCreateImpl;
 
   factory _MeterContractCreate.fromJson(Map<String, dynamic> json) =
       _$MeterContractCreateImpl.fromJson;
 
   @override
-  double get allowanceAmount;
+  BillingModel get billingModel;
   @override
-  String get allowanceUnit;
+  String get provider;
   @override
-  String get costTierRules;
+  String? get contractNumber;
+  @override
+  String get currency;
+  @override
+  PeriodKind get periodKind;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get validFrom;
+  @override
+  DateTime? get validUntil;
+  @override
+  bool get autoRenew;
+  @override
+  double get basePrice;
+  @override
+  double get includedUnits;
+  @override
+  double get unitRate;
   @override
   double get standingCharge;
   @override
-  double? get prepaymentAmount;
+  StandingChargeCycle get standingChargeCycle;
   @override
-  BillingCycle get billingCycle;
+  double get prepaymentAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  PrepaymentCycle get prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  String get notes;
+  @override
+  double get allowanceWarnPercent;
 
   /// Create a copy of MeterContractCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -1225,16 +1638,28 @@ MeterContractUpdate _$MeterContractUpdateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeterContractUpdate {
-  double? get allowanceAmount => throw _privateConstructorUsedError;
-  String? get allowanceUnit => throw _privateConstructorUsedError;
-  String? get costTierRules => throw _privateConstructorUsedError;
+  BillingModel? get billingModel => throw _privateConstructorUsedError;
+  String? get provider => throw _privateConstructorUsedError;
+  String? get contractNumber => throw _privateConstructorUsedError;
+  String? get currency => throw _privateConstructorUsedError;
+  PeriodKind? get periodKind => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validFrom => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validUntil => throw _privateConstructorUsedError;
+  bool? get autoRenew => throw _privateConstructorUsedError;
+  double? get basePrice => throw _privateConstructorUsedError;
+  double? get includedUnits => throw _privateConstructorUsedError;
+  double? get unitRate => throw _privateConstructorUsedError;
   double? get standingCharge => throw _privateConstructorUsedError;
+  StandingChargeCycle? get standingChargeCycle =>
+      throw _privateConstructorUsedError;
   double? get prepaymentAmount => throw _privateConstructorUsedError;
-  BillingCycle? get billingCycle => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  PrepaymentCycle? get prepaymentCycle => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
+  double? get allowanceWarnPercent => throw _privateConstructorUsedError;
 
   /// Serializes this MeterContractUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1254,22 +1679,36 @@ abstract class $MeterContractUpdateCopyWith<$Res> {
   ) = _$MeterContractUpdateCopyWithImpl<$Res, MeterContractUpdate>;
   @useResult
   $Res call({
-    double? allowanceAmount,
-    String? allowanceUnit,
-    String? costTierRules,
+    BillingModel? billingModel,
+    String? provider,
+    String? contractNumber,
+    String? currency,
+    PeriodKind? periodKind,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    bool? autoRenew,
+    double? basePrice,
+    double? includedUnits,
+    double? unitRate,
     double? standingCharge,
+    StandingChargeCycle? standingChargeCycle,
     double? prepaymentAmount,
-    BillingCycle? billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    PrepaymentCycle? prepaymentCycle,
+    String? notes,
+    double? allowanceWarnPercent,
   });
 }
 
@@ -1288,49 +1727,99 @@ class _$MeterContractUpdateCopyWithImpl<$Res, $Val extends MeterContractUpdate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? allowanceAmount = freezed,
-    Object? allowanceUnit = freezed,
-    Object? costTierRules = freezed,
+    Object? billingModel = freezed,
+    Object? provider = freezed,
+    Object? contractNumber = freezed,
+    Object? currency = freezed,
+    Object? periodKind = freezed,
+    Object? periodStart = freezed,
+    Object? validFrom = freezed,
+    Object? validUntil = freezed,
+    Object? autoRenew = freezed,
+    Object? basePrice = freezed,
+    Object? includedUnits = freezed,
+    Object? unitRate = freezed,
     Object? standingCharge = freezed,
+    Object? standingChargeCycle = freezed,
     Object? prepaymentAmount = freezed,
-    Object? billingCycle = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? prepaymentCycle = freezed,
+    Object? notes = freezed,
+    Object? allowanceWarnPercent = freezed,
   }) {
     return _then(
       _value.copyWith(
-            allowanceAmount: freezed == allowanceAmount
-                ? _value.allowanceAmount
-                : allowanceAmount // ignore: cast_nullable_to_non_nullable
+            billingModel: freezed == billingModel
+                ? _value.billingModel
+                : billingModel // ignore: cast_nullable_to_non_nullable
+                      as BillingModel?,
+            provider: freezed == provider
+                ? _value.provider
+                : provider // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            contractNumber: freezed == contractNumber
+                ? _value.contractNumber
+                : contractNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currency: freezed == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            periodKind: freezed == periodKind
+                ? _value.periodKind
+                : periodKind // ignore: cast_nullable_to_non_nullable
+                      as PeriodKind?,
+            periodStart: freezed == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            validFrom: freezed == validFrom
+                ? _value.validFrom
+                : validFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            validUntil: freezed == validUntil
+                ? _value.validUntil
+                : validUntil // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            autoRenew: freezed == autoRenew
+                ? _value.autoRenew
+                : autoRenew // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            basePrice: freezed == basePrice
+                ? _value.basePrice
+                : basePrice // ignore: cast_nullable_to_non_nullable
                       as double?,
-            allowanceUnit: freezed == allowanceUnit
-                ? _value.allowanceUnit
-                : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            costTierRules: freezed == costTierRules
-                ? _value.costTierRules
-                : costTierRules // ignore: cast_nullable_to_non_nullable
-                      as String?,
+            includedUnits: freezed == includedUnits
+                ? _value.includedUnits
+                : includedUnits // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            unitRate: freezed == unitRate
+                ? _value.unitRate
+                : unitRate // ignore: cast_nullable_to_non_nullable
+                      as double?,
             standingCharge: freezed == standingCharge
                 ? _value.standingCharge
                 : standingCharge // ignore: cast_nullable_to_non_nullable
                       as double?,
+            standingChargeCycle: freezed == standingChargeCycle
+                ? _value.standingChargeCycle
+                : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                      as StandingChargeCycle?,
             prepaymentAmount: freezed == prepaymentAmount
                 ? _value.prepaymentAmount
                 : prepaymentAmount // ignore: cast_nullable_to_non_nullable
                       as double?,
-            billingCycle: freezed == billingCycle
-                ? _value.billingCycle
-                : billingCycle // ignore: cast_nullable_to_non_nullable
-                      as BillingCycle?,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            prepaymentCycle: freezed == prepaymentCycle
+                ? _value.prepaymentCycle
+                : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                      as PrepaymentCycle?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            allowanceWarnPercent: freezed == allowanceWarnPercent
+                ? _value.allowanceWarnPercent
+                : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                      as double?,
           )
           as $Val,
     );
@@ -1347,22 +1836,36 @@ abstract class _$$MeterContractUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    double? allowanceAmount,
-    String? allowanceUnit,
-    String? costTierRules,
+    BillingModel? billingModel,
+    String? provider,
+    String? contractNumber,
+    String? currency,
+    PeriodKind? periodKind,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    bool? autoRenew,
+    double? basePrice,
+    double? includedUnits,
+    double? unitRate,
     double? standingCharge,
+    StandingChargeCycle? standingChargeCycle,
     double? prepaymentAmount,
-    BillingCycle? billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    PrepaymentCycle? prepaymentCycle,
+    String? notes,
+    double? allowanceWarnPercent,
   });
 }
 
@@ -1380,49 +1883,99 @@ class __$$MeterContractUpdateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? allowanceAmount = freezed,
-    Object? allowanceUnit = freezed,
-    Object? costTierRules = freezed,
+    Object? billingModel = freezed,
+    Object? provider = freezed,
+    Object? contractNumber = freezed,
+    Object? currency = freezed,
+    Object? periodKind = freezed,
+    Object? periodStart = freezed,
+    Object? validFrom = freezed,
+    Object? validUntil = freezed,
+    Object? autoRenew = freezed,
+    Object? basePrice = freezed,
+    Object? includedUnits = freezed,
+    Object? unitRate = freezed,
     Object? standingCharge = freezed,
+    Object? standingChargeCycle = freezed,
     Object? prepaymentAmount = freezed,
-    Object? billingCycle = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? prepaymentCycle = freezed,
+    Object? notes = freezed,
+    Object? allowanceWarnPercent = freezed,
   }) {
     return _then(
       _$MeterContractUpdateImpl(
-        allowanceAmount: freezed == allowanceAmount
-            ? _value.allowanceAmount
-            : allowanceAmount // ignore: cast_nullable_to_non_nullable
+        billingModel: freezed == billingModel
+            ? _value.billingModel
+            : billingModel // ignore: cast_nullable_to_non_nullable
+                  as BillingModel?,
+        provider: freezed == provider
+            ? _value.provider
+            : provider // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        contractNumber: freezed == contractNumber
+            ? _value.contractNumber
+            : contractNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currency: freezed == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        periodKind: freezed == periodKind
+            ? _value.periodKind
+            : periodKind // ignore: cast_nullable_to_non_nullable
+                  as PeriodKind?,
+        periodStart: freezed == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        validFrom: freezed == validFrom
+            ? _value.validFrom
+            : validFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        validUntil: freezed == validUntil
+            ? _value.validUntil
+            : validUntil // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        autoRenew: freezed == autoRenew
+            ? _value.autoRenew
+            : autoRenew // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        basePrice: freezed == basePrice
+            ? _value.basePrice
+            : basePrice // ignore: cast_nullable_to_non_nullable
                   as double?,
-        allowanceUnit: freezed == allowanceUnit
-            ? _value.allowanceUnit
-            : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        costTierRules: freezed == costTierRules
-            ? _value.costTierRules
-            : costTierRules // ignore: cast_nullable_to_non_nullable
-                  as String?,
+        includedUnits: freezed == includedUnits
+            ? _value.includedUnits
+            : includedUnits // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        unitRate: freezed == unitRate
+            ? _value.unitRate
+            : unitRate // ignore: cast_nullable_to_non_nullable
+                  as double?,
         standingCharge: freezed == standingCharge
             ? _value.standingCharge
             : standingCharge // ignore: cast_nullable_to_non_nullable
                   as double?,
+        standingChargeCycle: freezed == standingChargeCycle
+            ? _value.standingChargeCycle
+            : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                  as StandingChargeCycle?,
         prepaymentAmount: freezed == prepaymentAmount
             ? _value.prepaymentAmount
             : prepaymentAmount // ignore: cast_nullable_to_non_nullable
                   as double?,
-        billingCycle: freezed == billingCycle
-            ? _value.billingCycle
-            : billingCycle // ignore: cast_nullable_to_non_nullable
-                  as BillingCycle?,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        prepaymentCycle: freezed == prepaymentCycle
+            ? _value.prepaymentCycle
+            : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                  as PrepaymentCycle?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        allowanceWarnPercent: freezed == allowanceWarnPercent
+            ? _value.allowanceWarnPercent
+            : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                  as double?,
       ),
     );
   }
@@ -1432,49 +1985,84 @@ class __$$MeterContractUpdateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeterContractUpdateImpl implements _MeterContractUpdate {
   const _$MeterContractUpdateImpl({
-    this.allowanceAmount,
-    this.allowanceUnit,
-    this.costTierRules,
+    this.billingModel,
+    this.provider,
+    this.contractNumber,
+    this.currency,
+    this.periodKind,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.validUntil,
+    this.autoRenew,
+    this.basePrice,
+    this.includedUnits,
+    this.unitRate,
     this.standingCharge,
+    this.standingChargeCycle,
     this.prepaymentAmount,
-    this.billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    this.prepaymentCycle,
+    this.notes,
+    this.allowanceWarnPercent,
   });
 
   factory _$MeterContractUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeterContractUpdateImplFromJson(json);
 
   @override
-  final double? allowanceAmount;
+  final BillingModel? billingModel;
   @override
-  final String? allowanceUnit;
+  final String? provider;
   @override
-  final String? costTierRules;
+  final String? contractNumber;
+  @override
+  final String? currency;
+  @override
+  final PeriodKind? periodKind;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? periodStart;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? validFrom;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? validUntil;
+  @override
+  final bool? autoRenew;
+  @override
+  final double? basePrice;
+  @override
+  final double? includedUnits;
+  @override
+  final double? unitRate;
   @override
   final double? standingCharge;
   @override
+  final StandingChargeCycle? standingChargeCycle;
+  @override
   final double? prepaymentAmount;
   @override
-  final BillingCycle? billingCycle;
+  final PrepaymentCycle? prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  final String? notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  final double? allowanceWarnPercent;
 
   @override
   String toString() {
-    return 'MeterContractUpdate(allowanceAmount: $allowanceAmount, allowanceUnit: $allowanceUnit, costTierRules: $costTierRules, standingCharge: $standingCharge, prepaymentAmount: $prepaymentAmount, billingCycle: $billingCycle, startDate: $startDate, endDate: $endDate)';
+    return 'MeterContractUpdate(billingModel: $billingModel, provider: $provider, contractNumber: $contractNumber, currency: $currency, periodKind: $periodKind, periodStart: $periodStart, validFrom: $validFrom, validUntil: $validUntil, autoRenew: $autoRenew, basePrice: $basePrice, includedUnits: $includedUnits, unitRate: $unitRate, standingCharge: $standingCharge, standingChargeCycle: $standingChargeCycle, prepaymentAmount: $prepaymentAmount, prepaymentCycle: $prepaymentCycle, notes: $notes, allowanceWarnPercent: $allowanceWarnPercent)';
   }
 
   @override
@@ -1482,35 +2070,65 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MeterContractUpdateImpl &&
-            (identical(other.allowanceAmount, allowanceAmount) ||
-                other.allowanceAmount == allowanceAmount) &&
-            (identical(other.allowanceUnit, allowanceUnit) ||
-                other.allowanceUnit == allowanceUnit) &&
-            (identical(other.costTierRules, costTierRules) ||
-                other.costTierRules == costTierRules) &&
+            (identical(other.billingModel, billingModel) ||
+                other.billingModel == billingModel) &&
+            (identical(other.provider, provider) ||
+                other.provider == provider) &&
+            (identical(other.contractNumber, contractNumber) ||
+                other.contractNumber == contractNumber) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodKind, periodKind) ||
+                other.periodKind == periodKind) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.validFrom, validFrom) ||
+                other.validFrom == validFrom) &&
+            (identical(other.validUntil, validUntil) ||
+                other.validUntil == validUntil) &&
+            (identical(other.autoRenew, autoRenew) ||
+                other.autoRenew == autoRenew) &&
+            (identical(other.basePrice, basePrice) ||
+                other.basePrice == basePrice) &&
+            (identical(other.includedUnits, includedUnits) ||
+                other.includedUnits == includedUnits) &&
+            (identical(other.unitRate, unitRate) ||
+                other.unitRate == unitRate) &&
             (identical(other.standingCharge, standingCharge) ||
                 other.standingCharge == standingCharge) &&
+            (identical(other.standingChargeCycle, standingChargeCycle) ||
+                other.standingChargeCycle == standingChargeCycle) &&
             (identical(other.prepaymentAmount, prepaymentAmount) ||
                 other.prepaymentAmount == prepaymentAmount) &&
-            (identical(other.billingCycle, billingCycle) ||
-                other.billingCycle == billingCycle) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
+            (identical(other.prepaymentCycle, prepaymentCycle) ||
+                other.prepaymentCycle == prepaymentCycle) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.allowanceWarnPercent, allowanceWarnPercent) ||
+                other.allowanceWarnPercent == allowanceWarnPercent));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    allowanceAmount,
-    allowanceUnit,
-    costTierRules,
+    billingModel,
+    provider,
+    contractNumber,
+    currency,
+    periodKind,
+    periodStart,
+    validFrom,
+    validUntil,
+    autoRenew,
+    basePrice,
+    includedUnits,
+    unitRate,
     standingCharge,
+    standingChargeCycle,
     prepaymentAmount,
-    billingCycle,
-    startDate,
-    endDate,
+    prepaymentCycle,
+    notes,
+    allowanceWarnPercent,
   );
 
   /// Create a copy of MeterContractUpdate
@@ -1532,45 +2150,80 @@ class _$MeterContractUpdateImpl implements _MeterContractUpdate {
 
 abstract class _MeterContractUpdate implements MeterContractUpdate {
   const factory _MeterContractUpdate({
-    final double? allowanceAmount,
-    final String? allowanceUnit,
-    final String? costTierRules,
+    final BillingModel? billingModel,
+    final String? provider,
+    final String? contractNumber,
+    final String? currency,
+    final PeriodKind? periodKind,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? validUntil,
+    final bool? autoRenew,
+    final double? basePrice,
+    final double? includedUnits,
+    final double? unitRate,
     final double? standingCharge,
+    final StandingChargeCycle? standingChargeCycle,
     final double? prepaymentAmount,
-    final BillingCycle? billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    final PrepaymentCycle? prepaymentCycle,
+    final String? notes,
+    final double? allowanceWarnPercent,
   }) = _$MeterContractUpdateImpl;
 
   factory _MeterContractUpdate.fromJson(Map<String, dynamic> json) =
       _$MeterContractUpdateImpl.fromJson;
 
   @override
-  double? get allowanceAmount;
+  BillingModel? get billingModel;
   @override
-  String? get allowanceUnit;
+  String? get provider;
   @override
-  String? get costTierRules;
+  String? get contractNumber;
+  @override
+  String? get currency;
+  @override
+  PeriodKind? get periodKind;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get periodStart;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validFrom;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validUntil;
+  @override
+  bool? get autoRenew;
+  @override
+  double? get basePrice;
+  @override
+  double? get includedUnits;
+  @override
+  double? get unitRate;
   @override
   double? get standingCharge;
   @override
+  StandingChargeCycle? get standingChargeCycle;
+  @override
   double? get prepaymentAmount;
   @override
-  BillingCycle? get billingCycle;
+  PrepaymentCycle? get prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  String? get notes;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  double? get allowanceWarnPercent;
 
   /// Create a copy of MeterContractUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -1587,17 +2240,30 @@ MeterContractOut _$MeterContractOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterContractOut {
   String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
   String get meterId => throw _privateConstructorUsedError;
-  double get allowanceAmount => throw _privateConstructorUsedError;
-  String get allowanceUnit => throw _privateConstructorUsedError;
-  String get costTierRules => throw _privateConstructorUsedError;
+  BillingModel get billingModel => throw _privateConstructorUsedError;
+  String get provider => throw _privateConstructorUsedError;
+  String? get contractNumber => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  PeriodKind get periodKind => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get validFrom => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validUntil => throw _privateConstructorUsedError;
+  bool get autoRenew => throw _privateConstructorUsedError;
+  double get basePrice => throw _privateConstructorUsedError;
+  double get includedUnits => throw _privateConstructorUsedError;
+  double get unitRate => throw _privateConstructorUsedError;
   double get standingCharge => throw _privateConstructorUsedError;
-  double? get prepaymentAmount => throw _privateConstructorUsedError;
-  BillingCycle get billingCycle => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate => throw _privateConstructorUsedError;
+  StandingChargeCycle get standingChargeCycle =>
+      throw _privateConstructorUsedError;
+  double get prepaymentAmount => throw _privateConstructorUsedError;
+  PrepaymentCycle get prepaymentCycle => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  double get allowanceWarnPercent => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -1622,23 +2288,32 @@ abstract class $MeterContractOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
-    double allowanceAmount,
-    String allowanceUnit,
-    String costTierRules,
+    BillingModel billingModel,
+    String provider,
+    String? contractNumber,
+    String currency,
+    PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    bool autoRenew,
+    double basePrice,
+    double includedUnits,
+    double unitRate,
     double standingCharge,
-    double? prepaymentAmount,
-    BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    StandingChargeCycle standingChargeCycle,
+    double prepaymentAmount,
+    PrepaymentCycle prepaymentCycle,
+    String notes,
+    double allowanceWarnPercent,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1668,15 +2343,26 @@ class _$MeterContractOutCopyWithImpl<$Res, $Val extends MeterContractOut>
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
-    Object? allowanceAmount = null,
-    Object? allowanceUnit = null,
-    Object? costTierRules = null,
+    Object? billingModel = null,
+    Object? provider = null,
+    Object? contractNumber = freezed,
+    Object? currency = null,
+    Object? periodKind = null,
+    Object? periodStart = null,
+    Object? validFrom = null,
+    Object? validUntil = freezed,
+    Object? autoRenew = null,
+    Object? basePrice = null,
+    Object? includedUnits = null,
+    Object? unitRate = null,
     Object? standingCharge = null,
-    Object? prepaymentAmount = freezed,
-    Object? billingCycle = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? standingChargeCycle = null,
+    Object? prepaymentAmount = null,
+    Object? prepaymentCycle = null,
+    Object? notes = null,
+    Object? allowanceWarnPercent = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -1686,42 +2372,86 @@ class _$MeterContractOutCopyWithImpl<$Res, $Val extends MeterContractOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
             meterId: null == meterId
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
                       as String,
-            allowanceAmount: null == allowanceAmount
-                ? _value.allowanceAmount
-                : allowanceAmount // ignore: cast_nullable_to_non_nullable
+            billingModel: null == billingModel
+                ? _value.billingModel
+                : billingModel // ignore: cast_nullable_to_non_nullable
+                      as BillingModel,
+            provider: null == provider
+                ? _value.provider
+                : provider // ignore: cast_nullable_to_non_nullable
+                      as String,
+            contractNumber: freezed == contractNumber
+                ? _value.contractNumber
+                : contractNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            periodKind: null == periodKind
+                ? _value.periodKind
+                : periodKind // ignore: cast_nullable_to_non_nullable
+                      as PeriodKind,
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            validFrom: null == validFrom
+                ? _value.validFrom
+                : validFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            validUntil: freezed == validUntil
+                ? _value.validUntil
+                : validUntil // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            autoRenew: null == autoRenew
+                ? _value.autoRenew
+                : autoRenew // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            basePrice: null == basePrice
+                ? _value.basePrice
+                : basePrice // ignore: cast_nullable_to_non_nullable
                       as double,
-            allowanceUnit: null == allowanceUnit
-                ? _value.allowanceUnit
-                : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                      as String,
-            costTierRules: null == costTierRules
-                ? _value.costTierRules
-                : costTierRules // ignore: cast_nullable_to_non_nullable
-                      as String,
+            includedUnits: null == includedUnits
+                ? _value.includedUnits
+                : includedUnits // ignore: cast_nullable_to_non_nullable
+                      as double,
+            unitRate: null == unitRate
+                ? _value.unitRate
+                : unitRate // ignore: cast_nullable_to_non_nullable
+                      as double,
             standingCharge: null == standingCharge
                 ? _value.standingCharge
                 : standingCharge // ignore: cast_nullable_to_non_nullable
                       as double,
-            prepaymentAmount: freezed == prepaymentAmount
+            standingChargeCycle: null == standingChargeCycle
+                ? _value.standingChargeCycle
+                : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                      as StandingChargeCycle,
+            prepaymentAmount: null == prepaymentAmount
                 ? _value.prepaymentAmount
                 : prepaymentAmount // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            billingCycle: null == billingCycle
-                ? _value.billingCycle
-                : billingCycle // ignore: cast_nullable_to_non_nullable
-                      as BillingCycle,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+                      as double,
+            prepaymentCycle: null == prepaymentCycle
+                ? _value.prepaymentCycle
+                : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                      as PrepaymentCycle,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            allowanceWarnPercent: null == allowanceWarnPercent
+                ? _value.allowanceWarnPercent
+                : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                      as double,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -1747,23 +2477,32 @@ abstract class _$$MeterContractOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
-    double allowanceAmount,
-    String allowanceUnit,
-    String costTierRules,
+    BillingModel billingModel,
+    String provider,
+    String? contractNumber,
+    String currency,
+    PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    bool autoRenew,
+    double basePrice,
+    double includedUnits,
+    double unitRate,
     double standingCharge,
-    double? prepaymentAmount,
-    BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    StandingChargeCycle standingChargeCycle,
+    double prepaymentAmount,
+    PrepaymentCycle prepaymentCycle,
+    String notes,
+    double allowanceWarnPercent,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1792,15 +2531,26 @@ class __$$MeterContractOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
-    Object? allowanceAmount = null,
-    Object? allowanceUnit = null,
-    Object? costTierRules = null,
+    Object? billingModel = null,
+    Object? provider = null,
+    Object? contractNumber = freezed,
+    Object? currency = null,
+    Object? periodKind = null,
+    Object? periodStart = null,
+    Object? validFrom = null,
+    Object? validUntil = freezed,
+    Object? autoRenew = null,
+    Object? basePrice = null,
+    Object? includedUnits = null,
+    Object? unitRate = null,
     Object? standingCharge = null,
-    Object? prepaymentAmount = freezed,
-    Object? billingCycle = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
+    Object? standingChargeCycle = null,
+    Object? prepaymentAmount = null,
+    Object? prepaymentCycle = null,
+    Object? notes = null,
+    Object? allowanceWarnPercent = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -1810,42 +2560,86 @@ class __$$MeterContractOutImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
         meterId: null == meterId
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
                   as String,
-        allowanceAmount: null == allowanceAmount
-            ? _value.allowanceAmount
-            : allowanceAmount // ignore: cast_nullable_to_non_nullable
+        billingModel: null == billingModel
+            ? _value.billingModel
+            : billingModel // ignore: cast_nullable_to_non_nullable
+                  as BillingModel,
+        provider: null == provider
+            ? _value.provider
+            : provider // ignore: cast_nullable_to_non_nullable
+                  as String,
+        contractNumber: freezed == contractNumber
+            ? _value.contractNumber
+            : contractNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        periodKind: null == periodKind
+            ? _value.periodKind
+            : periodKind // ignore: cast_nullable_to_non_nullable
+                  as PeriodKind,
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        validFrom: null == validFrom
+            ? _value.validFrom
+            : validFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        validUntil: freezed == validUntil
+            ? _value.validUntil
+            : validUntil // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        autoRenew: null == autoRenew
+            ? _value.autoRenew
+            : autoRenew // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        basePrice: null == basePrice
+            ? _value.basePrice
+            : basePrice // ignore: cast_nullable_to_non_nullable
                   as double,
-        allowanceUnit: null == allowanceUnit
-            ? _value.allowanceUnit
-            : allowanceUnit // ignore: cast_nullable_to_non_nullable
-                  as String,
-        costTierRules: null == costTierRules
-            ? _value.costTierRules
-            : costTierRules // ignore: cast_nullable_to_non_nullable
-                  as String,
+        includedUnits: null == includedUnits
+            ? _value.includedUnits
+            : includedUnits // ignore: cast_nullable_to_non_nullable
+                  as double,
+        unitRate: null == unitRate
+            ? _value.unitRate
+            : unitRate // ignore: cast_nullable_to_non_nullable
+                  as double,
         standingCharge: null == standingCharge
             ? _value.standingCharge
             : standingCharge // ignore: cast_nullable_to_non_nullable
                   as double,
-        prepaymentAmount: freezed == prepaymentAmount
+        standingChargeCycle: null == standingChargeCycle
+            ? _value.standingChargeCycle
+            : standingChargeCycle // ignore: cast_nullable_to_non_nullable
+                  as StandingChargeCycle,
+        prepaymentAmount: null == prepaymentAmount
             ? _value.prepaymentAmount
             : prepaymentAmount // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        billingCycle: null == billingCycle
-            ? _value.billingCycle
-            : billingCycle // ignore: cast_nullable_to_non_nullable
-                  as BillingCycle,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+                  as double,
+        prepaymentCycle: null == prepaymentCycle
+            ? _value.prepaymentCycle
+            : prepaymentCycle // ignore: cast_nullable_to_non_nullable
+                  as PrepaymentCycle,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        allowanceWarnPercent: null == allowanceWarnPercent
+            ? _value.allowanceWarnPercent
+            : allowanceWarnPercent // ignore: cast_nullable_to_non_nullable
+                  as double,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -1864,23 +2658,32 @@ class __$$MeterContractOutImplCopyWithImpl<$Res>
 class _$MeterContractOutImpl implements _MeterContractOut {
   const _$MeterContractOutImpl({
     required this.id,
+    required this.groupId,
     required this.meterId,
-    required this.allowanceAmount,
-    required this.allowanceUnit,
-    this.costTierRules = '',
+    required this.billingModel,
+    required this.provider,
+    this.contractNumber,
+    required this.currency,
+    required this.periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.validUntil,
+    required this.autoRenew,
+    this.basePrice = 0.0,
+    this.includedUnits = 0.0,
+    this.unitRate = 0.0,
     this.standingCharge = 0.0,
-    this.prepaymentAmount,
-    required this.billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
+    this.standingChargeCycle = StandingChargeCycle.none,
+    this.prepaymentAmount = 0.0,
+    this.prepaymentCycle = PrepaymentCycle.monthly,
+    this.notes = '',
+    this.allowanceWarnPercent = 90.0,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1899,27 +2702,57 @@ class _$MeterContractOutImpl implements _MeterContractOut {
   @override
   final String id;
   @override
+  final String groupId;
+  @override
   final String meterId;
   @override
-  final double allowanceAmount;
+  final BillingModel billingModel;
   @override
-  final String allowanceUnit;
+  final String provider;
+  @override
+  final String? contractNumber;
+  @override
+  final String currency;
+  @override
+  final PeriodKind periodKind;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime periodStart;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime validFrom;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? validUntil;
+  @override
+  final bool autoRenew;
   @override
   @JsonKey()
-  final String costTierRules;
+  final double basePrice;
+  @override
+  @JsonKey()
+  final double includedUnits;
+  @override
+  @JsonKey()
+  final double unitRate;
   @override
   @JsonKey()
   final double standingCharge;
   @override
-  final double? prepaymentAmount;
+  @JsonKey()
+  final StandingChargeCycle standingChargeCycle;
   @override
-  final BillingCycle billingCycle;
+  @JsonKey()
+  final double prepaymentAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? startDate;
+  @JsonKey()
+  final PrepaymentCycle prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? endDate;
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final double allowanceWarnPercent;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
@@ -1929,7 +2762,7 @@ class _$MeterContractOutImpl implements _MeterContractOut {
 
   @override
   String toString() {
-    return 'MeterContractOut(id: $id, meterId: $meterId, allowanceAmount: $allowanceAmount, allowanceUnit: $allowanceUnit, costTierRules: $costTierRules, standingCharge: $standingCharge, prepaymentAmount: $prepaymentAmount, billingCycle: $billingCycle, startDate: $startDate, endDate: $endDate, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'MeterContractOut(id: $id, groupId: $groupId, meterId: $meterId, billingModel: $billingModel, provider: $provider, contractNumber: $contractNumber, currency: $currency, periodKind: $periodKind, periodStart: $periodStart, validFrom: $validFrom, validUntil: $validUntil, autoRenew: $autoRenew, basePrice: $basePrice, includedUnits: $includedUnits, unitRate: $unitRate, standingCharge: $standingCharge, standingChargeCycle: $standingChargeCycle, prepaymentAmount: $prepaymentAmount, prepaymentCycle: $prepaymentCycle, notes: $notes, allowanceWarnPercent: $allowanceWarnPercent, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -1938,22 +2771,43 @@ class _$MeterContractOutImpl implements _MeterContractOut {
         (other.runtimeType == runtimeType &&
             other is _$MeterContractOutImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
-            (identical(other.allowanceAmount, allowanceAmount) ||
-                other.allowanceAmount == allowanceAmount) &&
-            (identical(other.allowanceUnit, allowanceUnit) ||
-                other.allowanceUnit == allowanceUnit) &&
-            (identical(other.costTierRules, costTierRules) ||
-                other.costTierRules == costTierRules) &&
+            (identical(other.billingModel, billingModel) ||
+                other.billingModel == billingModel) &&
+            (identical(other.provider, provider) ||
+                other.provider == provider) &&
+            (identical(other.contractNumber, contractNumber) ||
+                other.contractNumber == contractNumber) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.periodKind, periodKind) ||
+                other.periodKind == periodKind) &&
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.validFrom, validFrom) ||
+                other.validFrom == validFrom) &&
+            (identical(other.validUntil, validUntil) ||
+                other.validUntil == validUntil) &&
+            (identical(other.autoRenew, autoRenew) ||
+                other.autoRenew == autoRenew) &&
+            (identical(other.basePrice, basePrice) ||
+                other.basePrice == basePrice) &&
+            (identical(other.includedUnits, includedUnits) ||
+                other.includedUnits == includedUnits) &&
+            (identical(other.unitRate, unitRate) ||
+                other.unitRate == unitRate) &&
             (identical(other.standingCharge, standingCharge) ||
                 other.standingCharge == standingCharge) &&
+            (identical(other.standingChargeCycle, standingChargeCycle) ||
+                other.standingChargeCycle == standingChargeCycle) &&
             (identical(other.prepaymentAmount, prepaymentAmount) ||
                 other.prepaymentAmount == prepaymentAmount) &&
-            (identical(other.billingCycle, billingCycle) ||
-                other.billingCycle == billingCycle) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate) &&
+            (identical(other.prepaymentCycle, prepaymentCycle) ||
+                other.prepaymentCycle == prepaymentCycle) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.allowanceWarnPercent, allowanceWarnPercent) ||
+                other.allowanceWarnPercent == allowanceWarnPercent) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -1962,21 +2816,32 @@ class _$MeterContractOutImpl implements _MeterContractOut {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
+    groupId,
     meterId,
-    allowanceAmount,
-    allowanceUnit,
-    costTierRules,
+    billingModel,
+    provider,
+    contractNumber,
+    currency,
+    periodKind,
+    periodStart,
+    validFrom,
+    validUntil,
+    autoRenew,
+    basePrice,
+    includedUnits,
+    unitRate,
     standingCharge,
+    standingChargeCycle,
     prepaymentAmount,
-    billingCycle,
-    startDate,
-    endDate,
+    prepaymentCycle,
+    notes,
+    allowanceWarnPercent,
     createdAt,
     updatedAt,
-  );
+  ]);
 
   /// Create a copy of MeterContractOut
   /// with the given fields replaced by the non-null parameter values.
@@ -1998,23 +2863,32 @@ class _$MeterContractOutImpl implements _MeterContractOut {
 abstract class _MeterContractOut implements MeterContractOut {
   const factory _MeterContractOut({
     required final String id,
+    required final String groupId,
     required final String meterId,
-    required final double allowanceAmount,
-    required final String allowanceUnit,
-    final String costTierRules,
+    required final BillingModel billingModel,
+    required final String provider,
+    final String? contractNumber,
+    required final String currency,
+    required final PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? validUntil,
+    required final bool autoRenew,
+    final double basePrice,
+    final double includedUnits,
+    final double unitRate,
     final double standingCharge,
-    final double? prepaymentAmount,
-    required final BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
+    final StandingChargeCycle standingChargeCycle,
+    final double prepaymentAmount,
+    final PrepaymentCycle prepaymentCycle,
+    final String notes,
+    final double allowanceWarnPercent,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -2033,25 +2907,48 @@ abstract class _MeterContractOut implements MeterContractOut {
   @override
   String get id;
   @override
+  String get groupId;
+  @override
   String get meterId;
   @override
-  double get allowanceAmount;
+  BillingModel get billingModel;
   @override
-  String get allowanceUnit;
+  String get provider;
   @override
-  String get costTierRules;
+  String? get contractNumber;
+  @override
+  String get currency;
+  @override
+  PeriodKind get periodKind;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get validFrom;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get validUntil;
+  @override
+  bool get autoRenew;
+  @override
+  double get basePrice;
+  @override
+  double get includedUnits;
+  @override
+  double get unitRate;
   @override
   double get standingCharge;
   @override
-  double? get prepaymentAmount;
+  StandingChargeCycle get standingChargeCycle;
   @override
-  BillingCycle get billingCycle;
+  double get prepaymentAmount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get startDate;
+  PrepaymentCycle get prepaymentCycle;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get endDate;
+  String get notes;
+  @override
+  double get allowanceWarnPercent;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -2067,84 +2964,83 @@ abstract class _MeterContractOut implements MeterContractOut {
       throw _privateConstructorUsedError;
 }
 
-MeterReadingCreate _$MeterReadingCreateFromJson(Map<String, dynamic> json) {
-  return _MeterReadingCreate.fromJson(json);
+PrepaymentAdjustmentCreate _$PrepaymentAdjustmentCreateFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PrepaymentAdjustmentCreate.fromJson(json);
 }
 
 /// @nodoc
-mixin _$MeterReadingCreate {
-  double get value => throw _privateConstructorUsedError;
-  ReadingMode get mode => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+mixin _$PrepaymentAdjustmentCreate {
+  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get effectiveFrom => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
 
-  /// Serializes this MeterReadingCreate to a JSON map.
+  /// Serializes this PrepaymentAdjustmentCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of MeterReadingCreate
+  /// Create a copy of PrepaymentAdjustmentCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $MeterReadingCreateCopyWith<MeterReadingCreate> get copyWith =>
-      throw _privateConstructorUsedError;
+  $PrepaymentAdjustmentCreateCopyWith<PrepaymentAdjustmentCreate>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $MeterReadingCreateCopyWith<$Res> {
-  factory $MeterReadingCreateCopyWith(
-    MeterReadingCreate value,
-    $Res Function(MeterReadingCreate) then,
-  ) = _$MeterReadingCreateCopyWithImpl<$Res, MeterReadingCreate>;
+abstract class $PrepaymentAdjustmentCreateCopyWith<$Res> {
+  factory $PrepaymentAdjustmentCreateCopyWith(
+    PrepaymentAdjustmentCreate value,
+    $Res Function(PrepaymentAdjustmentCreate) then,
+  ) =
+      _$PrepaymentAdjustmentCreateCopyWithImpl<
+        $Res,
+        PrepaymentAdjustmentCreate
+      >;
   @useResult
   $Res call({
-    double value,
-    ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    String notes,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime effectiveFrom,
+    String note,
   });
 }
 
 /// @nodoc
-class _$MeterReadingCreateCopyWithImpl<$Res, $Val extends MeterReadingCreate>
-    implements $MeterReadingCreateCopyWith<$Res> {
-  _$MeterReadingCreateCopyWithImpl(this._value, this._then);
+class _$PrepaymentAdjustmentCreateCopyWithImpl<
+  $Res,
+  $Val extends PrepaymentAdjustmentCreate
+>
+    implements $PrepaymentAdjustmentCreateCopyWith<$Res> {
+  _$PrepaymentAdjustmentCreateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of MeterReadingCreate
+  /// Create a copy of PrepaymentAdjustmentCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
+    Object? amount = null,
+    Object? effectiveFrom = null,
+    Object? note = null,
   }) {
     return _then(
       _value.copyWith(
-            value: null == value
-                ? _value.value
-                : value // ignore: cast_nullable_to_non_nullable
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
                       as double,
-            mode: null == mode
-                ? _value.mode
-                : mode // ignore: cast_nullable_to_non_nullable
-                      as ReadingMode,
-            recordedAt: freezed == recordedAt
-                ? _value.recordedAt
-                : recordedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            effectiveFrom: null == effectiveFrom
+                ? _value.effectiveFrom
+                : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -2153,62 +3049,57 @@ class _$MeterReadingCreateCopyWithImpl<$Res, $Val extends MeterReadingCreate>
 }
 
 /// @nodoc
-abstract class _$$MeterReadingCreateImplCopyWith<$Res>
-    implements $MeterReadingCreateCopyWith<$Res> {
-  factory _$$MeterReadingCreateImplCopyWith(
-    _$MeterReadingCreateImpl value,
-    $Res Function(_$MeterReadingCreateImpl) then,
-  ) = __$$MeterReadingCreateImplCopyWithImpl<$Res>;
+abstract class _$$PrepaymentAdjustmentCreateImplCopyWith<$Res>
+    implements $PrepaymentAdjustmentCreateCopyWith<$Res> {
+  factory _$$PrepaymentAdjustmentCreateImplCopyWith(
+    _$PrepaymentAdjustmentCreateImpl value,
+    $Res Function(_$PrepaymentAdjustmentCreateImpl) then,
+  ) = __$$PrepaymentAdjustmentCreateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
-    double value,
-    ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    String notes,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime effectiveFrom,
+    String note,
   });
 }
 
 /// @nodoc
-class __$$MeterReadingCreateImplCopyWithImpl<$Res>
-    extends _$MeterReadingCreateCopyWithImpl<$Res, _$MeterReadingCreateImpl>
-    implements _$$MeterReadingCreateImplCopyWith<$Res> {
-  __$$MeterReadingCreateImplCopyWithImpl(
-    _$MeterReadingCreateImpl _value,
-    $Res Function(_$MeterReadingCreateImpl) _then,
+class __$$PrepaymentAdjustmentCreateImplCopyWithImpl<$Res>
+    extends
+        _$PrepaymentAdjustmentCreateCopyWithImpl<
+          $Res,
+          _$PrepaymentAdjustmentCreateImpl
+        >
+    implements _$$PrepaymentAdjustmentCreateImplCopyWith<$Res> {
+  __$$PrepaymentAdjustmentCreateImplCopyWithImpl(
+    _$PrepaymentAdjustmentCreateImpl _value,
+    $Res Function(_$PrepaymentAdjustmentCreateImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of MeterReadingCreate
+  /// Create a copy of PrepaymentAdjustmentCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
+    Object? amount = null,
+    Object? effectiveFrom = null,
+    Object? note = null,
   }) {
     return _then(
-      _$MeterReadingCreateImpl(
-        value: null == value
-            ? _value.value
-            : value // ignore: cast_nullable_to_non_nullable
+      _$PrepaymentAdjustmentCreateImpl(
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
                   as double,
-        mode: null == mode
-            ? _value.mode
-            : mode // ignore: cast_nullable_to_non_nullable
-                  as ReadingMode,
-        recordedAt: freezed == recordedAt
-            ? _value.recordedAt
-            : recordedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        effectiveFrom: null == effectiveFrom
+            ? _value.effectiveFrom
+            : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -2217,177 +3108,418 @@ class __$$MeterReadingCreateImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$MeterReadingCreateImpl implements _MeterReadingCreate {
-  const _$MeterReadingCreateImpl({
-    required this.value,
-    required this.mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    required this.recordedAt,
-    this.notes = '',
+class _$PrepaymentAdjustmentCreateImpl implements _PrepaymentAdjustmentCreate {
+  const _$PrepaymentAdjustmentCreateImpl({
+    this.amount = 0.0,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.effectiveFrom,
+    this.note = '',
   });
 
-  factory _$MeterReadingCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$MeterReadingCreateImplFromJson(json);
+  factory _$PrepaymentAdjustmentCreateImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$PrepaymentAdjustmentCreateImplFromJson(json);
 
   @override
-  final double value;
+  @JsonKey()
+  final double amount;
   @override
-  final ReadingMode mode;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? recordedAt;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime effectiveFrom;
   @override
   @JsonKey()
-  final String notes;
+  final String note;
 
   @override
   String toString() {
-    return 'MeterReadingCreate(value: $value, mode: $mode, recordedAt: $recordedAt, notes: $notes)';
+    return 'PrepaymentAdjustmentCreate(amount: $amount, effectiveFrom: $effectiveFrom, note: $note)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$MeterReadingCreateImpl &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.mode, mode) || other.mode == mode) &&
-            (identical(other.recordedAt, recordedAt) ||
-                other.recordedAt == recordedAt) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            other is _$PrepaymentAdjustmentCreateImpl &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.effectiveFrom, effectiveFrom) ||
+                other.effectiveFrom == effectiveFrom) &&
+            (identical(other.note, note) || other.note == note));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, value, mode, recordedAt, notes);
+  int get hashCode => Object.hash(runtimeType, amount, effectiveFrom, note);
 
-  /// Create a copy of MeterReadingCreate
+  /// Create a copy of PrepaymentAdjustmentCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$MeterReadingCreateImplCopyWith<_$MeterReadingCreateImpl> get copyWith =>
-      __$$MeterReadingCreateImplCopyWithImpl<_$MeterReadingCreateImpl>(
-        this,
-        _$identity,
-      );
+  _$$PrepaymentAdjustmentCreateImplCopyWith<_$PrepaymentAdjustmentCreateImpl>
+  get copyWith =>
+      __$$PrepaymentAdjustmentCreateImplCopyWithImpl<
+        _$PrepaymentAdjustmentCreateImpl
+      >(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MeterReadingCreateImplToJson(this);
+    return _$$PrepaymentAdjustmentCreateImplToJson(this);
   }
 }
 
-abstract class _MeterReadingCreate implements MeterReadingCreate {
-  const factory _MeterReadingCreate({
-    required final double value,
-    required final ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    required final DateTime? recordedAt,
-    final String notes,
-  }) = _$MeterReadingCreateImpl;
+abstract class _PrepaymentAdjustmentCreate
+    implements PrepaymentAdjustmentCreate {
+  const factory _PrepaymentAdjustmentCreate({
+    final double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime effectiveFrom,
+    final String note,
+  }) = _$PrepaymentAdjustmentCreateImpl;
 
-  factory _MeterReadingCreate.fromJson(Map<String, dynamic> json) =
-      _$MeterReadingCreateImpl.fromJson;
+  factory _PrepaymentAdjustmentCreate.fromJson(Map<String, dynamic> json) =
+      _$PrepaymentAdjustmentCreateImpl.fromJson;
 
   @override
-  double get value;
+  double get amount;
   @override
-  ReadingMode get mode;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get effectiveFrom;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt;
-  @override
-  String get notes;
+  String get note;
 
-  /// Create a copy of MeterReadingCreate
+  /// Create a copy of PrepaymentAdjustmentCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$MeterReadingCreateImplCopyWith<_$MeterReadingCreateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$PrepaymentAdjustmentCreateImplCopyWith<_$PrepaymentAdjustmentCreateImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
-MeterReadingOut _$MeterReadingOutFromJson(Map<String, dynamic> json) {
-  return _MeterReadingOut.fromJson(json);
+PrepaymentAdjustmentUpdate _$PrepaymentAdjustmentUpdateFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PrepaymentAdjustmentUpdate.fromJson(json);
 }
 
 /// @nodoc
-mixin _$MeterReadingOut {
-  String get id => throw _privateConstructorUsedError;
-  String get meterId => throw _privateConstructorUsedError;
-  double get value => throw _privateConstructorUsedError;
-  ReadingMode get mode => throw _privateConstructorUsedError;
+mixin _$PrepaymentAdjustmentUpdate {
+  double? get amount => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get effectiveFrom => throw _privateConstructorUsedError;
+  String? get note => throw _privateConstructorUsedError;
 
-  /// Serializes this MeterReadingOut to a JSON map.
+  /// Serializes this PrepaymentAdjustmentUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of MeterReadingOut
+  /// Create a copy of PrepaymentAdjustmentUpdate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $MeterReadingOutCopyWith<MeterReadingOut> get copyWith =>
-      throw _privateConstructorUsedError;
+  $PrepaymentAdjustmentUpdateCopyWith<PrepaymentAdjustmentUpdate>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $MeterReadingOutCopyWith<$Res> {
-  factory $MeterReadingOutCopyWith(
-    MeterReadingOut value,
-    $Res Function(MeterReadingOut) then,
-  ) = _$MeterReadingOutCopyWithImpl<$Res, MeterReadingOut>;
+abstract class $PrepaymentAdjustmentUpdateCopyWith<$Res> {
+  factory $PrepaymentAdjustmentUpdateCopyWith(
+    PrepaymentAdjustmentUpdate value,
+    $Res Function(PrepaymentAdjustmentUpdate) then,
+  ) =
+      _$PrepaymentAdjustmentUpdateCopyWithImpl<
+        $Res,
+        PrepaymentAdjustmentUpdate
+      >;
   @useResult
   $Res call({
-    String id,
-    String meterId,
-    double value,
-    ReadingMode mode,
+    double? amount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    DateTime? recordedAt,
-    String notes,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? createdAt,
+    DateTime? effectiveFrom,
+    String? note,
   });
 }
 
 /// @nodoc
-class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
-    implements $MeterReadingOutCopyWith<$Res> {
-  _$MeterReadingOutCopyWithImpl(this._value, this._then);
+class _$PrepaymentAdjustmentUpdateCopyWithImpl<
+  $Res,
+  $Val extends PrepaymentAdjustmentUpdate
+>
+    implements $PrepaymentAdjustmentUpdateCopyWith<$Res> {
+  _$PrepaymentAdjustmentUpdateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of MeterReadingOut
+  /// Create a copy of PrepaymentAdjustmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = freezed,
+    Object? effectiveFrom = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            effectiveFrom: freezed == effectiveFrom
+                ? _value.effectiveFrom
+                : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            note: freezed == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PrepaymentAdjustmentUpdateImplCopyWith<$Res>
+    implements $PrepaymentAdjustmentUpdateCopyWith<$Res> {
+  factory _$$PrepaymentAdjustmentUpdateImplCopyWith(
+    _$PrepaymentAdjustmentUpdateImpl value,
+    $Res Function(_$PrepaymentAdjustmentUpdateImpl) then,
+  ) = __$$PrepaymentAdjustmentUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double? amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? effectiveFrom,
+    String? note,
+  });
+}
+
+/// @nodoc
+class __$$PrepaymentAdjustmentUpdateImplCopyWithImpl<$Res>
+    extends
+        _$PrepaymentAdjustmentUpdateCopyWithImpl<
+          $Res,
+          _$PrepaymentAdjustmentUpdateImpl
+        >
+    implements _$$PrepaymentAdjustmentUpdateImplCopyWith<$Res> {
+  __$$PrepaymentAdjustmentUpdateImplCopyWithImpl(
+    _$PrepaymentAdjustmentUpdateImpl _value,
+    $Res Function(_$PrepaymentAdjustmentUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PrepaymentAdjustmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = freezed,
+    Object? effectiveFrom = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(
+      _$PrepaymentAdjustmentUpdateImpl(
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        effectiveFrom: freezed == effectiveFrom
+            ? _value.effectiveFrom
+            : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        note: freezed == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PrepaymentAdjustmentUpdateImpl implements _PrepaymentAdjustmentUpdate {
+  const _$PrepaymentAdjustmentUpdateImpl({
+    this.amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.effectiveFrom,
+    this.note,
+  });
+
+  factory _$PrepaymentAdjustmentUpdateImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$PrepaymentAdjustmentUpdateImplFromJson(json);
+
+  @override
+  final double? amount;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? effectiveFrom;
+  @override
+  final String? note;
+
+  @override
+  String toString() {
+    return 'PrepaymentAdjustmentUpdate(amount: $amount, effectiveFrom: $effectiveFrom, note: $note)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PrepaymentAdjustmentUpdateImpl &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.effectiveFrom, effectiveFrom) ||
+                other.effectiveFrom == effectiveFrom) &&
+            (identical(other.note, note) || other.note == note));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, amount, effectiveFrom, note);
+
+  /// Create a copy of PrepaymentAdjustmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PrepaymentAdjustmentUpdateImplCopyWith<_$PrepaymentAdjustmentUpdateImpl>
+  get copyWith =>
+      __$$PrepaymentAdjustmentUpdateImplCopyWithImpl<
+        _$PrepaymentAdjustmentUpdateImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrepaymentAdjustmentUpdateImplToJson(this);
+  }
+}
+
+abstract class _PrepaymentAdjustmentUpdate
+    implements PrepaymentAdjustmentUpdate {
+  const factory _PrepaymentAdjustmentUpdate({
+    final double? amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? effectiveFrom,
+    final String? note,
+  }) = _$PrepaymentAdjustmentUpdateImpl;
+
+  factory _PrepaymentAdjustmentUpdate.fromJson(Map<String, dynamic> json) =
+      _$PrepaymentAdjustmentUpdateImpl.fromJson;
+
+  @override
+  double? get amount;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get effectiveFrom;
+  @override
+  String? get note;
+
+  /// Create a copy of PrepaymentAdjustmentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrepaymentAdjustmentUpdateImplCopyWith<_$PrepaymentAdjustmentUpdateImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+PrepaymentAdjustmentOut _$PrepaymentAdjustmentOutFromJson(
+  Map<String, dynamic> json,
+) {
+  return _PrepaymentAdjustmentOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PrepaymentAdjustmentOut {
+  String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
+  String get contractId => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get effectiveFrom => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PrepaymentAdjustmentOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PrepaymentAdjustmentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PrepaymentAdjustmentOutCopyWith<PrepaymentAdjustmentOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PrepaymentAdjustmentOutCopyWith<$Res> {
+  factory $PrepaymentAdjustmentOutCopyWith(
+    PrepaymentAdjustmentOut value,
+    $Res Function(PrepaymentAdjustmentOut) then,
+  ) = _$PrepaymentAdjustmentOutCopyWithImpl<$Res, PrepaymentAdjustmentOut>;
+  @useResult
+  $Res call({
+    String id,
+    String groupId,
+    String contractId,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime effectiveFrom,
+    String note,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$PrepaymentAdjustmentOutCopyWithImpl<
+  $Res,
+  $Val extends PrepaymentAdjustmentOut
+>
+    implements $PrepaymentAdjustmentOutCopyWith<$Res> {
+  _$PrepaymentAdjustmentOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PrepaymentAdjustmentOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? meterId = null,
-    Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
+    Object? groupId = null,
+    Object? contractId = null,
+    Object? amount = null,
+    Object? effectiveFrom = null,
+    Object? note = null,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2395,29 +3527,33 @@ class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            meterId: null == meterId
-                ? _value.meterId
-                : meterId // ignore: cast_nullable_to_non_nullable
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
                       as String,
-            value: null == value
-                ? _value.value
-                : value // ignore: cast_nullable_to_non_nullable
+            contractId: null == contractId
+                ? _value.contractId
+                : contractId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
                       as double,
-            mode: null == mode
-                ? _value.mode
-                : mode // ignore: cast_nullable_to_non_nullable
-                      as ReadingMode,
-            recordedAt: freezed == recordedAt
-                ? _value.recordedAt
-                : recordedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            effectiveFrom: null == effectiveFrom
+                ? _value.effectiveFrom
+                : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
                       as String,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
           )
           as $Val,
@@ -2426,84 +3562,95 @@ class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
 }
 
 /// @nodoc
-abstract class _$$MeterReadingOutImplCopyWith<$Res>
-    implements $MeterReadingOutCopyWith<$Res> {
-  factory _$$MeterReadingOutImplCopyWith(
-    _$MeterReadingOutImpl value,
-    $Res Function(_$MeterReadingOutImpl) then,
-  ) = __$$MeterReadingOutImplCopyWithImpl<$Res>;
+abstract class _$$PrepaymentAdjustmentOutImplCopyWith<$Res>
+    implements $PrepaymentAdjustmentOutCopyWith<$Res> {
+  factory _$$PrepaymentAdjustmentOutImplCopyWith(
+    _$PrepaymentAdjustmentOutImpl value,
+    $Res Function(_$PrepaymentAdjustmentOutImpl) then,
+  ) = __$$PrepaymentAdjustmentOutImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
     String id,
-    String meterId,
-    double value,
-    ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    String notes,
+    String groupId,
+    String contractId,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime effectiveFrom,
+    String note,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   });
 }
 
 /// @nodoc
-class __$$MeterReadingOutImplCopyWithImpl<$Res>
-    extends _$MeterReadingOutCopyWithImpl<$Res, _$MeterReadingOutImpl>
-    implements _$$MeterReadingOutImplCopyWith<$Res> {
-  __$$MeterReadingOutImplCopyWithImpl(
-    _$MeterReadingOutImpl _value,
-    $Res Function(_$MeterReadingOutImpl) _then,
+class __$$PrepaymentAdjustmentOutImplCopyWithImpl<$Res>
+    extends
+        _$PrepaymentAdjustmentOutCopyWithImpl<
+          $Res,
+          _$PrepaymentAdjustmentOutImpl
+        >
+    implements _$$PrepaymentAdjustmentOutImplCopyWith<$Res> {
+  __$$PrepaymentAdjustmentOutImplCopyWithImpl(
+    _$PrepaymentAdjustmentOutImpl _value,
+    $Res Function(_$PrepaymentAdjustmentOutImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of MeterReadingOut
+  /// Create a copy of PrepaymentAdjustmentOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? meterId = null,
-    Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
+    Object? groupId = null,
+    Object? contractId = null,
+    Object? amount = null,
+    Object? effectiveFrom = null,
+    Object? note = null,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
-      _$MeterReadingOutImpl(
+      _$PrepaymentAdjustmentOutImpl(
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        meterId: null == meterId
-            ? _value.meterId
-            : meterId // ignore: cast_nullable_to_non_nullable
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
                   as String,
-        value: null == value
-            ? _value.value
-            : value // ignore: cast_nullable_to_non_nullable
+        contractId: null == contractId
+            ? _value.contractId
+            : contractId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
                   as double,
-        mode: null == mode
-            ? _value.mode
-            : mode // ignore: cast_nullable_to_non_nullable
-                  as ReadingMode,
-        recordedAt: freezed == recordedAt
-            ? _value.recordedAt
-            : recordedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        effectiveFrom: null == effectiveFrom
+            ? _value.effectiveFrom
+            : effectiveFrom // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
                   as String,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
       ),
     );
@@ -2512,65 +3659,73 @@ class __$$MeterReadingOutImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$MeterReadingOutImpl implements _MeterReadingOut {
-  const _$MeterReadingOutImpl({
+class _$PrepaymentAdjustmentOutImpl implements _PrepaymentAdjustmentOut {
+  const _$PrepaymentAdjustmentOutImpl({
     required this.id,
-    required this.meterId,
-    required this.value,
-    required this.mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    required this.recordedAt,
-    this.notes = '',
+    required this.groupId,
+    required this.contractId,
+    required this.amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.effectiveFrom,
+    this.note = '',
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
   });
 
-  factory _$MeterReadingOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$MeterReadingOutImplFromJson(json);
+  factory _$PrepaymentAdjustmentOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PrepaymentAdjustmentOutImplFromJson(json);
 
   @override
   final String id;
   @override
-  final String meterId;
+  final String groupId;
   @override
-  final double value;
+  final String contractId;
   @override
-  final ReadingMode mode;
+  final double amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? recordedAt;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime effectiveFrom;
   @override
   @JsonKey()
-  final String notes;
+  final String note;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
 
   @override
   String toString() {
-    return 'MeterReadingOut(id: $id, meterId: $meterId, value: $value, mode: $mode, recordedAt: $recordedAt, notes: $notes, createdAt: $createdAt)';
+    return 'PrepaymentAdjustmentOut(id: $id, groupId: $groupId, contractId: $contractId, amount: $amount, effectiveFrom: $effectiveFrom, note: $note, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$MeterReadingOutImpl &&
+            other is _$PrepaymentAdjustmentOutImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.meterId, meterId) || other.meterId == meterId) &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.mode, mode) || other.mode == mode) &&
-            (identical(other.recordedAt, recordedAt) ||
-                other.recordedAt == recordedAt) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.contractId, contractId) ||
+                other.contractId == contractId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.effectiveFrom, effectiveFrom) ||
+                other.effectiveFrom == effectiveFrom) &&
+            (identical(other.note, note) || other.note == note) &&
             (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2578,75 +3733,886 @@ class _$MeterReadingOutImpl implements _MeterReadingOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    meterId,
-    value,
-    mode,
-    recordedAt,
-    notes,
+    groupId,
+    contractId,
+    amount,
+    effectiveFrom,
+    note,
     createdAt,
+    updatedAt,
   );
 
-  /// Create a copy of MeterReadingOut
+  /// Create a copy of PrepaymentAdjustmentOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$MeterReadingOutImplCopyWith<_$MeterReadingOutImpl> get copyWith =>
-      __$$MeterReadingOutImplCopyWithImpl<_$MeterReadingOutImpl>(
+  _$$PrepaymentAdjustmentOutImplCopyWith<_$PrepaymentAdjustmentOutImpl>
+  get copyWith =>
+      __$$PrepaymentAdjustmentOutImplCopyWithImpl<
+        _$PrepaymentAdjustmentOutImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PrepaymentAdjustmentOutImplToJson(this);
+  }
+}
+
+abstract class _PrepaymentAdjustmentOut implements PrepaymentAdjustmentOut {
+  const factory _PrepaymentAdjustmentOut({
+    required final String id,
+    required final String groupId,
+    required final String contractId,
+    required final double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime effectiveFrom,
+    final String note,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$PrepaymentAdjustmentOutImpl;
+
+  factory _PrepaymentAdjustmentOut.fromJson(Map<String, dynamic> json) =
+      _$PrepaymentAdjustmentOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get groupId;
+  @override
+  String get contractId;
+  @override
+  double get amount;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get effectiveFrom;
+  @override
+  String get note;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of PrepaymentAdjustmentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PrepaymentAdjustmentOutImplCopyWith<_$PrepaymentAdjustmentOutImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+MeterPaymentCreate _$MeterPaymentCreateFromJson(Map<String, dynamic> json) {
+  return _MeterPaymentCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MeterPaymentCreate {
+  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get paidAt => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
+
+  /// Serializes this MeterPaymentCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MeterPaymentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MeterPaymentCreateCopyWith<MeterPaymentCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MeterPaymentCreateCopyWith<$Res> {
+  factory $MeterPaymentCreateCopyWith(
+    MeterPaymentCreate value,
+    $Res Function(MeterPaymentCreate) then,
+  ) = _$MeterPaymentCreateCopyWithImpl<$Res, MeterPaymentCreate>;
+  @useResult
+  $Res call({
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime paidAt,
+    String note,
+  });
+}
+
+/// @nodoc
+class _$MeterPaymentCreateCopyWithImpl<$Res, $Val extends MeterPaymentCreate>
+    implements $MeterPaymentCreateCopyWith<$Res> {
+  _$MeterPaymentCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MeterPaymentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = null,
+    Object? paidAt = null,
+    Object? note = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            paidAt: null == paidAt
+                ? _value.paidAt
+                : paidAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MeterPaymentCreateImplCopyWith<$Res>
+    implements $MeterPaymentCreateCopyWith<$Res> {
+  factory _$$MeterPaymentCreateImplCopyWith(
+    _$MeterPaymentCreateImpl value,
+    $Res Function(_$MeterPaymentCreateImpl) then,
+  ) = __$$MeterPaymentCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime paidAt,
+    String note,
+  });
+}
+
+/// @nodoc
+class __$$MeterPaymentCreateImplCopyWithImpl<$Res>
+    extends _$MeterPaymentCreateCopyWithImpl<$Res, _$MeterPaymentCreateImpl>
+    implements _$$MeterPaymentCreateImplCopyWith<$Res> {
+  __$$MeterPaymentCreateImplCopyWithImpl(
+    _$MeterPaymentCreateImpl _value,
+    $Res Function(_$MeterPaymentCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MeterPaymentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = null,
+    Object? paidAt = null,
+    Object? note = null,
+  }) {
+    return _then(
+      _$MeterPaymentCreateImpl(
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        paidAt: null == paidAt
+            ? _value.paidAt
+            : paidAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MeterPaymentCreateImpl implements _MeterPaymentCreate {
+  const _$MeterPaymentCreateImpl({
+    this.amount = 0.0,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.paidAt,
+    this.note = '',
+  });
+
+  factory _$MeterPaymentCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterPaymentCreateImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final double amount;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime paidAt;
+  @override
+  @JsonKey()
+  final String note;
+
+  @override
+  String toString() {
+    return 'MeterPaymentCreate(amount: $amount, paidAt: $paidAt, note: $note)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeterPaymentCreateImpl &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.paidAt, paidAt) || other.paidAt == paidAt) &&
+            (identical(other.note, note) || other.note == note));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, amount, paidAt, note);
+
+  /// Create a copy of MeterPaymentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeterPaymentCreateImplCopyWith<_$MeterPaymentCreateImpl> get copyWith =>
+      __$$MeterPaymentCreateImplCopyWithImpl<_$MeterPaymentCreateImpl>(
         this,
         _$identity,
       );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MeterReadingOutImplToJson(this);
+    return _$$MeterPaymentCreateImplToJson(this);
   }
 }
 
-abstract class _MeterReadingOut implements MeterReadingOut {
-  const factory _MeterReadingOut({
-    required final String id,
-    required final String meterId,
-    required final double value,
-    required final ReadingMode mode,
+abstract class _MeterPaymentCreate implements MeterPaymentCreate {
+  const factory _MeterPaymentCreate({
+    final double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime paidAt,
+    final String note,
+  }) = _$MeterPaymentCreateImpl;
+
+  factory _MeterPaymentCreate.fromJson(Map<String, dynamic> json) =
+      _$MeterPaymentCreateImpl.fromJson;
+
+  @override
+  double get amount;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get paidAt;
+  @override
+  String get note;
+
+  /// Create a copy of MeterPaymentCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MeterPaymentCreateImplCopyWith<_$MeterPaymentCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MeterPaymentUpdate _$MeterPaymentUpdateFromJson(Map<String, dynamic> json) {
+  return _MeterPaymentUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MeterPaymentUpdate {
+  double? get amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get paidAt => throw _privateConstructorUsedError;
+  String? get note => throw _privateConstructorUsedError;
+
+  /// Serializes this MeterPaymentUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MeterPaymentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MeterPaymentUpdateCopyWith<MeterPaymentUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MeterPaymentUpdateCopyWith<$Res> {
+  factory $MeterPaymentUpdateCopyWith(
+    MeterPaymentUpdate value,
+    $Res Function(MeterPaymentUpdate) then,
+  ) = _$MeterPaymentUpdateCopyWithImpl<$Res, MeterPaymentUpdate>;
+  @useResult
+  $Res call({
+    double? amount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required final DateTime? recordedAt,
-    final String notes,
+    DateTime? paidAt,
+    String? note,
+  });
+}
+
+/// @nodoc
+class _$MeterPaymentUpdateCopyWithImpl<$Res, $Val extends MeterPaymentUpdate>
+    implements $MeterPaymentUpdateCopyWith<$Res> {
+  _$MeterPaymentUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MeterPaymentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = freezed,
+    Object? paidAt = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            paidAt: freezed == paidAt
+                ? _value.paidAt
+                : paidAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            note: freezed == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MeterPaymentUpdateImplCopyWith<$Res>
+    implements $MeterPaymentUpdateCopyWith<$Res> {
+  factory _$$MeterPaymentUpdateImplCopyWith(
+    _$MeterPaymentUpdateImpl value,
+    $Res Function(_$MeterPaymentUpdateImpl) then,
+  ) = __$$MeterPaymentUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double? amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? paidAt,
+    String? note,
+  });
+}
+
+/// @nodoc
+class __$$MeterPaymentUpdateImplCopyWithImpl<$Res>
+    extends _$MeterPaymentUpdateCopyWithImpl<$Res, _$MeterPaymentUpdateImpl>
+    implements _$$MeterPaymentUpdateImplCopyWith<$Res> {
+  __$$MeterPaymentUpdateImplCopyWithImpl(
+    _$MeterPaymentUpdateImpl _value,
+    $Res Function(_$MeterPaymentUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MeterPaymentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = freezed,
+    Object? paidAt = freezed,
+    Object? note = freezed,
+  }) {
+    return _then(
+      _$MeterPaymentUpdateImpl(
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        paidAt: freezed == paidAt
+            ? _value.paidAt
+            : paidAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        note: freezed == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MeterPaymentUpdateImpl implements _MeterPaymentUpdate {
+  const _$MeterPaymentUpdateImpl({
+    this.amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.paidAt,
+    this.note,
+  });
+
+  factory _$MeterPaymentUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterPaymentUpdateImplFromJson(json);
+
+  @override
+  final double? amount;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? paidAt;
+  @override
+  final String? note;
+
+  @override
+  String toString() {
+    return 'MeterPaymentUpdate(amount: $amount, paidAt: $paidAt, note: $note)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeterPaymentUpdateImpl &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.paidAt, paidAt) || other.paidAt == paidAt) &&
+            (identical(other.note, note) || other.note == note));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, amount, paidAt, note);
+
+  /// Create a copy of MeterPaymentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeterPaymentUpdateImplCopyWith<_$MeterPaymentUpdateImpl> get copyWith =>
+      __$$MeterPaymentUpdateImplCopyWithImpl<_$MeterPaymentUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MeterPaymentUpdateImplToJson(this);
+  }
+}
+
+abstract class _MeterPaymentUpdate implements MeterPaymentUpdate {
+  const factory _MeterPaymentUpdate({
+    final double? amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? paidAt,
+    final String? note,
+  }) = _$MeterPaymentUpdateImpl;
+
+  factory _MeterPaymentUpdate.fromJson(Map<String, dynamic> json) =
+      _$MeterPaymentUpdateImpl.fromJson;
+
+  @override
+  double? get amount;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get paidAt;
+  @override
+  String? get note;
+
+  /// Create a copy of MeterPaymentUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MeterPaymentUpdateImplCopyWith<_$MeterPaymentUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MeterPaymentOut _$MeterPaymentOutFromJson(Map<String, dynamic> json) {
+  return _MeterPaymentOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MeterPaymentOut {
+  String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
+  String get contractId => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get paidAt => throw _privateConstructorUsedError;
+  String get note => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this MeterPaymentOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MeterPaymentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MeterPaymentOutCopyWith<MeterPaymentOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MeterPaymentOutCopyWith<$Res> {
+  factory $MeterPaymentOutCopyWith(
+    MeterPaymentOut value,
+    $Res Function(MeterPaymentOut) then,
+  ) = _$MeterPaymentOutCopyWithImpl<$Res, MeterPaymentOut>;
+  @useResult
+  $Res call({
+    String id,
+    String groupId,
+    String contractId,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime paidAt,
+    String note,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$MeterPaymentOutCopyWithImpl<$Res, $Val extends MeterPaymentOut>
+    implements $MeterPaymentOutCopyWith<$Res> {
+  _$MeterPaymentOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MeterPaymentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? groupId = null,
+    Object? contractId = null,
+    Object? amount = null,
+    Object? paidAt = null,
+    Object? note = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            contractId: null == contractId
+                ? _value.contractId
+                : contractId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            paidAt: null == paidAt
+                ? _value.paidAt
+                : paidAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            note: null == note
+                ? _value.note
+                : note // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MeterPaymentOutImplCopyWith<$Res>
+    implements $MeterPaymentOutCopyWith<$Res> {
+  factory _$$MeterPaymentOutImplCopyWith(
+    _$MeterPaymentOutImpl value,
+    $Res Function(_$MeterPaymentOutImpl) then,
+  ) = __$$MeterPaymentOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String groupId,
+    String contractId,
+    double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime paidAt,
+    String note,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$MeterPaymentOutImplCopyWithImpl<$Res>
+    extends _$MeterPaymentOutCopyWithImpl<$Res, _$MeterPaymentOutImpl>
+    implements _$$MeterPaymentOutImplCopyWith<$Res> {
+  __$$MeterPaymentOutImplCopyWithImpl(
+    _$MeterPaymentOutImpl _value,
+    $Res Function(_$MeterPaymentOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MeterPaymentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? groupId = null,
+    Object? contractId = null,
+    Object? amount = null,
+    Object? paidAt = null,
+    Object? note = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$MeterPaymentOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        contractId: null == contractId
+            ? _value.contractId
+            : contractId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        paidAt: null == paidAt
+            ? _value.paidAt
+            : paidAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        note: null == note
+            ? _value.note
+            : note // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MeterPaymentOutImpl implements _MeterPaymentOut {
+  const _$MeterPaymentOutImpl({
+    required this.id,
+    required this.groupId,
+    required this.contractId,
+    required this.amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.paidAt,
+    this.note = '',
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$MeterPaymentOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterPaymentOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String groupId;
+  @override
+  final String contractId;
+  @override
+  final double amount;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime paidAt;
+  @override
+  @JsonKey()
+  final String note;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'MeterPaymentOut(id: $id, groupId: $groupId, contractId: $contractId, amount: $amount, paidAt: $paidAt, note: $note, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeterPaymentOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.contractId, contractId) ||
+                other.contractId == contractId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.paidAt, paidAt) || other.paidAt == paidAt) &&
+            (identical(other.note, note) || other.note == note) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    groupId,
+    contractId,
+    amount,
+    paidAt,
+    note,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of MeterPaymentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeterPaymentOutImplCopyWith<_$MeterPaymentOutImpl> get copyWith =>
+      __$$MeterPaymentOutImplCopyWithImpl<_$MeterPaymentOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MeterPaymentOutImplToJson(this);
+  }
+}
+
+abstract class _MeterPaymentOut implements MeterPaymentOut {
+  const factory _MeterPaymentOut({
+    required final String id,
+    required final String groupId,
+    required final String contractId,
+    required final double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime paidAt,
+    final String note,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? createdAt,
-  }) = _$MeterReadingOutImpl;
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$MeterPaymentOutImpl;
 
-  factory _MeterReadingOut.fromJson(Map<String, dynamic> json) =
-      _$MeterReadingOutImpl.fromJson;
+  factory _MeterPaymentOut.fromJson(Map<String, dynamic> json) =
+      _$MeterPaymentOutImpl.fromJson;
 
   @override
   String get id;
   @override
-  String get meterId;
+  String get groupId;
   @override
-  double get value;
+  String get contractId;
   @override
-  ReadingMode get mode;
+  double get amount;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get paidAt;
   @override
-  String get notes;
+  String get note;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
 
-  /// Create a copy of MeterReadingOut
+  /// Create a copy of MeterPaymentOut
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$MeterReadingOutImplCopyWith<_$MeterReadingOutImpl> get copyWith =>
+  _$$MeterPaymentOutImplCopyWith<_$MeterPaymentOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -2656,9 +4622,11 @@ MeterDeviceCreate _$MeterDeviceCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeterDeviceCreate {
+  String get meterId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  double? get powerWatts => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  bool get active => throw _privateConstructorUsedError;
 
   /// Serializes this MeterDeviceCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2677,7 +4645,13 @@ abstract class $MeterDeviceCreateCopyWith<$Res> {
     $Res Function(MeterDeviceCreate) then,
   ) = _$MeterDeviceCreateCopyWithImpl<$Res, MeterDeviceCreate>;
   @useResult
-  $Res call({String name, double? powerWatts, String notes});
+  $Res call({
+    String meterId,
+    String name,
+    String? externalId,
+    String? icon,
+    bool active,
+  });
 }
 
 /// @nodoc
@@ -2695,24 +4669,34 @@ class _$MeterDeviceCreateCopyWithImpl<$Res, $Val extends MeterDeviceCreate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? meterId = null,
     Object? name = null,
-    Object? powerWatts = freezed,
-    Object? notes = null,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = null,
   }) {
     return _then(
       _value.copyWith(
+            meterId: null == meterId
+                ? _value.meterId
+                : meterId // ignore: cast_nullable_to_non_nullable
+                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            powerWatts: freezed == powerWatts
-                ? _value.powerWatts
-                : powerWatts // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            icon: freezed == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            active: null == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -2728,7 +4712,13 @@ abstract class _$$MeterDeviceCreateImplCopyWith<$Res>
   ) = __$$MeterDeviceCreateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String name, double? powerWatts, String notes});
+  $Res call({
+    String meterId,
+    String name,
+    String? externalId,
+    String? icon,
+    bool active,
+  });
 }
 
 /// @nodoc
@@ -2745,24 +4735,34 @@ class __$$MeterDeviceCreateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? meterId = null,
     Object? name = null,
-    Object? powerWatts = freezed,
-    Object? notes = null,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = null,
   }) {
     return _then(
       _$MeterDeviceCreateImpl(
+        meterId: null == meterId
+            ? _value.meterId
+            : meterId // ignore: cast_nullable_to_non_nullable
+                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        powerWatts: freezed == powerWatts
-            ? _value.powerWatts
-            : powerWatts // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        icon: freezed == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        active: null == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -2772,25 +4772,31 @@ class __$$MeterDeviceCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeterDeviceCreateImpl implements _MeterDeviceCreate {
   const _$MeterDeviceCreateImpl({
+    required this.meterId,
     required this.name,
-    this.powerWatts,
-    this.notes = '',
+    this.externalId,
+    this.icon,
+    this.active = true,
   });
 
   factory _$MeterDeviceCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeterDeviceCreateImplFromJson(json);
 
   @override
+  final String meterId;
+  @override
   final String name;
   @override
-  final double? powerWatts;
+  final String? externalId;
+  @override
+  final String? icon;
   @override
   @JsonKey()
-  final String notes;
+  final bool active;
 
   @override
   String toString() {
-    return 'MeterDeviceCreate(name: $name, powerWatts: $powerWatts, notes: $notes)';
+    return 'MeterDeviceCreate(meterId: $meterId, name: $name, externalId: $externalId, icon: $icon, active: $active)';
   }
 
   @override
@@ -2798,15 +4804,18 @@ class _$MeterDeviceCreateImpl implements _MeterDeviceCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MeterDeviceCreateImpl &&
+            (identical(other.meterId, meterId) || other.meterId == meterId) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.powerWatts, powerWatts) ||
-                other.powerWatts == powerWatts) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.active, active) || other.active == active));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, powerWatts, notes);
+  int get hashCode =>
+      Object.hash(runtimeType, meterId, name, externalId, icon, active);
 
   /// Create a copy of MeterDeviceCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2827,20 +4836,26 @@ class _$MeterDeviceCreateImpl implements _MeterDeviceCreate {
 
 abstract class _MeterDeviceCreate implements MeterDeviceCreate {
   const factory _MeterDeviceCreate({
+    required final String meterId,
     required final String name,
-    final double? powerWatts,
-    final String notes,
+    final String? externalId,
+    final String? icon,
+    final bool active,
   }) = _$MeterDeviceCreateImpl;
 
   factory _MeterDeviceCreate.fromJson(Map<String, dynamic> json) =
       _$MeterDeviceCreateImpl.fromJson;
 
   @override
+  String get meterId;
+  @override
   String get name;
   @override
-  double? get powerWatts;
+  String? get externalId;
   @override
-  String get notes;
+  String? get icon;
+  @override
+  bool get active;
 
   /// Create a copy of MeterDeviceCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -2857,8 +4872,9 @@ MeterDeviceUpdate _$MeterDeviceUpdateFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterDeviceUpdate {
   String? get name => throw _privateConstructorUsedError;
-  double? get powerWatts => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  bool? get active => throw _privateConstructorUsedError;
 
   /// Serializes this MeterDeviceUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2877,7 +4893,7 @@ abstract class $MeterDeviceUpdateCopyWith<$Res> {
     $Res Function(MeterDeviceUpdate) then,
   ) = _$MeterDeviceUpdateCopyWithImpl<$Res, MeterDeviceUpdate>;
   @useResult
-  $Res call({String? name, double? powerWatts, String? notes});
+  $Res call({String? name, String? externalId, String? icon, bool? active});
 }
 
 /// @nodoc
@@ -2896,8 +4912,9 @@ class _$MeterDeviceUpdateCopyWithImpl<$Res, $Val extends MeterDeviceUpdate>
   @override
   $Res call({
     Object? name = freezed,
-    Object? powerWatts = freezed,
-    Object? notes = freezed,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2905,14 +4922,18 @@ class _$MeterDeviceUpdateCopyWithImpl<$Res, $Val extends MeterDeviceUpdate>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String?,
-            powerWatts: freezed == powerWatts
-                ? _value.powerWatts
-                : powerWatts // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            icon: freezed == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            active: freezed == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool?,
           )
           as $Val,
     );
@@ -2928,7 +4949,7 @@ abstract class _$$MeterDeviceUpdateImplCopyWith<$Res>
   ) = __$$MeterDeviceUpdateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? name, double? powerWatts, String? notes});
+  $Res call({String? name, String? externalId, String? icon, bool? active});
 }
 
 /// @nodoc
@@ -2946,8 +4967,9 @@ class __$$MeterDeviceUpdateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? name = freezed,
-    Object? powerWatts = freezed,
-    Object? notes = freezed,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = freezed,
   }) {
     return _then(
       _$MeterDeviceUpdateImpl(
@@ -2955,14 +4977,18 @@ class __$$MeterDeviceUpdateImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String?,
-        powerWatts: freezed == powerWatts
-            ? _value.powerWatts
-            : powerWatts // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        icon: freezed == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        active: freezed == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool?,
       ),
     );
   }
@@ -2971,7 +4997,12 @@ class __$$MeterDeviceUpdateImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$MeterDeviceUpdateImpl implements _MeterDeviceUpdate {
-  const _$MeterDeviceUpdateImpl({this.name, this.powerWatts, this.notes});
+  const _$MeterDeviceUpdateImpl({
+    this.name,
+    this.externalId,
+    this.icon,
+    this.active,
+  });
 
   factory _$MeterDeviceUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeterDeviceUpdateImplFromJson(json);
@@ -2979,13 +5010,15 @@ class _$MeterDeviceUpdateImpl implements _MeterDeviceUpdate {
   @override
   final String? name;
   @override
-  final double? powerWatts;
+  final String? externalId;
   @override
-  final String? notes;
+  final String? icon;
+  @override
+  final bool? active;
 
   @override
   String toString() {
-    return 'MeterDeviceUpdate(name: $name, powerWatts: $powerWatts, notes: $notes)';
+    return 'MeterDeviceUpdate(name: $name, externalId: $externalId, icon: $icon, active: $active)';
   }
 
   @override
@@ -2994,14 +5027,15 @@ class _$MeterDeviceUpdateImpl implements _MeterDeviceUpdate {
         (other.runtimeType == runtimeType &&
             other is _$MeterDeviceUpdateImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.powerWatts, powerWatts) ||
-                other.powerWatts == powerWatts) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.active, active) || other.active == active));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, powerWatts, notes);
+  int get hashCode => Object.hash(runtimeType, name, externalId, icon, active);
 
   /// Create a copy of MeterDeviceUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -3023,8 +5057,9 @@ class _$MeterDeviceUpdateImpl implements _MeterDeviceUpdate {
 abstract class _MeterDeviceUpdate implements MeterDeviceUpdate {
   const factory _MeterDeviceUpdate({
     final String? name,
-    final double? powerWatts,
-    final String? notes,
+    final String? externalId,
+    final String? icon,
+    final bool? active,
   }) = _$MeterDeviceUpdateImpl;
 
   factory _MeterDeviceUpdate.fromJson(Map<String, dynamic> json) =
@@ -3033,9 +5068,11 @@ abstract class _MeterDeviceUpdate implements MeterDeviceUpdate {
   @override
   String? get name;
   @override
-  double? get powerWatts;
+  String? get externalId;
   @override
-  String? get notes;
+  String? get icon;
+  @override
+  bool? get active;
 
   /// Create a copy of MeterDeviceUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -3052,10 +5089,12 @@ MeterDeviceOut _$MeterDeviceOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterDeviceOut {
   String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
   String get meterId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  double? get powerWatts => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  bool get active => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -3080,10 +5119,12 @@ abstract class $MeterDeviceOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
     String name,
-    double? powerWatts,
-    String notes,
+    String? externalId,
+    String? icon,
+    bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -3113,10 +5154,12 @@ class _$MeterDeviceOutCopyWithImpl<$Res, $Val extends MeterDeviceOut>
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
     Object? name = null,
-    Object? powerWatts = freezed,
-    Object? notes = null,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -3126,6 +5169,10 @@ class _$MeterDeviceOutCopyWithImpl<$Res, $Val extends MeterDeviceOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
             meterId: null == meterId
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
@@ -3134,14 +5181,18 @@ class _$MeterDeviceOutCopyWithImpl<$Res, $Val extends MeterDeviceOut>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            powerWatts: freezed == powerWatts
-                ? _value.powerWatts
-                : powerWatts // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            icon: freezed == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            active: null == active
+                ? _value.active
+                : active // ignore: cast_nullable_to_non_nullable
+                      as bool,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -3167,10 +5218,12 @@ abstract class _$$MeterDeviceOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
     String name,
-    double? powerWatts,
-    String notes,
+    String? externalId,
+    String? icon,
+    bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -3199,10 +5252,12 @@ class __$$MeterDeviceOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
     Object? name = null,
-    Object? powerWatts = freezed,
-    Object? notes = null,
+    Object? externalId = freezed,
+    Object? icon = freezed,
+    Object? active = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -3212,6 +5267,10 @@ class __$$MeterDeviceOutImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
         meterId: null == meterId
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
@@ -3220,14 +5279,18 @@ class __$$MeterDeviceOutImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        powerWatts: freezed == powerWatts
-            ? _value.powerWatts
-            : powerWatts // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        icon: freezed == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        active: null == active
+            ? _value.active
+            : active // ignore: cast_nullable_to_non_nullable
+                  as bool,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -3246,10 +5309,12 @@ class __$$MeterDeviceOutImplCopyWithImpl<$Res>
 class _$MeterDeviceOutImpl implements _MeterDeviceOut {
   const _$MeterDeviceOutImpl({
     required this.id,
+    required this.groupId,
     required this.meterId,
     required this.name,
-    this.powerWatts,
-    this.notes = '',
+    this.externalId,
+    this.icon,
+    this.active = true,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -3268,14 +5333,18 @@ class _$MeterDeviceOutImpl implements _MeterDeviceOut {
   @override
   final String id;
   @override
+  final String groupId;
+  @override
   final String meterId;
   @override
   final String name;
   @override
-  final double? powerWatts;
+  final String? externalId;
+  @override
+  final String? icon;
   @override
   @JsonKey()
-  final String notes;
+  final bool active;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
@@ -3285,7 +5354,7 @@ class _$MeterDeviceOutImpl implements _MeterDeviceOut {
 
   @override
   String toString() {
-    return 'MeterDeviceOut(id: $id, meterId: $meterId, name: $name, powerWatts: $powerWatts, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'MeterDeviceOut(id: $id, groupId: $groupId, meterId: $meterId, name: $name, externalId: $externalId, icon: $icon, active: $active, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -3294,11 +5363,13 @@ class _$MeterDeviceOutImpl implements _MeterDeviceOut {
         (other.runtimeType == runtimeType &&
             other is _$MeterDeviceOutImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.powerWatts, powerWatts) ||
-                other.powerWatts == powerWatts) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.active, active) || other.active == active) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -3310,10 +5381,12 @@ class _$MeterDeviceOutImpl implements _MeterDeviceOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
+    groupId,
     meterId,
     name,
-    powerWatts,
-    notes,
+    externalId,
+    icon,
+    active,
     createdAt,
     updatedAt,
   );
@@ -3338,10 +5411,12 @@ class _$MeterDeviceOutImpl implements _MeterDeviceOut {
 abstract class _MeterDeviceOut implements MeterDeviceOut {
   const factory _MeterDeviceOut({
     required final String id,
+    required final String groupId,
     required final String meterId,
     required final String name,
-    final double? powerWatts,
-    final String notes,
+    final String? externalId,
+    final String? icon,
+    final bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -3360,13 +5435,17 @@ abstract class _MeterDeviceOut implements MeterDeviceOut {
   @override
   String get id;
   @override
+  String get groupId;
+  @override
   String get meterId;
   @override
   String get name;
   @override
-  double? get powerWatts;
+  String? get externalId;
   @override
-  String get notes;
+  String? get icon;
+  @override
+  bool get active;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -3382,118 +5461,96 @@ abstract class _MeterDeviceOut implements MeterDeviceOut {
       throw _privateConstructorUsedError;
 }
 
-CostEngineOut _$CostEngineOutFromJson(Map<String, dynamic> json) {
-  return _CostEngineOut.fromJson(json);
+MeterReadingCreate _$MeterReadingCreateFromJson(Map<String, dynamic> json) {
+  return _MeterReadingCreate.fromJson(json);
 }
 
 /// @nodoc
-mixin _$CostEngineOut {
-  String get meterId => throw _privateConstructorUsedError;
-  double get consumptionToDate => throw _privateConstructorUsedError;
-  double get costToDate => throw _privateConstructorUsedError;
-  double? get prepaymentBalance => throw _privateConstructorUsedError;
-  double? get projectedEndBalance => throw _privateConstructorUsedError;
-  int get projectedDaysRemaining => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get periodStart => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get periodEnd => throw _privateConstructorUsedError;
+mixin _$MeterReadingCreate {
+  String? get meterId => throw _privateConstructorUsedError;
+  String? get deviceId => throw _privateConstructorUsedError;
+  double get value => throw _privateConstructorUsedError;
+  ReadingType get readingType => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt => throw _privateConstructorUsedError;
+  ReadingSource get source => throw _privateConstructorUsedError;
 
-  /// Serializes this CostEngineOut to a JSON map.
+  /// Serializes this MeterReadingCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of CostEngineOut
+  /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $CostEngineOutCopyWith<CostEngineOut> get copyWith =>
+  $MeterReadingCreateCopyWith<MeterReadingCreate> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $CostEngineOutCopyWith<$Res> {
-  factory $CostEngineOutCopyWith(
-    CostEngineOut value,
-    $Res Function(CostEngineOut) then,
-  ) = _$CostEngineOutCopyWithImpl<$Res, CostEngineOut>;
+abstract class $MeterReadingCreateCopyWith<$Res> {
+  factory $MeterReadingCreateCopyWith(
+    MeterReadingCreate value,
+    $Res Function(MeterReadingCreate) then,
+  ) = _$MeterReadingCreateCopyWithImpl<$Res, MeterReadingCreate>;
   @useResult
   $Res call({
-    String meterId,
-    double consumptionToDate,
-    double costToDate,
-    double? prepaymentBalance,
-    double? projectedEndBalance,
-    int projectedDaysRemaining,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodStart,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodEnd,
+    String? meterId,
+    String? deviceId,
+    double value,
+    ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    ReadingSource source,
   });
 }
 
 /// @nodoc
-class _$CostEngineOutCopyWithImpl<$Res, $Val extends CostEngineOut>
-    implements $CostEngineOutCopyWith<$Res> {
-  _$CostEngineOutCopyWithImpl(this._value, this._then);
+class _$MeterReadingCreateCopyWithImpl<$Res, $Val extends MeterReadingCreate>
+    implements $MeterReadingCreateCopyWith<$Res> {
+  _$MeterReadingCreateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of CostEngineOut
+  /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? meterId = null,
-    Object? consumptionToDate = null,
-    Object? costToDate = null,
-    Object? prepaymentBalance = freezed,
-    Object? projectedEndBalance = freezed,
-    Object? projectedDaysRemaining = null,
-    Object? periodStart = freezed,
-    Object? periodEnd = freezed,
+    Object? meterId = freezed,
+    Object? deviceId = freezed,
+    Object? value = null,
+    Object? readingType = null,
+    Object? readingAt = null,
+    Object? source = null,
   }) {
     return _then(
       _value.copyWith(
-            meterId: null == meterId
+            meterId: freezed == meterId
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            consumptionToDate: null == consumptionToDate
-                ? _value.consumptionToDate
-                : consumptionToDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            deviceId: freezed == deviceId
+                ? _value.deviceId
+                : deviceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
                       as double,
-            costToDate: null == costToDate
-                ? _value.costToDate
-                : costToDate // ignore: cast_nullable_to_non_nullable
-                      as double,
-            prepaymentBalance: freezed == prepaymentBalance
-                ? _value.prepaymentBalance
-                : prepaymentBalance // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            projectedEndBalance: freezed == projectedEndBalance
-                ? _value.projectedEndBalance
-                : projectedEndBalance // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            projectedDaysRemaining: null == projectedDaysRemaining
-                ? _value.projectedDaysRemaining
-                : projectedDaysRemaining // ignore: cast_nullable_to_non_nullable
-                      as int,
-            periodStart: freezed == periodStart
-                ? _value.periodStart
-                : periodStart // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            periodEnd: freezed == periodEnd
-                ? _value.periodEnd
-                : periodEnd // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            readingType: null == readingType
+                ? _value.readingType
+                : readingType // ignore: cast_nullable_to_non_nullable
+                      as ReadingType,
+            readingAt: null == readingAt
+                ? _value.readingAt
+                : readingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as ReadingSource,
           )
           as $Val,
     );
@@ -3501,91 +5558,72 @@ class _$CostEngineOutCopyWithImpl<$Res, $Val extends CostEngineOut>
 }
 
 /// @nodoc
-abstract class _$$CostEngineOutImplCopyWith<$Res>
-    implements $CostEngineOutCopyWith<$Res> {
-  factory _$$CostEngineOutImplCopyWith(
-    _$CostEngineOutImpl value,
-    $Res Function(_$CostEngineOutImpl) then,
-  ) = __$$CostEngineOutImplCopyWithImpl<$Res>;
+abstract class _$$MeterReadingCreateImplCopyWith<$Res>
+    implements $MeterReadingCreateCopyWith<$Res> {
+  factory _$$MeterReadingCreateImplCopyWith(
+    _$MeterReadingCreateImpl value,
+    $Res Function(_$MeterReadingCreateImpl) then,
+  ) = __$$MeterReadingCreateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
-    String meterId,
-    double consumptionToDate,
-    double costToDate,
-    double? prepaymentBalance,
-    double? projectedEndBalance,
-    int projectedDaysRemaining,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodStart,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodEnd,
+    String? meterId,
+    String? deviceId,
+    double value,
+    ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    ReadingSource source,
   });
 }
 
 /// @nodoc
-class __$$CostEngineOutImplCopyWithImpl<$Res>
-    extends _$CostEngineOutCopyWithImpl<$Res, _$CostEngineOutImpl>
-    implements _$$CostEngineOutImplCopyWith<$Res> {
-  __$$CostEngineOutImplCopyWithImpl(
-    _$CostEngineOutImpl _value,
-    $Res Function(_$CostEngineOutImpl) _then,
+class __$$MeterReadingCreateImplCopyWithImpl<$Res>
+    extends _$MeterReadingCreateCopyWithImpl<$Res, _$MeterReadingCreateImpl>
+    implements _$$MeterReadingCreateImplCopyWith<$Res> {
+  __$$MeterReadingCreateImplCopyWithImpl(
+    _$MeterReadingCreateImpl _value,
+    $Res Function(_$MeterReadingCreateImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of CostEngineOut
+  /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? meterId = null,
-    Object? consumptionToDate = null,
-    Object? costToDate = null,
-    Object? prepaymentBalance = freezed,
-    Object? projectedEndBalance = freezed,
-    Object? projectedDaysRemaining = null,
-    Object? periodStart = freezed,
-    Object? periodEnd = freezed,
+    Object? meterId = freezed,
+    Object? deviceId = freezed,
+    Object? value = null,
+    Object? readingType = null,
+    Object? readingAt = null,
+    Object? source = null,
   }) {
     return _then(
-      _$CostEngineOutImpl(
-        meterId: null == meterId
+      _$MeterReadingCreateImpl(
+        meterId: freezed == meterId
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        consumptionToDate: null == consumptionToDate
-            ? _value.consumptionToDate
-            : consumptionToDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        deviceId: freezed == deviceId
+            ? _value.deviceId
+            : deviceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
                   as double,
-        costToDate: null == costToDate
-            ? _value.costToDate
-            : costToDate // ignore: cast_nullable_to_non_nullable
-                  as double,
-        prepaymentBalance: freezed == prepaymentBalance
-            ? _value.prepaymentBalance
-            : prepaymentBalance // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        projectedEndBalance: freezed == projectedEndBalance
-            ? _value.projectedEndBalance
-            : projectedEndBalance // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        projectedDaysRemaining: null == projectedDaysRemaining
-            ? _value.projectedDaysRemaining
-            : projectedDaysRemaining // ignore: cast_nullable_to_non_nullable
-                  as int,
-        periodStart: freezed == periodStart
-            ? _value.periodStart
-            : periodStart // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        periodEnd: freezed == periodEnd
-            ? _value.periodEnd
-            : periodEnd // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        readingType: null == readingType
+            ? _value.readingType
+            : readingType // ignore: cast_nullable_to_non_nullable
+                  as ReadingType,
+        readingAt: null == readingAt
+            ? _value.readingAt
+            : readingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as ReadingSource,
       ),
     );
   }
@@ -3593,76 +5631,54 @@ class __$$CostEngineOutImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$CostEngineOutImpl implements _CostEngineOut {
-  const _$CostEngineOutImpl({
-    required this.meterId,
-    this.consumptionToDate = 0.0,
-    this.costToDate = 0.0,
-    this.prepaymentBalance,
-    this.projectedEndBalance,
-    this.projectedDaysRemaining = 0,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.periodStart,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.periodEnd,
+class _$MeterReadingCreateImpl implements _MeterReadingCreate {
+  const _$MeterReadingCreateImpl({
+    this.meterId,
+    this.deviceId,
+    required this.value,
+    required this.readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.readingAt,
+    this.source = ReadingSource.manual,
   });
 
-  factory _$CostEngineOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$CostEngineOutImplFromJson(json);
+  factory _$MeterReadingCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterReadingCreateImplFromJson(json);
 
   @override
-  final String meterId;
+  final String? meterId;
+  @override
+  final String? deviceId;
+  @override
+  final double value;
+  @override
+  final ReadingType readingType;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime readingAt;
   @override
   @JsonKey()
-  final double consumptionToDate;
-  @override
-  @JsonKey()
-  final double costToDate;
-  @override
-  final double? prepaymentBalance;
-  @override
-  final double? projectedEndBalance;
-  @override
-  @JsonKey()
-  final int projectedDaysRemaining;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? periodStart;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? periodEnd;
+  final ReadingSource source;
 
   @override
   String toString() {
-    return 'CostEngineOut(meterId: $meterId, consumptionToDate: $consumptionToDate, costToDate: $costToDate, prepaymentBalance: $prepaymentBalance, projectedEndBalance: $projectedEndBalance, projectedDaysRemaining: $projectedDaysRemaining, periodStart: $periodStart, periodEnd: $periodEnd)';
+    return 'MeterReadingCreate(meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$CostEngineOutImpl &&
+            other is _$MeterReadingCreateImpl &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
-            (identical(other.consumptionToDate, consumptionToDate) ||
-                other.consumptionToDate == consumptionToDate) &&
-            (identical(other.costToDate, costToDate) ||
-                other.costToDate == costToDate) &&
-            (identical(other.prepaymentBalance, prepaymentBalance) ||
-                other.prepaymentBalance == prepaymentBalance) &&
-            (identical(other.projectedEndBalance, projectedEndBalance) ||
-                other.projectedEndBalance == projectedEndBalance) &&
-            (identical(other.projectedDaysRemaining, projectedDaysRemaining) ||
-                other.projectedDaysRemaining == projectedDaysRemaining) &&
-            (identical(other.periodStart, periodStart) ||
-                other.periodStart == periodStart) &&
-            (identical(other.periodEnd, periodEnd) ||
-                other.periodEnd == periodEnd));
+            (identical(other.deviceId, deviceId) ||
+                other.deviceId == deviceId) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.readingType, readingType) ||
+                other.readingType == readingType) &&
+            (identical(other.readingAt, readingAt) ||
+                other.readingAt == readingAt) &&
+            (identical(other.source, source) || other.source == source));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3670,156 +5686,154 @@ class _$CostEngineOutImpl implements _CostEngineOut {
   int get hashCode => Object.hash(
     runtimeType,
     meterId,
-    consumptionToDate,
-    costToDate,
-    prepaymentBalance,
-    projectedEndBalance,
-    projectedDaysRemaining,
-    periodStart,
-    periodEnd,
+    deviceId,
+    value,
+    readingType,
+    readingAt,
+    source,
   );
 
-  /// Create a copy of CostEngineOut
+  /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$CostEngineOutImplCopyWith<_$CostEngineOutImpl> get copyWith =>
-      __$$CostEngineOutImplCopyWithImpl<_$CostEngineOutImpl>(this, _$identity);
+  _$$MeterReadingCreateImplCopyWith<_$MeterReadingCreateImpl> get copyWith =>
+      __$$MeterReadingCreateImplCopyWithImpl<_$MeterReadingCreateImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CostEngineOutImplToJson(this);
+    return _$$MeterReadingCreateImplToJson(this);
   }
 }
 
-abstract class _CostEngineOut implements CostEngineOut {
-  const factory _CostEngineOut({
-    required final String meterId,
-    final double consumptionToDate,
-    final double costToDate,
-    final double? prepaymentBalance,
-    final double? projectedEndBalance,
-    final int projectedDaysRemaining,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? periodStart,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? periodEnd,
-  }) = _$CostEngineOutImpl;
+abstract class _MeterReadingCreate implements MeterReadingCreate {
+  const factory _MeterReadingCreate({
+    final String? meterId,
+    final String? deviceId,
+    required final double value,
+    required final ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime readingAt,
+    final ReadingSource source,
+  }) = _$MeterReadingCreateImpl;
 
-  factory _CostEngineOut.fromJson(Map<String, dynamic> json) =
-      _$CostEngineOutImpl.fromJson;
+  factory _MeterReadingCreate.fromJson(Map<String, dynamic> json) =
+      _$MeterReadingCreateImpl.fromJson;
 
   @override
-  String get meterId;
+  String? get meterId;
   @override
-  double get consumptionToDate;
+  String? get deviceId;
   @override
-  double get costToDate;
+  double get value;
   @override
-  double? get prepaymentBalance;
+  ReadingType get readingType;
   @override
-  double? get projectedEndBalance;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt;
   @override
-  int get projectedDaysRemaining;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get periodStart;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get periodEnd;
+  ReadingSource get source;
 
-  /// Create a copy of CostEngineOut
+  /// Create a copy of MeterReadingCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$CostEngineOutImplCopyWith<_$CostEngineOutImpl> get copyWith =>
+  _$$MeterReadingCreateImplCopyWith<_$MeterReadingCreateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
-AnnotatedReading _$AnnotatedReadingFromJson(Map<String, dynamic> json) {
-  return _AnnotatedReading.fromJson(json);
+MeterReadingOut _$MeterReadingOutFromJson(Map<String, dynamic> json) {
+  return _MeterReadingOut.fromJson(json);
 }
 
 /// @nodoc
-mixin _$AnnotatedReading {
+mixin _$MeterReadingOut {
   String get id => throw _privateConstructorUsedError;
+  String get groupId => throw _privateConstructorUsedError;
   String get meterId => throw _privateConstructorUsedError;
+  String? get deviceId => throw _privateConstructorUsedError;
   double get value => throw _privateConstructorUsedError;
-  ReadingMode get mode => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  bool get isAnomaly => throw _privateConstructorUsedError;
+  ReadingType get readingType => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt => throw _privateConstructorUsedError;
+  ReadingSource get source => throw _privateConstructorUsedError;
+  String? get externalId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
 
-  /// Serializes this AnnotatedReading to a JSON map.
+  /// Serializes this MeterReadingOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of AnnotatedReading
+  /// Create a copy of MeterReadingOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $AnnotatedReadingCopyWith<AnnotatedReading> get copyWith =>
+  $MeterReadingOutCopyWith<MeterReadingOut> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $AnnotatedReadingCopyWith<$Res> {
-  factory $AnnotatedReadingCopyWith(
-    AnnotatedReading value,
-    $Res Function(AnnotatedReading) then,
-  ) = _$AnnotatedReadingCopyWithImpl<$Res, AnnotatedReading>;
+abstract class $MeterReadingOutCopyWith<$Res> {
+  factory $MeterReadingOutCopyWith(
+    MeterReadingOut value,
+    $Res Function(MeterReadingOut) then,
+  ) = _$MeterReadingOutCopyWithImpl<$Res, MeterReadingOut>;
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
+    String? deviceId,
     double value,
-    ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    String notes,
-    bool isAnomaly,
+    ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    ReadingSource source,
+    String? externalId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   });
 }
 
 /// @nodoc
-class _$AnnotatedReadingCopyWithImpl<$Res, $Val extends AnnotatedReading>
-    implements $AnnotatedReadingCopyWith<$Res> {
-  _$AnnotatedReadingCopyWithImpl(this._value, this._then);
+class _$MeterReadingOutCopyWithImpl<$Res, $Val extends MeterReadingOut>
+    implements $MeterReadingOutCopyWith<$Res> {
+  _$MeterReadingOutCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of AnnotatedReading
+  /// Create a copy of MeterReadingOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
+    Object? deviceId = freezed,
     Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
-    Object? isAnomaly = null,
+    Object? readingType = null,
+    Object? readingAt = null,
+    Object? source = null,
+    Object? externalId = freezed,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3827,33 +5841,45 @@ class _$AnnotatedReadingCopyWithImpl<$Res, $Val extends AnnotatedReading>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
             meterId: null == meterId
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
                       as String,
+            deviceId: freezed == deviceId
+                ? _value.deviceId
+                : deviceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             value: null == value
                 ? _value.value
                 : value // ignore: cast_nullable_to_non_nullable
                       as double,
-            mode: null == mode
-                ? _value.mode
-                : mode // ignore: cast_nullable_to_non_nullable
-                      as ReadingMode,
-            recordedAt: freezed == recordedAt
-                ? _value.recordedAt
-                : recordedAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-            isAnomaly: null == isAnomaly
-                ? _value.isAnomaly
-                : isAnomaly // ignore: cast_nullable_to_non_nullable
-                      as bool,
+            readingType: null == readingType
+                ? _value.readingType
+                : readingType // ignore: cast_nullable_to_non_nullable
+                      as ReadingType,
+            readingAt: null == readingAt
+                ? _value.readingAt
+                : readingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as ReadingSource,
+            externalId: freezed == externalId
+                ? _value.externalId
+                : externalId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
           )
           as $Val,
@@ -3862,90 +5888,109 @@ class _$AnnotatedReadingCopyWithImpl<$Res, $Val extends AnnotatedReading>
 }
 
 /// @nodoc
-abstract class _$$AnnotatedReadingImplCopyWith<$Res>
-    implements $AnnotatedReadingCopyWith<$Res> {
-  factory _$$AnnotatedReadingImplCopyWith(
-    _$AnnotatedReadingImpl value,
-    $Res Function(_$AnnotatedReadingImpl) then,
-  ) = __$$AnnotatedReadingImplCopyWithImpl<$Res>;
+abstract class _$$MeterReadingOutImplCopyWith<$Res>
+    implements $MeterReadingOutCopyWith<$Res> {
+  factory _$$MeterReadingOutImplCopyWith(
+    _$MeterReadingOutImpl value,
+    $Res Function(_$MeterReadingOutImpl) then,
+  ) = __$$MeterReadingOutImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
     String id,
+    String groupId,
     String meterId,
+    String? deviceId,
     double value,
-    ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    String notes,
-    bool isAnomaly,
+    ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    ReadingSource source,
+    String? externalId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   });
 }
 
 /// @nodoc
-class __$$AnnotatedReadingImplCopyWithImpl<$Res>
-    extends _$AnnotatedReadingCopyWithImpl<$Res, _$AnnotatedReadingImpl>
-    implements _$$AnnotatedReadingImplCopyWith<$Res> {
-  __$$AnnotatedReadingImplCopyWithImpl(
-    _$AnnotatedReadingImpl _value,
-    $Res Function(_$AnnotatedReadingImpl) _then,
+class __$$MeterReadingOutImplCopyWithImpl<$Res>
+    extends _$MeterReadingOutCopyWithImpl<$Res, _$MeterReadingOutImpl>
+    implements _$$MeterReadingOutImplCopyWith<$Res> {
+  __$$MeterReadingOutImplCopyWithImpl(
+    _$MeterReadingOutImpl _value,
+    $Res Function(_$MeterReadingOutImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of AnnotatedReading
+  /// Create a copy of MeterReadingOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
+    Object? groupId = null,
     Object? meterId = null,
+    Object? deviceId = freezed,
     Object? value = null,
-    Object? mode = null,
-    Object? recordedAt = freezed,
-    Object? notes = null,
-    Object? isAnomaly = null,
+    Object? readingType = null,
+    Object? readingAt = null,
+    Object? source = null,
+    Object? externalId = freezed,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
-      _$AnnotatedReadingImpl(
+      _$MeterReadingOutImpl(
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
                   as String,
         meterId: null == meterId
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
                   as String,
+        deviceId: freezed == deviceId
+            ? _value.deviceId
+            : deviceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         value: null == value
             ? _value.value
             : value // ignore: cast_nullable_to_non_nullable
                   as double,
-        mode: null == mode
-            ? _value.mode
-            : mode // ignore: cast_nullable_to_non_nullable
-                  as ReadingMode,
-        recordedAt: freezed == recordedAt
-            ? _value.recordedAt
-            : recordedAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-        isAnomaly: null == isAnomaly
-            ? _value.isAnomaly
-            : isAnomaly // ignore: cast_nullable_to_non_nullable
-                  as bool,
+        readingType: null == readingType
+            ? _value.readingType
+            : readingType // ignore: cast_nullable_to_non_nullable
+                  as ReadingType,
+        readingAt: null == readingAt
+            ? _value.readingAt
+            : readingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as ReadingSource,
+        externalId: freezed == externalId
+            ? _value.externalId
+            : externalId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
       ),
     );
@@ -3954,71 +5999,86 @@ class __$$AnnotatedReadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$AnnotatedReadingImpl implements _AnnotatedReading {
-  const _$AnnotatedReadingImpl({
+class _$MeterReadingOutImpl implements _MeterReadingOut {
+  const _$MeterReadingOutImpl({
     required this.id,
+    required this.groupId,
     required this.meterId,
+    this.deviceId,
     required this.value,
-    required this.mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.recordedAt,
-    this.notes = '',
-    this.isAnomaly = false,
+    required this.readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.readingAt,
+    required this.source,
+    this.externalId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
   });
 
-  factory _$AnnotatedReadingImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AnnotatedReadingImplFromJson(json);
+  factory _$MeterReadingOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MeterReadingOutImplFromJson(json);
 
   @override
   final String id;
   @override
+  final String groupId;
+  @override
   final String meterId;
+  @override
+  final String? deviceId;
   @override
   final double value;
   @override
-  final ReadingMode mode;
+  final ReadingType readingType;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? recordedAt;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime readingAt;
   @override
-  @JsonKey()
-  final String notes;
+  final ReadingSource source;
   @override
-  @JsonKey()
-  final bool isAnomaly;
+  final String? externalId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
 
   @override
   String toString() {
-    return 'AnnotatedReading(id: $id, meterId: $meterId, value: $value, mode: $mode, recordedAt: $recordedAt, notes: $notes, isAnomaly: $isAnomaly, createdAt: $createdAt)';
+    return 'MeterReadingOut(id: $id, groupId: $groupId, meterId: $meterId, deviceId: $deviceId, value: $value, readingType: $readingType, readingAt: $readingAt, source: $source, externalId: $externalId, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$AnnotatedReadingImpl &&
+            other is _$MeterReadingOutImpl &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
+            (identical(other.deviceId, deviceId) ||
+                other.deviceId == deviceId) &&
             (identical(other.value, value) || other.value == value) &&
-            (identical(other.mode, mode) || other.mode == mode) &&
-            (identical(other.recordedAt, recordedAt) ||
-                other.recordedAt == recordedAt) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.isAnomaly, isAnomaly) ||
-                other.isAnomaly == isAnomaly) &&
+            (identical(other.readingType, readingType) ||
+                other.readingType == readingType) &&
+            (identical(other.readingAt, readingAt) ||
+                other.readingAt == readingAt) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.externalId, externalId) ||
+                other.externalId == externalId) &&
             (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4026,79 +6086,1224 @@ class _$AnnotatedReadingImpl implements _AnnotatedReading {
   int get hashCode => Object.hash(
     runtimeType,
     id,
+    groupId,
     meterId,
+    deviceId,
     value,
-    mode,
-    recordedAt,
-    notes,
-    isAnomaly,
+    readingType,
+    readingAt,
+    source,
+    externalId,
     createdAt,
+    updatedAt,
   );
 
-  /// Create a copy of AnnotatedReading
+  /// Create a copy of MeterReadingOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$AnnotatedReadingImplCopyWith<_$AnnotatedReadingImpl> get copyWith =>
-      __$$AnnotatedReadingImplCopyWithImpl<_$AnnotatedReadingImpl>(
+  _$$MeterReadingOutImplCopyWith<_$MeterReadingOutImpl> get copyWith =>
+      __$$MeterReadingOutImplCopyWithImpl<_$MeterReadingOutImpl>(
         this,
         _$identity,
       );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$AnnotatedReadingImplToJson(this);
+    return _$$MeterReadingOutImplToJson(this);
   }
 }
 
-abstract class _AnnotatedReading implements AnnotatedReading {
-  const factory _AnnotatedReading({
+abstract class _MeterReadingOut implements MeterReadingOut {
+  const factory _MeterReadingOut({
     required final String id,
+    required final String groupId,
     required final String meterId,
+    final String? deviceId,
     required final double value,
-    required final ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? recordedAt,
-    final String notes,
-    final bool isAnomaly,
+    required final ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime readingAt,
+    required final ReadingSource source,
+    final String? externalId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? createdAt,
-  }) = _$AnnotatedReadingImpl;
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$MeterReadingOutImpl;
 
-  factory _AnnotatedReading.fromJson(Map<String, dynamic> json) =
-      _$AnnotatedReadingImpl.fromJson;
+  factory _MeterReadingOut.fromJson(Map<String, dynamic> json) =
+      _$MeterReadingOutImpl.fromJson;
 
   @override
   String get id;
   @override
+  String get groupId;
+  @override
   String get meterId;
+  @override
+  String? get deviceId;
   @override
   double get value;
   @override
-  ReadingMode get mode;
+  ReadingType get readingType;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get recordedAt;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt;
   @override
-  String get notes;
+  ReadingSource get source;
   @override
-  bool get isAnomaly;
+  String? get externalId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
 
-  /// Create a copy of AnnotatedReading
+  /// Create a copy of MeterReadingOut
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AnnotatedReadingImplCopyWith<_$AnnotatedReadingImpl> get copyWith =>
+  _$$MeterReadingOutImplCopyWith<_$MeterReadingOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CostResult _$CostResultFromJson(Map<String, dynamic> json) {
+  return _CostResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CostResult {
+  double get baseCost => throw _privateConstructorUsedError;
+  double get overageCost => throw _privateConstructorUsedError;
+  double get standingCost => throw _privateConstructorUsedError;
+  double get total => throw _privateConstructorUsedError;
+
+  /// Serializes this CostResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CostResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CostResultCopyWith<CostResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CostResultCopyWith<$Res> {
+  factory $CostResultCopyWith(
+    CostResult value,
+    $Res Function(CostResult) then,
+  ) = _$CostResultCopyWithImpl<$Res, CostResult>;
+  @useResult
+  $Res call({
+    double baseCost,
+    double overageCost,
+    double standingCost,
+    double total,
+  });
+}
+
+/// @nodoc
+class _$CostResultCopyWithImpl<$Res, $Val extends CostResult>
+    implements $CostResultCopyWith<$Res> {
+  _$CostResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CostResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? baseCost = null,
+    Object? overageCost = null,
+    Object? standingCost = null,
+    Object? total = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            baseCost: null == baseCost
+                ? _value.baseCost
+                : baseCost // ignore: cast_nullable_to_non_nullable
+                      as double,
+            overageCost: null == overageCost
+                ? _value.overageCost
+                : overageCost // ignore: cast_nullable_to_non_nullable
+                      as double,
+            standingCost: null == standingCost
+                ? _value.standingCost
+                : standingCost // ignore: cast_nullable_to_non_nullable
+                      as double,
+            total: null == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CostResultImplCopyWith<$Res>
+    implements $CostResultCopyWith<$Res> {
+  factory _$$CostResultImplCopyWith(
+    _$CostResultImpl value,
+    $Res Function(_$CostResultImpl) then,
+  ) = __$$CostResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double baseCost,
+    double overageCost,
+    double standingCost,
+    double total,
+  });
+}
+
+/// @nodoc
+class __$$CostResultImplCopyWithImpl<$Res>
+    extends _$CostResultCopyWithImpl<$Res, _$CostResultImpl>
+    implements _$$CostResultImplCopyWith<$Res> {
+  __$$CostResultImplCopyWithImpl(
+    _$CostResultImpl _value,
+    $Res Function(_$CostResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CostResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? baseCost = null,
+    Object? overageCost = null,
+    Object? standingCost = null,
+    Object? total = null,
+  }) {
+    return _then(
+      _$CostResultImpl(
+        baseCost: null == baseCost
+            ? _value.baseCost
+            : baseCost // ignore: cast_nullable_to_non_nullable
+                  as double,
+        overageCost: null == overageCost
+            ? _value.overageCost
+            : overageCost // ignore: cast_nullable_to_non_nullable
+                  as double,
+        standingCost: null == standingCost
+            ? _value.standingCost
+            : standingCost // ignore: cast_nullable_to_non_nullable
+                  as double,
+        total: null == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CostResultImpl implements _CostResult {
+  const _$CostResultImpl({
+    this.baseCost = 0.0,
+    this.overageCost = 0.0,
+    this.standingCost = 0.0,
+    this.total = 0.0,
+  });
+
+  factory _$CostResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CostResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final double baseCost;
+  @override
+  @JsonKey()
+  final double overageCost;
+  @override
+  @JsonKey()
+  final double standingCost;
+  @override
+  @JsonKey()
+  final double total;
+
+  @override
+  String toString() {
+    return 'CostResult(baseCost: $baseCost, overageCost: $overageCost, standingCost: $standingCost, total: $total)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CostResultImpl &&
+            (identical(other.baseCost, baseCost) ||
+                other.baseCost == baseCost) &&
+            (identical(other.overageCost, overageCost) ||
+                other.overageCost == overageCost) &&
+            (identical(other.standingCost, standingCost) ||
+                other.standingCost == standingCost) &&
+            (identical(other.total, total) || other.total == total));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, baseCost, overageCost, standingCost, total);
+
+  /// Create a copy of CostResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CostResultImplCopyWith<_$CostResultImpl> get copyWith =>
+      __$$CostResultImplCopyWithImpl<_$CostResultImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CostResultImplToJson(this);
+  }
+}
+
+abstract class _CostResult implements CostResult {
+  const factory _CostResult({
+    final double baseCost,
+    final double overageCost,
+    final double standingCost,
+    final double total,
+  }) = _$CostResultImpl;
+
+  factory _CostResult.fromJson(Map<String, dynamic> json) =
+      _$CostResultImpl.fromJson;
+
+  @override
+  double get baseCost;
+  @override
+  double get overageCost;
+  @override
+  double get standingCost;
+  @override
+  double get total;
+
+  /// Create a copy of CostResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CostResultImplCopyWith<_$CostResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+Projection _$ProjectionFromJson(Map<String, dynamic> json) {
+  return _Projection.fromJson(json);
+}
+
+/// @nodoc
+mixin _$Projection {
+  double get projectedCost => throw _privateConstructorUsedError;
+  double get projectedPrepaid => throw _privateConstructorUsedError;
+  double get projectedSettlement => throw _privateConstructorUsedError;
+
+  /// Serializes this Projection to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of Projection
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ProjectionCopyWith<Projection> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProjectionCopyWith<$Res> {
+  factory $ProjectionCopyWith(
+    Projection value,
+    $Res Function(Projection) then,
+  ) = _$ProjectionCopyWithImpl<$Res, Projection>;
+  @useResult
+  $Res call({
+    double projectedCost,
+    double projectedPrepaid,
+    double projectedSettlement,
+  });
+}
+
+/// @nodoc
+class _$ProjectionCopyWithImpl<$Res, $Val extends Projection>
+    implements $ProjectionCopyWith<$Res> {
+  _$ProjectionCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of Projection
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? projectedCost = null,
+    Object? projectedPrepaid = null,
+    Object? projectedSettlement = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            projectedCost: null == projectedCost
+                ? _value.projectedCost
+                : projectedCost // ignore: cast_nullable_to_non_nullable
+                      as double,
+            projectedPrepaid: null == projectedPrepaid
+                ? _value.projectedPrepaid
+                : projectedPrepaid // ignore: cast_nullable_to_non_nullable
+                      as double,
+            projectedSettlement: null == projectedSettlement
+                ? _value.projectedSettlement
+                : projectedSettlement // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ProjectionImplCopyWith<$Res>
+    implements $ProjectionCopyWith<$Res> {
+  factory _$$ProjectionImplCopyWith(
+    _$ProjectionImpl value,
+    $Res Function(_$ProjectionImpl) then,
+  ) = __$$ProjectionImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    double projectedCost,
+    double projectedPrepaid,
+    double projectedSettlement,
+  });
+}
+
+/// @nodoc
+class __$$ProjectionImplCopyWithImpl<$Res>
+    extends _$ProjectionCopyWithImpl<$Res, _$ProjectionImpl>
+    implements _$$ProjectionImplCopyWith<$Res> {
+  __$$ProjectionImplCopyWithImpl(
+    _$ProjectionImpl _value,
+    $Res Function(_$ProjectionImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of Projection
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? projectedCost = null,
+    Object? projectedPrepaid = null,
+    Object? projectedSettlement = null,
+  }) {
+    return _then(
+      _$ProjectionImpl(
+        projectedCost: null == projectedCost
+            ? _value.projectedCost
+            : projectedCost // ignore: cast_nullable_to_non_nullable
+                  as double,
+        projectedPrepaid: null == projectedPrepaid
+            ? _value.projectedPrepaid
+            : projectedPrepaid // ignore: cast_nullable_to_non_nullable
+                  as double,
+        projectedSettlement: null == projectedSettlement
+            ? _value.projectedSettlement
+            : projectedSettlement // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ProjectionImpl implements _Projection {
+  const _$ProjectionImpl({
+    this.projectedCost = 0.0,
+    this.projectedPrepaid = 0.0,
+    this.projectedSettlement = 0.0,
+  });
+
+  factory _$ProjectionImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProjectionImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final double projectedCost;
+  @override
+  @JsonKey()
+  final double projectedPrepaid;
+  @override
+  @JsonKey()
+  final double projectedSettlement;
+
+  @override
+  String toString() {
+    return 'Projection(projectedCost: $projectedCost, projectedPrepaid: $projectedPrepaid, projectedSettlement: $projectedSettlement)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProjectionImpl &&
+            (identical(other.projectedCost, projectedCost) ||
+                other.projectedCost == projectedCost) &&
+            (identical(other.projectedPrepaid, projectedPrepaid) ||
+                other.projectedPrepaid == projectedPrepaid) &&
+            (identical(other.projectedSettlement, projectedSettlement) ||
+                other.projectedSettlement == projectedSettlement));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    projectedCost,
+    projectedPrepaid,
+    projectedSettlement,
+  );
+
+  /// Create a copy of Projection
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProjectionImplCopyWith<_$ProjectionImpl> get copyWith =>
+      __$$ProjectionImplCopyWithImpl<_$ProjectionImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProjectionImplToJson(this);
+  }
+}
+
+abstract class _Projection implements Projection {
+  const factory _Projection({
+    final double projectedCost,
+    final double projectedPrepaid,
+    final double projectedSettlement,
+  }) = _$ProjectionImpl;
+
+  factory _Projection.fromJson(Map<String, dynamic> json) =
+      _$ProjectionImpl.fromJson;
+
+  @override
+  double get projectedCost;
+  @override
+  double get projectedPrepaid;
+  @override
+  double get projectedSettlement;
+
+  /// Create a copy of Projection
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ProjectionImplCopyWith<_$ProjectionImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TimeSeriesBucket _$TimeSeriesBucketFromJson(Map<String, dynamic> json) {
+  return _TimeSeriesBucket.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TimeSeriesBucket {
+  DateTime get at => throw _privateConstructorUsedError;
+  double get consumption => throw _privateConstructorUsedError;
+  double? get cost => throw _privateConstructorUsedError;
+
+  /// Serializes this TimeSeriesBucket to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TimeSeriesBucket
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TimeSeriesBucketCopyWith<TimeSeriesBucket> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TimeSeriesBucketCopyWith<$Res> {
+  factory $TimeSeriesBucketCopyWith(
+    TimeSeriesBucket value,
+    $Res Function(TimeSeriesBucket) then,
+  ) = _$TimeSeriesBucketCopyWithImpl<$Res, TimeSeriesBucket>;
+  @useResult
+  $Res call({DateTime at, double consumption, double? cost});
+}
+
+/// @nodoc
+class _$TimeSeriesBucketCopyWithImpl<$Res, $Val extends TimeSeriesBucket>
+    implements $TimeSeriesBucketCopyWith<$Res> {
+  _$TimeSeriesBucketCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TimeSeriesBucket
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? at = null,
+    Object? consumption = null,
+    Object? cost = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            at: null == at
+                ? _value.at
+                : at // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            consumption: null == consumption
+                ? _value.consumption
+                : consumption // ignore: cast_nullable_to_non_nullable
+                      as double,
+            cost: freezed == cost
+                ? _value.cost
+                : cost // ignore: cast_nullable_to_non_nullable
+                      as double?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TimeSeriesBucketImplCopyWith<$Res>
+    implements $TimeSeriesBucketCopyWith<$Res> {
+  factory _$$TimeSeriesBucketImplCopyWith(
+    _$TimeSeriesBucketImpl value,
+    $Res Function(_$TimeSeriesBucketImpl) then,
+  ) = __$$TimeSeriesBucketImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({DateTime at, double consumption, double? cost});
+}
+
+/// @nodoc
+class __$$TimeSeriesBucketImplCopyWithImpl<$Res>
+    extends _$TimeSeriesBucketCopyWithImpl<$Res, _$TimeSeriesBucketImpl>
+    implements _$$TimeSeriesBucketImplCopyWith<$Res> {
+  __$$TimeSeriesBucketImplCopyWithImpl(
+    _$TimeSeriesBucketImpl _value,
+    $Res Function(_$TimeSeriesBucketImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TimeSeriesBucket
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? at = null,
+    Object? consumption = null,
+    Object? cost = freezed,
+  }) {
+    return _then(
+      _$TimeSeriesBucketImpl(
+        at: null == at
+            ? _value.at
+            : at // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        consumption: null == consumption
+            ? _value.consumption
+            : consumption // ignore: cast_nullable_to_non_nullable
+                  as double,
+        cost: freezed == cost
+            ? _value.cost
+            : cost // ignore: cast_nullable_to_non_nullable
+                  as double?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TimeSeriesBucketImpl implements _TimeSeriesBucket {
+  const _$TimeSeriesBucketImpl({
+    required this.at,
+    this.consumption = 0.0,
+    this.cost,
+  });
+
+  factory _$TimeSeriesBucketImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TimeSeriesBucketImplFromJson(json);
+
+  @override
+  final DateTime at;
+  @override
+  @JsonKey()
+  final double consumption;
+  @override
+  final double? cost;
+
+  @override
+  String toString() {
+    return 'TimeSeriesBucket(at: $at, consumption: $consumption, cost: $cost)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TimeSeriesBucketImpl &&
+            (identical(other.at, at) || other.at == at) &&
+            (identical(other.consumption, consumption) ||
+                other.consumption == consumption) &&
+            (identical(other.cost, cost) || other.cost == cost));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, at, consumption, cost);
+
+  /// Create a copy of TimeSeriesBucket
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TimeSeriesBucketImplCopyWith<_$TimeSeriesBucketImpl> get copyWith =>
+      __$$TimeSeriesBucketImplCopyWithImpl<_$TimeSeriesBucketImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TimeSeriesBucketImplToJson(this);
+  }
+}
+
+abstract class _TimeSeriesBucket implements TimeSeriesBucket {
+  const factory _TimeSeriesBucket({
+    required final DateTime at,
+    final double consumption,
+    final double? cost,
+  }) = _$TimeSeriesBucketImpl;
+
+  factory _TimeSeriesBucket.fromJson(Map<String, dynamic> json) =
+      _$TimeSeriesBucketImpl.fromJson;
+
+  @override
+  DateTime get at;
+  @override
+  double get consumption;
+  @override
+  double? get cost;
+
+  /// Create a copy of TimeSeriesBucket
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TimeSeriesBucketImplCopyWith<_$TimeSeriesBucketImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DeviceBreakdownItem _$DeviceBreakdownItemFromJson(Map<String, dynamic> json) {
+  return _DeviceBreakdownItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DeviceBreakdownItem {
+  String get deviceId => throw _privateConstructorUsedError;
+  String get deviceName => throw _privateConstructorUsedError;
+  double get consumed => throw _privateConstructorUsedError;
+
+  /// Serializes this DeviceBreakdownItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of DeviceBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $DeviceBreakdownItemCopyWith<DeviceBreakdownItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DeviceBreakdownItemCopyWith<$Res> {
+  factory $DeviceBreakdownItemCopyWith(
+    DeviceBreakdownItem value,
+    $Res Function(DeviceBreakdownItem) then,
+  ) = _$DeviceBreakdownItemCopyWithImpl<$Res, DeviceBreakdownItem>;
+  @useResult
+  $Res call({String deviceId, String deviceName, double consumed});
+}
+
+/// @nodoc
+class _$DeviceBreakdownItemCopyWithImpl<$Res, $Val extends DeviceBreakdownItem>
+    implements $DeviceBreakdownItemCopyWith<$Res> {
+  _$DeviceBreakdownItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of DeviceBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? deviceId = null,
+    Object? deviceName = null,
+    Object? consumed = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            deviceId: null == deviceId
+                ? _value.deviceId
+                : deviceId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            deviceName: null == deviceName
+                ? _value.deviceName
+                : deviceName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            consumed: null == consumed
+                ? _value.consumed
+                : consumed // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$DeviceBreakdownItemImplCopyWith<$Res>
+    implements $DeviceBreakdownItemCopyWith<$Res> {
+  factory _$$DeviceBreakdownItemImplCopyWith(
+    _$DeviceBreakdownItemImpl value,
+    $Res Function(_$DeviceBreakdownItemImpl) then,
+  ) = __$$DeviceBreakdownItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String deviceId, String deviceName, double consumed});
+}
+
+/// @nodoc
+class __$$DeviceBreakdownItemImplCopyWithImpl<$Res>
+    extends _$DeviceBreakdownItemCopyWithImpl<$Res, _$DeviceBreakdownItemImpl>
+    implements _$$DeviceBreakdownItemImplCopyWith<$Res> {
+  __$$DeviceBreakdownItemImplCopyWithImpl(
+    _$DeviceBreakdownItemImpl _value,
+    $Res Function(_$DeviceBreakdownItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of DeviceBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? deviceId = null,
+    Object? deviceName = null,
+    Object? consumed = null,
+  }) {
+    return _then(
+      _$DeviceBreakdownItemImpl(
+        deviceId: null == deviceId
+            ? _value.deviceId
+            : deviceId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        deviceName: null == deviceName
+            ? _value.deviceName
+            : deviceName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        consumed: null == consumed
+            ? _value.consumed
+            : consumed // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$DeviceBreakdownItemImpl implements _DeviceBreakdownItem {
+  const _$DeviceBreakdownItemImpl({
+    required this.deviceId,
+    required this.deviceName,
+    this.consumed = 0.0,
+  });
+
+  factory _$DeviceBreakdownItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DeviceBreakdownItemImplFromJson(json);
+
+  @override
+  final String deviceId;
+  @override
+  final String deviceName;
+  @override
+  @JsonKey()
+  final double consumed;
+
+  @override
+  String toString() {
+    return 'DeviceBreakdownItem(deviceId: $deviceId, deviceName: $deviceName, consumed: $consumed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeviceBreakdownItemImpl &&
+            (identical(other.deviceId, deviceId) ||
+                other.deviceId == deviceId) &&
+            (identical(other.deviceName, deviceName) ||
+                other.deviceName == deviceName) &&
+            (identical(other.consumed, consumed) ||
+                other.consumed == consumed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, deviceId, deviceName, consumed);
+
+  /// Create a copy of DeviceBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeviceBreakdownItemImplCopyWith<_$DeviceBreakdownItemImpl> get copyWith =>
+      __$$DeviceBreakdownItemImplCopyWithImpl<_$DeviceBreakdownItemImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DeviceBreakdownItemImplToJson(this);
+  }
+}
+
+abstract class _DeviceBreakdownItem implements DeviceBreakdownItem {
+  const factory _DeviceBreakdownItem({
+    required final String deviceId,
+    required final String deviceName,
+    final double consumed,
+  }) = _$DeviceBreakdownItemImpl;
+
+  factory _DeviceBreakdownItem.fromJson(Map<String, dynamic> json) =
+      _$DeviceBreakdownItemImpl.fromJson;
+
+  @override
+  String get deviceId;
+  @override
+  String get deviceName;
+  @override
+  double get consumed;
+
+  /// Create a copy of DeviceBreakdownItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DeviceBreakdownItemImplCopyWith<_$DeviceBreakdownItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AnomalyOut _$AnomalyOutFromJson(Map<String, dynamic> json) {
+  return _AnomalyOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AnomalyOut {
+  String get readingId => throw _privateConstructorUsedError;
+  double get value => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt => throw _privateConstructorUsedError;
+  double get mean => throw _privateConstructorUsedError;
+  double get stdDev => throw _privateConstructorUsedError;
+  double get deviation => throw _privateConstructorUsedError;
+
+  /// Serializes this AnomalyOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AnomalyOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AnomalyOutCopyWith<AnomalyOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AnomalyOutCopyWith<$Res> {
+  factory $AnomalyOutCopyWith(
+    AnomalyOut value,
+    $Res Function(AnomalyOut) then,
+  ) = _$AnomalyOutCopyWithImpl<$Res, AnomalyOut>;
+  @useResult
+  $Res call({
+    String readingId,
+    double value,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    double mean,
+    double stdDev,
+    double deviation,
+  });
+}
+
+/// @nodoc
+class _$AnomalyOutCopyWithImpl<$Res, $Val extends AnomalyOut>
+    implements $AnomalyOutCopyWith<$Res> {
+  _$AnomalyOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AnomalyOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? readingId = null,
+    Object? value = null,
+    Object? readingAt = null,
+    Object? mean = null,
+    Object? stdDev = null,
+    Object? deviation = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            readingId: null == readingId
+                ? _value.readingId
+                : readingId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as double,
+            readingAt: null == readingAt
+                ? _value.readingAt
+                : readingAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            mean: null == mean
+                ? _value.mean
+                : mean // ignore: cast_nullable_to_non_nullable
+                      as double,
+            stdDev: null == stdDev
+                ? _value.stdDev
+                : stdDev // ignore: cast_nullable_to_non_nullable
+                      as double,
+            deviation: null == deviation
+                ? _value.deviation
+                : deviation // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AnomalyOutImplCopyWith<$Res>
+    implements $AnomalyOutCopyWith<$Res> {
+  factory _$$AnomalyOutImplCopyWith(
+    _$AnomalyOutImpl value,
+    $Res Function(_$AnomalyOutImpl) then,
+  ) = __$$AnomalyOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String readingId,
+    double value,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime readingAt,
+    double mean,
+    double stdDev,
+    double deviation,
+  });
+}
+
+/// @nodoc
+class __$$AnomalyOutImplCopyWithImpl<$Res>
+    extends _$AnomalyOutCopyWithImpl<$Res, _$AnomalyOutImpl>
+    implements _$$AnomalyOutImplCopyWith<$Res> {
+  __$$AnomalyOutImplCopyWithImpl(
+    _$AnomalyOutImpl _value,
+    $Res Function(_$AnomalyOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AnomalyOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? readingId = null,
+    Object? value = null,
+    Object? readingAt = null,
+    Object? mean = null,
+    Object? stdDev = null,
+    Object? deviation = null,
+  }) {
+    return _then(
+      _$AnomalyOutImpl(
+        readingId: null == readingId
+            ? _value.readingId
+            : readingId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as double,
+        readingAt: null == readingAt
+            ? _value.readingAt
+            : readingAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        mean: null == mean
+            ? _value.mean
+            : mean // ignore: cast_nullable_to_non_nullable
+                  as double,
+        stdDev: null == stdDev
+            ? _value.stdDev
+            : stdDev // ignore: cast_nullable_to_non_nullable
+                  as double,
+        deviation: null == deviation
+            ? _value.deviation
+            : deviation // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AnomalyOutImpl implements _AnomalyOut {
+  const _$AnomalyOutImpl({
+    required this.readingId,
+    required this.value,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.readingAt,
+    this.mean = 0.0,
+    this.stdDev = 0.0,
+    this.deviation = 0.0,
+  });
+
+  factory _$AnomalyOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AnomalyOutImplFromJson(json);
+
+  @override
+  final String readingId;
+  @override
+  final double value;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime readingAt;
+  @override
+  @JsonKey()
+  final double mean;
+  @override
+  @JsonKey()
+  final double stdDev;
+  @override
+  @JsonKey()
+  final double deviation;
+
+  @override
+  String toString() {
+    return 'AnomalyOut(readingId: $readingId, value: $value, readingAt: $readingAt, mean: $mean, stdDev: $stdDev, deviation: $deviation)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AnomalyOutImpl &&
+            (identical(other.readingId, readingId) ||
+                other.readingId == readingId) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.readingAt, readingAt) ||
+                other.readingAt == readingAt) &&
+            (identical(other.mean, mean) || other.mean == mean) &&
+            (identical(other.stdDev, stdDev) || other.stdDev == stdDev) &&
+            (identical(other.deviation, deviation) ||
+                other.deviation == deviation));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    readingId,
+    value,
+    readingAt,
+    mean,
+    stdDev,
+    deviation,
+  );
+
+  /// Create a copy of AnomalyOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AnomalyOutImplCopyWith<_$AnomalyOutImpl> get copyWith =>
+      __$$AnomalyOutImplCopyWithImpl<_$AnomalyOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AnomalyOutImplToJson(this);
+  }
+}
+
+abstract class _AnomalyOut implements AnomalyOut {
+  const factory _AnomalyOut({
+    required final String readingId,
+    required final double value,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime readingAt,
+    final double mean,
+    final double stdDev,
+    final double deviation,
+  }) = _$AnomalyOutImpl;
+
+  factory _AnomalyOut.fromJson(Map<String, dynamic> json) =
+      _$AnomalyOutImpl.fromJson;
+
+  @override
+  String get readingId;
+  @override
+  double get value;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get readingAt;
+  @override
+  double get mean;
+  @override
+  double get stdDev;
+  @override
+  double get deviation;
+
+  /// Create a copy of AnomalyOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AnomalyOutImplCopyWith<_$AnomalyOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -4109,11 +7314,20 @@ MeterStatsOut _$MeterStatsOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MeterStatsOut {
   String get meterId => throw _privateConstructorUsedError;
-  MeterStatsPeriod get period => throw _privateConstructorUsedError;
-  List<AnnotatedReading> get readings => throw _privateConstructorUsedError;
-  double get totalConsumption => throw _privateConstructorUsedError;
-  double get averagePerDay => throw _privateConstructorUsedError;
-  int get anomalyCount => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodEnd => throw _privateConstructorUsedError;
+  double get consumed => throw _privateConstructorUsedError;
+  CostResult get costToDate => throw _privateConstructorUsedError;
+  double get prepaidToDate => throw _privateConstructorUsedError;
+  double get balance => throw _privateConstructorUsedError;
+  Projection get projection => throw _privateConstructorUsedError;
+  List<DeviceBreakdownItem> get deviceBreakdown =>
+      throw _privateConstructorUsedError;
+  List<TimeSeriesBucket> get timeSeries => throw _privateConstructorUsedError;
+  List<AnomalyOut> get anomalies => throw _privateConstructorUsedError;
+  MeterStatsOut? get comparison => throw _privateConstructorUsedError;
 
   /// Serializes this MeterStatsOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -4134,12 +7348,24 @@ abstract class $MeterStatsOutCopyWith<$Res> {
   @useResult
   $Res call({
     String meterId,
-    MeterStatsPeriod period,
-    List<AnnotatedReading> readings,
-    double totalConsumption,
-    double averagePerDay,
-    int anomalyCount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodEnd,
+    double consumed,
+    CostResult costToDate,
+    double prepaidToDate,
+    double balance,
+    Projection projection,
+    List<DeviceBreakdownItem> deviceBreakdown,
+    List<TimeSeriesBucket> timeSeries,
+    List<AnomalyOut> anomalies,
+    MeterStatsOut? comparison,
   });
+
+  $CostResultCopyWith<$Res> get costToDate;
+  $ProjectionCopyWith<$Res> get projection;
+  $MeterStatsOutCopyWith<$Res>? get comparison;
 }
 
 /// @nodoc
@@ -4158,11 +7384,17 @@ class _$MeterStatsOutCopyWithImpl<$Res, $Val extends MeterStatsOut>
   @override
   $Res call({
     Object? meterId = null,
-    Object? period = null,
-    Object? readings = null,
-    Object? totalConsumption = null,
-    Object? averagePerDay = null,
-    Object? anomalyCount = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? consumed = null,
+    Object? costToDate = null,
+    Object? prepaidToDate = null,
+    Object? balance = null,
+    Object? projection = null,
+    Object? deviceBreakdown = null,
+    Object? timeSeries = null,
+    Object? anomalies = null,
+    Object? comparison = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -4170,29 +7402,87 @@ class _$MeterStatsOutCopyWithImpl<$Res, $Val extends MeterStatsOut>
                 ? _value.meterId
                 : meterId // ignore: cast_nullable_to_non_nullable
                       as String,
-            period: null == period
-                ? _value.period
-                : period // ignore: cast_nullable_to_non_nullable
-                      as MeterStatsPeriod,
-            readings: null == readings
-                ? _value.readings
-                : readings // ignore: cast_nullable_to_non_nullable
-                      as List<AnnotatedReading>,
-            totalConsumption: null == totalConsumption
-                ? _value.totalConsumption
-                : totalConsumption // ignore: cast_nullable_to_non_nullable
+            periodStart: null == periodStart
+                ? _value.periodStart
+                : periodStart // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            periodEnd: null == periodEnd
+                ? _value.periodEnd
+                : periodEnd // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            consumed: null == consumed
+                ? _value.consumed
+                : consumed // ignore: cast_nullable_to_non_nullable
                       as double,
-            averagePerDay: null == averagePerDay
-                ? _value.averagePerDay
-                : averagePerDay // ignore: cast_nullable_to_non_nullable
+            costToDate: null == costToDate
+                ? _value.costToDate
+                : costToDate // ignore: cast_nullable_to_non_nullable
+                      as CostResult,
+            prepaidToDate: null == prepaidToDate
+                ? _value.prepaidToDate
+                : prepaidToDate // ignore: cast_nullable_to_non_nullable
                       as double,
-            anomalyCount: null == anomalyCount
-                ? _value.anomalyCount
-                : anomalyCount // ignore: cast_nullable_to_non_nullable
-                      as int,
+            balance: null == balance
+                ? _value.balance
+                : balance // ignore: cast_nullable_to_non_nullable
+                      as double,
+            projection: null == projection
+                ? _value.projection
+                : projection // ignore: cast_nullable_to_non_nullable
+                      as Projection,
+            deviceBreakdown: null == deviceBreakdown
+                ? _value.deviceBreakdown
+                : deviceBreakdown // ignore: cast_nullable_to_non_nullable
+                      as List<DeviceBreakdownItem>,
+            timeSeries: null == timeSeries
+                ? _value.timeSeries
+                : timeSeries // ignore: cast_nullable_to_non_nullable
+                      as List<TimeSeriesBucket>,
+            anomalies: null == anomalies
+                ? _value.anomalies
+                : anomalies // ignore: cast_nullable_to_non_nullable
+                      as List<AnomalyOut>,
+            comparison: freezed == comparison
+                ? _value.comparison
+                : comparison // ignore: cast_nullable_to_non_nullable
+                      as MeterStatsOut?,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CostResultCopyWith<$Res> get costToDate {
+    return $CostResultCopyWith<$Res>(_value.costToDate, (value) {
+      return _then(_value.copyWith(costToDate: value) as $Val);
+    });
+  }
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ProjectionCopyWith<$Res> get projection {
+    return $ProjectionCopyWith<$Res>(_value.projection, (value) {
+      return _then(_value.copyWith(projection: value) as $Val);
+    });
+  }
+
+  /// Create a copy of MeterStatsOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MeterStatsOutCopyWith<$Res>? get comparison {
+    if (_value.comparison == null) {
+      return null;
+    }
+
+    return $MeterStatsOutCopyWith<$Res>(_value.comparison!, (value) {
+      return _then(_value.copyWith(comparison: value) as $Val);
+    });
   }
 }
 
@@ -4207,12 +7497,27 @@ abstract class _$$MeterStatsOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String meterId,
-    MeterStatsPeriod period,
-    List<AnnotatedReading> readings,
-    double totalConsumption,
-    double averagePerDay,
-    int anomalyCount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    DateTime periodEnd,
+    double consumed,
+    CostResult costToDate,
+    double prepaidToDate,
+    double balance,
+    Projection projection,
+    List<DeviceBreakdownItem> deviceBreakdown,
+    List<TimeSeriesBucket> timeSeries,
+    List<AnomalyOut> anomalies,
+    MeterStatsOut? comparison,
   });
+
+  @override
+  $CostResultCopyWith<$Res> get costToDate;
+  @override
+  $ProjectionCopyWith<$Res> get projection;
+  @override
+  $MeterStatsOutCopyWith<$Res>? get comparison;
 }
 
 /// @nodoc
@@ -4230,11 +7535,17 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? meterId = null,
-    Object? period = null,
-    Object? readings = null,
-    Object? totalConsumption = null,
-    Object? averagePerDay = null,
-    Object? anomalyCount = null,
+    Object? periodStart = null,
+    Object? periodEnd = null,
+    Object? consumed = null,
+    Object? costToDate = null,
+    Object? prepaidToDate = null,
+    Object? balance = null,
+    Object? projection = null,
+    Object? deviceBreakdown = null,
+    Object? timeSeries = null,
+    Object? anomalies = null,
+    Object? comparison = freezed,
   }) {
     return _then(
       _$MeterStatsOutImpl(
@@ -4242,26 +7553,50 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
             ? _value.meterId
             : meterId // ignore: cast_nullable_to_non_nullable
                   as String,
-        period: null == period
-            ? _value.period
-            : period // ignore: cast_nullable_to_non_nullable
-                  as MeterStatsPeriod,
-        readings: null == readings
-            ? _value._readings
-            : readings // ignore: cast_nullable_to_non_nullable
-                  as List<AnnotatedReading>,
-        totalConsumption: null == totalConsumption
-            ? _value.totalConsumption
-            : totalConsumption // ignore: cast_nullable_to_non_nullable
+        periodStart: null == periodStart
+            ? _value.periodStart
+            : periodStart // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        periodEnd: null == periodEnd
+            ? _value.periodEnd
+            : periodEnd // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        consumed: null == consumed
+            ? _value.consumed
+            : consumed // ignore: cast_nullable_to_non_nullable
                   as double,
-        averagePerDay: null == averagePerDay
-            ? _value.averagePerDay
-            : averagePerDay // ignore: cast_nullable_to_non_nullable
+        costToDate: null == costToDate
+            ? _value.costToDate
+            : costToDate // ignore: cast_nullable_to_non_nullable
+                  as CostResult,
+        prepaidToDate: null == prepaidToDate
+            ? _value.prepaidToDate
+            : prepaidToDate // ignore: cast_nullable_to_non_nullable
                   as double,
-        anomalyCount: null == anomalyCount
-            ? _value.anomalyCount
-            : anomalyCount // ignore: cast_nullable_to_non_nullable
-                  as int,
+        balance: null == balance
+            ? _value.balance
+            : balance // ignore: cast_nullable_to_non_nullable
+                  as double,
+        projection: null == projection
+            ? _value.projection
+            : projection // ignore: cast_nullable_to_non_nullable
+                  as Projection,
+        deviceBreakdown: null == deviceBreakdown
+            ? _value._deviceBreakdown
+            : deviceBreakdown // ignore: cast_nullable_to_non_nullable
+                  as List<DeviceBreakdownItem>,
+        timeSeries: null == timeSeries
+            ? _value._timeSeries
+            : timeSeries // ignore: cast_nullable_to_non_nullable
+                  as List<TimeSeriesBucket>,
+        anomalies: null == anomalies
+            ? _value._anomalies
+            : anomalies // ignore: cast_nullable_to_non_nullable
+                  as List<AnomalyOut>,
+        comparison: freezed == comparison
+            ? _value.comparison
+            : comparison // ignore: cast_nullable_to_non_nullable
+                  as MeterStatsOut?,
       ),
     );
   }
@@ -4272,12 +7607,22 @@ class __$$MeterStatsOutImplCopyWithImpl<$Res>
 class _$MeterStatsOutImpl implements _MeterStatsOut {
   const _$MeterStatsOutImpl({
     required this.meterId,
-    required this.period,
-    final List<AnnotatedReading> readings = const [],
-    this.totalConsumption = 0.0,
-    this.averagePerDay = 0.0,
-    this.anomalyCount = 0,
-  }) : _readings = readings;
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required this.periodEnd,
+    this.consumed = 0.0,
+    this.costToDate = const CostResult(),
+    this.prepaidToDate = 0.0,
+    this.balance = 0.0,
+    this.projection = const Projection(),
+    final List<DeviceBreakdownItem> deviceBreakdown = const [],
+    final List<TimeSeriesBucket> timeSeries = const [],
+    final List<AnomalyOut> anomalies = const [],
+    this.comparison,
+  }) : _deviceBreakdown = deviceBreakdown,
+       _timeSeries = timeSeries,
+       _anomalies = anomalies;
 
   factory _$MeterStatsOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$MeterStatsOutImplFromJson(json);
@@ -4285,29 +7630,59 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
   @override
   final String meterId;
   @override
-  final MeterStatsPeriod period;
-  final List<AnnotatedReading> _readings;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime periodStart;
+  @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime periodEnd;
   @override
   @JsonKey()
-  List<AnnotatedReading> get readings {
-    if (_readings is EqualUnmodifiableListView) return _readings;
+  final double consumed;
+  @override
+  @JsonKey()
+  final CostResult costToDate;
+  @override
+  @JsonKey()
+  final double prepaidToDate;
+  @override
+  @JsonKey()
+  final double balance;
+  @override
+  @JsonKey()
+  final Projection projection;
+  final List<DeviceBreakdownItem> _deviceBreakdown;
+  @override
+  @JsonKey()
+  List<DeviceBreakdownItem> get deviceBreakdown {
+    if (_deviceBreakdown is EqualUnmodifiableListView) return _deviceBreakdown;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_readings);
+    return EqualUnmodifiableListView(_deviceBreakdown);
+  }
+
+  final List<TimeSeriesBucket> _timeSeries;
+  @override
+  @JsonKey()
+  List<TimeSeriesBucket> get timeSeries {
+    if (_timeSeries is EqualUnmodifiableListView) return _timeSeries;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_timeSeries);
+  }
+
+  final List<AnomalyOut> _anomalies;
+  @override
+  @JsonKey()
+  List<AnomalyOut> get anomalies {
+    if (_anomalies is EqualUnmodifiableListView) return _anomalies;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_anomalies);
   }
 
   @override
-  @JsonKey()
-  final double totalConsumption;
-  @override
-  @JsonKey()
-  final double averagePerDay;
-  @override
-  @JsonKey()
-  final int anomalyCount;
+  final MeterStatsOut? comparison;
 
   @override
   String toString() {
-    return 'MeterStatsOut(meterId: $meterId, period: $period, readings: $readings, totalConsumption: $totalConsumption, averagePerDay: $averagePerDay, anomalyCount: $anomalyCount)';
+    return 'MeterStatsOut(meterId: $meterId, periodStart: $periodStart, periodEnd: $periodEnd, consumed: $consumed, costToDate: $costToDate, prepaidToDate: $prepaidToDate, balance: $balance, projection: $projection, deviceBreakdown: $deviceBreakdown, timeSeries: $timeSeries, anomalies: $anomalies, comparison: $comparison)';
   }
 
   @override
@@ -4316,14 +7691,33 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
         (other.runtimeType == runtimeType &&
             other is _$MeterStatsOutImpl &&
             (identical(other.meterId, meterId) || other.meterId == meterId) &&
-            (identical(other.period, period) || other.period == period) &&
-            const DeepCollectionEquality().equals(other._readings, _readings) &&
-            (identical(other.totalConsumption, totalConsumption) ||
-                other.totalConsumption == totalConsumption) &&
-            (identical(other.averagePerDay, averagePerDay) ||
-                other.averagePerDay == averagePerDay) &&
-            (identical(other.anomalyCount, anomalyCount) ||
-                other.anomalyCount == anomalyCount));
+            (identical(other.periodStart, periodStart) ||
+                other.periodStart == periodStart) &&
+            (identical(other.periodEnd, periodEnd) ||
+                other.periodEnd == periodEnd) &&
+            (identical(other.consumed, consumed) ||
+                other.consumed == consumed) &&
+            (identical(other.costToDate, costToDate) ||
+                other.costToDate == costToDate) &&
+            (identical(other.prepaidToDate, prepaidToDate) ||
+                other.prepaidToDate == prepaidToDate) &&
+            (identical(other.balance, balance) || other.balance == balance) &&
+            (identical(other.projection, projection) ||
+                other.projection == projection) &&
+            const DeepCollectionEquality().equals(
+              other._deviceBreakdown,
+              _deviceBreakdown,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._timeSeries,
+              _timeSeries,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._anomalies,
+              _anomalies,
+            ) &&
+            (identical(other.comparison, comparison) ||
+                other.comparison == comparison));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4331,11 +7725,17 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
   int get hashCode => Object.hash(
     runtimeType,
     meterId,
-    period,
-    const DeepCollectionEquality().hash(_readings),
-    totalConsumption,
-    averagePerDay,
-    anomalyCount,
+    periodStart,
+    periodEnd,
+    consumed,
+    costToDate,
+    prepaidToDate,
+    balance,
+    projection,
+    const DeepCollectionEquality().hash(_deviceBreakdown),
+    const DeepCollectionEquality().hash(_timeSeries),
+    const DeepCollectionEquality().hash(_anomalies),
+    comparison,
   );
 
   /// Create a copy of MeterStatsOut
@@ -4355,11 +7755,19 @@ class _$MeterStatsOutImpl implements _MeterStatsOut {
 abstract class _MeterStatsOut implements MeterStatsOut {
   const factory _MeterStatsOut({
     required final String meterId,
-    required final MeterStatsPeriod period,
-    final List<AnnotatedReading> readings,
-    final double totalConsumption,
-    final double averagePerDay,
-    final int anomalyCount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required final DateTime periodEnd,
+    final double consumed,
+    final CostResult costToDate,
+    final double prepaidToDate,
+    final double balance,
+    final Projection projection,
+    final List<DeviceBreakdownItem> deviceBreakdown,
+    final List<TimeSeriesBucket> timeSeries,
+    final List<AnomalyOut> anomalies,
+    final MeterStatsOut? comparison,
   }) = _$MeterStatsOutImpl;
 
   factory _MeterStatsOut.fromJson(Map<String, dynamic> json) =
@@ -4368,15 +7776,29 @@ abstract class _MeterStatsOut implements MeterStatsOut {
   @override
   String get meterId;
   @override
-  MeterStatsPeriod get period;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodStart;
   @override
-  List<AnnotatedReading> get readings;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  DateTime get periodEnd;
   @override
-  double get totalConsumption;
+  double get consumed;
   @override
-  double get averagePerDay;
+  CostResult get costToDate;
   @override
-  int get anomalyCount;
+  double get prepaidToDate;
+  @override
+  double get balance;
+  @override
+  Projection get projection;
+  @override
+  List<DeviceBreakdownItem> get deviceBreakdown;
+  @override
+  List<TimeSeriesBucket> get timeSeries;
+  @override
+  List<AnomalyOut> get anomalies;
+  @override
+  MeterStatsOut? get comparison;
 
   /// Create a copy of MeterStatsOut
   /// with the given fields replaced by the non-null parameter values.
@@ -4386,80 +7808,80 @@ abstract class _MeterStatsOut implements MeterStatsOut {
       throw _privateConstructorUsedError;
 }
 
-HaDeviceBreakdown _$HaDeviceBreakdownFromJson(Map<String, dynamic> json) {
-  return _HaDeviceBreakdown.fromJson(json);
+StatsQuery _$StatsQueryFromJson(Map<String, dynamic> json) {
+  return _StatsQuery.fromJson(json);
 }
 
 /// @nodoc
-mixin _$HaDeviceBreakdown {
-  String get deviceName => throw _privateConstructorUsedError;
-  double get consumptionKwh => throw _privateConstructorUsedError;
-  double get costEstimate => throw _privateConstructorUsedError;
-  double get percentageShare => throw _privateConstructorUsedError;
+mixin _$StatsQuery {
+  StatsGranularity? get granularity => throw _privateConstructorUsedError;
+  DateTime? get from => throw _privateConstructorUsedError;
+  DateTime? get to => throw _privateConstructorUsedError;
+  String? get compare => throw _privateConstructorUsedError;
 
-  /// Serializes this HaDeviceBreakdown to a JSON map.
+  /// Serializes this StatsQuery to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of HaDeviceBreakdown
+  /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $HaDeviceBreakdownCopyWith<HaDeviceBreakdown> get copyWith =>
+  $StatsQueryCopyWith<StatsQuery> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $HaDeviceBreakdownCopyWith<$Res> {
-  factory $HaDeviceBreakdownCopyWith(
-    HaDeviceBreakdown value,
-    $Res Function(HaDeviceBreakdown) then,
-  ) = _$HaDeviceBreakdownCopyWithImpl<$Res, HaDeviceBreakdown>;
+abstract class $StatsQueryCopyWith<$Res> {
+  factory $StatsQueryCopyWith(
+    StatsQuery value,
+    $Res Function(StatsQuery) then,
+  ) = _$StatsQueryCopyWithImpl<$Res, StatsQuery>;
   @useResult
   $Res call({
-    String deviceName,
-    double consumptionKwh,
-    double costEstimate,
-    double percentageShare,
+    StatsGranularity? granularity,
+    DateTime? from,
+    DateTime? to,
+    String? compare,
   });
 }
 
 /// @nodoc
-class _$HaDeviceBreakdownCopyWithImpl<$Res, $Val extends HaDeviceBreakdown>
-    implements $HaDeviceBreakdownCopyWith<$Res> {
-  _$HaDeviceBreakdownCopyWithImpl(this._value, this._then);
+class _$StatsQueryCopyWithImpl<$Res, $Val extends StatsQuery>
+    implements $StatsQueryCopyWith<$Res> {
+  _$StatsQueryCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of HaDeviceBreakdown
+  /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? deviceName = null,
-    Object? consumptionKwh = null,
-    Object? costEstimate = null,
-    Object? percentageShare = null,
+    Object? granularity = freezed,
+    Object? from = freezed,
+    Object? to = freezed,
+    Object? compare = freezed,
   }) {
     return _then(
       _value.copyWith(
-            deviceName: null == deviceName
-                ? _value.deviceName
-                : deviceName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            consumptionKwh: null == consumptionKwh
-                ? _value.consumptionKwh
-                : consumptionKwh // ignore: cast_nullable_to_non_nullable
-                      as double,
-            costEstimate: null == costEstimate
-                ? _value.costEstimate
-                : costEstimate // ignore: cast_nullable_to_non_nullable
-                      as double,
-            percentageShare: null == percentageShare
-                ? _value.percentageShare
-                : percentageShare // ignore: cast_nullable_to_non_nullable
-                      as double,
+            granularity: freezed == granularity
+                ? _value.granularity
+                : granularity // ignore: cast_nullable_to_non_nullable
+                      as StatsGranularity?,
+            from: freezed == from
+                ? _value.from
+                : from // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            to: freezed == to
+                ? _value.to
+                : to // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            compare: freezed == compare
+                ? _value.compare
+                : compare // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -4467,59 +7889,59 @@ class _$HaDeviceBreakdownCopyWithImpl<$Res, $Val extends HaDeviceBreakdown>
 }
 
 /// @nodoc
-abstract class _$$HaDeviceBreakdownImplCopyWith<$Res>
-    implements $HaDeviceBreakdownCopyWith<$Res> {
-  factory _$$HaDeviceBreakdownImplCopyWith(
-    _$HaDeviceBreakdownImpl value,
-    $Res Function(_$HaDeviceBreakdownImpl) then,
-  ) = __$$HaDeviceBreakdownImplCopyWithImpl<$Res>;
+abstract class _$$StatsQueryImplCopyWith<$Res>
+    implements $StatsQueryCopyWith<$Res> {
+  factory _$$StatsQueryImplCopyWith(
+    _$StatsQueryImpl value,
+    $Res Function(_$StatsQueryImpl) then,
+  ) = __$$StatsQueryImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
-    String deviceName,
-    double consumptionKwh,
-    double costEstimate,
-    double percentageShare,
+    StatsGranularity? granularity,
+    DateTime? from,
+    DateTime? to,
+    String? compare,
   });
 }
 
 /// @nodoc
-class __$$HaDeviceBreakdownImplCopyWithImpl<$Res>
-    extends _$HaDeviceBreakdownCopyWithImpl<$Res, _$HaDeviceBreakdownImpl>
-    implements _$$HaDeviceBreakdownImplCopyWith<$Res> {
-  __$$HaDeviceBreakdownImplCopyWithImpl(
-    _$HaDeviceBreakdownImpl _value,
-    $Res Function(_$HaDeviceBreakdownImpl) _then,
+class __$$StatsQueryImplCopyWithImpl<$Res>
+    extends _$StatsQueryCopyWithImpl<$Res, _$StatsQueryImpl>
+    implements _$$StatsQueryImplCopyWith<$Res> {
+  __$$StatsQueryImplCopyWithImpl(
+    _$StatsQueryImpl _value,
+    $Res Function(_$StatsQueryImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of HaDeviceBreakdown
+  /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? deviceName = null,
-    Object? consumptionKwh = null,
-    Object? costEstimate = null,
-    Object? percentageShare = null,
+    Object? granularity = freezed,
+    Object? from = freezed,
+    Object? to = freezed,
+    Object? compare = freezed,
   }) {
     return _then(
-      _$HaDeviceBreakdownImpl(
-        deviceName: null == deviceName
-            ? _value.deviceName
-            : deviceName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        consumptionKwh: null == consumptionKwh
-            ? _value.consumptionKwh
-            : consumptionKwh // ignore: cast_nullable_to_non_nullable
-                  as double,
-        costEstimate: null == costEstimate
-            ? _value.costEstimate
-            : costEstimate // ignore: cast_nullable_to_non_nullable
-                  as double,
-        percentageShare: null == percentageShare
-            ? _value.percentageShare
-            : percentageShare // ignore: cast_nullable_to_non_nullable
-                  as double,
+      _$StatsQueryImpl(
+        granularity: freezed == granularity
+            ? _value.granularity
+            : granularity // ignore: cast_nullable_to_non_nullable
+                  as StatsGranularity?,
+        from: freezed == from
+            ? _value.from
+            : from // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        to: freezed == to
+            ? _value.to
+            : to // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        compare: freezed == compare
+            ? _value.compare
+            : compare // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -4527,284 +7949,80 @@ class __$$HaDeviceBreakdownImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$HaDeviceBreakdownImpl implements _HaDeviceBreakdown {
-  const _$HaDeviceBreakdownImpl({
-    required this.deviceName,
-    this.consumptionKwh = 0.0,
-    this.costEstimate = 0.0,
-    this.percentageShare = 0.0,
-  });
+class _$StatsQueryImpl implements _StatsQuery {
+  const _$StatsQueryImpl({this.granularity, this.from, this.to, this.compare});
 
-  factory _$HaDeviceBreakdownImpl.fromJson(Map<String, dynamic> json) =>
-      _$$HaDeviceBreakdownImplFromJson(json);
+  factory _$StatsQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$StatsQueryImplFromJson(json);
 
   @override
-  final String deviceName;
+  final StatsGranularity? granularity;
   @override
-  @JsonKey()
-  final double consumptionKwh;
+  final DateTime? from;
   @override
-  @JsonKey()
-  final double costEstimate;
+  final DateTime? to;
   @override
-  @JsonKey()
-  final double percentageShare;
+  final String? compare;
 
   @override
   String toString() {
-    return 'HaDeviceBreakdown(deviceName: $deviceName, consumptionKwh: $consumptionKwh, costEstimate: $costEstimate, percentageShare: $percentageShare)';
+    return 'StatsQuery(granularity: $granularity, from: $from, to: $to, compare: $compare)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$HaDeviceBreakdownImpl &&
-            (identical(other.deviceName, deviceName) ||
-                other.deviceName == deviceName) &&
-            (identical(other.consumptionKwh, consumptionKwh) ||
-                other.consumptionKwh == consumptionKwh) &&
-            (identical(other.costEstimate, costEstimate) ||
-                other.costEstimate == costEstimate) &&
-            (identical(other.percentageShare, percentageShare) ||
-                other.percentageShare == percentageShare));
+            other is _$StatsQueryImpl &&
+            (identical(other.granularity, granularity) ||
+                other.granularity == granularity) &&
+            (identical(other.from, from) || other.from == from) &&
+            (identical(other.to, to) || other.to == to) &&
+            (identical(other.compare, compare) || other.compare == compare));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    deviceName,
-    consumptionKwh,
-    costEstimate,
-    percentageShare,
-  );
+  int get hashCode => Object.hash(runtimeType, granularity, from, to, compare);
 
-  /// Create a copy of HaDeviceBreakdown
+  /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$HaDeviceBreakdownImplCopyWith<_$HaDeviceBreakdownImpl> get copyWith =>
-      __$$HaDeviceBreakdownImplCopyWithImpl<_$HaDeviceBreakdownImpl>(
-        this,
-        _$identity,
-      );
+  _$$StatsQueryImplCopyWith<_$StatsQueryImpl> get copyWith =>
+      __$$StatsQueryImplCopyWithImpl<_$StatsQueryImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$HaDeviceBreakdownImplToJson(this);
+    return _$$StatsQueryImplToJson(this);
   }
 }
 
-abstract class _HaDeviceBreakdown implements HaDeviceBreakdown {
-  const factory _HaDeviceBreakdown({
-    required final String deviceName,
-    final double consumptionKwh,
-    final double costEstimate,
-    final double percentageShare,
-  }) = _$HaDeviceBreakdownImpl;
+abstract class _StatsQuery implements StatsQuery {
+  const factory _StatsQuery({
+    final StatsGranularity? granularity,
+    final DateTime? from,
+    final DateTime? to,
+    final String? compare,
+  }) = _$StatsQueryImpl;
 
-  factory _HaDeviceBreakdown.fromJson(Map<String, dynamic> json) =
-      _$HaDeviceBreakdownImpl.fromJson;
+  factory _StatsQuery.fromJson(Map<String, dynamic> json) =
+      _$StatsQueryImpl.fromJson;
 
   @override
-  String get deviceName;
+  StatsGranularity? get granularity;
   @override
-  double get consumptionKwh;
+  DateTime? get from;
   @override
-  double get costEstimate;
+  DateTime? get to;
   @override
-  double get percentageShare;
+  String? get compare;
 
-  /// Create a copy of HaDeviceBreakdown
+  /// Create a copy of StatsQuery
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HaDeviceBreakdownImplCopyWith<_$HaDeviceBreakdownImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-HaIngestionOut _$HaIngestionOutFromJson(Map<String, dynamic> json) {
-  return _HaIngestionOut.fromJson(json);
-}
-
-/// @nodoc
-mixin _$HaIngestionOut {
-  String get meterId => throw _privateConstructorUsedError;
-  List<HaDeviceBreakdown> get devices => throw _privateConstructorUsedError;
-
-  /// Serializes this HaIngestionOut to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of HaIngestionOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $HaIngestionOutCopyWith<HaIngestionOut> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $HaIngestionOutCopyWith<$Res> {
-  factory $HaIngestionOutCopyWith(
-    HaIngestionOut value,
-    $Res Function(HaIngestionOut) then,
-  ) = _$HaIngestionOutCopyWithImpl<$Res, HaIngestionOut>;
-  @useResult
-  $Res call({String meterId, List<HaDeviceBreakdown> devices});
-}
-
-/// @nodoc
-class _$HaIngestionOutCopyWithImpl<$Res, $Val extends HaIngestionOut>
-    implements $HaIngestionOutCopyWith<$Res> {
-  _$HaIngestionOutCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of HaIngestionOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? meterId = null, Object? devices = null}) {
-    return _then(
-      _value.copyWith(
-            meterId: null == meterId
-                ? _value.meterId
-                : meterId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            devices: null == devices
-                ? _value.devices
-                : devices // ignore: cast_nullable_to_non_nullable
-                      as List<HaDeviceBreakdown>,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$HaIngestionOutImplCopyWith<$Res>
-    implements $HaIngestionOutCopyWith<$Res> {
-  factory _$$HaIngestionOutImplCopyWith(
-    _$HaIngestionOutImpl value,
-    $Res Function(_$HaIngestionOutImpl) then,
-  ) = __$$HaIngestionOutImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({String meterId, List<HaDeviceBreakdown> devices});
-}
-
-/// @nodoc
-class __$$HaIngestionOutImplCopyWithImpl<$Res>
-    extends _$HaIngestionOutCopyWithImpl<$Res, _$HaIngestionOutImpl>
-    implements _$$HaIngestionOutImplCopyWith<$Res> {
-  __$$HaIngestionOutImplCopyWithImpl(
-    _$HaIngestionOutImpl _value,
-    $Res Function(_$HaIngestionOutImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of HaIngestionOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? meterId = null, Object? devices = null}) {
-    return _then(
-      _$HaIngestionOutImpl(
-        meterId: null == meterId
-            ? _value.meterId
-            : meterId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        devices: null == devices
-            ? _value._devices
-            : devices // ignore: cast_nullable_to_non_nullable
-                  as List<HaDeviceBreakdown>,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$HaIngestionOutImpl implements _HaIngestionOut {
-  const _$HaIngestionOutImpl({
-    required this.meterId,
-    final List<HaDeviceBreakdown> devices = const [],
-  }) : _devices = devices;
-
-  factory _$HaIngestionOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$HaIngestionOutImplFromJson(json);
-
-  @override
-  final String meterId;
-  final List<HaDeviceBreakdown> _devices;
-  @override
-  @JsonKey()
-  List<HaDeviceBreakdown> get devices {
-    if (_devices is EqualUnmodifiableListView) return _devices;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_devices);
-  }
-
-  @override
-  String toString() {
-    return 'HaIngestionOut(meterId: $meterId, devices: $devices)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$HaIngestionOutImpl &&
-            (identical(other.meterId, meterId) || other.meterId == meterId) &&
-            const DeepCollectionEquality().equals(other._devices, _devices));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    meterId,
-    const DeepCollectionEquality().hash(_devices),
-  );
-
-  /// Create a copy of HaIngestionOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$HaIngestionOutImplCopyWith<_$HaIngestionOutImpl> get copyWith =>
-      __$$HaIngestionOutImplCopyWithImpl<_$HaIngestionOutImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$HaIngestionOutImplToJson(this);
-  }
-}
-
-abstract class _HaIngestionOut implements HaIngestionOut {
-  const factory _HaIngestionOut({
-    required final String meterId,
-    final List<HaDeviceBreakdown> devices,
-  }) = _$HaIngestionOutImpl;
-
-  factory _HaIngestionOut.fromJson(Map<String, dynamic> json) =
-      _$HaIngestionOutImpl.fromJson;
-
-  @override
-  String get meterId;
-  @override
-  List<HaDeviceBreakdown> get devices;
-
-  /// Create a copy of HaIngestionOut
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$HaIngestionOutImplCopyWith<_$HaIngestionOutImpl> get copyWith =>
+  _$$StatsQueryImplCopyWith<_$StatsQueryImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

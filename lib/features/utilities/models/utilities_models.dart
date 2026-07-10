@@ -5,9 +5,88 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'utilities_models.freezed.dart';
 part 'utilities_models.g.dart';
 
-// ─── Meter Type Enum ──────────────────────────────────────────────────────────
+// ─── Enums ────────────────────────────────────────────────────────────────────
 
-enum MeterType { electricity, gas, water, heating, other }
+enum MeterType {
+  electricity,
+  gas,
+  water,
+  heating,
+  @JsonValue('heat')
+  heat,
+  @JsonValue('solar')
+  solar,
+  other,
+}
+
+enum BillingModel {
+  @JsonValue('per_unit')
+  perUnit,
+  @JsonValue('allowance')
+  allowance,
+  @JsonValue('flat_rate')
+  flatRate,
+}
+
+enum PeriodKind {
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('quarterly')
+  quarterly,
+  @JsonValue('yearly')
+  yearly,
+}
+
+enum StandingChargeCycle {
+  @JsonValue('none')
+  none,
+  @JsonValue('daily')
+  daily,
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('yearly')
+  yearly,
+}
+
+enum PrepaymentCycle {
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('quarterly')
+  quarterly,
+  @JsonValue('yearly')
+  yearly,
+}
+
+enum ReadingType {
+  @JsonValue('cumulative')
+  cumulative,
+  @JsonValue('delta')
+  delta,
+}
+
+enum ReadingSource {
+  @JsonValue('manual')
+  manual,
+  @JsonValue('api')
+  api,
+  @JsonValue('homeassistant')
+  homeassistant,
+  @JsonValue('import')
+  import,
+}
+
+enum StatsGranularity {
+  @JsonValue('day')
+  day,
+  @JsonValue('week')
+  week,
+  @JsonValue('month')
+  month,
+  @JsonValue('quarter')
+  quarter,
+  @JsonValue('year')
+  year,
+}
 
 // ─── Meter Models ─────────────────────────────────────────────────────────────
 
@@ -18,7 +97,9 @@ class MeterCreate with _$MeterCreate {
     required MeterType type,
     required String unit,
     @Default('bolt') String icon,
+    String? meterNumber,
     @Default('') String notes,
+    @Default(true) bool active,
   }) = _MeterCreate;
 
   factory MeterCreate.fromJson(Map<String, dynamic> json) =>
@@ -32,7 +113,9 @@ class MeterUpdate with _$MeterUpdate {
     MeterType? type,
     String? unit,
     String? icon,
+    String? meterNumber,
     String? notes,
+    bool? active,
   }) = _MeterUpdate;
 
   factory MeterUpdate.fromJson(Map<String, dynamic> json) =>
@@ -43,6 +126,14 @@ class MeterUpdate with _$MeterUpdate {
 class MeterOut with _$MeterOut {
   const factory MeterOut({
     required String id,
+    required String groupId,
+    required String name,
+    required MeterType type,
+    required String unit,
+    String? icon,
+    String? meterNumber,
+    @Default('') String notes,
+    @Default(true) bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -53,37 +144,15 @@ class MeterOut with _$MeterOut {
       toJson: _nullableDateTimeToJson,
     )
     DateTime? updatedAt,
-    required String name,
-    required MeterType type,
-    required String unit,
-    @Default('bolt') String icon,
-    @Default('') String notes,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastReadingAt,
   }) = _MeterOut;
 
   factory MeterOut.fromJson(Map<String, dynamic> json) =>
       _$MeterOutFromJson(json);
-}
-
-// ─── Billing Cycle Enum ───────────────────────────────────────────────────────
-
-enum BillingCycle {
-  @JsonValue('monthly')
-  monthly,
-  @JsonValue('quarterly')
-  quarterly,
-  @JsonValue('annual')
-  annual,
-  @JsonValue('custom')
-  custom,
-}
-
-// ─── Reading Mode Enum ────────────────────────────────────────────────────────
-
-enum ReadingMode {
-  @JsonValue('cumulative')
-  cumulative,
-  @JsonValue('delta')
-  delta,
 }
 
 // ─── Meter Contract Models ────────────────────────────────────────────────────
@@ -91,22 +160,26 @@ enum ReadingMode {
 @freezed
 class MeterContractCreate with _$MeterContractCreate {
   const factory MeterContractCreate({
-    required double allowanceAmount,
-    required String allowanceUnit,
-    @Default('') String costTierRules,
+    required BillingModel billingModel,
+    @Default('') String provider,
+    String? contractNumber,
+    @Default('EUR') String currency,
+    required PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime validFrom,
+    DateTime? validUntil,
+    @Default(false) bool autoRenew,
+    @Default(0.0) double basePrice,
+    @Default(0.0) double includedUnits,
+    @Default(0.0) double unitRate,
     @Default(0.0) double standingCharge,
-    double? prepaymentAmount,
-    required BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    @Default(StandingChargeCycle.none) StandingChargeCycle standingChargeCycle,
+    @Default(0.0) double prepaymentAmount,
+    @Default(PrepaymentCycle.monthly) PrepaymentCycle prepaymentCycle,
+    @Default('') String notes,
+    @Default(90.0) double allowanceWarnPercent,
   }) = _MeterContractCreate;
 
   factory MeterContractCreate.fromJson(Map<String, dynamic> json) =>
@@ -116,22 +189,36 @@ class MeterContractCreate with _$MeterContractCreate {
 @freezed
 class MeterContractUpdate with _$MeterContractUpdate {
   const factory MeterContractUpdate({
-    double? allowanceAmount,
-    String? allowanceUnit,
-    String? costTierRules,
+    BillingModel? billingModel,
+    String? provider,
+    String? contractNumber,
+    String? currency,
+    PeriodKind? periodKind,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? periodStart,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    bool? autoRenew,
+    double? basePrice,
+    double? includedUnits,
+    double? unitRate,
     double? standingCharge,
+    StandingChargeCycle? standingChargeCycle,
     double? prepaymentAmount,
-    BillingCycle? billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    PrepaymentCycle? prepaymentCycle,
+    String? notes,
+    double? allowanceWarnPercent,
   }) = _MeterContractUpdate;
 
   factory MeterContractUpdate.fromJson(Map<String, dynamic> json) =>
@@ -142,23 +229,33 @@ class MeterContractUpdate with _$MeterContractUpdate {
 class MeterContractOut with _$MeterContractOut {
   const factory MeterContractOut({
     required String id,
+    required String groupId,
     required String meterId,
-    required double allowanceAmount,
-    required String allowanceUnit,
-    @Default('') String costTierRules,
+    required BillingModel billingModel,
+    required String provider,
+    String? contractNumber,
+    required String currency,
+    required PeriodKind periodKind,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? validUntil,
+    required bool autoRenew,
+    @Default(0.0) double basePrice,
+    @Default(0.0) double includedUnits,
+    @Default(0.0) double unitRate,
     @Default(0.0) double standingCharge,
-    double? prepaymentAmount,
-    required BillingCycle billingCycle,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
+    @Default(StandingChargeCycle.none)
+    StandingChargeCycle standingChargeCycle,
+    @Default(0.0) double prepaymentAmount,
+    @Default(PrepaymentCycle.monthly) PrepaymentCycle prepaymentCycle,
+    @Default('') String notes,
+    @Default(90.0) double allowanceWarnPercent,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -175,47 +272,118 @@ class MeterContractOut with _$MeterContractOut {
       _$MeterContractOutFromJson(json);
 }
 
-// ─── Meter Reading Models ─────────────────────────────────────────────────────
+// ─── Prepayment Adjustment Models ─────────────────────────────────────────────
 
 @freezed
-class MeterReadingCreate with _$MeterReadingCreate {
-  const factory MeterReadingCreate({
-    required double value,
-    required ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    required DateTime? recordedAt,
-    @Default('') String notes,
-  }) = _MeterReadingCreate;
+class PrepaymentAdjustmentCreate with _$PrepaymentAdjustmentCreate {
+  const factory PrepaymentAdjustmentCreate({
+    @Default(0.0) double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime effectiveFrom,
+    @Default('') String note,
+  }) = _PrepaymentAdjustmentCreate;
 
-  factory MeterReadingCreate.fromJson(Map<String, dynamic> json) =>
-      _$MeterReadingCreateFromJson(json);
+  factory PrepaymentAdjustmentCreate.fromJson(Map<String, dynamic> json) =>
+      _$PrepaymentAdjustmentCreateFromJson(json);
 }
 
 @freezed
-class MeterReadingOut with _$MeterReadingOut {
-  const factory MeterReadingOut({
-    required String id,
-    required String meterId,
-    required double value,
-    required ReadingMode mode,
+class PrepaymentAdjustmentUpdate with _$PrepaymentAdjustmentUpdate {
+  const factory PrepaymentAdjustmentUpdate({
+    double? amount,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
-    required DateTime? recordedAt,
-    @Default('') String notes,
+    DateTime? effectiveFrom,
+    String? note,
+  }) = _PrepaymentAdjustmentUpdate;
+
+  factory PrepaymentAdjustmentUpdate.fromJson(Map<String, dynamic> json) =>
+      _$PrepaymentAdjustmentUpdateFromJson(json);
+}
+
+@freezed
+class PrepaymentAdjustmentOut with _$PrepaymentAdjustmentOut {
+  const factory PrepaymentAdjustmentOut({
+    required String id,
+    required String groupId,
+    required String contractId,
+    required double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime effectiveFrom,
+    @Default('') String note,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
-  }) = _MeterReadingOut;
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _PrepaymentAdjustmentOut;
 
-  factory MeterReadingOut.fromJson(Map<String, dynamic> json) =>
-      _$MeterReadingOutFromJson(json);
+  factory PrepaymentAdjustmentOut.fromJson(Map<String, dynamic> json) =>
+      _$PrepaymentAdjustmentOutFromJson(json);
+}
+
+// ─── Meter Payment Models ─────────────────────────────────────────────────────
+
+@freezed
+class MeterPaymentCreate with _$MeterPaymentCreate {
+  const factory MeterPaymentCreate({
+    @Default(0.0) double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime paidAt,
+    @Default('') String note,
+  }) = _MeterPaymentCreate;
+
+  factory MeterPaymentCreate.fromJson(Map<String, dynamic> json) =>
+      _$MeterPaymentCreateFromJson(json);
+}
+
+@freezed
+class MeterPaymentUpdate with _$MeterPaymentUpdate {
+  const factory MeterPaymentUpdate({
+    double? amount,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? paidAt,
+    String? note,
+  }) = _MeterPaymentUpdate;
+
+  factory MeterPaymentUpdate.fromJson(Map<String, dynamic> json) =>
+      _$MeterPaymentUpdateFromJson(json);
+}
+
+@freezed
+class MeterPaymentOut with _$MeterPaymentOut {
+  const factory MeterPaymentOut({
+    required String id,
+    required String groupId,
+    required String contractId,
+    required double amount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime paidAt,
+    @Default('') String note,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _MeterPaymentOut;
+
+  factory MeterPaymentOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterPaymentOutFromJson(json);
 }
 
 // ─── Meter Device Models ──────────────────────────────────────────────────────
@@ -223,9 +391,11 @@ class MeterReadingOut with _$MeterReadingOut {
 @freezed
 class MeterDeviceCreate with _$MeterDeviceCreate {
   const factory MeterDeviceCreate({
+    required String meterId,
     required String name,
-    double? powerWatts,
-    @Default('') String notes,
+    String? externalId,
+    String? icon,
+    @Default(true) bool active,
   }) = _MeterDeviceCreate;
 
   factory MeterDeviceCreate.fromJson(Map<String, dynamic> json) =>
@@ -236,8 +406,9 @@ class MeterDeviceCreate with _$MeterDeviceCreate {
 class MeterDeviceUpdate with _$MeterDeviceUpdate {
   const factory MeterDeviceUpdate({
     String? name,
-    double? powerWatts,
-    String? notes,
+    String? externalId,
+    String? icon,
+    bool? active,
   }) = _MeterDeviceUpdate;
 
   factory MeterDeviceUpdate.fromJson(Map<String, dynamic> json) =>
@@ -248,10 +419,12 @@ class MeterDeviceUpdate with _$MeterDeviceUpdate {
 class MeterDeviceOut with _$MeterDeviceOut {
   const factory MeterDeviceOut({
     required String id,
+    required String groupId,
     required String meterId,
     required String name,
-    double? powerWatts,
-    @Default('') String notes,
+    String? externalId,
+    String? icon,
+    @Default(true) bool active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -268,12 +441,51 @@ class MeterDeviceOut with _$MeterDeviceOut {
       _$MeterDeviceOutFromJson(json);
 }
 
-// ─── Readings Page (plain class) ──────────────────────────────────────────────
+// ─── Meter Reading Models ─────────────────────────────────────────────────────
 
-class ReadingsPage {
-  const ReadingsPage({required this.readings, required this.total});
-  final List<MeterReadingOut> readings;
-  final int total;
+@freezed
+class MeterReadingCreate with _$MeterReadingCreate {
+  const factory MeterReadingCreate({
+    String? meterId,
+    String? deviceId,
+    required double value,
+    required ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime readingAt,
+    @Default(ReadingSource.manual) ReadingSource source,
+  }) = _MeterReadingCreate;
+
+  factory MeterReadingCreate.fromJson(Map<String, dynamic> json) =>
+      _$MeterReadingCreateFromJson(json);
+}
+
+@freezed
+class MeterReadingOut with _$MeterReadingOut {
+  const factory MeterReadingOut({
+    required String id,
+    required String groupId,
+    required String meterId,
+    String? deviceId,
+    required double value,
+    required ReadingType readingType,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime readingAt,
+    required ReadingSource source,
+    String? externalId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  }) = _MeterReadingOut;
+
+  factory MeterReadingOut.fromJson(Map<String, dynamic> json) =>
+      _$MeterReadingOutFromJson(json);
 }
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────
@@ -302,71 +514,83 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
 
-// ─── Meter Stats Period Enum ──────────────────────────────────────────────────
-
-enum MeterStatsPeriod {
-  @JsonValue('7d')
-  d7,
-  @JsonValue('1m')
-  m1,
-  @JsonValue('3m')
-  m3,
-  @JsonValue('1y')
-  y1,
+DateTime _dateTimeFromJson(Object? value) {
+  final parsed = _nullableDateTimeFromJson(value);
+  if (parsed == null) {
+    throw FormatException(
+      'Expected non-null ISO-8601 datetime string, got: $value',
+    );
+  }
+  return parsed;
 }
 
-// ─── Cost Engine Models ───────────────────────────────────────────────────────
+String _dateTimeToJson(DateTime value) => value.toIso8601String();
+
+// ─── Stats Sub-Types ──────────────────────────────────────────────────────────
 
 @freezed
-class CostEngineOut with _$CostEngineOut {
-  const factory CostEngineOut({
-    required String meterId,
-    @Default(0.0) double consumptionToDate,
-    @Default(0.0) double costToDate,
-    double? prepaymentBalance,
-    double? projectedEndBalance,
-    @Default(0) int projectedDaysRemaining,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodStart,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? periodEnd,
-  }) = _CostEngineOut;
+class CostResult with _$CostResult {
+  const factory CostResult({
+    @Default(0.0) double baseCost,
+    @Default(0.0) double overageCost,
+    @Default(0.0) double standingCost,
+    @Default(0.0) double total,
+  }) = _CostResult;
 
-  factory CostEngineOut.fromJson(Map<String, dynamic> json) =>
-      _$CostEngineOutFromJson(json);
+  factory CostResult.fromJson(Map<String, dynamic> json) =>
+      _$CostResultFromJson(json);
 }
 
-// ─── Annotated Reading Model ──────────────────────────────────────────────────
+@freezed
+class Projection with _$Projection {
+  const factory Projection({
+    @Default(0.0) double projectedCost,
+    @Default(0.0) double projectedPrepaid,
+    @Default(0.0) double projectedSettlement,
+  }) = _Projection;
+
+  factory Projection.fromJson(Map<String, dynamic> json) =>
+      _$ProjectionFromJson(json);
+}
 
 @freezed
-class AnnotatedReading with _$AnnotatedReading {
-  const factory AnnotatedReading({
-    required String id,
-    required String meterId,
+class TimeSeriesBucket with _$TimeSeriesBucket {
+  const factory TimeSeriesBucket({
+    required DateTime at,
+    @Default(0.0) double consumption,
+    double? cost,
+  }) = _TimeSeriesBucket;
+
+  factory TimeSeriesBucket.fromJson(Map<String, dynamic> json) =>
+      _$TimeSeriesBucketFromJson(json);
+}
+
+@freezed
+class DeviceBreakdownItem with _$DeviceBreakdownItem {
+  const factory DeviceBreakdownItem({
+    required String deviceId,
+    required String deviceName,
+    @Default(0.0) double consumed,
+  }) = _DeviceBreakdownItem;
+
+  factory DeviceBreakdownItem.fromJson(Map<String, dynamic> json) =>
+      _$DeviceBreakdownItemFromJson(json);
+}
+
+@freezed
+class AnomalyOut with _$AnomalyOut {
+  const factory AnomalyOut({
+    required String readingId,
     required double value,
-    required ReadingMode mode,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? recordedAt,
-    @Default('') String notes,
-    @Default(false) bool isAnomaly,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? createdAt,
-  }) = _AnnotatedReading;
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime readingAt,
+    @Default(0.0) double mean,
+    @Default(0.0) double stdDev,
+    @Default(0.0) double deviation,
+  }) = _AnomalyOut;
 
-  factory AnnotatedReading.fromJson(Map<String, dynamic> json) =>
-      _$AnnotatedReadingFromJson(json);
+  factory AnomalyOut.fromJson(Map<String, dynamic> json) =>
+      _$AnomalyOutFromJson(json);
 }
 
 // ─── Meter Stats Models ───────────────────────────────────────────────────────
@@ -375,39 +599,49 @@ class AnnotatedReading with _$AnnotatedReading {
 class MeterStatsOut with _$MeterStatsOut {
   const factory MeterStatsOut({
     required String meterId,
-    required MeterStatsPeriod period,
-    @Default([]) List<AnnotatedReading> readings,
-    @Default(0.0) double totalConsumption,
-    @Default(0.0) double averagePerDay,
-    @Default(0) int anomalyCount,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime periodStart,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+    required DateTime periodEnd,
+    @Default(0.0) double consumed,
+    @Default(CostResult()) CostResult costToDate,
+    @Default(0.0) double prepaidToDate,
+    @Default(0.0) double balance,
+    @Default(Projection()) Projection projection,
+    @Default([]) List<DeviceBreakdownItem> deviceBreakdown,
+    @Default([]) List<TimeSeriesBucket> timeSeries,
+    @Default([]) List<AnomalyOut> anomalies,
+    MeterStatsOut? comparison,
   }) = _MeterStatsOut;
 
   factory MeterStatsOut.fromJson(Map<String, dynamic> json) =>
       _$MeterStatsOutFromJson(json);
 }
 
-// ─── HA Ingestion Models ──────────────────────────────────────────────────────
-
 @freezed
-class HaDeviceBreakdown with _$HaDeviceBreakdown {
-  const factory HaDeviceBreakdown({
-    required String deviceName,
-    @Default(0.0) double consumptionKwh,
-    @Default(0.0) double costEstimate,
-    @Default(0.0) double percentageShare,
-  }) = _HaDeviceBreakdown;
+class StatsQuery with _$StatsQuery {
+  const factory StatsQuery({
+    StatsGranularity? granularity,
+    DateTime? from,
+    DateTime? to,
+    String? compare,
+  }) = _StatsQuery;
 
-  factory HaDeviceBreakdown.fromJson(Map<String, dynamic> json) =>
-      _$HaDeviceBreakdownFromJson(json);
+  factory StatsQuery.fromJson(Map<String, dynamic> json) =>
+      _$StatsQueryFromJson(json);
 }
 
-@freezed
-class HaIngestionOut with _$HaIngestionOut {
-  const factory HaIngestionOut({
-    required String meterId,
-    @Default([]) List<HaDeviceBreakdown> devices,
-  }) = _HaIngestionOut;
+// ─── Readings Page ───────────────────────────────────────────────────────────
 
-  factory HaIngestionOut.fromJson(Map<String, dynamic> json) =>
-      _$HaIngestionOutFromJson(json);
+class ReadingsPage {
+  const ReadingsPage({
+    required this.page,
+    required this.pageSize,
+    required this.total,
+    required this.items,
+  });
+  final int page;
+  final int pageSize;
+  final int total;
+  final List<MeterReadingOut> items;
 }
