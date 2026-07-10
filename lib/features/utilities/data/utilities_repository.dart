@@ -1,5 +1,10 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
@@ -282,27 +287,30 @@ class UtilitiesRepository {
   // ─── Advanced Analytics ───────────────────────────────────────────────────────
 
   Future<MeterStatsOut> fetchMeterStats(
-    String meterId,
-    StatsQuery query, {
+    String meterId, {
+    StatsQuery? query,
     CancelToken? cancelToken,
   }) async {
     final params = <String, dynamic>{};
-    if (query.granularity != null) {
-      params['granularity'] = switch (query.granularity!) {
-        StatsGranularity.day => 'day',
-        StatsGranularity.week => 'week',
-        StatsGranularity.month => 'month',
-        StatsGranularity.quarter => 'quarter',
-        StatsGranularity.year => 'year',
-      };
+    final q = query;
+    if (q != null) {
+      if (q.granularity != null) {
+        params['granularity'] = switch (q.granularity!) {
+          StatsGranularity.day => 'day',
+          StatsGranularity.week => 'week',
+          StatsGranularity.month => 'month',
+          StatsGranularity.quarter => 'quarter',
+          StatsGranularity.year => 'year',
+        };
+      }
+      if (q.from != null) params['from'] = q.from!.toIso8601String();
+      if (q.to != null) params['to'] = q.to!.toIso8601String();
+      if (q.compare != null) params['compare'] = q.compare;
     }
-    if (query.from != null) params['from'] = query.from!.toIso8601String();
-    if (query.to != null) params['to'] = query.to!.toIso8601String();
-    if (query.compare != null) params['compare'] = query.compare;
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         UtilitiesApiPaths.meterStats(meterId),
-        queryParameters: params,
+        queryParameters: params.isNotEmpty ? params : null,
         cancelToken: cancelToken,
       ),
     );
@@ -331,6 +339,212 @@ class UtilitiesRepository {
         .whereType<Map<String, dynamic>>()
         .map(MeterReadingOut.fromJson)
         .toList(growable: false);
+  }
+
+  // ─── Prepayments ──────────────────────────────────────────────────────────────
+
+  Future<List<PrepaymentAdjustmentOut>> fetchPrepayments(
+    String contractId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        UtilitiesApiPaths.prepayments(contractId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(PrepaymentAdjustmentOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<PrepaymentAdjustmentOut> createPrepayment(
+    String contractId,
+    PrepaymentAdjustmentCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.prepayments(contractId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrepaymentAdjustmentOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deletePrepayment(
+    String prepaymentId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        UtilitiesApiPaths.prepayment(prepaymentId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<PrepaymentAdjustmentOut> patchPrepayment(
+    String prepaymentId,
+    PrepaymentAdjustmentUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        UtilitiesApiPaths.prepayment(prepaymentId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PrepaymentAdjustmentOut.fromJson(response.data ?? const {});
+  }
+
+  // ─── Payments ─────────────────────────────────────────────────────────────────
+
+  Future<List<MeterPaymentOut>> fetchPayments(
+    String contractId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        UtilitiesApiPaths.payments(contractId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(MeterPaymentOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<MeterPaymentOut> createPayment(
+    String contractId,
+    MeterPaymentCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.payments(contractId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterPaymentOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deletePayment(String paymentId, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        UtilitiesApiPaths.payment(paymentId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<MeterPaymentOut> patchPayment(
+    String paymentId,
+    MeterPaymentUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        UtilitiesApiPaths.payment(paymentId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterPaymentOut.fromJson(response.data ?? const {});
+  }
+
+  // ─── Readings (PATCH + CSV) ───────────────────────────────────────────────────
+
+  Future<MeterReadingOut> patchReading(
+    String meterId,
+    String readingId,
+    MeterReadingUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.patch<Map<String, dynamic>>(
+        UtilitiesApiPaths.reading(meterId, readingId),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return MeterReadingOut.fromJson(response.data ?? const {});
+  }
+
+  /// GET /readings/csv. Streams binary, writes to a temp file, then shares it
+  /// via SharePlus. Returns the absolute path to the generated file.
+  Future<String> exportReadingsCsv(
+    String meterId, {
+    DateTime? from,
+    DateTime? to,
+    CancelToken? cancelToken,
+  }) async {
+    final params = <String, dynamic>{};
+    if (from != null) params['from'] = from.toIso8601String();
+    if (to != null) params['to'] = to.toIso8601String();
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        UtilitiesApiPaths.readingsCsv(meterId),
+        queryParameters: params.isNotEmpty ? params : null,
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    final bytes = Uint8List.fromList(response.data ?? const <int>[]);
+    final dir = await getTemporaryDirectory();
+    final ts = DateTime.now().millisecondsSinceEpoch;
+    final file = File('${dir.path}/readings_${meterId}_$ts.csv');
+    await file.writeAsBytes(bytes, flush: true);
+    await Share.shareXFiles(
+      [XFile(file.path, mimeType: 'text/csv')],
+      subject: 'Meter Readings',
+    );
+    return file.path;
+  }
+
+  /// POST /readings/import. Caller is expected to chunk into ≤ 1000 rows per
+  /// request (server hard-cap; defensive on the client).
+  Future<ImportReadingsResult> importReadings(
+    String meterId,
+    List<ImportReadingRow> rows, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.readingsImport(meterId),
+        data: {'readings': rows.map((r) => r.toJson()).toList(growable: false)},
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportReadingsResult.fromJson(response.data ?? const {});
+  }
+
+  // ─── Ingest (X-API-Key auth) ──────────────────────────────────────────────────
+
+  /// POST /utilities/ingest. API-key auth via `X-API-Key` header — distinct
+  /// from session JWT. Idempotent on `(meter_id, external_id, type)` within
+  /// a ±30s window.
+  Future<IngestResponse> ingestReadings(
+    List<IngestReadingItem> items, {
+    required String apiKey,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        UtilitiesApiPaths.ingest,
+        data: {'readings': items.map((r) => r.toJson()).toList(growable: false)},
+        options: Options(headers: {'X-API-Key': apiKey}),
+        cancelToken: cancelToken,
+      ),
+    );
+    return IngestResponse.fromJson(response.data ?? const {});
   }
 
   // ─── Guard ───────────────────────────────────────────────────────────────────

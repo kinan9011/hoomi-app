@@ -16,7 +16,7 @@ final _meterStatsProvider = FutureProvider.autoDispose
     .family<MeterStatsOut, ({String meterId, StatsGranularity granularity})>(
   (ref, params) => ref.watch(utilitiesRepositoryProvider).fetchMeterStats(
     params.meterId,
-    StatsQuery(granularity: params.granularity),
+    query: StatsQuery(granularity: params.granularity),
   ),
 );
 
