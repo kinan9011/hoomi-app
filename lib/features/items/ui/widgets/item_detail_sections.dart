@@ -414,6 +414,11 @@ class ItemDetailSections extends ConsumerWidget {
           Consumer(
             builder: (context, ref, _) {
               final subItemsAsync = ref.watch(itemSubItemsProvider(item.id));
+              final hasSubItems = subItemsAsync.maybeWhen(
+                data: (s) => s.isNotEmpty,
+                orElse: () => true,
+              );
+              if (!hasSubItems) return const SizedBox.shrink();
               return ExpansionTile(
                 initiallyExpanded: true,
                 title: Text(l10n.subItemsSectionLabel),
@@ -427,24 +432,15 @@ class ItemDetailSections extends ConsumerWidget {
                     ),
                   ],
                   error: (e, _) => [const SizedBox.shrink()],
-                  data: (subItems) => subItems.isEmpty
-                      ? [
-                          ListTile(
-                            title: Text(
-                              l10n.noSubItems,
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ),
-                        ]
-                      : [
-                          for (final sub in subItems)
-                            ListTile(
-                              title: Text(sub.name),
-                              trailing: const Icon(Icons.chevron_right),
-                              onTap: () =>
-                                  context.push(AppRoutes.itemDetail(sub.id)),
-                            ),
-                        ],
+                  data: (subItems) => [
+                    for (final sub in subItems)
+                      ListTile(
+                        title: Text(sub.name),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () =>
+                            context.push(AppRoutes.itemDetail(sub.id)),
+                      ),
+                  ],
                 ),
               );
             },
