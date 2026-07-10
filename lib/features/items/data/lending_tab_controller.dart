@@ -122,31 +122,69 @@ class LendingTabController extends StateNotifier<LendingTabState> {
     }
   }
 
+  // Optimistic mutation: updates state synchronously so Dismissible's
+  // dismissed key disappears from the tree before the next frame, avoiding
+  // the "dismissed Dismissible is still part of the tree" assertion.
+  // See also CategoryListController.delete for the same pattern.
+
   Future<void> markReturned(String recordId) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+    final index = state.records.indexWhere((r) => r.id == recordId);
+    if (index == -1) return;
+    final original = state.records[index];
+    final optimistic = List<LendingRecord>.from(state.records)
+      ..[index] = original.copyWith(returnedDate: DateTime.now());
+    state = state.copyWith(
+      isSubmitting: true,
+      clearMutationError: true,
+      records: optimistic,
+    );
 
     try {
       await _repository.markLendingReturned(recordId, LendingReturnBody(), cancelToken: _cancelToken);
-      // D-10: reload so record.returnedDate is set (D-11: record stays in list with isReturned=true)
-      await load();
+      // D-11: record stays in list with isReturned=true; no reload needed
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[LendingTabController] markReturned failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      if (!_cancelToken.isCancelled) {
+        final reverted = List<LendingRecord>.from(state.records)
+          ..[index] = original;
+        state = state.copyWith(
+          isSubmitting: false,
+          records: reverted,
+          mutationError: error,
+        );
+      }
     }
   }
 
   Future<void> deleteRecord(String recordId) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+    final index = state.records.indexWhere((r) => r.id == recordId);
+    if (index == -1) return;
+    final removed = state.records[index];
+    final optimistic = state.records
+        .where((r) => r.id != recordId)
+        .toList(growable: false);
+    state = state.copyWith(
+      isSubmitting: true,
+      clearMutationError: true,
+      records: optimistic,
+    );
 
     try {
       await _repository.deleteLendingRecord(recordId, cancelToken: _cancelToken);
-      // D-10: reload from API after delete
-      await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[LendingTabController] deleteRecord failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      if (!_cancelToken.isCancelled) {
+        final restored = List<LendingRecord>.from(state.records);
+        final insertAt = index.clamp(0, restored.length);
+        restored.insert(insertAt, removed);
+        state = state.copyWith(
+          isSubmitting: false,
+          records: restored,
+          mutationError: error,
+        );
+      }
     }
   }
 }

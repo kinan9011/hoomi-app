@@ -732,12 +732,10 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
+// ponytail: helper name says "date only" but now emits full RFC3339 — rename when convenient.
 String? _utcDateOnlyToJson(DateTime? value) {
   if (value == null) return null;
-  final y = value.year.toString().padLeft(4, '0');
-  final m = value.month.toString().padLeft(2, '0');
-  final d = value.day.toString().padLeft(2, '0');
-  return '$y-$m-$d';
+  return value.toUtc().toIso8601String();
 }
 
 num? _nullableNumFromJson(Object? value) {

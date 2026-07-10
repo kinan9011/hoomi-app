@@ -136,16 +136,37 @@ class MaintenanceTabController extends StateNotifier<MaintenanceTabState> {
     }
   }
 
+  // Optimistic mutation: updates state synchronously so the dismissed
+  // Dismissible's key disappears from the tree before the next frame,
+  // avoiding the "dismissed Dismissible is still part of the tree" assertion.
   Future<void> deleteEntry(String entryId) async {
-    state = state.copyWith(isSubmitting: true, clearMutationError: true);
+    final index = state.entries.indexWhere((e) => e.id == entryId);
+    if (index == -1) return;
+    final removed = state.entries[index];
+    final optimistic = state.entries
+        .where((e) => e.id != entryId)
+        .toList(growable: false);
+    state = state.copyWith(
+      isSubmitting: true,
+      clearMutationError: true,
+      entries: optimistic,
+    );
 
     try {
       await _repository.deleteMaintenanceEntry(entryId, cancelToken: _cancelToken);
-      await load();
       state = state.copyWith(isSubmitting: false);
     } catch (error) {
       printError(error, null, '[MaintenanceTabController] deleteEntry failed');
-      state = state.copyWith(isSubmitting: false, mutationError: error);
+      if (!_cancelToken.isCancelled) {
+        final restored = List<MaintenanceEntrySummary>.from(state.entries);
+        final insertAt = index.clamp(0, restored.length);
+        restored.insert(insertAt, removed);
+        state = state.copyWith(
+          isSubmitting: false,
+          entries: restored,
+          mutationError: error,
+        );
+      }
     }
   }
 

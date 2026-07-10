@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/lending_tab_controller.dart';
@@ -33,6 +34,7 @@ void main() {
       const LendingRecordCreate(borrowerName: 'fallback'),
     );
     registerFallbackValue(LendingReturnBody());
+    registerFallbackValue(CancelToken());
   });
 
   setUp(() {
@@ -40,6 +42,7 @@ void main() {
     controller = LendingTabController(
       itemId: itemId,
       repository: repository,
+      cancelToken: CancelToken(),
     );
   });
 
@@ -124,58 +127,80 @@ void main() {
   });
 
   group('markReturned()', () {
-    test('calls markLendingReturned then reloads — record appears with isReturned=true (D-11)', () async {
+    test('optimistically flips returnedDate then calls API (D-11: record stays in list)', () async {
+      when(() => repository.fetchLendingRecords(itemId))
+          .thenAnswer((_) async => [activeRecord]);
       when(() => repository.markLendingReturned(any(), any()))
           .thenAnswer((_) async => returnedRecord);
-      when(() => repository.fetchLendingRecords(itemId))
-          .thenAnswer((_) async => [returnedRecord]);
+
+      await controller.load();
+      expect(controller.state.records.single.isReturned, false);
 
       await controller.markReturned('lend-1');
 
       expect(controller.state.isSubmitting, false);
-      // D-11: record stays in list with returnedDate non-null
+      // Optimistic flip: isReturned is true before the next frame
       expect(controller.state.records.single.isReturned, true);
+      // D-11: record stays in list, no reload
+      expect(controller.state.records, hasLength(1));
 
       verify(() => repository.markLendingReturned('lend-1', any())).called(1);
-      // D-10: reload after mutation
-      verify(() => repository.fetchLendingRecords(itemId)).called(1);
+      verifyNever(() => repository.fetchLendingRecords(itemId));
     });
 
-    test('sets mutationError on failure', () async {
+    test('reverts returnedDate and sets mutationError on failure', () async {
+      when(() => repository.fetchLendingRecords(itemId))
+          .thenAnswer((_) async => [activeRecord]);
       when(() => repository.markLendingReturned(any(), any()))
           .thenThrow(Exception('return failed'));
 
+      await controller.load();
       await controller.markReturned('lend-1');
 
       expect(controller.state.isSubmitting, false);
       expect(controller.state.mutationError, isNotNull);
+      // Reverted: still active
+      expect(controller.state.records.single.isReturned, false);
     });
   });
 
   group('deleteRecord()', () {
-    test('calls deleteLendingRecord then reloads from API', () async {
+    test('optimistically removes record then calls API (no reload)', () async {
+      when(() => repository.fetchLendingRecords(itemId))
+          .thenAnswer((_) async => [activeRecord]);
       when(() => repository.deleteLendingRecord(any()))
           .thenAnswer((_) async {});
-      when(() => repository.fetchLendingRecords(itemId))
-          .thenAnswer((_) async => []);
 
+      await controller.load();
       await controller.deleteRecord('lend-1');
 
       expect(controller.state.isSubmitting, false);
       expect(controller.state.records, isEmpty);
 
       verify(() => repository.deleteLendingRecord('lend-1')).called(1);
-      verify(() => repository.fetchLendingRecords(itemId)).called(1);
+      verifyNever(() => repository.fetchLendingRecords(itemId));
     });
 
-    test('sets mutationError on delete failure', () async {
+    test('restores record at original index and sets mutationError on failure', () async {
+      final other = LendingRecord(
+        id: 'lend-2',
+        itemId: itemId,
+        borrowerName: 'Bob',
+        createdAt: DateTime(2026),
+      );
+      when(() => repository.fetchLendingRecords(itemId))
+          .thenAnswer((_) async => [activeRecord, other]);
       when(() => repository.deleteLendingRecord(any()))
           .thenThrow(Exception('delete failed'));
 
+      await controller.load();
       await controller.deleteRecord('lend-1');
 
       expect(controller.state.isSubmitting, false);
       expect(controller.state.mutationError, isNotNull);
+      // Restored at index 0
+      expect(controller.state.records[0].id, 'lend-1');
+      expect(controller.state.records[1].id, 'lend-2');
     });
   });
 }

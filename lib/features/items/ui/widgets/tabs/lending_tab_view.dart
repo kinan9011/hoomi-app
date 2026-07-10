@@ -124,7 +124,7 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
     if (record.isReturned) {
       // Returned records: swipe-to-delete only (endToStart)
       return Dismissible(
-        key: ValueKey(record.id),
+        key: ValueKey('${record.id}-returned'),
         direction: DismissDirection.endToStart,
         background: Container(
           alignment: Alignment.centerRight,
@@ -163,7 +163,7 @@ class _LendingTabViewState extends ConsumerState<LendingTabView>
 
     // Active records: swipe-to-return (startToEnd) and swipe-to-delete (endToStart)
     return Dismissible(
-      key: ValueKey(record.id),
+      key: ValueKey('${record.id}-active'),
       background: Container(
         alignment: Alignment.centerLeft,
         color: Theme.of(context).colorScheme.secondaryContainer,

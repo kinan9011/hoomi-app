@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/items/data/maintenance_tab_controller.dart';
@@ -32,6 +33,7 @@ void main() {
     registerFallbackValue(
       const MaintenanceEntryUpdate(name: 'fallback'),
     );
+    registerFallbackValue(CancelToken());
   });
 
   setUp(() {
@@ -39,6 +41,7 @@ void main() {
     controller = MaintenanceTabController(
       itemId: itemId,
       repository: repository,
+      cancelToken: CancelToken(),
     );
   });
 
@@ -64,13 +67,13 @@ void main() {
       // Never stub fetchItemMaintenance — if the factory calls load() this will throw
       final state = container.read(maintenanceTabControllerProvider(itemId));
       expect(state.status, MaintenanceTabStatus.initial);
-      verifyNever(() => repository.fetchItemMaintenance(any()));
+      verifyNever(() => repository.fetchItemMaintenance(any(), cancelToken: any(named: 'cancelToken')));
     });
   });
 
   group('load()', () {
     test('transitions loading -> loaded with fetched entries', () async {
-      when(() => repository.fetchItemMaintenance(itemId))
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [entry1, entry2]);
 
       await controller.load();
@@ -81,7 +84,7 @@ void main() {
     });
 
     test('transitions to failure on repository exception', () async {
-      when(() => repository.fetchItemMaintenance(itemId))
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('network error'));
 
       await controller.load();
@@ -94,9 +97,9 @@ void main() {
   group('createEntry()', () {
     test('sets isSubmitting=true, calls createMaintenanceEntry, reloads, clears isSubmitting', () async {
       final create = const MaintenanceEntryCreate(name: 'New Task');
-      when(() => repository.createMaintenanceEntry(itemId, any()))
+      when(() => repository.createMaintenanceEntry(itemId, any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => entry1);
-      when(() => repository.fetchItemMaintenance(itemId))
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [entry1]);
 
       final future = controller.createEntry(create);
@@ -108,13 +111,13 @@ void main() {
       expect(controller.state.status, MaintenanceTabStatus.loaded);
       expect(controller.state.entries, [entry1]);
 
-      verify(() => repository.createMaintenanceEntry(itemId, any())).called(1);
-      verify(() => repository.fetchItemMaintenance(itemId)).called(1);
+      verify(() => repository.createMaintenanceEntry(itemId, any(), cancelToken: any(named: 'cancelToken'))).called(1);
+      verify(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken'))).called(1);
     });
 
     test('sets mutationError and clears isSubmitting on failure', () async {
       final create = const MaintenanceEntryCreate(name: 'Bad Task');
-      when(() => repository.createMaintenanceEntry(itemId, any()))
+      when(() => repository.createMaintenanceEntry(itemId, any(), cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('create failed'));
 
       await controller.createEntry(create);
@@ -127,9 +130,9 @@ void main() {
   group('updateEntry()', () {
     test('calls updateMaintenanceEntry and reloads list', () async {
       final update = const MaintenanceEntryUpdate(name: 'Updated Name');
-      when(() => repository.updateMaintenanceEntry(any(), any()))
+      when(() => repository.updateMaintenanceEntry(any(), any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => entry1);
-      when(() => repository.fetchItemMaintenance(itemId))
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [entry1, entry2]);
 
       await controller.updateEntry('maint-1', update);
@@ -137,34 +140,41 @@ void main() {
       expect(controller.state.isSubmitting, false);
       expect(controller.state.entries, [entry1, entry2]);
 
-      verify(() => repository.updateMaintenanceEntry('maint-1', any())).called(1);
-      verify(() => repository.fetchItemMaintenance(itemId)).called(1);
+      verify(() => repository.updateMaintenanceEntry('maint-1', any(), cancelToken: any(named: 'cancelToken'))).called(1);
+      verify(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken'))).called(1);
     });
   });
 
   group('deleteEntry()', () {
-    test('calls deleteMaintenanceEntry and reloads list', () async {
-      when(() => repository.deleteMaintenanceEntry(any()))
+    test('optimistically removes entry then calls API (no reload)', () async {
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((_) async => [entry1, entry2]);
+      when(() => repository.deleteMaintenanceEntry(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async {});
-      when(() => repository.fetchItemMaintenance(itemId))
-          .thenAnswer((_) async => [entry2]);
 
+      await controller.load();
       await controller.deleteEntry('maint-1');
 
       expect(controller.state.isSubmitting, false);
       expect(controller.state.entries, [entry2]);
 
-      verify(() => repository.deleteMaintenanceEntry('maint-1')).called(1);
+      verify(() => repository.deleteMaintenanceEntry('maint-1', cancelToken: any(named: 'cancelToken'))).called(1);
+      verifyNever(() => repository.fetchItemMaintenance(any(), cancelToken: any(named: 'cancelToken')));
     });
 
-    test('sets mutationError and clears isSubmitting on delete failure', () async {
-      when(() => repository.deleteMaintenanceEntry(any()))
+    test('restores entry at original index and sets mutationError on failure', () async {
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
+          .thenAnswer((_) async => [entry1, entry2]);
+      when(() => repository.deleteMaintenanceEntry(any(), cancelToken: any(named: 'cancelToken')))
           .thenThrow(Exception('delete failed'));
 
+      await controller.load();
       await controller.deleteEntry('maint-1');
 
       expect(controller.state.isSubmitting, false);
       expect(controller.state.mutationError, isNotNull);
+      expect(controller.state.entries[0].id, 'maint-1');
+      expect(controller.state.entries[1].id, 'maint-2');
     });
   });
 
@@ -175,16 +185,16 @@ void main() {
         itemId: itemId,
         name: 'Oil Change',
       );
-      when(() => repository.updateMaintenanceEntry(any(), any()))
+      when(() => repository.updateMaintenanceEntry(any(), any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => entry);
-      when(() => repository.fetchItemMaintenance(itemId))
+      when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [entry]);
 
       await controller.markComplete(entry);
 
       // Verify updateMaintenanceEntry was called (not a separate PATCH endpoint)
       final captured = verify(
-        () => repository.updateMaintenanceEntry('maint-1', captureAny()),
+        () => repository.updateMaintenanceEntry('maint-1', captureAny(), cancelToken: any(named: 'cancelToken')),
       ).captured;
       final update = captured.single as MaintenanceEntryUpdate;
       expect(update.name, 'Oil Change');
