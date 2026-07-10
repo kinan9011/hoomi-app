@@ -6,7 +6,6 @@ import '../../../../../core/theme/hoomi_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/item_detail_controller.dart';
 import '../../../models/item_models.dart';
-import '../item_detail_header.dart';
 import '../item_detail_sections.dart';
 import '../item_photo_gallery.dart';
 
@@ -65,8 +64,6 @@ class DetailsTabView extends StatelessWidget {
                           onAddPhoto: photoAddCb,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
-                        ItemDetailHeader(item: detail),
-                        const SizedBox(height: HoomiSpacing.md),
                         ItemDetailSections(
                           item: detail,
                           path: path,
@@ -98,7 +95,6 @@ class DetailsTabView extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ItemDetailHeader(item: detail),
                               const SizedBox(height: HoomiSpacing.md),
                               ItemDetailSections(
                                 item: detail,

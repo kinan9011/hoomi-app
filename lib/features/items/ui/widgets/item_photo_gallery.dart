@@ -83,27 +83,27 @@ class ItemPhotoGallery extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            photo.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  shadows: const [
-                                    Shadow(
-                                      offset: Offset(0, 1),
-                                      blurRadius: 3,
-                                      color: Colors.black54,
-                                    ),
-                                  ],
-                                ),
-                          ),
-                          if (photo.primary) ...[
-                            const SizedBox(height: HoomiSpacing.xs),
-                            Chip(label: Text(l10n.primaryPhoto)),
-                          ],
+                          // Text(
+                          //   photo.title,
+                          //   maxLines: 2,
+                          //   overflow: TextOverflow.ellipsis,
+                          //   textAlign: TextAlign.center,
+                          //   style: Theme.of(context).textTheme.bodySmall
+                          //       ?.copyWith(
+                          //         color: Colors.white,
+                          //         shadows: const [
+                          //           Shadow(
+                          //             offset: Offset(0, 1),
+                          //             blurRadius: 3,
+                          //             color: Colors.black54,
+                          //           ),
+                          //         ],
+                          //       ),
+                          // ),
+                          // if (photo.primary) ...[
+                          //   const SizedBox(height: HoomiSpacing.xs),
+                          //   Chip(label: Text(l10n.primaryPhoto)),
+                          // ],
                         ],
                       ),
                     ),

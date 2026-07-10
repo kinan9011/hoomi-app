@@ -61,13 +61,18 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
-            body: ItemPhotoGallery(itemId: 'item-1', photos: [photo]),
+            body: ItemPhotoGallery(
+              itemId: 'item-1',
+              photos: [photo],
+              onAddPhoto: () {},
+            ),
           ),
         ),
       ),
     );
     expect(find.text('photo.jpg'), findsOneWidget);
     expect(find.text('Primary Photo'), findsOneWidget);
+    expect(find.byIcon(Icons.add_a_photo_outlined), findsOneWidget);
   });
 
   testWidgets('attachment sheet lists only non-photo attachments', (

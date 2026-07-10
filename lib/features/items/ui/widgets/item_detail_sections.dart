@@ -449,43 +449,6 @@ class ItemDetailSections extends ConsumerWidget {
               );
             },
           ),
-
-        // ── Photos section ─────────────────────────────────────────────────
-        if (item.photos.isNotEmpty)
-          ExpansionTile(
-            title: Row(
-              children: [
-                Expanded(child: Text(l10n.primaryPhoto)),
-                if (onAddAttachment != null && canWrite)
-                  IconButton(
-                    icon: const Icon(Icons.add_a_photo_outlined),
-                    tooltip: l10n.addItemPhotoTooltip,
-                    onPressed: () => onAddAttachment!('photo'),
-                  ),
-              ],
-            ),
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: HoomiSpacing.md,
-                  vertical: HoomiSpacing.sm,
-                ),
-                child: Wrap(
-                  spacing: HoomiSpacing.sm,
-                  runSpacing: HoomiSpacing.sm,
-                  children: [
-                    for (final attachment in item.photos)
-                      PhotoCardWithStar(
-                        attachment: attachment,
-                        itemId: item.id,
-                        onSetPrimary: () => onSetPrimary?.call(attachment.id),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-
         // ── Notes ──────────────────────────────────────────────────────────
         _SectionText(
           showAll: showAll,
