@@ -15,6 +15,8 @@ class UtilitiesMetersState {
   const UtilitiesMetersState({
     required this.status,
     required this.meters,
+    required this.meterStatsById,
+    required this.isLoadingStats,
     this.error,
     this.backgroundError = false,
   });
@@ -22,17 +24,23 @@ class UtilitiesMetersState {
   const UtilitiesMetersState.initial()
     : status = UtilitiesMetersStatus.initial,
       meters = const <MeterOut>[],
+      meterStatsById = const <String, MeterStatsOut>{},
+      isLoadingStats = false,
       error = null,
       backgroundError = false;
 
   final UtilitiesMetersStatus status;
   final List<MeterOut> meters;
+  final Map<String, MeterStatsOut> meterStatsById;
+  final bool isLoadingStats;
   final Object? error;
   final bool backgroundError;
 
   UtilitiesMetersState copyWith({
     UtilitiesMetersStatus? status,
     List<MeterOut>? meters,
+    Map<String, MeterStatsOut>? meterStatsById,
+    bool? isLoadingStats,
     Object? error,
     bool? backgroundError,
     bool clearError = false,
@@ -41,6 +49,8 @@ class UtilitiesMetersState {
     return UtilitiesMetersState(
       status: status ?? this.status,
       meters: meters ?? this.meters,
+      meterStatsById: meterStatsById ?? this.meterStatsById,
+      isLoadingStats: isLoadingStats ?? this.isLoadingStats,
       error: clearError ? null : (error ?? this.error),
       backgroundError: clearBackgroundError
           ? false
@@ -93,7 +103,26 @@ class UtilitiesMetersController extends StateNotifier<UtilitiesMetersState> {
             ? UtilitiesMetersStatus.empty
             : UtilitiesMetersStatus.loaded,
         meters: meters,
+        meterStatsById: const <String, MeterStatsOut>{},
+        isLoadingStats: meters.isNotEmpty,
         clearError: true,
+      );
+
+      if (meters.isEmpty) return;
+
+      final results = await Future.wait<MeterStatsOut>(
+        meters.map(
+          (m) => _repository
+              .fetchMeterStats(m.id, cancelToken: _cancelToken)
+              .onError<MeterStatsOut>((_, __) => _placeholderStats(m.id)),
+        ),
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        meterStatsById: <String, MeterStatsOut>{
+          for (final stats in results) stats.meterId: stats,
+        },
+        isLoadingStats: false,
       );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
@@ -125,5 +154,13 @@ class UtilitiesMetersController extends StateNotifier<UtilitiesMetersState> {
 
   void clearBackgroundError() {
     state = state.copyWith(clearBackgroundError: true);
+  }
+
+  static MeterStatsOut _placeholderStats(String meterId) {
+    return MeterStatsOut(
+      meterId: meterId,
+      periodStart: DateTime.fromMillisecondsSinceEpoch(0),
+      periodEnd: DateTime.fromMillisecondsSinceEpoch(0),
+    );
   }
 }
