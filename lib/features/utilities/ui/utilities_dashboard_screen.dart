@@ -190,6 +190,8 @@ class UtilitiesDashboardScreen extends ConsumerWidget {
     MeterType.gas => l10n.utilitiesSectionGas,
     MeterType.water => l10n.utilitiesSectionWater,
     MeterType.heating => l10n.utilitiesSectionHeating,
+    MeterType.heat => l10n.utilitiesTypeHeat,
+    MeterType.solar => l10n.utilitiesTypeSolar,
     MeterType.other => l10n.utilitiesSectionOther,
   };
 }

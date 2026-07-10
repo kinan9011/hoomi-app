@@ -23,7 +23,6 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
     final state = ref.watch(deviceListControllerProvider(meterId));
     final controller = ref.read(deviceListControllerProvider(meterId).notifier);
 
-    // Background error SnackBar
     if (state.backgroundError) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
@@ -35,7 +34,6 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
       });
     }
 
-    // State guard 1: loading with empty list
     if (state.status == DeviceListStatus.loading && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
@@ -43,7 +41,6 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
       );
     }
 
-    // State guard 2: failure with empty list
     if (state.status == DeviceListStatus.failure && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
@@ -55,7 +52,6 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
       );
     }
 
-    // State guard 3: empty list
     if (state.status == DeviceListStatus.empty && state.devices.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
@@ -89,13 +85,12 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
           tooltip: l10n.utilitiesAddDeviceTooltip,
           backgroundColor: colors.accent,
           foregroundColor: colors.accentInk,
-          onPressed: () => _showDeviceDialog(context, ref, null, l10n, colors),
+          onPressed: () => _showDeviceDialog(context, ref, null, l10n),
           child: const Icon(Icons.add),
         ),
       );
     }
 
-    // Data view
     return Scaffold(
       appBar: AppBar(title: Text(l10n.utilitiesDevicesTitle)),
       body: ListView.separated(
@@ -111,7 +106,7 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
         tooltip: l10n.utilitiesAddDeviceTooltip,
         backgroundColor: colors.accent,
         foregroundColor: colors.accentInk,
-        onPressed: () => _showDeviceDialog(context, ref, null, l10n, colors),
+        onPressed: () => _showDeviceDialog(context, ref, null, l10n),
         child: const Icon(Icons.add),
       ),
     );
@@ -144,8 +139,7 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
         ),
         leading: Icon(Icons.devices_outlined, color: colors.inkSoft, size: 22),
         title: Semantics(
-          label:
-              '${device.name}${device.powerWatts != null ? ', ${device.powerWatts!.toStringAsFixed(0)} W' : ''}',
+          label: device.name,
           button: true,
           child: Text(
             device.name,
@@ -156,43 +150,17 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
             ),
           ),
         ),
-        subtitle: _buildSubtitle(device, colors),
+        subtitle: device.externalId != null
+            ? Text(
+                device.externalId!,
+                style: TextStyle(fontSize: 14, color: colors.inkMuted),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              )
+            : null,
         trailing: Icon(Icons.chevron_right, color: colors.inkMuted, size: 20),
-        onTap: () => _showDeviceDialog(context, ref, device, l10n, colors),
+        onTap: () => _showDeviceDialog(context, ref, device, l10n),
       ),
-    );
-  }
-
-  Widget? _buildSubtitle(MeterDeviceOut device, HoomiColors colors) {
-    final hasPower = device.powerWatts != null;
-    final hasNotes = device.notes.isNotEmpty;
-    if (!hasPower && !hasNotes) return null;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (hasPower)
-          Text(
-            '${device.powerWatts!.toStringAsFixed(0)} W',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-            ),
-          ),
-        if (hasNotes)
-          Text(
-            device.notes,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: colors.inkMuted,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-      ],
     );
   }
 
@@ -264,21 +232,21 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
     WidgetRef ref,
     MeterDeviceOut? device,
     AppLocalizations l10n,
-    HoomiColors colors,
   ) {
     showDialog<void>(
       context: context,
       builder: (_) => _DeviceDialog(
         device: device,
-        onSave: (name, powerWatts, notes) async {
+        onSave: (name, externalId, active) async {
           if (device == null) {
             await ref
                 .read(deviceListControllerProvider(meterId).notifier)
                 .add(
                   MeterDeviceCreate(
+                    meterId: meterId,
                     name: name,
-                    powerWatts: powerWatts,
-                    notes: notes,
+                    externalId: externalId,
+                    active: active,
                   ),
                 );
           } else {
@@ -288,8 +256,8 @@ class UtilitiesDeviceListScreen extends ConsumerWidget {
                   device.id,
                   MeterDeviceUpdate(
                     name: name,
-                    powerWatts: powerWatts,
-                    notes: notes,
+                    externalId: externalId,
+                    active: active,
                   ),
                 );
           }
@@ -316,7 +284,7 @@ class _DeviceDialog extends StatefulWidget {
   });
 
   final MeterDeviceOut? device;
-  final Future<void> Function(String name, double? powerWatts, String notes)
+  final Future<void> Function(String name, String? externalId, bool active)
   onSave;
   final VoidCallback onSaveError;
 
@@ -326,8 +294,8 @@ class _DeviceDialog extends StatefulWidget {
 
 class _DeviceDialogState extends State<_DeviceDialog> {
   late final TextEditingController _nameController;
-  late final TextEditingController _powerController;
-  late final TextEditingController _notesController;
+  late final TextEditingController _externalIdController;
+  bool _active = true;
 
   String? _nameError;
   bool _submitting = false;
@@ -338,17 +306,16 @@ class _DeviceDialogState extends State<_DeviceDialog> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.device?.name ?? '');
-    _powerController = TextEditingController(
-      text: widget.device?.powerWatts?.toString() ?? '',
+    _externalIdController = TextEditingController(
+      text: widget.device?.externalId ?? '',
     );
-    _notesController = TextEditingController(text: widget.device?.notes ?? '');
+    _active = widget.device?.active ?? true;
   }
 
   @override
   void dispose() {
     _nameController.dispose();
-    _powerController.dispose();
-    _notesController.dispose();
+    _externalIdController.dispose();
     super.dispose();
   }
 
@@ -364,12 +331,11 @@ class _DeviceDialogState extends State<_DeviceDialog> {
       _submitting = true;
     });
 
-    final powerText = _powerController.text.trim();
-    final powerWatts = powerText.isEmpty ? null : double.tryParse(powerText);
-    final notes = _notesController.text.trim();
+    final externalId = _externalIdController.text.trim();
+    final ext = externalId.isEmpty ? null : externalId;
 
     try {
-      await widget.onSave(name, powerWatts, notes);
+      await widget.onSave(name, ext, _active);
       if (!mounted) return;
       Navigator.of(context).pop();
     } catch (_) {
@@ -407,21 +373,18 @@ class _DeviceDialogState extends State<_DeviceDialog> {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextField(
-            controller: _powerController,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            controller: _externalIdController,
             decoration: InputDecoration(
-              labelText: l10n.utilitiesDevicePowerLabel,
-              hintText: l10n.utilitiesDevicePowerHint,
+              labelText: l10n.utilitiesDeviceExternalIdLabel,
+              hintText: l10n.utilitiesDeviceExternalIdHint,
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          TextField(
-            controller: _notesController,
-            maxLines: 2,
-            decoration: InputDecoration(
-              labelText: l10n.utilitiesDeviceNotesLabel,
-              hintText: l10n.utilitiesDeviceNotesHint,
-            ),
+          SwitchListTile(
+            value: _active,
+            onChanged: (v) => setState(() => _active = v),
+            title: Text(l10n.utilitiesDeviceActiveLabel),
+            contentPadding: EdgeInsets.zero,
           ),
         ],
       ),

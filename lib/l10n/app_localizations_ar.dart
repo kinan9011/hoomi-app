@@ -6963,6 +6963,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesTypeHeating => 'تدفئة';
 
   @override
+  String get utilitiesTypeHeat => 'حرارة';
+
+  @override
+  String get utilitiesTypeSolar => 'طاقة شمسية';
+
+  @override
   String get utilitiesTypeOther => 'أخرى';
 
   @override
@@ -7113,6 +7119,87 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesContractBillingCustom => 'مخصص';
 
   @override
+  String get utilitiesContractBillingModel => 'نموذج الفوترة';
+
+  @override
+  String get utilitiesContractBillingModelRequired => 'اختر نموذج الفوترة';
+
+  @override
+  String get utilitiesBillingModelPerUnit => 'لكل وحدة';
+
+  @override
+  String get utilitiesBillingModelAllowance => 'بدل';
+
+  @override
+  String get utilitiesBillingModelFlatRate => 'سعر موحّد';
+
+  @override
+  String get utilitiesContractProvider => 'المزوّد';
+
+  @override
+  String get utilitiesContractProviderRequired => 'أدخل اسم المزوّد';
+
+  @override
+  String get utilitiesContractNumber => 'رقم العقد';
+
+  @override
+  String get utilitiesContractCurrency => 'العملة';
+
+  @override
+  String get utilitiesContractCurrencyRequired => 'أدخل رمز العملة';
+
+  @override
+  String get utilitiesContractPeriodKind => 'دورة الفوترة';
+
+  @override
+  String get utilitiesContractPeriodKindRequired => 'اختر دورة الفوترة';
+
+  @override
+  String get utilitiesContractPeriodStart => 'بداية الدورة';
+
+  @override
+  String get utilitiesContractPeriodStartRequired => 'اختر تاريخ بداية الدورة';
+
+  @override
+  String get utilitiesContractValidFrom => 'صالح من';
+
+  @override
+  String get utilitiesContractValidFromRequired => 'اختر تاريخ السريان';
+
+  @override
+  String get utilitiesContractValidUntil => 'صالح حتى';
+
+  @override
+  String get utilitiesContractAutoRenew => 'تجديد تلقائي';
+
+  @override
+  String get utilitiesContractBasePrice => 'السعر الأساسي';
+
+  @override
+  String get utilitiesContractIncludedUnits => 'الوحدات المشمولة';
+
+  @override
+  String get utilitiesContractUnitRate => 'سعر الوحدة';
+
+  @override
+  String get utilitiesContractStandingChargeCycle => 'دورة الرسوم الثابتة';
+
+  @override
+  String get utilitiesContractPrepaymentCycle => 'دورة الدفع المسبق';
+
+  @override
+  String get utilitiesContractAllowanceWarnPercent => 'نسبة تنبيه البدل %';
+
+  @override
+  String get utilitiesContractNotes => 'ملاحظات';
+
+  @override
+  String get utilitiesStandingChargeCycleNone => 'بلا';
+
+  @override
+  String get utilitiesStandingChargeCycleDaily => 'يومي';
+
+  @override
   String get utilitiesContractAllowanceAmount => 'البدل';
 
   @override
@@ -7195,6 +7282,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesReadingMode => 'الوضع';
 
   @override
+  String get utilitiesReadingSource => 'المصدر';
+
+  @override
   String get utilitiesReadingModeCumulative => 'تراكمي';
 
   @override
@@ -7261,6 +7351,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get utilitiesDeviceNameRequired => 'أدخل اسم الجهاز';
+
+  @override
+  String get utilitiesDeviceExternalIdLabel => 'المعرّف الخارجي';
+
+  @override
+  String get utilitiesDeviceExternalIdHint =>
+      'اختياري - معرّف كيان HomeAssistant مثلاً';
+
+  @override
+  String get utilitiesDeviceActiveLabel => 'نشِط';
 
   @override
   String get utilitiesDevicePowerLabel => 'القدرة (واط)';

@@ -174,6 +174,7 @@ class _UtilitiesMeterFormScreenState
             type: _selectedType!,
             unit: _unitController.text.trim(),
             notes: _notesController.text.trim(),
+            active: true,
           ),
         );
       }

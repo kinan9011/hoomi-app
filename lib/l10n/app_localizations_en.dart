@@ -6985,6 +6985,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesTypeHeating => 'Heating';
 
   @override
+  String get utilitiesTypeHeat => 'Heat';
+
+  @override
+  String get utilitiesTypeSolar => 'Solar';
+
+  @override
   String get utilitiesTypeOther => 'Other';
 
   @override
@@ -7137,6 +7143,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesContractBillingCustom => 'Custom';
 
   @override
+  String get utilitiesContractBillingModel => 'Billing model';
+
+  @override
+  String get utilitiesContractBillingModelRequired => 'Select a billing model';
+
+  @override
+  String get utilitiesBillingModelPerUnit => 'Per unit';
+
+  @override
+  String get utilitiesBillingModelAllowance => 'Allowance';
+
+  @override
+  String get utilitiesBillingModelFlatRate => 'Flat rate';
+
+  @override
+  String get utilitiesContractProvider => 'Provider';
+
+  @override
+  String get utilitiesContractProviderRequired => 'Enter a provider name';
+
+  @override
+  String get utilitiesContractNumber => 'Contract number';
+
+  @override
+  String get utilitiesContractCurrency => 'Currency';
+
+  @override
+  String get utilitiesContractCurrencyRequired => 'Enter a currency code';
+
+  @override
+  String get utilitiesContractPeriodKind => 'Billing period';
+
+  @override
+  String get utilitiesContractPeriodKindRequired => 'Select a billing period';
+
+  @override
+  String get utilitiesContractPeriodStart => 'Period start';
+
+  @override
+  String get utilitiesContractPeriodStartRequired =>
+      'Select a period start date';
+
+  @override
+  String get utilitiesContractValidFrom => 'Valid from';
+
+  @override
+  String get utilitiesContractValidFromRequired => 'Select a valid-from date';
+
+  @override
+  String get utilitiesContractValidUntil => 'Valid until';
+
+  @override
+  String get utilitiesContractAutoRenew => 'Auto-renew';
+
+  @override
+  String get utilitiesContractBasePrice => 'Base price';
+
+  @override
+  String get utilitiesContractIncludedUnits => 'Included units';
+
+  @override
+  String get utilitiesContractUnitRate => 'Unit rate';
+
+  @override
+  String get utilitiesContractStandingChargeCycle => 'Standing charge cycle';
+
+  @override
+  String get utilitiesContractPrepaymentCycle => 'Prepayment cycle';
+
+  @override
+  String get utilitiesContractAllowanceWarnPercent => 'Allowance warning %';
+
+  @override
+  String get utilitiesContractNotes => 'Notes';
+
+  @override
+  String get utilitiesStandingChargeCycleNone => 'None';
+
+  @override
+  String get utilitiesStandingChargeCycleDaily => 'Daily';
+
+  @override
   String get utilitiesContractAllowanceAmount => 'Allowance';
 
   @override
@@ -7223,6 +7311,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesReadingMode => 'Mode';
 
   @override
+  String get utilitiesReadingSource => 'Source';
+
+  @override
   String get utilitiesReadingModeCumulative => 'Cumulative';
 
   @override
@@ -7290,6 +7381,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utilitiesDeviceNameRequired => 'Enter a device name';
+
+  @override
+  String get utilitiesDeviceExternalIdLabel => 'External ID';
+
+  @override
+  String get utilitiesDeviceExternalIdHint =>
+      'Optional HomeAssistant entity id or similar';
+
+  @override
+  String get utilitiesDeviceActiveLabel => 'Active';
 
   @override
   String get utilitiesDevicePowerLabel => 'Power (W)';

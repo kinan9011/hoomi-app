@@ -77,20 +77,20 @@ class UtilitiesDashboardWidget extends ConsumerWidget {
           children: [
             _MetricChip(
               label: l10n.utilitiesCostEngineConsumed,
-              value: data.meterStats.totalConsumption.toStringAsFixed(1),
+              value: data.meterStats.consumed.toStringAsFixed(1),
               colors: colors,
             ),
             const SizedBox(width: HoomiSpacing.sm),
             _MetricChip(
               label: l10n.utilitiesCostEngineCost,
-              value: data.meterStats.averagePerDay.toStringAsFixed(2),
+              value: data.meterStats.costToDate.total.toStringAsFixed(2),
               colors: colors,
             ),
-            if (data.meterStats.anomalyCount > 0) ...[
+            if (data.meterStats.anomalies.isNotEmpty) ...[
               const SizedBox(width: HoomiSpacing.sm),
               _MetricChip(
                 label: l10n.utilitiesCostEnginePrepayBalance,
-                value: data.meterStats.anomalyCount.toString(),
+                value: data.meterStats.anomalies.length.toString(),
                 colors: colors,
               ),
             ],

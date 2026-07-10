@@ -13,10 +13,11 @@ import '../models/utilities_models.dart';
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final _meterStatsProvider = FutureProvider.autoDispose
-    .family<MeterStatsOut, ({String meterId, MeterStatsPeriod period})>(
-  (ref, params) => ref
-      .watch(utilitiesRepositoryProvider)
-      .fetchMeterStats(params.meterId, params.period),
+    .family<MeterStatsOut, ({String meterId, StatsGranularity granularity})>(
+  (ref, params) => ref.watch(utilitiesRepositoryProvider).fetchMeterStats(
+    params.meterId,
+    StatsQuery(granularity: params.granularity),
+  ),
 );
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
@@ -64,11 +65,11 @@ class _StatsTabBody extends ConsumerStatefulWidget {
 class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
   TabController? _tabController;
 
-  static const _periods = [
-    MeterStatsPeriod.d7,
-    MeterStatsPeriod.m1,
-    MeterStatsPeriod.m3,
-    MeterStatsPeriod.y1,
+  static const _granularities = [
+    StatsGranularity.week,
+    StatsGranularity.month,
+    StatsGranularity.quarter,
+    StatsGranularity.year,
   ];
 
   @override
@@ -97,9 +98,9 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tabIndex = DefaultTabController.of(context).index;
-    final period = _periods[tabIndex];
+    final granularity = _granularities[tabIndex];
     final statsAsync = ref.watch(
-      _meterStatsProvider((meterId: widget.meterId, period: period)),
+      _meterStatsProvider((meterId: widget.meterId, granularity: granularity)),
     );
 
     return statsAsync.when(
@@ -108,7 +109,7 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
         message: l10n.utilitiesStatsLoadError,
         retryLabel: l10n.retry,
         onRetry: () => ref.refresh(
-          _meterStatsProvider((meterId: widget.meterId, period: period)),
+          _meterStatsProvider((meterId: widget.meterId, granularity: granularity)),
         ),
       ),
       data: (stats) => _buildStatsView(context, stats, l10n),
@@ -123,7 +124,8 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final theme = Theme.of(context);
 
-    if (stats.readings.isEmpty) {
+    final series = stats.timeSeries;
+    if (series.isEmpty) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(HoomiSpacing.xl),
@@ -135,17 +137,14 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
       );
     }
 
-    final spots = stats.readings
-        .where((r) => r.recordedAt != null)
+    final spots = series
         .map(
-          (r) => FlSpot(
-            r.recordedAt!.millisecondsSinceEpoch.toDouble(),
-            r.value,
+          (b) => FlSpot(
+            b.at.millisecondsSinceEpoch.toDouble(),
+            b.consumption,
           ),
         )
         .toList();
-
-    final anomalies = stats.readings.where((r) => r.isAnomaly).toList();
 
     return SingleChildScrollView(
       child: Column(
@@ -227,7 +226,7 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
               style: theme.textTheme.titleMedium,
             ),
           ),
-          if (anomalies.isEmpty)
+          if (stats.anomalies.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.md,
@@ -239,14 +238,12 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
               ),
             )
           else
-            ...anomalies.map(
-              (r) => Container(
+            ...stats.anomalies.map(
+              (a) => Container(
                 color: colors.warning.withValues(alpha: 0.12),
-                child: _ReadingRow(reading: r),
+                child: _AnomalyRow(anomaly: a),
               ),
             ),
-          const Divider(),
-          ...stats.readings.map((r) => _ReadingRow(reading: r)),
         ],
       ),
     );
@@ -255,23 +252,24 @@ class _StatsTabBodyState extends ConsumerState<_StatsTabBody> {
 
 // ─── Private Widgets ──────────────────────────────────────────────────────────
 
-class _ReadingRow extends StatelessWidget {
-  const _ReadingRow({required this.reading});
+class _AnomalyRow extends StatelessWidget {
+  const _AnomalyRow({required this.anomaly});
 
-  final AnnotatedReading reading;
+  final AnomalyOut anomaly;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       dense: true,
-      title: Text(reading.value.toStringAsFixed(2)),
-      subtitle: Text(reading.mode.name),
-      trailing: reading.recordedAt != null
-          ? Text(
-              DateFormat('dd MMM yyyy').format(reading.recordedAt!),
-              style: Theme.of(context).textTheme.bodySmall,
-            )
-          : null,
+      title: Text(anomaly.value.toStringAsFixed(2)),
+      subtitle: Text(
+        '${anomaly.mean.toStringAsFixed(2)} ± ${anomaly.stdDev.toStringAsFixed(2)} '
+        '(${anomaly.deviation.toStringAsFixed(2)}σ)',
+      ),
+      trailing: Text(
+        DateFormat('dd MMM yyyy').format(anomaly.readingAt),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
     );
   }
 }

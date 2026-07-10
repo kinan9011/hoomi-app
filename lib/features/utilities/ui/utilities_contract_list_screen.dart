@@ -132,31 +132,28 @@ class _ContractCard extends StatelessWidget {
   final HoomiColors colors;
   final VoidCallback onDelete;
 
-  String _billingCycleLabel() {
-    switch (contract.billingCycle) {
-      case BillingCycle.monthly:
+  String _periodLabel() {
+    switch (contract.periodKind) {
+      case PeriodKind.monthly:
         return l10n.utilitiesContractBillingMonthly;
-      case BillingCycle.quarterly:
+      case PeriodKind.quarterly:
         return l10n.utilitiesContractBillingQuarterly;
-      case BillingCycle.annual:
+      case PeriodKind.yearly:
         return l10n.utilitiesContractBillingAnnual;
-      case BillingCycle.custom:
-        return l10n.utilitiesContractBillingCustom;
     }
   }
 
   String _dateRange() {
     final fmt = DateFormat('d MMM yyyy');
-    if (contract.startDate == null) return '';
-    if (contract.endDate == null) {
-      return 'From ${fmt.format(contract.startDate!)}';
+    if (contract.validUntil == null) {
+      return 'From ${fmt.format(contract.validFrom)}';
     }
-    return '${fmt.format(contract.startDate!)} – ${fmt.format(contract.endDate!)}';
+    return '${fmt.format(contract.validFrom)} – ${fmt.format(contract.validUntil!)}';
   }
 
   @override
   Widget build(BuildContext context) {
-    final cycleLabel = _billingCycleLabel();
+    final periodLabel = _periodLabel();
     final dateRange = _dateRange();
 
     return Dismissible(
@@ -171,8 +168,7 @@ class _ContractCard extends StatelessWidget {
       confirmDismiss: (_) async => _showDeleteSheet(context),
       onDismissed: (_) => onDelete(),
       child: Semantics(
-        label:
-            '$cycleLabel, ${contract.allowanceAmount} ${contract.allowanceUnit}',
+        label: '$periodLabel, ${contract.provider}',
         button: true,
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(
@@ -180,7 +176,7 @@ class _ContractCard extends StatelessWidget {
             vertical: HoomiSpacing.sm,
           ),
           title: Text(
-            cycleLabel,
+            periodLabel,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -190,13 +186,17 @@ class _ContractCard extends StatelessWidget {
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                contract.provider,
+                style: TextStyle(fontSize: 13, color: colors.inkSoft),
+              ),
               if (dateRange.isNotEmpty)
                 Text(
                   dateRange,
                   style: TextStyle(fontSize: 13, color: colors.inkMuted),
                 ),
               Text(
-                '${contract.allowanceAmount} ${contract.allowanceUnit}',
+                '${contract.unitRate} ${contract.currency}',
                 style: TextStyle(fontSize: 13, color: colors.inkSoft),
               ),
               if (contract.standingCharge > 0)

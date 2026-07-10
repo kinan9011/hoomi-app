@@ -13,6 +13,8 @@ IconData meterTypeIcon(MeterType type) => switch (type) {
   MeterType.gas => Icons.local_fire_department,
   MeterType.water => Icons.water_drop,
   MeterType.heating => Icons.thermostat,
+  MeterType.heat => Icons.heat_pump,
+  MeterType.solar => Icons.solar_power,
   MeterType.other => Icons.devices_other,
 };
 
@@ -22,6 +24,8 @@ Color meterTypeColor(HoomiColors colors, MeterType type) => switch (type) {
   MeterType.gas => colors.danger,
   MeterType.water => colors.info,
   MeterType.heating => colors.warning,
+  MeterType.heat => colors.warning,
+  MeterType.solar => colors.success,
   MeterType.other => colors.inkMuted,
 };
 
@@ -31,6 +35,8 @@ String meterTypeLabel(AppLocalizations l10n, MeterType type) => switch (type) {
   MeterType.gas => l10n.utilitiesTypeGas,
   MeterType.water => l10n.utilitiesTypeWater,
   MeterType.heating => l10n.utilitiesTypeHeating,
+  MeterType.heat => l10n.utilitiesTypeHeat,
+  MeterType.solar => l10n.utilitiesTypeSolar,
   MeterType.other => l10n.utilitiesTypeOther,
 };
 

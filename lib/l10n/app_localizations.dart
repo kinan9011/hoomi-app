@@ -13094,6 +13094,18 @@ abstract class AppLocalizations {
   /// **'Heating'**
   String get utilitiesTypeHeating;
 
+  /// Meter type label for heat pump / district heating
+  ///
+  /// In en, this message translates to:
+  /// **'Heat'**
+  String get utilitiesTypeHeat;
+
+  /// Meter type label for solar generation
+  ///
+  /// In en, this message translates to:
+  /// **'Solar'**
+  String get utilitiesTypeSolar;
+
   /// Meter type label for other
   ///
   /// In en, this message translates to:
@@ -13388,6 +13400,168 @@ abstract class AppLocalizations {
   /// **'Custom'**
   String get utilitiesContractBillingCustom;
 
+  /// Label for the billing model dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Billing model'**
+  String get utilitiesContractBillingModel;
+
+  /// Validator error for billing model
+  ///
+  /// In en, this message translates to:
+  /// **'Select a billing model'**
+  String get utilitiesContractBillingModelRequired;
+
+  /// Billing model option: per unit
+  ///
+  /// In en, this message translates to:
+  /// **'Per unit'**
+  String get utilitiesBillingModelPerUnit;
+
+  /// Billing model option: allowance
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance'**
+  String get utilitiesBillingModelAllowance;
+
+  /// Billing model option: flat rate
+  ///
+  /// In en, this message translates to:
+  /// **'Flat rate'**
+  String get utilitiesBillingModelFlatRate;
+
+  /// Label for the contract provider field
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get utilitiesContractProvider;
+
+  /// Validator error for provider
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a provider name'**
+  String get utilitiesContractProviderRequired;
+
+  /// Label for the contract number field
+  ///
+  /// In en, this message translates to:
+  /// **'Contract number'**
+  String get utilitiesContractNumber;
+
+  /// Label for the contract currency field
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get utilitiesContractCurrency;
+
+  /// Validator error for currency
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a currency code'**
+  String get utilitiesContractCurrencyRequired;
+
+  /// Label for the period kind dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Billing period'**
+  String get utilitiesContractPeriodKind;
+
+  /// Validator error for period kind
+  ///
+  /// In en, this message translates to:
+  /// **'Select a billing period'**
+  String get utilitiesContractPeriodKindRequired;
+
+  /// Label for the period start date field
+  ///
+  /// In en, this message translates to:
+  /// **'Period start'**
+  String get utilitiesContractPeriodStart;
+
+  /// Validator error for period start
+  ///
+  /// In en, this message translates to:
+  /// **'Select a period start date'**
+  String get utilitiesContractPeriodStartRequired;
+
+  /// Label for the contract valid-from date
+  ///
+  /// In en, this message translates to:
+  /// **'Valid from'**
+  String get utilitiesContractValidFrom;
+
+  /// Validator error for valid-from date
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid-from date'**
+  String get utilitiesContractValidFromRequired;
+
+  /// Label for the contract valid-until date
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get utilitiesContractValidUntil;
+
+  /// Switch label for the auto-renew option
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renew'**
+  String get utilitiesContractAutoRenew;
+
+  /// Label for the base price field
+  ///
+  /// In en, this message translates to:
+  /// **'Base price'**
+  String get utilitiesContractBasePrice;
+
+  /// Label for the included units field
+  ///
+  /// In en, this message translates to:
+  /// **'Included units'**
+  String get utilitiesContractIncludedUnits;
+
+  /// Label for the unit rate field
+  ///
+  /// In en, this message translates to:
+  /// **'Unit rate'**
+  String get utilitiesContractUnitRate;
+
+  /// Label for the standing charge cycle dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Standing charge cycle'**
+  String get utilitiesContractStandingChargeCycle;
+
+  /// Label for the prepayment cycle dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment cycle'**
+  String get utilitiesContractPrepaymentCycle;
+
+  /// Label for the allowance warn percent slider/field
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance warning %'**
+  String get utilitiesContractAllowanceWarnPercent;
+
+  /// Label for the contract notes field
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get utilitiesContractNotes;
+
+  /// Standing charge cycle option: none
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get utilitiesStandingChargeCycleNone;
+
+  /// Standing charge cycle option: daily
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get utilitiesStandingChargeCycleDaily;
+
   /// Label for the allowance amount field
   ///
   /// In en, this message translates to:
@@ -13538,11 +13712,17 @@ abstract class AppLocalizations {
   /// **'Add reading'**
   String get utilitiesAddReadingTitle;
 
-  /// Label for the reading mode toggle
+  /// Segment label for reading mode toggle
   ///
   /// In en, this message translates to:
   /// **'Mode'**
   String get utilitiesReadingMode;
+
+  /// Dropdown label for reading source
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get utilitiesReadingSource;
 
   /// Reading mode option: cumulative
   ///
@@ -13675,6 +13855,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a device name'**
   String get utilitiesDeviceNameRequired;
+
+  /// Label for the device external id field
+  ///
+  /// In en, this message translates to:
+  /// **'External ID'**
+  String get utilitiesDeviceExternalIdLabel;
+
+  /// Hint for the device external id field
+  ///
+  /// In en, this message translates to:
+  /// **'Optional HomeAssistant entity id or similar'**
+  String get utilitiesDeviceExternalIdHint;
+
+  /// Switch label for the device active toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get utilitiesDeviceActiveLabel;
 
   /// Label for the device power field
   ///

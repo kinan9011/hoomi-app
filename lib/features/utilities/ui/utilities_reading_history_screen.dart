@@ -100,11 +100,11 @@ class _UtilitiesReadingHistoryScreenState
 
   String _buildCsv(List<MeterReadingOut> readings) {
     final buf = StringBuffer();
-    buf.writeln('id,meter_id,value,mode,recorded_at,notes');
+    buf.writeln('id,meter_id,value,readingType,readingAt,source');
     for (final r in readings) {
       buf.writeln(
-        '${r.id},${r.meterId},${r.value},${r.mode.name},'
-        '"${r.recordedAt?.toIso8601String() ?? ''}","${r.notes.replaceAll('"', '""')}"',
+        '${r.id},${r.meterId},${r.value},${r.readingType.name},'
+        '"${r.readingAt.toIso8601String()}","${r.source.name}"',
       );
     }
     return buf.toString();
@@ -243,10 +243,8 @@ class _ReadingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = reading.recordedAt != null
-        ? DateFormat('d MMM yyyy, HH:mm').format(reading.recordedAt!)
-        : '—';
-    final modeLabel = reading.mode == ReadingMode.cumulative
+    final dateStr = DateFormat('d MMM yyyy, HH:mm').format(reading.readingAt);
+    final typeLabel = reading.readingType == ReadingType.cumulative
         ? l10n.utilitiesReadingModeCumulative
         : l10n.utilitiesReadingModeDelta;
 
@@ -281,28 +279,15 @@ class _ReadingRow extends StatelessWidget {
                         color: colors.ink,
                       ),
                     ),
-                    if (reading.notes.isNotEmpty) ...[
-                      const SizedBox(height: HoomiSpacing.xs),
-                      Text(
-                        reading.notes,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: colors.inkMuted,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
                   ],
                 ),
               ),
               const SizedBox(width: HoomiSpacing.md),
               Semantics(
-                label: modeLabel,
+                label: typeLabel,
                 excludeSemantics: true,
-                child: _ModeBadge(
-                  mode: reading.mode,
+                child: _TypeBadge(
+                  type: reading.readingType,
                   l10n: l10n,
                   colors: colors,
                 ),
@@ -320,20 +305,20 @@ class _ReadingRow extends StatelessWidget {
   }
 }
 
-class _ModeBadge extends StatelessWidget {
-  const _ModeBadge({
-    required this.mode,
+class _TypeBadge extends StatelessWidget {
+  const _TypeBadge({
+    required this.type,
     required this.l10n,
     required this.colors,
   });
 
-  final ReadingMode mode;
+  final ReadingType type;
   final AppLocalizations l10n;
   final HoomiColors colors;
 
   @override
   Widget build(BuildContext context) {
-    final isCumulative = mode == ReadingMode.cumulative;
+    final isCumulative = type == ReadingType.cumulative;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.sm,

@@ -22,25 +22,23 @@ class UtilitiesReadingFormSheet extends ConsumerStatefulWidget {
 
 class _UtilitiesReadingFormSheetState
     extends ConsumerState<UtilitiesReadingFormSheet> {
-  ReadingMode _mode = ReadingMode.cumulative;
-  late DateTime _recordedAt;
+  ReadingType _type = ReadingType.cumulative;
+  ReadingSource _source = ReadingSource.manual;
+  late DateTime _readingAt;
   late TextEditingController _valueController;
-  late TextEditingController _notesController;
   String? _valueError;
   bool _submitting = false;
 
   @override
   void initState() {
     super.initState();
-    _recordedAt = DateTime.now();
+    _readingAt = DateTime.now();
     _valueController = TextEditingController();
-    _notesController = TextEditingController();
   }
 
   @override
   void dispose() {
     _valueController.dispose();
-    _notesController.dispose();
     super.dispose();
   }
 
@@ -63,9 +61,9 @@ class _UtilitiesReadingFormSheetState
             widget.meterId,
             MeterReadingCreate(
               value: parsed,
-              mode: _mode,
-              recordedAt: _recordedAt,
-              notes: _notesController.text.trim(),
+              readingType: _type,
+              readingAt: _readingAt,
+              source: _source,
             ),
           );
       if (!mounted) return;
@@ -90,7 +88,6 @@ class _UtilitiesReadingFormSheetState
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Title
           Text(
             l10n.utilitiesAddReadingTitle,
             style: TextStyle(
@@ -101,7 +98,6 @@ class _UtilitiesReadingFormSheetState
           ),
           const SizedBox(height: HoomiSpacing.lg),
 
-          // Mode toggle
           Text(
             l10n.utilitiesReadingMode,
             style: TextStyle(
@@ -111,15 +107,14 @@ class _UtilitiesReadingFormSheetState
             ),
           ),
           const SizedBox(height: HoomiSpacing.sm),
-          _ModeToggle(
-            mode: _mode,
-            onChanged: _submitting ? null : (m) => setState(() => _mode = m),
+          _TypeToggle(
+            type: _type,
+            onChanged: _submitting ? null : (t) => setState(() => _type = t),
             l10n: l10n,
             colors: colors,
           ),
           const SizedBox(height: HoomiSpacing.md),
 
-          // Value field
           TextField(
             controller: _valueController,
             enabled: !_submitting,
@@ -133,28 +128,31 @@ class _UtilitiesReadingFormSheetState
           ),
           const SizedBox(height: HoomiSpacing.md),
 
-          // Date/time picker
           _DateTimePickerField(
             label: l10n.utilitiesReadingTimestamp,
-            value: _recordedAt,
+            value: _readingAt,
             enabled: !_submitting,
-            onPicked: (dt) => setState(() => _recordedAt = dt),
+            onPicked: (dt) => setState(() => _readingAt = dt),
           ),
           const SizedBox(height: HoomiSpacing.md),
 
-          // Notes field
-          TextField(
-            controller: _notesController,
-            enabled: !_submitting,
-            maxLines: 2,
-            decoration: InputDecoration(
-              labelText: l10n.utilitiesReadingNotes,
-              hintText: l10n.utilitiesReadingNotesHint,
-            ),
+          DropdownButtonFormField<ReadingSource>(
+            initialValue: _source,
+            decoration: InputDecoration(labelText: l10n.utilitiesReadingSource),
+            items: ReadingSource.values
+                .map(
+                  (s) => DropdownMenuItem(
+                    value: s,
+                    child: Text(s.name),
+                  ),
+                )
+                .toList(),
+            onChanged: _submitting
+                ? null
+                : (v) => setState(() => _source = v ?? _source),
           ),
           const SizedBox(height: HoomiSpacing.xl),
 
-          // Submit button
           SizedBox(
             width: double.infinity,
             child: FilledButton(
@@ -180,34 +178,35 @@ class _UtilitiesReadingFormSheetState
 
 // ─── Private Widgets ──────────────────────────────────────────────────────────
 
-class _ModeToggle extends StatelessWidget {
-  const _ModeToggle({
-    required this.mode,
+class _TypeToggle extends StatelessWidget {
+  const _TypeToggle({
+    required this.type,
     required this.onChanged,
     required this.l10n,
     required this.colors,
   });
 
-  final ReadingMode mode;
-  final ValueChanged<ReadingMode>? onChanged;
+  final ReadingType type;
+  final ValueChanged<ReadingType>? onChanged;
   final AppLocalizations l10n;
   final HoomiColors colors;
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<ReadingMode>(
+    return SegmentedButton<ReadingType>(
       segments: [
         ButtonSegment(
-          value: ReadingMode.cumulative,
+          value: ReadingType.cumulative,
           label: Text(l10n.utilitiesReadingModeCumulative),
         ),
         ButtonSegment(
-          value: ReadingMode.delta,
+          value: ReadingType.delta,
           label: Text(l10n.utilitiesReadingModeDelta),
         ),
       ],
-      selected: {mode},
-      onSelectionChanged: onChanged == null ? null : (s) => onChanged!(s.first),
+      selected: {type},
+      onSelectionChanged:
+          onChanged == null ? null : (s) => onChanged!(s.first),
       style: SegmentedButton.styleFrom(
         selectedBackgroundColor: colors.accentSoft,
         selectedForegroundColor: colors.accent,

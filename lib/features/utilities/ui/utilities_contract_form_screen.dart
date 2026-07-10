@@ -28,20 +28,32 @@ class UtilitiesContractFormScreen extends ConsumerStatefulWidget {
 
 class _UtilitiesContractFormScreenState
     extends ConsumerState<UtilitiesContractFormScreen> {
-  final _allowanceAmountController = TextEditingController();
-  final _allowanceUnitController = TextEditingController();
+  final _providerController = TextEditingController();
+  final _contractNumberController = TextEditingController();
+  final _currencyController = TextEditingController(text: 'EUR');
+  final _basePriceController = TextEditingController();
+  final _includedUnitsController = TextEditingController();
+  final _unitRateController = TextEditingController();
   final _standingChargeController = TextEditingController();
   final _prepaymentController = TextEditingController();
-  final _costTierRulesController = TextEditingController();
+  final _notesController = TextEditingController();
+  final _allowanceWarnController = TextEditingController(text: '90');
 
-  BillingCycle? _billingCycle;
-  DateTime? _startDate;
-  DateTime? _endDate;
+  BillingModel? _billingModel;
+  PeriodKind? _periodKind;
+  StandingChargeCycle _standingChargeCycle = StandingChargeCycle.none;
+  PrepaymentCycle _prepaymentCycle = PrepaymentCycle.monthly;
+  bool _autoRenew = false;
+  DateTime? _periodStart;
+  DateTime? _validFrom;
+  DateTime? _validUntil;
 
-  String? _allowanceAmountError;
-  String? _billingCycleError;
-  String? _standingChargeError;
-  String? _endDateError;
+  String? _providerError;
+  String? _currencyError;
+  String? _billingModelError;
+  String? _periodKindError;
+  String? _periodStartError;
+  String? _validFromError;
 
   bool _isLoading = false;
   bool _submitting = false;
@@ -59,11 +71,16 @@ class _UtilitiesContractFormScreenState
 
   @override
   void dispose() {
-    _allowanceAmountController.dispose();
-    _allowanceUnitController.dispose();
+    _providerController.dispose();
+    _contractNumberController.dispose();
+    _currencyController.dispose();
+    _basePriceController.dispose();
+    _includedUnitsController.dispose();
+    _unitRateController.dispose();
     _standingChargeController.dispose();
     _prepaymentController.dispose();
-    _costTierRulesController.dispose();
+    _notesController.dispose();
+    _allowanceWarnController.dispose();
     super.dispose();
   }
 
@@ -74,18 +91,28 @@ class _UtilitiesContractFormScreenState
           .fetchContract(widget.contractId!);
       if (!mounted) return;
       setState(() {
-        _allowanceAmountController.text = contract.allowanceAmount.toString();
-        _allowanceUnitController.text = contract.allowanceUnit;
+        _providerController.text = contract.provider;
+        _contractNumberController.text = contract.contractNumber ?? '';
+        _currencyController.text = contract.currency;
+        _basePriceController.text = contract.basePrice.toString();
+        _includedUnitsController.text = contract.includedUnits.toString();
+        _unitRateController.text = contract.unitRate.toString();
         _standingChargeController.text = contract.standingCharge > 0
             ? contract.standingCharge.toString()
             : '';
-        _prepaymentController.text = contract.prepaymentAmount != null
+        _prepaymentController.text = contract.prepaymentAmount > 0
             ? contract.prepaymentAmount.toString()
             : '';
-        _costTierRulesController.text = contract.costTierRules;
-        _billingCycle = contract.billingCycle;
-        _startDate = contract.startDate;
-        _endDate = contract.endDate;
+        _notesController.text = contract.notes;
+        _allowanceWarnController.text = contract.allowanceWarnPercent.toString();
+        _billingModel = contract.billingModel;
+        _periodKind = contract.periodKind;
+        _standingChargeCycle = contract.standingChargeCycle;
+        _prepaymentCycle = contract.prepaymentCycle;
+        _autoRenew = contract.autoRenew;
+        _periodStart = contract.periodStart;
+        _validFrom = contract.validFrom;
+        _validUntil = contract.validUntil;
         _isLoading = false;
       });
     } catch (_) {
@@ -102,39 +129,38 @@ class _UtilitiesContractFormScreenState
   }
 
   bool _validateAll(AppLocalizations l10n) {
-    final amountText = _allowanceAmountController.text.trim();
-    final amountVal = double.tryParse(amountText);
-    final amountErr = amountText.isEmpty || amountVal == null || amountVal <= 0
-        ? l10n.utilitiesContractAllowanceAmountRequired
+    final providerErr = _providerController.text.trim().isEmpty
+        ? l10n.utilitiesContractProviderRequired
         : null;
-
-    final cycleErr = _billingCycle == null
-        ? l10n.utilitiesContractBillingCycleRequired
+    final currencyErr = _currencyController.text.trim().length < 3
+        ? l10n.utilitiesContractCurrencyRequired
         : null;
-
-    final scText = _standingChargeController.text.trim();
-    final scErr = scText.isNotEmpty && double.tryParse(scText) == null
-        ? l10n.utilitiesContractStandingChargeInvalid
+    final billingErr = _billingModel == null
+        ? l10n.utilitiesContractBillingModelRequired
         : null;
-
-    String? dateErr;
-    if (_startDate != null && _endDate != null) {
-      if (!_endDate!.isAfter(_startDate!)) {
-        dateErr = l10n.utilitiesContractEndDateInvalid;
-      }
-    }
-
+    final periodErr = _periodKind == null
+        ? l10n.utilitiesContractPeriodKindRequired
+        : null;
+    final periodStartErr = _periodStart == null
+        ? l10n.utilitiesContractPeriodStartRequired
+        : null;
+    final validFromErr = _validFrom == null
+        ? l10n.utilitiesContractValidFromRequired
+        : null;
     setState(() {
-      _allowanceAmountError = amountErr;
-      _billingCycleError = cycleErr;
-      _standingChargeError = scErr;
-      _endDateError = dateErr;
+      _providerError = providerErr;
+      _currencyError = currencyErr;
+      _billingModelError = billingErr;
+      _periodKindError = periodErr;
+      _periodStartError = periodStartErr;
+      _validFromError = validFromErr;
     });
-
-    return amountErr == null &&
-        cycleErr == null &&
-        scErr == null &&
-        dateErr == null;
+    return providerErr == null &&
+        currencyErr == null &&
+        billingErr == null &&
+        periodErr == null &&
+        periodStartErr == null &&
+        validFromErr == null;
   }
 
   Future<void> _submit() async {
@@ -144,32 +170,40 @@ class _UtilitiesContractFormScreenState
     setState(() => _submitting = true);
 
     final request = MeterContractCreate(
-      allowanceAmount: double.parse(_allowanceAmountController.text.trim()),
-      allowanceUnit: _allowanceUnitController.text.trim(),
-      billingCycle: _billingCycle!,
+      billingModel: _billingModel!,
+      provider: _providerController.text.trim(),
+      contractNumber: _contractNumberController.text.trim().isEmpty
+          ? null
+          : _contractNumberController.text.trim(),
+      currency: _currencyController.text.trim(),
+      periodKind: _periodKind!,
+      periodStart: _periodStart!,
+      validFrom: _validFrom!,
+      validUntil: _validUntil,
+      autoRenew: _autoRenew,
+      basePrice: double.tryParse(_basePriceController.text.trim()) ?? 0.0,
+      includedUnits:
+          double.tryParse(_includedUnitsController.text.trim()) ?? 0.0,
+      unitRate: double.tryParse(_unitRateController.text.trim()) ?? 0.0,
       standingCharge:
           double.tryParse(_standingChargeController.text.trim()) ?? 0.0,
-      prepaymentAmount: double.tryParse(_prepaymentController.text.trim()),
-      costTierRules: _costTierRulesController.text.trim(),
-      startDate: _startDate,
-      endDate: _endDate,
+      standingChargeCycle: _standingChargeCycle,
+      prepaymentAmount: double.tryParse(_prepaymentController.text.trim()) ?? 0.0,
+      prepaymentCycle: _prepaymentCycle,
+      notes: _notesController.text.trim(),
+      allowanceWarnPercent:
+          double.tryParse(_allowanceWarnController.text.trim()) ?? 90.0,
     );
 
     try {
       if (_isEdit) {
-        final updateReq = MeterContractUpdate(
-          allowanceAmount: request.allowanceAmount,
-          allowanceUnit: request.allowanceUnit,
-          billingCycle: request.billingCycle,
-          standingCharge: request.standingCharge,
-          prepaymentAmount: request.prepaymentAmount,
-          costTierRules: request.costTierRules,
-          startDate: request.startDate,
-          endDate: request.endDate,
-        );
         await ref
             .read(contractFormControllerProvider.notifier)
-            .submitUpdate(widget.meterId, widget.contractId!, updateReq);
+            .submitUpdate(
+              widget.meterId,
+              widget.contractId!,
+              _createAsUpdate(request),
+            );
       } else {
         await ref
             .read(contractFormControllerProvider.notifier)
@@ -230,68 +264,159 @@ class _UtilitiesContractFormScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Billing Cycle
-                DropdownButtonFormField<BillingCycle>(
-                  initialValue: _billingCycle,
+                DropdownButtonFormField<BillingModel>(
+                  initialValue: _billingModel,
                   decoration: InputDecoration(
-                    labelText: l10n.utilitiesContractBillingCycle,
-                    errorText: _billingCycleError,
+                    labelText: l10n.utilitiesContractBillingModel,
+                    errorText: _billingModelError,
                   ),
-                  items: [
-                    DropdownMenuItem(
-                      value: BillingCycle.monthly,
-                      child: Text(l10n.utilitiesContractBillingMonthly),
-                    ),
-                    DropdownMenuItem(
-                      value: BillingCycle.quarterly,
-                      child: Text(l10n.utilitiesContractBillingQuarterly),
-                    ),
-                    DropdownMenuItem(
-                      value: BillingCycle.annual,
-                      child: Text(l10n.utilitiesContractBillingAnnual),
-                    ),
-                    DropdownMenuItem(
-                      value: BillingCycle.custom,
-                      child: Text(l10n.utilitiesContractBillingCustom),
-                    ),
-                  ],
+                  items: BillingModel.values
+                      .map(
+                        (b) => DropdownMenuItem(
+                          value: b,
+                          child: Text(billingModelLabel(l10n, b)),
+                        ),
+                      )
+                      .toList(),
                   onChanged: _submitting
                       ? null
                       : (val) => setState(() {
-                          _billingCycle = val;
-                          _billingCycleError = null;
+                          _billingModel = val;
+                          _billingModelError = null;
                         }),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                // Allowance Amount
                 TextField(
-                  controller: _allowanceAmountController,
+                  controller: _providerController,
+                  enabled: !_submitting,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractProvider,
+                    errorText: _providerError,
+                  ),
+                  onChanged: (_) {
+                    if (_providerError != null) {
+                      setState(() => _providerError = null);
+                    }
+                  },
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _contractNumberController,
+                  enabled: !_submitting,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractNumber,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _currencyController,
+                  enabled: !_submitting,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractCurrency,
+                    errorText: _currencyError,
+                  ),
+                  onChanged: (_) {
+                    if (_currencyError != null) {
+                      setState(() => _currencyError = null);
+                    }
+                  },
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                DropdownButtonFormField<PeriodKind>(
+                  initialValue: _periodKind,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractPeriodKind,
+                    errorText: _periodKindError,
+                  ),
+                  items: PeriodKind.values
+                      .map(
+                        (p) => DropdownMenuItem(
+                          value: p,
+                          child: Text(periodKindLabel(l10n, p)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: _submitting
+                      ? null
+                      : (val) => setState(() {
+                          _periodKind = val;
+                          _periodKindError = null;
+                        }),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                _DatePickerField(
+                  label: l10n.utilitiesContractPeriodStart,
+                  value: _periodStart,
+                  enabled: !_submitting,
+                  errorText: _periodStartError,
+                  onChanged: (d) => setState(() {
+                    _periodStart = d;
+                    _periodStartError = null;
+                  }),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                _DatePickerField(
+                  label: l10n.utilitiesContractValidFrom,
+                  value: _validFrom,
+                  enabled: !_submitting,
+                  errorText: _validFromError,
+                  onChanged: (d) => setState(() {
+                    _validFrom = d;
+                    _validFromError = null;
+                  }),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                _DatePickerField(
+                  label: l10n.utilitiesContractValidUntil,
+                  value: _validUntil,
+                  enabled: !_submitting,
+                  showClear: true,
+                  onChanged: (d) => setState(() => _validUntil = d),
+                  onClear: () => setState(() => _validUntil = null),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                SwitchListTile(
+                  value: _autoRenew,
+                  onChanged: _submitting
+                      ? null
+                      : (v) => setState(() => _autoRenew = v),
+                  title: Text(l10n.utilitiesContractAutoRenew),
+                  contentPadding: EdgeInsets.zero,
+                ),
+                const SizedBox(height: HoomiSpacing.sm),
+                TextField(
+                  controller: _basePriceController,
                   enabled: !_submitting,
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
                   decoration: InputDecoration(
-                    labelText: l10n.utilitiesContractAllowanceAmount,
-                    errorText: _allowanceAmountError,
+                    labelText: l10n.utilitiesContractBasePrice,
                   ),
-                  onChanged: (_) {
-                    if (_allowanceAmountError != null) {
-                      setState(() => _allowanceAmountError = null);
-                    }
-                  },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                // Allowance Unit
                 TextField(
-                  controller: _allowanceUnitController,
+                  controller: _includedUnitsController,
                   enabled: !_submitting,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: InputDecoration(
-                    labelText: l10n.utilitiesContractAllowanceUnit,
-                    hintText: l10n.utilitiesContractAllowanceHint,
+                    labelText: l10n.utilitiesContractIncludedUnits,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                // Standing Charge
+                TextField(
+                  controller: _unitRateController,
+                  enabled: !_submitting,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractUnitRate,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
                 TextField(
                   controller: _standingChargeController,
                   enabled: !_submitting,
@@ -300,16 +425,28 @@ class _UtilitiesContractFormScreenState
                   ),
                   decoration: InputDecoration(
                     labelText: l10n.utilitiesContractStandingCharge,
-                    errorText: _standingChargeError,
                   ),
-                  onChanged: (_) {
-                    if (_standingChargeError != null) {
-                      setState(() => _standingChargeError = null);
-                    }
-                  },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                // Prepayment
+                DropdownButtonFormField<StandingChargeCycle>(
+                  initialValue: _standingChargeCycle,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractStandingChargeCycle,
+                  ),
+                  items: StandingChargeCycle.values
+                      .map(
+                        (c) => DropdownMenuItem(
+                          value: c,
+                          child: Text(standingChargeCycleLabel(l10n, c)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: _submitting
+                      ? null
+                      : (val) =>
+                          setState(() => _standingChargeCycle = val!),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
                 TextField(
                   controller: _prepaymentController,
                   enabled: !_submitting,
@@ -321,39 +458,41 @@ class _UtilitiesContractFormScreenState
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
-                // Start Date
-                _DatePickerField(
-                  label: l10n.utilitiesContractStartDate,
-                  value: _startDate,
-                  enabled: !_submitting,
-                  onChanged: (d) => setState(() => _startDate = d),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                // End Date
-                _DatePickerField(
-                  label: l10n.utilitiesContractEndDate,
-                  value: _endDate,
-                  enabled: !_submitting,
-                  errorText: _endDateError,
-                  showClear: true,
-                  onChanged: (d) => setState(() {
-                    _endDate = d;
-                    _endDateError = null;
-                  }),
-                  onClear: () => setState(() {
-                    _endDate = null;
-                    _endDateError = null;
-                  }),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                // Cost Tier Rules
-                TextField(
-                  controller: _costTierRulesController,
-                  enabled: !_submitting,
-                  maxLines: 4,
+                DropdownButtonFormField<PrepaymentCycle>(
+                  initialValue: _prepaymentCycle,
                   decoration: InputDecoration(
-                    labelText: l10n.utilitiesContractCostTierRules,
-                    alignLabelWithHint: true,
+                    labelText: l10n.utilitiesContractPrepaymentCycle,
+                  ),
+                  items: PrepaymentCycle.values
+                      .map(
+                        (c) => DropdownMenuItem(
+                          value: c,
+                          child: Text(prepaymentCycleLabel(l10n, c)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: _submitting
+                      ? null
+                      : (val) => setState(() => _prepaymentCycle = val!),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _allowanceWarnController,
+                  enabled: !_submitting,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractAllowanceWarnPercent,
+                  ),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+                TextField(
+                  controller: _notesController,
+                  enabled: !_submitting,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesContractNotes,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.xl),
@@ -450,6 +589,61 @@ class _DatePickerField extends StatelessWidget {
     );
   }
 }
+
+MeterContractUpdate _createAsUpdate(MeterContractCreate r) =>
+    MeterContractUpdate(
+      billingModel: r.billingModel,
+      provider: r.provider,
+      contractNumber: r.contractNumber,
+      currency: r.currency,
+      periodKind: r.periodKind,
+      periodStart: r.periodStart,
+      validFrom: r.validFrom,
+      validUntil: r.validUntil,
+      autoRenew: r.autoRenew,
+      basePrice: r.basePrice,
+      includedUnits: r.includedUnits,
+      unitRate: r.unitRate,
+      standingCharge: r.standingCharge,
+      standingChargeCycle: r.standingChargeCycle,
+      prepaymentAmount: r.prepaymentAmount,
+      prepaymentCycle: r.prepaymentCycle,
+      notes: r.notes,
+      allowanceWarnPercent: r.allowanceWarnPercent,
+    );
+
+// ─── Localized Enum Labels ────────────────────────────────────────────────────
+
+String billingModelLabel(AppLocalizations l10n, BillingModel b) =>
+    switch (b) {
+      BillingModel.perUnit => l10n.utilitiesBillingModelPerUnit,
+      BillingModel.allowance => l10n.utilitiesBillingModelAllowance,
+      BillingModel.flatRate => l10n.utilitiesBillingModelFlatRate,
+    };
+
+String periodKindLabel(AppLocalizations l10n, PeriodKind p) => switch (p) {
+      PeriodKind.monthly => l10n.utilitiesContractBillingMonthly,
+      PeriodKind.quarterly => l10n.utilitiesContractBillingQuarterly,
+      PeriodKind.yearly => l10n.utilitiesContractBillingAnnual,
+    };
+
+String standingChargeCycleLabel(
+  AppLocalizations l10n,
+  StandingChargeCycle c,
+) =>
+    switch (c) {
+      StandingChargeCycle.none => l10n.utilitiesStandingChargeCycleNone,
+      StandingChargeCycle.daily => l10n.utilitiesStandingChargeCycleDaily,
+      StandingChargeCycle.monthly => l10n.utilitiesContractBillingMonthly,
+      StandingChargeCycle.yearly => l10n.utilitiesContractBillingAnnual,
+    };
+
+String prepaymentCycleLabel(AppLocalizations l10n, PrepaymentCycle c) =>
+    switch (c) {
+      PrepaymentCycle.monthly => l10n.utilitiesContractBillingMonthly,
+      PrepaymentCycle.quarterly => l10n.utilitiesContractBillingQuarterly,
+      PrepaymentCycle.yearly => l10n.utilitiesContractBillingAnnual,
+    };
 
 // ─── Navigator pop extension ──────────────────────────────────────────────────
 

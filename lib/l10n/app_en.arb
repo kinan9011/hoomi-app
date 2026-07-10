@@ -3748,6 +3748,14 @@
   "@utilitiesTypeHeating": {
     "description": "Meter type label for heating"
   },
+  "utilitiesTypeHeat": "Heat",
+  "@utilitiesTypeHeat": {
+    "description": "Meter type label for heat pump / district heating"
+  },
+  "utilitiesTypeSolar": "Solar",
+  "@utilitiesTypeSolar": {
+    "description": "Meter type label for solar generation"
+  },
   "utilitiesTypeOther": "Other",
   "@utilitiesTypeOther": {
     "description": "Meter type label for other"
@@ -3944,6 +3952,114 @@
   "@utilitiesContractBillingCustom": {
     "description": "Billing cycle option: custom"
   },
+  "utilitiesContractBillingModel": "Billing model",
+  "@utilitiesContractBillingModel": {
+    "description": "Label for the billing model dropdown"
+  },
+  "utilitiesContractBillingModelRequired": "Select a billing model",
+  "@utilitiesContractBillingModelRequired": {
+    "description": "Validator error for billing model"
+  },
+  "utilitiesBillingModelPerUnit": "Per unit",
+  "@utilitiesBillingModelPerUnit": {
+    "description": "Billing model option: per unit"
+  },
+  "utilitiesBillingModelAllowance": "Allowance",
+  "@utilitiesBillingModelAllowance": {
+    "description": "Billing model option: allowance"
+  },
+  "utilitiesBillingModelFlatRate": "Flat rate",
+  "@utilitiesBillingModelFlatRate": {
+    "description": "Billing model option: flat rate"
+  },
+  "utilitiesContractProvider": "Provider",
+  "@utilitiesContractProvider": {
+    "description": "Label for the contract provider field"
+  },
+  "utilitiesContractProviderRequired": "Enter a provider name",
+  "@utilitiesContractProviderRequired": {
+    "description": "Validator error for provider"
+  },
+  "utilitiesContractNumber": "Contract number",
+  "@utilitiesContractNumber": {
+    "description": "Label for the contract number field"
+  },
+  "utilitiesContractCurrency": "Currency",
+  "@utilitiesContractCurrency": {
+    "description": "Label for the contract currency field"
+  },
+  "utilitiesContractCurrencyRequired": "Enter a currency code",
+  "@utilitiesContractCurrencyRequired": {
+    "description": "Validator error for currency"
+  },
+  "utilitiesContractPeriodKind": "Billing period",
+  "@utilitiesContractPeriodKind": {
+    "description": "Label for the period kind dropdown"
+  },
+  "utilitiesContractPeriodKindRequired": "Select a billing period",
+  "@utilitiesContractPeriodKindRequired": {
+    "description": "Validator error for period kind"
+  },
+  "utilitiesContractPeriodStart": "Period start",
+  "@utilitiesContractPeriodStart": {
+    "description": "Label for the period start date field"
+  },
+  "utilitiesContractPeriodStartRequired": "Select a period start date",
+  "@utilitiesContractPeriodStartRequired": {
+    "description": "Validator error for period start"
+  },
+  "utilitiesContractValidFrom": "Valid from",
+  "@utilitiesContractValidFrom": {
+    "description": "Label for the contract valid-from date"
+  },
+  "utilitiesContractValidFromRequired": "Select a valid-from date",
+  "@utilitiesContractValidFromRequired": {
+    "description": "Validator error for valid-from date"
+  },
+  "utilitiesContractValidUntil": "Valid until",
+  "@utilitiesContractValidUntil": {
+    "description": "Label for the contract valid-until date"
+  },
+  "utilitiesContractAutoRenew": "Auto-renew",
+  "@utilitiesContractAutoRenew": {
+    "description": "Switch label for the auto-renew option"
+  },
+  "utilitiesContractBasePrice": "Base price",
+  "@utilitiesContractBasePrice": {
+    "description": "Label for the base price field"
+  },
+  "utilitiesContractIncludedUnits": "Included units",
+  "@utilitiesContractIncludedUnits": {
+    "description": "Label for the included units field"
+  },
+  "utilitiesContractUnitRate": "Unit rate",
+  "@utilitiesContractUnitRate": {
+    "description": "Label for the unit rate field"
+  },
+  "utilitiesContractStandingChargeCycle": "Standing charge cycle",
+  "@utilitiesContractStandingChargeCycle": {
+    "description": "Label for the standing charge cycle dropdown"
+  },
+  "utilitiesContractPrepaymentCycle": "Prepayment cycle",
+  "@utilitiesContractPrepaymentCycle": {
+    "description": "Label for the prepayment cycle dropdown"
+  },
+  "utilitiesContractAllowanceWarnPercent": "Allowance warning %",
+  "@utilitiesContractAllowanceWarnPercent": {
+    "description": "Label for the allowance warn percent slider/field"
+  },
+  "utilitiesContractNotes": "Notes",
+  "@utilitiesContractNotes": {
+    "description": "Label for the contract notes field"
+  },
+  "utilitiesStandingChargeCycleNone": "None",
+  "@utilitiesStandingChargeCycleNone": {
+    "description": "Standing charge cycle option: none"
+  },
+  "utilitiesStandingChargeCycleDaily": "Daily",
+  "@utilitiesStandingChargeCycleDaily": {
+    "description": "Standing charge cycle option: daily"
+  },
   "utilitiesContractAllowanceAmount": "Allowance",
   "@utilitiesContractAllowanceAmount": {
     "description": "Label for the allowance amount field"
@@ -4044,9 +4160,13 @@
   "@utilitiesAddReadingTitle": {
     "description": "Sheet title for the add-reading form"
   },
-  "utilitiesReadingMode": "Mode",
+"utilitiesReadingMode": "Mode",
   "@utilitiesReadingMode": {
-    "description": "Label for the reading mode toggle"
+    "description": "Segment label for reading mode toggle"
+  },
+  "utilitiesReadingSource": "Source",
+  "@utilitiesReadingSource": {
+    "description": "Dropdown label for reading source"
   },
   "utilitiesReadingModeCumulative": "Cumulative",
   "@utilitiesReadingModeCumulative": {
@@ -4135,6 +4255,18 @@
   "utilitiesDeviceNameRequired": "Enter a device name",
   "@utilitiesDeviceNameRequired": {
     "description": "Validator error when the device name is empty"
+  },
+  "utilitiesDeviceExternalIdLabel": "External ID",
+  "@utilitiesDeviceExternalIdLabel": {
+    "description": "Label for the device external id field"
+  },
+  "utilitiesDeviceExternalIdHint": "Optional HomeAssistant entity id or similar",
+  "@utilitiesDeviceExternalIdHint": {
+    "description": "Hint for the device external id field"
+  },
+  "utilitiesDeviceActiveLabel": "Active",
+  "@utilitiesDeviceActiveLabel": {
+    "description": "Switch label for the device active toggle"
   },
   "utilitiesDevicePowerLabel": "Power (W)",
   "@utilitiesDevicePowerLabel": {
