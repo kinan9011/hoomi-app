@@ -1,39 +1,58 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.1
-milestone_name: milestone
-status: completed
-stopped_at: Phase 89 complete (Printers Klipper/Moonraker — 4/4 plans, all green)
-last_updated: "2026-07-06T08:10:48.783Z"
-last_activity: 2026-07-06
+milestone: v7.2
+milestone_name: Utilities Parity
+status: planning
+stopped_at: v7.1 complete (phases 89-92); v7.2 init started
+last_updated: "2026-07-11T00:00:00.000Z"
+last_activity: 2026-07-11
 progress:
-  total_phases: 60
-  completed_phases: 40
-  total_plans: 191
-  completed_plans: 188
-  percent: 98
+  total_phases: 11
+  completed_phases: 0
+  total_plans: 11
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-07-05)
+See: .planning/PROJECT.md (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.1 Printing Printers (Klipper/Moonraker)
+**Current focus:** v7.2 Utilities Parity
 
 ## Current Position
 
-Phase: 92 (Backup + Labels + Events) — Complete
-Status: 3/3 plans complete (backup data + screen with 25 MiB cap & merge preview; spool label sheet with Save+Print; WS event listener surfacing low/empty notifications)
-Last activity: 2026-07-06
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-07-11 — Milestone v7.2 started
 
-```
-v7.1 Progress: [██████████] 100% (1/1 phase)
-```
+## Milestone v7.2 — PLANNING
 
-## Milestone v7.1 — IN PROGRESS
+**Goal:** Bring `lib/features/utilities/` to full parity with the Hoomi backend API — fix wrong URL paths, delete invented endpoints, align Freezed models with backend DTOs, add 11 missing endpoints and missing UI features identified in the 2026-07-11 audit.
+
+**Scope:** 11 sub-phases (path fixes → model alignment → repository → controllers → detail/list/contract/stats screens → dashboard widgets → polish → E2E verification).
+
+**Reference:** `.planning/phases/85-utilities-parity/PLAN.md` and `CONTEXT.md`
+
+| Phase | Name | Status |
+|-------|------|--------|
+| 93 | TBD (path fixes + dead-feature deletion) | ○ Pending |
+| 94 | TBD (model alignment) | ○ Pending |
+| 95 | TBD (repository: add 11 endpoints) | ○ Pending |
+| 96 | TBD (controllers: prepayment/payment/reading/CSV) | ○ Pending |
+| 97 | TBD (detail screen sections + CSV sheets) | ○ Pending |
+| 98 | TBD (list screen search/filter/stats) | ○ Pending |
+| 99 | TBD (contract editor full shape) | ○ Pending |
+| 100 | TBD (stats screen advanced) | ○ Pending |
+| 101 | TBD (dashboard widgets) | ○ Pending |
+| 102 | TBD (polish + onboarding deep links) | ○ Pending |
+| 103 | TBD (E2E verification) | ○ Pending |
+
+## Milestone v7.1 — COMPLETE (2026-07-06)
 
 **Goal:** Wire Klipper/Moonraker printer management into the Flutter frontend against the live backend endpoints (no backend changes — all endpoints live in `Hoomi-Modules/printing/docs/api/printers.md`).
 
@@ -44,11 +63,11 @@ v7.1 Progress: [██████████] 100% (1/1 phase)
 | 91 | Weight History + Bulk + Batch | WHIST-01..03, BULK-01..02, BATCH-01..02 | ✅ Complete 2026-07-06 (4/4 plans) |
 | 92 | Backup + Labels + Events | BACKUP-01..04, LBL-01, EVT-01..03 | ✅ Complete 2026-07-06 (3/3 plans) |
 
-## Milestone v7.0 — IN PROGRESS
+## Milestone v7.0 — COMPLETE (2026-06-21)
 
 **Goal:** Add full Flutter frontends for the Utilities and Expenses backend modules, and update the Printing frontend to match v1.1 backend features.
 
-**Three independent workstreams (can run in parallel):**
+**Three independent workstreams (ran in parallel):**
 
 | Phase | Name | Requirements | Status |
 |-------|------|-------------|--------|
@@ -59,14 +78,6 @@ v7.1 Progress: [██████████] 100% (1/1 phase)
 | 82 | Expenses Core Transactions | EXP-03, EXP-04, EXP-10, EXP-12 | ✅ Complete 2026-06-20 |
 | 83 | Expenses Planning | EXP-05, EXP-06, EXP-07, EXP-08 | ✅ Complete 2026-06-21 |
 | 84–88 | Expenses + Printing expansion | various | ✅ Complete 2026-05–06 |
-| 89 | Printers (Klipper/Moonraker) | PRINT-01..07 | ✅ Complete 2026-07-05 |
-
-**Dependency order:**
-
-- Phases 78-80 are sequential (Utilities workstream)
-- Phases 81-84 are sequential (Expenses workstream)
-- Phases 85-87 are sequential (Printing workstream)
-- All three workstreams are independent and can run in parallel
 
 ## Milestone v6.0 — COMPLETE
 
@@ -142,6 +153,11 @@ v7.1 Progress: [██████████] 100% (1/1 phase)
 - v7.1 Phase 89-02: List controller only owns list + toggle; createPrinter lives on the same list controller because the form sheet is created from the list screen (matches the PrintingFilamentsController single-surface shape)
 - v7.1 Phase 89-03: Detail controller exposes testConnection() that returns PrinterTestResult verbatim — the UI inspects success first (divergence #4). Form sheet's inline Test button hits the probe endpoint directly (no controller involved since the probe has no side effects)
 - v7.1 Phase 89-04: create + edit sub-routes intentionally build the parent screen because the form is a modal sheet — deep-link path is reserved but the deep link lands somewhere usable
+- v7.2: Sub-phase plan drafted 2026-07-11 with 11 sub-phases (path fixes → model alignment → repository → controllers → screens → widgets → polish → E2E). v7.0 utilities work (phases 78-80) shipped against an older/incomplete backend understanding; this milestone is the corrective parity pass
+- v7.2: `phase_dir_count` is preserved at the v7.1-completed value (40) since the milestone switch happens pre-execution; phase counter for the v7.2 roadmap will increment from 93
+- v7.2: Path-fix sub-phase must land before 85-03..85-07 — `updateContract`/`updateDevice` silently 404 otherwise (risk noted in PLAN.md)
+- v7.2: Contract model rewrite is highest-risk sub-phase; TDD-first (form tests against new model before implementation)
+- v7.2: Honor 8 divergences per `Hoomi-Test/hoomi/modules/utilities/docs/api/divergences.md` (allowanceWarnPercent always returned; MeterReadingOut.anomaly/resetFlag Vue-only; MeterUpdate legacy clear-on-empty; etc.)
 
 ### Pending Todos
 
@@ -163,9 +179,13 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-07-05
-Stopped at: Phase 89 complete (Printers Klipper/Moonraker — 4/4 plans, all green)
-Resume file: None
+Last session: 2026-07-11
+Stopped at: v7.1 complete (phases 89-92 all green); v7.2 Utilities Parity milestone initiated
+Resume file: `.planning/phases/85-utilities-parity/PLAN.md`
+
+## Next Command
+
+`/gsd-discuss-phase 93` (Phase 93 = sub-phase 85-01: delete dead features + fix wrong paths)
 
 ## Next Command
 

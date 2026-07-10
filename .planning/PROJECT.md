@@ -18,14 +18,21 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v7.0 Module Expansion
+## Current Milestone: v7.2 Utilities Parity
 
-**Goal:** Add full Flutter frontends for the Utilities and Expenses backend modules, and update the Printing frontend to match v1.1 backend features (manufacturers, multi-color system, extra fields, locations dashboard).
+**Goal:** Bring `lib/features/utilities/` to full parity with the Hoomi backend — fix wrong URL paths, delete invented endpoints, align Freezed models with backend DTOs, and add the missing UI/API surface that v7.0 phases 78-80 left behind.
 
 **Target features:**
-- Utilities: meter CRUD, contracts, readings, cost engine, devices, HomeAssistant ingestion, stats, dashboard widget, CSV export
-- Expenses: wallets, categories, transactions (with FX), budgets, recurring rules, debts, events, CSV import/export, bills/attachments, dashboard widget
-- Printing v1.1: manufacturers CRUD, filament/spool field enhancements, multi-color system + color picker, locations dashboard, extra fields settings + dynamic forms
+- Bug fixes: delete `fetchCostEngine`/`fetchHaIngestion` invented endpoints + `utilities_cost_engine_screen.dart` + `_HaIngestionCard`; fix `/contracts/{c}` and `/devices/{d}` path bugs
+- Model alignment: full 20-field contract shape (`billingModel`, `provider`, `currency`, `periodKind`, `basePrice`, `includedUnits`, `unitRate`, `standingCharge*`, `prepayment*`, `autoRenew`, `allowanceWarnPercent`, …); new `PrepaymentAdjustment`/`MeterPayment`/stats sub-types
+- API additions: prepayments CRUD (4), payments CRUD (4), PATCH reading, CSV export/import, X-API-Key ingest endpoint (11 new endpoints → 30/30)
+- Detail screen: payments + prepayments sections, edit/delete readings, CSV import sheet, CSV export via share sheet
+- List screen: debounced search, type filter chips, per-card stats, balance badge with status dot
+- Contract editor: full backend billing-model selector + currency picker + period/cycle dropdowns + allowance warn slider
+- Stats screen: custom date range + show-cost dual y-axis + peak tiles + device breakdown + prior-period comparison toggle
+- Dashboard widgets: multi-meter summary + per-meter sparkline + cost doughnut + ingestion health badge
+- Polish: onboarding deep links (`?openReading=1`, `?openContract=1`), meter-number field, auto-unit-per-type, create-and-add flow
+- Localization: batch-add ~80 new keys to en/de/ar .arb files
 
 ## Requirements
 
@@ -118,4 +125,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-06-20 after v7.0 milestone started*
+*Last updated: 2026-07-11 after v7.2 Utilities Parity milestone started*
