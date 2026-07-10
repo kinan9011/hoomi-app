@@ -1,3 +1,6 @@
+import 'dart:io' show File;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,14 +45,25 @@ class ItemDetailScreen extends ConsumerWidget {
   ) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
-    const fileTooLargeBytes = 25 * 1024 * 1024; // matches form guard
+    const fileTooLargeBytes =
+        25 * 1024 * 1024; // matches form guard (file_picker.dart path)
     final tooLarge = l10n.fileTooLargeAttachment;
 
     showItemDetailAttachmentSourceSheet(
       context,
       category: category,
       onDraft: (draft) async {
-        if (draft.bytes != null && draft.bytes!.length > fileTooLargeBytes) {
+        // ponytail: server is the real gate; this client check covers
+        // web (draft.bytes) and native (draft.filePath via dart:io).
+        // Camera/gallery paths skip the guard because XFile exposes size
+        // only on some versions; add async file length there if needed.
+        int? size;
+        if (draft.bytes != null) {
+          size = draft.bytes!.length;
+        } else if (!kIsWeb && draft.filePath.isNotEmpty) {
+          size = File(draft.filePath).lengthSync();
+        }
+        if (size != null && size > fileTooLargeBytes) {
           messenger
             ..clearSnackBars()
             ..showSnackBar(SnackBar(content: Text(tooLarge)));

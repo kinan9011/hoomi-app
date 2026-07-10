@@ -39,6 +39,9 @@ class DetailsTabView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final photoAddCb = (onAddAttachment == null || !canWrite)
+        ? null
+        : () => onAddAttachment!('photo');
     return Consumer(
       builder: (context, ref, _) {
         final l10n = AppLocalizations.of(context)!;
@@ -59,9 +62,7 @@ class DetailsTabView extends StatelessWidget {
                         ItemPhotoGallery(
                           itemId: itemId,
                           photos: detail.photos,
-                          onAddPhoto: onAddAttachment == null
-                              ? null
-                              : () => onAddAttachment!('photo'),
+                          onAddPhoto: photoAddCb,
                         ),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailHeader(item: detail),
@@ -86,9 +87,7 @@ class DetailsTabView extends StatelessWidget {
                               ItemPhotoGallery(
                                 itemId: itemId,
                                 photos: detail.photos,
-                                onAddPhoto: onAddAttachment == null
-                                    ? null
-                                    : () => onAddAttachment!('photo'),
+                                onAddPhoto: photoAddCb,
                               ),
                             ],
                           ),

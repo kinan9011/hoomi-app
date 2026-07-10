@@ -308,7 +308,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(addBtns.first);
       await tester.pumpAndSettle();
-      expect(captured, isNotEmpty);
+      expect(
+        captured,
+        'warranty',
+        reason: 'Empty-body button must fire a valid non-photo category',
+      );
     });
 
     testWidgets('add buttons hidden when canWrite=false', (tester) async {
