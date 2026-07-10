@@ -216,19 +216,19 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
 
   Widget _buildQrTab() {
     final l10n = AppLocalizations.of(context)!;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        QrImageView(
-          data: widget.qrPayload,
-          size: 180,
-          backgroundColor: Colors.white,
-        ),
-        const SizedBox(height: 8),
-        Text(widget.qrPayload, style: Theme.of(context).textTheme.labelSmall),
-        Text(l10n.qrLabelTitle, style: Theme.of(context).textTheme.labelSmall),
-      ],
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          QrImageView(
+            data: widget.qrPayload,
+            size: 180,
+            backgroundColor: Colors.white,
+          ),
+          const SizedBox(height: 8),
+          Text(widget.qrPayload, style: Theme.of(context).textTheme.labelSmall),
+        ],
+      ),
     );
   }
 
@@ -236,7 +236,7 @@ class _LabelMakerDialogState extends ConsumerState<LabelMakerDialog>
     final l10n = AppLocalizations.of(context)!;
     final bytes = _labelBytes;
     if (bytes != null) {
-      return Image.memory(bytes, fit: BoxFit.contain);
+      return Center(child: Image.memory(bytes, fit: BoxFit.contain));
     }
     if (_labelError != null) {
       return Center(
