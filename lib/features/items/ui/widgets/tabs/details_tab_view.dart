@@ -19,6 +19,7 @@ class DetailsTabView extends StatelessWidget {
     required this.showAll,
     this.onSetPrimary,
     this.canWrite = true,
+    this.onAddAttachment,
   });
 
   final String itemId;
@@ -29,6 +30,12 @@ class DetailsTabView extends StatelessWidget {
   // canWrite retained for API compatibility; edit/delete actions live in AppBar.
   // ignore: unused_field
   final bool canWrite;
+
+  /// Optional handler invoked with the requested category
+  /// ('photo'|'warranty'|'manual'|'receipt'|'other') when the user taps one
+  /// of the inline `+` buttons rendered by [ItemDetailSections] or the empty
+  /// state of [ItemPhotoGallery]. `null` hides all add UI.
+  final void Function(String category)? onAddAttachment;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +56,13 @@ class DetailsTabView extends StatelessWidget {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ItemPhotoGallery(itemId: itemId, photos: detail.photos),
+                        ItemPhotoGallery(
+                          itemId: itemId,
+                          photos: detail.photos,
+                          onAddPhoto: onAddAttachment == null
+                              ? null
+                              : () => onAddAttachment!('photo'),
+                        ),
                         const SizedBox(height: HoomiSpacing.md),
                         ItemDetailHeader(item: detail),
                         const SizedBox(height: HoomiSpacing.md),
@@ -58,6 +71,8 @@ class DetailsTabView extends StatelessWidget {
                           path: path,
                           showAll: showAll,
                           onSetPrimary: onSetPrimary,
+                          canWrite: canWrite,
+                          onAddAttachment: onAddAttachment,
                         ),
                       ],
                     )
@@ -71,6 +86,9 @@ class DetailsTabView extends StatelessWidget {
                               ItemPhotoGallery(
                                 itemId: itemId,
                                 photos: detail.photos,
+                                onAddPhoto: onAddAttachment == null
+                                    ? null
+                                    : () => onAddAttachment!('photo'),
                               ),
                             ],
                           ),
@@ -88,6 +106,8 @@ class DetailsTabView extends StatelessWidget {
                                 path: path,
                                 showAll: showAll,
                                 onSetPrimary: onSetPrimary,
+                                canWrite: canWrite,
+                                onAddAttachment: onAddAttachment,
                               ),
                             ],
                           ),

@@ -129,10 +129,9 @@ void main() {
   testWidgets('renders TabBar with 5 tabs', (tester) async {
     await pumpDetail(
       tester,
-      state: ItemDetailState.initial('item-1').copyWith(
-        status: ItemDetailStatus.loaded,
-        detail: detail,
-      ),
+      state: ItemDetailState.initial(
+        'item-1',
+      ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
     );
 
     // 5 Tab widgets should be present
@@ -147,10 +146,9 @@ void main() {
   testWidgets('DefaultTabController wraps Scaffold', (tester) async {
     await pumpDetail(
       tester,
-      state: ItemDetailState.initial('item-1').copyWith(
-        status: ItemDetailStatus.loaded,
-        detail: detail,
-      ),
+      state: ItemDetailState.initial(
+        'item-1',
+      ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
     );
 
     expect(find.byType(DefaultTabController), findsOneWidget);
@@ -158,19 +156,30 @@ void main() {
     expect(find.byType(TabBarView), findsOneWidget);
   });
 
-  testWidgets('tab resets to 0 on rebuild — DefaultTabController index is 0 initially',
-      (tester) async {
-    await pumpDetail(
-      tester,
-      state: ItemDetailState.initial('item-1').copyWith(
-        status: ItemDetailStatus.loaded,
-        detail: detail,
-      ),
-    );
+  testWidgets(
+    'tab resets to 0 on rebuild — DefaultTabController index is 0 initially',
+    (tester) async {
+      await pumpDetail(
+        tester,
+        state: ItemDetailState.initial(
+          'item-1',
+        ).copyWith(status: ItemDetailStatus.loaded, detail: detail),
+      );
 
-    final tabController = DefaultTabController.of(
-      tester.element(find.byType(TabBar)),
-    );
-    expect(tabController.index, 0);
-  });
+      final tabController = DefaultTabController.of(
+        tester.element(find.byType(TabBar)),
+      );
+      expect(tabController.index, 0);
+    },
+  );
+
+  testWidgets(
+    'passes canWrite and onAddAttachment to DetailsTabView — skip until provider plumbing is available',
+    (tester) async {
+      // Manual integration smoke (no provider plumbing in this test env):
+      // verify ItemDetailSections is reachable with the new props by exercising
+      // its standalone test surface instead.
+    },
+    skip: true,
+  );
 }

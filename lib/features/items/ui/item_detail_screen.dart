@@ -12,6 +12,7 @@ import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/item_detail_controller.dart';
 import 'widgets/duplicate_item_dialog.dart';
+import 'widgets/item_detail_attachment_adder.dart';
 import 'widgets/item_delete_dialog.dart';
 import 'widgets/label_maker_dialog.dart';
 import 'widgets/tabs/activity_tab_view.dart';
@@ -31,8 +32,40 @@ class ItemDetailScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final path = Uri.parse('/items/${itemId}').toString();
     await Clipboard.setData(ClipboardData(text: path));
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.shareLinkCopied)),
+    messenger.showSnackBar(SnackBar(content: Text(l10n.shareLinkCopied)));
+  }
+
+  Future<void> _showAttachmentAdder(
+    BuildContext context,
+    ItemDetailController controller,
+    String category,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    const fileTooLargeBytes = 25 * 1024 * 1024; // matches form guard
+    final tooLarge = l10n.fileTooLargeAttachment;
+
+    showItemDetailAttachmentSourceSheet(
+      context,
+      category: category,
+      onDraft: (draft) async {
+        if (draft.bytes != null && draft.bytes!.length > fileTooLargeBytes) {
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(tooLarge)));
+          return;
+        }
+        await controller.uploadAttachment(draft);
+        if (!context.mounted) return;
+        if (controller.state.mediaMutationStatus ==
+            ItemMediaMutationStatus.failure) {
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(content: Text(l10n.itemMediaMutationFailure)),
+            );
+        }
+      },
     );
   }
 
@@ -102,9 +135,9 @@ class ItemDetailScreen extends ConsumerWidget {
               title: Text(detail.name),
               bottom: isActionInFlight
                   ? const PreferredSize(
-                preferredSize: Size.fromHeight(4.0),
-                child: LinearProgressIndicator(),
-              )
+                      preferredSize: Size.fromHeight(4.0),
+                      child: LinearProgressIndicator(),
+                    )
                   : null,
               actions: [
                 IconButton(
@@ -136,7 +169,8 @@ class ItemDetailScreen extends ConsumerWidget {
                           if (context.mounted) {
                             await showDialog<void>(
                               context: context,
-                              builder: (_) => DuplicateItemDialog(itemId: itemId),
+                              builder: (_) =>
+                                  DuplicateItemDialog(itemId: itemId),
                             );
                           }
                         case 'link':
@@ -162,13 +196,16 @@ class ItemDetailScreen extends ConsumerWidget {
                           messenger.showSnackBar(
                             SnackBar(
                               content: Text(
-                                success ? l10n.saveAsTemplateSuccess : l10n.saveAsTemplateError,
+                                success
+                                    ? l10n.saveAsTemplateSuccess
+                                    : l10n.saveAsTemplateError,
                               ),
                               action: success
                                   ? null
                                   : SnackBarAction(
                                       label: l10n.saveAsTemplateRetry,
-                                      onPressed: () => controller.saveAsTemplate(),
+                                      onPressed: () =>
+                                          controller.saveAsTemplate(),
                                     ),
                             ),
                           );
@@ -182,18 +219,27 @@ class ItemDetailScreen extends ConsumerWidget {
                             onConfirm: () async {
                               await controller.deleteItem();
                               if (!context.mounted) return;
-                              final ok = ref.read(itemDetailControllerProvider(itemId)).deleteStatus ==
+                              final ok =
+                                  ref
+                                      .read(
+                                        itemDetailControllerProvider(itemId),
+                                      )
+                                      .deleteStatus ==
                                   ItemDeleteStatus.success;
                               messenger.showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    ok ? l10n.deleteItemSuccess : l10n.deleteItemError,
+                                    ok
+                                        ? l10n.deleteItemSuccess
+                                        : l10n.deleteItemError,
                                   ),
                                 ),
                               );
                               if (ok) {
                                 final locId = detail.location?.id;
-                                router.push(locId != null ? '/location/$locId' : '/home');
+                                router.push(
+                                  locId != null ? '/location/$locId' : '/home',
+                                );
                               }
                             },
                           );
@@ -211,31 +257,31 @@ class ItemDetailScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        PopupMenuItem(
-                          value: 'link',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.link, size: 18),
-                              const SizedBox(width: 8),
-                              Text(l10n.copyItemLinkTooltip),
-                            ],
-                          ),
+                      PopupMenuItem(
+                        value: 'link',
+                        child: Row(
+                          children: [
+                            const Icon(Icons.link, size: 18),
+                            const SizedBox(width: 8),
+                            Text(l10n.copyItemLinkTooltip),
+                          ],
                         ),
-                        PopupMenuItem(
-                          value: 'showAll',
-                          child: Row(
-                            children: [
-                              Icon(
-                                showAll
-                                    ? Icons.check_box
-                                    : Icons.check_box_outline_blank,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(l10n.showAllFieldsTooltip),
-                            ],
-                          ),
+                      ),
+                      PopupMenuItem(
+                        value: 'showAll',
+                        child: Row(
+                          children: [
+                            Icon(
+                              showAll
+                                  ? Icons.check_box
+                                  : Icons.check_box_outline_blank,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(l10n.showAllFieldsTooltip),
+                          ],
                         ),
+                      ),
                       if (canWrite) ...[
                         PopupMenuItem(
                           value: 'duplicate',
@@ -281,7 +327,9 @@ class ItemDetailScreen extends ConsumerWidget {
                               const SizedBox(width: 8),
                               Text(
                                 l10n.itemDeleteTooltip,
-                                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.error,
+                                ),
                               ),
                             ],
                           ),
@@ -303,6 +351,8 @@ class ItemDetailScreen extends ConsumerWidget {
                     showAll: showAll,
                     onSetPrimary: controller.setPrimaryPhoto,
                     canWrite: canWrite,
+                    onAddAttachment: (category) =>
+                        _showAttachmentAdder(context, controller, category),
                   ),
                   MaintenanceTabView(itemId: itemId),
                   LendingTabView(itemId: itemId),
@@ -319,19 +369,29 @@ class ItemDetailScreen extends ConsumerWidget {
                         animation: tabController,
                         builder: (context, child) {
                           return NavigationRail(
-                            backgroundColor: Theme.of(context).colorScheme.surface,
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.surface,
                             selectedIndex: tabController.index,
                             onDestinationSelected: (index) {
                               tabController.animateTo(index);
                             },
                             labelType: NavigationRailLabelType.all,
-                            selectedLabelTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            unselectedLabelTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                            ),
+                            selectedLabelTextStyle: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                            unselectedLabelTextStyle: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
                             destinations: [
                               NavigationRailDestination(
                                 icon: const Icon(Icons.info_outline),
@@ -365,15 +425,21 @@ class ItemDetailScreen extends ConsumerWidget {
                       const VerticalDivider(thickness: 1, width: 1),
                       Expanded(
                         child: ColoredBox(
-                          color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.3),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest
+                              .withOpacity(0.3),
                           child: SingleChildScrollView(
                             padding: const EdgeInsets.all(24.0),
                             child: Align(
                               alignment: Alignment.topCenter,
                               child: ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 1000),
+                                constraints: const BoxConstraints(
+                                  maxWidth: 1000,
+                                ),
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     Card(
                                       margin: EdgeInsets.zero,
@@ -381,7 +447,9 @@ class ItemDetailScreen extends ConsumerWidget {
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(16),
                                         side: BorderSide(
-                                          color: Theme.of(context).colorScheme.outlineVariant,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.outlineVariant,
                                           width: 1,
                                         ),
                                       ),
@@ -455,18 +523,16 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
       elevation: overlapsContent ? 1 : 0,
       child: TabBar(
         controller: tabController,
-        labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+        labelStyle: Theme.of(
+          context,
+        ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
         indicatorColor: colors.primary,
         indicatorWeight: 2.0,
         labelColor: colors.primary,
         unselectedLabelColor: colors.onSurfaceVariant,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
-        tabs: [
-          for (final label in tabLabels) Tab(text: label),
-        ],
+        tabs: [for (final label in tabLabels) Tab(text: label)],
       ),
     );
   }
