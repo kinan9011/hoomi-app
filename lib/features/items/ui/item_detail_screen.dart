@@ -37,7 +37,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
   Future<void> _showAttachmentAdder(
     BuildContext context,
-    ItemDetailController controller,
+    WidgetRef ref,
     String category,
   ) async {
     final l10n = AppLocalizations.of(context)!;
@@ -55,9 +55,13 @@ class ItemDetailScreen extends ConsumerWidget {
             ..showSnackBar(SnackBar(content: Text(tooLarge)));
           return;
         }
-        await controller.uploadAttachment(draft);
+        await ref
+            .read(itemDetailControllerProvider(itemId).notifier)
+            .uploadAttachment(draft);
         if (!context.mounted) return;
-        if (controller.state.mediaMutationStatus ==
+        if (ref
+                .read(itemDetailControllerProvider(itemId))
+                .mediaMutationStatus ==
             ItemMediaMutationStatus.failure) {
           messenger
             ..clearSnackBars()
@@ -352,7 +356,7 @@ class ItemDetailScreen extends ConsumerWidget {
                     onSetPrimary: controller.setPrimaryPhoto,
                     canWrite: canWrite,
                     onAddAttachment: (category) =>
-                        _showAttachmentAdder(context, controller, category),
+                        _showAttachmentAdder(context, ref, category),
                   ),
                   MaintenanceTabView(itemId: itemId),
                   LendingTabView(itemId: itemId),
