@@ -71,7 +71,7 @@ class _UtilitiesContractFormScreenState
     try {
       final contract = await ref
           .read(utilitiesRepositoryProvider)
-          .fetchContract(widget.meterId, widget.contractId!);
+          .fetchContract(widget.contractId!);
       if (!mounted) return;
       setState(() {
         _allowanceAmountController.text = contract.allowanceAmount.toString();

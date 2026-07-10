@@ -155,7 +155,6 @@ class DeviceListController extends StateNotifier<DeviceListState> {
   Future<void> rename(String deviceId, MeterDeviceUpdate request) async {
     try {
       final updated = await _repository.updateDevice(
-        _meterId,
         deviceId,
         request,
         cancelToken: _cancelToken,
@@ -186,7 +185,6 @@ class DeviceListController extends StateNotifier<DeviceListState> {
     );
     try {
       await _repository.deleteDevice(
-        _meterId,
         deviceId,
         cancelToken: _cancelToken,
       );

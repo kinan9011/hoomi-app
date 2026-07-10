@@ -166,7 +166,6 @@ class ContractListController extends StateNotifier<ContractListState> {
 
     try {
       await _repository.deleteContract(
-        _meterId,
         contractId,
         cancelToken: _cancelToken,
       );

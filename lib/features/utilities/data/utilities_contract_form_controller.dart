@@ -93,7 +93,6 @@ class ContractFormController extends StateNotifier<ContractFormState> {
     );
     try {
       final contract = await _repository.updateContract(
-        meterId,
         contractId,
         request,
       );
