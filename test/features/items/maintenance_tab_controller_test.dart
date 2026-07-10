@@ -146,13 +146,15 @@ void main() {
   });
 
   group('deleteEntry()', () {
-    test('optimistically removes entry then calls API (no reload)', () async {
+    test('optimistically removes entry then calls API (no reload after delete)', () async {
       when(() => repository.fetchItemMaintenance(itemId, cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => [entry1, entry2]);
       when(() => repository.deleteMaintenanceEntry(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async {});
 
       await controller.load();
+      // Reset call count after load()
+      clearInteractions(repository);
       await controller.deleteEntry('maint-1');
 
       expect(controller.state.isSubmitting, false);
