@@ -7571,4 +7571,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addItemAttachmentTooltip => 'Add attachment';
+
+  @override
+  String get imageViewerCloseTooltip => 'Close';
+
+  @override
+  String get imageViewerDownloadTooltip => 'Save to device';
+
+  @override
+  String get imageViewerEditTooltip => 'Crop / rotate';
+
+  @override
+  String get imageViewerDownloaded => 'Saved to gallery';
+
+  @override
+  String get imageViewerDownloadFailed => 'Couldn’t save image';
+
+  @override
+  String get imageViewerEditFailed => 'Couldn’t open editor';
+
+  @override
+  String imageViewerPageLabel(int index, int total) {
+    return 'Image $index of $total';
+  }
 }

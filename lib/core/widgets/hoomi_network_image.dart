@@ -23,6 +23,8 @@ class HoomiNetworkImage extends ConsumerWidget {
     this.thumbWidth,
     this.thumbQuality = 80,
     this.errorWidget,
+    this.onTap,
+    this.heroTag,
   });
 
   final String url;
@@ -37,6 +39,14 @@ class HoomiNetworkImage extends ConsumerWidget {
 
   /// Custom error widget. Defaults to a broken-image icon on [HoomiColors.surfaceAlt].
   final Widget? errorWidget;
+
+  /// Optional tap callback — when set, the image becomes tappable and routes
+  /// the user into the fullscreen viewer (via the caller-supplied action).
+  final VoidCallback? onTap;
+
+  /// Optional hero tag shared with the fullscreen viewer for the
+  /// shared-element animation.
+  final Object? heroTag;
 
   String _resolvedUrl({String? accessToken}) {
     final uri = Uri.parse(url);
@@ -55,7 +65,8 @@ class HoomiNetworkImage extends ConsumerWidget {
     final token = ref.watch(activeAuthTokenProvider);
     final resolvedUrl = _resolvedUrl(accessToken: token);
     printLog('[HoomiNetworkImage] url=$resolvedUrl token=${token == null ? "null" : "set (${token.length} chars)"}');
-    return CachedNetworkImage(
+
+    Widget image = CachedNetworkImage(
       imageUrl: resolvedUrl,
       width: width,
       height: height,
@@ -80,5 +91,19 @@ class HoomiNetworkImage extends ConsumerWidget {
             );
       },
     );
+
+    if (heroTag != null) {
+      image = Hero(tag: heroTag!, child: image);
+    }
+
+    if (onTap != null) {
+      image = GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: image,
+      );
+    }
+
+    return image;
   }
 }

@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_list_controller.dart';
@@ -299,12 +301,21 @@ class _AttachmentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_isImage) {
-      return Image.network(
-        url,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => const Padding(
-          padding: EdgeInsets.all(HoomiSpacing.lg),
-          child: Icon(Icons.broken_image_outlined, size: 48),
+      return GestureDetector(
+        onTap: () => ImageViewer.openOne(
+          context,
+          image: ViewerImage.url(url, heroTag: 'expense-attachment-$url'),
+        ),
+        child: Hero(
+          tag: 'expense-attachment-$url',
+          child: Image.network(
+            url,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => const Padding(
+              padding: EdgeInsets.all(HoomiSpacing.lg),
+              child: Icon(Icons.broken_image_outlined, size: 48),
+            ),
+          ),
         ),
       );
     }

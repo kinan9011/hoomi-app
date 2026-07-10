@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/api/dio_provider.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/confirm_delete_sheet.dart';
 import '../../../core/widgets/hoomi_network_image.dart';
+import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/section_header.dart';
@@ -116,7 +119,7 @@ class RecipeDetailScreen extends ConsumerWidget {
             ],
           ),
           SliverToBoxAdapter(
-            child: _body(context, recipe, colors, textTheme, controller),
+            child: _body(context, ref, recipe, colors, textTheme, controller),
           ),
         ],
       ),
@@ -148,6 +151,7 @@ class RecipeDetailScreen extends ConsumerWidget {
 
   Widget _body(
     BuildContext context,
+    WidgetRef ref,
     RecipeOut recipe,
     HoomiColors colors,
     TextTheme textTheme,
@@ -159,7 +163,7 @@ class RecipeDetailScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: HoomiSpacing.md),
-          _coverHeader(recipe, colors, textTheme),
+          _coverHeader(recipe, colors, textTheme, context, ref),
           _addToListButton(context, recipeId, colors),
           const SizedBox(height: HoomiSpacing.lg),
           _ingredientsSection(context, recipe, colors, textTheme, controller),
@@ -183,7 +187,13 @@ class RecipeDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _coverHeader(RecipeOut recipe, HoomiColors colors, TextTheme textTheme) {
+  Widget _coverHeader(
+    RecipeOut recipe,
+    HoomiColors colors,
+    TextTheme textTheme,
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -196,6 +206,15 @@ class RecipeDetailScreen extends ConsumerWidget {
                     url: recipe.coverUrl!,
                     thumbWidth: 800,
                     thumbQuality: 90,
+                    heroTag: 'recipe-${recipe.id}-cover',
+                    onTap: () => ImageViewer.openOne(
+                      context,
+                      image: ViewerImage.url(
+                        recipe.coverUrl!,
+                        heroTag: 'recipe-${recipe.id}-cover',
+                        accessToken: ref.read(activeAuthTokenProvider),
+                      ),
+                    ),
                   ),
                 )
               : AspectRatio(

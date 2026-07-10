@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/dio_provider.dart';
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
+import '../../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 import 'item_photo_gallery.dart';
@@ -135,20 +138,33 @@ class _AttachmentSavedRowState extends ConsumerState<AttachmentSavedRow> {
                   width: 48,
                   height: 48,
                   child: widget.attachment.isPhoto
-                      ? HoomiNetworkImage(
-                          url: attachmentImageUrl(
-                            baseUrl,
-                            widget.itemId,
-                            widget.attachment.id,
-                          ),
-                          width: 48,
-                          height: 48,
-                          thumbWidth: 96,
-                          errorWidget: Icon(
-                            Icons.insert_drive_file_outlined,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        )
+                      ? Builder(builder: (context) {
+                          final viewerImage = ViewerImage.url(
+                            attachmentImageUrl(
+                              baseUrl,
+                              widget.itemId,
+                              widget.attachment.id,
+                            ),
+                            heroTag:
+                                'item-${widget.itemId}-attach-${widget.attachment.id}',
+                            accessToken: ref.watch(activeAuthTokenProvider),
+                          );
+                          return HoomiNetworkImage(
+                            url: viewerImage.url!,
+                            width: 48,
+                            height: 48,
+                            thumbWidth: 96,
+                            heroTag: viewerImage.heroTag,
+                            onTap: () => ImageViewer.openOne(
+                              context,
+                              image: viewerImage,
+                            ),
+                            errorWidget: Icon(
+                              Icons.insert_drive_file_outlined,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          );
+                        })
                       : Icon(
                           Icons.insert_drive_file_outlined,
                           color: theme.colorScheme.onSurfaceVariant,

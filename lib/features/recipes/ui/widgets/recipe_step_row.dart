@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:hoomi_app/core/api/dio_provider.dart';
 import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/core/theme/hoomi_spacing.dart';
 import 'package:hoomi_app/core/widgets/hoomi_network_image.dart';
+import 'package:hoomi_app/core/widgets/image_viewer/image_viewer_entry.dart';
+import 'package:hoomi_app/core/widgets/image_viewer/viewer_image.dart';
 import 'package:hoomi_app/features/recipes/models/recipe_models.dart';
 
-class RecipeStepRow extends StatelessWidget {
+class RecipeStepRow extends ConsumerWidget {
   const RecipeStepRow({super.key, required this.step});
 
   final RecipeStepOut step;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
@@ -62,6 +67,15 @@ class RecipeStepRow extends StatelessWidget {
                 width: 48,
                 height: 48,
                 thumbWidth: 96,
+                heroTag: 'recipe-step-${step.id}',
+                onTap: () => ImageViewer.openOne(
+                  context,
+                  image: ViewerImage.url(
+                    step.imagePath,
+                    heroTag: 'recipe-step-${step.id}',
+                    accessToken: ref.read(activeAuthTokenProvider),
+                  ),
+                ),
               ),
             ),
         ],

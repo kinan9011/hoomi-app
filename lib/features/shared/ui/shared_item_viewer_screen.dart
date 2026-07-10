@@ -7,6 +7,8 @@ import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/hoomi_network_image.dart';
+import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../controllers/shared_item_viewer_controller.dart';
 import '../models/shared_item.dart';
 
@@ -157,6 +159,14 @@ class _SharedItemCard extends StatelessWidget {
                   width: 48,
                   height: 48,
                   thumbWidth: 96,
+                  heroTag: 'shared-item-${item.id}-photo',
+                  onTap: () => ImageViewer.openOne(
+                    context,
+                    image: ViewerImage.url(
+                      item.primaryPhotoUrl!,
+                      heroTag: 'shared-item-${item.id}-photo',
+                    ),
+                  ),
                   errorWidget: _placeholder(colors),
                 ),
               )

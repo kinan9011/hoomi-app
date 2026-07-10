@@ -14153,6 +14153,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add attachment'**
   String get addItemAttachmentTooltip;
+
+  /// Tooltip for the close button on the fullscreen image viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get imageViewerCloseTooltip;
+
+  /// Tooltip for the download action on the fullscreen image viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Save to device'**
+  String get imageViewerDownloadTooltip;
+
+  /// Tooltip for the crop+rotate action on the fullscreen image viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Crop / rotate'**
+  String get imageViewerEditTooltip;
+
+  /// Snackbar text after successfully saving an image to the device gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to gallery'**
+  String get imageViewerDownloaded;
+
+  /// Snackbar text when saving an image to the device gallery fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save image'**
+  String get imageViewerDownloadFailed;
+
+  /// Snackbar text when the cropper fails to open or returns an error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open editor'**
+  String get imageViewerEditFailed;
+
+  /// Semantic label describing the current image in the viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Image {index} of {total}'**
+  String imageViewerPageLabel(int index, int total);
 }
 
 class _AppLocalizationsDelegate

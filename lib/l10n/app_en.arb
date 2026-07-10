@@ -1677,7 +1677,7 @@
   "labelMakerDownloadError": "Could not save label.",
   "labelMakerServerPrintSuccess": "Sent to printer.",
   "labelMakerServerPrintError": "Could not send to printer.",
-  "labelMakerLoading": "Loading label\u2026",
+  "labelMakerLoading": "Loading label…",
   "labelMakerLoadError": "Could not load label.",
   "createdAt": "Created",
   "itemCreatedAt": "Created {dateTime}",
@@ -4366,27 +4366,53 @@
   "locationBreadcrumbLabel": "Path",
   "locationItemCountLabel": "{count, plural, =0 {No items} =1 {1 item} other {{count} items}}",
   "@locationItemCountLabel": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkMaintenanceTitle": "Create maintenance entry",
   "locationBulkDuplicateTitle": "Duplicate items",
   "locationBulkDeleteConfirm": "{count, plural, =1 {Delete 1 item?} other {Delete {count} items?}}",
   "@locationBulkDeleteConfirm": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkDeleteDescription": "This permanently removes the selected items.",
   "locationBulkProgressLabel": "{done} of {total}",
   "@locationBulkProgressLabel": {
-    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkCancel": "Cancel",
   "locationBulkDone": "{count, plural, =1 {1 item processed} other {{count} items processed}}",
   "@locationBulkDone": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkPartial": "{done} succeeded, {failed} failed",
   "@locationBulkPartial": {
-    "placeholders": { "done": { "type": "int" }, "failed": { "type": "int" } }
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkFailed": "Bulk action could not be completed.",
   "locationBulkMaintenanceName": "Task name",
@@ -4395,14 +4421,22 @@
   "locationBulkMaintenanceScheduled": "Scheduled date",
   "locationBulkMaintenanceApply": "Apply to {count} items",
   "@locationBulkMaintenanceApply": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "locationBulkDuplicateCountLabel": "How many copies per item?",
   "locationBulkDuplicateSuffixLabel": "Name suffix (optional)",
   "locationBulkDuplicateDefaultSuffix": " (Copy)",
   "locationBulkDuplicateApply": "Duplicate {count} items",
   "@locationBulkDuplicateApply": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tagsNewTag": "New tag",
   "@tagsNewTag": {
@@ -4423,5 +4457,41 @@
   "addItemAttachmentTooltip": "Add attachment",
   "@addItemAttachmentTooltip": {
     "description": "Tooltip for the add-attachment button on non-photo category sections of the item detail view."
+  },
+  "imageViewerCloseTooltip": "Close",
+  "@imageViewerCloseTooltip": {
+    "description": "Tooltip for the close button on the fullscreen image viewer"
+  },
+  "imageViewerDownloadTooltip": "Save to device",
+  "@imageViewerDownloadTooltip": {
+    "description": "Tooltip for the download action on the fullscreen image viewer"
+  },
+  "imageViewerEditTooltip": "Crop / rotate",
+  "@imageViewerEditTooltip": {
+    "description": "Tooltip for the crop+rotate action on the fullscreen image viewer"
+  },
+  "imageViewerDownloaded": "Saved to gallery",
+  "@imageViewerDownloaded": {
+    "description": "Snackbar text after successfully saving an image to the device gallery"
+  },
+  "imageViewerDownloadFailed": "Couldn’t save image",
+  "@imageViewerDownloadFailed": {
+    "description": "Snackbar text when saving an image to the device gallery fails"
+  },
+  "imageViewerEditFailed": "Couldn’t open editor",
+  "@imageViewerEditFailed": {
+    "description": "Snackbar text when the cropper fails to open or returns an error"
+  },
+  "imageViewerPageLabel": "Image {index} of {total}",
+  "@imageViewerPageLabel": {
+    "description": "Semantic label describing the current image in the viewer",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

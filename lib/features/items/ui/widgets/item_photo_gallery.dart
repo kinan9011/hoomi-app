@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/api/dio_provider.dart';
 import '../../../../core/api/server_config_provider.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../core/widgets/hoomi_card.dart';
 import '../../../../core/widgets/hoomi_network_image.dart';
+import '../../../../core/widgets/image_viewer/image_viewer_entry.dart';
+import '../../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../models/item_models.dart';
 
@@ -28,6 +31,7 @@ class ItemPhotoGallery extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final baseUrl = ref.watch(currentBaseUrlProvider);
+    final token = ref.watch(activeAuthTokenProvider);
 
     if (photos.isEmpty) {
       return HoomiCard(
@@ -67,6 +71,14 @@ class ItemPhotoGallery extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final photo = photos[index];
                 final url = attachmentImageUrl(baseUrl, itemId, photo.id);
+                final viewerImages = [
+                  for (final p in photos)
+                    ViewerImage.url(
+                      attachmentImageUrl(baseUrl, itemId, p.id),
+                      heroTag: 'item-$itemId-photo-${p.id}',
+                      accessToken: token,
+                    ),
+                ];
                 return Stack(
                   fit: StackFit.expand,
                   children: [
@@ -75,6 +87,12 @@ class ItemPhotoGallery extends ConsumerWidget {
                       fit: BoxFit.contain,
                       thumbWidth: 800,
                       thumbQuality: 90,
+                      heroTag: 'item-$itemId-photo-${photo.id}',
+                      onTap: () => ImageViewer.open(
+                        context,
+                        images: viewerImages,
+                        initialIndex: index,
+                      ),
                     ),
                     Positioned(
                       left: HoomiSpacing.md,
