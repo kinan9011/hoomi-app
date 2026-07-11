@@ -1009,6 +1009,65 @@ class BackupImportResult with _$BackupImportResult {
       _$BackupImportResultFromJson(json);
 }
 
+// ─── Extra Field Definition Models (Phase 96) ────────────────────────────────
+// Backend authoritative source: `repo_extra_field_defs.go`. The `entityType`
+// is a literal string on the wire — the backend's inline validator accepts
+// `manufacturer` | `filament` | `spool` (divergence #21). `fieldType` is open
+// (any non-empty string); the admin UI narrows it client-side.
+
+@freezed
+class ExtraFieldDefCreate with _$ExtraFieldDefCreate {
+  const factory ExtraFieldDefCreate({
+    @JsonKey(name: 'entityType') required String entityType,
+    required String name,
+    @JsonKey(name: 'fieldType') required String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    @Default(<String>[]) List<String> choices,
+    @Default(false) bool multiChoice,
+    @JsonKey(name: 'sortOrder') @Default(0) int sortOrder,
+  }) = _ExtraFieldDefCreate;
+
+  factory ExtraFieldDefCreate.fromJson(Map<String, dynamic> json) =>
+      _$ExtraFieldDefCreateFromJson(json);
+}
+
+@freezed
+class ExtraFieldDefUpdate with _$ExtraFieldDefUpdate {
+  const factory ExtraFieldDefUpdate({
+    required String name,
+    @JsonKey(name: 'fieldType') required String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    @Default(<String>[]) List<String> choices,
+    @Default(false) bool multiChoice,
+    @JsonKey(name: 'sortOrder') @Default(0) int sortOrder,
+  }) = _ExtraFieldDefUpdate;
+
+  factory ExtraFieldDefUpdate.fromJson(Map<String, dynamic> json) =>
+      _$ExtraFieldDefUpdateFromJson(json);
+}
+
+@freezed
+class ExtraFieldDefOut with _$ExtraFieldDefOut {
+  const factory ExtraFieldDefOut({
+    required String id,
+    @JsonKey(name: 'entityType') required String entityType,
+    required String name,
+    @JsonKey(name: 'fieldType') required String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    @Default(<String>[]) List<String> choices,
+    @Default(false) bool multiChoice,
+    @JsonKey(name: 'sortOrder') @Default(0) int sortOrder,
+    @JsonKey(name: 'createdAt') required DateTime createdAt,
+    @JsonKey(name: 'updatedAt') required DateTime updatedAt,
+  }) = _ExtraFieldDefOut;
+
+  factory ExtraFieldDefOut.fromJson(Map<String, dynamic> json) =>
+      _$ExtraFieldDefOutFromJson(json);
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

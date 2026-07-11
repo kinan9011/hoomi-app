@@ -393,6 +393,78 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
     );
   }
 
+  // ─── Extra Field Definitions (Phase 96) ────────────────────────────────────
+  // docs/api/extra-field-defs.md. `entity` is one of
+  // `manufacturer` | `filament` | `spool` (validated inline by the backend,
+  // divergence #21). `choices` round-trip: server treats `"null"`, `""`,
+  // `"[]"` as the empty array (divergence #22). The delete path returns
+  // `{ "error": "..." }` 404 inline (divergence #25).
+
+  /// GET /extra-field-defs?entity=spool — defensive against both bare list
+  /// and `{items:[...]}` envelope shapes.
+  Future<List<ExtraFieldDefOut>> fetchExtraFieldDefs({
+    String? entity,
+    CancelToken? cancelToken,
+  }) async {
+    final queryParameters = entity != null
+        ? <String, dynamic>{'entity': entity}
+        : null;
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.extraFieldDefs,
+        queryParameters: queryParameters,
+        cancelToken: cancelToken,
+      ),
+    );
+    return _parseListOrEnvelope<ExtraFieldDefOut>(
+      response.data,
+      ExtraFieldDefOut.fromJson,
+    );
+  }
+
+  /// POST /extra-field-defs — returns the full Out shape (id + timestamps).
+  Future<ExtraFieldDefOut> createExtraFieldDef(
+    ExtraFieldDefCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.extraFieldDefs,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExtraFieldDefOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /extra-field-defs/{id}. The wire body omits `entityType` because the
+  /// backend rejects changes to that field (delete + recreate instead).
+  Future<ExtraFieldDefOut> updateExtraFieldDef(
+    String id,
+    ExtraFieldDefUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.extraFieldDef(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExtraFieldDefOut.fromJson(response.data ?? const {});
+  }
+
+  /// DELETE /extra-field-defs/{id}. 404 inline-error if the def is not in
+  /// this group's data (divergence #25); caller inspects the AppException.
+  Future<void> deleteExtraFieldDef(String id, {CancelToken? cancelToken}) async {
+    await _guard<void>(
+      () => _dio.delete<void>(
+        PrintingApiPaths.extraFieldDef(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Printers ───────────────────────────────────────────────────────────────
   // See docs/api/printers.md. The three-state apiKey (divergence #5) and
   // explicit clearActiveSpool (divergence #6) live in printerUpdateToJson —

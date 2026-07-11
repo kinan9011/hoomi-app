@@ -14030,3 +14030,1072 @@ abstract class _BackupImportResult implements BackupImportResult {
   _$$BackupImportResultImplCopyWith<_$BackupImportResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ExtraFieldDefCreate _$ExtraFieldDefCreateFromJson(Map<String, dynamic> json) {
+  return _ExtraFieldDefCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExtraFieldDefCreate {
+  @JsonKey(name: 'entityType')
+  String get entityType => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fieldType')
+  String get fieldType => throw _privateConstructorUsedError;
+  String? get unit => throw _privateConstructorUsedError;
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue => throw _privateConstructorUsedError;
+  List<String> get choices => throw _privateConstructorUsedError;
+  bool get multiChoice => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this ExtraFieldDefCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExtraFieldDefCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExtraFieldDefCreateCopyWith<ExtraFieldDefCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExtraFieldDefCreateCopyWith<$Res> {
+  factory $ExtraFieldDefCreateCopyWith(
+    ExtraFieldDefCreate value,
+    $Res Function(ExtraFieldDefCreate) then,
+  ) = _$ExtraFieldDefCreateCopyWithImpl<$Res, ExtraFieldDefCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'entityType') String entityType,
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+  });
+}
+
+/// @nodoc
+class _$ExtraFieldDefCreateCopyWithImpl<$Res, $Val extends ExtraFieldDefCreate>
+    implements $ExtraFieldDefCreateCopyWith<$Res> {
+  _$ExtraFieldDefCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExtraFieldDefCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entityType = null,
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            entityType: null == entityType
+                ? _value.entityType
+                : entityType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fieldType: null == fieldType
+                ? _value.fieldType
+                : fieldType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            unit: freezed == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            defaultValue: freezed == defaultValue
+                ? _value.defaultValue
+                : defaultValue // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            choices: null == choices
+                ? _value.choices
+                : choices // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            multiChoice: null == multiChoice
+                ? _value.multiChoice
+                : multiChoice // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExtraFieldDefCreateImplCopyWith<$Res>
+    implements $ExtraFieldDefCreateCopyWith<$Res> {
+  factory _$$ExtraFieldDefCreateImplCopyWith(
+    _$ExtraFieldDefCreateImpl value,
+    $Res Function(_$ExtraFieldDefCreateImpl) then,
+  ) = __$$ExtraFieldDefCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'entityType') String entityType,
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+  });
+}
+
+/// @nodoc
+class __$$ExtraFieldDefCreateImplCopyWithImpl<$Res>
+    extends _$ExtraFieldDefCreateCopyWithImpl<$Res, _$ExtraFieldDefCreateImpl>
+    implements _$$ExtraFieldDefCreateImplCopyWith<$Res> {
+  __$$ExtraFieldDefCreateImplCopyWithImpl(
+    _$ExtraFieldDefCreateImpl _value,
+    $Res Function(_$ExtraFieldDefCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExtraFieldDefCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? entityType = null,
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _$ExtraFieldDefCreateImpl(
+        entityType: null == entityType
+            ? _value.entityType
+            : entityType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fieldType: null == fieldType
+            ? _value.fieldType
+            : fieldType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        unit: freezed == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        defaultValue: freezed == defaultValue
+            ? _value.defaultValue
+            : defaultValue // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        choices: null == choices
+            ? _value._choices
+            : choices // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        multiChoice: null == multiChoice
+            ? _value.multiChoice
+            : multiChoice // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExtraFieldDefCreateImpl implements _ExtraFieldDefCreate {
+  const _$ExtraFieldDefCreateImpl({
+    @JsonKey(name: 'entityType') required this.entityType,
+    required this.name,
+    @JsonKey(name: 'fieldType') required this.fieldType,
+    this.unit,
+    @JsonKey(name: 'defaultValue') this.defaultValue,
+    final List<String> choices = const <String>[],
+    this.multiChoice = false,
+    @JsonKey(name: 'sortOrder') this.sortOrder = 0,
+  }) : _choices = choices;
+
+  factory _$ExtraFieldDefCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExtraFieldDefCreateImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'entityType')
+  final String entityType;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'fieldType')
+  final String fieldType;
+  @override
+  final String? unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  final String? defaultValue;
+  final List<String> _choices;
+  @override
+  @JsonKey()
+  List<String> get choices {
+    if (_choices is EqualUnmodifiableListView) return _choices;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_choices);
+  }
+
+  @override
+  @JsonKey()
+  final bool multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  final int sortOrder;
+
+  @override
+  String toString() {
+    return 'ExtraFieldDefCreate(entityType: $entityType, name: $name, fieldType: $fieldType, unit: $unit, defaultValue: $defaultValue, choices: $choices, multiChoice: $multiChoice, sortOrder: $sortOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExtraFieldDefCreateImpl &&
+            (identical(other.entityType, entityType) ||
+                other.entityType == entityType) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.fieldType, fieldType) ||
+                other.fieldType == fieldType) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.defaultValue, defaultValue) ||
+                other.defaultValue == defaultValue) &&
+            const DeepCollectionEquality().equals(other._choices, _choices) &&
+            (identical(other.multiChoice, multiChoice) ||
+                other.multiChoice == multiChoice) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    entityType,
+    name,
+    fieldType,
+    unit,
+    defaultValue,
+    const DeepCollectionEquality().hash(_choices),
+    multiChoice,
+    sortOrder,
+  );
+
+  /// Create a copy of ExtraFieldDefCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExtraFieldDefCreateImplCopyWith<_$ExtraFieldDefCreateImpl> get copyWith =>
+      __$$ExtraFieldDefCreateImplCopyWithImpl<_$ExtraFieldDefCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExtraFieldDefCreateImplToJson(this);
+  }
+}
+
+abstract class _ExtraFieldDefCreate implements ExtraFieldDefCreate {
+  const factory _ExtraFieldDefCreate({
+    @JsonKey(name: 'entityType') required final String entityType,
+    required final String name,
+    @JsonKey(name: 'fieldType') required final String fieldType,
+    final String? unit,
+    @JsonKey(name: 'defaultValue') final String? defaultValue,
+    final List<String> choices,
+    final bool multiChoice,
+    @JsonKey(name: 'sortOrder') final int sortOrder,
+  }) = _$ExtraFieldDefCreateImpl;
+
+  factory _ExtraFieldDefCreate.fromJson(Map<String, dynamic> json) =
+      _$ExtraFieldDefCreateImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'entityType')
+  String get entityType;
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'fieldType')
+  String get fieldType;
+  @override
+  String? get unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue;
+  @override
+  List<String> get choices;
+  @override
+  bool get multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder;
+
+  /// Create a copy of ExtraFieldDefCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExtraFieldDefCreateImplCopyWith<_$ExtraFieldDefCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExtraFieldDefUpdate _$ExtraFieldDefUpdateFromJson(Map<String, dynamic> json) {
+  return _ExtraFieldDefUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExtraFieldDefUpdate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fieldType')
+  String get fieldType => throw _privateConstructorUsedError;
+  String? get unit => throw _privateConstructorUsedError;
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue => throw _privateConstructorUsedError;
+  List<String> get choices => throw _privateConstructorUsedError;
+  bool get multiChoice => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this ExtraFieldDefUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExtraFieldDefUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExtraFieldDefUpdateCopyWith<ExtraFieldDefUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExtraFieldDefUpdateCopyWith<$Res> {
+  factory $ExtraFieldDefUpdateCopyWith(
+    ExtraFieldDefUpdate value,
+    $Res Function(ExtraFieldDefUpdate) then,
+  ) = _$ExtraFieldDefUpdateCopyWithImpl<$Res, ExtraFieldDefUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+  });
+}
+
+/// @nodoc
+class _$ExtraFieldDefUpdateCopyWithImpl<$Res, $Val extends ExtraFieldDefUpdate>
+    implements $ExtraFieldDefUpdateCopyWith<$Res> {
+  _$ExtraFieldDefUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExtraFieldDefUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fieldType: null == fieldType
+                ? _value.fieldType
+                : fieldType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            unit: freezed == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            defaultValue: freezed == defaultValue
+                ? _value.defaultValue
+                : defaultValue // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            choices: null == choices
+                ? _value.choices
+                : choices // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            multiChoice: null == multiChoice
+                ? _value.multiChoice
+                : multiChoice // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExtraFieldDefUpdateImplCopyWith<$Res>
+    implements $ExtraFieldDefUpdateCopyWith<$Res> {
+  factory _$$ExtraFieldDefUpdateImplCopyWith(
+    _$ExtraFieldDefUpdateImpl value,
+    $Res Function(_$ExtraFieldDefUpdateImpl) then,
+  ) = __$$ExtraFieldDefUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+  });
+}
+
+/// @nodoc
+class __$$ExtraFieldDefUpdateImplCopyWithImpl<$Res>
+    extends _$ExtraFieldDefUpdateCopyWithImpl<$Res, _$ExtraFieldDefUpdateImpl>
+    implements _$$ExtraFieldDefUpdateImplCopyWith<$Res> {
+  __$$ExtraFieldDefUpdateImplCopyWithImpl(
+    _$ExtraFieldDefUpdateImpl _value,
+    $Res Function(_$ExtraFieldDefUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExtraFieldDefUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+  }) {
+    return _then(
+      _$ExtraFieldDefUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fieldType: null == fieldType
+            ? _value.fieldType
+            : fieldType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        unit: freezed == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        defaultValue: freezed == defaultValue
+            ? _value.defaultValue
+            : defaultValue // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        choices: null == choices
+            ? _value._choices
+            : choices // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        multiChoice: null == multiChoice
+            ? _value.multiChoice
+            : multiChoice // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExtraFieldDefUpdateImpl implements _ExtraFieldDefUpdate {
+  const _$ExtraFieldDefUpdateImpl({
+    required this.name,
+    @JsonKey(name: 'fieldType') required this.fieldType,
+    this.unit,
+    @JsonKey(name: 'defaultValue') this.defaultValue,
+    final List<String> choices = const <String>[],
+    this.multiChoice = false,
+    @JsonKey(name: 'sortOrder') this.sortOrder = 0,
+  }) : _choices = choices;
+
+  factory _$ExtraFieldDefUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExtraFieldDefUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'fieldType')
+  final String fieldType;
+  @override
+  final String? unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  final String? defaultValue;
+  final List<String> _choices;
+  @override
+  @JsonKey()
+  List<String> get choices {
+    if (_choices is EqualUnmodifiableListView) return _choices;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_choices);
+  }
+
+  @override
+  @JsonKey()
+  final bool multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  final int sortOrder;
+
+  @override
+  String toString() {
+    return 'ExtraFieldDefUpdate(name: $name, fieldType: $fieldType, unit: $unit, defaultValue: $defaultValue, choices: $choices, multiChoice: $multiChoice, sortOrder: $sortOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExtraFieldDefUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.fieldType, fieldType) ||
+                other.fieldType == fieldType) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.defaultValue, defaultValue) ||
+                other.defaultValue == defaultValue) &&
+            const DeepCollectionEquality().equals(other._choices, _choices) &&
+            (identical(other.multiChoice, multiChoice) ||
+                other.multiChoice == multiChoice) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    fieldType,
+    unit,
+    defaultValue,
+    const DeepCollectionEquality().hash(_choices),
+    multiChoice,
+    sortOrder,
+  );
+
+  /// Create a copy of ExtraFieldDefUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExtraFieldDefUpdateImplCopyWith<_$ExtraFieldDefUpdateImpl> get copyWith =>
+      __$$ExtraFieldDefUpdateImplCopyWithImpl<_$ExtraFieldDefUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExtraFieldDefUpdateImplToJson(this);
+  }
+}
+
+abstract class _ExtraFieldDefUpdate implements ExtraFieldDefUpdate {
+  const factory _ExtraFieldDefUpdate({
+    required final String name,
+    @JsonKey(name: 'fieldType') required final String fieldType,
+    final String? unit,
+    @JsonKey(name: 'defaultValue') final String? defaultValue,
+    final List<String> choices,
+    final bool multiChoice,
+    @JsonKey(name: 'sortOrder') final int sortOrder,
+  }) = _$ExtraFieldDefUpdateImpl;
+
+  factory _ExtraFieldDefUpdate.fromJson(Map<String, dynamic> json) =
+      _$ExtraFieldDefUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'fieldType')
+  String get fieldType;
+  @override
+  String? get unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue;
+  @override
+  List<String> get choices;
+  @override
+  bool get multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder;
+
+  /// Create a copy of ExtraFieldDefUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExtraFieldDefUpdateImplCopyWith<_$ExtraFieldDefUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExtraFieldDefOut _$ExtraFieldDefOutFromJson(Map<String, dynamic> json) {
+  return _ExtraFieldDefOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExtraFieldDefOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'entityType')
+  String get entityType => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fieldType')
+  String get fieldType => throw _privateConstructorUsedError;
+  String? get unit => throw _privateConstructorUsedError;
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue => throw _privateConstructorUsedError;
+  List<String> get choices => throw _privateConstructorUsedError;
+  bool get multiChoice => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder => throw _privateConstructorUsedError;
+  @JsonKey(name: 'createdAt')
+  DateTime get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'updatedAt')
+  DateTime get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ExtraFieldDefOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExtraFieldDefOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExtraFieldDefOutCopyWith<ExtraFieldDefOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExtraFieldDefOutCopyWith<$Res> {
+  factory $ExtraFieldDefOutCopyWith(
+    ExtraFieldDefOut value,
+    $Res Function(ExtraFieldDefOut) then,
+  ) = _$ExtraFieldDefOutCopyWithImpl<$Res, ExtraFieldDefOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'entityType') String entityType,
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+    @JsonKey(name: 'createdAt') DateTime createdAt,
+    @JsonKey(name: 'updatedAt') DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class _$ExtraFieldDefOutCopyWithImpl<$Res, $Val extends ExtraFieldDefOut>
+    implements $ExtraFieldDefOutCopyWith<$Res> {
+  _$ExtraFieldDefOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExtraFieldDefOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? entityType = null,
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            entityType: null == entityType
+                ? _value.entityType
+                : entityType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fieldType: null == fieldType
+                ? _value.fieldType
+                : fieldType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            unit: freezed == unit
+                ? _value.unit
+                : unit // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            defaultValue: freezed == defaultValue
+                ? _value.defaultValue
+                : defaultValue // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            choices: null == choices
+                ? _value.choices
+                : choices // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            multiChoice: null == multiChoice
+                ? _value.multiChoice
+                : multiChoice // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            sortOrder: null == sortOrder
+                ? _value.sortOrder
+                : sortOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: null == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+            updatedAt: null == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExtraFieldDefOutImplCopyWith<$Res>
+    implements $ExtraFieldDefOutCopyWith<$Res> {
+  factory _$$ExtraFieldDefOutImplCopyWith(
+    _$ExtraFieldDefOutImpl value,
+    $Res Function(_$ExtraFieldDefOutImpl) then,
+  ) = __$$ExtraFieldDefOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'entityType') String entityType,
+    String name,
+    @JsonKey(name: 'fieldType') String fieldType,
+    String? unit,
+    @JsonKey(name: 'defaultValue') String? defaultValue,
+    List<String> choices,
+    bool multiChoice,
+    @JsonKey(name: 'sortOrder') int sortOrder,
+    @JsonKey(name: 'createdAt') DateTime createdAt,
+    @JsonKey(name: 'updatedAt') DateTime updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$ExtraFieldDefOutImplCopyWithImpl<$Res>
+    extends _$ExtraFieldDefOutCopyWithImpl<$Res, _$ExtraFieldDefOutImpl>
+    implements _$$ExtraFieldDefOutImplCopyWith<$Res> {
+  __$$ExtraFieldDefOutImplCopyWithImpl(
+    _$ExtraFieldDefOutImpl _value,
+    $Res Function(_$ExtraFieldDefOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExtraFieldDefOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? entityType = null,
+    Object? name = null,
+    Object? fieldType = null,
+    Object? unit = freezed,
+    Object? defaultValue = freezed,
+    Object? choices = null,
+    Object? multiChoice = null,
+    Object? sortOrder = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+  }) {
+    return _then(
+      _$ExtraFieldDefOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        entityType: null == entityType
+            ? _value.entityType
+            : entityType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fieldType: null == fieldType
+            ? _value.fieldType
+            : fieldType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        unit: freezed == unit
+            ? _value.unit
+            : unit // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        defaultValue: freezed == defaultValue
+            ? _value.defaultValue
+            : defaultValue // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        choices: null == choices
+            ? _value._choices
+            : choices // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        multiChoice: null == multiChoice
+            ? _value.multiChoice
+            : multiChoice // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        sortOrder: null == sortOrder
+            ? _value.sortOrder
+            : sortOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: null == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+        updatedAt: null == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExtraFieldDefOutImpl implements _ExtraFieldDefOut {
+  const _$ExtraFieldDefOutImpl({
+    required this.id,
+    @JsonKey(name: 'entityType') required this.entityType,
+    required this.name,
+    @JsonKey(name: 'fieldType') required this.fieldType,
+    this.unit,
+    @JsonKey(name: 'defaultValue') this.defaultValue,
+    final List<String> choices = const <String>[],
+    this.multiChoice = false,
+    @JsonKey(name: 'sortOrder') this.sortOrder = 0,
+    @JsonKey(name: 'createdAt') required this.createdAt,
+    @JsonKey(name: 'updatedAt') required this.updatedAt,
+  }) : _choices = choices;
+
+  factory _$ExtraFieldDefOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExtraFieldDefOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'entityType')
+  final String entityType;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'fieldType')
+  final String fieldType;
+  @override
+  final String? unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  final String? defaultValue;
+  final List<String> _choices;
+  @override
+  @JsonKey()
+  List<String> get choices {
+    if (_choices is EqualUnmodifiableListView) return _choices;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_choices);
+  }
+
+  @override
+  @JsonKey()
+  final bool multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  final int sortOrder;
+  @override
+  @JsonKey(name: 'createdAt')
+  final DateTime createdAt;
+  @override
+  @JsonKey(name: 'updatedAt')
+  final DateTime updatedAt;
+
+  @override
+  String toString() {
+    return 'ExtraFieldDefOut(id: $id, entityType: $entityType, name: $name, fieldType: $fieldType, unit: $unit, defaultValue: $defaultValue, choices: $choices, multiChoice: $multiChoice, sortOrder: $sortOrder, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExtraFieldDefOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.entityType, entityType) ||
+                other.entityType == entityType) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.fieldType, fieldType) ||
+                other.fieldType == fieldType) &&
+            (identical(other.unit, unit) || other.unit == unit) &&
+            (identical(other.defaultValue, defaultValue) ||
+                other.defaultValue == defaultValue) &&
+            const DeepCollectionEquality().equals(other._choices, _choices) &&
+            (identical(other.multiChoice, multiChoice) ||
+                other.multiChoice == multiChoice) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    entityType,
+    name,
+    fieldType,
+    unit,
+    defaultValue,
+    const DeepCollectionEquality().hash(_choices),
+    multiChoice,
+    sortOrder,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of ExtraFieldDefOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExtraFieldDefOutImplCopyWith<_$ExtraFieldDefOutImpl> get copyWith =>
+      __$$ExtraFieldDefOutImplCopyWithImpl<_$ExtraFieldDefOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExtraFieldDefOutImplToJson(this);
+  }
+}
+
+abstract class _ExtraFieldDefOut implements ExtraFieldDefOut {
+  const factory _ExtraFieldDefOut({
+    required final String id,
+    @JsonKey(name: 'entityType') required final String entityType,
+    required final String name,
+    @JsonKey(name: 'fieldType') required final String fieldType,
+    final String? unit,
+    @JsonKey(name: 'defaultValue') final String? defaultValue,
+    final List<String> choices,
+    final bool multiChoice,
+    @JsonKey(name: 'sortOrder') final int sortOrder,
+    @JsonKey(name: 'createdAt') required final DateTime createdAt,
+    @JsonKey(name: 'updatedAt') required final DateTime updatedAt,
+  }) = _$ExtraFieldDefOutImpl;
+
+  factory _ExtraFieldDefOut.fromJson(Map<String, dynamic> json) =
+      _$ExtraFieldDefOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'entityType')
+  String get entityType;
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'fieldType')
+  String get fieldType;
+  @override
+  String? get unit;
+  @override
+  @JsonKey(name: 'defaultValue')
+  String? get defaultValue;
+  @override
+  List<String> get choices;
+  @override
+  bool get multiChoice;
+  @override
+  @JsonKey(name: 'sortOrder')
+  int get sortOrder;
+  @override
+  @JsonKey(name: 'createdAt')
+  DateTime get createdAt;
+  @override
+  @JsonKey(name: 'updatedAt')
+  DateTime get updatedAt;
+
+  /// Create a copy of ExtraFieldDefOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExtraFieldDefOutImplCopyWith<_$ExtraFieldDefOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
