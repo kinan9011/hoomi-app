@@ -5963,5 +5963,96 @@
     "placeholders": {
       "count": { "type": "int", "example": "5" }
     }
+  },
+  "expensesTemplatesTitle": "Templates",
+  "@expensesTemplatesTitle": {
+    "description": "Templates manager screen title"
+  },
+  "expensesTemplatesEmpty": "No templates yet",
+  "@expensesTemplatesEmpty": {
+    "description": "Templates empty state title"
+  },
+  "expensesTemplatesEmptyBody": "Templates autofill transactions for recurring payees like rent or salary.",
+  "@expensesTemplatesEmptyBody": {
+    "description": "Templates empty state body"
+  },
+  "expensesAddTemplateCta": "Add Template",
+  "@expensesAddTemplateCta": {
+    "description": "Add template CTA"
+  },
+  "expensesEditTemplateCta": "Edit Template",
+  "@expensesEditTemplateCta": {
+    "description": "Edit template CTA"
+  },
+  "expensesTemplateNameLabel": "Template name",
+  "@expensesTemplateNameLabel": {
+    "description": "Template name field label"
+  },
+  "expensesTemplateNameRequired": "Template name is required",
+  "@expensesTemplateNameRequired": {
+    "description": "Template name required validator"
+  },
+  "expensesTemplateAmountLabel": "Amount",
+  "@expensesTemplateAmountLabel": {
+    "description": "Template amount field label"
+  },
+  "expensesTemplateCommentLabel": "Comment",
+  "@expensesTemplateCommentLabel": {
+    "description": "Template comment field label"
+  },
+  "expensesTemplateScheduleLabel": "Schedule",
+  "@expensesTemplateScheduleLabel": {
+    "description": "Template schedule dropdown label"
+  },
+  "expensesTemplateIntervalLabel": "Every N {unit}",
+  "@expensesTemplateIntervalLabel": {
+    "description": "Template interval placeholder",
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "expensesTemplateSave": "Save Template",
+  "@expensesTemplateSave": {
+    "description": "Template form save CTA"
+  },
+  "expensesTemplateSaved": "Template saved",
+  "@expensesTemplateSaved": {
+    "description": "Template saved snackbar"
+  },
+  "expensesTemplateSaveError": "Could not save template. Try again.",
+  "@expensesTemplateSaveError": {
+    "description": "Template save error snackbar"
+  },
+  "expensesTemplateLoadError": "Could not load templates. Try again.",
+  "@expensesTemplateLoadError": {
+    "description": "Templates load error"
+  },
+  "expensesTemplateDeleteTitle": "Delete template?",
+  "@expensesTemplateDeleteTitle": {
+    "description": "Delete template confirmation title"
+  },
+  "expensesTemplateDeleteConfirm": "Delete",
+  "@expensesTemplateDeleteConfirm": {
+    "description": "Delete template confirmation CTA"
+  },
+  "expensesTemplateDeleteCancel": "Cancel",
+  "@expensesTemplateDeleteCancel": {
+    "description": "Delete template cancel CTA"
+  },
+  "expensesTemplateMatchTitle": "Match Template",
+  "@expensesTemplateMatchTitle": {
+    "description": "Match template dialog title"
+  },
+  "expensesTemplateMatchHint": "Paste a payee or description",
+  "@expensesTemplateMatchHint": {
+    "description": "Match dialog input hint"
+  },
+  "expensesTemplateMatchEmpty": "No templates match",
+  "@expensesTemplateMatchEmpty": {
+    "description": "Match dialog no-results state"
+  },
+  "expensesTemplateMatchLoadError": "Could not search templates.",
+  "@expensesTemplateMatchLoadError": {
+    "description": "Match dialog error message"
   }
 }

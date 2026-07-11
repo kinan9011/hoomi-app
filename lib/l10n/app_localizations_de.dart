@@ -8950,4 +8950,74 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get expensesTemplatesTitle => 'Templates';
+
+  @override
+  String get expensesTemplatesEmpty => 'No templates yet';
+
+  @override
+  String get expensesTemplatesEmptyBody =>
+      'Templates autofill transactions for recurring payees like rent or salary.';
+
+  @override
+  String get expensesAddTemplateCta => 'Add Template';
+
+  @override
+  String get expensesEditTemplateCta => 'Edit Template';
+
+  @override
+  String get expensesTemplateNameLabel => 'Template name';
+
+  @override
+  String get expensesTemplateNameRequired => 'Template name is required';
+
+  @override
+  String get expensesTemplateAmountLabel => 'Amount';
+
+  @override
+  String get expensesTemplateCommentLabel => 'Comment';
+
+  @override
+  String get expensesTemplateScheduleLabel => 'Schedule';
+
+  @override
+  String expensesTemplateIntervalLabel(String unit) {
+    return 'Every N $unit';
+  }
+
+  @override
+  String get expensesTemplateSave => 'Save Template';
+
+  @override
+  String get expensesTemplateSaved => 'Template saved';
+
+  @override
+  String get expensesTemplateSaveError => 'Could not save template. Try again.';
+
+  @override
+  String get expensesTemplateLoadError =>
+      'Could not load templates. Try again.';
+
+  @override
+  String get expensesTemplateDeleteTitle => 'Delete template?';
+
+  @override
+  String get expensesTemplateDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesTemplateDeleteCancel => 'Cancel';
+
+  @override
+  String get expensesTemplateMatchTitle => 'Match Template';
+
+  @override
+  String get expensesTemplateMatchHint => 'Paste a payee or description';
+
+  @override
+  String get expensesTemplateMatchEmpty => 'No templates match';
+
+  @override
+  String get expensesTemplateMatchLoadError => 'Could not search templates.';
 }

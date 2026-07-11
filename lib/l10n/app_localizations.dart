@@ -16581,6 +16581,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 tag} other{{count} tags}}'**
   String expensesTagCount(int count);
+
+  /// Templates manager screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get expensesTemplatesTitle;
+
+  /// Templates empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No templates yet'**
+  String get expensesTemplatesEmpty;
+
+  /// Templates empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Templates autofill transactions for recurring payees like rent or salary.'**
+  String get expensesTemplatesEmptyBody;
+
+  /// Add template CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Add Template'**
+  String get expensesAddTemplateCta;
+
+  /// Edit template CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Template'**
+  String get expensesEditTemplateCta;
+
+  /// Template name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get expensesTemplateNameLabel;
+
+  /// Template name required validator
+  ///
+  /// In en, this message translates to:
+  /// **'Template name is required'**
+  String get expensesTemplateNameRequired;
+
+  /// Template amount field label
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expensesTemplateAmountLabel;
+
+  /// Template comment field label
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get expensesTemplateCommentLabel;
+
+  /// Template schedule dropdown label
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get expensesTemplateScheduleLabel;
+
+  /// Template interval placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Every N {unit}'**
+  String expensesTemplateIntervalLabel(String unit);
+
+  /// Template form save CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Save Template'**
+  String get expensesTemplateSave;
+
+  /// Template saved snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Template saved'**
+  String get expensesTemplateSaved;
+
+  /// Template save error snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save template. Try again.'**
+  String get expensesTemplateSaveError;
+
+  /// Templates load error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load templates. Try again.'**
+  String get expensesTemplateLoadError;
+
+  /// Delete template confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template?'**
+  String get expensesTemplateDeleteTitle;
+
+  /// Delete template confirmation CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expensesTemplateDeleteConfirm;
+
+  /// Delete template cancel CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get expensesTemplateDeleteCancel;
+
+  /// Match template dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Match Template'**
+  String get expensesTemplateMatchTitle;
+
+  /// Match dialog input hint
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a payee or description'**
+  String get expensesTemplateMatchHint;
+
+  /// Match dialog no-results state
+  ///
+  /// In en, this message translates to:
+  /// **'No templates match'**
+  String get expensesTemplateMatchEmpty;
+
+  /// Match dialog error message
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search templates.'**
+  String get expensesTemplateMatchLoadError;
 }
 
 class _AppLocalizationsDelegate

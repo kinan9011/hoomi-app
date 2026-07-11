@@ -8924,4 +8924,73 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get expensesTemplatesTitle => 'القوالب';
+
+  @override
+  String get expensesTemplatesEmpty => 'لا توجد قوالب';
+
+  @override
+  String get expensesTemplatesEmptyBody =>
+      'تساعدك القوالب على إنشاء معاملات متكررة بسرعة للإيجار أو الراتب.';
+
+  @override
+  String get expensesAddTemplateCta => 'إضافة قالب';
+
+  @override
+  String get expensesEditTemplateCta => 'تعديل القالب';
+
+  @override
+  String get expensesTemplateNameLabel => 'اسم القالب';
+
+  @override
+  String get expensesTemplateNameRequired => 'اسم القالب مطلوب';
+
+  @override
+  String get expensesTemplateAmountLabel => 'المبلغ';
+
+  @override
+  String get expensesTemplateCommentLabel => 'تعليق';
+
+  @override
+  String get expensesTemplateScheduleLabel => 'الجدولة';
+
+  @override
+  String expensesTemplateIntervalLabel(String unit) {
+    return 'كل $unit';
+  }
+
+  @override
+  String get expensesTemplateSave => 'حفظ القالب';
+
+  @override
+  String get expensesTemplateSaved => 'تم حفظ القالب';
+
+  @override
+  String get expensesTemplateSaveError => 'تعذّر حفظ القالب. حاول مجدداً.';
+
+  @override
+  String get expensesTemplateLoadError => 'تعذّر تحميل القوالب. حاول مجدداً.';
+
+  @override
+  String get expensesTemplateDeleteTitle => 'حذف القالب؟';
+
+  @override
+  String get expensesTemplateDeleteConfirm => 'حذف';
+
+  @override
+  String get expensesTemplateDeleteCancel => 'إلغاء';
+
+  @override
+  String get expensesTemplateMatchTitle => 'مطابقة قالب';
+
+  @override
+  String get expensesTemplateMatchHint => 'الصق اسم المستفيد أو الوصف';
+
+  @override
+  String get expensesTemplateMatchEmpty => 'لا توجد قوالب مطابقة';
+
+  @override
+  String get expensesTemplateMatchLoadError => 'تعذّر البحث في القوالب.';
 }

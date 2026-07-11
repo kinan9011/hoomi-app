@@ -2909,5 +2909,32 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "expensesTemplatesTitle": "القوالب",
+  "expensesTemplatesEmpty": "لا توجد قوالب",
+  "expensesTemplatesEmptyBody": "تساعدك القوالب على إنشاء معاملات متكررة بسرعة للإيجار أو الراتب.",
+  "expensesAddTemplateCta": "إضافة قالب",
+  "expensesEditTemplateCta": "تعديل القالب",
+  "expensesTemplateNameLabel": "اسم القالب",
+  "expensesTemplateNameRequired": "اسم القالب مطلوب",
+  "expensesTemplateAmountLabel": "المبلغ",
+  "expensesTemplateCommentLabel": "تعليق",
+  "expensesTemplateScheduleLabel": "الجدولة",
+  "expensesTemplateIntervalLabel": "كل {unit}",
+  "@expensesTemplateIntervalLabel": {
+    "placeholders": {
+      "unit": { "type": "String" }
+    }
+  },
+  "expensesTemplateSave": "حفظ القالب",
+  "expensesTemplateSaved": "تم حفظ القالب",
+  "expensesTemplateSaveError": "تعذّر حفظ القالب. حاول مجدداً.",
+  "expensesTemplateLoadError": "تعذّر تحميل القوالب. حاول مجدداً.",
+  "expensesTemplateDeleteTitle": "حذف القالب؟",
+  "expensesTemplateDeleteConfirm": "حذف",
+  "expensesTemplateDeleteCancel": "إلغاء",
+  "expensesTemplateMatchTitle": "مطابقة قالب",
+  "expensesTemplateMatchHint": "الصق اسم المستفيد أو الوصف",
+  "expensesTemplateMatchEmpty": "لا توجد قوالب مطابقة",
+  "expensesTemplateMatchLoadError": "تعذّر البحث في القوالب."
 }
