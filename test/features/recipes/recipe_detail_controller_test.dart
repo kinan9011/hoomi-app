@@ -145,7 +145,7 @@ void main() {
   });
 
   group('RecipeDetailController — error handling', () {
-    test('linkRelated records favoriteStatus=failure when repository throws', () async {
+    test('linkRelated records relatedStatus=failure when repository throws', () async {
       final repo = _MockRecipesRepository();
       when(() => repo.fetchRecipe(any(), cancelToken: any(named: 'cancelToken')))
           .thenAnswer((_) async => _stubRecipe());
@@ -157,7 +157,7 @@ void main() {
         cancelToken: CancelToken(),
       );
       await controller.linkRelated('r2');
-      expect(controller.state.favoriteStatus, RecipeMutationStatus.failure);
+      expect(controller.state.relatedStatus, RecipeMutationStatus.failure);
     });
   });
 }

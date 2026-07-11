@@ -33,6 +33,8 @@ class RecipeDetailState {
     this.tagError,
     required this.favoriteStatus,
     this.favoriteError,
+    required this.relatedStatus,
+    this.relatedError,
     required this.addToListStatus,
     this.addToListError,
     this.addToListResult,
@@ -55,6 +57,8 @@ class RecipeDetailState {
       tagError = null,
       favoriteStatus = RecipeMutationStatus.idle,
       favoriteError = null,
+      relatedStatus = RecipeMutationStatus.idle,
+      relatedError = null,
       addToListStatus = RecipeMutationStatus.idle,
       addToListError = null,
       addToListResult = null;
@@ -82,6 +86,9 @@ class RecipeDetailState {
 
   final RecipeMutationStatus favoriteStatus;
   final Object? favoriteError;
+
+  final RecipeMutationStatus relatedStatus;
+  final Object? relatedError;
 
   final RecipeMutationStatus addToListStatus;
   final Object? addToListError;
@@ -114,6 +121,9 @@ class RecipeDetailState {
     RecipeMutationStatus? favoriteStatus,
     Object? favoriteError,
     bool clearFavoriteError = false,
+    RecipeMutationStatus? relatedStatus,
+    Object? relatedError,
+    bool clearRelatedError = false,
     RecipeMutationStatus? addToListStatus,
     Object? addToListError,
     bool clearAddToListError = false,
@@ -140,6 +150,9 @@ class RecipeDetailState {
       favoriteStatus: favoriteStatus ?? this.favoriteStatus,
       favoriteError:
           clearFavoriteError ? null : (favoriteError ?? this.favoriteError),
+      relatedStatus: relatedStatus ?? this.relatedStatus,
+      relatedError:
+          clearRelatedError ? null : (relatedError ?? this.relatedError),
       addToListStatus: addToListStatus ?? this.addToListStatus,
       addToListError:
           clearAddToListError ? null : (addToListError ?? this.addToListError),
@@ -378,48 +391,19 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
 
   // ─── Related Recipe Links ─────────────────────────────────────────────────────
 
-  Future<void> linkRelated(String targetId) async {
-    try {
-      await _repository.linkRelated(state.recipeId, targetId, cancelToken: _cancelToken);
-      await _loadDetail(refreshing: true);
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(error, null, '[RecipeDetailController] linkRelated failed');
-      state = state.copyWith(
-        favoriteStatus: RecipeMutationStatus.failure,
-        favoriteError: error,
+  Future<void> linkRelated(String targetId) => _runRelatedMutation(
+        () => _repository.linkRelated(state.recipeId, targetId, cancelToken: _cancelToken),
       );
-    } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[RecipeDetailController] linkRelated failed');
-      state = state.copyWith(
-        favoriteStatus: RecipeMutationStatus.failure,
-        favoriteError: error,
-      );
-    }
-  }
 
-  Future<void> unlinkRelated(String targetId) async {
-    try {
-      await _repository.unlinkRelated(state.recipeId, targetId, cancelToken: _cancelToken);
-      await _loadDetail(refreshing: true);
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(error, null, '[RecipeDetailController] unlinkRelated failed');
-      state = state.copyWith(
-        favoriteStatus: RecipeMutationStatus.failure,
-        favoriteError: error,
+  Future<void> unlinkRelated(String targetId) => _runRelatedMutation(
+        () => _repository.unlinkRelated(state.recipeId, targetId, cancelToken: _cancelToken),
       );
-    } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[RecipeDetailController] unlinkRelated failed');
-      state = state.copyWith(
-        favoriteStatus: RecipeMutationStatus.failure,
-        favoriteError: error,
-      );
-    }
+
+  void clearRelatedFeedback() {
+    state = state.copyWith(
+      relatedStatus: RecipeMutationStatus.idle,
+      clearRelatedError: true,
+    );
   }
 
   void clearPhotoFeedback() {
@@ -725,6 +709,44 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
       state = state.copyWith(
         tagStatus: RecipeMutationStatus.failure,
         tagError: error,
+      );
+    }
+  }
+
+  Future<void> _runRelatedMutation(Future<void> Function() action) async {
+    state = state.copyWith(
+      relatedStatus: RecipeMutationStatus.submitting,
+      clearRelatedError: true,
+    );
+    try {
+      await action();
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != RecipeDetailStatus.failure) {
+        state = state.copyWith(relatedStatus: RecipeMutationStatus.success);
+      }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] related mutation failed',
+      );
+      state = state.copyWith(
+        relatedStatus: RecipeMutationStatus.failure,
+        relatedError: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(
+        error,
+        null,
+        '[RecipeDetailController] related mutation failed',
+      );
+      state = state.copyWith(
+        relatedStatus: RecipeMutationStatus.failure,
+        relatedError: error,
       );
     }
   }
