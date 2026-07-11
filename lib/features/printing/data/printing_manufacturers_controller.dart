@@ -123,4 +123,146 @@ class PrintingManufacturersController
       );
     }
   }
+
+  Future<ManufacturerOut> createManufacturer(ManufacturerCreate request) async {
+    state = state.copyWith(
+      mutationStatus: PrintingManufacturersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final mfr = await _repository.createManufacturer(
+        request,
+        cancelToken: _cancelToken,
+      );
+      await load();
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: PrintingManufacturersMutationStatus.success,
+        );
+      }
+      return mfr;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] createManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] createManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
+  }
+
+  Future<ManufacturerOut> updateManufacturer(
+    String id,
+    ManufacturerUpdate request,
+  ) async {
+    state = state.copyWith(
+      mutationStatus: PrintingManufacturersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      final mfr = await _repository.updateManufacturer(
+        id,
+        request,
+        cancelToken: _cancelToken,
+      );
+      await load();
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: PrintingManufacturersMutationStatus.success,
+        );
+      }
+      return mfr;
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] updateManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] updateManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
+  }
+
+  Future<void> deleteManufacturer(String id) async {
+    state = state.copyWith(
+      mutationStatus: PrintingManufacturersMutationStatus.submitting,
+      clearError: true,
+    );
+    try {
+      await _repository.deleteManufacturer(id, cancelToken: _cancelToken);
+      await load();
+      if (mounted) {
+        state = state.copyWith(
+          mutationStatus: PrintingManufacturersMutationStatus.success,
+        );
+      }
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) rethrow;
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] deleteManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    } catch (error) {
+      if (!mounted) rethrow;
+      printError(
+        error,
+        null,
+        '[PrintingManufacturersController] deleteManufacturer failed',
+      );
+      state = state.copyWith(
+        mutationStatus: PrintingManufacturersMutationStatus.failure,
+        error: error,
+      );
+      rethrow;
+    }
+  }
+
+  void clearMutationFeedback() {
+    state = state.copyWith(
+      mutationStatus: PrintingManufacturersMutationStatus.idle,
+      clearError: true,
+    );
+  }
 }

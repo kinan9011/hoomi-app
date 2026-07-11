@@ -100,6 +100,7 @@ import '../../features/settings/ui/trash_screen.dart';
 import '../../features/printing/ui/printing_backup_screen.dart';
 import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
+import '../../features/printing/ui/printing_manufacturers_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_printer_detail_screen.dart';
 import '../../features/printing/ui/printing_printers_list_screen.dart';
@@ -587,6 +588,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'materials',
                     builder: (c, s) => const PrintingMaterialsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'manufacturers',
+                    builder: (c, s) => const PrintingManufacturersScreen(),
                   ),
                   GoRoute(
                     path: 'printers',
@@ -1292,6 +1297,7 @@ abstract final class AppRoutes {
   static const threeDPrinting = '/3d-printing';
   static const threeDPrintingCreate = '/3d-printing/create';
   static const threeDPrintingMaterials = '/3d-printing/materials';
+  static const threeDPrintingManufacturers = '/3d-printing/manufacturers';
   static String threeDPrintingDetail(String id) => '/3d-printing/$id';
   // Weight-history (Phase 91) — appends under the spool-detail route.
   static String threeDPrintingWeightHistory(String id) =>
