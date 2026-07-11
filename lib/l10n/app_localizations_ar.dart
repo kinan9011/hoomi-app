@@ -5591,7 +5591,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get printingBatchCreateRemoveRow => 'إزالة الصف';
 
   @override
-  String get printingBatchCreateCapReached => 'تم بلوغ الحد الأقصى وهو 500 صف.';
+  String get printingBatchCreateCapReached => 'تم بلوغ الحد الأقصى وهو 50 صفًا.';
 
   @override
   String printingBatchCreateSubmitCta(int count) {

@@ -88,6 +88,7 @@ class _PrintingBatchSpoolFormSheetState
             (r) => SpoolCreate(
               materialId: r.materialId!,
               weightTotal: r.weight,
+              price: r.price,
               notes: r.notes,
             ),
           )
@@ -195,6 +196,13 @@ class _PrintingBatchSpoolFormSheetState
                     icon: const Icon(Icons.add),
                     label: Text(l10n.printingBatchCreateAddRow),
                   ),
+                  const SizedBox(width: HoomiSpacing.sm),
+                  Text(
+                    '${_rows.length} / $kBatchSpoolRowCap',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: atCap ? colors.danger : colors.inkMuted,
+                    ),
+                  ),
                   if (atCap) ...[
                     const SizedBox(width: HoomiSpacing.sm),
                     Expanded(
@@ -248,13 +256,16 @@ class _BatchRowState {
   String? materialId;
   String? materialName;
   final TextEditingController weightCtrl = TextEditingController();
+  final TextEditingController priceCtrl = TextEditingController();
   final TextEditingController notesCtrl = TextEditingController();
 
   double get weight => double.tryParse(weightCtrl.text.trim()) ?? 0.0;
+  double get price => double.tryParse(priceCtrl.text.trim()) ?? 0.0;
   String get notes => notesCtrl.text.trim();
 
   void dispose() {
     weightCtrl.dispose();
+    priceCtrl.dispose();
     notesCtrl.dispose();
   }
 }
@@ -344,6 +355,18 @@ class _BatchRowTile extends ConsumerWidget {
               }
               return null;
             },
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextFormField(
+            controller: state.priceCtrl,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+            ],
+            decoration: const InputDecoration(
+              labelText: 'Price (optional)',
+            ),
+            onChanged: (_) => onChanged(),
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextFormField(

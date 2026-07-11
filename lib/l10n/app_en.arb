@@ -2970,9 +2970,9 @@
   "@printingBatchCreateRemoveRow": {
     "description": "Tooltip for the per-row remove icon in the batch create form"
   },
-  "printingBatchCreateCapReached": "Maximum 500 rows reached.",
+  "printingBatchCreateCapReached": "Maximum 50 rows reached.",
   "@printingBatchCreateCapReached": {
-    "description": "Helper text shown at the bottom of the batch form when the 500-row cap is reached"
+    "description": "Helper text shown at the bottom of the batch form when the 50-row cap is reached"
   },
   "printingBatchCreateSubmitCta": "Create {count} spools",
   "@printingBatchCreateSubmitCta": {

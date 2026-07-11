@@ -10521,7 +10521,7 @@ abstract class AppLocalizations {
   /// Helper text shown at the bottom of the batch form when the 500-row cap is reached
   ///
   /// In en, this message translates to:
-  /// **'Maximum 500 rows reached.'**
+  /// **'Maximum 50 rows reached.'**
   String get printingBatchCreateCapReached;
 
   /// Primary submit button label in the batch create form
