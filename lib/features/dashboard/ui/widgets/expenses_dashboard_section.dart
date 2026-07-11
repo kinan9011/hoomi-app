@@ -67,7 +67,24 @@ class ExpensesDashboardSection extends ConsumerWidget {
           ),
           const SizedBox(height: HoomiSpacing.sm),
           state.when(
-            data: (stats) => _StatsGrid(stats: stats),
+            data: (stats) {
+              if (stats.activeBudgetsCount == 0 &&
+                  stats.netThisMonthLabel.isEmpty &&
+                  stats.lowestBalanceLabel.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: HoomiSpacing.md,
+                  ),
+                  child: Text(
+                    l10n.expensesDashboardEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                );
+              }
+              return _StatsGrid(stats: stats);
+            },
             loading: () => const _StatsGridSkeleton(),
             error: (e, st) => DashboardInlineError(
               message: e.toString(),

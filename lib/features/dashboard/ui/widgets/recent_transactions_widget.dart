@@ -99,32 +99,42 @@ class _TransactionRow extends StatelessWidget {
     final theme = Theme.of(context);
     final color = row.isExpense
         ? theme.colorScheme.error
-        : Colors.green.shade700;
+        : theme.colorScheme.tertiary;
 
-    return InkWell(
-      onTap: row.onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(row.payeeLabel, style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    row.relativeDateLabel,
-                    style: theme.textTheme.bodySmall,
+    return Semantics(
+      label: '${row.payeeLabel}, ${row.amountLabel}, ${row.relativeDateLabel}',
+      button: true,
+      child: InkWell(
+        onTap: row.onTap,
+        child: SizedBox(
+          height: 56,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.sm,
+              vertical: HoomiSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(row.payeeLabel, style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        row.relativeDateLabel,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                Text(
+                  row.amountLabel,
+                  style: theme.textTheme.titleSmall?.copyWith(color: color),
+                ),
+              ],
             ),
-            Text(
-              row.amountLabel,
-              style: theme.textTheme.titleSmall?.copyWith(color: color),
-            ),
-          ],
+          ),
         ),
       ),
     );

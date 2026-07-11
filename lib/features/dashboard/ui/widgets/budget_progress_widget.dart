@@ -95,40 +95,50 @@ class _BudgetRow extends StatelessWidget {
     final theme = Theme.of(context);
     final clamped = row.percentUsed.clamp(0.0, 1.0).toDouble();
 
-    return InkWell(
-      onTap: row.onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Semantics(
+      label: '${row.label}, ${(clamped * 100).toStringAsFixed(0)} percent used',
+      button: true,
+      child: InkWell(
+        onTap: row.onTap,
+        child: SizedBox(
+          height: 56,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: HoomiSpacing.sm,
+              vertical: HoomiSpacing.sm,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(row.label, style: theme.textTheme.bodyMedium),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(row.label, style: theme.textTheme.bodyMedium),
+                    ),
+                    Text(
+                      '${(clamped * 100).toStringAsFixed(0)}%',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
                 ),
-                Text(
-                  '${(clamped * 100).toStringAsFixed(0)}%',
-                  style: theme.textTheme.bodySmall,
+                const SizedBox(height: HoomiSpacing.xs),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
+                  child: LinearProgressIndicator(
+                    value: clamped,
+                    minHeight: 6,
+                    backgroundColor:
+                        theme.colorScheme.surfaceContainerHighest,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      clamped > 0.9
+                          ? theme.colorScheme.error
+                          : theme.colorScheme.primary,
+                    ),
+                  ),
                 ),
               ],
             ),
-            const SizedBox(height: HoomiSpacing.xs),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
-              child: LinearProgressIndicator(
-                value: clamped,
-                minHeight: 6,
-                backgroundColor:
-                    theme.colorScheme.surfaceContainerHighest,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  clamped > 0.9
-                      ? theme.colorScheme.error
-                      : theme.colorScheme.primary,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

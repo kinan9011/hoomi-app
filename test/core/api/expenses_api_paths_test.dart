@@ -16,8 +16,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/core/api/expenses_api_paths.dart';
 import 'package:yaml/yaml.dart';
 
-const String _openApiPath =
+// Resolve OpenAPI spec path. Default points at the canonical reference
+// checkout; CI / other developers can override via OPENAPI_SPEC_PATH env var
+// (e.g. `OPENAPI_SPEC_PATH=./openapi.yaml flutter test ...`).
+
+const String _openApiPathDefault =
     '/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/expenses/docs/api/openapi.yaml';
+
+String _resolveOpenApiPath() {
+  final fromEnv = Platform.environment['OPENAPI_SPEC_PATH'];
+  if (fromEnv != null && fromEnv.isNotEmpty) return fromEnv;
+  return _openApiPathDefault;
+}
+
 const String _apiPrefix = '/api/v1';
 
 Set<String> _parseOpenApiPaths(String content) {
@@ -71,9 +82,9 @@ void main() {
   late File openApiFile;
 
   setUpAll(() {
-    openApiFile = File(_openApiPath);
-    if (!openApiFile.existsSync()) {
-      fail('OpenAPI spec not found at $_openApiPath. '
+openApiFile = File(_resolveOpenApiPath());
+      if (!openApiFile.existsSync()) {
+      fail('OpenAPI spec not found at ${_resolveOpenApiPath()}. '
           'Path-validity test requires backend reference docs.');
     }
     openApiPaths = _parseOpenApiPaths(openApiFile.readAsStringSync());

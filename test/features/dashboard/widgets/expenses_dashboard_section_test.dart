@@ -83,4 +83,70 @@ void main() {
     await tester.pump();
     expect(find.text('Retry'), findsOneWidget);
   });
+
+  testWidgets('renders empty message when all stats are zero/empty',
+      (tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(expensesDashboardProvider.notifier).state =
+        const AsyncValue.data(
+      ExpensesDashboardStats(
+        netThisMonthLabel: '',
+        activeBudgetsCount: 0,
+        lowestBalanceLabel: '',
+      ),
+    );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ExpensesDashboardSection(onSeeAll: () {}, onRetry: () {}),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.text('No expenses yet — tap + to add a transaction.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('see-all and retry callbacks wire through', (tester) async {
+    var seeAllTaps = 0;
+    var retryTaps = 0;
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(expensesDashboardProvider.notifier).state =
+        AsyncValue.error('boom', StackTrace.current);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ExpensesDashboardSection(
+              onSeeAll: () => seeAllTaps++,
+              onRetry: () => retryTaps++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.text('See all'));
+    await tester.pump();
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    expect(seeAllTaps, 1);
+    expect(retryTaps, 1);
+  });
 }

@@ -23,9 +23,9 @@ PASS=0
 FAIL=0
 
 login() {
-  curl -fsS -X POST "$API/api/v1/users/login" \
+  curl -fsS --max-time 10 -X POST "$API/api/v1/users/login" \
     -H "Content-Type: application/json" \
-    -d "{\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}" \
+    -d "$(jq -n --arg e "$EMAIL" --arg p "$PASSWORD" '{email:$e,password:$p}')" \
     | jq -r .token
 }
 
@@ -38,7 +38,7 @@ fi
 assert_200() {
   local path="$1"
   local code
-  code=$(curl -s -o /dev/null -w "%{http_code}" \
+  code=$(curl -s --max-time 10 -o /dev/null -w "%{http_code}" \
     -H "Authorization: Bearer $JWT" \
     "$API$path")
   if [[ "$code" == "200" ]]; then
@@ -57,14 +57,17 @@ assert_200 "/api/v1/expenses/accounts"
 assert_200 "/api/v1/expenses/categories"
 assert_200 "/api/v1/expenses/budgets"
 
-# Resolve first account id for parameterized assertions.
-FIRST_ACCOUNT_ID=$(curl -fsS \
+# Resolve first account id for parameterized assertions. Validate id shape
+# (alphanumeric + dash/underscore only) before interpolating into the URL to
+# block routing/traversal surprises from mis-set env vars.
+FIRST_ACCOUNT_ID=$(curl -fsS --max-time 10 \
   -H "Authorization: Bearer $JWT" \
   "$API/api/v1/expenses/accounts" | jq -r '.[0].id // empty')
-if [[ -n "$FIRST_ACCOUNT_ID" && "$FIRST_ACCOUNT_ID" != "null" ]]; then
+if [[ -n "$FIRST_ACCOUNT_ID" && "$FIRST_ACCOUNT_ID" != "null" ]] \
+   && [[ "$FIRST_ACCOUNT_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
   assert_200 "/api/v1/expenses/accounts/$FIRST_ACCOUNT_ID/balance"
 else
-  printf "  - /api/v1/expenses/accounts/{id}/balance (no accounts to probe)\n"
+  printf "  - /api/v1/expenses/accounts/{id}/balance (no valid account id)\n"
 fi
 
 # Gated by phases 102-111 — best-effort, expect 200 when milestone complete.
