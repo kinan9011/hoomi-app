@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v7.3
 milestone_name: Printing Module Compliance
 status: in_progress
-stopped_at: phase 97 complete; phase 98 (missing UI surfaces) next
-last_updated: "2026-07-11T20:00:00.000Z"
+stopped_at: phase 98 complete; phase 99 (full test coverage) next
+last_updated: "2026-07-11T20:30:00.000Z"
 last_activity: 2026-07-11
 progress:
   total_phases: 6
-  completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
-  percent: 50
+  completed_phases: 4
+  total_plans: 14
+  completed_plans: 14
+  percent: 67
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,9 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 98 (Missing UI surfaces — manufacturers + extra-field-defs CRUD, polling, bulk archive)
-Status: Milestone v7.3 phases 95+96+97 complete; form sheets UX-correct, ready for missing UI
-Last activity: 2026-07-11 — phase 97 merged (22 new tests, 26/26 printing UI tests pass)
+Phase: 99 (Full test coverage — controllers + screens + live smoke)
+Status: Milestone v7.3 phases 95-98 complete; functional UI shipped, test coverage gap-fill next
+Last activity: 2026-07-11 — phase 98 merged (8 new tests, 161/162 printing tests pass)
 
 ## Phase progress
 
@@ -36,7 +36,7 @@ Last activity: 2026-07-11 — phase 97 merged (22 new tests, 26/26 printing UI t
 | 95 | Path + DTO foundational fixes | ✅ Complete | 4/4 | 112 new |
 | 96 | Missing repository methods | ✅ Complete | 2/2 | 26 new |
 | 97 | Form/sheet UX correctness | ✅ Complete | 4/4 | 22 new |
-| 98 | Missing UI surfaces | ○ Pending | 0/4 | 0 |
+| 98 | Missing UI surfaces | ✅ Complete | 4/4 | 8 new |
 | 99 | Test coverage | ○ Pending | 0/4 | 0 |
 | 100 | E2E verification | ○ Pending | 0/1 | 0 |
 
