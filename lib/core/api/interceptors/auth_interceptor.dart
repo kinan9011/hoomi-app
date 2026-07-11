@@ -48,6 +48,14 @@ class AuthInterceptor extends QueuedInterceptor {
       return;
     }
 
+    // SSE streams own their auth lifecycle (short-lived token + retry once on
+    // 401). Skip the refresh/logout path entirely so the SSE service can
+    // handle token invalidation + refetch on its own terms.
+    if (err.requestOptions.extra['__sseStream'] == true) {
+      handler.next(err);
+      return;
+    }
+
     // No active session — 401 is a legitimate auth rejection (e.g. wrong login
     // credentials), not an expired token. Skip refresh/logout entirely so the
     // error propagates cleanly without spurious forceLocalLogout() side-effects.

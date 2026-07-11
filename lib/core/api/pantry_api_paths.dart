@@ -254,17 +254,18 @@ abstract final class PantryApiPaths {
   /// GET / PATCH / DELETE a meal plan.
   static String mealPlan(String id) => '/api/v1/meal-plans/$id';
 
-  /// List / create entries within a meal plan.
-  static String mealPlanEntries(String id) => '/api/v1/meal-plans/$id/entries';
+  // ──────────────────────────────────────────────────────────────────────────
+  // Phantom paths removed in Phase 93 — backend only mounts GET/POST/DELETE
+  // on `/meal-plans` and `/meal-plans/{id}` (no entries, no shopping-list
+  // generation, no nutrition). See `pantry/docs/api/divergences.md` #9.
+  // Removed: mealPlanEntries, mealPlanEntry, mealPlanToShoppingList,
+  //          mealPlanNutrition
+  // ──────────────────────────────────────────────────────────────────────────
 
-  /// GET / PATCH / DELETE a specific meal plan entry.
-  static String mealPlanEntry(String planId, String entryId) =>
-      '/api/v1/meal-plans/$planId/entries/$entryId';
+  // --- SSE ---
 
-  /// Generate a shopping list from a meal plan.
-  static String mealPlanToShoppingList(String id) =>
-      '/api/v1/meal-plans/$id/shopping-list';
-
-  /// Nutritional summary for a meal plan.
-  static String mealPlanNutrition(String id) => '/api/v1/meal-plans/$id/nutrition';
+  /// POST /api/v1/sse/token — issues a short-lived (5 min, 64-char hex)
+  /// single-use token used as `?access_token=<hex>` for the shopping-list
+  /// SSE stream. Requires normal JWT auth. See `v1_ctrl_sse_token.go`.
+  static const String sseToken = '/api/v1/sse/token';
 }

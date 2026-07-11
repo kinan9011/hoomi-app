@@ -17,8 +17,11 @@ import '../models/shopping_models.dart';
 /// Automatically connects on creation and disposes on removal.
 final shoppingSSEServiceProvider =
     Provider.autoDispose.family<ShoppingSSEService, String>((ref, listId) {
-  final service =
-      ShoppingSSEService(dio: ref.watch(dioProvider), listId: listId);
+  final service = ShoppingSSEService(
+    dio: ref.watch(dioProvider),
+    listId: listId,
+    readActiveToken: () async => ref.read(activeAuthTokenProvider),
+  );
   service.connect();
   ref.onDispose(service.dispose);
   return service;
@@ -35,17 +38,24 @@ final shoppingSSEProvider =
 
 /// Manages an HTTP SSE connection to the shopping list real-time endpoint.
 ///
-/// Features:
-/// - Connects to [PantryApiPaths.shoppingListSse] via Dio [ResponseType.stream].
-/// - Parses `data:` lines from chunked SSE responses using a [StringBuffer]
-///   accumulator to handle chunk boundaries that split mid-line.
-/// - Auto-reconnects with exponential backoff capped at [_maxBackoffSeconds].
-/// - Exposes a broadcast [Stream<ShoppingSSEEvent>] via [events].
+/// Authentication flow (Phase 93):
+///   1. POST /api/v1/sse/token (normal JWT auth via interceptor) → short-lived
+///      hex token, 5-minute TTL. Tagged with `__sseStream` extra so the
+///      AuthInterceptor does NOT trigger force-logout on 401.
+///   2. Open GET /api/v1/shopping/lists/{id}/sse with `?access_token={hex}`
+///      via Dio [ResponseType.stream]. NO `Authorization` header — the hex
+///      token in the query string is the only credential.
+///   3. On 401 mid-stream: invalidate cached token, refetch, retry once.
+///      Reconnect uses the cached token if still valid (token expires 30s
+///      before its server-side expiry to absorb clock skew).
 ///
-/// T-56-03: JSON decode wrapped in try-catch; malformed lines are discarded.
-/// T-56-04: Exponential backoff with [_intentionalClose] guard.
+/// Auto-reconnect: exponential backoff capped at [_maxBackoffSeconds].
 class ShoppingSSEService {
-  ShoppingSSEService({required this.dio, required this.listId});
+  ShoppingSSEService({
+    required this.dio,
+    required this.listId,
+    required this.readActiveToken,
+  });
 
   /// Dio instance (provided by [dioProvider]; carries auth interceptor).
   final Dio dio;
@@ -53,7 +63,19 @@ class ShoppingSSEService {
   /// The shopping list ID to subscribe to.
   final String listId;
 
+  /// Resolves the current user JWT (used only to authenticate the
+  /// POST /sse/token exchange; the SSE stream itself uses the hex token).
+  /// Provided as a callback for testability.
+  final Future<String?> Function() readActiveToken;
+
   static const int _maxBackoffSeconds = 60;
+
+  /// Refresh the SSE token 30s before its server-side expiry to absorb clock
+  /// skew between client and server clocks.
+  static const int _tokenRefreshSkewSeconds = 30;
+
+  /// SSE tokens are valid server-side for 5 minutes (300s).
+  static const int _tokenTtlSeconds = 300;
 
   final _controller = StreamController<ShoppingSSEEvent>.broadcast();
 
@@ -63,6 +85,13 @@ class ShoppingSSEService {
   Timer? _reconnectTimer;
   StreamSubscription<Uint8List>? _subscription;
   bool _connected = false;
+
+  /// Cached short-lived hex SSE token (returned by POST /v1/sse/token).
+  String? _cachedSseToken;
+
+  /// When the cached SSE token expires. We refresh [_tokenRefreshSkewSeconds]
+  /// before this point on next connect.
+  DateTime? _tokenExpiresAt;
 
   // ─── Public API ──────────────────────────────────────────────────────────────
 
@@ -103,6 +132,46 @@ class ShoppingSSEService {
 
   // ─── Internal ────────────────────────────────────────────────────────────────
 
+  /// Invalidate the cached SSE token (called when the server reports 401).
+  void _invalidateToken() {
+    _cachedSseToken = null;
+    _tokenExpiresAt = null;
+  }
+
+  /// Returns the cached SSE token if still valid, otherwise fetches a fresh
+  /// one via POST /api/v1/sse/token. Returns null on failure (caller will
+  /// fall through to backoff reconnect).
+  Future<String?> _resolveSseToken() async {
+    if (_cachedSseToken != null &&
+        _tokenExpiresAt != null &&
+        DateTime.now().isBefore(_tokenExpiresAt!)) {
+      return _cachedSseToken;
+    }
+
+    try {
+      final response = await dio.post<Map<String, dynamic>>(
+        PantryApiPaths.sseToken,
+        options: Options(
+          extra: const {'__sseStream': true},
+        ),
+      );
+      final data = response.data;
+      if (data == null) return null;
+      final token = data['token'] as String?;
+      final expiresIn = data['expiresIn'] as int? ?? _tokenTtlSeconds;
+      if (token == null || token.isEmpty) return null;
+
+      _cachedSseToken = token;
+      _tokenExpiresAt = DateTime.now().add(
+        Duration(seconds: expiresIn - _tokenRefreshSkewSeconds),
+      );
+      return token;
+    } on DioException catch (e) {
+      printError(e, e.stackTrace, '[ShoppingSSEService] /sse/token failed');
+      return null;
+    }
+  }
+
   Future<void> _doConnect() async {
     if (_disposed) return;
 
@@ -110,14 +179,22 @@ class ShoppingSSEService {
     final buffer = StringBuffer();
 
     try {
+      final token = await _resolveSseToken();
+      if (token == null) {
+        if (!_intentionalClose && !_disposed) _scheduleReconnect();
+        return;
+      }
+
       final response = await dio.get<ResponseBody>(
         PantryApiPaths.shoppingListSse(listId),
+        queryParameters: {'access_token': token},
         options: Options(
           responseType: ResponseType.stream,
           headers: {
             'Accept': 'text/event-stream',
             'Cache-Control': 'no-cache',
           },
+          extra: const {'__sseStream': true},
         ),
       );
 
@@ -165,6 +242,21 @@ class ShoppingSSEService {
     } on DioException catch (e) {
       _connected = false;
       printError(e, e.stackTrace, '[ShoppingSSEService] connection error');
+
+      // 401 mid-stream or on connect → invalidate cached token + retry once
+      // (one immediate retry, not full backoff).
+      final isAuth = e.response?.statusCode == 401 ||
+          e.error?.toString().contains('401') == true;
+      if (isAuth && !_intentionalClose && !_disposed) {
+        _invalidateToken();
+        printLog('[ShoppingSSEService] 401 — invalidating token and retrying');
+        // Reset attempts so the retry uses a short delay instead of full
+        // exponential backoff.
+        _attempts = 0;
+        _scheduleReconnect();
+        return;
+      }
+
       if (!_intentionalClose && !_disposed) {
         _scheduleReconnect();
       }
@@ -172,7 +264,6 @@ class ShoppingSSEService {
   }
 
   /// Parse a single SSE line and emit a [ShoppingSSEEvent] if valid.
-  /// T-56-03: Malformed JSON is caught, logged, and discarded.
   void _processLine(String line) {
     if (!line.startsWith('data:')) return;
 
@@ -189,7 +280,7 @@ class ShoppingSSEService {
   }
 
   /// Schedule a reconnect with exponential backoff.
-  /// T-56-04: Delay = min(2^attempts, 60) seconds; [_intentionalClose] guard.
+  /// Delay = min(2^attempts, 60) seconds; [_intentionalClose] guard.
   void _scheduleReconnect() {
     if (_disposed) return;
 
