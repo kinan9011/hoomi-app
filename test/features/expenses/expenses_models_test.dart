@@ -1010,6 +1010,122 @@ void main() {
       expect(TransactionType.modifyBalance.wireValue, 'modify_balance');
     });
   });
+
+  group('Explorer JSON (Phase 109 — MOD-12)', () {
+    test('ExplorerChartType wireValue round-trips', () {
+      expect(ExplorerChartType.category.wireValue, 'category');
+      expect(ExplorerChartType.trend.wireValue, 'trend');
+      expect(ExplorerChartType.asset.wireValue, 'asset');
+      expect(ExplorerChartType.sankey.wireValue, 'sankey');
+      expect(ExplorerChartType.heatmap.wireValue, 'heatmap');
+    });
+
+    test('ExplorerSettings.encode → JSON-string round-trips via decode', () {
+      const settings = ExplorerSettings(
+        chartType: ExplorerChartType.category,
+        description: 'Food breakdown',
+        startTime: 1700000000000,
+        endTime: 1730000000000,
+        accountIds: ['a1'],
+        categoryIds: ['c1'],
+        tagIds: ['t1', 't2'],
+        type: TransactionType.expense,
+        isFavorite: true,
+        isPinned: false,
+        isShared: true,
+        accountScope: ['a2'],
+      );
+      final encoded = settings.encode();
+      // The wire field is a string, not an object.
+      expect(encoded, isA<String>());
+      final decoded = ExplorerSettings.decode(encoded);
+      expect(decoded.chartType, ExplorerChartType.category);
+      expect(decoded.description, 'Food breakdown');
+      expect(decoded.startTime, 1700000000000);
+      expect(decoded.endTime, 1730000000000);
+      expect(decoded.accountIds, ['a1']);
+      expect(decoded.categoryIds, ['c1']);
+      expect(decoded.tagIds, ['t1', 't2']);
+      expect(decoded.type, TransactionType.expense);
+      expect(decoded.isFavorite, isTrue);
+      expect(decoded.isPinned, isFalse);
+      expect(decoded.isShared, isTrue);
+      expect(decoded.accountScope, ['a2']);
+    });
+
+    test('ExplorerSettings encode uses snake-case wire keys for flags', () {
+      const settings = ExplorerSettings(
+        chartType: ExplorerChartType.trend,
+        isFavorite: true,
+        isPinned: true,
+      );
+      final encoded = settings.encode();
+      expect(encoded, contains('"favorite":true'));
+      expect(encoded, contains('"pinned":true'));
+      expect(encoded, isNot(contains('isFavorite')));
+    });
+
+    test('ExplorerCreate serialises name + settingsJson + displayOrder', () {
+      const c = ExplorerCreate(
+        name: 'Q1 Food',
+        settingsJson: '{"chartType":"category"}',
+        displayOrder: 1,
+      );
+      final j = c.toJson();
+      expect(j['name'], 'Q1 Food');
+      expect(j['settingsJson'], '{"chartType":"category"}');
+      expect(j['displayOrder'], 1);
+    });
+
+    test('ExplorerUpdate serializes only set fields + null for unset', () {
+      const u = ExplorerUpdate(name: 'Renamed');
+      final j = u.toJson();
+      expect(j['name'], 'Renamed');
+      // Unset optional fields serialize as null (backend ignores null in PUT).
+      expect(j['settingsJson'], isNull);
+      expect(j['displayOrder'], isNull);
+    });
+
+    test('ExplorerOut parses id/name/settingsJson/displayOrder + timestamps', () {
+      final r = ExplorerOut.fromJson(<String, dynamic>{
+        'id': 'exp-1',
+        'name': 'Q1 Food',
+        'settingsJson': '{"chartType":"category"}',
+        'displayOrder': 2,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-02-01T00:00:00Z',
+      });
+      expect(r.id, 'exp-1');
+      expect(r.name, 'Q1 Food');
+      expect(r.settingsJson, '{"chartType":"category"}');
+      expect(r.displayOrder, 2);
+      expect(r.createdAt, isA<DateTime>());
+      expect(r.updatedAt, isA<DateTime>());
+    });
+
+    test('ExplorerOut.decodedSettings returns ExplorerSettings', () {
+      final r = ExplorerOut.fromJson(<String, dynamic>{
+        'id': 'exp-2',
+        'name': 'Trend',
+        'settingsJson': '{"chartType":"trend","startTime":100}',
+        'displayOrder': 0,
+      });
+      final s = r.decodedSettings;
+      expect(s.chartType, ExplorerChartType.trend);
+      expect(s.startTime, 100);
+    });
+
+    test('ExplorerOut tolerates null/empty createdAt + updatedAt', () {
+      final r = ExplorerOut.fromJson(<String, dynamic>{
+        'id': 'exp-3',
+        'name': 'X',
+        'settingsJson': '{}',
+        'displayOrder': 0,
+      });
+      expect(r.createdAt, isNull);
+      expect(r.updatedAt, isNull);
+    });
+  });
 }
 
 /// Builds a minimal TransactionOut JSON for tests. Pass `extra` to override

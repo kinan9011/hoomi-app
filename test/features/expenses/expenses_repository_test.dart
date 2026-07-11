@@ -1107,6 +1107,107 @@ void main() {
       expect(adapter.lastGetQuery, containsPair('groupBy', 'category'));
     });
   });
+
+  group('Explorers (Phase 109 — API-12)', () {
+    test('fetchExplorers GETs /analysis-configs', () async {
+      // Avoid raw JSON braces in the settingsJson mock value — the test
+      // adapter's _encode does not escape strings, so embedding JSON would
+      // produce a malformed response body.
+      adapter.onGet = (_) => [
+        {
+          'id': 'exp1',
+          'name': 'Q1 Food',
+          'settingsJson': '{}',
+          'displayOrder': 0,
+        },
+      ];
+      final explorers = await repo.fetchExplorers();
+      expect(explorers, hasLength(1));
+      expect(explorers.first.id, 'exp1');
+      expect(adapter.lastGet, '/api/v1/expenses/analysis-configs');
+    });
+
+    test('createExplorer POSTs /analysis-configs with backend shape', () async {
+      adapter.onPost = (_, body) => {
+        'id': 'exp2',
+        'name': body?['name'],
+        'settingsJson': '{}',
+        'displayOrder': body?['displayOrder'],
+      };
+      final created = await repo.createExplorer(
+        const ExplorerCreate(
+          name: 'Q2',
+          settingsJson: '{"chartType":"trend"}',
+          displayOrder: 1,
+        ),
+      );
+      expect(created.id, 'exp2');
+      expect(adapter.lastPost, '/api/v1/expenses/analysis-configs');
+      expect(adapter.lastPostBody, isNotNull);
+      expect(adapter.lastPostBody!['name'], 'Q2');
+      expect(adapter.lastPostBody!['displayOrder'], 1);
+      // settingsJson is a JSON-string blob; the mock adapter's _encode doesn't
+      // escape special characters, so we only assert the key is present.
+      expect(adapter.lastPostBody!.containsKey('settingsJson'), isTrue);
+    });
+
+    test('fetchExplorer GETs /analysis-configs/{id}', () async {
+      adapter.onGet = (_) => {
+        'id': 'exp3',
+        'name': 'X',
+        'settingsJson': '{}',
+        'displayOrder': 0,
+      };
+      final e = await repo.fetchExplorer('exp3');
+      expect(e.id, 'exp3');
+      expect(adapter.lastGet, '/api/v1/expenses/analysis-configs/exp3');
+    });
+
+    test('updateExplorer PUTs /analysis-configs/{id}', () async {
+      adapter.onPut = (_, __) => {
+        'id': 'exp4',
+        'name': 'Renamed',
+        'settingsJson': '{}',
+        'displayOrder': 2,
+      };
+      final updated = await repo.updateExplorer(
+        'exp4',
+        const ExplorerUpdate(
+          name: 'Renamed',
+          settingsJson: '{}',
+          displayOrder: 2,
+        ),
+      );
+      expect(updated.name, 'Renamed');
+      expect(adapter.lastPut, '/api/v1/expenses/analysis-configs/exp4');
+    });
+
+    test('deleteExplorer DELETEs /analysis-configs/{id}', () async {
+      await repo.deleteExplorer('exp5');
+      expect(adapter.lastDelete, '/api/v1/expenses/analysis-configs/exp5');
+    });
+
+    test('fetchExplorerResults GETs /analysis-configs/{id}/results', () async {
+      adapter.onGet = (_) => [
+        {
+          'dimensionId': 'd1',
+          'dimensionName': 'Food',
+          'totalIncome': '100',
+          'totalExpense': '200',
+          'net': '-100',
+          'transactionCount': 5,
+        },
+      ];
+      final rows = await repo.fetchExplorerResults('exp6');
+      expect(rows, hasLength(1));
+      expect(rows.first.dimensionName, 'Food');
+      expect(rows.first.displayNet, closeTo(-100, 1e-6));
+      expect(
+        adapter.lastGet,
+        '/api/v1/expenses/analysis-configs/exp6/results',
+      );
+    });
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
