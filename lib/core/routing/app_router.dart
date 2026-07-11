@@ -100,6 +100,8 @@ import '../../features/settings/ui/trash_screen.dart';
 import '../../features/printing/ui/printing_backup_screen.dart';
 import '../../features/printing/ui/printing_dashboard_config_screen.dart';
 import '../../features/printing/ui/printing_dashboard_screen.dart';
+import '../../features/printing/ui/printing_extra_field_defs_screen.dart';
+import '../../features/printing/ui/printing_manufacturers_screen.dart';
 import '../../features/printing/ui/printing_materials_screen.dart';
 import '../../features/printing/ui/printing_printer_detail_screen.dart';
 import '../../features/printing/ui/printing_printers_list_screen.dart';
@@ -589,6 +591,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     builder: (c, s) => const PrintingMaterialsScreen(),
                   ),
                   GoRoute(
+                    path: 'manufacturers',
+                    builder: (c, s) => const PrintingManufacturersScreen(),
+                  ),
+                  GoRoute(
                     path: 'printers',
                     builder: (c, s) => const PrintingPrintersListScreen(),
                     routes: [
@@ -618,6 +624,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'settings',
                     builder: (c, s) => const PrintingSettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'extra-field-defs',
+                    builder: (c, s) => const PrintingExtraFieldDefsScreen(),
                   ),
                   GoRoute(
                     path: 'backup',
@@ -1292,6 +1302,7 @@ abstract final class AppRoutes {
   static const threeDPrinting = '/3d-printing';
   static const threeDPrintingCreate = '/3d-printing/create';
   static const threeDPrintingMaterials = '/3d-printing/materials';
+  static const threeDPrintingManufacturers = '/3d-printing/manufacturers';
   static String threeDPrintingDetail(String id) => '/3d-printing/$id';
   // Weight-history (Phase 91) — appends under the spool-detail route.
   static String threeDPrintingWeightHistory(String id) =>
@@ -1308,6 +1319,7 @@ abstract final class AppRoutes {
   // printing_settings_sheet.dart).
   static const printingSettings = '/3d-printing/settings';
   static const printingDashboardConfig = '/3d-printing/dashboard-config';
+  static const printingExtraFieldDefs = '/3d-printing/extra-field-defs';
   static const printingBackup = '/3d-printing/backup';
   static const subscriptionTracker = '/subscription-tracker';
   static const subscriptionTrackerAll = '/subscription-tracker/all';

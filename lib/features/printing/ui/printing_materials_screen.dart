@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -53,6 +55,12 @@ class PrintingMaterialsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.printingMaterialsTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.business_outlined),
+            tooltip: 'Manufacturers',
+            onPressed: () =>
+                context.push(AppRoutes.threeDPrintingManufacturers),
+          ),
           IconButton(
             icon: const Icon(Icons.add),
             tooltip: l10n.printingAddMaterialTooltip,

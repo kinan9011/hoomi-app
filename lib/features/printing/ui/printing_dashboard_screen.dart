@@ -100,39 +100,122 @@ class _PrintingDashboardScreenState
         keepLabel: l10n.printingBulkDeleteCancel,
         onConfirm: () async {
           Navigator.of(sheetCtx).pop();
-          await _runBulkDelete(ids);
+          await _runBulkAction('delete', ids);
         },
       ),
     );
   }
 
-  Future<void> _runBulkDelete(List<String> ids) async {
+  Future<void> _showBulkActionsSheet() async {
+    if (_selectedIds.isEmpty) return;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final ids = List<String>.unmodifiable(_selectedIds);
+    final count = ids.length;
+
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusXl),
+        ),
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: HoomiSpacing.sm),
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: colors.inkMuted,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              '$count selected',
+              style: Theme.of(sheetCtx).textTheme.titleMedium,
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            ListTile(
+              key: const ValueKey('bulkArchiveBtn'),
+              leading: const Icon(Icons.archive_outlined),
+              title: const Text('Archive'),
+              onTap: () => Navigator.of(sheetCtx).pop('archive'),
+            ),
+            ListTile(
+              key: const ValueKey('bulkUnarchiveBtn'),
+              leading: const Icon(Icons.unarchive_outlined),
+              title: const Text('Unarchive'),
+              onTap: () => Navigator.of(sheetCtx).pop('unarchive'),
+            ),
+            ListTile(
+              key: const ValueKey('bulkDeleteBtn'),
+              leading: Icon(Icons.delete_outline, color: colors.danger),
+              title: Text(
+                'Delete',
+                style: TextStyle(color: colors.danger),
+              ),
+              onTap: () => Navigator.of(sheetCtx).pop('delete'),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+          ],
+        ),
+      ),
+    );
+
+    if (action == null) return;
+    if (!mounted) return;
+    if (action == 'delete') {
+      await _confirmBulkDelete();
+      return;
+    }
+    await _runBulkAction(action, ids);
+  }
+
+  Future<void> _runBulkAction(String action, List<String> ids) async {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _bulkBusy = true);
     try {
-      final affected = await ref
-          .read(printingSpoolsControllerProvider.notifier)
-          .bulkDeleteSpools(ids);
+      final notifier =
+          ref.read(printingSpoolsControllerProvider.notifier);
+      final int affected = switch (action) {
+        'delete' => await notifier.bulkDeleteSpools(ids),
+        'archive' || 'unarchive' => await notifier.bulkUpdateSpools(action, ids),
+        _ => 0,
+      };
       if (!mounted) return;
       _exitSelection();
       final message = affected >= ids.length
-          ? l10n.printingBulkDeleteSnackbarAll(affected)
-          : l10n.printingBulkDeleteSnackbarPartial(affected, ids.length);
+          ? '${_pastTense(action)} $affected spool${affected == 1 ? '' : 's'}.'
+          : '${_pastTense(action)} $affected of ${ids.length}.';
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(message)));
     } catch (_) {
       if (!mounted) return;
-      // Keep the selection so the user can retry; show a generic error.
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          const SnackBar(content: Text('Bulk delete failed. Try again.')),
+          SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
         );
     } finally {
       if (mounted) {
         setState(() => _bulkBusy = false);
       }
+    }
+  }
+
+  String _pastTense(String action) {
+    switch (action) {
+      case 'archive':
+        return 'Archived';
+      case 'unarchive':
+        return 'Unarchived';
+      case 'delete':
+      default:
+        return 'Removed';
     }
   }
 
@@ -204,14 +287,17 @@ class _PrintingDashboardScreenState
       );
     }
 
-    // Derive low stock spools: remaining < 10% of total weight
-    final lowStockSpools = spoolsState.allSpools
-        .where(
-          (s) =>
-              s.weightTotal > 0 &&
-              s.weightRemaining / s.weightTotal < 0.10,
-        )
-        .toList();
+    // Source-of-truth low-stock list. Prefer the backend's `fetchLowStockSpools`
+    // (which honours settings.lowStockThreshold); fall back to a 10% local
+    // calc when the endpoint hasn't returned yet or has errored.
+    final lowStockSpools = spoolsState.lowStockSpools ??
+        spoolsState.allSpools
+            .where(
+              (s) =>
+                  s.weightTotal > 0 &&
+                  s.weightRemaining / s.weightTotal < 0.10,
+            )
+            .toList();
 
     final gatedWidgets = _buildConfigGatedWidgets(
       l10n: l10n,
@@ -266,17 +352,16 @@ class _PrintingDashboardScreenState
                                 horizontal: HoomiSpacing.sm,
                               ),
                               child: TextButton(
+                                key: const ValueKey('bulkActionsBtn'),
                                 onPressed: (_bulkBusy || _selectedIds.isEmpty)
                                     ? null
-                                    : _confirmBulkDelete,
+                                    : _showBulkActionsSheet,
                                 child: Text(
-                                  l10n.printingBulkDeleteAction(
-                                    _selectedIds.length,
-                                  ),
+                                  'Actions (${_selectedIds.length})',
                                   style: TextStyle(
                                     color: _selectedIds.isEmpty
                                         ? colors.inkMuted
-                                        : colors.danger,
+                                        : colors.accent,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),

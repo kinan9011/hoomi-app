@@ -214,4 +214,48 @@ void main() {
       expect(r.requested, 3);
     });
   });
+
+  group('bulkUpdateSpools — archive / unarchive', () {
+    test('sends {action: "archive", ids} and parses affected', () async {
+      Map<String, dynamic>? captured;
+      when(() => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            options: any(named: 'options'),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((invocation) async {
+        captured = invocation.namedArguments[#data] as Map<String, dynamic>;
+        return _resp<Map<String, dynamic>>(<String, dynamic>{
+          'affected': 2,
+          'requested': 2,
+        });
+      });
+
+      final r = await repo.bulkUpdateSpools('archive', ['s1', 's2']);
+      expect(r.affected, 2);
+      expect(captured!['action'], 'archive');
+      expect(captured!['ids'], ['s1', 's2']);
+    });
+
+    test('sends {action: "unarchive", ids}', () async {
+      Map<String, dynamic>? captured;
+      when(() => dio.post<Map<String, dynamic>>(
+            any(),
+            data: any(named: 'data'),
+            options: any(named: 'options'),
+            cancelToken: any(named: 'cancelToken'),
+          )).thenAnswer((invocation) async {
+        captured = invocation.namedArguments[#data] as Map<String, dynamic>;
+        return _resp<Map<String, dynamic>>(<String, dynamic>{
+          'affected': 1,
+          'requested': 1,
+        });
+      });
+
+      final r = await repo.bulkUpdateSpools('unarchive', ['s1']);
+      expect(r.affected, 1);
+      expect(captured!['action'], 'unarchive');
+      expect(captured!['ids'], ['s1']);
+    });
+  });
 }

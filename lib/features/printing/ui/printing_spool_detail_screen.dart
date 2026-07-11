@@ -107,6 +107,19 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                 ),
               ),
               PopupMenuItem(
+                key: const ValueKey('spoolArchiveMenu'),
+                value: spool.archived ? 'unarchive' : 'archive',
+                child: ListTile(
+                  leading: Icon(
+                    spool.archived
+                        ? Icons.unarchive_outlined
+                        : Icons.archive_outlined,
+                  ),
+                  title: Text(spool.archived ? 'Unarchive' : 'Archive'),
+                  dense: true,
+                ),
+              ),
+              PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
                   leading: Icon(Icons.delete_outline, color: colors.danger),
@@ -118,11 +131,13 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            onSelected: (v) {
+            onSelected: (v) async {
               if (v == 'label') {
                 showPrintingLabelSheet(context, ref, spoolId);
               } else if (v == 'delete') {
                 _showDeleteConfirm(context, ref, l10n);
+              } else if (v == 'archive' || v == 'unarchive') {
+                await _onArchiveToggle(context, ref, l10n, v == 'archive');
               }
             },
           ),
@@ -277,6 +292,53 @@ class PrintingSpoolDetailScreen extends ConsumerWidget {
         },
       ),
     );
+  }
+
+  Future<void> _onArchiveToggle(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    bool archive,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(archive ? 'Archive spool' : 'Unarchive spool'),
+        content: Text(
+          archive
+              ? 'Archive this spool? It will be hidden from active lists.'
+              : 'Unarchive this spool? It will reappear in active lists.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(archive ? 'Archive' : 'Unarchive'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    if (!context.mounted) return;
+    try {
+      await ref
+          .read(printingSpoolDetailControllerProvider(spoolId).notifier)
+          .updateSpool(SpoolUpdate(archived: archive));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(archive ? 'Spool archived.' : 'Spool unarchived.'),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.printingSpoolSaveErrorSnackbar)),
+      );
+    }
   }
 
   void _showDeleteJobConfirm(

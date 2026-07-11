@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
@@ -138,6 +140,14 @@ class _PrintingSettingsScreenState
                       color: colors.inkMuted,
                     ),
                   ),
+                ),
+                const SizedBox(height: HoomiSpacing.lg),
+                OutlinedButton.icon(
+                  key: const ValueKey('extraFieldDefsLink'),
+                  icon: const Icon(Icons.extension_outlined),
+                  label: const Text('Extra field definitions'),
+                  onPressed: () =>
+                      context.push(AppRoutes.printingExtraFieldDefs),
                 ),
               ],
             ),
