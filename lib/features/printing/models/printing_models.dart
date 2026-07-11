@@ -6,15 +6,19 @@ part 'printing_models.freezed.dart';
 part 'printing_models.g.dart';
 
 // ─── Filament Models ─────────────────────────────────────────────────────────
+// Backend authoritative source: `repo_filament.go`. Wire format uses
+// `manufacturerId: uuid`, `colors: [hex]` (max 5 entries, each hex-validated),
+// and a fully-populated SpoolOut surface. Flutter types retain the historical
+// `Filament*` name for UI continuity (divergence #9).
 
 @freezed
 class FilamentCreate with _$FilamentCreate {
   const factory FilamentCreate({
     required String name,
     required String material,
-    @Default('') String manufacturer,
+    String? manufacturerId,
     @Default('') String colorName,
-    @Default('') String colorHex,
+    @Default(<String>[]) List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -28,6 +32,12 @@ class FilamentCreate with _$FilamentCreate {
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    @Default('') String comment,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
   }) = _FilamentCreate;
 
   factory FilamentCreate.fromJson(Map<String, dynamic> json) =>
@@ -39,22 +49,27 @@ class FilamentUpdate with _$FilamentUpdate {
   const factory FilamentUpdate({
     required String name,
     required String material,
-    @Default('') String manufacturer,
+    String? manufacturerId,
     @Default('') String colorName,
-    @Default('') String colorHex,
+    @Default(<String>[]) List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
     int? bedTempMin,
     int? bedTempMax,
-    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    @Default(1.24)
-    double density,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? density,
     @Default('filament') String type,
     int? wavelength,
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    @Default('') String comment,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
   }) = _FilamentUpdate;
 
   factory FilamentUpdate.fromJson(Map<String, dynamic> json) =>
@@ -63,6 +78,7 @@ class FilamentUpdate with _$FilamentUpdate {
 
 @freezed
 class FilamentOut with _$FilamentOut {
+  @JsonSerializable(explicitToJson: true)
   const factory FilamentOut({
     required String id,
     @JsonKey(
@@ -77,9 +93,10 @@ class FilamentOut with _$FilamentOut {
     DateTime? updatedAt,
     required String name,
     required String material,
-    @Default('') String manufacturer,
+    String? manufacturerId,
+    ManufacturerOut? manufacturer,
     @Default('') String colorName,
-    @Default('') String colorHex,
+    @Default(<String>[]) List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -93,19 +110,98 @@ class FilamentOut with _$FilamentOut {
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    @Default('') String comment,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
   }) = _FilamentOut;
 
   factory FilamentOut.fromJson(Map<String, dynamic> json) =>
       _$FilamentOutFromJson(json);
 }
 
+// ─── Manufacturer Models ─────────────────────────────────────────────────────
+// Backend authoritative source: `repo_manufacturer.go`. Update follows
+// omit-vs-null-clear semantics: `emptySpoolWeight` and `extraFields` carry
+// explicit clear flags (parallels PrinterUpdate's `clearApiKey`).
+
+@freezed
+class ManufacturerCreate with _$ManufacturerCreate {
+  const factory ManufacturerCreate({
+    required String name,
+    @Default('') String comment,
+    double? emptySpoolWeight,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+  }) = _ManufacturerCreate;
+
+  factory ManufacturerCreate.fromJson(Map<String, dynamic> json) =>
+      _$ManufacturerCreateFromJson(json);
+}
+
+@freezed
+class ManufacturerUpdate with _$ManufacturerUpdate {
+  const ManufacturerUpdate._();
+
+  const factory ManufacturerUpdate({
+    required String name,
+    @Default('') String comment,
+    /// Triple-state semantics — see [spoolUpdateToJson] for the rules.
+    /// `emptySpoolWeight: null` + `clearEmptySpoolWeight: false` → omit.
+    /// `emptySpoolWeight: <value>` → emit value.
+    /// `clearEmptySpoolWeight: true` → emit null (clear on the wire).
+    double? emptySpoolWeight,
+    @Default(false) bool clearEmptySpoolWeight,
+    Map<String, dynamic>? extraFields,
+    @Default(false) bool clearExtraFields,
+  }) = _ManufacturerUpdate;
+
+  factory ManufacturerUpdate.fromJson(Map<String, dynamic> json) =>
+      _$ManufacturerUpdateFromJson(json);
+}
+
+@freezed
+class ManufacturerOut with _$ManufacturerOut {
+  const factory ManufacturerOut({
+    required String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    required String name,
+    @Default('') String comment,
+    double? emptySpoolWeight,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+  }) = _ManufacturerOut;
+
+  factory ManufacturerOut.fromJson(Map<String, dynamic> json) =>
+      _$ManufacturerOutFromJson(json);
+}
+
 // ─── Spool Models ────────────────────────────────────────────────────────────
+// Backend authoritative source: `repo_spool.go`. SpoolCreate has
+// `weightUsed` (default 0) and `emptySpoolWeight` (optional). SpoolUpdate
+// uses triple-state for `locationId` (nil = clear per backend) and
+// `extraFields` (nil pointer to nil map = clear).
 
 @freezed
 class SpoolCreate with _$SpoolCreate {
+  const SpoolCreate._();
+
   const factory SpoolCreate({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    required double weightTotal,
+    @Default(0)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double price,
@@ -121,14 +217,74 @@ class SpoolCreate with _$SpoolCreate {
     String? locationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
   }) = _SpoolCreate;
 
   factory SpoolCreate.fromJson(Map<String, dynamic> json) =>
       _$SpoolCreateFromJson(json);
+
+  /// Wraps this spool as a [SpoolBatchCreate] item with the given [count].
+  /// Helper used by the batch-create form to flatten one row into the
+  /// `{spool: ..., count: N}` shape expected by the backend.
+  SpoolBatchCreate withCount(int count) => SpoolBatchCreate(
+        weightTotal: weightTotal,
+        weightUsed: weightUsed,
+        price: price,
+        purchaseDate: purchaseDate,
+        lotNumber: lotNumber,
+        notes: notes,
+        visibility: visibility,
+        materialId: materialId,
+        locationId: locationId,
+        volumeTotal: volumeTotal,
+        emptySpoolWeight: emptySpoolWeight,
+        extraFields: extraFields,
+        count: count,
+      );
+}
+
+@freezed
+class SpoolBatchCreate with _$SpoolBatchCreate {
+  const factory SpoolBatchCreate({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String? lotNumber,
+    @Default('') String notes,
+    @Default('home') String visibility,
+    required String materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
+    /// Backend hard limit is 1..50 per item (divergence not yet numbered —
+    /// see `repo_spool.go:51`).
+    @Default(1) int count,
+  }) = _SpoolBatchCreate;
+
+  factory SpoolBatchCreate.fromJson(Map<String, dynamic> json) =>
+      _$SpoolBatchCreateFromJson(json);
 }
 
 @freezed
 class SpoolUpdate with _$SpoolUpdate {
+  const SpoolUpdate._();
+
   const factory SpoolUpdate({
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? weightTotal,
@@ -149,11 +305,22 @@ class SpoolUpdate with _$SpoolUpdate {
     String? notes,
     String? visibility,
     String? materialId,
+    /// Triple-state semantics — see [spoolUpdateToJson] for the wire rules.
+    /// `locationId: null` + `clearLocationId: false` → omit (keep existing).
+    /// `locationId: <uuid>` → emit uuid (set).
+    /// `clearLocationId: true` → emit null + flag (explicit clear).
     String? locationId,
+    @Default(false) bool clearLocationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    /// Triple-state pattern: omit (null + clear=false) → don't touch;
+    /// present map → set; `clearExtraFields: true` → emit null (clear).
+    Map<String, dynamic>? extraFields,
+    @Default(false) bool clearExtraFields,
   }) = _SpoolUpdate;
 
   factory SpoolUpdate.fromJson(Map<String, dynamic> json) =>
@@ -202,6 +369,14 @@ class SpoolOut with _$SpoolOut {
     double? volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeRemaining,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastUsedAt,
+    @Default(<String, dynamic>{}) Map<String, dynamic> extraFields,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -248,6 +423,9 @@ class WeightAdjustment with _$WeightAdjustment {
 }
 
 // ─── Print Job Models ────────────────────────────────────────────────────────
+// Backend authoritative source: `repo_print_job.go`. Adds `source`,
+// `moonrakerJobId`, and `printerId` so auto-tracked jobs from Moonraker
+// printers can be persisted.
 
 @freezed
 class PrintJobCreate with _$PrintJobCreate {
@@ -260,6 +438,9 @@ class PrintJobCreate with _$PrintJobCreate {
     required DateTime printedAt,
     @Default('') String printerName,
     @Default('') String notes,
+    @Default('manual') String source,
+    @JsonKey(includeIfNull: false) String? moonrakerJobId,
+    @JsonKey(includeIfNull: false) String? printerId,
   }) = _PrintJobCreate;
 
   factory PrintJobCreate.fromJson(Map<String, dynamic> json) =>
@@ -269,16 +450,17 @@ class PrintJobCreate with _$PrintJobCreate {
 @freezed
 class PrintJobUpdate with _$PrintJobUpdate {
   const factory PrintJobUpdate({
-    String? name,
-    int? durationMins,
-    String? status,
+    @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) int? durationMins,
+    @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
     )
     DateTime? printedAt,
-    String? printerName,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? printerName,
+    @JsonKey(includeIfNull: false) String? notes,
   }) = _PrintJobUpdate;
 
   factory PrintJobUpdate.fromJson(Map<String, dynamic> json) =>
@@ -303,6 +485,9 @@ class PrintJobOut with _$PrintJobOut {
     @Default('') String printerName,
     @Default('') String notes,
     @Default('') String spoolId,
+    @Default('manual') String source,
+    String? moonrakerJobId,
+    String? printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -432,12 +617,7 @@ class BreakdownResponse with _$BreakdownResponse {
 }
 
 // ─── Analytics Time + Costs Models (FOUND-07) ───────────────────────────────
-// Source: docs/api/analytics.md (per divergence mapping — see 88-CONTEXT.md)
-// Note (divergence #24): `byPrinter` in /analytics/time is ALWAYS present
-// (possibly empty). Use `hasPrinters` to distinguish "no printers registered"
-// from "printers exist but no completed jobs yet".
 
-/// One row of the time-by-material breakdown.
 @freezed
 class TimeBreakdownItem with _$TimeBreakdownItem {
   const factory TimeBreakdownItem({
@@ -453,9 +633,6 @@ class TimeBreakdownItem with _$TimeBreakdownItem {
       _$TimeBreakdownItemFromJson(json);
 }
 
-/// One row of the time-by-printer breakdown. `byPrinter` is always present
-/// in the /analytics/time response — possibly empty. Use `hasPrinters` to
-/// distinguish empty-vs-no-printers (divergence #24).
 @freezed
 class PrinterTimeBreakdownItem with _$PrinterTimeBreakdownItem {
   const factory PrinterTimeBreakdownItem({
@@ -472,8 +649,6 @@ class PrinterTimeBreakdownItem with _$PrinterTimeBreakdownItem {
       _$PrinterTimeBreakdownItemFromJson(json);
 }
 
-/// Response for `GET /analytics/time`. `byPrinter` is always present
-/// (possibly empty); `hasPrinters` is the truth signal.
 @freezed
 class TimeBreakdownResponse with _$TimeBreakdownResponse {
   @JsonSerializable(explicitToJson: true)
@@ -488,7 +663,6 @@ class TimeBreakdownResponse with _$TimeBreakdownResponse {
       _$TimeBreakdownResponseFromJson(json);
 }
 
-/// One row of the cost-by-material breakdown.
 @freezed
 class CostBreakdownItem with _$CostBreakdownItem {
   const factory CostBreakdownItem({
@@ -506,7 +680,6 @@ class CostBreakdownItem with _$CostBreakdownItem {
       _$CostBreakdownItemFromJson(json);
 }
 
-/// Response for `GET /analytics/costs`.
 @freezed
 class CostBreakdownResponse with _$CostBreakdownResponse {
   @JsonSerializable(explicitToJson: true)
@@ -519,7 +692,6 @@ class CostBreakdownResponse with _$CostBreakdownResponse {
 }
 
 // ─── Settings Models ────────────────────────────────────────────────────────
-// Source: docs/api/settings.md (per divergence mapping — see 88-CONTEXT.md)
 
 @freezed
 class SettingsCreate with _$SettingsCreate {
@@ -563,9 +735,6 @@ class SettingsOut with _$SettingsOut {
 }
 
 // ─── Dashboard Config Models ─────────────────────────────────────────────────
-// Source: docs/api/dashboard-config.md (per divergence mapping — see 88-CONTEXT.md).
-// Backend wire format uses `{id, visible, order}` — field names match here so the
-// auto-generated freezed serializer round-trips with the server verbatim.
 
 @freezed
 class WidgetConfig with _$WidgetConfig {
@@ -602,20 +771,24 @@ class DashboardConfigUpdate with _$DashboardConfigUpdate {
 }
 
 // ─── Weight History Models ───────────────────────────────────────────────────
-// Source: docs/api/weight-history.md (per divergence mapping — see 88-CONTEXT.md)
+// Backend authoritative source: `repo_weight_history.go`. Drops the legacy
+// `reason` field, adds `printJobId` (nullable UUID). `source` is one of
+// `manual` | `print_job` (enum defined server-side; not enforced client-side
+// in this phase). Response wraps items in the standard pagination envelope
+// (items/total/page/pageSize) — see `PaginatedResult<T>`.
 
 @freezed
 class WeightHistoryEntry with _$WeightHistoryEntry {
   const factory WeightHistoryEntry({
     required String id,
-    @Default('') String source,
+    @Default('manual') String source,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double delta,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double resultingWeight,
-    @Default('') String reason,
+    String? printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -627,6 +800,40 @@ class WeightHistoryEntry with _$WeightHistoryEntry {
       _$WeightHistoryEntryFromJson(json);
 }
 
+/// Typed view of the standard pagination envelope used by every list endpoint
+/// that returns `PaginationResult[T]`. Convenience only — most call sites use
+/// `_parseListOrEnvelope` and skip this model. Generic classes with
+/// `genericArgumentFactories: true` require a custom `fromJson` and don't
+/// tolerate `@Default(<T>[])`, so callers construct the model directly via
+/// the constructor below (or via the `_parseListOrEnvelope` repository helper).
+@Freezed(genericArgumentFactories: true)
+class PaginatedResult<T> with _$PaginatedResult<T> {
+  const factory PaginatedResult({
+    required List<T> items,
+    int? total,
+    int? page,
+    int? pageSize,
+  }) = _PaginatedResult<T>;
+
+  factory PaginatedResult.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object?) fromJsonT,
+  ) =>
+      PaginatedResult<T>(
+        items: (json['items'] as List?)
+                ?.map(fromJsonT)
+                .toList(growable: false) ??
+            <T>[],
+        total: json['total'] as int?,
+        page: json['page'] as int?,
+        pageSize: json['pageSize'] as int?,
+      );
+}
+
+/// Kept as a thin shell so the existing call sites compile — the real
+/// backend payload is the pagination envelope, not a `{entries: [...]}` shape.
+/// Repositories should call `WeightHistoryEntry.fromJson` on each item of
+/// the envelope's `items` list. This model is left in place as a no-op.
 @freezed
 class WeightHistoryList with _$WeightHistoryList {
   @JsonSerializable(explicitToJson: true)
@@ -639,17 +846,19 @@ class WeightHistoryList with _$WeightHistoryList {
 }
 
 // ─── Bulk Operation Models ───────────────────────────────────────────────────
-// Source: docs/api/backup-and-bulk.md (per divergence mapping — see 88-CONTEXT.md)
+// Backend authoritative source: `docs/api/backup-and-bulk.md`. Body key is
+/// `ids` (NOT `spoolIds` — divergence from the prior client implementation).
+/// `action` is one of `archive` | `unarchive` | `delete`.
 
 @freezed
-class SpoolCreateList with _$SpoolCreateList {
-  @JsonSerializable(explicitToJson: true)
-  const factory SpoolCreateList({
-    required List<SpoolCreate> spools,
-  }) = _SpoolCreateList;
+class BulkSpoolRequest with _$BulkSpoolRequest {
+  const factory BulkSpoolRequest({
+    required String action,
+    @Default(<String>[]) List<String> ids,
+  }) = _BulkSpoolRequest;
 
-  factory SpoolCreateList.fromJson(Map<String, dynamic> json) =>
-      _$SpoolCreateListFromJson(json);
+  factory BulkSpoolRequest.fromJson(Map<String, dynamic> json) =>
+      _$BulkSpoolRequestFromJson(json);
 }
 
 @freezed
@@ -661,18 +870,6 @@ class BulkSpoolAction with _$BulkSpoolAction {
 
   factory BulkSpoolAction.fromJson(Map<String, dynamic> json) =>
       _$BulkSpoolActionFromJson(json);
-}
-
-@freezed
-class BulkOperationRequest with _$BulkOperationRequest {
-  @JsonSerializable(explicitToJson: true)
-  const factory BulkOperationRequest({
-    required List<String> spoolIds,
-    required String action,
-  }) = _BulkOperationRequest;
-
-  factory BulkOperationRequest.fromJson(Map<String, dynamic> json) =>
-      _$BulkOperationRequestFromJson(json);
 }
 
 @freezed
@@ -780,55 +977,36 @@ class PrinterTestResult with _$PrinterTestResult {
       _$PrinterTestResultFromJson(json);
 }
 
-/// Serializes a [PrinterCreate] for the wire. Omits `apiKey` when empty so
-/// the backend stores no key (parallels the `keep` branch of divergence #5
-/// for the create path). Use this instead of the auto-generated
-/// `PrinterCreate.toJson` for POST requests.
-Map<String, dynamic> printerCreateToJson(PrinterCreate c) {
-  final json = <String, dynamic>{
-    'name': c.name,
-    'moonrakerUrl': c.moonrakerUrl,
-  };
-  if (c.apiKey.isNotEmpty) json['apiKey'] = c.apiKey;
-  if (c.activeSpoolId != null) json['activeSpoolId'] = c.activeSpoolId;
-  return json;
+// ─── Backup Models (Phase 92) ────────────────────────────────────────────────
+
+@freezed
+class BackupExportResponse with _$BackupExportResponse {
+  const factory BackupExportResponse({
+    @Default(1) int version,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? exportedAt,
+    @Default(<dynamic>[]) List<dynamic> filaments,
+    @Default(<dynamic>[]) List<dynamic> spools,
+    @Default(<dynamic>[]) List<dynamic> printJobs,
+    @Default(<dynamic>[]) List<dynamic> manufacturers,
+    @Default(<String, dynamic>{}) Map<String, dynamic> settings,
+    @Default(<dynamic>[]) List<dynamic> extraFieldDefs,
+  }) = _BackupExportResponse;
+
+  factory BackupExportResponse.fromJson(Map<String, dynamic> json) =>
+      _$BackupExportResponseFromJson(json);
 }
 
-/// Serializes a [PrinterUpdate] for the wire. Implements the three-state
-/// apiKey (divergence #5) and explicit clearActiveSpool (divergence #6)
-/// expansion — used by `PrintingRepository.updatePrinter`. Never call the
-/// auto-generated `PrinterUpdate.toJson` for PUT requests.
-///
-/// Behavior:
-/// - `apiKey`: omitted unless non-empty (set new) or [PrinterUpdate.clearApiKey]
-///   is true (clear). The latter expands to `apiKey: ""`.
-/// - `activeSpoolId`: omitted unless a uuid was provided (set) or
-///   [PrinterUpdate.clearActiveSpool] is true (unassign → `activeSpoolId:
-///   null` + `clearActiveSpool: true`).
-/// - `name`, `moonrakerUrl`, `enabled` follow normal semantics (omitted
-///   only when empty / null).
-Map<String, dynamic> printerUpdateToJson(PrinterUpdate u) {
-  final json = <String, dynamic>{};
+@freezed
+class BackupImportResult with _$BackupImportResult {
+  const factory BackupImportResult({
+    @Default(0) int imported,
+    @Default(0) int skipped,
+    @Default(<String>[]) List<String> errors,
+  }) = _BackupImportResult;
 
-  if (u.name.isNotEmpty) json['name'] = u.name;
-  if (u.moonrakerUrl.isNotEmpty) json['moonrakerUrl'] = u.moonrakerUrl;
-
-  if (u.clearApiKey) {
-    json['apiKey'] = '';
-  } else if (u.apiKey.isNotEmpty) {
-    json['apiKey'] = u.apiKey;
-  }
-
-  if (u.clearActiveSpool) {
-    json['activeSpoolId'] = null;
-    json['clearActiveSpool'] = true;
-  } else if (u.activeSpoolId != null) {
-    json['activeSpoolId'] = u.activeSpoolId;
-  }
-
-  if (u.enabled != null) json['enabled'] = u.enabled;
-
-  return json;
+  factory BackupImportResult.fromJson(Map<String, dynamic> json) =>
+      _$BackupImportResultFromJson(json);
 }
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────
@@ -877,47 +1055,124 @@ double? _nullableDoubleFromJson(Object? value) {
   return null;
 }
 
-// ─── Backup Models (Phase 92) ────────────────────────────────────────────────
-// Source: docs/api/backup-and-bulk.md. The export/import payloads are
-// loose JSON — the server uses snake_case backup DTOs (different from the
-// camelCase REST DTOs) and includes a `version` + `exportedAt` envelope
-// on export. We keep the entity arrays as `List<dynamic>` because their
-// shape is not part of the client contract — the client only needs the
-// counts for the pre-import preview and the post-import summary
-// (divergence #10 informational, #11 25 MiB cap, #12 silent dedup).
-
-@freezed
-class BackupExportResponse with _$BackupExportResponse {
-  const factory BackupExportResponse({
-    @Default(1) int version,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? exportedAt,
-    @Default(<dynamic>[]) List<dynamic> filaments,
-    @Default(<dynamic>[]) List<dynamic> spools,
-    @Default(<dynamic>[]) List<dynamic> printJobs,
-    @Default(<dynamic>[]) List<dynamic> manufacturers,
-    @Default(<String, dynamic>{}) Map<String, dynamic> settings,
-    @Default(<dynamic>[]) List<dynamic> extraFieldDefs,
-  }) = _BackupExportResponse;
-
-  factory BackupExportResponse.fromJson(Map<String, dynamic> json) =>
-      _$BackupExportResponseFromJson(json);
-}
-
-@freezed
-class BackupImportResult with _$BackupImportResult {
-  const factory BackupImportResult({
-    @Default(0) int imported,
-    @Default(0) int skipped,
-    @Default(<String>[]) List<String> errors,
-  }) = _BackupImportResult;
-
-  factory BackupImportResult.fromJson(Map<String, dynamic> json) =>
-      _$BackupImportResultFromJson(json);
-}
-
 Object? _nullableDoubleToJson(double? value) => value;
 
 double _doubleFromJson(Object? value) => _nullableDoubleFromJson(value) ?? 0;
 
 Object _doubleToJson(double value) => value;
+
+// ─── Custom JSON Serializers (Triple-State Patterns) ─────────────────────────
+
+/// Serializes a [ManufacturerUpdate] for the wire. Implements the triple-state
+/// for `emptySpoolWeight` and `extraFields` (omit = keep, present-null map =
+/// clear). Pass-through for `name` and `comment`.
+Map<String, dynamic> manufacturerUpdateToJson(ManufacturerUpdate u) {
+  final json = <String, dynamic>{
+    'name': u.name,
+    'comment': u.comment,
+  };
+
+  if (u.clearEmptySpoolWeight) {
+    json['emptySpoolWeight'] = null;
+  } else if (u.emptySpoolWeight != null) {
+    json['emptySpoolWeight'] = u.emptySpoolWeight;
+  }
+
+  if (u.clearExtraFields) {
+    json['extraFields'] = null;
+  } else if (u.extraFields != null) {
+    json['extraFields'] = u.extraFields;
+  }
+
+  return json;
+}
+
+/// Serializes a [SpoolUpdate] for the wire. Implements the triple-state
+/// rules from `repo_spool.go:352-422`:
+/// - `weightTotal`, `price`, `purchaseDate`, `openedAt`, `archived`,
+///   `lotNumber`, `notes`, `visibility`, `materialId`, `volumeTotal`,
+///   `volumeUsed`, `emptySpoolWeight`: omit if null, emit if set.
+/// - `locationId`: backend treats `null LocationID` as "clear", so we
+///   must guard against accidental clears. The three-state
+///   [SpoolUpdate.clearLocationId] flag drives the behaviour:
+///   omit → don't emit `locationId` (the caller meant "don't touch" and
+///   set `clearLocationId: false` + `locationId: null`).
+///   set → emit the uuid.
+///   clear → emit `locationId: null` + `clearLocationId: true`.
+/// - `extraFields`: triple-state via [SpoolUpdate.clearExtraFields].
+Map<String, dynamic> spoolUpdateToJson(SpoolUpdate u) {
+  final json = <String, dynamic>{};
+
+  if (u.weightTotal != null) json['weightTotal'] = u.weightTotal;
+  if (u.price != null) json['price'] = u.price;
+  if (u.purchaseDate != null) json['purchaseDate'] = u.purchaseDate;
+  if (u.openedAt != null) json['openedAt'] = u.openedAt;
+  if (u.archived != null) json['archived'] = u.archived;
+  if (u.lotNumber != null) json['lotNumber'] = u.lotNumber;
+  if (u.notes != null) json['notes'] = u.notes;
+  if (u.visibility != null) json['visibility'] = u.visibility;
+  if (u.materialId != null) json['materialId'] = u.materialId;
+
+  if (u.clearLocationId) {
+    json['locationId'] = null;
+    json['clearLocationId'] = true;
+  } else if (u.locationId != null) {
+    json['locationId'] = u.locationId;
+  }
+
+  if (u.volumeTotal != null) json['volumeTotal'] = u.volumeTotal;
+  if (u.volumeUsed != null) json['volumeUsed'] = u.volumeUsed;
+  if (u.emptySpoolWeight != null) json['emptySpoolWeight'] = u.emptySpoolWeight;
+
+  if (u.clearExtraFields) {
+    json['extraFields'] = null;
+  } else if (u.extraFields != null) {
+    json['extraFields'] = u.extraFields;
+  }
+
+  return json;
+}
+
+// ─── Printer Helpers (Phase 89) ──────────────────────────────────────────────
+
+/// Serializes a [PrinterCreate] for the wire. Omits `apiKey` when empty so
+/// the backend stores no key (parallels the `keep` branch of divergence #5
+/// for the create path). Use this instead of the auto-generated
+/// `PrinterCreate.toJson` for POST requests.
+Map<String, dynamic> printerCreateToJson(PrinterCreate c) {
+  final json = <String, dynamic>{
+    'name': c.name,
+    'moonrakerUrl': c.moonrakerUrl,
+  };
+  if (c.apiKey.isNotEmpty) json['apiKey'] = c.apiKey;
+  if (c.activeSpoolId != null) json['activeSpoolId'] = c.activeSpoolId;
+  return json;
+}
+
+/// Serializes a [PrinterUpdate] for the wire. Implements the three-state
+/// apiKey (divergence #5) and explicit clearActiveSpool (divergence #6)
+/// expansion — used by `PrintingRepository.updatePrinter`. Never call the
+/// auto-generated `PrinterUpdate.toJson` for PUT requests.
+Map<String, dynamic> printerUpdateToJson(PrinterUpdate u) {
+  final json = <String, dynamic>{};
+
+  if (u.name.isNotEmpty) json['name'] = u.name;
+  if (u.moonrakerUrl.isNotEmpty) json['moonrakerUrl'] = u.moonrakerUrl;
+
+  if (u.clearApiKey) {
+    json['apiKey'] = '';
+  } else if (u.apiKey.isNotEmpty) {
+    json['apiKey'] = u.apiKey;
+  }
+
+  if (u.clearActiveSpool) {
+    json['activeSpoolId'] = null;
+    json['clearActiveSpool'] = true;
+  } else if (u.activeSpoolId != null) {
+    json['activeSpoolId'] = u.activeSpoolId;
+  }
+
+  if (u.enabled != null) json['enabled'] = u.enabled;
+
+  return json;
+}

@@ -11,7 +11,7 @@ import 'printing_weight_gauge.dart';
 
 /// Tappable card displaying a spool's color swatch, filament name, and weight gauge.
 ///
-/// Uses [SpoolOut.filament]?.colorHex for the color swatch.
+/// Uses [SpoolOut.filament]?.colors.first for the color swatch.
 /// Hex string is parsed defensively; falls back to [HoomiColors.info] on error.
 class PrintingSpoolCard extends ConsumerWidget {
   const PrintingSpoolCard({
@@ -43,7 +43,8 @@ class PrintingSpoolCard extends ConsumerWidget {
 
     // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.info;
-    final colorHex = spool.filament?.colorHex;
+    final colorsList = spool.filament?.colors ?? const <String>[];
+    final colorHex = colorsList.isNotEmpty ? colorsList.first : null;
     if (colorHex != null && colorHex.isNotEmpty) {
       final h = colorHex.trim().startsWith('#')
           ? colorHex.trim().substring(1)

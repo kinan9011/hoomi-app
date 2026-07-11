@@ -91,7 +91,7 @@ class _PrintingFilamentPickerSheetState
         final f = filaments[index];
         return ListTile(
           dense: true,
-          leading: _ColorSwatch(colorHex: f.colorHex, colors: colors),
+          leading: _ColorSwatch(colorHex: f.colors.isNotEmpty ? f.colors.first : '', colors: colors),
           title: Text(f.name),
           subtitle: Text(f.material),
           selected: f.id == widget.selectedFilamentId,

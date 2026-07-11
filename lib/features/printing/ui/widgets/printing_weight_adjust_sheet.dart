@@ -101,16 +101,17 @@ class _PrintingWeightAdjustSheetState
 
     setState(() => _submitting = true);
 
-    // CR-01: The user enters the *new remaining* weight. WeightAdjustment.weightUsed
-    // expects the *consumed* amount. Compute consumed = old remaining - new remaining.
-    final currentRemaining =
-        spoolState.spool?.weightRemaining ?? widget.currentWeight;
-    final consumed =
-        (currentRemaining - newRemaining).clamp(0.0, double.infinity);
+    // The user enters the *new remaining* weight. The backend stores
+    // `weightUsed` (consumed) — compute it as weightTotal - newRemaining.
+    // Previously this sheet sent `currentRemaining - newRemaining`, which
+    // produced the wrong absolute value when the spool already had any
+    // consumed amount (phase 95 audit divergence #15).
+    final weightTotal = s?.weightTotal ?? widget.currentWeight;
+    final weightUsed = (weightTotal - newRemaining).clamp(0.0, double.infinity);
 
     await ref
         .read(printingSpoolDetailControllerProvider(widget.spoolId).notifier)
-        .adjustWeight(WeightAdjustment(weightUsed: consumed));
+        .adjustWeight(WeightAdjustment(weightUsed: weightUsed));
 
     if (!mounted) {
       _submitting = false; // WR-04: reset before early return

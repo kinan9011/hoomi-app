@@ -132,9 +132,9 @@ class _HistoryRow extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (entry.reason.isNotEmpty)
+                if (entry.printJobId != null && entry.printJobId!.isNotEmpty)
                   Text(
-                    entry.reason,
+                    'Job ${entry.printJobId}',
                     style: textTheme.bodySmall?.copyWith(
                       color: colors.inkMuted,
                     ),

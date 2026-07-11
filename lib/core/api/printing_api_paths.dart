@@ -3,13 +3,15 @@
 // ignore_for_file: prefer_single_quotes
 
 abstract final class PrintingApiPaths {
-  // --- Filaments ---
+  // --- Materials (legacy: "filaments") ---
+  // ponytail: backend route is `/printing/materials/*` even though internal types
+  // and the `Filament` table name still use the legacy word. Divergence #9.
 
-  /// List / create filaments (materials).
-  static const String filaments = '/api/v1/printing/filaments';
+  /// List / create materials (filaments).
+  static const String materials = '/api/v1/printing/materials';
 
-  /// GET / PUT / DELETE a single filament.
-  static String filament(String id) => '/api/v1/printing/filaments/$id';
+  /// GET / PUT / DELETE a single material.
+  static String material(String id) => '/api/v1/printing/materials/$id';
 
   // --- Spools ---
 
@@ -78,6 +80,11 @@ abstract final class PrintingApiPaths {
   /// GET / PUT / DELETE a single manufacturer.
   static String manufacturer(String id) =>
       '/api/v1/printing/manufacturers/$id';
+
+  /// Manufacturers list/create and item — same filename slot kept
+  /// for controllers that prefer the historical name.
+  static String filament(String id) => material(id);
+  static const String filaments = materials;
 
   // --- Extra Field Definitions (FOUND-01) ---
 

@@ -6,36 +6,44 @@ part of 'printing_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$FilamentCreateImpl _$$FilamentCreateImplFromJson(Map<String, dynamic> json) =>
-    _$FilamentCreateImpl(
-      name: json['name'] as String,
-      material: json['material'] as String,
-      manufacturer: json['manufacturer'] as String? ?? '',
-      colorName: json['colorName'] as String? ?? '',
-      colorHex: json['colorHex'] as String? ?? '',
-      diameter: (json['diameter'] as num?)?.toDouble(),
-      printTempMin: (json['printTempMin'] as num?)?.toInt(),
-      printTempMax: (json['printTempMax'] as num?)?.toInt(),
-      bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
-      bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
-      density: json['density'] == null
-          ? 1.24
-          : _doubleFromJson(json['density']),
-      type: json['type'] as String? ?? 'filament',
-      wavelength: (json['wavelength'] as num?)?.toInt(),
-      exposureTime: (json['exposureTime'] as num?)?.toDouble(),
-      bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
-      viscosity: (json['viscosity'] as num?)?.toDouble(),
-    );
+_$FilamentCreateImpl _$$FilamentCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$FilamentCreateImpl(
+  name: json['name'] as String,
+  material: json['material'] as String,
+  manufacturerId: json['manufacturerId'] as String?,
+  colorName: json['colorName'] as String? ?? '',
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  printTempMin: (json['printTempMin'] as num?)?.toInt(),
+  printTempMax: (json['printTempMax'] as num?)?.toInt(),
+  bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
+  bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
+  density: json['density'] == null ? 1.24 : _doubleFromJson(json['density']),
+  type: json['type'] as String? ?? 'filament',
+  wavelength: (json['wavelength'] as num?)?.toInt(),
+  exposureTime: (json['exposureTime'] as num?)?.toDouble(),
+  bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
+  viscosity: (json['viscosity'] as num?)?.toDouble(),
+  price: (json['price'] as num?)?.toDouble(),
+  netWeight: (json['netWeight'] as num?)?.toDouble(),
+  spoolWeight: (json['spoolWeight'] as num?)?.toDouble(),
+  articleNumber: json['articleNumber'] as String?,
+  comment: json['comment'] as String? ?? '',
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
 
 Map<String, dynamic> _$$FilamentCreateImplToJson(
   _$FilamentCreateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
   'material': instance.material,
-  'manufacturer': instance.manufacturer,
+  'manufacturerId': instance.manufacturerId,
   'colorName': instance.colorName,
-  'colorHex': instance.colorHex,
+  'colors': instance.colors,
   'diameter': instance.diameter,
   'printTempMin': instance.printTempMin,
   'printTempMax': instance.printTempMax,
@@ -47,75 +55,106 @@ Map<String, dynamic> _$$FilamentCreateImplToJson(
   'exposureTime': instance.exposureTime,
   'bottomExposureTime': instance.bottomExposureTime,
   'viscosity': instance.viscosity,
+  'price': instance.price,
+  'netWeight': instance.netWeight,
+  'spoolWeight': instance.spoolWeight,
+  'articleNumber': instance.articleNumber,
+  'comment': instance.comment,
+  'extraFields': instance.extraFields,
 };
 
-_$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(Map<String, dynamic> json) =>
-    _$FilamentUpdateImpl(
-      name: json['name'] as String,
-      material: json['material'] as String,
-      manufacturer: json['manufacturer'] as String? ?? '',
-      colorName: json['colorName'] as String? ?? '',
-      colorHex: json['colorHex'] as String? ?? '',
-      diameter: (json['diameter'] as num?)?.toDouble(),
-      printTempMin: (json['printTempMin'] as num?)?.toInt(),
-      printTempMax: (json['printTempMax'] as num?)?.toInt(),
-      bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
-      bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
-      density: json['density'] == null
-          ? 1.24
-          : _doubleFromJson(json['density']),
-      type: json['type'] as String? ?? 'filament',
-      wavelength: (json['wavelength'] as num?)?.toInt(),
-      exposureTime: (json['exposureTime'] as num?)?.toDouble(),
-      bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
-      viscosity: (json['viscosity'] as num?)?.toDouble(),
-    );
+_$FilamentUpdateImpl _$$FilamentUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$FilamentUpdateImpl(
+  name: json['name'] as String,
+  material: json['material'] as String,
+  manufacturerId: json['manufacturerId'] as String?,
+  colorName: json['colorName'] as String? ?? '',
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  printTempMin: (json['printTempMin'] as num?)?.toInt(),
+  printTempMax: (json['printTempMax'] as num?)?.toInt(),
+  bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
+  bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
+  density: _nullableDoubleFromJson(json['density']),
+  type: json['type'] as String? ?? 'filament',
+  wavelength: (json['wavelength'] as num?)?.toInt(),
+  exposureTime: (json['exposureTime'] as num?)?.toDouble(),
+  bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
+  viscosity: (json['viscosity'] as num?)?.toDouble(),
+  price: (json['price'] as num?)?.toDouble(),
+  netWeight: (json['netWeight'] as num?)?.toDouble(),
+  spoolWeight: (json['spoolWeight'] as num?)?.toDouble(),
+  articleNumber: json['articleNumber'] as String?,
+  comment: json['comment'] as String? ?? '',
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
 
 Map<String, dynamic> _$$FilamentUpdateImplToJson(
   _$FilamentUpdateImpl instance,
 ) => <String, dynamic>{
   'name': instance.name,
   'material': instance.material,
-  'manufacturer': instance.manufacturer,
+  'manufacturerId': instance.manufacturerId,
   'colorName': instance.colorName,
-  'colorHex': instance.colorHex,
+  'colors': instance.colors,
   'diameter': instance.diameter,
   'printTempMin': instance.printTempMin,
   'printTempMax': instance.printTempMax,
   'bedTempMin': instance.bedTempMin,
   'bedTempMax': instance.bedTempMax,
-  'density': _doubleToJson(instance.density),
+  'density': _nullableDoubleToJson(instance.density),
   'type': instance.type,
   'wavelength': instance.wavelength,
   'exposureTime': instance.exposureTime,
   'bottomExposureTime': instance.bottomExposureTime,
   'viscosity': instance.viscosity,
+  'price': instance.price,
+  'netWeight': instance.netWeight,
+  'spoolWeight': instance.spoolWeight,
+  'articleNumber': instance.articleNumber,
+  'comment': instance.comment,
+  'extraFields': instance.extraFields,
 };
 
-_$FilamentOutImpl _$$FilamentOutImplFromJson(Map<String, dynamic> json) =>
-    _$FilamentOutImpl(
-      id: json['id'] as String,
-      createdAt: _nullableDateTimeFromJson(json['createdAt']),
-      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
-      name: json['name'] as String,
-      material: json['material'] as String,
-      manufacturer: json['manufacturer'] as String? ?? '',
-      colorName: json['colorName'] as String? ?? '',
-      colorHex: json['colorHex'] as String? ?? '',
-      diameter: (json['diameter'] as num?)?.toDouble(),
-      printTempMin: (json['printTempMin'] as num?)?.toInt(),
-      printTempMax: (json['printTempMax'] as num?)?.toInt(),
-      bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
-      bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
-      density: json['density'] == null
-          ? 1.24
-          : _doubleFromJson(json['density']),
-      type: json['type'] as String? ?? 'filament',
-      wavelength: (json['wavelength'] as num?)?.toInt(),
-      exposureTime: (json['exposureTime'] as num?)?.toDouble(),
-      bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
-      viscosity: (json['viscosity'] as num?)?.toDouble(),
-    );
+_$FilamentOutImpl _$$FilamentOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$FilamentOutImpl(
+  id: json['id'] as String,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  name: json['name'] as String,
+  material: json['material'] as String,
+  manufacturerId: json['manufacturerId'] as String?,
+  manufacturer: json['manufacturer'] == null
+      ? null
+      : ManufacturerOut.fromJson(json['manufacturer'] as Map<String, dynamic>),
+  colorName: json['colorName'] as String? ?? '',
+  colors:
+      (json['colors'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  diameter: (json['diameter'] as num?)?.toDouble(),
+  printTempMin: (json['printTempMin'] as num?)?.toInt(),
+  printTempMax: (json['printTempMax'] as num?)?.toInt(),
+  bedTempMin: (json['bedTempMin'] as num?)?.toInt(),
+  bedTempMax: (json['bedTempMax'] as num?)?.toInt(),
+  density: json['density'] == null ? 1.24 : _doubleFromJson(json['density']),
+  type: json['type'] as String? ?? 'filament',
+  wavelength: (json['wavelength'] as num?)?.toInt(),
+  exposureTime: (json['exposureTime'] as num?)?.toDouble(),
+  bottomExposureTime: (json['bottomExposureTime'] as num?)?.toDouble(),
+  viscosity: (json['viscosity'] as num?)?.toDouble(),
+  price: (json['price'] as num?)?.toDouble(),
+  netWeight: (json['netWeight'] as num?)?.toDouble(),
+  spoolWeight: (json['spoolWeight'] as num?)?.toDouble(),
+  articleNumber: json['articleNumber'] as String?,
+  comment: json['comment'] as String? ?? '',
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
 
 Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
     <String, dynamic>{
@@ -124,9 +163,10 @@ Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
       'name': instance.name,
       'material': instance.material,
-      'manufacturer': instance.manufacturer,
+      'manufacturerId': instance.manufacturerId,
+      'manufacturer': instance.manufacturer?.toJson(),
       'colorName': instance.colorName,
-      'colorHex': instance.colorHex,
+      'colors': instance.colors,
       'diameter': instance.diameter,
       'printTempMin': instance.printTempMin,
       'printTempMax': instance.printTempMax,
@@ -138,11 +178,88 @@ Map<String, dynamic> _$$FilamentOutImplToJson(_$FilamentOutImpl instance) =>
       'exposureTime': instance.exposureTime,
       'bottomExposureTime': instance.bottomExposureTime,
       'viscosity': instance.viscosity,
+      'price': instance.price,
+      'netWeight': instance.netWeight,
+      'spoolWeight': instance.spoolWeight,
+      'articleNumber': instance.articleNumber,
+      'comment': instance.comment,
+      'extraFields': instance.extraFields,
     };
+
+_$ManufacturerCreateImpl _$$ManufacturerCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$ManufacturerCreateImpl(
+  name: json['name'] as String,
+  comment: json['comment'] as String? ?? '',
+  emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
+
+Map<String, dynamic> _$$ManufacturerCreateImplToJson(
+  _$ManufacturerCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'comment': instance.comment,
+  'emptySpoolWeight': instance.emptySpoolWeight,
+  'extraFields': instance.extraFields,
+};
+
+_$ManufacturerUpdateImpl _$$ManufacturerUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$ManufacturerUpdateImpl(
+  name: json['name'] as String,
+  comment: json['comment'] as String? ?? '',
+  emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
+  clearEmptySpoolWeight: json['clearEmptySpoolWeight'] as bool? ?? false,
+  extraFields: json['extraFields'] as Map<String, dynamic>?,
+  clearExtraFields: json['clearExtraFields'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$$ManufacturerUpdateImplToJson(
+  _$ManufacturerUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'comment': instance.comment,
+  'emptySpoolWeight': instance.emptySpoolWeight,
+  'clearEmptySpoolWeight': instance.clearEmptySpoolWeight,
+  'extraFields': instance.extraFields,
+  'clearExtraFields': instance.clearExtraFields,
+};
+
+_$ManufacturerOutImpl _$$ManufacturerOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ManufacturerOutImpl(
+  id: json['id'] as String,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+  name: json['name'] as String,
+  comment: json['comment'] as String? ?? '',
+  emptySpoolWeight: (json['emptySpoolWeight'] as num?)?.toDouble(),
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+);
+
+Map<String, dynamic> _$$ManufacturerOutImplToJson(
+  _$ManufacturerOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+  'name': instance.name,
+  'comment': instance.comment,
+  'emptySpoolWeight': instance.emptySpoolWeight,
+  'extraFields': instance.extraFields,
+};
 
 _$SpoolCreateImpl _$$SpoolCreateImplFromJson(Map<String, dynamic> json) =>
     _$SpoolCreateImpl(
-      weightTotal: _doubleFromJson(json['weightTotal']),
+      weightTotal: json['weightTotal'] == null
+          ? 0
+          : _doubleFromJson(json['weightTotal']),
+      weightUsed: json['weightUsed'] == null
+          ? 0
+          : _doubleFromJson(json['weightUsed']),
       price: json['price'] == null ? 0 : _doubleFromJson(json['price']),
       purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
       lotNumber: json['lotNumber'] as String?,
@@ -151,11 +268,16 @@ _$SpoolCreateImpl _$$SpoolCreateImplFromJson(Map<String, dynamic> json) =>
       materialId: json['materialId'] as String,
       locationId: json['locationId'] as String?,
       volumeTotal: _nullableDoubleFromJson(json['volumeTotal']),
+      emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+      extraFields:
+          json['extraFields'] as Map<String, dynamic>? ??
+          const <String, dynamic>{},
     );
 
 Map<String, dynamic> _$$SpoolCreateImplToJson(_$SpoolCreateImpl instance) =>
     <String, dynamic>{
       'weightTotal': _doubleToJson(instance.weightTotal),
+      'weightUsed': _doubleToJson(instance.weightUsed),
       'price': _doubleToJson(instance.price),
       'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
       'lotNumber': instance.lotNumber,
@@ -164,7 +286,50 @@ Map<String, dynamic> _$$SpoolCreateImplToJson(_$SpoolCreateImpl instance) =>
       'materialId': instance.materialId,
       'locationId': instance.locationId,
       'volumeTotal': _nullableDoubleToJson(instance.volumeTotal),
+      'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+      'extraFields': instance.extraFields,
     };
+
+_$SpoolBatchCreateImpl _$$SpoolBatchCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$SpoolBatchCreateImpl(
+  weightTotal: json['weightTotal'] == null
+      ? 0
+      : _doubleFromJson(json['weightTotal']),
+  weightUsed: json['weightUsed'] == null
+      ? 0
+      : _doubleFromJson(json['weightUsed']),
+  price: json['price'] == null ? 0 : _doubleFromJson(json['price']),
+  purchaseDate: _nullableDateTimeFromJson(json['purchaseDate']),
+  lotNumber: json['lotNumber'] as String?,
+  notes: json['notes'] as String? ?? '',
+  visibility: json['visibility'] as String? ?? 'home',
+  materialId: json['materialId'] as String,
+  locationId: json['locationId'] as String?,
+  volumeTotal: _nullableDoubleFromJson(json['volumeTotal']),
+  emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+  extraFields:
+      json['extraFields'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  count: (json['count'] as num?)?.toInt() ?? 1,
+);
+
+Map<String, dynamic> _$$SpoolBatchCreateImplToJson(
+  _$SpoolBatchCreateImpl instance,
+) => <String, dynamic>{
+  'weightTotal': _doubleToJson(instance.weightTotal),
+  'weightUsed': _doubleToJson(instance.weightUsed),
+  'price': _doubleToJson(instance.price),
+  'purchaseDate': _nullableDateTimeToJson(instance.purchaseDate),
+  'lotNumber': instance.lotNumber,
+  'notes': instance.notes,
+  'visibility': instance.visibility,
+  'materialId': instance.materialId,
+  'locationId': instance.locationId,
+  'volumeTotal': _nullableDoubleToJson(instance.volumeTotal),
+  'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+  'extraFields': instance.extraFields,
+  'count': instance.count,
+};
 
 _$SpoolUpdateImpl _$$SpoolUpdateImplFromJson(Map<String, dynamic> json) =>
     _$SpoolUpdateImpl(
@@ -178,8 +343,12 @@ _$SpoolUpdateImpl _$$SpoolUpdateImplFromJson(Map<String, dynamic> json) =>
       visibility: json['visibility'] as String?,
       materialId: json['materialId'] as String?,
       locationId: json['locationId'] as String?,
+      clearLocationId: json['clearLocationId'] as bool? ?? false,
       volumeTotal: _nullableDoubleFromJson(json['volumeTotal']),
       volumeUsed: _nullableDoubleFromJson(json['volumeUsed']),
+      emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+      extraFields: json['extraFields'] as Map<String, dynamic>?,
+      clearExtraFields: json['clearExtraFields'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$SpoolUpdateImplToJson(_$SpoolUpdateImpl instance) =>
@@ -194,8 +363,12 @@ Map<String, dynamic> _$$SpoolUpdateImplToJson(_$SpoolUpdateImpl instance) =>
       'visibility': instance.visibility,
       'materialId': instance.materialId,
       'locationId': instance.locationId,
+      'clearLocationId': instance.clearLocationId,
       'volumeTotal': _nullableDoubleToJson(instance.volumeTotal),
       'volumeUsed': _nullableDoubleToJson(instance.volumeUsed),
+      'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+      'extraFields': instance.extraFields,
+      'clearExtraFields': instance.clearExtraFields,
     };
 
 _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
@@ -227,6 +400,11 @@ _$SpoolOutImpl _$$SpoolOutImplFromJson(Map<String, dynamic> json) =>
       volumeTotal: _nullableDoubleFromJson(json['volumeTotal']),
       volumeUsed: _nullableDoubleFromJson(json['volumeUsed']),
       volumeRemaining: _nullableDoubleFromJson(json['volumeRemaining']),
+      emptySpoolWeight: _nullableDoubleFromJson(json['emptySpoolWeight']),
+      lastUsedAt: _nullableDateTimeFromJson(json['lastUsedAt']),
+      extraFields:
+          json['extraFields'] as Map<String, dynamic>? ??
+          const <String, dynamic>{},
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
     );
@@ -250,6 +428,9 @@ Map<String, dynamic> _$$SpoolOutImplToJson(_$SpoolOutImpl instance) =>
       'volumeTotal': _nullableDoubleToJson(instance.volumeTotal),
       'volumeUsed': _nullableDoubleToJson(instance.volumeUsed),
       'volumeRemaining': _nullableDoubleToJson(instance.volumeRemaining),
+      'emptySpoolWeight': _nullableDoubleToJson(instance.emptySpoolWeight),
+      'lastUsedAt': _nullableDateTimeToJson(instance.lastUsedAt),
+      'extraFields': instance.extraFields,
       'createdAt': _nullableDateTimeToJson(instance.createdAt),
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
     };
@@ -277,6 +458,9 @@ _$PrintJobCreateImpl _$$PrintJobCreateImplFromJson(Map<String, dynamic> json) =>
       printedAt: DateTime.parse(json['printedAt'] as String),
       printerName: json['printerName'] as String? ?? '',
       notes: json['notes'] as String? ?? '',
+      source: json['source'] as String? ?? 'manual',
+      moonrakerJobId: json['moonrakerJobId'] as String?,
+      printerId: json['printerId'] as String?,
     );
 
 Map<String, dynamic> _$$PrintJobCreateImplToJson(
@@ -289,6 +473,9 @@ Map<String, dynamic> _$$PrintJobCreateImplToJson(
   'printedAt': instance.printedAt.toIso8601String(),
   'printerName': instance.printerName,
   'notes': instance.notes,
+  'source': instance.source,
+  if (instance.moonrakerJobId case final value?) 'moonrakerJobId': value,
+  if (instance.printerId case final value?) 'printerId': value,
 };
 
 _$PrintJobUpdateImpl _$$PrintJobUpdateImplFromJson(Map<String, dynamic> json) =>
@@ -304,12 +491,13 @@ _$PrintJobUpdateImpl _$$PrintJobUpdateImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$PrintJobUpdateImplToJson(
   _$PrintJobUpdateImpl instance,
 ) => <String, dynamic>{
-  'name': instance.name,
-  'durationMins': instance.durationMins,
-  'status': instance.status,
-  'printedAt': _nullableDateTimeToJson(instance.printedAt),
-  'printerName': instance.printerName,
-  'notes': instance.notes,
+  if (instance.name case final value?) 'name': value,
+  if (instance.durationMins case final value?) 'durationMins': value,
+  if (instance.status case final value?) 'status': value,
+  if (_nullableDateTimeToJson(instance.printedAt) case final value?)
+    'printedAt': value,
+  if (instance.printerName case final value?) 'printerName': value,
+  if (instance.notes case final value?) 'notes': value,
 };
 
 _$PrintJobOutImpl _$$PrintJobOutImplFromJson(Map<String, dynamic> json) =>
@@ -325,6 +513,9 @@ _$PrintJobOutImpl _$$PrintJobOutImplFromJson(Map<String, dynamic> json) =>
       printerName: json['printerName'] as String? ?? '',
       notes: json['notes'] as String? ?? '',
       spoolId: json['spoolId'] as String? ?? '',
+      source: json['source'] as String? ?? 'manual',
+      moonrakerJobId: json['moonrakerJobId'] as String?,
+      printerId: json['printerId'] as String?,
       createdAt: _nullableDateTimeFromJson(json['createdAt']),
       updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
     );
@@ -340,6 +531,9 @@ Map<String, dynamic> _$$PrintJobOutImplToJson(_$PrintJobOutImpl instance) =>
       'printerName': instance.printerName,
       'notes': instance.notes,
       'spoolId': instance.spoolId,
+      'source': instance.source,
+      'moonrakerJobId': instance.moonrakerJobId,
+      'printerId': instance.printerId,
       'createdAt': _nullableDateTimeToJson(instance.createdAt),
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
     };
@@ -695,12 +889,12 @@ _$WeightHistoryEntryImpl _$$WeightHistoryEntryImplFromJson(
   Map<String, dynamic> json,
 ) => _$WeightHistoryEntryImpl(
   id: json['id'] as String,
-  source: json['source'] as String? ?? '',
+  source: json['source'] as String? ?? 'manual',
   delta: json['delta'] == null ? 0 : _doubleFromJson(json['delta']),
   resultingWeight: json['resultingWeight'] == null
       ? 0
       : _doubleFromJson(json['resultingWeight']),
-  reason: json['reason'] as String? ?? '',
+  printJobId: json['printJobId'] as String?,
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
 );
 
@@ -711,8 +905,28 @@ Map<String, dynamic> _$$WeightHistoryEntryImplToJson(
   'source': instance.source,
   'delta': _doubleToJson(instance.delta),
   'resultingWeight': _doubleToJson(instance.resultingWeight),
-  'reason': instance.reason,
+  'printJobId': instance.printJobId,
   'createdAt': _nullableDateTimeToJson(instance.createdAt),
+};
+
+_$PaginatedResultImpl<T> _$$PaginatedResultImplFromJson<T>(
+  Map<String, dynamic> json,
+  T Function(Object? json) fromJsonT,
+) => _$PaginatedResultImpl<T>(
+  items: (json['items'] as List<dynamic>).map(fromJsonT).toList(),
+  total: (json['total'] as num?)?.toInt(),
+  page: (json['page'] as num?)?.toInt(),
+  pageSize: (json['pageSize'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$$PaginatedResultImplToJson<T>(
+  _$PaginatedResultImpl<T> instance,
+  Object? Function(T value) toJsonT,
+) => <String, dynamic>{
+  'items': instance.items.map(toJsonT).toList(),
+  'total': instance.total,
+  'page': instance.page,
+  'pageSize': instance.pageSize,
 };
 
 _$WeightHistoryListImpl _$$WeightHistoryListImplFromJson(
@@ -731,19 +945,18 @@ Map<String, dynamic> _$$WeightHistoryListImplToJson(
   'entries': instance.entries.map((e) => e.toJson()).toList(),
 };
 
-_$SpoolCreateListImpl _$$SpoolCreateListImplFromJson(
+_$BulkSpoolRequestImpl _$$BulkSpoolRequestImplFromJson(
   Map<String, dynamic> json,
-) => _$SpoolCreateListImpl(
-  spools: (json['spools'] as List<dynamic>)
-      .map((e) => SpoolCreate.fromJson(e as Map<String, dynamic>))
-      .toList(),
+) => _$BulkSpoolRequestImpl(
+  action: json['action'] as String,
+  ids:
+      (json['ids'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
 );
 
-Map<String, dynamic> _$$SpoolCreateListImplToJson(
-  _$SpoolCreateListImpl instance,
-) => <String, dynamic>{
-  'spools': instance.spools.map((e) => e.toJson()).toList(),
-};
+Map<String, dynamic> _$$BulkSpoolRequestImplToJson(
+  _$BulkSpoolRequestImpl instance,
+) => <String, dynamic>{'action': instance.action, 'ids': instance.ids};
 
 _$BulkSpoolActionImpl _$$BulkSpoolActionImplFromJson(
   Map<String, dynamic> json,
@@ -752,22 +965,6 @@ _$BulkSpoolActionImpl _$$BulkSpoolActionImplFromJson(
 Map<String, dynamic> _$$BulkSpoolActionImplToJson(
   _$BulkSpoolActionImpl instance,
 ) => <String, dynamic>{'action': instance.action};
-
-_$BulkOperationRequestImpl _$$BulkOperationRequestImplFromJson(
-  Map<String, dynamic> json,
-) => _$BulkOperationRequestImpl(
-  spoolIds: (json['spoolIds'] as List<dynamic>)
-      .map((e) => e as String)
-      .toList(),
-  action: json['action'] as String,
-);
-
-Map<String, dynamic> _$$BulkOperationRequestImplToJson(
-  _$BulkOperationRequestImpl instance,
-) => <String, dynamic>{
-  'spoolIds': instance.spoolIds,
-  'action': instance.action,
-};
 
 _$BulkOperationResultImpl _$$BulkOperationResultImplFromJson(
   Map<String, dynamic> json,

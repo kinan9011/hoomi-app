@@ -37,9 +37,11 @@ class _PrintingFilamentFormDialogState
     super.initState();
     final e = widget.existing;
     _nameCtrl = TextEditingController(text: e?.name ?? '');
-    _manufacturerCtrl = TextEditingController(text: e?.manufacturer ?? '');
+    _manufacturerCtrl = TextEditingController(
+        text: e?.manufacturer?.name ?? '');
     _materialTypeCtrl = TextEditingController(text: e?.material ?? '');
-    _colorHexCtrl = TextEditingController(text: e?.colorHex ?? '');
+    _colorHexCtrl = TextEditingController(
+        text: e != null && e.colors.isNotEmpty ? e.colors.first : '');
     _isResin = e?.type == 'resin';
   }
 
@@ -72,8 +74,8 @@ class _PrintingFilamentFormDialogState
           FilamentUpdate(
             name: name,
             material: material.isEmpty ? type : material,
-            manufacturer: manufacturer,
-            colorHex: colorHex,
+            manufacturerId: manufacturer.isEmpty ? null : manufacturer,
+            colors: [colorHex],
             type: type,
           ),
         );
@@ -82,8 +84,8 @@ class _PrintingFilamentFormDialogState
           FilamentCreate(
             name: name,
             material: material.isEmpty ? type : material,
-            manufacturer: manufacturer,
-            colorHex: colorHex,
+            manufacturerId: manufacturer.isEmpty ? null : manufacturer,
+            colors: [colorHex],
             type: type,
           ),
         );

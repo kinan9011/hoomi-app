@@ -23,9 +23,9 @@ FilamentCreate _$FilamentCreateFromJson(Map<String, dynamic> json) {
 mixin _$FilamentCreate {
   String get name => throw _privateConstructorUsedError;
   String get material => throw _privateConstructorUsedError;
-  String get manufacturer => throw _privateConstructorUsedError;
+  String? get manufacturerId => throw _privateConstructorUsedError;
   String get colorName => throw _privateConstructorUsedError;
-  String get colorHex => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
   double? get diameter => throw _privateConstructorUsedError;
   int? get printTempMin => throw _privateConstructorUsedError;
   int? get printTempMax => throw _privateConstructorUsedError;
@@ -38,6 +38,12 @@ mixin _$FilamentCreate {
   double? get exposureTime => throw _privateConstructorUsedError;
   double? get bottomExposureTime => throw _privateConstructorUsedError;
   double? get viscosity => throw _privateConstructorUsedError;
+  double? get price => throw _privateConstructorUsedError;
+  double? get netWeight => throw _privateConstructorUsedError;
+  double? get spoolWeight => throw _privateConstructorUsedError;
+  String? get articleNumber => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -59,9 +65,9 @@ abstract class $FilamentCreateCopyWith<$Res> {
   $Res call({
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -73,6 +79,12 @@ abstract class $FilamentCreateCopyWith<$Res> {
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -93,9 +105,9 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
   $Res call({
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
@@ -107,6 +119,12 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _value.copyWith(
@@ -118,18 +136,18 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
                 ? _value.material
                 : material // ignore: cast_nullable_to_non_nullable
                       as String,
-            manufacturer: null == manufacturer
-                ? _value.manufacturer
-                : manufacturer // ignore: cast_nullable_to_non_nullable
-                      as String,
+            manufacturerId: freezed == manufacturerId
+                ? _value.manufacturerId
+                : manufacturerId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             colorName: null == colorName
                 ? _value.colorName
                 : colorName // ignore: cast_nullable_to_non_nullable
                       as String,
-            colorHex: null == colorHex
-                ? _value.colorHex
-                : colorHex // ignore: cast_nullable_to_non_nullable
-                      as String,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
             diameter: freezed == diameter
                 ? _value.diameter
                 : diameter // ignore: cast_nullable_to_non_nullable
@@ -174,6 +192,30 @@ class _$FilamentCreateCopyWithImpl<$Res, $Val extends FilamentCreate>
                 ? _value.viscosity
                 : viscosity // ignore: cast_nullable_to_non_nullable
                       as double?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            netWeight: freezed == netWeight
+                ? _value.netWeight
+                : netWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolWeight: freezed == spoolWeight
+                ? _value.spoolWeight
+                : spoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            articleNumber: freezed == articleNumber
+                ? _value.articleNumber
+                : articleNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -192,9 +234,9 @@ abstract class _$$FilamentCreateImplCopyWith<$Res>
   $Res call({
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -206,6 +248,12 @@ abstract class _$$FilamentCreateImplCopyWith<$Res>
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -225,9 +273,9 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
   $Res call({
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
@@ -239,6 +287,12 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _$FilamentCreateImpl(
@@ -250,18 +304,18 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
             ? _value.material
             : material // ignore: cast_nullable_to_non_nullable
                   as String,
-        manufacturer: null == manufacturer
-            ? _value.manufacturer
-            : manufacturer // ignore: cast_nullable_to_non_nullable
-                  as String,
+        manufacturerId: freezed == manufacturerId
+            ? _value.manufacturerId
+            : manufacturerId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         colorName: null == colorName
             ? _value.colorName
             : colorName // ignore: cast_nullable_to_non_nullable
                   as String,
-        colorHex: null == colorHex
-            ? _value.colorHex
-            : colorHex // ignore: cast_nullable_to_non_nullable
-                  as String,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
         diameter: freezed == diameter
             ? _value.diameter
             : diameter // ignore: cast_nullable_to_non_nullable
@@ -306,6 +360,30 @@ class __$$FilamentCreateImplCopyWithImpl<$Res>
             ? _value.viscosity
             : viscosity // ignore: cast_nullable_to_non_nullable
                   as double?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        netWeight: freezed == netWeight
+            ? _value.netWeight
+            : netWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolWeight: freezed == spoolWeight
+            ? _value.spoolWeight
+            : spoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        articleNumber: freezed == articleNumber
+            ? _value.articleNumber
+            : articleNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -317,9 +395,9 @@ class _$FilamentCreateImpl implements _FilamentCreate {
   const _$FilamentCreateImpl({
     required this.name,
     required this.material,
-    this.manufacturer = '',
+    this.manufacturerId,
     this.colorName = '',
-    this.colorHex = '',
+    final List<String> colors = const <String>[],
     this.diameter,
     this.printTempMin,
     this.printTempMax,
@@ -332,7 +410,14 @@ class _$FilamentCreateImpl implements _FilamentCreate {
     this.exposureTime,
     this.bottomExposureTime,
     this.viscosity,
-  });
+    this.price,
+    this.netWeight,
+    this.spoolWeight,
+    this.articleNumber,
+    this.comment = '',
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _colors = colors,
+       _extraFields = extraFields;
 
   factory _$FilamentCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$FilamentCreateImplFromJson(json);
@@ -342,14 +427,19 @@ class _$FilamentCreateImpl implements _FilamentCreate {
   @override
   final String material;
   @override
-  @JsonKey()
-  final String manufacturer;
+  final String? manufacturerId;
   @override
   @JsonKey()
   final String colorName;
+  final List<String> _colors;
   @override
   @JsonKey()
-  final String colorHex;
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
   @override
   final double? diameter;
   @override
@@ -374,10 +464,29 @@ class _$FilamentCreateImpl implements _FilamentCreate {
   final double? bottomExposureTime;
   @override
   final double? viscosity;
+  @override
+  final double? price;
+  @override
+  final double? netWeight;
+  @override
+  final double? spoolWeight;
+  @override
+  final String? articleNumber;
+  @override
+  @JsonKey()
+  final String comment;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
 
   @override
   String toString() {
-    return 'FilamentCreate(name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+    return 'FilamentCreate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
   }
 
   @override
@@ -388,12 +497,11 @@ class _$FilamentCreateImpl implements _FilamentCreate {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.material, material) ||
                 other.material == material) &&
-            (identical(other.manufacturer, manufacturer) ||
-                other.manufacturer == manufacturer) &&
+            (identical(other.manufacturerId, manufacturerId) ||
+                other.manufacturerId == manufacturerId) &&
             (identical(other.colorName, colorName) ||
                 other.colorName == colorName) &&
-            (identical(other.colorHex, colorHex) ||
-                other.colorHex == colorHex) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
             (identical(other.diameter, diameter) ||
                 other.diameter == diameter) &&
             (identical(other.printTempMin, printTempMin) ||
@@ -413,18 +521,30 @@ class _$FilamentCreateImpl implements _FilamentCreate {
             (identical(other.bottomExposureTime, bottomExposureTime) ||
                 other.bottomExposureTime == bottomExposureTime) &&
             (identical(other.viscosity, viscosity) ||
-                other.viscosity == viscosity));
+                other.viscosity == viscosity) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.netWeight, netWeight) ||
+                other.netWeight == netWeight) &&
+            (identical(other.spoolWeight, spoolWeight) ||
+                other.spoolWeight == spoolWeight) &&
+            (identical(other.articleNumber, articleNumber) ||
+                other.articleNumber == articleNumber) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     name,
     material,
-    manufacturer,
+    manufacturerId,
     colorName,
-    colorHex,
+    const DeepCollectionEquality().hash(_colors),
     diameter,
     printTempMin,
     printTempMax,
@@ -436,7 +556,13 @@ class _$FilamentCreateImpl implements _FilamentCreate {
     exposureTime,
     bottomExposureTime,
     viscosity,
-  );
+    price,
+    netWeight,
+    spoolWeight,
+    articleNumber,
+    comment,
+    const DeepCollectionEquality().hash(_extraFields),
+  ]);
 
   /// Create a copy of FilamentCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -459,9 +585,9 @@ abstract class _FilamentCreate implements FilamentCreate {
   const factory _FilamentCreate({
     required final String name,
     required final String material,
-    final String manufacturer,
+    final String? manufacturerId,
     final String colorName,
-    final String colorHex,
+    final List<String> colors,
     final double? diameter,
     final int? printTempMin,
     final int? printTempMax,
@@ -474,6 +600,12 @@ abstract class _FilamentCreate implements FilamentCreate {
     final double? exposureTime,
     final double? bottomExposureTime,
     final double? viscosity,
+    final double? price,
+    final double? netWeight,
+    final double? spoolWeight,
+    final String? articleNumber,
+    final String comment,
+    final Map<String, dynamic> extraFields,
   }) = _$FilamentCreateImpl;
 
   factory _FilamentCreate.fromJson(Map<String, dynamic> json) =
@@ -484,11 +616,11 @@ abstract class _FilamentCreate implements FilamentCreate {
   @override
   String get material;
   @override
-  String get manufacturer;
+  String? get manufacturerId;
   @override
   String get colorName;
   @override
-  String get colorHex;
+  List<String> get colors;
   @override
   double? get diameter;
   @override
@@ -512,6 +644,18 @@ abstract class _FilamentCreate implements FilamentCreate {
   double? get bottomExposureTime;
   @override
   double? get viscosity;
+  @override
+  double? get price;
+  @override
+  double? get netWeight;
+  @override
+  double? get spoolWeight;
+  @override
+  String? get articleNumber;
+  @override
+  String get comment;
+  @override
+  Map<String, dynamic> get extraFields;
 
   /// Create a copy of FilamentCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -529,21 +673,27 @@ FilamentUpdate _$FilamentUpdateFromJson(Map<String, dynamic> json) {
 mixin _$FilamentUpdate {
   String get name => throw _privateConstructorUsedError;
   String get material => throw _privateConstructorUsedError;
-  String get manufacturer => throw _privateConstructorUsedError;
+  String? get manufacturerId => throw _privateConstructorUsedError;
   String get colorName => throw _privateConstructorUsedError;
-  String get colorHex => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
   double? get diameter => throw _privateConstructorUsedError;
   int? get printTempMin => throw _privateConstructorUsedError;
   int? get printTempMax => throw _privateConstructorUsedError;
   int? get bedTempMin => throw _privateConstructorUsedError;
   int? get bedTempMax => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get density => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get density => throw _privateConstructorUsedError;
   String get type => throw _privateConstructorUsedError;
   int? get wavelength => throw _privateConstructorUsedError;
   double? get exposureTime => throw _privateConstructorUsedError;
   double? get bottomExposureTime => throw _privateConstructorUsedError;
   double? get viscosity => throw _privateConstructorUsedError;
+  double? get price => throw _privateConstructorUsedError;
+  double? get netWeight => throw _privateConstructorUsedError;
+  double? get spoolWeight => throw _privateConstructorUsedError;
+  String? get articleNumber => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -565,20 +715,27 @@ abstract class $FilamentUpdateCopyWith<$Res> {
   $Res call({
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
     int? bedTempMin,
     int? bedTempMax,
-    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? density,
     String type,
     int? wavelength,
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -599,20 +756,26 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
   $Res call({
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
     Object? bedTempMin = freezed,
     Object? bedTempMax = freezed,
-    Object? density = null,
+    Object? density = freezed,
     Object? type = null,
     Object? wavelength = freezed,
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _value.copyWith(
@@ -624,18 +787,18 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
                 ? _value.material
                 : material // ignore: cast_nullable_to_non_nullable
                       as String,
-            manufacturer: null == manufacturer
-                ? _value.manufacturer
-                : manufacturer // ignore: cast_nullable_to_non_nullable
-                      as String,
+            manufacturerId: freezed == manufacturerId
+                ? _value.manufacturerId
+                : manufacturerId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             colorName: null == colorName
                 ? _value.colorName
                 : colorName // ignore: cast_nullable_to_non_nullable
                       as String,
-            colorHex: null == colorHex
-                ? _value.colorHex
-                : colorHex // ignore: cast_nullable_to_non_nullable
-                      as String,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
             diameter: freezed == diameter
                 ? _value.diameter
                 : diameter // ignore: cast_nullable_to_non_nullable
@@ -656,10 +819,10 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
                 ? _value.bedTempMax
                 : bedTempMax // ignore: cast_nullable_to_non_nullable
                       as int?,
-            density: null == density
+            density: freezed == density
                 ? _value.density
                 : density // ignore: cast_nullable_to_non_nullable
-                      as double,
+                      as double?,
             type: null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -680,6 +843,30 @@ class _$FilamentUpdateCopyWithImpl<$Res, $Val extends FilamentUpdate>
                 ? _value.viscosity
                 : viscosity // ignore: cast_nullable_to_non_nullable
                       as double?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            netWeight: freezed == netWeight
+                ? _value.netWeight
+                : netWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolWeight: freezed == spoolWeight
+                ? _value.spoolWeight
+                : spoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            articleNumber: freezed == articleNumber
+                ? _value.articleNumber
+                : articleNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -698,20 +885,27 @@ abstract class _$$FilamentUpdateImplCopyWith<$Res>
   $Res call({
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
     int? bedTempMin,
     int? bedTempMax,
-    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double density,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? density,
     String type,
     int? wavelength,
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -731,20 +925,26 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
   $Res call({
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
     Object? bedTempMin = freezed,
     Object? bedTempMax = freezed,
-    Object? density = null,
+    Object? density = freezed,
     Object? type = null,
     Object? wavelength = freezed,
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _$FilamentUpdateImpl(
@@ -756,18 +956,18 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
             ? _value.material
             : material // ignore: cast_nullable_to_non_nullable
                   as String,
-        manufacturer: null == manufacturer
-            ? _value.manufacturer
-            : manufacturer // ignore: cast_nullable_to_non_nullable
-                  as String,
+        manufacturerId: freezed == manufacturerId
+            ? _value.manufacturerId
+            : manufacturerId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         colorName: null == colorName
             ? _value.colorName
             : colorName // ignore: cast_nullable_to_non_nullable
                   as String,
-        colorHex: null == colorHex
-            ? _value.colorHex
-            : colorHex // ignore: cast_nullable_to_non_nullable
-                  as String,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
         diameter: freezed == diameter
             ? _value.diameter
             : diameter // ignore: cast_nullable_to_non_nullable
@@ -788,10 +988,10 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
             ? _value.bedTempMax
             : bedTempMax // ignore: cast_nullable_to_non_nullable
                   as int?,
-        density: null == density
+        density: freezed == density
             ? _value.density
             : density // ignore: cast_nullable_to_non_nullable
-                  as double,
+                  as double?,
         type: null == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -812,6 +1012,30 @@ class __$$FilamentUpdateImplCopyWithImpl<$Res>
             ? _value.viscosity
             : viscosity // ignore: cast_nullable_to_non_nullable
                   as double?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        netWeight: freezed == netWeight
+            ? _value.netWeight
+            : netWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolWeight: freezed == spoolWeight
+            ? _value.spoolWeight
+            : spoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        articleNumber: freezed == articleNumber
+            ? _value.articleNumber
+            : articleNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -823,22 +1047,29 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
   const _$FilamentUpdateImpl({
     required this.name,
     required this.material,
-    this.manufacturer = '',
+    this.manufacturerId,
     this.colorName = '',
-    this.colorHex = '',
+    final List<String> colors = const <String>[],
     this.diameter,
     this.printTempMin,
     this.printTempMax,
     this.bedTempMin,
     this.bedTempMax,
-    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    this.density = 1.24,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.density,
     this.type = 'filament',
     this.wavelength,
     this.exposureTime,
     this.bottomExposureTime,
     this.viscosity,
-  });
+    this.price,
+    this.netWeight,
+    this.spoolWeight,
+    this.articleNumber,
+    this.comment = '',
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _colors = colors,
+       _extraFields = extraFields;
 
   factory _$FilamentUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$FilamentUpdateImplFromJson(json);
@@ -848,14 +1079,19 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
   @override
   final String material;
   @override
-  @JsonKey()
-  final String manufacturer;
+  final String? manufacturerId;
   @override
   @JsonKey()
   final String colorName;
+  final List<String> _colors;
   @override
   @JsonKey()
-  final String colorHex;
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
   @override
   final double? diameter;
   @override
@@ -867,8 +1103,8 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
   @override
   final int? bedTempMax;
   @override
-  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  final double density;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? density;
   @override
   @JsonKey()
   final String type;
@@ -880,10 +1116,29 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
   final double? bottomExposureTime;
   @override
   final double? viscosity;
+  @override
+  final double? price;
+  @override
+  final double? netWeight;
+  @override
+  final double? spoolWeight;
+  @override
+  final String? articleNumber;
+  @override
+  @JsonKey()
+  final String comment;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
 
   @override
   String toString() {
-    return 'FilamentUpdate(name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+    return 'FilamentUpdate(name: $name, material: $material, manufacturerId: $manufacturerId, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
   }
 
   @override
@@ -894,12 +1149,11 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.material, material) ||
                 other.material == material) &&
-            (identical(other.manufacturer, manufacturer) ||
-                other.manufacturer == manufacturer) &&
+            (identical(other.manufacturerId, manufacturerId) ||
+                other.manufacturerId == manufacturerId) &&
             (identical(other.colorName, colorName) ||
                 other.colorName == colorName) &&
-            (identical(other.colorHex, colorHex) ||
-                other.colorHex == colorHex) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
             (identical(other.diameter, diameter) ||
                 other.diameter == diameter) &&
             (identical(other.printTempMin, printTempMin) ||
@@ -919,18 +1173,30 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
             (identical(other.bottomExposureTime, bottomExposureTime) ||
                 other.bottomExposureTime == bottomExposureTime) &&
             (identical(other.viscosity, viscosity) ||
-                other.viscosity == viscosity));
+                other.viscosity == viscosity) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.netWeight, netWeight) ||
+                other.netWeight == netWeight) &&
+            (identical(other.spoolWeight, spoolWeight) ||
+                other.spoolWeight == spoolWeight) &&
+            (identical(other.articleNumber, articleNumber) ||
+                other.articleNumber == articleNumber) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     name,
     material,
-    manufacturer,
+    manufacturerId,
     colorName,
-    colorHex,
+    const DeepCollectionEquality().hash(_colors),
     diameter,
     printTempMin,
     printTempMax,
@@ -942,7 +1208,13 @@ class _$FilamentUpdateImpl implements _FilamentUpdate {
     exposureTime,
     bottomExposureTime,
     viscosity,
-  );
+    price,
+    netWeight,
+    spoolWeight,
+    articleNumber,
+    comment,
+    const DeepCollectionEquality().hash(_extraFields),
+  ]);
 
   /// Create a copy of FilamentUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -965,21 +1237,27 @@ abstract class _FilamentUpdate implements FilamentUpdate {
   const factory _FilamentUpdate({
     required final String name,
     required final String material,
-    final String manufacturer,
+    final String? manufacturerId,
     final String colorName,
-    final String colorHex,
+    final List<String> colors,
     final double? diameter,
     final int? printTempMin,
     final int? printTempMax,
     final int? bedTempMin,
     final int? bedTempMax,
-    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    final double density,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? density,
     final String type,
     final int? wavelength,
     final double? exposureTime,
     final double? bottomExposureTime,
     final double? viscosity,
+    final double? price,
+    final double? netWeight,
+    final double? spoolWeight,
+    final String? articleNumber,
+    final String comment,
+    final Map<String, dynamic> extraFields,
   }) = _$FilamentUpdateImpl;
 
   factory _FilamentUpdate.fromJson(Map<String, dynamic> json) =
@@ -990,11 +1268,11 @@ abstract class _FilamentUpdate implements FilamentUpdate {
   @override
   String get material;
   @override
-  String get manufacturer;
+  String? get manufacturerId;
   @override
   String get colorName;
   @override
-  String get colorHex;
+  List<String> get colors;
   @override
   double? get diameter;
   @override
@@ -1006,8 +1284,8 @@ abstract class _FilamentUpdate implements FilamentUpdate {
   @override
   int? get bedTempMax;
   @override
-  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-  double get density;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get density;
   @override
   String get type;
   @override
@@ -1018,6 +1296,18 @@ abstract class _FilamentUpdate implements FilamentUpdate {
   double? get bottomExposureTime;
   @override
   double? get viscosity;
+  @override
+  double? get price;
+  @override
+  double? get netWeight;
+  @override
+  double? get spoolWeight;
+  @override
+  String? get articleNumber;
+  @override
+  String get comment;
+  @override
+  Map<String, dynamic> get extraFields;
 
   /// Create a copy of FilamentUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -1040,9 +1330,10 @@ mixin _$FilamentOut {
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get material => throw _privateConstructorUsedError;
-  String get manufacturer => throw _privateConstructorUsedError;
+  String? get manufacturerId => throw _privateConstructorUsedError;
+  ManufacturerOut? get manufacturer => throw _privateConstructorUsedError;
   String get colorName => throw _privateConstructorUsedError;
-  String get colorHex => throw _privateConstructorUsedError;
+  List<String> get colors => throw _privateConstructorUsedError;
   double? get diameter => throw _privateConstructorUsedError;
   int? get printTempMin => throw _privateConstructorUsedError;
   int? get printTempMax => throw _privateConstructorUsedError;
@@ -1055,6 +1346,12 @@ mixin _$FilamentOut {
   double? get exposureTime => throw _privateConstructorUsedError;
   double? get bottomExposureTime => throw _privateConstructorUsedError;
   double? get viscosity => throw _privateConstructorUsedError;
+  double? get price => throw _privateConstructorUsedError;
+  double? get netWeight => throw _privateConstructorUsedError;
+  double? get spoolWeight => throw _privateConstructorUsedError;
+  String? get articleNumber => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
 
   /// Serializes this FilamentOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1087,9 +1384,10 @@ abstract class $FilamentOutCopyWith<$Res> {
     DateTime? updatedAt,
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
+    ManufacturerOut? manufacturer,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -1101,7 +1399,15 @@ abstract class $FilamentOutCopyWith<$Res> {
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
+
+  $ManufacturerOutCopyWith<$Res>? get manufacturer;
 }
 
 /// @nodoc
@@ -1124,9 +1430,10 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
     Object? updatedAt = freezed,
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
+    Object? manufacturer = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
@@ -1138,6 +1445,12 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _value.copyWith(
@@ -1161,18 +1474,22 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
                 ? _value.material
                 : material // ignore: cast_nullable_to_non_nullable
                       as String,
-            manufacturer: null == manufacturer
+            manufacturerId: freezed == manufacturerId
+                ? _value.manufacturerId
+                : manufacturerId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            manufacturer: freezed == manufacturer
                 ? _value.manufacturer
                 : manufacturer // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as ManufacturerOut?,
             colorName: null == colorName
                 ? _value.colorName
                 : colorName // ignore: cast_nullable_to_non_nullable
                       as String,
-            colorHex: null == colorHex
-                ? _value.colorHex
-                : colorHex // ignore: cast_nullable_to_non_nullable
-                      as String,
+            colors: null == colors
+                ? _value.colors
+                : colors // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
             diameter: freezed == diameter
                 ? _value.diameter
                 : diameter // ignore: cast_nullable_to_non_nullable
@@ -1217,9 +1534,47 @@ class _$FilamentOutCopyWithImpl<$Res, $Val extends FilamentOut>
                 ? _value.viscosity
                 : viscosity // ignore: cast_nullable_to_non_nullable
                       as double?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            netWeight: freezed == netWeight
+                ? _value.netWeight
+                : netWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            spoolWeight: freezed == spoolWeight
+                ? _value.spoolWeight
+                : spoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            articleNumber: freezed == articleNumber
+                ? _value.articleNumber
+                : articleNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
+  }
+
+  /// Create a copy of FilamentOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ManufacturerOutCopyWith<$Res>? get manufacturer {
+    if (_value.manufacturer == null) {
+      return null;
+    }
+
+    return $ManufacturerOutCopyWith<$Res>(_value.manufacturer!, (value) {
+      return _then(_value.copyWith(manufacturer: value) as $Val);
+    });
   }
 }
 
@@ -1246,9 +1601,10 @@ abstract class _$$FilamentOutImplCopyWith<$Res>
     DateTime? updatedAt,
     String name,
     String material,
-    String manufacturer,
+    String? manufacturerId,
+    ManufacturerOut? manufacturer,
     String colorName,
-    String colorHex,
+    List<String> colors,
     double? diameter,
     int? printTempMin,
     int? printTempMax,
@@ -1260,7 +1616,16 @@ abstract class _$$FilamentOutImplCopyWith<$Res>
     double? exposureTime,
     double? bottomExposureTime,
     double? viscosity,
+    double? price,
+    double? netWeight,
+    double? spoolWeight,
+    String? articleNumber,
+    String comment,
+    Map<String, dynamic> extraFields,
   });
+
+  @override
+  $ManufacturerOutCopyWith<$Res>? get manufacturer;
 }
 
 /// @nodoc
@@ -1282,9 +1647,10 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
     Object? updatedAt = freezed,
     Object? name = null,
     Object? material = null,
-    Object? manufacturer = null,
+    Object? manufacturerId = freezed,
+    Object? manufacturer = freezed,
     Object? colorName = null,
-    Object? colorHex = null,
+    Object? colors = null,
     Object? diameter = freezed,
     Object? printTempMin = freezed,
     Object? printTempMax = freezed,
@@ -1296,6 +1662,12 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
     Object? exposureTime = freezed,
     Object? bottomExposureTime = freezed,
     Object? viscosity = freezed,
+    Object? price = freezed,
+    Object? netWeight = freezed,
+    Object? spoolWeight = freezed,
+    Object? articleNumber = freezed,
+    Object? comment = null,
+    Object? extraFields = null,
   }) {
     return _then(
       _$FilamentOutImpl(
@@ -1319,18 +1691,22 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
             ? _value.material
             : material // ignore: cast_nullable_to_non_nullable
                   as String,
-        manufacturer: null == manufacturer
+        manufacturerId: freezed == manufacturerId
+            ? _value.manufacturerId
+            : manufacturerId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        manufacturer: freezed == manufacturer
             ? _value.manufacturer
             : manufacturer // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as ManufacturerOut?,
         colorName: null == colorName
             ? _value.colorName
             : colorName // ignore: cast_nullable_to_non_nullable
                   as String,
-        colorHex: null == colorHex
-            ? _value.colorHex
-            : colorHex // ignore: cast_nullable_to_non_nullable
-                  as String,
+        colors: null == colors
+            ? _value._colors
+            : colors // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
         diameter: freezed == diameter
             ? _value.diameter
             : diameter // ignore: cast_nullable_to_non_nullable
@@ -1375,13 +1751,38 @@ class __$$FilamentOutImplCopyWithImpl<$Res>
             ? _value.viscosity
             : viscosity // ignore: cast_nullable_to_non_nullable
                   as double?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        netWeight: freezed == netWeight
+            ? _value.netWeight
+            : netWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        spoolWeight: freezed == spoolWeight
+            ? _value.spoolWeight
+            : spoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        articleNumber: freezed == articleNumber
+            ? _value.articleNumber
+            : articleNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
 }
 
 /// @nodoc
-@JsonSerializable()
+
+@JsonSerializable(explicitToJson: true)
 class _$FilamentOutImpl implements _FilamentOut {
   const _$FilamentOutImpl({
     required this.id,
@@ -1397,9 +1798,10 @@ class _$FilamentOutImpl implements _FilamentOut {
     this.updatedAt,
     required this.name,
     required this.material,
-    this.manufacturer = '',
+    this.manufacturerId,
+    this.manufacturer,
     this.colorName = '',
-    this.colorHex = '',
+    final List<String> colors = const <String>[],
     this.diameter,
     this.printTempMin,
     this.printTempMax,
@@ -1412,7 +1814,14 @@ class _$FilamentOutImpl implements _FilamentOut {
     this.exposureTime,
     this.bottomExposureTime,
     this.viscosity,
-  });
+    this.price,
+    this.netWeight,
+    this.spoolWeight,
+    this.articleNumber,
+    this.comment = '',
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _colors = colors,
+       _extraFields = extraFields;
 
   factory _$FilamentOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$FilamentOutImplFromJson(json);
@@ -1430,14 +1839,21 @@ class _$FilamentOutImpl implements _FilamentOut {
   @override
   final String material;
   @override
-  @JsonKey()
-  final String manufacturer;
+  final String? manufacturerId;
+  @override
+  final ManufacturerOut? manufacturer;
   @override
   @JsonKey()
   final String colorName;
+  final List<String> _colors;
   @override
   @JsonKey()
-  final String colorHex;
+  List<String> get colors {
+    if (_colors is EqualUnmodifiableListView) return _colors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_colors);
+  }
+
   @override
   final double? diameter;
   @override
@@ -1462,10 +1878,29 @@ class _$FilamentOutImpl implements _FilamentOut {
   final double? bottomExposureTime;
   @override
   final double? viscosity;
+  @override
+  final double? price;
+  @override
+  final double? netWeight;
+  @override
+  final double? spoolWeight;
+  @override
+  final String? articleNumber;
+  @override
+  @JsonKey()
+  final String comment;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
 
   @override
   String toString() {
-    return 'FilamentOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, material: $material, manufacturer: $manufacturer, colorName: $colorName, colorHex: $colorHex, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity)';
+    return 'FilamentOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, material: $material, manufacturerId: $manufacturerId, manufacturer: $manufacturer, colorName: $colorName, colors: $colors, diameter: $diameter, printTempMin: $printTempMin, printTempMax: $printTempMax, bedTempMin: $bedTempMin, bedTempMax: $bedTempMax, density: $density, type: $type, wavelength: $wavelength, exposureTime: $exposureTime, bottomExposureTime: $bottomExposureTime, viscosity: $viscosity, price: $price, netWeight: $netWeight, spoolWeight: $spoolWeight, articleNumber: $articleNumber, comment: $comment, extraFields: $extraFields)';
   }
 
   @override
@@ -1481,12 +1916,13 @@ class _$FilamentOutImpl implements _FilamentOut {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.material, material) ||
                 other.material == material) &&
+            (identical(other.manufacturerId, manufacturerId) ||
+                other.manufacturerId == manufacturerId) &&
             (identical(other.manufacturer, manufacturer) ||
                 other.manufacturer == manufacturer) &&
             (identical(other.colorName, colorName) ||
                 other.colorName == colorName) &&
-            (identical(other.colorHex, colorHex) ||
-                other.colorHex == colorHex) &&
+            const DeepCollectionEquality().equals(other._colors, _colors) &&
             (identical(other.diameter, diameter) ||
                 other.diameter == diameter) &&
             (identical(other.printTempMin, printTempMin) ||
@@ -1506,7 +1942,19 @@ class _$FilamentOutImpl implements _FilamentOut {
             (identical(other.bottomExposureTime, bottomExposureTime) ||
                 other.bottomExposureTime == bottomExposureTime) &&
             (identical(other.viscosity, viscosity) ||
-                other.viscosity == viscosity));
+                other.viscosity == viscosity) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.netWeight, netWeight) ||
+                other.netWeight == netWeight) &&
+            (identical(other.spoolWeight, spoolWeight) ||
+                other.spoolWeight == spoolWeight) &&
+            (identical(other.articleNumber, articleNumber) ||
+                other.articleNumber == articleNumber) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1518,9 +1966,10 @@ class _$FilamentOutImpl implements _FilamentOut {
     updatedAt,
     name,
     material,
+    manufacturerId,
     manufacturer,
     colorName,
-    colorHex,
+    const DeepCollectionEquality().hash(_colors),
     diameter,
     printTempMin,
     printTempMax,
@@ -1532,6 +1981,12 @@ class _$FilamentOutImpl implements _FilamentOut {
     exposureTime,
     bottomExposureTime,
     viscosity,
+    price,
+    netWeight,
+    spoolWeight,
+    articleNumber,
+    comment,
+    const DeepCollectionEquality().hash(_extraFields),
   ]);
 
   /// Create a copy of FilamentOut
@@ -1563,9 +2018,10 @@ abstract class _FilamentOut implements FilamentOut {
     final DateTime? updatedAt,
     required final String name,
     required final String material,
-    final String manufacturer,
+    final String? manufacturerId,
+    final ManufacturerOut? manufacturer,
     final String colorName,
-    final String colorHex,
+    final List<String> colors,
     final double? diameter,
     final int? printTempMin,
     final int? printTempMax,
@@ -1578,6 +2034,12 @@ abstract class _FilamentOut implements FilamentOut {
     final double? exposureTime,
     final double? bottomExposureTime,
     final double? viscosity,
+    final double? price,
+    final double? netWeight,
+    final double? spoolWeight,
+    final String? articleNumber,
+    final String comment,
+    final Map<String, dynamic> extraFields,
   }) = _$FilamentOutImpl;
 
   factory _FilamentOut.fromJson(Map<String, dynamic> json) =
@@ -1596,11 +2058,13 @@ abstract class _FilamentOut implements FilamentOut {
   @override
   String get material;
   @override
-  String get manufacturer;
+  String? get manufacturerId;
+  @override
+  ManufacturerOut? get manufacturer;
   @override
   String get colorName;
   @override
-  String get colorHex;
+  List<String> get colors;
   @override
   double? get diameter;
   @override
@@ -1624,12 +2088,921 @@ abstract class _FilamentOut implements FilamentOut {
   double? get bottomExposureTime;
   @override
   double? get viscosity;
+  @override
+  double? get price;
+  @override
+  double? get netWeight;
+  @override
+  double? get spoolWeight;
+  @override
+  String? get articleNumber;
+  @override
+  String get comment;
+  @override
+  Map<String, dynamic> get extraFields;
 
   /// Create a copy of FilamentOut
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$FilamentOutImplCopyWith<_$FilamentOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ManufacturerCreate _$ManufacturerCreateFromJson(Map<String, dynamic> json) {
+  return _ManufacturerCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ManufacturerCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+
+  /// Serializes this ManufacturerCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ManufacturerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ManufacturerCreateCopyWith<ManufacturerCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ManufacturerCreateCopyWith<$Res> {
+  factory $ManufacturerCreateCopyWith(
+    ManufacturerCreate value,
+    $Res Function(ManufacturerCreate) then,
+  ) = _$ManufacturerCreateCopyWithImpl<$Res, ManufacturerCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+  });
+}
+
+/// @nodoc
+class _$ManufacturerCreateCopyWithImpl<$Res, $Val extends ManufacturerCreate>
+    implements $ManufacturerCreateCopyWith<$Res> {
+  _$ManufacturerCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ManufacturerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ManufacturerCreateImplCopyWith<$Res>
+    implements $ManufacturerCreateCopyWith<$Res> {
+  factory _$$ManufacturerCreateImplCopyWith(
+    _$ManufacturerCreateImpl value,
+    $Res Function(_$ManufacturerCreateImpl) then,
+  ) = __$$ManufacturerCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+  });
+}
+
+/// @nodoc
+class __$$ManufacturerCreateImplCopyWithImpl<$Res>
+    extends _$ManufacturerCreateCopyWithImpl<$Res, _$ManufacturerCreateImpl>
+    implements _$$ManufacturerCreateImplCopyWith<$Res> {
+  __$$ManufacturerCreateImplCopyWithImpl(
+    _$ManufacturerCreateImpl _value,
+    $Res Function(_$ManufacturerCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ManufacturerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+  }) {
+    return _then(
+      _$ManufacturerCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ManufacturerCreateImpl implements _ManufacturerCreate {
+  const _$ManufacturerCreateImpl({
+    required this.name,
+    this.comment = '',
+    this.emptySpoolWeight,
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _extraFields = extraFields;
+
+  factory _$ManufacturerCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ManufacturerCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  final double? emptySpoolWeight;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
+
+  @override
+  String toString() {
+    return 'ManufacturerCreate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ManufacturerCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    comment,
+    emptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
+  );
+
+  /// Create a copy of ManufacturerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ManufacturerCreateImplCopyWith<_$ManufacturerCreateImpl> get copyWith =>
+      __$$ManufacturerCreateImplCopyWithImpl<_$ManufacturerCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ManufacturerCreateImplToJson(this);
+  }
+}
+
+abstract class _ManufacturerCreate implements ManufacturerCreate {
+  const factory _ManufacturerCreate({
+    required final String name,
+    final String comment,
+    final double? emptySpoolWeight,
+    final Map<String, dynamic> extraFields,
+  }) = _$ManufacturerCreateImpl;
+
+  factory _ManufacturerCreate.fromJson(Map<String, dynamic> json) =
+      _$ManufacturerCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get comment;
+  @override
+  double? get emptySpoolWeight;
+  @override
+  Map<String, dynamic> get extraFields;
+
+  /// Create a copy of ManufacturerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ManufacturerCreateImplCopyWith<_$ManufacturerCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ManufacturerUpdate _$ManufacturerUpdateFromJson(Map<String, dynamic> json) {
+  return _ManufacturerUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ManufacturerUpdate {
+  String get name => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the rules.
+  /// `emptySpoolWeight: null` + `clearEmptySpoolWeight: false` → omit.
+  /// `emptySpoolWeight: <value>` → emit value.
+  /// `clearEmptySpoolWeight: true` → emit null (clear on the wire).
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  bool get clearEmptySpoolWeight => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get extraFields => throw _privateConstructorUsedError;
+  bool get clearExtraFields => throw _privateConstructorUsedError;
+
+  /// Serializes this ManufacturerUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ManufacturerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ManufacturerUpdateCopyWith<ManufacturerUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ManufacturerUpdateCopyWith<$Res> {
+  factory $ManufacturerUpdateCopyWith(
+    ManufacturerUpdate value,
+    $Res Function(ManufacturerUpdate) then,
+  ) = _$ManufacturerUpdateCopyWithImpl<$Res, ManufacturerUpdate>;
+  @useResult
+  $Res call({
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    bool clearEmptySpoolWeight,
+    Map<String, dynamic>? extraFields,
+    bool clearExtraFields,
+  });
+}
+
+/// @nodoc
+class _$ManufacturerUpdateCopyWithImpl<$Res, $Val extends ManufacturerUpdate>
+    implements $ManufacturerUpdateCopyWith<$Res> {
+  _$ManufacturerUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ManufacturerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? clearEmptySpoolWeight = null,
+    Object? extraFields = freezed,
+    Object? clearExtraFields = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            clearEmptySpoolWeight: null == clearEmptySpoolWeight
+                ? _value.clearEmptySpoolWeight
+                : clearEmptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            extraFields: freezed == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+            clearExtraFields: null == clearExtraFields
+                ? _value.clearExtraFields
+                : clearExtraFields // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ManufacturerUpdateImplCopyWith<$Res>
+    implements $ManufacturerUpdateCopyWith<$Res> {
+  factory _$$ManufacturerUpdateImplCopyWith(
+    _$ManufacturerUpdateImpl value,
+    $Res Function(_$ManufacturerUpdateImpl) then,
+  ) = __$$ManufacturerUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    bool clearEmptySpoolWeight,
+    Map<String, dynamic>? extraFields,
+    bool clearExtraFields,
+  });
+}
+
+/// @nodoc
+class __$$ManufacturerUpdateImplCopyWithImpl<$Res>
+    extends _$ManufacturerUpdateCopyWithImpl<$Res, _$ManufacturerUpdateImpl>
+    implements _$$ManufacturerUpdateImplCopyWith<$Res> {
+  __$$ManufacturerUpdateImplCopyWithImpl(
+    _$ManufacturerUpdateImpl _value,
+    $Res Function(_$ManufacturerUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ManufacturerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? clearEmptySpoolWeight = null,
+    Object? extraFields = freezed,
+    Object? clearExtraFields = null,
+  }) {
+    return _then(
+      _$ManufacturerUpdateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        clearEmptySpoolWeight: null == clearEmptySpoolWeight
+            ? _value.clearEmptySpoolWeight
+            : clearEmptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        extraFields: freezed == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+        clearExtraFields: null == clearExtraFields
+            ? _value.clearExtraFields
+            : clearExtraFields // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ManufacturerUpdateImpl extends _ManufacturerUpdate {
+  const _$ManufacturerUpdateImpl({
+    required this.name,
+    this.comment = '',
+    this.emptySpoolWeight,
+    this.clearEmptySpoolWeight = false,
+    final Map<String, dynamic>? extraFields,
+    this.clearExtraFields = false,
+  }) : _extraFields = extraFields,
+       super._();
+
+  factory _$ManufacturerUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ManufacturerUpdateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String comment;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the rules.
+  /// `emptySpoolWeight: null` + `clearEmptySpoolWeight: false` → omit.
+  /// `emptySpoolWeight: <value>` → emit value.
+  /// `clearEmptySpoolWeight: true` → emit null (clear on the wire).
+  @override
+  final double? emptySpoolWeight;
+  @override
+  @JsonKey()
+  final bool clearEmptySpoolWeight;
+  final Map<String, dynamic>? _extraFields;
+  @override
+  Map<String, dynamic>? get extraFields {
+    final value = _extraFields;
+    if (value == null) return null;
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  @JsonKey()
+  final bool clearExtraFields;
+
+  @override
+  String toString() {
+    return 'ManufacturerUpdate(name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, clearEmptySpoolWeight: $clearEmptySpoolWeight, extraFields: $extraFields, clearExtraFields: $clearExtraFields)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ManufacturerUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            (identical(other.clearEmptySpoolWeight, clearEmptySpoolWeight) ||
+                other.clearEmptySpoolWeight == clearEmptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ) &&
+            (identical(other.clearExtraFields, clearExtraFields) ||
+                other.clearExtraFields == clearExtraFields));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    comment,
+    emptySpoolWeight,
+    clearEmptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
+    clearExtraFields,
+  );
+
+  /// Create a copy of ManufacturerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ManufacturerUpdateImplCopyWith<_$ManufacturerUpdateImpl> get copyWith =>
+      __$$ManufacturerUpdateImplCopyWithImpl<_$ManufacturerUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ManufacturerUpdateImplToJson(this);
+  }
+}
+
+abstract class _ManufacturerUpdate extends ManufacturerUpdate {
+  const factory _ManufacturerUpdate({
+    required final String name,
+    final String comment,
+    final double? emptySpoolWeight,
+    final bool clearEmptySpoolWeight,
+    final Map<String, dynamic>? extraFields,
+    final bool clearExtraFields,
+  }) = _$ManufacturerUpdateImpl;
+  const _ManufacturerUpdate._() : super._();
+
+  factory _ManufacturerUpdate.fromJson(Map<String, dynamic> json) =
+      _$ManufacturerUpdateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get comment;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the rules.
+  /// `emptySpoolWeight: null` + `clearEmptySpoolWeight: false` → omit.
+  /// `emptySpoolWeight: <value>` → emit value.
+  /// `clearEmptySpoolWeight: true` → emit null (clear on the wire).
+  @override
+  double? get emptySpoolWeight;
+  @override
+  bool get clearEmptySpoolWeight;
+  @override
+  Map<String, dynamic>? get extraFields;
+  @override
+  bool get clearExtraFields;
+
+  /// Create a copy of ManufacturerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ManufacturerUpdateImplCopyWith<_$ManufacturerUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ManufacturerOut _$ManufacturerOutFromJson(Map<String, dynamic> json) {
+  return _ManufacturerOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ManufacturerOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+
+  /// Serializes this ManufacturerOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ManufacturerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ManufacturerOutCopyWith<ManufacturerOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ManufacturerOutCopyWith<$Res> {
+  factory $ManufacturerOutCopyWith(
+    ManufacturerOut value,
+    $Res Function(ManufacturerOut) then,
+  ) = _$ManufacturerOutCopyWithImpl<$Res, ManufacturerOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+  });
+}
+
+/// @nodoc
+class _$ManufacturerOutCopyWithImpl<$Res, $Val extends ManufacturerOut>
+    implements $ManufacturerOutCopyWith<$Res> {
+  _$ManufacturerOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ManufacturerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ManufacturerOutImplCopyWith<$Res>
+    implements $ManufacturerOutCopyWith<$Res> {
+  factory _$$ManufacturerOutImplCopyWith(
+    _$ManufacturerOutImpl value,
+    $Res Function(_$ManufacturerOutImpl) then,
+  ) = __$$ManufacturerOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+    String name,
+    String comment,
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+  });
+}
+
+/// @nodoc
+class __$$ManufacturerOutImplCopyWithImpl<$Res>
+    extends _$ManufacturerOutCopyWithImpl<$Res, _$ManufacturerOutImpl>
+    implements _$$ManufacturerOutImplCopyWith<$Res> {
+  __$$ManufacturerOutImplCopyWithImpl(
+    _$ManufacturerOutImpl _value,
+    $Res Function(_$ManufacturerOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ManufacturerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+    Object? name = null,
+    Object? comment = null,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+  }) {
+    return _then(
+      _$ManufacturerOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ManufacturerOutImpl implements _ManufacturerOut {
+  const _$ManufacturerOutImpl({
+    required this.id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+    required this.name,
+    this.comment = '',
+    this.emptySpoolWeight,
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _extraFields = extraFields;
+
+  factory _$ManufacturerOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ManufacturerOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  final double? emptySpoolWeight;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
+
+  @override
+  String toString() {
+    return 'ManufacturerOut(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, name: $name, comment: $comment, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ManufacturerOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    createdAt,
+    updatedAt,
+    name,
+    comment,
+    emptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
+  );
+
+  /// Create a copy of ManufacturerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ManufacturerOutImplCopyWith<_$ManufacturerOutImpl> get copyWith =>
+      __$$ManufacturerOutImplCopyWithImpl<_$ManufacturerOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ManufacturerOutImplToJson(this);
+  }
+}
+
+abstract class _ManufacturerOut implements ManufacturerOut {
+  const factory _ManufacturerOut({
+    required final String id,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+    required final String name,
+    final String comment,
+    final double? emptySpoolWeight,
+    final Map<String, dynamic> extraFields,
+  }) = _$ManufacturerOutImpl;
+
+  factory _ManufacturerOut.fromJson(Map<String, dynamic> json) =
+      _$ManufacturerOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+  @override
+  String get name;
+  @override
+  String get comment;
+  @override
+  double? get emptySpoolWeight;
+  @override
+  Map<String, dynamic> get extraFields;
+
+  /// Create a copy of ManufacturerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ManufacturerOutImplCopyWith<_$ManufacturerOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -1642,6 +3015,8 @@ mixin _$SpoolCreate {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get weightTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get purchaseDate => throw _privateConstructorUsedError;
@@ -1652,6 +3027,9 @@ mixin _$SpoolCreate {
   String? get locationId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
 
   /// Serializes this SpoolCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1673,6 +3051,8 @@ abstract class $SpoolCreateCopyWith<$Res> {
   $Res call({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1686,6 +3066,9 @@ abstract class $SpoolCreateCopyWith<$Res> {
     String? locationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -1705,6 +3088,7 @@ class _$SpoolCreateCopyWithImpl<$Res, $Val extends SpoolCreate>
   @override
   $Res call({
     Object? weightTotal = null,
+    Object? weightUsed = null,
     Object? price = null,
     Object? purchaseDate = freezed,
     Object? lotNumber = freezed,
@@ -1713,12 +3097,18 @@ class _$SpoolCreateCopyWithImpl<$Res, $Val extends SpoolCreate>
     Object? materialId = null,
     Object? locationId = freezed,
     Object? volumeTotal = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
   }) {
     return _then(
       _value.copyWith(
             weightTotal: null == weightTotal
                 ? _value.weightTotal
                 : weightTotal // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
                       as double,
             price: null == price
                 ? _value.price
@@ -1752,6 +3142,14 @@ class _$SpoolCreateCopyWithImpl<$Res, $Val extends SpoolCreate>
                 ? _value.volumeTotal
                 : volumeTotal // ignore: cast_nullable_to_non_nullable
                       as double?,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
           )
           as $Val,
     );
@@ -1770,6 +3168,8 @@ abstract class _$$SpoolCreateImplCopyWith<$Res>
   $Res call({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1783,6 +3183,9 @@ abstract class _$$SpoolCreateImplCopyWith<$Res>
     String? locationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
   });
 }
 
@@ -1801,6 +3204,7 @@ class __$$SpoolCreateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? weightTotal = null,
+    Object? weightUsed = null,
     Object? price = null,
     Object? purchaseDate = freezed,
     Object? lotNumber = freezed,
@@ -1809,12 +3213,18 @@ class __$$SpoolCreateImplCopyWithImpl<$Res>
     Object? materialId = null,
     Object? locationId = freezed,
     Object? volumeTotal = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
   }) {
     return _then(
       _$SpoolCreateImpl(
         weightTotal: null == weightTotal
             ? _value.weightTotal
             : weightTotal // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
                   as double,
         price: null == price
             ? _value.price
@@ -1848,6 +3258,14 @@ class __$$SpoolCreateImplCopyWithImpl<$Res>
             ? _value.volumeTotal
             : volumeTotal // ignore: cast_nullable_to_non_nullable
                   as double?,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
       ),
     );
   }
@@ -1855,10 +3273,12 @@ class __$$SpoolCreateImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$SpoolCreateImpl implements _SpoolCreate {
+class _$SpoolCreateImpl extends _SpoolCreate {
   const _$SpoolCreateImpl({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    required this.weightTotal,
+    this.weightTotal = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightUsed = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1872,7 +3292,11 @@ class _$SpoolCreateImpl implements _SpoolCreate {
     this.locationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.volumeTotal,
-  });
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.emptySpoolWeight,
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+  }) : _extraFields = extraFields,
+       super._();
 
   factory _$SpoolCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$SpoolCreateImplFromJson(json);
@@ -1880,6 +3304,9 @@ class _$SpoolCreateImpl implements _SpoolCreate {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double price;
@@ -1901,10 +3328,21 @@ class _$SpoolCreateImpl implements _SpoolCreate {
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? emptySpoolWeight;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
 
   @override
   String toString() {
-    return 'SpoolCreate(weightTotal: $weightTotal, price: $price, purchaseDate: $purchaseDate, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal)';
+    return 'SpoolCreate(weightTotal: $weightTotal, weightUsed: $weightUsed, price: $price, purchaseDate: $purchaseDate, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields)';
   }
 
   @override
@@ -1914,6 +3352,8 @@ class _$SpoolCreateImpl implements _SpoolCreate {
             other is _$SpoolCreateImpl &&
             (identical(other.weightTotal, weightTotal) ||
                 other.weightTotal == weightTotal) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
             (identical(other.price, price) || other.price == price) &&
             (identical(other.purchaseDate, purchaseDate) ||
                 other.purchaseDate == purchaseDate) &&
@@ -1927,7 +3367,13 @@ class _$SpoolCreateImpl implements _SpoolCreate {
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
             (identical(other.volumeTotal, volumeTotal) ||
-                other.volumeTotal == volumeTotal));
+                other.volumeTotal == volumeTotal) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1935,6 +3381,7 @@ class _$SpoolCreateImpl implements _SpoolCreate {
   int get hashCode => Object.hash(
     runtimeType,
     weightTotal,
+    weightUsed,
     price,
     purchaseDate,
     lotNumber,
@@ -1943,6 +3390,8 @@ class _$SpoolCreateImpl implements _SpoolCreate {
     materialId,
     locationId,
     volumeTotal,
+    emptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
   );
 
   /// Create a copy of SpoolCreate
@@ -1959,10 +3408,12 @@ class _$SpoolCreateImpl implements _SpoolCreate {
   }
 }
 
-abstract class _SpoolCreate implements SpoolCreate {
+abstract class _SpoolCreate extends SpoolCreate {
   const factory _SpoolCreate({
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
-    required final double weightTotal,
+    final double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightUsed,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double price,
     @JsonKey(
@@ -1977,7 +3428,11 @@ abstract class _SpoolCreate implements SpoolCreate {
     final String? locationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? emptySpoolWeight,
+    final Map<String, dynamic> extraFields,
   }) = _$SpoolCreateImpl;
+  const _SpoolCreate._() : super._();
 
   factory _SpoolCreate.fromJson(Map<String, dynamic> json) =
       _$SpoolCreateImpl.fromJson;
@@ -1985,6 +3440,9 @@ abstract class _SpoolCreate implements SpoolCreate {
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
   @override
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get price;
@@ -2004,12 +3462,519 @@ abstract class _SpoolCreate implements SpoolCreate {
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight;
+  @override
+  Map<String, dynamic> get extraFields;
 
   /// Create a copy of SpoolCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SpoolCreateImplCopyWith<_$SpoolCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SpoolBatchCreate _$SpoolBatchCreateFromJson(Map<String, dynamic> json) {
+  return _SpoolBatchCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SpoolBatchCreate {
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate => throw _privateConstructorUsedError;
+  String? get lotNumber => throw _privateConstructorUsedError;
+  String get notes => throw _privateConstructorUsedError;
+  String get visibility => throw _privateConstructorUsedError;
+  String get materialId => throw _privateConstructorUsedError;
+  String? get locationId => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
+
+  /// Backend hard limit is 1..50 per item (divergence not yet numbered —
+  /// see `repo_spool.go:51`).
+  int get count => throw _privateConstructorUsedError;
+
+  /// Serializes this SpoolBatchCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SpoolBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SpoolBatchCreateCopyWith<SpoolBatchCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SpoolBatchCreateCopyWith<$Res> {
+  factory $SpoolBatchCreateCopyWith(
+    SpoolBatchCreate value,
+    $Res Function(SpoolBatchCreate) then,
+  ) = _$SpoolBatchCreateCopyWithImpl<$Res, SpoolBatchCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    String materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+    int count,
+  });
+}
+
+/// @nodoc
+class _$SpoolBatchCreateCopyWithImpl<$Res, $Val extends SpoolBatchCreate>
+    implements $SpoolBatchCreateCopyWith<$Res> {
+  _$SpoolBatchCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SpoolBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = null,
+    Object? weightUsed = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? materialId = null,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+    Object? count = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            weightTotal: null == weightTotal
+                ? _value.weightTotal
+                : weightTotal // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weightUsed: null == weightUsed
+                ? _value.weightUsed
+                : weightUsed // ignore: cast_nullable_to_non_nullable
+                      as double,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            lotNumber: freezed == lotNumber
+                ? _value.lotNumber
+                : lotNumber // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+            visibility: null == visibility
+                ? _value.visibility
+                : visibility // ignore: cast_nullable_to_non_nullable
+                      as String,
+            materialId: null == materialId
+                ? _value.materialId
+                : materialId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            locationId: freezed == locationId
+                ? _value.locationId
+                : locationId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            volumeTotal: freezed == volumeTotal
+                ? _value.volumeTotal
+                : volumeTotal // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+            count: null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SpoolBatchCreateImplCopyWith<$Res>
+    implements $SpoolBatchCreateCopyWith<$Res> {
+  factory _$$SpoolBatchCreateImplCopyWith(
+    _$SpoolBatchCreateImpl value,
+    $Res Function(_$SpoolBatchCreateImpl) then,
+  ) = __$$SpoolBatchCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? purchaseDate,
+    String? lotNumber,
+    String notes,
+    String visibility,
+    String materialId,
+    String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic> extraFields,
+    int count,
+  });
+}
+
+/// @nodoc
+class __$$SpoolBatchCreateImplCopyWithImpl<$Res>
+    extends _$SpoolBatchCreateCopyWithImpl<$Res, _$SpoolBatchCreateImpl>
+    implements _$$SpoolBatchCreateImplCopyWith<$Res> {
+  __$$SpoolBatchCreateImplCopyWithImpl(
+    _$SpoolBatchCreateImpl _value,
+    $Res Function(_$SpoolBatchCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SpoolBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? weightTotal = null,
+    Object? weightUsed = null,
+    Object? price = null,
+    Object? purchaseDate = freezed,
+    Object? lotNumber = freezed,
+    Object? notes = null,
+    Object? visibility = null,
+    Object? materialId = null,
+    Object? locationId = freezed,
+    Object? volumeTotal = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = null,
+    Object? count = null,
+  }) {
+    return _then(
+      _$SpoolBatchCreateImpl(
+        weightTotal: null == weightTotal
+            ? _value.weightTotal
+            : weightTotal // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weightUsed: null == weightUsed
+            ? _value.weightUsed
+            : weightUsed // ignore: cast_nullable_to_non_nullable
+                  as double,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        lotNumber: freezed == lotNumber
+            ? _value.lotNumber
+            : lotNumber // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+        visibility: null == visibility
+            ? _value.visibility
+            : visibility // ignore: cast_nullable_to_non_nullable
+                  as String,
+        materialId: null == materialId
+            ? _value.materialId
+            : materialId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        locationId: freezed == locationId
+            ? _value.locationId
+            : locationId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        volumeTotal: freezed == volumeTotal
+            ? _value.volumeTotal
+            : volumeTotal // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+        count: null == count
+            ? _value.count
+            : count // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SpoolBatchCreateImpl implements _SpoolBatchCreate {
+  const _$SpoolBatchCreateImpl({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightTotal = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    this.weightUsed = 0,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.price = 0,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.purchaseDate,
+    this.lotNumber,
+    this.notes = '',
+    this.visibility = 'home',
+    required this.materialId,
+    this.locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.emptySpoolWeight,
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
+    this.count = 1,
+  }) : _extraFields = extraFields;
+
+  factory _$SpoolBatchCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SpoolBatchCreateImplFromJson(json);
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double weightUsed;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  final double price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? purchaseDate;
+  @override
+  final String? lotNumber;
+  @override
+  @JsonKey()
+  final String notes;
+  @override
+  @JsonKey()
+  final String visibility;
+  @override
+  final String materialId;
+  @override
+  final String? locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? emptySpoolWeight;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
+
+  /// Backend hard limit is 1..50 per item (divergence not yet numbered —
+  /// see `repo_spool.go:51`).
+  @override
+  @JsonKey()
+  final int count;
+
+  @override
+  String toString() {
+    return 'SpoolBatchCreate(weightTotal: $weightTotal, weightUsed: $weightUsed, price: $price, purchaseDate: $purchaseDate, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields, count: $count)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SpoolBatchCreateImpl &&
+            (identical(other.weightTotal, weightTotal) ||
+                other.weightTotal == weightTotal) &&
+            (identical(other.weightUsed, weightUsed) ||
+                other.weightUsed == weightUsed) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
+            (identical(other.lotNumber, lotNumber) ||
+                other.lotNumber == lotNumber) &&
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.visibility, visibility) ||
+                other.visibility == visibility) &&
+            (identical(other.materialId, materialId) ||
+                other.materialId == materialId) &&
+            (identical(other.locationId, locationId) ||
+                other.locationId == locationId) &&
+            (identical(other.volumeTotal, volumeTotal) ||
+                other.volumeTotal == volumeTotal) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ) &&
+            (identical(other.count, count) || other.count == count));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    weightTotal,
+    weightUsed,
+    price,
+    purchaseDate,
+    lotNumber,
+    notes,
+    visibility,
+    materialId,
+    locationId,
+    volumeTotal,
+    emptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
+    count,
+  );
+
+  /// Create a copy of SpoolBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SpoolBatchCreateImplCopyWith<_$SpoolBatchCreateImpl> get copyWith =>
+      __$$SpoolBatchCreateImplCopyWithImpl<_$SpoolBatchCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SpoolBatchCreateImplToJson(this);
+  }
+}
+
+abstract class _SpoolBatchCreate implements SpoolBatchCreate {
+  const factory _SpoolBatchCreate({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double weightUsed,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    final double price,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? purchaseDate,
+    final String? lotNumber,
+    final String notes,
+    final String visibility,
+    required final String materialId,
+    final String? locationId,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? volumeTotal,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? emptySpoolWeight,
+    final Map<String, dynamic> extraFields,
+    final int count,
+  }) = _$SpoolBatchCreateImpl;
+
+  factory _SpoolBatchCreate.fromJson(Map<String, dynamic> json) =
+      _$SpoolBatchCreateImpl.fromJson;
+
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightTotal;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get weightUsed;
+  @override
+  @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+  double get price;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get purchaseDate;
+  @override
+  String? get lotNumber;
+  @override
+  String get notes;
+  @override
+  String get visibility;
+  @override
+  String get materialId;
+  @override
+  String? get locationId;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get volumeTotal;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight;
+  @override
+  Map<String, dynamic> get extraFields;
+
+  /// Backend hard limit is 1..50 per item (divergence not yet numbered —
+  /// see `repo_spool.go:51`).
+  @override
+  int get count;
+
+  /// Create a copy of SpoolBatchCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SpoolBatchCreateImplCopyWith<_$SpoolBatchCreateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -2032,11 +3997,24 @@ mixin _$SpoolUpdate {
   String? get notes => throw _privateConstructorUsedError;
   String? get visibility => throw _privateConstructorUsedError;
   String? get materialId => throw _privateConstructorUsedError;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the wire rules.
+  /// `locationId: null` + `clearLocationId: false` → omit (keep existing).
+  /// `locationId: <uuid>` → emit uuid (set).
+  /// `clearLocationId: true` → emit null + flag (explicit clear).
   String? get locationId => throw _privateConstructorUsedError;
+  bool get clearLocationId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeUsed => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+
+  /// Triple-state pattern: omit (null + clear=false) → don't touch;
+  /// present map → set; `clearExtraFields: true` → emit null (clear).
+  Map<String, dynamic>? get extraFields => throw _privateConstructorUsedError;
+  bool get clearExtraFields => throw _privateConstructorUsedError;
 
   /// Serializes this SpoolUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -2076,10 +4054,15 @@ abstract class $SpoolUpdateCopyWith<$Res> {
     String? visibility,
     String? materialId,
     String? locationId,
+    bool clearLocationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic>? extraFields,
+    bool clearExtraFields,
   });
 }
 
@@ -2108,8 +4091,12 @@ class _$SpoolUpdateCopyWithImpl<$Res, $Val extends SpoolUpdate>
     Object? visibility = freezed,
     Object? materialId = freezed,
     Object? locationId = freezed,
+    Object? clearLocationId = null,
     Object? volumeTotal = freezed,
     Object? volumeUsed = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = freezed,
+    Object? clearExtraFields = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2153,6 +4140,10 @@ class _$SpoolUpdateCopyWithImpl<$Res, $Val extends SpoolUpdate>
                 ? _value.locationId
                 : locationId // ignore: cast_nullable_to_non_nullable
                       as String?,
+            clearLocationId: null == clearLocationId
+                ? _value.clearLocationId
+                : clearLocationId // ignore: cast_nullable_to_non_nullable
+                      as bool,
             volumeTotal: freezed == volumeTotal
                 ? _value.volumeTotal
                 : volumeTotal // ignore: cast_nullable_to_non_nullable
@@ -2161,6 +4152,18 @@ class _$SpoolUpdateCopyWithImpl<$Res, $Val extends SpoolUpdate>
                 ? _value.volumeUsed
                 : volumeUsed // ignore: cast_nullable_to_non_nullable
                       as double?,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            extraFields: freezed == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+            clearExtraFields: null == clearExtraFields
+                ? _value.clearExtraFields
+                : clearExtraFields // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -2197,10 +4200,15 @@ abstract class _$$SpoolUpdateImplCopyWith<$Res>
     String? visibility,
     String? materialId,
     String? locationId,
+    bool clearLocationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    Map<String, dynamic>? extraFields,
+    bool clearExtraFields,
   });
 }
 
@@ -2228,8 +4236,12 @@ class __$$SpoolUpdateImplCopyWithImpl<$Res>
     Object? visibility = freezed,
     Object? materialId = freezed,
     Object? locationId = freezed,
+    Object? clearLocationId = null,
     Object? volumeTotal = freezed,
     Object? volumeUsed = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? extraFields = freezed,
+    Object? clearExtraFields = null,
   }) {
     return _then(
       _$SpoolUpdateImpl(
@@ -2273,6 +4285,10 @@ class __$$SpoolUpdateImplCopyWithImpl<$Res>
             ? _value.locationId
             : locationId // ignore: cast_nullable_to_non_nullable
                   as String?,
+        clearLocationId: null == clearLocationId
+            ? _value.clearLocationId
+            : clearLocationId // ignore: cast_nullable_to_non_nullable
+                  as bool,
         volumeTotal: freezed == volumeTotal
             ? _value.volumeTotal
             : volumeTotal // ignore: cast_nullable_to_non_nullable
@@ -2281,6 +4297,18 @@ class __$$SpoolUpdateImplCopyWithImpl<$Res>
             ? _value.volumeUsed
             : volumeUsed // ignore: cast_nullable_to_non_nullable
                   as double?,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        extraFields: freezed == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+        clearExtraFields: null == clearExtraFields
+            ? _value.clearExtraFields
+            : clearExtraFields // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -2288,7 +4316,7 @@ class __$$SpoolUpdateImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$SpoolUpdateImpl implements _SpoolUpdate {
+class _$SpoolUpdateImpl extends _SpoolUpdate {
   const _$SpoolUpdateImpl({
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.weightTotal,
@@ -2310,11 +4338,17 @@ class _$SpoolUpdateImpl implements _SpoolUpdate {
     this.visibility,
     this.materialId,
     this.locationId,
+    this.clearLocationId = false,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.volumeTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.volumeUsed,
-  });
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.emptySpoolWeight,
+    final Map<String, dynamic>? extraFields,
+    this.clearExtraFields = false,
+  }) : _extraFields = extraFields,
+       super._();
 
   factory _$SpoolUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$SpoolUpdateImplFromJson(json);
@@ -2341,18 +4375,48 @@ class _$SpoolUpdateImpl implements _SpoolUpdate {
   final String? visibility;
   @override
   final String? materialId;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the wire rules.
+  /// `locationId: null` + `clearLocationId: false` → omit (keep existing).
+  /// `locationId: <uuid>` → emit uuid (set).
+  /// `clearLocationId: true` → emit null + flag (explicit clear).
   @override
   final String? locationId;
+  @override
+  @JsonKey()
+  final bool clearLocationId;
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? volumeTotal;
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? volumeUsed;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? emptySpoolWeight;
+
+  /// Triple-state pattern: omit (null + clear=false) → don't touch;
+  /// present map → set; `clearExtraFields: true` → emit null (clear).
+  final Map<String, dynamic>? _extraFields;
+
+  /// Triple-state pattern: omit (null + clear=false) → don't touch;
+  /// present map → set; `clearExtraFields: true` → emit null (clear).
+  @override
+  Map<String, dynamic>? get extraFields {
+    final value = _extraFields;
+    if (value == null) return null;
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  @JsonKey()
+  final bool clearExtraFields;
 
   @override
   String toString() {
-    return 'SpoolUpdate(weightTotal: $weightTotal, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed)';
+    return 'SpoolUpdate(weightTotal: $weightTotal, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, materialId: $materialId, locationId: $locationId, clearLocationId: $clearLocationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, emptySpoolWeight: $emptySpoolWeight, extraFields: $extraFields, clearExtraFields: $clearExtraFields)';
   }
 
   @override
@@ -2378,10 +4442,20 @@ class _$SpoolUpdateImpl implements _SpoolUpdate {
                 other.materialId == materialId) &&
             (identical(other.locationId, locationId) ||
                 other.locationId == locationId) &&
+            (identical(other.clearLocationId, clearLocationId) ||
+                other.clearLocationId == clearLocationId) &&
             (identical(other.volumeTotal, volumeTotal) ||
                 other.volumeTotal == volumeTotal) &&
             (identical(other.volumeUsed, volumeUsed) ||
-                other.volumeUsed == volumeUsed));
+                other.volumeUsed == volumeUsed) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ) &&
+            (identical(other.clearExtraFields, clearExtraFields) ||
+                other.clearExtraFields == clearExtraFields));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2398,8 +4472,12 @@ class _$SpoolUpdateImpl implements _SpoolUpdate {
     visibility,
     materialId,
     locationId,
+    clearLocationId,
     volumeTotal,
     volumeUsed,
+    emptySpoolWeight,
+    const DeepCollectionEquality().hash(_extraFields),
+    clearExtraFields,
   );
 
   /// Create a copy of SpoolUpdate
@@ -2416,7 +4494,7 @@ class _$SpoolUpdateImpl implements _SpoolUpdate {
   }
 }
 
-abstract class _SpoolUpdate implements SpoolUpdate {
+abstract class _SpoolUpdate extends SpoolUpdate {
   const factory _SpoolUpdate({
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? weightTotal,
@@ -2438,11 +4516,17 @@ abstract class _SpoolUpdate implements SpoolUpdate {
     final String? visibility,
     final String? materialId,
     final String? locationId,
+    final bool clearLocationId,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? volumeTotal,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? volumeUsed,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? emptySpoolWeight,
+    final Map<String, dynamic>? extraFields,
+    final bool clearExtraFields,
   }) = _$SpoolUpdateImpl;
+  const _SpoolUpdate._() : super._();
 
   factory _SpoolUpdate.fromJson(Map<String, dynamic> json) =
       _$SpoolUpdateImpl.fromJson;
@@ -2469,14 +4553,31 @@ abstract class _SpoolUpdate implements SpoolUpdate {
   String? get visibility;
   @override
   String? get materialId;
+
+  /// Triple-state semantics — see [spoolUpdateToJson] for the wire rules.
+  /// `locationId: null` + `clearLocationId: false` → omit (keep existing).
+  /// `locationId: <uuid>` → emit uuid (set).
+  /// `clearLocationId: true` → emit null + flag (explicit clear).
   @override
   String? get locationId;
+  @override
+  bool get clearLocationId;
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeTotal;
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeUsed;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight;
+
+  /// Triple-state pattern: omit (null + clear=false) → don't touch;
+  /// present map → set; `clearExtraFields: true` → emit null (clear).
+  @override
+  Map<String, dynamic>? get extraFields;
+  @override
+  bool get clearExtraFields;
 
   /// Create a copy of SpoolUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2519,6 +4620,11 @@ mixin _$SpoolOut {
   double? get volumeUsed => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeRemaining => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastUsedAt => throw _privateConstructorUsedError;
+  Map<String, dynamic> get extraFields => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -2572,6 +4678,14 @@ abstract class $SpoolOutCopyWith<$Res> {
     double? volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeRemaining,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastUsedAt,
+    Map<String, dynamic> extraFields,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -2619,6 +4733,9 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
     Object? volumeTotal = freezed,
     Object? volumeUsed = freezed,
     Object? volumeRemaining = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? lastUsedAt = freezed,
+    Object? extraFields = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -2692,6 +4809,18 @@ class _$SpoolOutCopyWithImpl<$Res, $Val extends SpoolOut>
                 ? _value.volumeRemaining
                 : volumeRemaining // ignore: cast_nullable_to_non_nullable
                       as double?,
+            emptySpoolWeight: freezed == emptySpoolWeight
+                ? _value.emptySpoolWeight
+                : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            lastUsedAt: freezed == lastUsedAt
+                ? _value.lastUsedAt
+                : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            extraFields: null == extraFields
+                ? _value.extraFields
+                : extraFields // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2762,6 +4891,14 @@ abstract class _$$SpoolOutImplCopyWith<$Res>
     double? volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? volumeRemaining,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    double? emptySpoolWeight,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? lastUsedAt,
+    Map<String, dynamic> extraFields,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -2809,6 +4946,9 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
     Object? volumeTotal = freezed,
     Object? volumeUsed = freezed,
     Object? volumeRemaining = freezed,
+    Object? emptySpoolWeight = freezed,
+    Object? lastUsedAt = freezed,
+    Object? extraFields = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -2882,6 +5022,18 @@ class __$$SpoolOutImplCopyWithImpl<$Res>
             ? _value.volumeRemaining
             : volumeRemaining // ignore: cast_nullable_to_non_nullable
                   as double?,
+        emptySpoolWeight: freezed == emptySpoolWeight
+            ? _value.emptySpoolWeight
+            : emptySpoolWeight // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        lastUsedAt: freezed == lastUsedAt
+            ? _value.lastUsedAt
+            : lastUsedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        extraFields: null == extraFields
+            ? _value._extraFields
+            : extraFields // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -2932,6 +5084,14 @@ class _$SpoolOutImpl implements _SpoolOut {
     this.volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     this.volumeRemaining,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    this.emptySpoolWeight,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.lastUsedAt,
+    final Map<String, dynamic> extraFields = const <String, dynamic>{},
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -2942,7 +5102,7 @@ class _$SpoolOutImpl implements _SpoolOut {
       toJson: _nullableDateTimeToJson,
     )
     this.updatedAt,
-  });
+  }) : _extraFields = extraFields;
 
   factory _$SpoolOutImpl.fromJson(Map<String, dynamic> json) =>
       _$$SpoolOutImplFromJson(json);
@@ -2995,6 +5155,21 @@ class _$SpoolOutImpl implements _SpoolOut {
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   final double? volumeRemaining;
   @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  final double? emptySpoolWeight;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? lastUsedAt;
+  final Map<String, dynamic> _extraFields;
+  @override
+  @JsonKey()
+  Map<String, dynamic> get extraFields {
+    if (_extraFields is EqualUnmodifiableMapView) return _extraFields;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_extraFields);
+  }
+
+  @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
   @override
@@ -3003,7 +5178,7 @@ class _$SpoolOutImpl implements _SpoolOut {
 
   @override
   String toString() {
-    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'SpoolOut(id: $id, weightTotal: $weightTotal, weightUsed: $weightUsed, weightRemaining: $weightRemaining, percentRemaining: $percentRemaining, price: $price, purchaseDate: $purchaseDate, openedAt: $openedAt, archived: $archived, lotNumber: $lotNumber, notes: $notes, visibility: $visibility, filament: $filament, locationId: $locationId, volumeTotal: $volumeTotal, volumeUsed: $volumeUsed, volumeRemaining: $volumeRemaining, emptySpoolWeight: $emptySpoolWeight, lastUsedAt: $lastUsedAt, extraFields: $extraFields, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -3042,6 +5217,14 @@ class _$SpoolOutImpl implements _SpoolOut {
                 other.volumeUsed == volumeUsed) &&
             (identical(other.volumeRemaining, volumeRemaining) ||
                 other.volumeRemaining == volumeRemaining) &&
+            (identical(other.emptySpoolWeight, emptySpoolWeight) ||
+                other.emptySpoolWeight == emptySpoolWeight) &&
+            (identical(other.lastUsedAt, lastUsedAt) ||
+                other.lastUsedAt == lastUsedAt) &&
+            const DeepCollectionEquality().equals(
+              other._extraFields,
+              _extraFields,
+            ) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -3069,6 +5252,9 @@ class _$SpoolOutImpl implements _SpoolOut {
     volumeTotal,
     volumeUsed,
     volumeRemaining,
+    emptySpoolWeight,
+    lastUsedAt,
+    const DeepCollectionEquality().hash(_extraFields),
     createdAt,
     updatedAt,
   ]);
@@ -3122,6 +5308,14 @@ abstract class _SpoolOut implements SpoolOut {
     final double? volumeUsed,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     final double? volumeRemaining,
+    @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+    final double? emptySpoolWeight,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? lastUsedAt,
+    final Map<String, dynamic> extraFields,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -3181,6 +5375,14 @@ abstract class _SpoolOut implements SpoolOut {
   @override
   @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
   double? get volumeRemaining;
+  @override
+  @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
+  double? get emptySpoolWeight;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get lastUsedAt;
+  @override
+  Map<String, dynamic> get extraFields;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -3533,6 +5735,11 @@ mixin _$PrintJobCreate {
   DateTime get printedAt => throw _privateConstructorUsedError;
   String get printerName => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
+  String get source => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get moonrakerJobId => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  String? get printerId => throw _privateConstructorUsedError;
 
   /// Serializes this PrintJobCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3560,6 +5767,9 @@ abstract class $PrintJobCreateCopyWith<$Res> {
     DateTime printedAt,
     String printerName,
     String notes,
+    String source,
+    @JsonKey(includeIfNull: false) String? moonrakerJobId,
+    @JsonKey(includeIfNull: false) String? printerId,
   });
 }
 
@@ -3585,6 +5795,9 @@ class _$PrintJobCreateCopyWithImpl<$Res, $Val extends PrintJobCreate>
     Object? printedAt = null,
     Object? printerName = null,
     Object? notes = null,
+    Object? source = null,
+    Object? moonrakerJobId = freezed,
+    Object? printerId = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3616,6 +5829,18 @@ class _$PrintJobCreateCopyWithImpl<$Res, $Val extends PrintJobCreate>
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moonrakerJobId: freezed == moonrakerJobId
+                ? _value.moonrakerJobId
+                : moonrakerJobId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            printerId: freezed == printerId
+                ? _value.printerId
+                : printerId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3640,6 +5865,9 @@ abstract class _$$PrintJobCreateImplCopyWith<$Res>
     DateTime printedAt,
     String printerName,
     String notes,
+    String source,
+    @JsonKey(includeIfNull: false) String? moonrakerJobId,
+    @JsonKey(includeIfNull: false) String? printerId,
   });
 }
 
@@ -3664,6 +5892,9 @@ class __$$PrintJobCreateImplCopyWithImpl<$Res>
     Object? printedAt = null,
     Object? printerName = null,
     Object? notes = null,
+    Object? source = null,
+    Object? moonrakerJobId = freezed,
+    Object? printerId = freezed,
   }) {
     return _then(
       _$PrintJobCreateImpl(
@@ -3695,6 +5926,18 @@ class __$$PrintJobCreateImplCopyWithImpl<$Res>
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moonrakerJobId: freezed == moonrakerJobId
+            ? _value.moonrakerJobId
+            : moonrakerJobId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        printerId: freezed == printerId
+            ? _value.printerId
+            : printerId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -3712,6 +5955,9 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
     required this.printedAt,
     this.printerName = '',
     this.notes = '',
+    this.source = 'manual',
+    @JsonKey(includeIfNull: false) this.moonrakerJobId,
+    @JsonKey(includeIfNull: false) this.printerId,
   });
 
   factory _$PrintJobCreateImpl.fromJson(Map<String, dynamic> json) =>
@@ -3736,10 +5982,19 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
   @override
   @JsonKey()
   final String notes;
+  @override
+  @JsonKey()
+  final String source;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? moonrakerJobId;
+  @override
+  @JsonKey(includeIfNull: false)
+  final String? printerId;
 
   @override
   String toString() {
-    return 'PrintJobCreate(name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes)';
+    return 'PrintJobCreate(name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes, source: $source, moonrakerJobId: $moonrakerJobId, printerId: $printerId)';
   }
 
   @override
@@ -3757,7 +6012,12 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
                 other.printedAt == printedAt) &&
             (identical(other.printerName, printerName) ||
                 other.printerName == printerName) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.moonrakerJobId, moonrakerJobId) ||
+                other.moonrakerJobId == moonrakerJobId) &&
+            (identical(other.printerId, printerId) ||
+                other.printerId == printerId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3771,6 +6031,9 @@ class _$PrintJobCreateImpl implements _PrintJobCreate {
     printedAt,
     printerName,
     notes,
+    source,
+    moonrakerJobId,
+    printerId,
   );
 
   /// Create a copy of PrintJobCreate
@@ -3800,6 +6063,9 @@ abstract class _PrintJobCreate implements PrintJobCreate {
     required final DateTime printedAt,
     final String printerName,
     final String notes,
+    final String source,
+    @JsonKey(includeIfNull: false) final String? moonrakerJobId,
+    @JsonKey(includeIfNull: false) final String? printerId,
   }) = _$PrintJobCreateImpl;
 
   factory _PrintJobCreate.fromJson(Map<String, dynamic> json) =
@@ -3820,6 +6086,14 @@ abstract class _PrintJobCreate implements PrintJobCreate {
   String get printerName;
   @override
   String get notes;
+  @override
+  String get source;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get moonrakerJobId;
+  @override
+  @JsonKey(includeIfNull: false)
+  String? get printerId;
 
   /// Create a copy of PrintJobCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -3835,12 +6109,21 @@ PrintJobUpdate _$PrintJobUpdateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$PrintJobUpdate {
+  @JsonKey(includeIfNull: false)
   String? get name => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   int? get durationMins => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   String? get status => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
   DateTime? get printedAt => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   String? get printerName => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
   String? get notes => throw _privateConstructorUsedError;
 
   /// Serializes this PrintJobUpdate to a JSON map.
@@ -3861,16 +6144,17 @@ abstract class $PrintJobUpdateCopyWith<$Res> {
   ) = _$PrintJobUpdateCopyWithImpl<$Res, PrintJobUpdate>;
   @useResult
   $Res call({
-    String? name,
-    int? durationMins,
-    String? status,
+    @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) int? durationMins,
+    @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
     )
     DateTime? printedAt,
-    String? printerName,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? printerName,
+    @JsonKey(includeIfNull: false) String? notes,
   });
 }
 
@@ -3938,16 +6222,17 @@ abstract class _$$PrintJobUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String? name,
-    int? durationMins,
-    String? status,
+    @JsonKey(includeIfNull: false) String? name,
+    @JsonKey(includeIfNull: false) int? durationMins,
+    @JsonKey(includeIfNull: false) String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
     )
     DateTime? printedAt,
-    String? printerName,
-    String? notes,
+    @JsonKey(includeIfNull: false) String? printerName,
+    @JsonKey(includeIfNull: false) String? notes,
   });
 }
 
@@ -4007,33 +6292,43 @@ class __$$PrintJobUpdateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$PrintJobUpdateImpl implements _PrintJobUpdate {
   const _$PrintJobUpdateImpl({
-    this.name,
-    this.durationMins,
-    this.status,
+    @JsonKey(includeIfNull: false) this.name,
+    @JsonKey(includeIfNull: false) this.durationMins,
+    @JsonKey(includeIfNull: false) this.status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
     )
     this.printedAt,
-    this.printerName,
-    this.notes,
+    @JsonKey(includeIfNull: false) this.printerName,
+    @JsonKey(includeIfNull: false) this.notes,
   });
 
   factory _$PrintJobUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$PrintJobUpdateImplFromJson(json);
 
   @override
+  @JsonKey(includeIfNull: false)
   final String? name;
   @override
+  @JsonKey(includeIfNull: false)
   final int? durationMins;
   @override
+  @JsonKey(includeIfNull: false)
   final String? status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
   final DateTime? printedAt;
   @override
+  @JsonKey(includeIfNull: false)
   final String? printerName;
   @override
+  @JsonKey(includeIfNull: false)
   final String? notes;
 
   @override
@@ -4088,33 +6383,43 @@ class _$PrintJobUpdateImpl implements _PrintJobUpdate {
 
 abstract class _PrintJobUpdate implements PrintJobUpdate {
   const factory _PrintJobUpdate({
-    final String? name,
-    final int? durationMins,
-    final String? status,
+    @JsonKey(includeIfNull: false) final String? name,
+    @JsonKey(includeIfNull: false) final int? durationMins,
+    @JsonKey(includeIfNull: false) final String? status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
+      includeIfNull: false,
     )
     final DateTime? printedAt,
-    final String? printerName,
-    final String? notes,
+    @JsonKey(includeIfNull: false) final String? printerName,
+    @JsonKey(includeIfNull: false) final String? notes,
   }) = _$PrintJobUpdateImpl;
 
   factory _PrintJobUpdate.fromJson(Map<String, dynamic> json) =
       _$PrintJobUpdateImpl.fromJson;
 
   @override
+  @JsonKey(includeIfNull: false)
   String? get name;
   @override
+  @JsonKey(includeIfNull: false)
   int? get durationMins;
   @override
+  @JsonKey(includeIfNull: false)
   String? get status;
   @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  @JsonKey(
+    fromJson: _nullableDateTimeFromJson,
+    toJson: _nullableDateTimeToJson,
+    includeIfNull: false,
+  )
   DateTime? get printedAt;
   @override
+  @JsonKey(includeIfNull: false)
   String? get printerName;
   @override
+  @JsonKey(includeIfNull: false)
   String? get notes;
 
   /// Create a copy of PrintJobUpdate
@@ -4142,6 +6447,9 @@ mixin _$PrintJobOut {
   String get printerName => throw _privateConstructorUsedError;
   String get notes => throw _privateConstructorUsedError;
   String get spoolId => throw _privateConstructorUsedError;
+  String get source => throw _privateConstructorUsedError;
+  String? get moonrakerJobId => throw _privateConstructorUsedError;
+  String? get printerId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -4179,6 +6487,9 @@ abstract class $PrintJobOutCopyWith<$Res> {
     String printerName,
     String notes,
     String spoolId,
+    String source,
+    String? moonrakerJobId,
+    String? printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -4216,6 +6527,9 @@ class _$PrintJobOutCopyWithImpl<$Res, $Val extends PrintJobOut>
     Object? printerName = null,
     Object? notes = null,
     Object? spoolId = null,
+    Object? source = null,
+    Object? moonrakerJobId = freezed,
+    Object? printerId = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -4257,6 +6571,18 @@ class _$PrintJobOutCopyWithImpl<$Res, $Val extends PrintJobOut>
                 ? _value.spoolId
                 : spoolId // ignore: cast_nullable_to_non_nullable
                       as String,
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            moonrakerJobId: freezed == moonrakerJobId
+                ? _value.moonrakerJobId
+                : moonrakerJobId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            printerId: freezed == printerId
+                ? _value.printerId
+                : printerId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -4295,6 +6621,9 @@ abstract class _$$PrintJobOutImplCopyWith<$Res>
     String printerName,
     String notes,
     String spoolId,
+    String source,
+    String? moonrakerJobId,
+    String? printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -4331,6 +6660,9 @@ class __$$PrintJobOutImplCopyWithImpl<$Res>
     Object? printerName = null,
     Object? notes = null,
     Object? spoolId = null,
+    Object? source = null,
+    Object? moonrakerJobId = freezed,
+    Object? printerId = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -4372,6 +6704,18 @@ class __$$PrintJobOutImplCopyWithImpl<$Res>
             ? _value.spoolId
             : spoolId // ignore: cast_nullable_to_non_nullable
                   as String,
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        moonrakerJobId: freezed == moonrakerJobId
+            ? _value.moonrakerJobId
+            : moonrakerJobId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        printerId: freezed == printerId
+            ? _value.printerId
+            : printerId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -4403,6 +6747,9 @@ class _$PrintJobOutImpl implements _PrintJobOut {
     this.printerName = '',
     this.notes = '',
     this.spoolId = '',
+    this.source = 'manual',
+    this.moonrakerJobId,
+    this.printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -4445,6 +6792,13 @@ class _$PrintJobOutImpl implements _PrintJobOut {
   @JsonKey()
   final String spoolId;
   @override
+  @JsonKey()
+  final String source;
+  @override
+  final String? moonrakerJobId;
+  @override
+  final String? printerId;
+  @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
   @override
@@ -4453,7 +6807,7 @@ class _$PrintJobOutImpl implements _PrintJobOut {
 
   @override
   String toString() {
-    return 'PrintJobOut(id: $id, name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes, spoolId: $spoolId, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'PrintJobOut(id: $id, name: $name, weightUsed: $weightUsed, durationMins: $durationMins, status: $status, printedAt: $printedAt, printerName: $printerName, notes: $notes, spoolId: $spoolId, source: $source, moonrakerJobId: $moonrakerJobId, printerId: $printerId, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -4474,6 +6828,11 @@ class _$PrintJobOutImpl implements _PrintJobOut {
                 other.printerName == printerName) &&
             (identical(other.notes, notes) || other.notes == notes) &&
             (identical(other.spoolId, spoolId) || other.spoolId == spoolId) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.moonrakerJobId, moonrakerJobId) ||
+                other.moonrakerJobId == moonrakerJobId) &&
+            (identical(other.printerId, printerId) ||
+                other.printerId == printerId) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -4493,6 +6852,9 @@ class _$PrintJobOutImpl implements _PrintJobOut {
     printerName,
     notes,
     spoolId,
+    source,
+    moonrakerJobId,
+    printerId,
     createdAt,
     updatedAt,
   );
@@ -4527,6 +6889,9 @@ abstract class _PrintJobOut implements PrintJobOut {
     final String printerName,
     final String notes,
     final String spoolId,
+    final String source,
+    final String? moonrakerJobId,
+    final String? printerId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -4562,6 +6927,12 @@ abstract class _PrintJobOut implements PrintJobOut {
   String get notes;
   @override
   String get spoolId;
+  @override
+  String get source;
+  @override
+  String? get moonrakerJobId;
+  @override
+  String? get printerId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -8620,7 +10991,7 @@ mixin _$WeightHistoryEntry {
   double get delta => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get resultingWeight => throw _privateConstructorUsedError;
-  String get reason => throw _privateConstructorUsedError;
+  String? get printJobId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
@@ -8647,7 +11018,7 @@ abstract class $WeightHistoryEntryCopyWith<$Res> {
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double delta,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double resultingWeight,
-    String reason,
+    String? printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -8675,7 +11046,7 @@ class _$WeightHistoryEntryCopyWithImpl<$Res, $Val extends WeightHistoryEntry>
     Object? source = null,
     Object? delta = null,
     Object? resultingWeight = null,
-    Object? reason = null,
+    Object? printJobId = freezed,
     Object? createdAt = freezed,
   }) {
     return _then(
@@ -8696,10 +11067,10 @@ class _$WeightHistoryEntryCopyWithImpl<$Res, $Val extends WeightHistoryEntry>
                 ? _value.resultingWeight
                 : resultingWeight // ignore: cast_nullable_to_non_nullable
                       as double,
-            reason: null == reason
-                ? _value.reason
-                : reason // ignore: cast_nullable_to_non_nullable
-                      as String,
+            printJobId: freezed == printJobId
+                ? _value.printJobId
+                : printJobId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -8725,7 +11096,7 @@ abstract class _$$WeightHistoryEntryImplCopyWith<$Res>
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) double delta,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     double resultingWeight,
-    String reason,
+    String? printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -8752,7 +11123,7 @@ class __$$WeightHistoryEntryImplCopyWithImpl<$Res>
     Object? source = null,
     Object? delta = null,
     Object? resultingWeight = null,
-    Object? reason = null,
+    Object? printJobId = freezed,
     Object? createdAt = freezed,
   }) {
     return _then(
@@ -8773,10 +11144,10 @@ class __$$WeightHistoryEntryImplCopyWithImpl<$Res>
             ? _value.resultingWeight
             : resultingWeight // ignore: cast_nullable_to_non_nullable
                   as double,
-        reason: null == reason
-            ? _value.reason
-            : reason // ignore: cast_nullable_to_non_nullable
-                  as String,
+        printJobId: freezed == printJobId
+            ? _value.printJobId
+            : printJobId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -8791,11 +11162,11 @@ class __$$WeightHistoryEntryImplCopyWithImpl<$Res>
 class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
   const _$WeightHistoryEntryImpl({
     required this.id,
-    this.source = '',
+    this.source = 'manual',
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson) this.delta = 0,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     this.resultingWeight = 0,
-    this.reason = '',
+    this.printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -8818,15 +11189,14 @@ class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   final double resultingWeight;
   @override
-  @JsonKey()
-  final String reason;
+  final String? printJobId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
 
   @override
   String toString() {
-    return 'WeightHistoryEntry(id: $id, source: $source, delta: $delta, resultingWeight: $resultingWeight, reason: $reason, createdAt: $createdAt)';
+    return 'WeightHistoryEntry(id: $id, source: $source, delta: $delta, resultingWeight: $resultingWeight, printJobId: $printJobId, createdAt: $createdAt)';
   }
 
   @override
@@ -8839,7 +11209,8 @@ class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
             (identical(other.delta, delta) || other.delta == delta) &&
             (identical(other.resultingWeight, resultingWeight) ||
                 other.resultingWeight == resultingWeight) &&
-            (identical(other.reason, reason) || other.reason == reason) &&
+            (identical(other.printJobId, printJobId) ||
+                other.printJobId == printJobId) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
@@ -8852,7 +11223,7 @@ class _$WeightHistoryEntryImpl implements _WeightHistoryEntry {
     source,
     delta,
     resultingWeight,
-    reason,
+    printJobId,
     createdAt,
   );
 
@@ -8881,7 +11252,7 @@ abstract class _WeightHistoryEntry implements WeightHistoryEntry {
     final double delta,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     final double resultingWeight,
-    final String reason,
+    final String? printJobId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -8903,7 +11274,7 @@ abstract class _WeightHistoryEntry implements WeightHistoryEntry {
   @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
   double get resultingWeight;
   @override
-  String get reason;
+  String? get printJobId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -8913,6 +11284,243 @@ abstract class _WeightHistoryEntry implements WeightHistoryEntry {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WeightHistoryEntryImplCopyWith<_$WeightHistoryEntryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PaginatedResult<T> _$PaginatedResultFromJson<T>(
+  Map<String, dynamic> json,
+  T Function(Object?) fromJsonT,
+) {
+  return _PaginatedResult<T>.fromJson(json, fromJsonT);
+}
+
+/// @nodoc
+mixin _$PaginatedResult<T> {
+  List<T> get items => throw _privateConstructorUsedError;
+  int? get total => throw _privateConstructorUsedError;
+  int? get page => throw _privateConstructorUsedError;
+  int? get pageSize => throw _privateConstructorUsedError;
+
+  /// Serializes this PaginatedResult to a JSON map.
+  Map<String, dynamic> toJson(Object? Function(T) toJsonT) =>
+      throw _privateConstructorUsedError;
+
+  /// Create a copy of PaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PaginatedResultCopyWith<T, PaginatedResult<T>> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PaginatedResultCopyWith<T, $Res> {
+  factory $PaginatedResultCopyWith(
+    PaginatedResult<T> value,
+    $Res Function(PaginatedResult<T>) then,
+  ) = _$PaginatedResultCopyWithImpl<T, $Res, PaginatedResult<T>>;
+  @useResult
+  $Res call({List<T> items, int? total, int? page, int? pageSize});
+}
+
+/// @nodoc
+class _$PaginatedResultCopyWithImpl<T, $Res, $Val extends PaginatedResult<T>>
+    implements $PaginatedResultCopyWith<T, $Res> {
+  _$PaginatedResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = freezed,
+    Object? page = freezed,
+    Object? pageSize = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<T>,
+            total: freezed == total
+                ? _value.total
+                : total // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            page: freezed == page
+                ? _value.page
+                : page // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            pageSize: freezed == pageSize
+                ? _value.pageSize
+                : pageSize // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PaginatedResultImplCopyWith<T, $Res>
+    implements $PaginatedResultCopyWith<T, $Res> {
+  factory _$$PaginatedResultImplCopyWith(
+    _$PaginatedResultImpl<T> value,
+    $Res Function(_$PaginatedResultImpl<T>) then,
+  ) = __$$PaginatedResultImplCopyWithImpl<T, $Res>;
+  @override
+  @useResult
+  $Res call({List<T> items, int? total, int? page, int? pageSize});
+}
+
+/// @nodoc
+class __$$PaginatedResultImplCopyWithImpl<T, $Res>
+    extends _$PaginatedResultCopyWithImpl<T, $Res, _$PaginatedResultImpl<T>>
+    implements _$$PaginatedResultImplCopyWith<T, $Res> {
+  __$$PaginatedResultImplCopyWithImpl(
+    _$PaginatedResultImpl<T> _value,
+    $Res Function(_$PaginatedResultImpl<T>) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? items = null,
+    Object? total = freezed,
+    Object? page = freezed,
+    Object? pageSize = freezed,
+  }) {
+    return _then(
+      _$PaginatedResultImpl<T>(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<T>,
+        total: freezed == total
+            ? _value.total
+            : total // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        page: freezed == page
+            ? _value.page
+            : page // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        pageSize: freezed == pageSize
+            ? _value.pageSize
+            : pageSize // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable(genericArgumentFactories: true)
+class _$PaginatedResultImpl<T> implements _PaginatedResult<T> {
+  const _$PaginatedResultImpl({
+    required final List<T> items,
+    this.total,
+    this.page,
+    this.pageSize,
+  }) : _items = items;
+
+  factory _$PaginatedResultImpl.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object?) fromJsonT,
+  ) => _$$PaginatedResultImplFromJson(json, fromJsonT);
+
+  final List<T> _items;
+  @override
+  List<T> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  final int? total;
+  @override
+  final int? page;
+  @override
+  final int? pageSize;
+
+  @override
+  String toString() {
+    return 'PaginatedResult<$T>(items: $items, total: $total, page: $page, pageSize: $pageSize)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PaginatedResultImpl<T> &&
+            const DeepCollectionEquality().equals(other._items, _items) &&
+            (identical(other.total, total) || other.total == total) &&
+            (identical(other.page, page) || other.page == page) &&
+            (identical(other.pageSize, pageSize) ||
+                other.pageSize == pageSize));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_items),
+    total,
+    page,
+    pageSize,
+  );
+
+  /// Create a copy of PaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PaginatedResultImplCopyWith<T, _$PaginatedResultImpl<T>> get copyWith =>
+      __$$PaginatedResultImplCopyWithImpl<T, _$PaginatedResultImpl<T>>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson(Object? Function(T) toJsonT) {
+    return _$$PaginatedResultImplToJson<T>(this, toJsonT);
+  }
+}
+
+abstract class _PaginatedResult<T> implements PaginatedResult<T> {
+  const factory _PaginatedResult({
+    required final List<T> items,
+    final int? total,
+    final int? page,
+    final int? pageSize,
+  }) = _$PaginatedResultImpl<T>;
+
+  factory _PaginatedResult.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object?) fromJsonT,
+  ) = _$PaginatedResultImpl<T>.fromJson;
+
+  @override
+  List<T> get items;
+  @override
+  int? get total;
+  @override
+  int? get page;
+  @override
+  int? get pageSize;
+
+  /// Create a copy of PaginatedResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PaginatedResultImplCopyWith<T, _$PaginatedResultImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -9081,55 +11689,60 @@ abstract class _WeightHistoryList implements WeightHistoryList {
       throw _privateConstructorUsedError;
 }
 
-SpoolCreateList _$SpoolCreateListFromJson(Map<String, dynamic> json) {
-  return _SpoolCreateList.fromJson(json);
+BulkSpoolRequest _$BulkSpoolRequestFromJson(Map<String, dynamic> json) {
+  return _BulkSpoolRequest.fromJson(json);
 }
 
 /// @nodoc
-mixin _$SpoolCreateList {
-  List<SpoolCreate> get spools => throw _privateConstructorUsedError;
+mixin _$BulkSpoolRequest {
+  String get action => throw _privateConstructorUsedError;
+  List<String> get ids => throw _privateConstructorUsedError;
 
-  /// Serializes this SpoolCreateList to a JSON map.
+  /// Serializes this BulkSpoolRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of SpoolCreateList
+  /// Create a copy of BulkSpoolRequest
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $SpoolCreateListCopyWith<SpoolCreateList> get copyWith =>
+  $BulkSpoolRequestCopyWith<BulkSpoolRequest> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $SpoolCreateListCopyWith<$Res> {
-  factory $SpoolCreateListCopyWith(
-    SpoolCreateList value,
-    $Res Function(SpoolCreateList) then,
-  ) = _$SpoolCreateListCopyWithImpl<$Res, SpoolCreateList>;
+abstract class $BulkSpoolRequestCopyWith<$Res> {
+  factory $BulkSpoolRequestCopyWith(
+    BulkSpoolRequest value,
+    $Res Function(BulkSpoolRequest) then,
+  ) = _$BulkSpoolRequestCopyWithImpl<$Res, BulkSpoolRequest>;
   @useResult
-  $Res call({List<SpoolCreate> spools});
+  $Res call({String action, List<String> ids});
 }
 
 /// @nodoc
-class _$SpoolCreateListCopyWithImpl<$Res, $Val extends SpoolCreateList>
-    implements $SpoolCreateListCopyWith<$Res> {
-  _$SpoolCreateListCopyWithImpl(this._value, this._then);
+class _$BulkSpoolRequestCopyWithImpl<$Res, $Val extends BulkSpoolRequest>
+    implements $BulkSpoolRequestCopyWith<$Res> {
+  _$BulkSpoolRequestCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of SpoolCreateList
+  /// Create a copy of BulkSpoolRequest
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? spools = null}) {
+  $Res call({Object? action = null, Object? ids = null}) {
     return _then(
       _value.copyWith(
-            spools: null == spools
-                ? _value.spools
-                : spools // ignore: cast_nullable_to_non_nullable
-                      as List<SpoolCreate>,
+            action: null == action
+                ? _value.action
+                : action // ignore: cast_nullable_to_non_nullable
+                      as String,
+            ids: null == ids
+                ? _value.ids
+                : ids // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
           )
           as $Val,
     );
@@ -9137,110 +11750,126 @@ class _$SpoolCreateListCopyWithImpl<$Res, $Val extends SpoolCreateList>
 }
 
 /// @nodoc
-abstract class _$$SpoolCreateListImplCopyWith<$Res>
-    implements $SpoolCreateListCopyWith<$Res> {
-  factory _$$SpoolCreateListImplCopyWith(
-    _$SpoolCreateListImpl value,
-    $Res Function(_$SpoolCreateListImpl) then,
-  ) = __$$SpoolCreateListImplCopyWithImpl<$Res>;
+abstract class _$$BulkSpoolRequestImplCopyWith<$Res>
+    implements $BulkSpoolRequestCopyWith<$Res> {
+  factory _$$BulkSpoolRequestImplCopyWith(
+    _$BulkSpoolRequestImpl value,
+    $Res Function(_$BulkSpoolRequestImpl) then,
+  ) = __$$BulkSpoolRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<SpoolCreate> spools});
+  $Res call({String action, List<String> ids});
 }
 
 /// @nodoc
-class __$$SpoolCreateListImplCopyWithImpl<$Res>
-    extends _$SpoolCreateListCopyWithImpl<$Res, _$SpoolCreateListImpl>
-    implements _$$SpoolCreateListImplCopyWith<$Res> {
-  __$$SpoolCreateListImplCopyWithImpl(
-    _$SpoolCreateListImpl _value,
-    $Res Function(_$SpoolCreateListImpl) _then,
+class __$$BulkSpoolRequestImplCopyWithImpl<$Res>
+    extends _$BulkSpoolRequestCopyWithImpl<$Res, _$BulkSpoolRequestImpl>
+    implements _$$BulkSpoolRequestImplCopyWith<$Res> {
+  __$$BulkSpoolRequestImplCopyWithImpl(
+    _$BulkSpoolRequestImpl _value,
+    $Res Function(_$BulkSpoolRequestImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of SpoolCreateList
+  /// Create a copy of BulkSpoolRequest
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? spools = null}) {
+  $Res call({Object? action = null, Object? ids = null}) {
     return _then(
-      _$SpoolCreateListImpl(
-        spools: null == spools
-            ? _value._spools
-            : spools // ignore: cast_nullable_to_non_nullable
-                  as List<SpoolCreate>,
+      _$BulkSpoolRequestImpl(
+        action: null == action
+            ? _value.action
+            : action // ignore: cast_nullable_to_non_nullable
+                  as String,
+        ids: null == ids
+            ? _value._ids
+            : ids // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
       ),
     );
   }
 }
 
 /// @nodoc
+@JsonSerializable()
+class _$BulkSpoolRequestImpl implements _BulkSpoolRequest {
+  const _$BulkSpoolRequestImpl({
+    required this.action,
+    final List<String> ids = const <String>[],
+  }) : _ids = ids;
 
-@JsonSerializable(explicitToJson: true)
-class _$SpoolCreateListImpl implements _SpoolCreateList {
-  const _$SpoolCreateListImpl({required final List<SpoolCreate> spools})
-    : _spools = spools;
+  factory _$BulkSpoolRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BulkSpoolRequestImplFromJson(json);
 
-  factory _$SpoolCreateListImpl.fromJson(Map<String, dynamic> json) =>
-      _$$SpoolCreateListImplFromJson(json);
-
-  final List<SpoolCreate> _spools;
   @override
-  List<SpoolCreate> get spools {
-    if (_spools is EqualUnmodifiableListView) return _spools;
+  final String action;
+  final List<String> _ids;
+  @override
+  @JsonKey()
+  List<String> get ids {
+    if (_ids is EqualUnmodifiableListView) return _ids;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_spools);
+    return EqualUnmodifiableListView(_ids);
   }
 
   @override
   String toString() {
-    return 'SpoolCreateList(spools: $spools)';
+    return 'BulkSpoolRequest(action: $action, ids: $ids)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$SpoolCreateListImpl &&
-            const DeepCollectionEquality().equals(other._spools, _spools));
+            other is _$BulkSpoolRequestImpl &&
+            (identical(other.action, action) || other.action == action) &&
+            const DeepCollectionEquality().equals(other._ids, _ids));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_spools));
+  int get hashCode => Object.hash(
+    runtimeType,
+    action,
+    const DeepCollectionEquality().hash(_ids),
+  );
 
-  /// Create a copy of SpoolCreateList
+  /// Create a copy of BulkSpoolRequest
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$SpoolCreateListImplCopyWith<_$SpoolCreateListImpl> get copyWith =>
-      __$$SpoolCreateListImplCopyWithImpl<_$SpoolCreateListImpl>(
+  _$$BulkSpoolRequestImplCopyWith<_$BulkSpoolRequestImpl> get copyWith =>
+      __$$BulkSpoolRequestImplCopyWithImpl<_$BulkSpoolRequestImpl>(
         this,
         _$identity,
       );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SpoolCreateListImplToJson(this);
+    return _$$BulkSpoolRequestImplToJson(this);
   }
 }
 
-abstract class _SpoolCreateList implements SpoolCreateList {
-  const factory _SpoolCreateList({required final List<SpoolCreate> spools}) =
-      _$SpoolCreateListImpl;
+abstract class _BulkSpoolRequest implements BulkSpoolRequest {
+  const factory _BulkSpoolRequest({
+    required final String action,
+    final List<String> ids,
+  }) = _$BulkSpoolRequestImpl;
 
-  factory _SpoolCreateList.fromJson(Map<String, dynamic> json) =
-      _$SpoolCreateListImpl.fromJson;
+  factory _BulkSpoolRequest.fromJson(Map<String, dynamic> json) =
+      _$BulkSpoolRequestImpl.fromJson;
 
   @override
-  List<SpoolCreate> get spools;
+  String get action;
+  @override
+  List<String> get ids;
 
-  /// Create a copy of SpoolCreateList
+  /// Create a copy of BulkSpoolRequest
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SpoolCreateListImplCopyWith<_$SpoolCreateListImpl> get copyWith =>
+  _$$BulkSpoolRequestImplCopyWith<_$BulkSpoolRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -9400,195 +12029,6 @@ abstract class _BulkSpoolAction implements BulkSpoolAction {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$BulkSpoolActionImplCopyWith<_$BulkSpoolActionImpl> get copyWith =>
       throw _privateConstructorUsedError;
-}
-
-BulkOperationRequest _$BulkOperationRequestFromJson(Map<String, dynamic> json) {
-  return _BulkOperationRequest.fromJson(json);
-}
-
-/// @nodoc
-mixin _$BulkOperationRequest {
-  List<String> get spoolIds => throw _privateConstructorUsedError;
-  String get action => throw _privateConstructorUsedError;
-
-  /// Serializes this BulkOperationRequest to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of BulkOperationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $BulkOperationRequestCopyWith<BulkOperationRequest> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $BulkOperationRequestCopyWith<$Res> {
-  factory $BulkOperationRequestCopyWith(
-    BulkOperationRequest value,
-    $Res Function(BulkOperationRequest) then,
-  ) = _$BulkOperationRequestCopyWithImpl<$Res, BulkOperationRequest>;
-  @useResult
-  $Res call({List<String> spoolIds, String action});
-}
-
-/// @nodoc
-class _$BulkOperationRequestCopyWithImpl<
-  $Res,
-  $Val extends BulkOperationRequest
->
-    implements $BulkOperationRequestCopyWith<$Res> {
-  _$BulkOperationRequestCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of BulkOperationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? spoolIds = null, Object? action = null}) {
-    return _then(
-      _value.copyWith(
-            spoolIds: null == spoolIds
-                ? _value.spoolIds
-                : spoolIds // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-            action: null == action
-                ? _value.action
-                : action // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$BulkOperationRequestImplCopyWith<$Res>
-    implements $BulkOperationRequestCopyWith<$Res> {
-  factory _$$BulkOperationRequestImplCopyWith(
-    _$BulkOperationRequestImpl value,
-    $Res Function(_$BulkOperationRequestImpl) then,
-  ) = __$$BulkOperationRequestImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({List<String> spoolIds, String action});
-}
-
-/// @nodoc
-class __$$BulkOperationRequestImplCopyWithImpl<$Res>
-    extends _$BulkOperationRequestCopyWithImpl<$Res, _$BulkOperationRequestImpl>
-    implements _$$BulkOperationRequestImplCopyWith<$Res> {
-  __$$BulkOperationRequestImplCopyWithImpl(
-    _$BulkOperationRequestImpl _value,
-    $Res Function(_$BulkOperationRequestImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of BulkOperationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({Object? spoolIds = null, Object? action = null}) {
-    return _then(
-      _$BulkOperationRequestImpl(
-        spoolIds: null == spoolIds
-            ? _value._spoolIds
-            : spoolIds // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        action: null == action
-            ? _value.action
-            : action // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-
-@JsonSerializable(explicitToJson: true)
-class _$BulkOperationRequestImpl implements _BulkOperationRequest {
-  const _$BulkOperationRequestImpl({
-    required final List<String> spoolIds,
-    required this.action,
-  }) : _spoolIds = spoolIds;
-
-  factory _$BulkOperationRequestImpl.fromJson(Map<String, dynamic> json) =>
-      _$$BulkOperationRequestImplFromJson(json);
-
-  final List<String> _spoolIds;
-  @override
-  List<String> get spoolIds {
-    if (_spoolIds is EqualUnmodifiableListView) return _spoolIds;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_spoolIds);
-  }
-
-  @override
-  final String action;
-
-  @override
-  String toString() {
-    return 'BulkOperationRequest(spoolIds: $spoolIds, action: $action)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$BulkOperationRequestImpl &&
-            const DeepCollectionEquality().equals(other._spoolIds, _spoolIds) &&
-            (identical(other.action, action) || other.action == action));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    const DeepCollectionEquality().hash(_spoolIds),
-    action,
-  );
-
-  /// Create a copy of BulkOperationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$BulkOperationRequestImplCopyWith<_$BulkOperationRequestImpl>
-  get copyWith =>
-      __$$BulkOperationRequestImplCopyWithImpl<_$BulkOperationRequestImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$BulkOperationRequestImplToJson(this);
-  }
-}
-
-abstract class _BulkOperationRequest implements BulkOperationRequest {
-  const factory _BulkOperationRequest({
-    required final List<String> spoolIds,
-    required final String action,
-  }) = _$BulkOperationRequestImpl;
-
-  factory _BulkOperationRequest.fromJson(Map<String, dynamic> json) =
-      _$BulkOperationRequestImpl.fromJson;
-
-  @override
-  List<String> get spoolIds;
-  @override
-  String get action;
-
-  /// Create a copy of BulkOperationRequest
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$BulkOperationRequestImplCopyWith<_$BulkOperationRequestImpl>
-  get copyWith => throw _privateConstructorUsedError;
 }
 
 BulkOperationResult _$BulkOperationResultFromJson(Map<String, dynamic> json) {

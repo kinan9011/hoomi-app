@@ -115,9 +115,9 @@ class PrintingWeightHistoryController
       if (!mounted) return;
       state = state.copyWith(
         status: PrintingWeightHistoryStatus.loaded,
-        entries: result.entries,
+        entries: result,
         page: 1,
-        hasMore: result.entries.length >= _pageSize,
+        hasMore: result.length >= _pageSize,
         clearError: true,
       );
     } on DioException catch (error) {
@@ -165,9 +165,9 @@ class PrintingWeightHistoryController
       );
       if (!mounted) return;
       state = state.copyWith(
-        entries: <WeightHistoryEntry>[...state.entries, ...result.entries],
+        entries: <WeightHistoryEntry>[...state.entries, ...result],
         page: nextPage,
-        hasMore: result.entries.length >= _pageSize,
+        hasMore: result.length >= _pageSize,
         isLoadingMore: false,
       );
     } on DioException catch (error) {
