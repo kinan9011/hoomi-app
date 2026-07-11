@@ -154,6 +154,8 @@ class _TransactionDetailBody extends StatelessWidget {
         amountColor = Colors.red;
       case TransactionType.transfer:
         amountColor = Colors.blue;
+      case TransactionType.modifyBalance:
+        amountColor = Colors.purple;
     }
 
     final String typeLabel;
@@ -163,6 +165,8 @@ class _TransactionDetailBody extends StatelessWidget {
       case TransactionType.expense:
         typeLabel = l10n.expensesTransactionTypeExpense;
       case TransactionType.transfer:
+        typeLabel = l10n.expensesTransactionTypeTransfer;
+      case TransactionType.modifyBalance:
         typeLabel = l10n.expensesTransactionTypeTransfer;
     }
 
@@ -236,12 +240,12 @@ class _TransactionDetailBody extends StatelessWidget {
             ),
           ],
           // Payee
-          if (transaction.payee.isNotEmpty) ...[
+          if (transaction.merchant.isNotEmpty) ...[
             Divider(color: colors.hairlineSoft),
             _DetailRow(
               icon: Icons.person_outline,
               label: l10n.expensesTransactionPayeeLabel,
-              value: transaction.payee,
+              value: transaction.merchant,
             ),
           ],
           // Notes

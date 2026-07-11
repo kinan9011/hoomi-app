@@ -67,7 +67,7 @@ class _ExpensesTransactionFormScreenState
         _selectedType = tx.type;
         _selectedAccountId = tx.accountId;
         _selectedCategoryId = tx.categoryId;
-        _payeeController.text = tx.payee;
+        _payeeController.text = tx.merchant;
         _notesController.text = tx.comment;
         _selectedDate = tx.date;
       });
@@ -166,13 +166,19 @@ class _ExpensesTransactionFormScreenState
       if (!_isEdit) {
         tx = await controller.saveCreate(
           TransactionCreate(
+            type: _selectedType,
             accountId: _selectedAccountId!,
             amount: amount,
-            type: _selectedType,
-            categoryId: _selectedCategoryId,
-            payee: payee,
+            destAmount: amount,
+            transactionTime:
+                _selectedDate?.millisecondsSinceEpoch.toString() ??
+                DateTime.now().millisecondsSinceEpoch.toString(),
+            timezoneUtcOffset: DateTime.now().timeZoneOffset.inMinutes,
             comment: notes,
-            date: _selectedDate,
+            hideAmount: false,
+            scheduledCreated: false,
+            categoryId: _selectedCategoryId,
+            merchant: payee,
           ),
         );
       } else {
@@ -180,11 +186,10 @@ class _ExpensesTransactionFormScreenState
           widget.transactionId!,
           TransactionUpdate(
             amount: amount,
-            type: _selectedType,
             categoryId: _selectedCategoryId,
-            payee: payee,
             comment: notes,
-            date: _selectedDate,
+            merchant: payee,
+            transactionTime: _selectedDate?.millisecondsSinceEpoch.toString(),
           ),
         );
       }

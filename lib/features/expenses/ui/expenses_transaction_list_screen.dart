@@ -156,6 +156,10 @@ class _TransactionTile extends StatelessWidget {
         iconColor = Colors.blue;
         amountPrefix = '';
         amountColor = Colors.blue;
+      case TransactionType.modifyBalance:
+        iconColor = Colors.purple;
+        amountPrefix = '';
+        amountColor = Colors.purple;
     }
 
     final String typeLabel;
@@ -166,9 +170,11 @@ class _TransactionTile extends StatelessWidget {
         typeLabel = l10n.expensesTransactionTypeExpense;
       case TransactionType.transfer:
         typeLabel = l10n.expensesTransactionTypeTransfer;
+      case TransactionType.modifyBalance:
+        typeLabel = l10n.expensesTransactionTypeTransfer;
     }
 
-    final title = transaction.payee.isNotEmpty ? transaction.payee : typeLabel;
+    final title = transaction.merchant.isNotEmpty ? transaction.merchant : typeLabel;
     final amountStr = NumberFormat('#,##0.00').format(transaction.amount);
 
     return ListTile(
@@ -179,7 +185,9 @@ class _TransactionTile extends StatelessWidget {
               ? Icons.arrow_downward
               : transaction.type == TransactionType.expense
               ? Icons.arrow_upward
-              : Icons.swap_horiz,
+              : transaction.type == TransactionType.transfer
+              ? Icons.swap_horiz
+              : Icons.tune,
           color: iconColor,
           size: 20,
         ),
