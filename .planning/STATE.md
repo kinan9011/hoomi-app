@@ -41,8 +41,8 @@ Last activity: 2026-07-11 — Phase 112 ship-gate run completed: 71 new tests (5
 |---|---|---|---|
 | 101 | Path + DTO foundational fixes | BFIX-01..05, MOD-01..03, API-01 | ✅ Complete |
 | 102 | Transaction model + sub-resource realignment | MOD-04, MOD-05, API-03, API-04 | ✅ Complete |
-| 103 | Tags + Tag-groups | MOD-06, API-05/06, UI-06 | ⏸ Deferred |
-| 104 | Templates | MOD-07, API-07, UI-07 | ⏸ Deferred |
+| 103 | Tags + Tag-groups | MOD-06, API-05/06, UI-06 | ✅ Complete |
+| 104 | Templates | MOD-07, API-07, UI-07 | ✅ Complete |
 | 105 | Exchange rates | MOD-08, API-08, UI-08 | ⏸ Deferred |
 | 106 | Import wizard | MOD-09, API-09, UI-09 | ⏸ Deferred |
 | 107 | Receipts + pictures | MOD-10, API-10, UI-10 | ⏸ Deferred |
