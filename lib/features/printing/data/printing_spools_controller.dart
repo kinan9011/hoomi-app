@@ -23,6 +23,9 @@ class PrintingSpoolsState {
     this.archivedFilter,
     this.error,
     required this.isRefreshing,
+    this.lowStockSpools,
+    this.lowStockSource = LowStockSource.local,
+    this.lowStockError,
   });
 
   const PrintingSpoolsState.initial()
@@ -32,7 +35,10 @@ class PrintingSpoolsState {
       searchQuery = '',
       archivedFilter = null,
       error = null,
-      isRefreshing = false;
+      isRefreshing = false,
+      lowStockSpools = const <SpoolOut>[],
+      lowStockSource = LowStockSource.local,
+      lowStockError = null;
 
   final PrintingSpoolsStatus status;
   final List<SpoolOut> allSpools;
@@ -41,6 +47,12 @@ class PrintingSpoolsState {
   final bool? archivedFilter;
   final Object? error;
   final bool isRefreshing;
+  /// Backend-provided low-stock list (uses `settings.lowStockThreshold`).
+  /// When [lowStockSource] is [LowStockSource.local] we fall back to a
+  /// client-side 10% calc so the dashboard always shows something.
+  final List<SpoolOut>? lowStockSpools;
+  final LowStockSource lowStockSource;
+  final Object? lowStockError;
 
   PrintingSpoolsState copyWith({
     PrintingSpoolsStatus? status,
@@ -52,6 +64,10 @@ class PrintingSpoolsState {
     Object? error,
     bool clearError = false,
     bool? isRefreshing,
+    List<SpoolOut>? lowStockSpools,
+    LowStockSource? lowStockSource,
+    Object? lowStockError,
+    bool clearLowStockError = false,
   }) {
     return PrintingSpoolsState(
       status: status ?? this.status,
@@ -62,9 +78,14 @@ class PrintingSpoolsState {
           clearArchivedFilter ? null : (archivedFilter ?? this.archivedFilter),
       error: clearError ? null : (error ?? this.error),
       isRefreshing: isRefreshing ?? this.isRefreshing,
+      lowStockSpools: lowStockSpools ?? this.lowStockSpools,
+      lowStockSource: lowStockSource ?? this.lowStockSource,
+      lowStockError: clearLowStockError ? null : (lowStockError ?? this.lowStockError),
     );
   }
 }
+
+enum LowStockSource { local, endpoint }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
@@ -120,6 +141,9 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
         clearError: true,
       );
       _applyFilters();
+      // Best-effort: refresh low-stock from the endpoint after a successful
+      // spool list load. Failure falls back to local calc silently.
+      unawaited(refreshLowStock());
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
@@ -140,6 +164,51 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
         error: error,
       );
     }
+  }
+
+  /// Re-fetch the backend's low-stock list. On failure the local 10%
+  /// fallback (see [_localLowStock]) stays in place and [lowStockSource]
+  /// flips to [LowStockSource.local].
+  Future<void> refreshLowStock() async {
+    try {
+      final low = await _repository.fetchLowStockSpools(
+        cancelToken: _cancelToken,
+      );
+      if (!mounted) return;
+      state = state.copyWith(
+        lowStockSpools: low,
+        lowStockSource: LowStockSource.endpoint,
+        clearLowStockError: true,
+      );
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      // Fall back to local calc so the dashboard still has data.
+      state = state.copyWith(
+        lowStockSpools: _localLowStock(),
+        lowStockSource: LowStockSource.local,
+        lowStockError: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      state = state.copyWith(
+        lowStockSpools: _localLowStock(),
+        lowStockSource: LowStockSource.local,
+        lowStockError: error,
+      );
+    }
+  }
+
+  /// Spools under 10% remaining. Matches the threshold the backend uses
+  /// by default (settings.lowStockThreshold = 0.10).
+  List<SpoolOut> _localLowStock() {
+    return state.allSpools
+        .where(
+          (s) =>
+              s.weightTotal > 0 &&
+              s.weightRemaining / s.weightTotal < 0.10,
+        )
+        .toList(growable: false);
   }
 
   Future<void> refresh() async {
@@ -197,6 +266,20 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
     return result.affected;
   }
 
+  /// Bulk archive / unarchive. Same semantics as [bulkDeleteSpools] —
+  /// returns `affected` count, foreign IDs are silently dropped.
+  /// Caller drives the snackbar copy.
+  Future<int> bulkUpdateSpools(String action, List<String> ids) async {
+    if (ids.isEmpty) return 0;
+    final result = await _repository.bulkUpdateSpools(
+      action,
+      ids,
+      cancelToken: _cancelToken,
+    );
+    await load();
+    return result.affected;
+  }
+
   void _applyFilters() {
     final query = state.searchQuery.toLowerCase().trim();
     if (query.isEmpty) {
@@ -226,5 +309,12 @@ class PrintingSpoolsController extends StateNotifier<PrintingSpoolsState> {
           ? PrintingSpoolsStatus.empty
           : PrintingSpoolsStatus.loaded,
     );
+
+    // If we just changed the spool list and the endpoint result is stale,
+    // recompute the local low-stock fallback so the dashboard stays in
+    // sync until the next endpoint refresh lands.
+    if (state.lowStockSource == LowStockSource.local) {
+      state = state.copyWith(lowStockSpools: _localLowStock());
+    }
   }
 }

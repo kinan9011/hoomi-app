@@ -743,6 +743,23 @@ Future<List<WeightHistoryEntry>> fetchSpoolWeightHistory(
     return BulkOperationResult.fromJson(response.data ?? const {});
   }
 
+  /// POST /spools/bulk with `{action: 'archive' | 'unarchive', ids}`.
+  /// Same response shape as [bulkDeleteSpools] (`affected` / `requested`).
+  Future<BulkOperationResult> bulkUpdateSpools(
+    String action,
+    List<String> ids, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.spoolsBulk,
+        data: BulkSpoolRequest(action: action, ids: ids).toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return BulkOperationResult.fromJson(response.data ?? const {});
+  }
+
   /// POST /spools/batch with a **flat array** of [SpoolBatchCreate] items,
   /// each carrying `count 1..50` (server hard-cap — divergence not yet
   /// numbered; defensive on the client). Wraps each [SpoolCreate] via
