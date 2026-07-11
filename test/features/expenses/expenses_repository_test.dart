@@ -741,6 +741,93 @@ void main() {
       },
     );
   });
+
+  group('Exchange Rates (Phase 105 — API-08)', () {
+    test('fetchExchangeRates GETs /exchange-rates', () async {
+      adapter.onGet = (_) => [
+        {
+          'from_currency': 'EUR',
+          'to_currency': 'USD',
+          'rate': '10800000000',
+          'source_name': 'ECB',
+          'fetched_at_ms': 1700000000000,
+          'is_custom': false,
+        },
+      ];
+      final rates = await repo.fetchExchangeRates();
+      expect(rates, hasLength(1));
+      expect(rates.first.fromCurrency, 'EUR');
+      expect(rates.first.toCurrency, 'USD');
+      expect(rates.first.isCustom, false);
+      expect(adapter.lastGet, '/api/v1/expenses/exchange-rates');
+    });
+
+    test('refreshExchangeRates POSTs /exchange-rates/refresh', () async {
+      adapter.onPost = (_, __) => [
+        {'source': 'ECB', 'count': 5},
+        {'source': 'CBR', 'count': 0, 'error': '503 upstream'},
+      ];
+      final results = await repo.refreshExchangeRates();
+      expect(results, hasLength(2));
+      expect(results[0].source, 'ECB');
+      expect(results[1].error, '503 upstream');
+      expect(adapter.lastPost, '/api/v1/expenses/exchange-rates/refresh');
+    });
+
+    test(
+      'fetchExchangeRateHistory GETs /exchange-rates/history with query',
+      () async {
+        adapter.onGet = (_) => [
+          {
+            'id': 'h1',
+            'rate': '10700000000',
+            'sourceName': 'ECB',
+            'fetchedAtMs': '1700000000000',
+            'deltaPct': -0.5,
+          },
+        ];
+        final history = await repo.fetchExchangeRateHistory(
+          const ExchangeRateHistoryQuery(
+            fromCurrency: 'EUR',
+            toCurrency: 'USD',
+            range: ExchangeRateHistoryRange.d7,
+          ),
+        );
+        expect(history, hasLength(1));
+        expect(history.first.id, 'h1');
+        expect(history.first.deltaPct, -0.5);
+        expect(adapter.lastGet, '/api/v1/expenses/exchange-rates/history');
+        expect(adapter.lastGetQuery, {
+          'fromCurrency': 'EUR',
+          'toCurrency': 'USD',
+          'range': '7D',
+        });
+      },
+    );
+
+    test(
+      'setCustomExchangeRate PUTs /exchange-rates/{from}/{to} with rate body',
+      () async {
+        adapter.onPut = (_, body) => {
+          'from_currency': 'EUR',
+          'to_currency': 'USD',
+          'rate': body?['rate'],
+          'source_name': 'manual',
+          'fetched_at_ms': 1700000000000,
+          'is_custom': true,
+        };
+        final out = await repo.setCustomExchangeRate(
+          'EUR',
+          'USD',
+          const SetExchangeRateRequest(rate: '10900000000'),
+        );
+        expect(out.isCustom, true);
+        expect(out.fromCurrency, 'EUR');
+        expect(adapter.lastPut, '/api/v1/expenses/exchange-rates/EUR/USD');
+        expect(adapter.lastPutBody, {'rate': '10900000000'});
+      },
+    );
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
@@ -756,6 +843,7 @@ class MockAdapter implements HttpClientAdapter {
   String? lastGet;
   String? lastPost;
   String? lastPatch;
+  String? lastPut;
   String? lastDelete;
   Map<String, dynamic>? lastGetQuery;
   Map<String, dynamic>? lastPostBody;
@@ -794,6 +882,7 @@ class MockAdapter implements HttpClientAdapter {
         lastPatch = path;
         result = onPatch(path, body);
       case 'PUT':
+        lastPut = path;
         lastPatch = path;
         lastPutBody = body;
         result = onPut(path, body);

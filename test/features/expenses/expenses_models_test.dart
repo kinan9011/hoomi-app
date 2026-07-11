@@ -761,6 +761,75 @@ void main() {
       expect(category.transactionCount, 0);
     });
   });
+
+  group('ExchangeRate JSON (Phase 105, MOD-08)', () {
+    test('ExchangeRateOut parses backend fields verbatim', () {
+      final out = ExchangeRateOut.fromJson(<String, dynamic>{
+        'from_currency': 'EUR',
+        'to_currency': 'USD',
+        'rate': '10800000000',
+        'source_name': 'ECB',
+        'fetched_at_ms': 1700000000000,
+        'is_custom': false,
+      });
+      expect(out.fromCurrency, 'EUR');
+      expect(out.toCurrency, 'USD');
+      expect(out.rate, '10800000000');
+      expect(out.sourceName, 'ECB');
+      expect(out.fetchedAtMs, 1700000000000);
+      expect(out.isCustom, false);
+    });
+
+    test('RateFetchResult parses required + nullable error', () {
+      final ok = RateFetchResult.fromJson(<String, dynamic>{
+        'source': 'ECB',
+        'count': 5,
+      });
+      expect(ok.source, 'ECB');
+      expect(ok.count, 5);
+      expect(ok.error, isNull);
+
+      final failed = RateFetchResult.fromJson(<String, dynamic>{
+        'source': 'CBR',
+        'count': 0,
+        'error': '503 from upstream',
+      });
+      expect(failed.count, 0);
+      expect(failed.error, '503 from upstream');
+    });
+
+    test('SetExchangeRateRequest serializes rate Int64String', () {
+      const req = SetExchangeRateRequest(rate: '10800000000');
+      expect(req.toJson(), <String, dynamic>{'rate': '10800000000'});
+    });
+
+    test('RateHistoryOut parses backend camelCase JSON', () {
+      final out = RateHistoryOut.fromJson(<String, dynamic>{
+        'id': 'h1',
+        'rate': '10700000000',
+        'sourceName': 'ECB',
+        'fetchedAtMs': '1700000000000',
+        'deltaPct': -0.5,
+      });
+      expect(out.id, 'h1');
+      expect(out.rate, '10700000000');
+      expect(out.sourceName, 'ECB');
+      expect(out.fetchedAtMs, '1700000000000');
+      expect(out.deltaPct, -0.5);
+    });
+
+    test('ExchangeRateHistoryQuery serializes range + pair', () {
+      const q = ExchangeRateHistoryQuery(
+        fromCurrency: 'EUR',
+        toCurrency: 'USD',
+        range: ExchangeRateHistoryRange.d7,
+      );
+      expect(q.fromCurrency, 'EUR');
+      expect(q.toCurrency, 'USD');
+      expect(q.range, ExchangeRateHistoryRange.d7);
+      expect(q.range.wireValue, '7D');
+    });
+  });
 }
 
 /// Builds a minimal TransactionOut JSON for tests. Pass `extra` to override
