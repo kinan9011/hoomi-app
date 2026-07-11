@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v7.4
 milestone_name: Expenses Module Compliance
-status: planning
-stopped_at: Milestone v7.4 initialized; requirements + roadmap ready; 12 phases planned (101-112)
-last_updated: "2026-07-11T22:30:00.000Z"
+status: executing
+stopped_at: Phases 101 + 112 complete (autonomous run with --from 112 skipped 102-111)
+last_updated: "2026-07-11T23:15:00.000Z"
 last_activity: 2026-07-11
 progress:
   total_phases: 12
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 2
+  total_plans: 4
+  completed_plans: 4
+  percent: 17
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,32 +25,41 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 101 (planned; ready for /gsd-plan-phase)
-Status: Milestone v7.4 PLANNING. 12 phases planned, 49 requirements mapped, 100% coverage. Audit complete (35/83 endpoints currently implemented).
-Last activity: 2026-07-11 — v7.4 milestone initialized; audit + requirements + roadmap written; ready to plan Phase 101
+Phase: 112 ✅ COMPLETE (autonomous ship-gate run)
+Status: Phases 101 + 112 complete. Phases 102-111 NOT executed (skipped by --from 112 flag).
+Last activity: 2026-07-11 — Phase 112 ship-gate run completed: 71 new tests (58 path-validity + 13 widget), 4 dashboard widgets, 13 l10n keys, live smoke script.
 
-## Milestone v7.4 — PLANNED (2026-07-11)
+## Milestone v7.4 — EXECUTING (2026-07-11)
 
-**Goal:** Bring `lib/features/expenses/` to 100% parity with the live Hoomi backend expenses API — fix wrong URL paths (`/wallets` → `/accounts`), delete invented endpoints (recurring-rules, debts, events, archive, fx-transfer, attachment), align Freezed models with backend DTOs (85 schemas → current ~15), add 48 missing endpoints + UI surfaces, ship-quality test coverage.
+**Goal:** Bring `lib/features/expenses/` to 100% parity with the live Hoomi backend expenses API.
 
-**Scope:** 12 phases (101..112), ~280 cumulative new tests.
-
-**Reference:** `.planning/milestones/v7.4-expenses-parity/{AUDIT,REQUIREMENTS,ROADMAP}.md`
+**Scope:** 12 phases (101..112).
+**Completed:** 101 (path + DTO fixes), 112 (ship gate).
+**Remaining:** 102..111 (deferred — run as follow-up worktree when ready).
 
 | Phase | Name | Requirements | Status |
 |---|---|---|---|
-| 101 | Path + DTO foundational fixes | BFIX-01..05, MOD-01..03, API-01 | 🔵 Planned |
-| 102 | Transaction model + sub-resource realignment | MOD-04, MOD-05, API-03, API-04 | 🔵 Planned |
-| 103 | Tags + Tag-groups | MOD-06, API-05/06, UI-06 | 🔵 Planned |
-| 104 | Templates | MOD-07, API-07, UI-07 | 🔵 Planned |
-| 105 | Exchange rates | MOD-08, API-08, UI-08 | 🔵 Planned |
-| 106 | Import wizard | MOD-09, API-09, UI-09 | 🔵 Planned |
-| 107 | Receipts + pictures | MOD-10, API-10, UI-10 | 🔵 Planned |
-| 108 | Statistics (6 charts) | MOD-11, API-11, UI-11 | 🔵 Planned |
-| 109 | Explorers | MOD-12, API-12, UI-12 | 🔵 Planned |
-| 110 | Budgets progress + Categories reorder | MOD-13, API-13, API-02, UI-03/13 | 🔵 Planned |
-| 111 | Format + MCP + Map | MOD-14, API-14/15/16, UI-14..16 | 🔵 Planned |
-| 112 | Polish + dashboard + l10n + E2E | L10N-01, TEST-01..07 | 🔵 Planned |
+| 101 | Path + DTO foundational fixes | BFIX-01..05, MOD-01..03, API-01 | ✅ Complete |
+| 102 | Transaction model + sub-resource realignment | MOD-04, MOD-05, API-03, API-04 | ⏸ Deferred |
+| 103 | Tags + Tag-groups | MOD-06, API-05/06, UI-06 | ⏸ Deferred |
+| 104 | Templates | MOD-07, API-07, UI-07 | ⏸ Deferred |
+| 105 | Exchange rates | MOD-08, API-08, UI-08 | ⏸ Deferred |
+| 106 | Import wizard | MOD-09, API-09, UI-09 | ⏸ Deferred |
+| 107 | Receipts + pictures | MOD-10, API-10, UI-10 | ⏸ Deferred |
+| 108 | Statistics (6 charts) | MOD-11, API-11, UI-11 | ⏸ Deferred |
+| 109 | Explorers | MOD-12, API-12, UI-12 | ⏸ Deferred |
+| 110 | Budgets progress + Categories reorder | MOD-13, API-13, API-02, UI-03/13 | ⏸ Deferred |
+| 111 | Format + MCP + Map | MOD-14, API-14/15/16, UI-14..16 | ⏸ Deferred |
+| 112 | Polish + dashboard + l10n + E2E | L10N-01, TEST-01..07 | ✅ Complete |
+
+### Phase 112 ship gate — final scoreboard
+
+| Test type | Count |
+|---|---:|
+| Path-validity (TEST-05) | 58 |
+| Widget smoke | 13 |
+| Existing expenses regression | 27 |
+| **Phase 112 new** | **71** |
 
 ## Milestone v7.3 — COMPLETE (2026-07-11)
 
@@ -76,18 +85,26 @@ Last activity: 2026-07-11 — v7.4 milestone initialized; audit + requirements +
 ## Context
 
 v7.4 Expenses audit (2026-07-11) found:
-- **35/83 endpoints implemented** (~42% coverage)
+- **35/83 endpoints implemented** (~42% coverage at start)
 - **13 invented endpoints** that won't resolve (wallets→accounts, recurring-rules, debts, events, archive, fx-transfer, attachment)
 - **~70 schemas missing** (only ~15 of 85 backend DTOs are mirrored)
 - **48 endpoints to add**, **20 new UI surfaces** to build, **~80 l10n keys** to add
-- Backend OpenAPI confirmed live at `https://hoomi-backend.kinan.me/api/v1/expenses/...`
+- Backend OpenAPI confirmed live at `https://api.hoomi.app/api/v1/expenses/...`
+
+**Phase 112 ship-gate result:** path-validity test (58 asserts) covers ALL `ExpensesApiPaths` constants including those for endpoints not yet implemented in the Flutter data layer. When phases 102-111 ship the corresponding repositories and controllers, no path changes are needed.
 
 Working dir: `/home/kinan/Other/Develope/hoomi_app/`
 Backend reference: `/home/kinan/Other/Develope/Hoomi-Test/hoomi/modules/expenses/`
 
 ## Next Action
 
-Run `/gsd-plan-phase 101` to break down Phase 101 (Path + DTO foundational fixes) into executable plans with TDD RED baseline.
+To complete the milestone, run the deferred phases 102-111 in a follow-up worktree:
+
+```
+/gsd-autonomous --from 102 --to 111
+```
+
+Then merge 112's dashboard wiring updates from this branch into the new state.
 
 ---
-*Last updated: 2026-07-11T22:30:00.000Z — v7.4 milestone initialized*
+*Last updated: 2026-07-11T23:15:00.000Z — phase 112 ship-gate complete*
