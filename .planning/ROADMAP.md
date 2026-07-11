@@ -11,7 +11,9 @@
 - [x] **v4.0 Pantry Module** — Phases 49-61 (shipped 2026-05-21)
 - [x] **v5.0 Extended Modules** — Phases 62-65 (shipped 2026-05-22)
 - [x] **v6.0 Production Hardening** — Phases 66-77 (shipped 2026-06-14) — [archive](.planning/milestones/v6.0-ROADMAP.md)
-- [ ] **v7.0 Module Expansion** — Phases 78-87 (in progress)
+- [x] **v7.0 Module Expansion** — Phases 78-87 (shipped 2026-07-11)
+- [x] **v7.1 Printing Expansion** — Phases 88-92 (shipped 2026-07-06) — [archive](.planning/milestones/v7.1-ROADMAP.md)
+- [x] **v7.2 Utilities Parity** — Phase 85 (shipped 2026-07-11) — [archive](.planning/milestones/v7.2-ROADMAP.md)
 
 ## Phases
 
