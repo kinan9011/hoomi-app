@@ -624,6 +624,104 @@ void main() {
     });
   });
 
+  group('Template* JSON (Phase 104 — backend OpenAPI alignment)', () {
+    test('TemplateCreate serializes required backend fields', () {
+      const req = TemplateCreate(
+        name: 'Monthly Rent',
+        scheduleType: ScheduleType.monthly,
+        scheduleInterval: 1,
+        scheduleNextTime: '1700000000000',
+        transactionType: TransactionType.expense,
+        amount: '120000',
+      );
+      final json = req.toJson();
+      expect(json['name'], 'Monthly Rent');
+      expect(json['scheduleType'], 'monthly');
+      expect(json['scheduleInterval'], 1);
+      expect(json['scheduleNextTime'], '1700000000000');
+      expect(json['transactionType'], 'expense');
+      expect(json['amount'], '120000');
+    });
+
+    test('TemplateUpdate serializes only set fields + null for unset', () {
+      const req = TemplateUpdate(name: 'Renamed', autoExecute: true);
+      final json = req.toJson();
+      expect(json['name'], 'Renamed');
+      expect(json['autoExecute'], true);
+      // Unset optional fields serialize as null (backend ignores null in PUT).
+      expect(json['scheduleType'], isNull);
+      expect(json['scheduleInterval'], isNull);
+      expect(json['amount'], isNull);
+    });
+
+    test('TemplateOut parses required + tagIds + lastPostedAt', () {
+      final json = {
+        'id': 'tpl1',
+        'groupId': 'g1',
+        'templateType': 'recurring',
+        'name': 'Salary',
+        'transactionType': 'income',
+        'amount': '500000',
+        'relatedAccountAmount': '0',
+        'comment': 'Monthly salary',
+        'scheduleType': 'monthly',
+        'scheduleInterval': 1,
+        'scheduleNextTime': '1700000000000',
+        'lastPostedAt': '1699000000000',
+        'autoExecute': false,
+        'isActive': true,
+        'scheduleDaysOfWeek': 'monday',
+        'scheduleDayOfMonth': 1,
+        'scheduleMonthAnchor': 1,
+        'scheduleDayAnchor': 1,
+        'scheduleTimezone': 'Europe/Berlin',
+        'scheduleStartDate': '1700000000000',
+        'scheduleEndDate': '0',
+        'scheduleOccurrenceCount': 12,
+        'tagIds': ['t1', 't2'],
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-02-01T00:00:00Z',
+      };
+      final tpl = TemplateOut.fromJson(json);
+      expect(tpl.id, 'tpl1');
+      expect(tpl.groupId, 'g1');
+      expect(tpl.templateType, 'recurring');
+      expect(tpl.name, 'Salary');
+      expect(tpl.transactionType, TransactionType.income);
+      expect(tpl.amount, '500000');
+      expect(tpl.relatedAccountAmount, '0');
+      expect(tpl.scheduleType, ScheduleType.monthly);
+      expect(tpl.lastPostedAt, '1699000000000');
+      expect(tpl.scheduleDayOfMonth, 1);
+      expect(tpl.scheduleOccurrenceCount, 12);
+      expect(tpl.tagIds, ['t1', 't2']);
+      expect(tpl.isActive, true);
+      expect(tpl.createdAt, isNotNull);
+    });
+
+    test('TemplateOut missing tagIds defaults to empty list', () {
+      final json = {
+        'id': 'tpl2',
+        'groupId': 'g1',
+        'templateType': 'recurring',
+        'name': 'X',
+        'transactionType': 'expense',
+        'amount': '0',
+        'relatedAccountAmount': '0',
+        'comment': '',
+        'scheduleType': 'daily',
+        'scheduleInterval': 1,
+        'scheduleNextTime': '0',
+        'autoExecute': false,
+        'isActive': true,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-01T00:00:00Z',
+      };
+      final tpl = TemplateOut.fromJson(json);
+      expect(tpl.tagIds, isEmpty);
+    });
+  });
+
   group('CategoryOut JSON parsing (kept shape)', () {
     test('parses required fields correctly', () {
       final json = {

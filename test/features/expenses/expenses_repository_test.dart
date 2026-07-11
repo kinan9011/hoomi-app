@@ -585,6 +585,162 @@ void main() {
       ]);
     });
   });
+
+  group('Templates (Phase 104 — API-07)', () {
+    Map<String, dynamic> templateJson(String id) => {
+      'id': id,
+      'groupId': 'g1',
+      'templateType': 'recurring',
+      'name': 'Salary',
+      'transactionType': 'income',
+      'amount': '500000',
+      'relatedAccountAmount': '0',
+      'comment': '',
+      'scheduleType': 'monthly',
+      'scheduleInterval': 1,
+      'scheduleNextTime': '1700000000000',
+      'lastPostedAt': '',
+      'autoExecute': false,
+      'isActive': true,
+      'scheduleDaysOfWeek': '',
+      'scheduleDayOfMonth': 1,
+      'scheduleMonthAnchor': 0,
+      'scheduleDayAnchor': 0,
+      'scheduleTimezone': '',
+      'scheduleStartDate': '0',
+      'scheduleEndDate': '0',
+      'scheduleOccurrenceCount': 0,
+      'tagIds': <String>[],
+      'createdAt': '2026-01-01T00:00:00Z',
+      'updatedAt': '2026-01-01T00:00:00Z',
+    };
+
+    test('fetchTemplates GETs /templates with optional templateType', () async {
+      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      final tpls = await repo.fetchTemplates(templateType: 'recurring');
+      expect(tpls, hasLength(1));
+      expect(tpls.first.name, 'Salary');
+      expect(adapter.lastGet, '/api/v1/expenses/templates');
+      expect(adapter.lastGetQuery, {'templateType': 'recurring'});
+    });
+
+    test('createTemplate POSTs /templates with backend shape', () async {
+      adapter.onPost = (_, body) => {
+        ...templateJson('tpl2'),
+        'name': body?['name'],
+        'scheduleType': body?['scheduleType'],
+        'scheduleInterval': body?['scheduleInterval'],
+        'scheduleNextTime': body?['scheduleNextTime'],
+      };
+      final created = await repo.createTemplate(
+        const TemplateCreate(
+          name: 'Rent',
+          scheduleType: ScheduleType.monthly,
+          scheduleInterval: 1,
+          scheduleNextTime: '1700000000000',
+          transactionType: TransactionType.expense,
+          amount: '120000',
+        ),
+      );
+      expect(created.id, 'tpl2');
+      expect(created.name, 'Rent');
+      expect(adapter.lastPost, '/api/v1/expenses/templates');
+      expect(adapter.lastPostBody, {
+        'name': 'Rent',
+        'templateType': '',
+        'transactionType': 'expense',
+        'accountId': null,
+        'categoryId': null,
+        'amount': '120000',
+        'relatedAccountId': null,
+        'relatedAccountAmount': '0',
+        'comment': '',
+        'scheduleType': 'monthly',
+        'scheduleInterval': 1,
+        'scheduleNextTime': '1700000000000',
+        'autoExecute': false,
+        'isActive': true,
+        'scheduleDaysOfWeek': '',
+        'scheduleDayOfMonth': null,
+        'scheduleMonthAnchor': null,
+        'scheduleDayAnchor': null,
+        'scheduleTimezone': '',
+        'scheduleStartDate': '0',
+        'scheduleEndDate': '0',
+        'scheduleOccurrenceCount': null,
+      });
+    });
+
+    test('matchTemplates GETs /templates/match with ?keyword', () async {
+      adapter.onGet = (_, __) => [templateJson('tpl1')];
+      final tpls = await repo.matchTemplates(keyword: 'Salary');
+      expect(tpls, hasLength(1));
+      expect(adapter.lastGet, '/api/v1/expenses/templates/match');
+      expect(adapter.lastGetQuery, {'keyword': 'Salary'});
+    });
+
+    test('fetchTemplate GETs /templates/{id}', () async {
+      adapter.onGet = (_) => templateJson('tpl1');
+      final tpl = await repo.fetchTemplate('tpl1');
+      expect(tpl.id, 'tpl1');
+      expect(adapter.lastGet, '/api/v1/expenses/templates/tpl1');
+    });
+
+    test('updateTemplate PUTs /templates/{id}', () async {
+      adapter.onPut = (_, body) {
+        adapter.lastPutBody = body;
+        return {...templateJson('tpl1'), 'name': 'Renamed'};
+      };
+      final updated = await repo.updateTemplate(
+        'tpl1',
+        const TemplateUpdate(name: 'Renamed', autoExecute: true),
+      );
+      expect(updated.name, 'Renamed');
+      expect(adapter.lastPatch, '/api/v1/expenses/templates/tpl1');
+      expect(adapter.lastPutBody, {
+        'name': 'Renamed',
+        'transactionType': null,
+        'accountId': null,
+        'categoryId': null,
+        'amount': null,
+        'comment': null,
+        'scheduleType': null,
+        'scheduleInterval': null,
+        'scheduleNextTime': null,
+        'autoExecute': true,
+        'isActive': null,
+        'scheduleDaysOfWeek': null,
+        'scheduleDayOfMonth': null,
+        'scheduleMonthAnchor': null,
+        'scheduleDayAnchor': null,
+        'scheduleTimezone': null,
+        'scheduleStartDate': null,
+        'scheduleEndDate': null,
+        'scheduleOccurrenceCount': null,
+      });
+    });
+
+    test('deleteTemplate DELETEs /templates/{id}', () async {
+      await repo.deleteTemplate('tpl1');
+      expect(adapter.lastDelete, '/api/v1/expenses/templates/tpl1');
+    });
+
+    test(
+      'assignTemplateTags POSTs /templates/{id}/tags with AssignTagsRequest',
+      () async {
+        adapter.onPost = (_, body) {
+          adapter.lastPostBody = body;
+          return null;
+        };
+        await repo.assignTemplateTags(
+          'tpl1',
+          const AssignTagsRequest(tagIds: ['t1', 't2']),
+        );
+        expect(adapter.lastPost, '/api/v1/expenses/templates/tpl1/tags');
+        expect(adapter.lastPostBody, {'tagIds': ['t1', 't2']});
+      },
+    );
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
