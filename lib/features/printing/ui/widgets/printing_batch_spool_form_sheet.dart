@@ -13,8 +13,8 @@ import '../../models/printing_models.dart';
 import 'printing_filament_picker_sheet.dart';
 
 /// Client-side row cap for the batch-create form. Matches the server
-/// hard-limit (~500). Defensive: refuse to add a 501st row.
-const int kBatchSpoolRowCap = 500;
+/// hard-limit of 50 rows per request (`repo_spool.go:282-350`).
+const int kBatchSpoolRowCap = 50;
 
 /// Modal sheet for creating up to [kBatchSpoolRowCap] identical-by-default
 /// spools in a single round-trip. Each row picks its own filament +
