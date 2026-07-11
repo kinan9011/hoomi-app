@@ -24,10 +24,9 @@ import 'widgets/recent_items_section.dart';
 import '../../payments/models/subscription_models.dart';
 import '../../payments/ui/widgets/subscription_guard.dart';
 import '../../shell/widgets/quick_create_fab.dart';
-import 'widgets/active_shopping_list_widget.dart';
-import 'widgets/pantry_expiry_widget.dart';
 import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
+import '../pantry_registry.dart';
 import '../registry.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -150,13 +149,7 @@ class DashboardScreen extends ConsumerWidget {
                           const SubscriptionGuard(
                             requiredTier: SubscriptionTier.premium,
                             featureName: 'Pantry',
-                            child: PantryExpiryWidget(),
-                          ),
-                          const SizedBox(height: HoomiSpacing.md),
-                          const SubscriptionGuard(
-                            requiredTier: SubscriptionTier.premium,
-                            featureName: 'Pantry',
-                            child: ActiveShoppingListWidget(),
+                            child: _PantryDashboardWidgets(),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           const SectionHeader(label: '3D Printing'),
@@ -220,6 +213,24 @@ class _UtilitiesDashboardWidgets extends StatelessWidget {
         for (var i = 0; i < utilitiesDashboardWidgets.length; i++) ...[
           utilitiesDashboardWidgets[i].builder(),
           if (i != utilitiesDashboardWidgets.length - 1)
+            const SizedBox(height: HoomiSpacing.md),
+        ],
+      ],
+    );
+  }
+}
+
+class _PantryDashboardWidgets extends StatelessWidget {
+  const _PantryDashboardWidgets();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < pantryDashboardWidgets.length; i++) ...[
+          pantryDashboardWidgets[i].builder(),
+          if (i != pantryDashboardWidgets.length - 1)
             const SizedBox(height: HoomiSpacing.md),
         ],
       ],

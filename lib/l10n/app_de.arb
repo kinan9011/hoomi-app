@@ -25,5 +25,12 @@
   "recipeGalleryDelete": "Foto löschen",
   "recipeLinksAdd": "Link hinzufügen",
   "recipeLinksUnlink": "Link entfernen",
-  "recipeScrapeSaveButton": "Rezept speichern"
+  "recipeScrapeSaveButton": "Rezept speichern",
+  "quickCreateItem": "Neuer Artikel",
+  "quickCreateLocation": "Neuer Standort",
+  "quickCreateTag": "Neuer Tag",
+  "quickCreatePantryFood": "Neues Vorratslebensmittel",
+  "quickCreatePantrySupplies": "Neue Vorräte",
+  "quickCreateShoppingList": "Neue Einkaufsliste",
+  "quickCreateRecipe": "Neues Rezept"
 }

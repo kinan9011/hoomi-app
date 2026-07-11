@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/permissions/auth_user_permissions.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../auth/auth_controller.dart';
 import 'quick_create_sheet.dart';
 
-/// Permission-gated FAB for quick creation of items, locations, or tags.
-/// Hidden entirely when the user has no create permissions.
+/// Permission-gated FAB for quick creation of items, locations, tags, pantry
+/// entries, shopping lists, and recipes. Hidden entirely when the user has no
+/// create permissions.
 class QuickCreateFab extends ConsumerWidget {
   const QuickCreateFab({super.key});
 
@@ -16,31 +16,20 @@ class QuickCreateFab extends ConsumerWidget {
     final user = ref.watch(authControllerProvider).user;
     if (user == null) return const SizedBox.shrink();
 
-    final canItems = user.can('items:write');
-    final canLocations = user.can('locations:write');
-    final canTags = user.can('tags:write');
+    final flags = _resolvePermissions(user);
 
-    if (!canItems && !canLocations && !canTags) {
-      return const SizedBox.shrink();
-    }
+    if (!_anyTrue(flags)) return const SizedBox.shrink();
 
     return FloatingActionButton(
-      onPressed: () => _showQuickCreate(
-        context,
-        canItems: canItems,
-        canLocations: canLocations,
-        canTags: canTags,
-      ),
+      onPressed: () => _showQuickCreate(context, flags),
       child: const Icon(Icons.add),
     );
   }
 
   void _showQuickCreate(
-    BuildContext context, {
-    required bool canItems,
-    required bool canLocations,
-    required bool canTags,
-  }) {
+    BuildContext context,
+    _CreateFlags flags,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: false,
@@ -50,9 +39,13 @@ class QuickCreateFab extends ConsumerWidget {
         ),
       ),
       builder: (_) => QuickCreateSheet(
-        canItems: canItems,
-        canLocations: canLocations,
-        canTags: canTags,
+        canItems: flags.canItems,
+        canLocations: flags.canLocations,
+        canTags: flags.canTags,
+        canPantryFood: flags.canPantryFood,
+        canPantrySupplies: flags.canPantrySupplies,
+        canShopping: flags.canShopping,
+        canRecipes: flags.canRecipes,
       ),
     );
   }
@@ -62,11 +55,8 @@ class QuickCreateFab extends ConsumerWidget {
     final user = ref.read(authControllerProvider).user;
     if (user == null) return;
 
-    final canItems = user.can('items:write');
-    final canLocations = user.can('locations:write');
-    final canTags = user.can('tags:write');
-
-    if (!canItems && !canLocations && !canTags) return;
+    final flags = _resolvePermissions(user);
+    if (!_anyTrue(flags)) return;
 
     showModalBottomSheet<void>(
       context: context,
@@ -77,10 +67,59 @@ class QuickCreateFab extends ConsumerWidget {
         ),
       ),
       builder: (_) => QuickCreateSheet(
-        canItems: canItems,
-        canLocations: canLocations,
-        canTags: canTags,
+        canItems: flags.canItems,
+        canLocations: flags.canLocations,
+        canTags: flags.canTags,
+        canPantryFood: flags.canPantryFood,
+        canPantrySupplies: flags.canPantrySupplies,
+        canShopping: flags.canShopping,
+        canRecipes: flags.canRecipes,
       ),
     );
   }
+
+  static _CreateFlags _resolvePermissions(dynamic user) {
+    return _CreateFlags(
+      canItems: user.can('items:write') as bool,
+      canLocations: user.can('locations:write') as bool,
+      canTags: user.can('tags:write') as bool,
+      // No granular permission strings exist for pantry/supplies/shopping/recipes
+      // write yet — backend enforces on the create endpoints themselves.
+      // Ponytail: show affordances unconditionally; tighten when permission
+      // strings land.
+      canPantryFood: true,
+      canPantrySupplies: true,
+      canShopping: true,
+      canRecipes: true,
+    );
+  }
+
+  static bool _anyTrue(_CreateFlags f) =>
+      f.canItems ||
+      f.canLocations ||
+      f.canTags ||
+      f.canPantryFood ||
+      f.canPantrySupplies ||
+      f.canShopping ||
+      f.canRecipes;
+}
+
+class _CreateFlags {
+  const _CreateFlags({
+    required this.canItems,
+    required this.canLocations,
+    required this.canTags,
+    required this.canPantryFood,
+    required this.canPantrySupplies,
+    required this.canShopping,
+    required this.canRecipes,
+  });
+
+  final bool canItems;
+  final bool canLocations;
+  final bool canTags;
+  final bool canPantryFood;
+  final bool canPantrySupplies;
+  final bool canShopping;
+  final bool canRecipes;
 }

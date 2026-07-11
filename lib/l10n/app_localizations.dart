@@ -7510,6 +7510,30 @@ abstract class AppLocalizations {
   /// **'New Tag'**
   String get quickCreateTag;
 
+  /// No description provided for @quickCreatePantryFood.
+  ///
+  /// In en, this message translates to:
+  /// **'New Pantry Food'**
+  String get quickCreatePantryFood;
+
+  /// No description provided for @quickCreatePantrySupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'New Pantry Supplies'**
+  String get quickCreatePantrySupplies;
+
+  /// No description provided for @quickCreateShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'New Shopping List'**
+  String get quickCreateShoppingList;
+
+  /// No description provided for @quickCreateRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'New Recipe'**
+  String get quickCreateRecipe;
+
   /// No description provided for @wsReconnecting.
   ///
   /// In en, this message translates to:

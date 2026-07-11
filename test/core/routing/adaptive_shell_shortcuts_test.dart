@@ -288,15 +288,27 @@ void main() {
   });
 
   group('AdaptiveShell keyboard shortcut tooltips', () {
-    testWidgets('KB-03: tooltip includes Ctrl+F hint on Linux desktop', (
+    testWidgets('KB-03: tooltip includes Ctrl+K hint on Linux desktop', (
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.linux;
 
       await pumpShellApp(tester, width: 1200);
 
-      // On Linux desktop, tooltip should include "Ctrl+F"
-      expect(find.byTooltip('Search (Ctrl+F)'), findsOneWidget);
+      // On Linux desktop, tooltip should include "Ctrl+K"
+      expect(find.byTooltip('Search  Ctrl+K'), findsOneWidget);
+
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('KB-04: tooltip uses Cmd symbol on macOS desktop', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+
+      await pumpShellApp(tester, width: 1200);
+
+      expect(find.byTooltip('Search  ⌘K'), findsOneWidget);
 
       debugDefaultTargetPlatformOverride = null;
     });

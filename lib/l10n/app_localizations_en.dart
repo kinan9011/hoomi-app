@@ -4007,6 +4007,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickCreateTag => 'New Tag';
 
   @override
+  String get quickCreatePantryFood => 'New Pantry Food';
+
+  @override
+  String get quickCreatePantrySupplies => 'New Pantry Supplies';
+
+  @override
+  String get quickCreateShoppingList => 'New Shopping List';
+
+  @override
+  String get quickCreateRecipe => 'New Recipe';
+
+  @override
   String get wsReconnecting => 'Reconnecting...';
 
   @override

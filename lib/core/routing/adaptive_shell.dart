@@ -222,6 +222,8 @@ class _AdaptiveShellState extends ConsumerState<AdaptiveShell>
         const _QuickCreateIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.keyF):
         const _OpenSearchIntent(),
+        LogicalKeySet(modifier, LogicalKeyboardKey.keyK):
+        const _OpenSearchIntent(),
         LogicalKeySet(modifier, LogicalKeyboardKey.slash):
         const _ShowShortcutsIntent(),
       },
@@ -363,7 +365,7 @@ class _SearchButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tooltip = isDesktop
-        ? '${l10n.globalSearchTooltip} (${defaultTargetPlatform == TargetPlatform.macOS ? 'Cmd' : 'Ctrl'}+F)'
+        ? '${l10n.globalSearchTooltip}  ${defaultTargetPlatform == TargetPlatform.macOS ? '⌘K' : 'Ctrl+K'}'
         : l10n.globalSearchTooltip;
 
     return IconButton(

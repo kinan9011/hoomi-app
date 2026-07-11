@@ -4005,6 +4005,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickCreateTag => 'وسم جديد';
 
   @override
+  String get quickCreatePantryFood => 'طعام جديد';
+
+  @override
+  String get quickCreatePantrySupplies => 'مستلزمات جديدة';
+
+  @override
+  String get quickCreateShoppingList => 'قائمة تسوق جديدة';
+
+  @override
+  String get quickCreateRecipe => 'وصفة جديدة';
+
+  @override
   String get wsReconnecting => 'جارٍ إعادة الاتصال...';
 
   @override

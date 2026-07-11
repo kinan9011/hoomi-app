@@ -3998,13 +3998,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickCreateTitle => 'Create New';
 
   @override
-  String get quickCreateItem => 'New Item';
+  String get quickCreateItem => 'Neuer Artikel';
 
   @override
-  String get quickCreateLocation => 'New Location';
+  String get quickCreateLocation => 'Neuer Standort';
 
   @override
-  String get quickCreateTag => 'New Tag';
+  String get quickCreateTag => 'Neuer Tag';
+
+  @override
+  String get quickCreatePantryFood => 'Neues Vorratslebensmittel';
+
+  @override
+  String get quickCreatePantrySupplies => 'Neue Vorräte';
+
+  @override
+  String get quickCreateShoppingList => 'Neue Einkaufsliste';
+
+  @override
+  String get quickCreateRecipe => 'Neues Rezept';
 
   @override
   String get wsReconnecting => 'Reconnecting...';
