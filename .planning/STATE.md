@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v7.2
 milestone_name: Utilities Parity
-status: planning
-stopped_at: v7.1 complete (phases 89-92); v7.2 init started
-last_updated: "2026-07-11T00:00:00.000Z"
+status: complete
+stopped_at: v7.2 complete (sub-plans 85-01..85-11 all green; VER-06 manual smoke deferred to human)
+last_updated: "2026-07-11T03:30:00.000Z"
 last_activity: 2026-07-11
 progress:
   total_phases: 11
-  completed_phases: 0
+  completed_phases: 11
   total_plans: 11
-  completed_plans: 0
-  percent: 0
+  completed_plans: 11
+  percent: 100
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,32 +25,32 @@ See: .planning/PROJECT.md (updated 2026-07-11)
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-07-11 — Milestone v7.2 started
+Phase: 85-11 complete (milestone v7.2 shippable)
+Plan: 85-11 — E2E verification
+Status: Milestone complete; VER-06 (manual smoke) deferred to human verification
+Last activity: 2026-07-11 — Phase 85-11 (E2E verification) committed; v7.2 utilities parity milestone closed
 
-## Milestone v7.2 — PLANNING
+## Milestone v7.2 — COMPLETE (2026-07-11)
 
 **Goal:** Bring `lib/features/utilities/` to full parity with the Hoomi backend API — fix wrong URL paths, delete invented endpoints, align Freezed models with backend DTOs, add 11 missing endpoints and missing UI features identified in the 2026-07-11 audit.
 
-**Scope:** 11 sub-phases (path fixes → model alignment → repository → controllers → detail/list/contract/stats screens → dashboard widgets → polish → E2E verification).
+**Scope:** 11 sub-plans (85-01..85-11): path fixes → model alignment → repository → controllers → detail/list/contract/stats screens → dashboard widgets → polish → E2E verification.
 
 **Reference:** `.planning/phases/85-utilities-parity/PLAN.md` and `CONTEXT.md`
 
-| Phase | Name | Status |
-|-------|------|--------|
-| 93 | TBD (path fixes + dead-feature deletion) | ○ Pending |
-| 94 | TBD (model alignment) | ○ Pending |
-| 95 | TBD (repository: add 11 endpoints) | ○ Pending |
-| 96 | TBD (controllers: prepayment/payment/reading/CSV) | ○ Pending |
-| 97 | TBD (detail screen sections + CSV sheets) | ○ Pending |
-| 98 | TBD (list screen search/filter/stats) | ○ Pending |
-| 99 | TBD (contract editor full shape) | ○ Pending |
-| 100 | TBD (stats screen advanced) | ○ Pending |
-| 101 | TBD (dashboard widgets) | ○ Pending |
-| 102 | TBD (polish + onboarding deep links) | ○ Pending |
-| 103 | TBD (E2E verification) | ○ Pending |
+| Plan | Name | Requirements | Status |
+|------|------|--------------|--------|
+| 85-01 | Path fixes + dead-feature deletion | BFIX-01..03 | ✅ Complete 2026-07-11 |
+| 85-02 | Model alignment | MOD-01..11 | ✅ Complete 2026-07-11 |
+| 85-03 | Repository: add 11 endpoints | API-01..08 | ✅ Complete 2026-07-11 |
+| 85-04 | Controllers: prepayment/payment/reading/CSV | API controllers | ✅ Complete 2026-07-11 |
+| 85-05 | Detail screen sections + CSV sheets | DET-01..09, CTR-11, POL-06 | ✅ Complete 2026-07-11 |
+| 85-06 | List screen search/filter/stats | LIST-01..07 | ✅ Complete 2026-07-11 |
+| 85-07 | Contract editor full shape | CTR-01..12 | ✅ Complete 2026-07-11 |
+| 85-08 | Stats screen advanced | STAT-01..10 | ✅ Complete 2026-07-11 |
+| 85-09 | Dashboard widgets | DASH-01..05 | ✅ Complete 2026-07-11 |
+| 85-10 | Polish + onboarding deep links | POL-01..05, L10N-01 | ✅ Complete 2026-07-11 |
+| 85-11 | E2E verification | VER-01..05 | ✅ Complete 2026-07-11; VER-06 (manual smoke) 🟡 human_needed |
 
 ## Milestone v7.1 — COMPLETE (2026-07-06)
 
@@ -158,10 +158,11 @@ Last activity: 2026-07-11 — Milestone v7.2 started
 - v7.2: Path-fix sub-phase must land before 85-03..85-07 — `updateContract`/`updateDevice` silently 404 otherwise (risk noted in PLAN.md)
 - v7.2: Contract model rewrite is highest-risk sub-phase; TDD-first (form tests against new model before implementation)
 - v7.2: Honor 8 divergences per `Hoomi-Test/hoomi/modules/utilities/docs/api/divergences.md` (allowanceWarnPercent always returned; MeterReadingOut.anomaly/resetFlag Vue-only; MeterUpdate legacy clear-on-empty; etc.)
+- v7.2: `app_de.arb` carries only 14 utilities-specific translations (selective German — the file is a partial stub where untranslated keys fall back to English). This is the project's existing localization pattern, not a Phase 85 gap. Full German pass deferred to a dedicated l10n milestone.
 
 ### Pending Todos
 
-None.
+- [ ] **VER-06** (Phase 85-11): Manual smoke checklist against `run_dev.sh` — human_needed; documented in `.planning/phases/85-utilities-parity/85-11-SUMMARY.md` ("Manual Smoke Checklist"). Tests cover the same paths via mocktail but a live walkthrough is the final acceptance step.
 
 ### Blockers/Concerns
 
@@ -176,17 +177,15 @@ None.
 | verification | Phase 38: 38-VERIFICATION.md | human_needed | v2.0 close |
 | uat | Phase 43: 43-HUMAN-UAT.md | partial — 9 pending device test scenarios | v3.0 close |
 | verification | Phase 66: WS sub-protocol server check, APK cert fingerprint, Sentry DSN test | human_needed | v6.0 phase 66 |
+| verification | Phase 85-11: VER-06 manual smoke checklist (run_dev.sh walkthrough) | human_needed | v7.2 close |
+| l10n | Full German translation pass for `app_de.arb` utilities keys | deferred | v7.2 close |
 
 ## Session Continuity
 
 Last session: 2026-07-11
-Stopped at: v7.1 complete (phases 89-92 all green); v7.2 Utilities Parity milestone initiated
-Resume file: `.planning/phases/85-utilities-parity/PLAN.md`
+Stopped at: v7.2 complete (sub-plans 85-01..85-11 all green); VER-06 manual smoke deferred
+Resume file: `.planning/phases/85-utilities-parity/85-11-SUMMARY.md`
 
 ## Next Command
 
-`/gsd-discuss-phase 93` (Phase 93 = sub-phase 85-01: delete dead features + fix wrong paths)
-
-## Next Command
-
-`/gsd:autonomous --from 89 --auto`
+`/gsd-new-milestone` (start v7.3 — likely Printing v1.2 or German l10n pass)
