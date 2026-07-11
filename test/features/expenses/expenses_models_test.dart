@@ -523,6 +523,107 @@ void main() {
     });
   });
 
+  group('TagGroup* JSON (Phase 103 — full model family)', () {
+    test('TagGroupCreate serializes required name + displayOrder', () {
+      final req = const TagGroupCreate(name: 'Trip', displayOrder: 2);
+      final json = req.toJson();
+      expect(json['name'], 'Trip');
+      expect(json['displayOrder'], 2);
+    });
+
+    test('TagGroupUpdate serializes set fields + null for unset', () {
+      const req = TagGroupUpdate(name: 'Travel', hidden: true);
+      final json = req.toJson();
+      expect(json['name'], 'Travel');
+      expect(json['hidden'], true);
+      // displayOrder is nullable + serialized as null when unset (default
+      // freezed behavior; backend ignores null fields in PATCH).
+      expect(json['displayOrder'], isNull);
+    });
+
+    test('TagGroupOut parses required + nullable DateTime fields', () {
+      final json = {
+        'id': 'g1',
+        'name': 'Food',
+        'displayOrder': 1,
+        'hidden': false,
+        'deleted': false,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-02T00:00:00Z',
+      };
+      final g = TagGroupOut.fromJson(json);
+      expect(g.id, 'g1');
+      expect(g.name, 'Food');
+      expect(g.displayOrder, 1);
+      expect(g.hidden, false);
+      expect(g.deleted, false);
+      expect(g.createdAt, isNotNull);
+      expect(g.updatedAt, isNotNull);
+    });
+  });
+
+  group('TagCreate + TagUpdate JSON (Phase 103)', () {
+    test('TagCreate serializes required fields + optional tagGroupId', () {
+      const req = TagCreate(
+        name: 'Coffee',
+        color: '#795548',
+        displayOrder: 3,
+        tagGroupId: 'g1',
+      );
+      final json = req.toJson();
+      expect(json['name'], 'Coffee');
+      expect(json['color'], '#795548');
+      expect(json['displayOrder'], 3);
+      expect(json['tagGroupId'], 'g1');
+    });
+
+    test('TagUpdate partial — only set fields are non-null', () {
+      const req = TagUpdate(color: '#000000', hidden: true);
+      final json = req.toJson();
+      expect(json['color'], '#000000');
+      expect(json['hidden'], true);
+      // Unset optional fields serialize as null (backend ignores null in PATCH).
+      expect(json['name'], isNull);
+      expect(json['displayOrder'], isNull);
+      expect(json['tagGroupId'], isNull);
+    });
+  });
+
+  group('ReorderItem + ReorderRequest JSON (Phase 103)', () {
+    test('ReorderItem serializes id + displayOrder', () {
+      const item = ReorderItem(id: 'g1', displayOrder: 0);
+      final json = item.toJson();
+      expect(json['id'], 'g1');
+      expect(json['displayOrder'], 0);
+    });
+
+    test('ReorderRequest serializes items list', () {
+      const req = ReorderRequest(items: [
+        ReorderItem(id: 'g1', displayOrder: 1),
+        ReorderItem(id: 'g2', displayOrder: 0),
+      ]);
+      final json = req.toJson();
+      final items = (json['items'] as List)
+          .map((e) => (e as ReorderItem).toJson())
+          .toList();
+      expect(items, hasLength(2));
+      expect(items[0], {'id': 'g1', 'displayOrder': 1});
+      expect(items[1], {'id': 'g2', 'displayOrder': 0});
+    });
+
+    test('empty ReorderRequest serializes empty items list', () {
+      final json = const ReorderRequest().toJson();
+      expect(json['items'], isA<List<dynamic>>());
+      expect(json['items'], isEmpty);
+    });
+  });
+
+  group('ScheduleType enum (Phase 103 — defined for Phase 104 templates)', () {
+    test('every-n-days maps to everyNdays', () {
+      expect(ScheduleType.everyNdays.name, 'everyNdays');
+    });
+  });
+
   group('CategoryOut JSON parsing (kept shape)', () {
     test('parses required fields correctly', () {
       final json = {

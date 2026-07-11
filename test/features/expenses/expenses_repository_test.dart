@@ -387,6 +387,204 @@ void main() {
       expect(adapter.lastGetQuery, {'accountId': 'a1'});
     });
   });
+
+  group('Export (Phase 102 — API-03)', () {
+    test('exportTransactionsCsv GETs /transactions/export', () async {
+      // Export returns text/csv; the adapter mock returns JSON-encoded
+      // body by default. We just need to verify the call shape.
+      adapter.onGetRaw = (path) => '"id,amount\\n1,100"';
+      final csv = await repo.exportTransactionsCsv(query: {'accountId': 'a1'});
+      expect(csv, isA<String>());
+      expect(adapter.lastGet, '/api/v1/expenses/transactions/export');
+      expect(adapter.lastGetQuery, {'accountId': 'a1'});
+    });
+  });
+
+  group('Tag groups (Phase 103 — API-05)', () {
+    test('fetchTagGroups GETs /tag-groups', () async {
+      adapter.onGet = (_) => [
+        {
+          'id': 'g1',
+          'name': 'Food',
+          'displayOrder': 0,
+          'hidden': false,
+          'deleted': false,
+          'createdAt': '2026-01-01T00:00:00Z',
+          'updatedAt': '2026-01-01T00:00:00Z',
+        },
+      ];
+      final groups = await repo.fetchTagGroups();
+      expect(groups, hasLength(1));
+      expect(groups.first.name, 'Food');
+      expect(adapter.lastGet, '/api/v1/expenses/tag-groups');
+    });
+
+    test('createTagGroup POSTs /tag-groups with backend shape', () async {
+      adapter.onPost = (_, body) => {
+        'id': 'g2',
+        'name': body?['name'],
+        'displayOrder': body?['displayOrder'],
+        'hidden': false,
+        'deleted': false,
+      };
+      final created = await repo.createTagGroup(
+        const TagGroupCreate(name: 'Travel', displayOrder: 1),
+      );
+      expect(created.id, 'g2');
+      expect(created.name, 'Travel');
+      expect(adapter.lastPost, '/api/v1/expenses/tag-groups');
+      expect(adapter.lastPostBody, {'name': 'Travel', 'displayOrder': 1});
+    });
+
+    test('updateTagGroup PUTs /tag-groups/{id}', () async {
+      adapter.onPut = (_, __) => {
+        'id': 'g1',
+        'name': 'Renamed',
+        'displayOrder': 0,
+        'hidden': true,
+        'deleted': false,
+      };
+      final updated = await repo.updateTagGroup(
+        'g1',
+        const TagGroupUpdate(name: 'Renamed', hidden: true),
+      );
+      expect(updated.name, 'Renamed');
+      expect(updated.hidden, true);
+      expect(adapter.lastPatch, '/api/v1/expenses/tag-groups/g1');
+    });
+
+    test('deleteTagGroup DELETEs /tag-groups/{id}', () async {
+      await repo.deleteTagGroup('g1');
+      expect(adapter.lastDelete, '/api/v1/expenses/tag-groups/g1');
+    });
+
+    test('reorderTagGroups PUTs /tag-groups/reorder', () async {
+      adapter.onPut = (_, body) {
+        adapter.lastPutBody = body;
+        return null;
+      };
+      await repo.reorderTagGroups(
+        const ReorderRequest(items: [
+          ReorderItem(id: 'g2', displayOrder: 0),
+          ReorderItem(id: 'g1', displayOrder: 1),
+        ]),
+      );
+      expect(
+        adapter.lastPatch,
+        '/api/v1/expenses/tag-groups/reorder',
+      );
+      final body = adapter.lastPutBody!;
+      final items = (body['items'] as List)
+          .map((e) => (e as ReorderItem).toJson())
+          .toList();
+      expect(items, [
+        {'id': 'g2', 'displayOrder': 0},
+        {'id': 'g1', 'displayOrder': 1},
+      ]);
+    });
+  });
+
+  group('Tags (Phase 103 — API-06)', () {
+    test('fetchTags GETs /tags', () async {
+      adapter.onGet = (_, __) => [
+        {
+          'id': 't1',
+          'name': 'Groceries',
+          'color': '#F44336',
+          'displayOrder': 0,
+          'hidden': false,
+          'deleted': false,
+          'createdAt': '2026-01-01T00:00:00Z',
+          'updatedAt': '2026-01-01T00:00:00Z',
+        },
+      ];
+      final tags = await repo.fetchTags();
+      expect(tags, hasLength(1));
+      expect(tags.first.name, 'Groceries');
+      expect(adapter.lastGet, '/api/v1/expenses/tags');
+    });
+
+    test('fetchTags with tagGroupId sends ?tagGroupId query', () async {
+      adapter.onGet = (_, __) => [];
+      await repo.fetchTags(tagGroupId: 'g1');
+      expect(adapter.lastGet, '/api/v1/expenses/tags');
+      expect(adapter.lastGetQuery, {'tagGroupId': 'g1'});
+    });
+
+    test('createTag POSTs /tags with backend shape', () async {
+      adapter.onPost = (_, body) => {
+        'id': 't2',
+        'name': body?['name'],
+        'color': body?['color'],
+        'displayOrder': body?['displayOrder'],
+        'tagGroupId': body?['tagGroupId'],
+        'hidden': false,
+        'deleted': false,
+      };
+      final created = await repo.createTag(
+        const TagCreate(
+          name: 'Coffee',
+          color: '#795548',
+          displayOrder: 0,
+          tagGroupId: 'g1',
+        ),
+      );
+      expect(created.id, 't2');
+      expect(created.tagGroupId, 'g1');
+      expect(adapter.lastPost, '/api/v1/expenses/tags');
+      expect(adapter.lastPostBody, {
+        'name': 'Coffee',
+        'color': '#795548',
+        'displayOrder': 0,
+        'tagGroupId': 'g1',
+      });
+    });
+
+    test('updateTag PUTs /tags/{id}', () async {
+      adapter.onPut = (_, __) => {
+        'id': 't1',
+        'name': 'NewName',
+        'color': '#000000',
+        'displayOrder': 0,
+        'hidden': true,
+        'deleted': false,
+      };
+      final updated = await repo.updateTag(
+        't1',
+        const TagUpdate(name: 'NewName', color: '#000000', hidden: true),
+      );
+      expect(updated.name, 'NewName');
+      expect(updated.hidden, true);
+      expect(adapter.lastPatch, '/api/v1/expenses/tags/t1');
+    });
+
+    test('deleteTag DELETEs /tags/{id}', () async {
+      await repo.deleteTag('t1');
+      expect(adapter.lastDelete, '/api/v1/expenses/tags/t1');
+    });
+
+    test('reorderTags PUTs /tags/reorder', () async {
+      adapter.onPut = (_, body) {
+        adapter.lastPutBody = body;
+        return null;
+      };
+      await repo.reorderTags(
+        const ReorderRequest(items: [
+          ReorderItem(id: 't2', displayOrder: 0),
+          ReorderItem(id: 't1', displayOrder: 1),
+        ]),
+      );
+      expect(adapter.lastPatch, '/api/v1/expenses/tags/reorder');
+      final body = adapter.lastPutBody!;
+      final items = (body['items'] as List)
+          .map((e) => (e as ReorderItem).toJson())
+          .toList();
+      expect(items, [
+        {'id': 't2', 'displayOrder': 0},
+        {'id': 't1', 'displayOrder': 1},
+      ]);
+    });
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
