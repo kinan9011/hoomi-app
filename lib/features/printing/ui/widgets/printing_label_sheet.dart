@@ -191,7 +191,7 @@ class _PrintingLabelSheetState extends ConsumerState<PrintingLabelSheet> {
     try {
       await ref
           .read(printingRepositoryProvider)
-          .printSpoolLabel(widget.spoolId);
+          .fetchSpoolLabel(widget.spoolId, print: true);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.printingSpoolLabelPrintSent)),
