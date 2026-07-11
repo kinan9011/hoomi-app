@@ -1933,7 +1933,7 @@
   "@printingBatchCreateRemoveRow": {
     "description": "تلميح أيقونة الإزالة لكل صف في نموذج الإنشاء بالدفعة"
   },
-  "printingBatchCreateCapReached": "تم بلوغ الحد الأقصى وهو 500 صف.",
+  "printingBatchCreateCapReached": "تم بلوغ الحد الأقصى وهو 50 صفًا.",
   "@printingBatchCreateCapReached": {
     "description": "نص مساعد يظهر في أسفل نموذج الدفعة عند بلوغ حد 500 صف"
   },

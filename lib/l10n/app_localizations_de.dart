@@ -5598,7 +5598,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get printingBatchCreateRemoveRow => 'Remove row';
 
   @override
-  String get printingBatchCreateCapReached => 'Maximum 500 rows reached.';
+  String get printingBatchCreateCapReached => 'Maximum 50 rows reached.';
 
   @override
   String printingBatchCreateSubmitCta(int count) {
