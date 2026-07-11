@@ -4,10 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/printing_printers_controller.dart';
 import '../../data/printing_spool_detail_controller.dart';
 import '../../models/printing_models.dart';
 
-const _statusOptions = ['pending', 'in_progress', 'completed', 'failed'];
+const _statusOptions = ['completed', 'failed', 'cancelled'];
 
 /// Modal bottom sheet for creating or editing a print job.
 /// Pass [existingJob] to enter edit mode.
@@ -33,20 +34,49 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
   late final TextEditingController _durationCtrl;
   late final TextEditingController _notesCtrl;
   late String _status;
+  String? _printerId;
   bool _submitting = false;
 
   bool get _isEditing => widget.existingJob != null;
 
-  /// True when editing an existing job whose `status` flips across the
-  /// `completed` boundary. divergence #17: toggling completed on/off
-  /// adjusts the parent spool's `weightUsed`.
   bool get _crossesCompletedBoundary {
     final existing = widget.existingJob;
-    if (existing == null) return false; // only edit mode
+    if (existing == null) return false;
     final wasCompleted = existing.status == 'completed';
     final isCompleted = _status == 'completed';
     return wasCompleted != isCompleted;
   }
+
+  /// Remaining grams on the parent spool (used for fit-check when status is
+  /// completed). Null if spool isn't loaded yet — fit-check is skipped.
+  /// Uses [ref.watch] to keep the spool detail provider alive while the sheet
+  /// is mounted (it's autoDispose.family — ref.read would let it drop
+  /// between rebuilds and the controller would be disposed mid-build).
+  double? get _spoolRemainingG {
+    final s = ref
+        .watch(printingSpoolDetailControllerProvider(widget.spoolId))
+        .spool;
+    if (s == null) return null;
+    return (s.weightTotal - s.weightUsed).clamp(0.0, double.infinity);
+  }
+
+  /// True when status is 'completed' and weightUsed > remaining — backend
+  /// rolls back in this case (divergence #15).
+  bool get _violatesFitCheck {
+    if (_status != 'completed') return false;
+    final remaining = _spoolRemainingG;
+    if (remaining == null) return false;
+    final text = _weightCtrl.text.trim();
+    if (text.isEmpty) return false;
+    final w = double.tryParse(text);
+    if (w == null) return false;
+    return w > remaining;
+  }
+
+  bool get _canSubmit =>
+      !_submitting &&
+      !_violatesFitCheck &&
+      _nameCtrl.text.trim().isNotEmpty;
 
   @override
   void initState() {
@@ -65,12 +95,22 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
     );
     _notesCtrl = TextEditingController(text: job?.notes ?? '');
     _status = job?.status ?? 'completed';
+    _printerId = job?.printerId;
+    _nameCtrl.addListener(_onNameChanged);
+    _weightCtrl.addListener(_onWeightChanged);
   }
+
+  void _onNameChanged() => setState(() {});
+  void _onWeightChanged() => setState(() {});
 
   @override
   void dispose() {
-    _nameCtrl.dispose();
-    _weightCtrl.dispose();
+    _nameCtrl
+      ..removeListener(_onNameChanged)
+      ..dispose();
+    _weightCtrl
+      ..removeListener(_onWeightChanged)
+      ..dispose();
     _durationCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
@@ -78,6 +118,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
 
   Future<void> _doSubmit() async {
     if (!_formKey.currentState!.validate()) return;
+    if (_violatesFitCheck) return;
 
     final name = _nameCtrl.text.trim();
     final weightText = _weightCtrl.text.trim();
@@ -91,8 +132,6 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
         ? (int.tryParse(durationText) ?? 0)
         : 0;
 
-    // Confirm dialog when an edit flips status across the completed boundary.
-    // divergence #17: parent spool's weightUsed adjusts accordingly.
     if (_isEditing && _crossesCompletedBoundary) {
       final l10n = AppLocalizations.of(context)!;
       final confirmed = await showDialog<bool>(
@@ -140,6 +179,8 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
           status: _status,
           printedAt: DateTime.now(),
           notes: notes,
+          source: 'manual',
+          printerId: _printerId,
         ),
       );
     }
@@ -174,6 +215,21 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final textTheme = Theme.of(context).textTheme;
+    final remaining = _spoolRemainingG;
+    final printers =
+        ref.watch(printingPrintersControllerProvider).printers;
+    final printerItems = <DropdownMenuItem<String?>>[
+      const DropdownMenuItem<String?>(
+        value: null,
+        child: Text('None'),
+      ),
+      ...printers.map(
+        (p) => DropdownMenuItem<String?>(
+          value: p.id,
+          child: Text(p.name),
+        ),
+      ),
+    ];
 
     return SafeArea(
       child: Padding(
@@ -239,6 +295,24 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                     return null;
                   },
                 ),
+                if (_status == 'completed' &&
+                    _weightCtrl.text.trim().isNotEmpty &&
+                    remaining != null) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    'Spool remaining: ${remaining.toStringAsFixed(0)} g',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.inkMuted,
+                    ),
+                  ),
+                ],
+                if (_violatesFitCheck) ...[
+                  const SizedBox(height: HoomiSpacing.xs),
+                  Text(
+                    'Weight used exceeds spool remaining (${remaining?.toStringAsFixed(0)} g)',
+                    style: textTheme.bodySmall?.copyWith(color: colors.danger),
+                  ),
+                ],
                 const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _durationCtrl,
@@ -271,6 +345,16 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                   },
                 ),
                 const SizedBox(height: HoomiSpacing.md),
+                DropdownButtonFormField<String?>(
+                  key: const ValueKey('printerPicker'),
+                  initialValue: _printerId,
+                  decoration: const InputDecoration(
+                    labelText: 'Printer (optional)',
+                  ),
+                  items: printerItems,
+                  onChanged: (v) => setState(() => _printerId = v),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
                 TextFormField(
                   controller: _notesCtrl,
                   maxLines: 2,
@@ -288,7 +372,7 @@ class _PrintingJobFormSheetState extends ConsumerState<PrintingJobFormSheet> {
                     const SizedBox(width: HoomiSpacing.sm),
                     Expanded(
                       child: FilledButton(
-                        onPressed: _submitting ? null : _doSubmit,
+                        onPressed: _canSubmit ? _doSubmit : null,
                         child: _submitting
                             ? const SizedBox(
                                 width: 20,

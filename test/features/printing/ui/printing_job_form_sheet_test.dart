@@ -1,0 +1,266 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hoomi_app/core/api/dio_provider.dart';
+import 'package:hoomi_app/core/theme/hoomi_colors.dart';
+import 'package:hoomi_app/features/printing/data/printing_printers_controller.dart';
+import 'package:hoomi_app/features/printing/data/printing_repository.dart';
+import 'package:hoomi_app/features/printing/data/printing_spool_detail_controller.dart';
+import 'package:hoomi_app/features/printing/models/printing_models.dart';
+import 'package:hoomi_app/features/printing/ui/widgets/printing_job_form_sheet.dart';
+import 'package:hoomi_app/l10n/app_localizations.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockDio extends Mock implements Dio {}
+
+Widget _wrap({
+  required PrintingSpoolDetailController spoolController,
+  required PrintingPrintersController printersController,
+  String spoolId = 'spool-1',
+}) {
+  return ProviderScope(
+    overrides: [
+      dioProvider.overrideWithValue(_MockDio()),
+      printingSpoolDetailControllerProvider(spoolId)
+          .overrideWith((ref) => spoolController),
+      printingPrintersControllerProvider
+          .overrideWith((ref) => printersController),
+    ],
+    child: MaterialApp(
+      theme: ThemeData.light().copyWith(extensions: [HoomiColors.light]),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: PrintingJobFormSheet(spoolId: spoolId),
+      ),
+    ),
+  );
+}
+
+class _StubSpoolController extends PrintingSpoolDetailController {
+  _StubSpoolController({
+    required String spoolId,
+    required super.repository,
+    required super.cancelToken,
+    required SpoolOut spool,
+  }) : super(spoolId: spoolId) {
+    state = PrintingSpoolDetailState(
+      spoolId: spoolId,
+      status: PrintingSpoolDetailStatus.loaded,
+      spool: spool,
+      jobs: const [],
+      mutationStatus: PrintingMutationStatus.idle,
+    );
+  }
+
+  PrintJobCreate? lastCreate;
+  PrintJobUpdate? lastUpdate;
+
+  @override
+  Future<void> addJob(PrintJobCreate request) async {
+    lastCreate = request;
+    state = state.copyWith(mutationStatus: PrintingMutationStatus.success);
+  }
+
+  @override
+  Future<void> updateJob(String jobId, PrintJobUpdate request) async {
+    lastUpdate = request;
+    state = state.copyWith(mutationStatus: PrintingMutationStatus.success);
+  }
+}
+
+class _StubPrintersController extends PrintingPrintersController {
+  _StubPrintersController({
+    required PrintingRepository repository,
+    required CancelToken cancelToken,
+    List<PrinterOut> printers = const [],
+  }) : super(repository: repository, cancelToken: cancelToken) {
+    state = PrintingPrintersState(
+      status: PrintingPrintersStatus.loaded,
+      printers: printers,
+      mutationStatus: PrintingPrintersMutationStatus.idle,
+    );
+  }
+}
+
+SpoolOut _spool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
+    SpoolOut(
+      id: 'spool-1',
+      weightTotal: weightTotal,
+      weightUsed: weightUsed,
+      weightRemaining: weightTotal - weightUsed,
+      percentRemaining: (weightTotal - weightUsed) / weightTotal,
+      price: 0,
+      notes: '',
+      visibility: 'home',
+      archived: false,
+    );
+
+_StubSpoolController _stubSpool({double weightTotal = 1000.0, double weightUsed = 250.0}) =>
+    _StubSpoolController(
+      spoolId: 'spool-1',
+      repository: PrintingRepository(_MockDio()),
+      cancelToken: CancelToken(),
+      spool: _spool(weightTotal: weightTotal, weightUsed: weightUsed),
+    );
+
+_StubPrintersController _stubPrinters({List<PrinterOut> printers = const []}) =>
+    _StubPrintersController(
+      repository: PrintingRepository(_MockDio()),
+      cancelToken: CancelToken(),
+      printers: printers,
+    );
+
+Future<void> _fillRequired(WidgetTester tester) async {
+  await tester.enterText(
+    find.widgetWithText(TextFormField, 'Job name'),
+    'Benchy',
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _tapCreate(WidgetTester tester) async {
+  // Dismiss the soft keyboard so the FilledButton isn't obscured.
+  await tester.testTextInput.receiveAction(TextInputAction.done);
+  await tester.pumpAndSettle();
+  final btn = find.widgetWithText(FilledButton, 'Create job');
+  await tester.ensureVisible(btn);
+  await tester.pumpAndSettle();
+  await tester.tap(btn);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('job form sheet — status enum + fit-check + source/printer', () {
+    testWidgets(
+      'status dropdown only contains completed/failed/cancelled',
+      (tester) async {
+        await tester.pumpWidget(_wrap(
+          spoolController: _stubSpool(),
+          printersController: _stubPrinters(),
+        ));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+        await tester.pumpAndSettle();
+
+        expect(find.text('completed').evaluate().length, greaterThanOrEqualTo(1));
+        expect(find.text('failed'), findsOneWidget);
+        expect(find.text('cancelled'), findsOneWidget);
+        expect(find.text('pending'), findsNothing);
+        expect(find.text('in_progress'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'completed with weightUsed > remaining disables Save and shows error',
+      (tester) async {
+        final spool = _stubSpool(weightTotal: 1000, weightUsed: 200);
+        await tester.pumpWidget(_wrap(
+          spoolController: spool,
+          printersController: _stubPrinters(),
+        ));
+        await tester.pumpAndSettle();
+
+        await _fillRequired(tester);
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+          '900',
+        );
+        await tester.pumpAndSettle();
+
+        final saveButton = tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'Create job'),
+        );
+        expect(saveButton.onPressed, isNull);
+        expect(find.textContaining('exceed'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'failed status enables Save even with high weightUsed',
+      (tester) async {
+        final spool = _stubSpool(weightTotal: 1000, weightUsed: 200);
+        await tester.pumpWidget(_wrap(
+          spoolController: spool,
+          printersController: _stubPrinters(),
+        ));
+        await tester.pumpAndSettle();
+
+        await _fillRequired(tester);
+        // Switch status to 'failed'. Find the status dropdown — the first one.
+        final statusDropdown = find.byType(DropdownButtonFormField<String>).first;
+        await tester.tap(statusDropdown);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('failed').last);
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+          '900',
+        );
+        await tester.pumpAndSettle();
+
+        final saveButton = tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'Create job'),
+        );
+        expect(saveButton.onPressed, isNotNull);
+      },
+    );
+
+    testWidgets(
+      'submit serializes source=manual and all fields',
+      (tester) async {
+        final spool = _stubSpool(weightTotal: 1000, weightUsed: 0);
+        await tester.pumpWidget(_wrap(
+          spoolController: spool,
+          printersController: _stubPrinters(),
+        ));
+        await tester.pumpAndSettle();
+
+        await _fillRequired(tester);
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Weight used (g, optional)'),
+          '50',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Duration (min, optional)'),
+          '120',
+        );
+        await tester.pumpAndSettle();
+
+        await _tapCreate(tester);
+
+        expect(spool.lastCreate, isNotNull);
+        expect(spool.lastCreate!.source, 'manual');
+        expect(spool.lastCreate!.status, 'completed');
+        expect(spool.lastCreate!.weightUsed, 50.0);
+        expect(spool.lastCreate!.durationMins, 120);
+        expect(spool.lastCreate!.moonrakerJobId, isNull);
+      },
+    );
+
+    testWidgets(
+      'printer picker includes printers from controller; null is allowed',
+      (tester) async {
+        await tester.pumpWidget(_wrap(
+          spoolController: _stubSpool(),
+          printersController: _stubPrinters(printers: [
+            const PrinterOut(id: 'p1', name: 'Voron'),
+            const PrinterOut(id: 'p2', name: 'Bambu'),
+          ]),
+        ));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const ValueKey('printerPicker')));
+        await tester.pumpAndSettle();
+        expect(find.text('Voron'), findsOneWidget);
+        expect(find.text('Bambu'), findsOneWidget);
+        // 'None' shows in both the dropdown's selected value display and the
+        // menu, hence ≥1.
+        expect(find.text('None'), findsAtLeastNWidgets(1));
+      },
+    );
+  });
+}
