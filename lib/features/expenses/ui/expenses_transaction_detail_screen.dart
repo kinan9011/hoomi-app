@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_list_controller.dart';
 import '../models/expenses_models.dart';
+import 'expenses_transaction_pictures.dart';
 
 /// S2 — Transaction detail screen with attachment support.
 class ExpensesTransactionDetailScreen extends ConsumerWidget {
@@ -257,7 +258,11 @@ class _TransactionDetailBody extends StatelessWidget {
               value: transaction.comment,
             ),
           ],
-          // Attachment — handled in Phase 107 (pictures CRUD).
+          // Pictures gallery (Phase 107 — UI-10).
+          const SizedBox(height: HoomiSpacing.lg),
+          Divider(color: colors.hairlineSoft),
+          const SizedBox(height: HoomiSpacing.md),
+          TransactionPicturesGallery(transactionId: transaction.id),
         ],
       ),
     );

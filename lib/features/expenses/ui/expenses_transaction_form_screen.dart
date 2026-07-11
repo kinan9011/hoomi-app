@@ -42,6 +42,7 @@ class _ExpensesTransactionFormScreenState
   XFile? _pickedXFile;
   PlatformFile? _pickedPlatformFile;
   bool _submitting = false;
+  bool _scanning = false;
   String? _amountError;
   String? _accountError;
 
@@ -145,6 +146,44 @@ class _ExpensesTransactionFormScreenState
         _pickedPlatformFile = result.files.single;
         _pickedXFile = null;
       });
+    }
+  }
+
+  Future<void> _scanReceipt() async {
+    final l10n = AppLocalizations.of(context)!;
+    final xFile = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      imageQuality: 85,
+    );
+    if (xFile == null || !mounted) return;
+
+    setState(() => _scanning = true);
+    try {
+      final result = await ref
+          .read(
+            transactionFormControllerProvider(widget.transactionId).notifier,
+          )
+          .recognizeReceipt(xFile.path, filename: xFile.name);
+      if (!mounted) return;
+      setState(() {
+        _scanning = false;
+        final amount = double.tryParse(result.amount);
+        if (amount != null && amount > 0) {
+          _amountController.text = amount.toStringAsFixed(2);
+        }
+        if (result.merchant.isNotEmpty) _payeeController.text = result.merchant;
+        final parsedDate = DateTime.tryParse(result.date);
+        if (parsedDate != null) _selectedDate = parsedDate;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesReceiptScanned)),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _scanning = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.expensesReceiptScanError)),
+      );
     }
   }
 
@@ -274,6 +313,25 @@ class _ExpensesTransactionFormScreenState
                   selected: {_selectedType},
                   onSelectionChanged: (s) =>
                       setState(() => _selectedType = s.first),
+                ),
+                const SizedBox(height: HoomiSpacing.md),
+
+                // Scan receipt (Phase 107 — UI-10): camera → recognize →
+                // prefill amount/payee/date.
+                OutlinedButton.icon(
+                  onPressed: (_submitting || _scanning) ? null : _scanReceipt,
+                  icon: _scanning
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.document_scanner_outlined, size: 18),
+                  label: Text(
+                    _scanning
+                        ? l10n.expensesReceiptScanning
+                        : l10n.expensesReceiptScan,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
 

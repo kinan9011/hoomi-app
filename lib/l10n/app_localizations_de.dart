@@ -6564,6 +6564,54 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expensesTransactionAttachmentDeleteConfirm => 'Remove Attachment';
 
   @override
+  String get expensesPicturesTitle => 'Pictures';
+
+  @override
+  String get expensesPicturesEmpty => 'No pictures yet';
+
+  @override
+  String get expensesPicturesLoadError => 'Could not load pictures. Try again.';
+
+  @override
+  String get expensesPicturesAddGallery => 'Add from Gallery';
+
+  @override
+  String get expensesPicturesAddCamera => 'Take Photo';
+
+  @override
+  String get expensesPictureUploadError =>
+      'Could not upload picture. Try again.';
+
+  @override
+  String get expensesPictureDeleteTitle => 'Remove Picture';
+
+  @override
+  String get expensesPictureDeleteBody =>
+      'This picture will be permanently deleted.';
+
+  @override
+  String get expensesPictureDeleteCancel => 'Cancel';
+
+  @override
+  String get expensesPictureDeleteConfirm => 'Delete';
+
+  @override
+  String get expensesPictureDeleteError =>
+      'Could not delete picture. Try again.';
+
+  @override
+  String get expensesReceiptScan => 'Scan Receipt';
+
+  @override
+  String get expensesReceiptScanning => 'Reading receipt…';
+
+  @override
+  String get expensesReceiptScanError => 'Could not read receipt. Try again.';
+
+  @override
+  String get expensesReceiptScanned => 'Receipt fields prefilled';
+
+  @override
   String get expensesTransactionFxAddTitle => 'Cross-Currency Transfer';
 
   @override

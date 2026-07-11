@@ -436,6 +436,28 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Receipt recognition (Phase 107 — API-10) ──────────────────────────
+
+  /// Multipart POST to `/receipts/recognize`. Field name is `receipt` per
+  /// openapi.yaml. Returns advisory [ReceiptResult] fields for prefill.
+  Future<ReceiptResult> recognizeReceipt(
+    String filePath, {
+    String? filename,
+    CancelToken? cancelToken,
+  }) async {
+    final multipartFile = filename == null
+        ? await MultipartFile.fromFile(filePath)
+        : await MultipartFile.fromFile(filePath, filename: filename);
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.receiptsRecognize,
+        data: FormData.fromMap({'receipt': multipartFile}),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ReceiptResult.fromJson(response.data ?? const {});
+  }
+
   // ─── Tag Groups (Phase 103 — API-05) ──────────────────────────────────────
 
   Future<List<TagGroupOut>> fetchTagGroups({CancelToken? cancelToken}) async {

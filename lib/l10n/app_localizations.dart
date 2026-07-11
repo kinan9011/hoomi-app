@@ -12336,6 +12336,96 @@ abstract class AppLocalizations {
   /// **'Remove Attachment'**
   String get expensesTransactionAttachmentDeleteConfirm;
 
+  /// No description provided for @expensesPicturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get expensesPicturesTitle;
+
+  /// No description provided for @expensesPicturesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pictures yet'**
+  String get expensesPicturesEmpty;
+
+  /// No description provided for @expensesPicturesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load pictures. Try again.'**
+  String get expensesPicturesLoadError;
+
+  /// No description provided for @expensesPicturesAddGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from Gallery'**
+  String get expensesPicturesAddGallery;
+
+  /// No description provided for @expensesPicturesAddCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get expensesPicturesAddCamera;
+
+  /// No description provided for @expensesPictureUploadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload picture. Try again.'**
+  String get expensesPictureUploadError;
+
+  /// No description provided for @expensesPictureDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Picture'**
+  String get expensesPictureDeleteTitle;
+
+  /// No description provided for @expensesPictureDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture will be permanently deleted.'**
+  String get expensesPictureDeleteBody;
+
+  /// No description provided for @expensesPictureDeleteCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get expensesPictureDeleteCancel;
+
+  /// No description provided for @expensesPictureDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expensesPictureDeleteConfirm;
+
+  /// No description provided for @expensesPictureDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete picture. Try again.'**
+  String get expensesPictureDeleteError;
+
+  /// No description provided for @expensesReceiptScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Receipt'**
+  String get expensesReceiptScan;
+
+  /// No description provided for @expensesReceiptScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading receipt…'**
+  String get expensesReceiptScanning;
+
+  /// No description provided for @expensesReceiptScanError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read receipt. Try again.'**
+  String get expensesReceiptScanError;
+
+  /// No description provided for @expensesReceiptScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt fields prefilled'**
+  String get expensesReceiptScanned;
+
   /// No description provided for @expensesTransactionFxAddTitle.
   ///
   /// In en, this message translates to:

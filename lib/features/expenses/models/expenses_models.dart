@@ -648,6 +648,25 @@ class PictureOut with _$PictureOut {
       _$PictureOutFromJson(json);
 }
 
+/// Advisory fields parsed from a receipt image (MOD-10). Response of
+/// `POST /receipts/recognize`. `amount`/`taxAmount` are Int64String; `date` is
+/// a `YYYY-MM-DD` string; `confidence` is 0..1.
+@freezed
+class ReceiptResult with _$ReceiptResult {
+  const factory ReceiptResult({
+    @JsonKey(name: 'amount') @Default('0') String amount,
+    @JsonKey(name: 'currency') @Default('') String currency,
+    @JsonKey(name: 'merchant') @Default('') String merchant,
+    @JsonKey(name: 'date') @Default('') String date,
+    @JsonKey(name: 'categoryHint') @Default('') String categoryHint,
+    @JsonKey(name: 'confidence') @Default(0.0) double confidence,
+    @JsonKey(name: 'taxAmount') String? taxAmount,
+  }) = _ReceiptResult;
+
+  factory ReceiptResult.fromJson(Map<String, dynamic> json) =>
+      _$ReceiptResultFromJson(json);
+}
+
 // ─── Budget Models (kept; refined in Phase 110) ─────────────────────────────
 
 enum BudgetPeriod {

@@ -911,6 +911,28 @@ Map<String, dynamic> _$$PictureOutImplToJson(_$PictureOutImpl instance) =>
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
     };
 
+_$ReceiptResultImpl _$$ReceiptResultImplFromJson(Map<String, dynamic> json) =>
+    _$ReceiptResultImpl(
+      amount: json['amount'] as String? ?? '0',
+      currency: json['currency'] as String? ?? '',
+      merchant: json['merchant'] as String? ?? '',
+      date: json['date'] as String? ?? '',
+      categoryHint: json['categoryHint'] as String? ?? '',
+      confidence: (json['confidence'] as num?)?.toDouble() ?? 0.0,
+      taxAmount: json['taxAmount'] as String?,
+    );
+
+Map<String, dynamic> _$$ReceiptResultImplToJson(_$ReceiptResultImpl instance) =>
+    <String, dynamic>{
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'merchant': instance.merchant,
+      'date': instance.date,
+      'categoryHint': instance.categoryHint,
+      'confidence': instance.confidence,
+      'taxAmount': instance.taxAmount,
+    };
+
 _$BudgetCreateImpl _$$BudgetCreateImplFromJson(Map<String, dynamic> json) =>
     _$BudgetCreateImpl(
       categoryId: json['category_id'] as String,

@@ -11424,6 +11424,324 @@ abstract class _PictureOut implements PictureOut {
       throw _privateConstructorUsedError;
 }
 
+ReceiptResult _$ReceiptResultFromJson(Map<String, dynamic> json) {
+  return _ReceiptResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ReceiptResult {
+  @JsonKey(name: 'amount')
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'currency')
+  String get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'merchant')
+  String get merchant => throw _privateConstructorUsedError;
+  @JsonKey(name: 'date')
+  String get date => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryHint')
+  String get categoryHint => throw _privateConstructorUsedError;
+  @JsonKey(name: 'confidence')
+  double get confidence => throw _privateConstructorUsedError;
+  @JsonKey(name: 'taxAmount')
+  String? get taxAmount => throw _privateConstructorUsedError;
+
+  /// Serializes this ReceiptResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ReceiptResultCopyWith<ReceiptResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ReceiptResultCopyWith<$Res> {
+  factory $ReceiptResultCopyWith(
+    ReceiptResult value,
+    $Res Function(ReceiptResult) then,
+  ) = _$ReceiptResultCopyWithImpl<$Res, ReceiptResult>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'currency') String currency,
+    @JsonKey(name: 'merchant') String merchant,
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'categoryHint') String categoryHint,
+    @JsonKey(name: 'confidence') double confidence,
+    @JsonKey(name: 'taxAmount') String? taxAmount,
+  });
+}
+
+/// @nodoc
+class _$ReceiptResultCopyWithImpl<$Res, $Val extends ReceiptResult>
+    implements $ReceiptResultCopyWith<$Res> {
+  _$ReceiptResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = null,
+    Object? currency = null,
+    Object? merchant = null,
+    Object? date = null,
+    Object? categoryHint = null,
+    Object? confidence = null,
+    Object? taxAmount = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            merchant: null == merchant
+                ? _value.merchant
+                : merchant // ignore: cast_nullable_to_non_nullable
+                      as String,
+            date: null == date
+                ? _value.date
+                : date // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryHint: null == categoryHint
+                ? _value.categoryHint
+                : categoryHint // ignore: cast_nullable_to_non_nullable
+                      as String,
+            confidence: null == confidence
+                ? _value.confidence
+                : confidence // ignore: cast_nullable_to_non_nullable
+                      as double,
+            taxAmount: freezed == taxAmount
+                ? _value.taxAmount
+                : taxAmount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ReceiptResultImplCopyWith<$Res>
+    implements $ReceiptResultCopyWith<$Res> {
+  factory _$$ReceiptResultImplCopyWith(
+    _$ReceiptResultImpl value,
+    $Res Function(_$ReceiptResultImpl) then,
+  ) = __$$ReceiptResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'currency') String currency,
+    @JsonKey(name: 'merchant') String merchant,
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'categoryHint') String categoryHint,
+    @JsonKey(name: 'confidence') double confidence,
+    @JsonKey(name: 'taxAmount') String? taxAmount,
+  });
+}
+
+/// @nodoc
+class __$$ReceiptResultImplCopyWithImpl<$Res>
+    extends _$ReceiptResultCopyWithImpl<$Res, _$ReceiptResultImpl>
+    implements _$$ReceiptResultImplCopyWith<$Res> {
+  __$$ReceiptResultImplCopyWithImpl(
+    _$ReceiptResultImpl _value,
+    $Res Function(_$ReceiptResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? amount = null,
+    Object? currency = null,
+    Object? merchant = null,
+    Object? date = null,
+    Object? categoryHint = null,
+    Object? confidence = null,
+    Object? taxAmount = freezed,
+  }) {
+    return _then(
+      _$ReceiptResultImpl(
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        merchant: null == merchant
+            ? _value.merchant
+            : merchant // ignore: cast_nullable_to_non_nullable
+                  as String,
+        date: null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryHint: null == categoryHint
+            ? _value.categoryHint
+            : categoryHint // ignore: cast_nullable_to_non_nullable
+                  as String,
+        confidence: null == confidence
+            ? _value.confidence
+            : confidence // ignore: cast_nullable_to_non_nullable
+                  as double,
+        taxAmount: freezed == taxAmount
+            ? _value.taxAmount
+            : taxAmount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ReceiptResultImpl implements _ReceiptResult {
+  const _$ReceiptResultImpl({
+    @JsonKey(name: 'amount') this.amount = '0',
+    @JsonKey(name: 'currency') this.currency = '',
+    @JsonKey(name: 'merchant') this.merchant = '',
+    @JsonKey(name: 'date') this.date = '',
+    @JsonKey(name: 'categoryHint') this.categoryHint = '',
+    @JsonKey(name: 'confidence') this.confidence = 0.0,
+    @JsonKey(name: 'taxAmount') this.taxAmount,
+  });
+
+  factory _$ReceiptResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ReceiptResultImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'amount')
+  final String amount;
+  @override
+  @JsonKey(name: 'currency')
+  final String currency;
+  @override
+  @JsonKey(name: 'merchant')
+  final String merchant;
+  @override
+  @JsonKey(name: 'date')
+  final String date;
+  @override
+  @JsonKey(name: 'categoryHint')
+  final String categoryHint;
+  @override
+  @JsonKey(name: 'confidence')
+  final double confidence;
+  @override
+  @JsonKey(name: 'taxAmount')
+  final String? taxAmount;
+
+  @override
+  String toString() {
+    return 'ReceiptResult(amount: $amount, currency: $currency, merchant: $merchant, date: $date, categoryHint: $categoryHint, confidence: $confidence, taxAmount: $taxAmount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReceiptResultImpl &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.merchant, merchant) ||
+                other.merchant == merchant) &&
+            (identical(other.date, date) || other.date == date) &&
+            (identical(other.categoryHint, categoryHint) ||
+                other.categoryHint == categoryHint) &&
+            (identical(other.confidence, confidence) ||
+                other.confidence == confidence) &&
+            (identical(other.taxAmount, taxAmount) ||
+                other.taxAmount == taxAmount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    amount,
+    currency,
+    merchant,
+    date,
+    categoryHint,
+    confidence,
+    taxAmount,
+  );
+
+  /// Create a copy of ReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReceiptResultImplCopyWith<_$ReceiptResultImpl> get copyWith =>
+      __$$ReceiptResultImplCopyWithImpl<_$ReceiptResultImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ReceiptResultImplToJson(this);
+  }
+}
+
+abstract class _ReceiptResult implements ReceiptResult {
+  const factory _ReceiptResult({
+    @JsonKey(name: 'amount') final String amount,
+    @JsonKey(name: 'currency') final String currency,
+    @JsonKey(name: 'merchant') final String merchant,
+    @JsonKey(name: 'date') final String date,
+    @JsonKey(name: 'categoryHint') final String categoryHint,
+    @JsonKey(name: 'confidence') final double confidence,
+    @JsonKey(name: 'taxAmount') final String? taxAmount,
+  }) = _$ReceiptResultImpl;
+
+  factory _ReceiptResult.fromJson(Map<String, dynamic> json) =
+      _$ReceiptResultImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'amount')
+  String get amount;
+  @override
+  @JsonKey(name: 'currency')
+  String get currency;
+  @override
+  @JsonKey(name: 'merchant')
+  String get merchant;
+  @override
+  @JsonKey(name: 'date')
+  String get date;
+  @override
+  @JsonKey(name: 'categoryHint')
+  String get categoryHint;
+  @override
+  @JsonKey(name: 'confidence')
+  double get confidence;
+  @override
+  @JsonKey(name: 'taxAmount')
+  String? get taxAmount;
+
+  /// Create a copy of ReceiptResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ReceiptResultImplCopyWith<_$ReceiptResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 BudgetCreate _$BudgetCreateFromJson(Map<String, dynamic> json) {
   return _BudgetCreate.fromJson(json);
 }

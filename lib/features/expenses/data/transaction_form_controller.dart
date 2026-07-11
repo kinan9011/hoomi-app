@@ -88,4 +88,14 @@ class TransactionFormController extends StateNotifier<AsyncValue<void>> {
 
   /// Returns transactionId when in edit mode, null when in create mode.
   String? get transactionId => _transactionId;
+
+  /// Recognize a receipt image (Phase 107 — API-10). Returns advisory fields
+  /// for the form to prefill. Throws on failure so the UI can toast.
+  Future<ReceiptResult> recognizeReceipt(String filePath, {String? filename}) {
+    return _repository.recognizeReceipt(
+      filePath,
+      filename: filename,
+      cancelToken: _cancelToken,
+    );
+  }
 }
