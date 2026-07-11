@@ -9078,4 +9078,116 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesExchangeRateRangeChip1Y => 'سنة';
+
+  @override
+  String get expensesImportTitle => 'استيراد';
+
+  @override
+  String get expensesImportTabPreview => 'معاينة';
+
+  @override
+  String get expensesImportTabBatches => 'الدفعات';
+
+  @override
+  String get expensesImportTabRules => 'القواعد';
+
+  @override
+  String get expensesImportPickFile => 'اختر ملفاً';
+
+  @override
+  String get expensesImportPickFileHint => 'اختر ملف CSV / OFX / QIF من جهازك.';
+
+  @override
+  String get expensesImportFormatLabel => 'الصيغة';
+
+  @override
+  String get expensesImportAccountIdLabel => 'معرّف الحساب';
+
+  @override
+  String get expensesImportRunPreview => 'معاينة';
+
+  @override
+  String get expensesImportRunConfirm => 'تأكيد الاستيراد';
+
+  @override
+  String expensesImportResultSummary(
+    Object failed,
+    Object inserted,
+    Object skipped,
+  ) {
+    return 'تم استيراد $inserted، تم تخطي $skipped، فشل $failed';
+  }
+
+  @override
+  String get expensesImportEmptyPreview =>
+      'لا توجد معاينة بعد. اختر ملفاً ثم اضغط معاينة.';
+
+  @override
+  String get expensesImportPreviewError => 'تعذّر معاينة الملف.';
+
+  @override
+  String get expensesImportConfirmError => 'تعذّر تنفيذ الاستيراد.';
+
+  @override
+  String get expensesImportBatchesEmpty => 'لا توجد دفعات استيراد بعد.';
+
+  @override
+  String get expensesImportBatchesLoadError => 'تعذّر تحميل دفعات الاستيراد.';
+
+  @override
+  String get expensesImportRollback => 'تراجع';
+
+  @override
+  String get expensesImportRollbackConfirm =>
+      'هل تريد التراجع عن هذه الدفعة؟ سيتم حذف كل المعاملات المستوردة.';
+
+  @override
+  String expensesImportRollbackDone(Object count) {
+    return 'تم التراجع عن $count معاملة.';
+  }
+
+  @override
+  String get expensesImportRulesEmpty => 'لا توجد قواعد استيراد بعد.';
+
+  @override
+  String get expensesImportRulesLoadError => 'تعذّر تحميل قواعد الاستيراد.';
+
+  @override
+  String get expensesImportRuleNew => 'قاعدة جديدة';
+
+  @override
+  String get expensesImportRuleEdit => 'تعديل القاعدة';
+
+  @override
+  String get expensesImportRulePatternLabel => 'نمط المستفيد';
+
+  @override
+  String get expensesImportRulePatternHint => 'مثال: *amazon*';
+
+  @override
+  String get expensesImportRuleCategoryLabel => 'معرّف التصنيف (اختياري)';
+
+  @override
+  String get expensesImportRulePriorityLabel => 'الأولوية';
+
+  @override
+  String get expensesImportRuleSave => 'حفظ';
+
+  @override
+  String get expensesImportRuleCancel => 'إلغاء';
+
+  @override
+  String get expensesImportRuleSaved => 'تم حفظ القاعدة';
+
+  @override
+  String get expensesImportRuleSaveError => 'تعذّر حفظ القاعدة.';
+
+  @override
+  String get expensesImportRuleDelete => 'حذف';
+
+  @override
+  String get expensesImportRuleDeleted => 'تم حذف القاعدة';
+
+  @override
+  String get expensesImportTemplateDownload => 'تنزيل قالب CSV';
 }

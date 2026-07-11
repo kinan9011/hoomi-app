@@ -1069,3 +1069,123 @@ Map<String, dynamic> _$$RateHistoryOutImplToJson(
   'fetchedAtMs': instance.fetchedAtMs,
   'deltaPct': instance.deltaPct,
 };
+
+_$ParsedRowOutImpl _$$ParsedRowOutImplFromJson(Map<String, dynamic> json) =>
+    _$ParsedRowOutImpl(
+      date: (json['date'] as num).toInt(),
+      amount: (json['amount'] as num).toDouble(),
+      currency: json['currency'] as String,
+      description: json['description'] as String,
+      type: json['type'] as String,
+      hash: json['hash'] as String,
+      comment: json['comment'] as String? ?? '',
+      categoryName: json['categoryName'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$ParsedRowOutImplToJson(_$ParsedRowOutImpl instance) =>
+    <String, dynamic>{
+      'date': instance.date,
+      'amount': instance.amount,
+      'currency': instance.currency,
+      'description': instance.description,
+      'type': instance.type,
+      'hash': instance.hash,
+      'comment': instance.comment,
+      'categoryName': instance.categoryName,
+    };
+
+_$ImportPreviewResponseImpl _$$ImportPreviewResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$ImportPreviewResponseImpl(
+  totalRows: (json['total_rows'] as num).toInt(),
+  rows:
+      (json['rows'] as List<dynamic>?)
+          ?.map((e) => ParsedRowOut.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <ParsedRowOut>[],
+);
+
+Map<String, dynamic> _$$ImportPreviewResponseImplToJson(
+  _$ImportPreviewResponseImpl instance,
+) => <String, dynamic>{'total_rows': instance.totalRows, 'rows': instance.rows};
+
+_$ImportResultImpl _$$ImportResultImplFromJson(Map<String, dynamic> json) =>
+    _$ImportResultImpl(
+      inserted: (json['inserted'] as num?)?.toInt() ?? 0,
+      skipped: (json['skipped'] as num?)?.toInt() ?? 0,
+      failed: (json['failed'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$ImportResultImplToJson(_$ImportResultImpl instance) =>
+    <String, dynamic>{
+      'inserted': instance.inserted,
+      'skipped': instance.skipped,
+      'failed': instance.failed,
+    };
+
+_$ImportBatchOutImpl _$$ImportBatchOutImplFromJson(Map<String, dynamic> json) =>
+    _$ImportBatchOutImpl(
+      id: json['id'] as String,
+      filename: json['filename'] as String? ?? '',
+      format: json['format'] as String? ?? '',
+      rowCount: (json['rowCount'] as num?)?.toInt() ?? 0,
+      importedAtMs: json['importedAtMs'] as String? ?? '0',
+      notes: json['notes'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$$ImportBatchOutImplToJson(
+  _$ImportBatchOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'filename': instance.filename,
+  'format': instance.format,
+  'rowCount': instance.rowCount,
+  'importedAtMs': instance.importedAtMs,
+  'notes': instance.notes,
+};
+
+_$DeletedCountImpl _$$DeletedCountImplFromJson(Map<String, dynamic> json) =>
+    _$DeletedCountImpl(deleted: (json['deleted'] as num?)?.toInt() ?? 0);
+
+Map<String, dynamic> _$$DeletedCountImplToJson(_$DeletedCountImpl instance) =>
+    <String, dynamic>{'deleted': instance.deleted};
+
+_$ImportRuleOutImpl _$$ImportRuleOutImplFromJson(Map<String, dynamic> json) =>
+    _$ImportRuleOutImpl(
+      id: json['id'] as String,
+      payeePattern: json['payeePattern'] as String,
+      categoryId: json['categoryId'] as String?,
+      priority: (json['priority'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$ImportRuleOutImplToJson(_$ImportRuleOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'payeePattern': instance.payeePattern,
+      'categoryId': instance.categoryId,
+      'priority': instance.priority,
+    };
+
+_$ImportRuleCreateImpl _$$ImportRuleCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$ImportRuleCreateImpl(
+  payeePattern: json['payeePattern'] as String,
+  categoryId: json['categoryId'] as String?,
+  priority: (json['priority'] as num).toInt(),
+);
+
+Map<String, dynamic> _$$ImportRuleCreateImplToJson(
+  _$ImportRuleCreateImpl instance,
+) => <String, dynamic>{
+  'payeePattern': instance.payeePattern,
+  'categoryId': instance.categoryId,
+  'priority': instance.priority,
+};
+
+_$ImportRuleCreatedImpl _$$ImportRuleCreatedImplFromJson(
+  Map<String, dynamic> json,
+) => _$ImportRuleCreatedImpl(id: json['id'] as String);
+
+Map<String, dynamic> _$$ImportRuleCreatedImplToJson(
+  _$ImportRuleCreatedImpl instance,
+) => <String, dynamic>{'id': instance.id};

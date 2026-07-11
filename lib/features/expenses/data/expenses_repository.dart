@@ -816,6 +816,189 @@ class ExpensesRepository {
     return ExchangeRateOut.fromJson(response.data ?? const {});
   }
 
+  // ─── Import (Phase 106, API-09) ─────────────────────────────────────────────
+
+  /// Multipart POST to `/import/preview`. Returns the parsed preview.
+  /// [format] is the importer registry key (e.g. `csv-default`).
+  /// [columnMapping] (optional) is a JSON-string of header→index for CSV.
+  /// [delimiter] (optional) is a single rune (CSV only, default auto-detect).
+  Future<ImportPreviewResponse> importPreview({
+    required String filePath,
+    required String format,
+    required String accountId,
+    String? filename,
+    String? columnMapping,
+    String? delimiter,
+    CancelToken? cancelToken,
+  }) async {
+    final multipartFile = filename == null
+        ? await MultipartFile.fromFile(filePath)
+        : await MultipartFile.fromFile(filePath, filename: filename);
+    final formMap = <String, dynamic>{
+      'format': format,
+      'file': multipartFile,
+      'account_id': accountId,
+    };
+    if (columnMapping != null && columnMapping.isNotEmpty) {
+      formMap['column_mapping'] = columnMapping;
+    }
+    if (delimiter != null && delimiter.isNotEmpty) {
+      formMap['delimiter'] = delimiter;
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.importPreview,
+        data: FormData.fromMap(formMap),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportPreviewResponse.fromJson(response.data ?? const {});
+  }
+
+  /// Multipart POST to `/import/confirm`. Returns the [ImportResult] plus the
+  /// batch id read from the `X-Batch-Id` response header (so the UI can show
+  /// "imported into batch `xxx`" and the batches list auto-refreshes).
+  Future<({ImportResult result, String? batchId})> importConfirm({
+    required String filePath,
+    required String format,
+    required String accountId,
+    String? filename,
+    String? columnMapping,
+    String? delimiter,
+    String? notes,
+    CancelToken? cancelToken,
+  }) async {
+    final multipartFile = filename == null
+        ? await MultipartFile.fromFile(filePath)
+        : await MultipartFile.fromFile(filePath, filename: filename);
+    final formMap = <String, dynamic>{
+      'format': format,
+      'file': multipartFile,
+      'account_id': accountId,
+    };
+    if (columnMapping != null && columnMapping.isNotEmpty) {
+      formMap['column_mapping'] = columnMapping;
+    }
+    if (delimiter != null && delimiter.isNotEmpty) {
+      formMap['delimiter'] = delimiter;
+    }
+    if (notes != null && notes.isNotEmpty) {
+      formMap['notes'] = notes;
+    }
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.importConfirm,
+        data: FormData.fromMap(formMap),
+        cancelToken: cancelToken,
+      ),
+    );
+    final rawId = response.headers.value('x-batch-id');
+    final batchId = rawId == null || rawId.isEmpty ? null : rawId;
+    return (
+      result: ImportResult.fromJson(response.data ?? const {}),
+      batchId: batchId,
+    );
+  }
+
+  Future<List<ImportBatchOut>> fetchImportBatches({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.importBatches,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(ImportBatchOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<DeletedCount> rollbackImportBatch(
+    String batchId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.delete<Map<String, dynamic>>(
+        ExpensesApiPaths.importBatch(batchId),
+        cancelToken: cancelToken,
+      ),
+    );
+    return DeletedCount.fromJson(response.data ?? const {});
+  }
+
+  Future<List<ImportRuleOut>> fetchImportRules({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.importRules,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(ImportRuleOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<ImportRuleCreated> createImportRule(
+    ImportRuleCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.importRules,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportRuleCreated.fromJson(response.data ?? const {});
+  }
+
+  Future<ImportRuleCreated> updateImportRule(
+    String id,
+    ImportRuleCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.importRule(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ImportRuleCreated.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteImportRule(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.importRule(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// GET `/import/template` (text/csv). Returns the raw CSV body so the UI
+  /// can either show it inline or hand it to `share_plus`.
+  Future<String> fetchImportTemplate({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<String>(
+        ExpensesApiPaths.importTemplate,
+        options: Options(responseType: ResponseType.plain),
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? '';
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

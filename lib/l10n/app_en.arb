@@ -6151,5 +6151,141 @@
   "expensesExchangeRateRangeChip7D": "7D",
   "expensesExchangeRateRangeChip30D": "30D",
   "expensesExchangeRateRangeChip90D": "90D",
-  "expensesExchangeRateRangeChip1Y": "1Y"
+  "expensesExchangeRateRangeChip1Y": "1Y",
+  "expensesImportTitle": "Import",
+  "@expensesImportTitle": {
+    "description": "Title of the import wizard screen"
+  },
+  "expensesImportTabPreview": "Preview",
+  "@expensesImportTabPreview": {
+    "description": "Tab label for the import preview tab"
+  },
+  "expensesImportTabBatches": "Batches",
+  "@expensesImportTabBatches": {
+    "description": "Tab label for the import batches tab"
+  },
+  "expensesImportTabRules": "Rules",
+  "@expensesImportTabRules": {
+    "description": "Tab label for the import rules tab"
+  },
+  "expensesImportPickFile": "Choose file",
+  "@expensesImportPickFile": {
+    "description": "File picker CTA"
+  },
+  "expensesImportPickFileHint": "Pick a CSV / OFX / QIF file from your device.",
+  "@expensesImportPickFileHint": {
+    "description": "Hint shown under the file picker CTA"
+  },
+  "expensesImportFormatLabel": "Format",
+  "@expensesImportFormatLabel": {
+    "description": "Format text-field label"
+  },
+  "expensesImportAccountIdLabel": "Account id",
+  "@expensesImportAccountIdLabel": {
+    "description": "Account id text-field label"
+  },
+  "expensesImportRunPreview": "Preview",
+  "@expensesImportRunPreview": {
+    "description": "Run preview CTA"
+  },
+  "expensesImportRunConfirm": "Confirm import",
+  "@expensesImportRunConfirm": {
+    "description": "Commit import CTA"
+  },
+  "expensesImportResultSummary": "Imported {inserted}, skipped {skipped}, failed {failed}",
+  "@expensesImportResultSummary": {
+    "description": "Snackbar after import confirm"
+  },
+  "expensesImportEmptyPreview": "No preview yet. Pick a file and tap Preview.",
+  "@expensesImportEmptyPreview": {
+    "description": "Empty state on the preview tab"
+  },
+  "expensesImportPreviewError": "Could not preview the file.",
+  "@expensesImportPreviewError": {
+    "description": "Snackbar after failed preview"
+  },
+  "expensesImportConfirmError": "Could not commit the import.",
+  "@expensesImportConfirmError": {
+    "description": "Snackbar after failed confirm"
+  },
+  "expensesImportBatchesEmpty": "No import batches yet.",
+  "@expensesImportBatchesEmpty": {
+    "description": "Empty state for the batches tab"
+  },
+  "expensesImportBatchesLoadError": "Could not load import batches.",
+  "@expensesImportBatchesLoadError": {
+    "description": "Error state for the batches tab"
+  },
+  "expensesImportRollback": "Rollback",
+  "@expensesImportRollback": {
+    "description": "Rollback CTA on a batch row"
+  },
+  "expensesImportRollbackConfirm": "Roll back this batch? Every imported transaction will be removed.",
+  "@expensesImportRollbackConfirm": {
+    "description": "Confirm dialog body before rollback"
+  },
+  "expensesImportRollbackDone": "Rolled back {count} transaction(s).",
+  "@expensesImportRollbackDone": {
+    "description": "Snackbar after successful rollback"
+  },
+  "expensesImportRulesEmpty": "No import rules yet.",
+  "@expensesImportRulesEmpty": {
+    "description": "Empty state for the rules tab"
+  },
+  "expensesImportRulesLoadError": "Could not load import rules.",
+  "@expensesImportRulesLoadError": {
+    "description": "Error state for the rules tab"
+  },
+  "expensesImportRuleNew": "New rule",
+  "@expensesImportRuleNew": {
+    "description": "FAB CTA on the rules tab"
+  },
+  "expensesImportRuleEdit": "Edit rule",
+  "@expensesImportRuleEdit": {
+    "description": "Edit dialog title"
+  },
+  "expensesImportRulePatternLabel": "Payee pattern",
+  "@expensesImportRulePatternLabel": {
+    "description": "Pattern text-field label"
+  },
+  "expensesImportRulePatternHint": "e.g. *amazon*",
+  "@expensesImportRulePatternHint": {
+    "description": "Pattern text-field hint"
+  },
+  "expensesImportRuleCategoryLabel": "Category id (optional)",
+  "@expensesImportRuleCategoryLabel": {
+    "description": "Category text-field label"
+  },
+  "expensesImportRulePriorityLabel": "Priority",
+  "@expensesImportRulePriorityLabel": {
+    "description": "Priority text-field label"
+  },
+  "expensesImportRuleSave": "Save",
+  "@expensesImportRuleSave": {
+    "description": "Save rule CTA"
+  },
+  "expensesImportRuleCancel": "Cancel",
+  "@expensesImportRuleCancel": {
+    "description": "Cancel rule CTA"
+  },
+  "expensesImportRuleSaved": "Rule saved",
+  "@expensesImportRuleSaved": {
+    "description": "Snackbar after successful rule save"
+  },
+  "expensesImportRuleSaveError": "Could not save the rule.",
+  "@expensesImportRuleSaveError": {
+    "description": "Snackbar after failed rule save"
+  },
+  "expensesImportRuleDelete": "Delete",
+  "@expensesImportRuleDelete": {
+    "description": "Delete rule CTA"
+  },
+  "expensesImportRuleDeleted": "Rule deleted",
+  "@expensesImportRuleDeleted": {
+    "description": "Snackbar after rule delete"
+  },
+  "expensesImportTemplateDownload": "Download CSV template",
+  "@expensesImportTemplateDownload": {
+    "description": "Toolbar CTA to download the CSV starter template"
+  }
 }

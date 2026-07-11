@@ -13534,3 +13534,1775 @@ abstract class _RateHistoryOut implements RateHistoryOut {
   _$$RateHistoryOutImplCopyWith<_$RateHistoryOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ParsedRowOut _$ParsedRowOutFromJson(Map<String, dynamic> json) {
+  return _ParsedRowOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ParsedRowOut {
+  int get date => throw _privateConstructorUsedError;
+  double get amount => throw _privateConstructorUsedError;
+  String get currency => throw _privateConstructorUsedError;
+  String get description => throw _privateConstructorUsedError;
+  String get type => throw _privateConstructorUsedError;
+  String get hash => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  String get categoryName => throw _privateConstructorUsedError;
+
+  /// Serializes this ParsedRowOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ParsedRowOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ParsedRowOutCopyWith<ParsedRowOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ParsedRowOutCopyWith<$Res> {
+  factory $ParsedRowOutCopyWith(
+    ParsedRowOut value,
+    $Res Function(ParsedRowOut) then,
+  ) = _$ParsedRowOutCopyWithImpl<$Res, ParsedRowOut>;
+  @useResult
+  $Res call({
+    int date,
+    double amount,
+    String currency,
+    String description,
+    String type,
+    String hash,
+    String comment,
+    String categoryName,
+  });
+}
+
+/// @nodoc
+class _$ParsedRowOutCopyWithImpl<$Res, $Val extends ParsedRowOut>
+    implements $ParsedRowOutCopyWith<$Res> {
+  _$ParsedRowOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ParsedRowOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? amount = null,
+    Object? currency = null,
+    Object? description = null,
+    Object? type = null,
+    Object? hash = null,
+    Object? comment = null,
+    Object? categoryName = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            date: null == date
+                ? _value.date
+                : date // ignore: cast_nullable_to_non_nullable
+                      as int,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            hash: null == hash
+                ? _value.hash
+                : hash // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryName: null == categoryName
+                ? _value.categoryName
+                : categoryName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ParsedRowOutImplCopyWith<$Res>
+    implements $ParsedRowOutCopyWith<$Res> {
+  factory _$$ParsedRowOutImplCopyWith(
+    _$ParsedRowOutImpl value,
+    $Res Function(_$ParsedRowOutImpl) then,
+  ) = __$$ParsedRowOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    int date,
+    double amount,
+    String currency,
+    String description,
+    String type,
+    String hash,
+    String comment,
+    String categoryName,
+  });
+}
+
+/// @nodoc
+class __$$ParsedRowOutImplCopyWithImpl<$Res>
+    extends _$ParsedRowOutCopyWithImpl<$Res, _$ParsedRowOutImpl>
+    implements _$$ParsedRowOutImplCopyWith<$Res> {
+  __$$ParsedRowOutImplCopyWithImpl(
+    _$ParsedRowOutImpl _value,
+    $Res Function(_$ParsedRowOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ParsedRowOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? amount = null,
+    Object? currency = null,
+    Object? description = null,
+    Object? type = null,
+    Object? hash = null,
+    Object? comment = null,
+    Object? categoryName = null,
+  }) {
+    return _then(
+      _$ParsedRowOutImpl(
+        date: null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as int,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        hash: null == hash
+            ? _value.hash
+            : hash // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryName: null == categoryName
+            ? _value.categoryName
+            : categoryName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ParsedRowOutImpl implements _ParsedRowOut {
+  const _$ParsedRowOutImpl({
+    required this.date,
+    required this.amount,
+    required this.currency,
+    required this.description,
+    required this.type,
+    required this.hash,
+    this.comment = '',
+    this.categoryName = '',
+  });
+
+  factory _$ParsedRowOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ParsedRowOutImplFromJson(json);
+
+  @override
+  final int date;
+  @override
+  final double amount;
+  @override
+  final String currency;
+  @override
+  final String description;
+  @override
+  final String type;
+  @override
+  final String hash;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  @JsonKey()
+  final String categoryName;
+
+  @override
+  String toString() {
+    return 'ParsedRowOut(date: $date, amount: $amount, currency: $currency, description: $description, type: $type, hash: $hash, comment: $comment, categoryName: $categoryName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ParsedRowOutImpl &&
+            (identical(other.date, date) || other.date == date) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.hash, hash) || other.hash == hash) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.categoryName, categoryName) ||
+                other.categoryName == categoryName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    date,
+    amount,
+    currency,
+    description,
+    type,
+    hash,
+    comment,
+    categoryName,
+  );
+
+  /// Create a copy of ParsedRowOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ParsedRowOutImplCopyWith<_$ParsedRowOutImpl> get copyWith =>
+      __$$ParsedRowOutImplCopyWithImpl<_$ParsedRowOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ParsedRowOutImplToJson(this);
+  }
+}
+
+abstract class _ParsedRowOut implements ParsedRowOut {
+  const factory _ParsedRowOut({
+    required final int date,
+    required final double amount,
+    required final String currency,
+    required final String description,
+    required final String type,
+    required final String hash,
+    final String comment,
+    final String categoryName,
+  }) = _$ParsedRowOutImpl;
+
+  factory _ParsedRowOut.fromJson(Map<String, dynamic> json) =
+      _$ParsedRowOutImpl.fromJson;
+
+  @override
+  int get date;
+  @override
+  double get amount;
+  @override
+  String get currency;
+  @override
+  String get description;
+  @override
+  String get type;
+  @override
+  String get hash;
+  @override
+  String get comment;
+  @override
+  String get categoryName;
+
+  /// Create a copy of ParsedRowOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ParsedRowOutImplCopyWith<_$ParsedRowOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportPreviewResponse _$ImportPreviewResponseFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ImportPreviewResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportPreviewResponse {
+  @JsonKey(name: 'total_rows')
+  int get totalRows => throw _privateConstructorUsedError;
+  List<ParsedRowOut> get rows => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportPreviewResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportPreviewResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportPreviewResponseCopyWith<ImportPreviewResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportPreviewResponseCopyWith<$Res> {
+  factory $ImportPreviewResponseCopyWith(
+    ImportPreviewResponse value,
+    $Res Function(ImportPreviewResponse) then,
+  ) = _$ImportPreviewResponseCopyWithImpl<$Res, ImportPreviewResponse>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'total_rows') int totalRows,
+    List<ParsedRowOut> rows,
+  });
+}
+
+/// @nodoc
+class _$ImportPreviewResponseCopyWithImpl<
+  $Res,
+  $Val extends ImportPreviewResponse
+>
+    implements $ImportPreviewResponseCopyWith<$Res> {
+  _$ImportPreviewResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportPreviewResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? totalRows = null, Object? rows = null}) {
+    return _then(
+      _value.copyWith(
+            totalRows: null == totalRows
+                ? _value.totalRows
+                : totalRows // ignore: cast_nullable_to_non_nullable
+                      as int,
+            rows: null == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as List<ParsedRowOut>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportPreviewResponseImplCopyWith<$Res>
+    implements $ImportPreviewResponseCopyWith<$Res> {
+  factory _$$ImportPreviewResponseImplCopyWith(
+    _$ImportPreviewResponseImpl value,
+    $Res Function(_$ImportPreviewResponseImpl) then,
+  ) = __$$ImportPreviewResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'total_rows') int totalRows,
+    List<ParsedRowOut> rows,
+  });
+}
+
+/// @nodoc
+class __$$ImportPreviewResponseImplCopyWithImpl<$Res>
+    extends
+        _$ImportPreviewResponseCopyWithImpl<$Res, _$ImportPreviewResponseImpl>
+    implements _$$ImportPreviewResponseImplCopyWith<$Res> {
+  __$$ImportPreviewResponseImplCopyWithImpl(
+    _$ImportPreviewResponseImpl _value,
+    $Res Function(_$ImportPreviewResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportPreviewResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? totalRows = null, Object? rows = null}) {
+    return _then(
+      _$ImportPreviewResponseImpl(
+        totalRows: null == totalRows
+            ? _value.totalRows
+            : totalRows // ignore: cast_nullable_to_non_nullable
+                  as int,
+        rows: null == rows
+            ? _value._rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as List<ParsedRowOut>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportPreviewResponseImpl implements _ImportPreviewResponse {
+  const _$ImportPreviewResponseImpl({
+    @JsonKey(name: 'total_rows') required this.totalRows,
+    final List<ParsedRowOut> rows = const <ParsedRowOut>[],
+  }) : _rows = rows;
+
+  factory _$ImportPreviewResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportPreviewResponseImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'total_rows')
+  final int totalRows;
+  final List<ParsedRowOut> _rows;
+  @override
+  @JsonKey()
+  List<ParsedRowOut> get rows {
+    if (_rows is EqualUnmodifiableListView) return _rows;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_rows);
+  }
+
+  @override
+  String toString() {
+    return 'ImportPreviewResponse(totalRows: $totalRows, rows: $rows)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportPreviewResponseImpl &&
+            (identical(other.totalRows, totalRows) ||
+                other.totalRows == totalRows) &&
+            const DeepCollectionEquality().equals(other._rows, _rows));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    totalRows,
+    const DeepCollectionEquality().hash(_rows),
+  );
+
+  /// Create a copy of ImportPreviewResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportPreviewResponseImplCopyWith<_$ImportPreviewResponseImpl>
+  get copyWith =>
+      __$$ImportPreviewResponseImplCopyWithImpl<_$ImportPreviewResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportPreviewResponseImplToJson(this);
+  }
+}
+
+abstract class _ImportPreviewResponse implements ImportPreviewResponse {
+  const factory _ImportPreviewResponse({
+    @JsonKey(name: 'total_rows') required final int totalRows,
+    final List<ParsedRowOut> rows,
+  }) = _$ImportPreviewResponseImpl;
+
+  factory _ImportPreviewResponse.fromJson(Map<String, dynamic> json) =
+      _$ImportPreviewResponseImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'total_rows')
+  int get totalRows;
+  @override
+  List<ParsedRowOut> get rows;
+
+  /// Create a copy of ImportPreviewResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportPreviewResponseImplCopyWith<_$ImportPreviewResponseImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ImportResult _$ImportResultFromJson(Map<String, dynamic> json) {
+  return _ImportResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportResult {
+  int get inserted => throw _privateConstructorUsedError;
+  int get skipped => throw _privateConstructorUsedError;
+  int get failed => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportResultCopyWith<ImportResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportResultCopyWith<$Res> {
+  factory $ImportResultCopyWith(
+    ImportResult value,
+    $Res Function(ImportResult) then,
+  ) = _$ImportResultCopyWithImpl<$Res, ImportResult>;
+  @useResult
+  $Res call({int inserted, int skipped, int failed});
+}
+
+/// @nodoc
+class _$ImportResultCopyWithImpl<$Res, $Val extends ImportResult>
+    implements $ImportResultCopyWith<$Res> {
+  _$ImportResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? inserted = null,
+    Object? skipped = null,
+    Object? failed = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            inserted: null == inserted
+                ? _value.inserted
+                : inserted // ignore: cast_nullable_to_non_nullable
+                      as int,
+            skipped: null == skipped
+                ? _value.skipped
+                : skipped // ignore: cast_nullable_to_non_nullable
+                      as int,
+            failed: null == failed
+                ? _value.failed
+                : failed // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportResultImplCopyWith<$Res>
+    implements $ImportResultCopyWith<$Res> {
+  factory _$$ImportResultImplCopyWith(
+    _$ImportResultImpl value,
+    $Res Function(_$ImportResultImpl) then,
+  ) = __$$ImportResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int inserted, int skipped, int failed});
+}
+
+/// @nodoc
+class __$$ImportResultImplCopyWithImpl<$Res>
+    extends _$ImportResultCopyWithImpl<$Res, _$ImportResultImpl>
+    implements _$$ImportResultImplCopyWith<$Res> {
+  __$$ImportResultImplCopyWithImpl(
+    _$ImportResultImpl _value,
+    $Res Function(_$ImportResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? inserted = null,
+    Object? skipped = null,
+    Object? failed = null,
+  }) {
+    return _then(
+      _$ImportResultImpl(
+        inserted: null == inserted
+            ? _value.inserted
+            : inserted // ignore: cast_nullable_to_non_nullable
+                  as int,
+        skipped: null == skipped
+            ? _value.skipped
+            : skipped // ignore: cast_nullable_to_non_nullable
+                  as int,
+        failed: null == failed
+            ? _value.failed
+            : failed // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportResultImpl implements _ImportResult {
+  const _$ImportResultImpl({
+    this.inserted = 0,
+    this.skipped = 0,
+    this.failed = 0,
+  });
+
+  factory _$ImportResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportResultImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int inserted;
+  @override
+  @JsonKey()
+  final int skipped;
+  @override
+  @JsonKey()
+  final int failed;
+
+  @override
+  String toString() {
+    return 'ImportResult(inserted: $inserted, skipped: $skipped, failed: $failed)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportResultImpl &&
+            (identical(other.inserted, inserted) ||
+                other.inserted == inserted) &&
+            (identical(other.skipped, skipped) || other.skipped == skipped) &&
+            (identical(other.failed, failed) || other.failed == failed));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, inserted, skipped, failed);
+
+  /// Create a copy of ImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportResultImplCopyWith<_$ImportResultImpl> get copyWith =>
+      __$$ImportResultImplCopyWithImpl<_$ImportResultImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportResultImplToJson(this);
+  }
+}
+
+abstract class _ImportResult implements ImportResult {
+  const factory _ImportResult({
+    final int inserted,
+    final int skipped,
+    final int failed,
+  }) = _$ImportResultImpl;
+
+  factory _ImportResult.fromJson(Map<String, dynamic> json) =
+      _$ImportResultImpl.fromJson;
+
+  @override
+  int get inserted;
+  @override
+  int get skipped;
+  @override
+  int get failed;
+
+  /// Create a copy of ImportResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportResultImplCopyWith<_$ImportResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportBatchOut _$ImportBatchOutFromJson(Map<String, dynamic> json) {
+  return _ImportBatchOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportBatchOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'filename')
+  String get filename => throw _privateConstructorUsedError;
+  @JsonKey(name: 'format')
+  String get format => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rowCount')
+  int get rowCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'importedAtMs')
+  String get importedAtMs => throw _privateConstructorUsedError;
+  @JsonKey(name: 'notes')
+  String get notes => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportBatchOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportBatchOutCopyWith<ImportBatchOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportBatchOutCopyWith<$Res> {
+  factory $ImportBatchOutCopyWith(
+    ImportBatchOut value,
+    $Res Function(ImportBatchOut) then,
+  ) = _$ImportBatchOutCopyWithImpl<$Res, ImportBatchOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'filename') String filename,
+    @JsonKey(name: 'format') String format,
+    @JsonKey(name: 'rowCount') int rowCount,
+    @JsonKey(name: 'importedAtMs') String importedAtMs,
+    @JsonKey(name: 'notes') String notes,
+  });
+}
+
+/// @nodoc
+class _$ImportBatchOutCopyWithImpl<$Res, $Val extends ImportBatchOut>
+    implements $ImportBatchOutCopyWith<$Res> {
+  _$ImportBatchOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? filename = null,
+    Object? format = null,
+    Object? rowCount = null,
+    Object? importedAtMs = null,
+    Object? notes = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            filename: null == filename
+                ? _value.filename
+                : filename // ignore: cast_nullable_to_non_nullable
+                      as String,
+            format: null == format
+                ? _value.format
+                : format // ignore: cast_nullable_to_non_nullable
+                      as String,
+            rowCount: null == rowCount
+                ? _value.rowCount
+                : rowCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            importedAtMs: null == importedAtMs
+                ? _value.importedAtMs
+                : importedAtMs // ignore: cast_nullable_to_non_nullable
+                      as String,
+            notes: null == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportBatchOutImplCopyWith<$Res>
+    implements $ImportBatchOutCopyWith<$Res> {
+  factory _$$ImportBatchOutImplCopyWith(
+    _$ImportBatchOutImpl value,
+    $Res Function(_$ImportBatchOutImpl) then,
+  ) = __$$ImportBatchOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'filename') String filename,
+    @JsonKey(name: 'format') String format,
+    @JsonKey(name: 'rowCount') int rowCount,
+    @JsonKey(name: 'importedAtMs') String importedAtMs,
+    @JsonKey(name: 'notes') String notes,
+  });
+}
+
+/// @nodoc
+class __$$ImportBatchOutImplCopyWithImpl<$Res>
+    extends _$ImportBatchOutCopyWithImpl<$Res, _$ImportBatchOutImpl>
+    implements _$$ImportBatchOutImplCopyWith<$Res> {
+  __$$ImportBatchOutImplCopyWithImpl(
+    _$ImportBatchOutImpl _value,
+    $Res Function(_$ImportBatchOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? filename = null,
+    Object? format = null,
+    Object? rowCount = null,
+    Object? importedAtMs = null,
+    Object? notes = null,
+  }) {
+    return _then(
+      _$ImportBatchOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        filename: null == filename
+            ? _value.filename
+            : filename // ignore: cast_nullable_to_non_nullable
+                  as String,
+        format: null == format
+            ? _value.format
+            : format // ignore: cast_nullable_to_non_nullable
+                  as String,
+        rowCount: null == rowCount
+            ? _value.rowCount
+            : rowCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        importedAtMs: null == importedAtMs
+            ? _value.importedAtMs
+            : importedAtMs // ignore: cast_nullable_to_non_nullable
+                  as String,
+        notes: null == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportBatchOutImpl implements _ImportBatchOut {
+  const _$ImportBatchOutImpl({
+    required this.id,
+    @JsonKey(name: 'filename') this.filename = '',
+    @JsonKey(name: 'format') this.format = '',
+    @JsonKey(name: 'rowCount') this.rowCount = 0,
+    @JsonKey(name: 'importedAtMs') this.importedAtMs = '0',
+    @JsonKey(name: 'notes') this.notes = '',
+  });
+
+  factory _$ImportBatchOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportBatchOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'filename')
+  final String filename;
+  @override
+  @JsonKey(name: 'format')
+  final String format;
+  @override
+  @JsonKey(name: 'rowCount')
+  final int rowCount;
+  @override
+  @JsonKey(name: 'importedAtMs')
+  final String importedAtMs;
+  @override
+  @JsonKey(name: 'notes')
+  final String notes;
+
+  @override
+  String toString() {
+    return 'ImportBatchOut(id: $id, filename: $filename, format: $format, rowCount: $rowCount, importedAtMs: $importedAtMs, notes: $notes)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportBatchOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.filename, filename) ||
+                other.filename == filename) &&
+            (identical(other.format, format) || other.format == format) &&
+            (identical(other.rowCount, rowCount) ||
+                other.rowCount == rowCount) &&
+            (identical(other.importedAtMs, importedAtMs) ||
+                other.importedAtMs == importedAtMs) &&
+            (identical(other.notes, notes) || other.notes == notes));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    filename,
+    format,
+    rowCount,
+    importedAtMs,
+    notes,
+  );
+
+  /// Create a copy of ImportBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportBatchOutImplCopyWith<_$ImportBatchOutImpl> get copyWith =>
+      __$$ImportBatchOutImplCopyWithImpl<_$ImportBatchOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportBatchOutImplToJson(this);
+  }
+}
+
+abstract class _ImportBatchOut implements ImportBatchOut {
+  const factory _ImportBatchOut({
+    required final String id,
+    @JsonKey(name: 'filename') final String filename,
+    @JsonKey(name: 'format') final String format,
+    @JsonKey(name: 'rowCount') final int rowCount,
+    @JsonKey(name: 'importedAtMs') final String importedAtMs,
+    @JsonKey(name: 'notes') final String notes,
+  }) = _$ImportBatchOutImpl;
+
+  factory _ImportBatchOut.fromJson(Map<String, dynamic> json) =
+      _$ImportBatchOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'filename')
+  String get filename;
+  @override
+  @JsonKey(name: 'format')
+  String get format;
+  @override
+  @JsonKey(name: 'rowCount')
+  int get rowCount;
+  @override
+  @JsonKey(name: 'importedAtMs')
+  String get importedAtMs;
+  @override
+  @JsonKey(name: 'notes')
+  String get notes;
+
+  /// Create a copy of ImportBatchOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportBatchOutImplCopyWith<_$ImportBatchOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DeletedCount _$DeletedCountFromJson(Map<String, dynamic> json) {
+  return _DeletedCount.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DeletedCount {
+  int get deleted => throw _privateConstructorUsedError;
+
+  /// Serializes this DeletedCount to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of DeletedCount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $DeletedCountCopyWith<DeletedCount> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DeletedCountCopyWith<$Res> {
+  factory $DeletedCountCopyWith(
+    DeletedCount value,
+    $Res Function(DeletedCount) then,
+  ) = _$DeletedCountCopyWithImpl<$Res, DeletedCount>;
+  @useResult
+  $Res call({int deleted});
+}
+
+/// @nodoc
+class _$DeletedCountCopyWithImpl<$Res, $Val extends DeletedCount>
+    implements $DeletedCountCopyWith<$Res> {
+  _$DeletedCountCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of DeletedCount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? deleted = null}) {
+    return _then(
+      _value.copyWith(
+            deleted: null == deleted
+                ? _value.deleted
+                : deleted // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$DeletedCountImplCopyWith<$Res>
+    implements $DeletedCountCopyWith<$Res> {
+  factory _$$DeletedCountImplCopyWith(
+    _$DeletedCountImpl value,
+    $Res Function(_$DeletedCountImpl) then,
+  ) = __$$DeletedCountImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int deleted});
+}
+
+/// @nodoc
+class __$$DeletedCountImplCopyWithImpl<$Res>
+    extends _$DeletedCountCopyWithImpl<$Res, _$DeletedCountImpl>
+    implements _$$DeletedCountImplCopyWith<$Res> {
+  __$$DeletedCountImplCopyWithImpl(
+    _$DeletedCountImpl _value,
+    $Res Function(_$DeletedCountImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of DeletedCount
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? deleted = null}) {
+    return _then(
+      _$DeletedCountImpl(
+        deleted: null == deleted
+            ? _value.deleted
+            : deleted // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$DeletedCountImpl implements _DeletedCount {
+  const _$DeletedCountImpl({this.deleted = 0});
+
+  factory _$DeletedCountImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DeletedCountImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int deleted;
+
+  @override
+  String toString() {
+    return 'DeletedCount(deleted: $deleted)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeletedCountImpl &&
+            (identical(other.deleted, deleted) || other.deleted == deleted));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, deleted);
+
+  /// Create a copy of DeletedCount
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeletedCountImplCopyWith<_$DeletedCountImpl> get copyWith =>
+      __$$DeletedCountImplCopyWithImpl<_$DeletedCountImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DeletedCountImplToJson(this);
+  }
+}
+
+abstract class _DeletedCount implements DeletedCount {
+  const factory _DeletedCount({final int deleted}) = _$DeletedCountImpl;
+
+  factory _DeletedCount.fromJson(Map<String, dynamic> json) =
+      _$DeletedCountImpl.fromJson;
+
+  @override
+  int get deleted;
+
+  /// Create a copy of DeletedCount
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DeletedCountImplCopyWith<_$DeletedCountImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportRuleOut _$ImportRuleOutFromJson(Map<String, dynamic> json) {
+  return _ImportRuleOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportRuleOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'payeePattern')
+  String get payeePattern => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'priority')
+  int get priority => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportRuleOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportRuleOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportRuleOutCopyWith<ImportRuleOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportRuleOutCopyWith<$Res> {
+  factory $ImportRuleOutCopyWith(
+    ImportRuleOut value,
+    $Res Function(ImportRuleOut) then,
+  ) = _$ImportRuleOutCopyWithImpl<$Res, ImportRuleOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'payeePattern') String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') int priority,
+  });
+}
+
+/// @nodoc
+class _$ImportRuleOutCopyWithImpl<$Res, $Val extends ImportRuleOut>
+    implements $ImportRuleOutCopyWith<$Res> {
+  _$ImportRuleOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportRuleOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? payeePattern = null,
+    Object? categoryId = freezed,
+    Object? priority = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            payeePattern: null == payeePattern
+                ? _value.payeePattern
+                : payeePattern // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            priority: null == priority
+                ? _value.priority
+                : priority // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportRuleOutImplCopyWith<$Res>
+    implements $ImportRuleOutCopyWith<$Res> {
+  factory _$$ImportRuleOutImplCopyWith(
+    _$ImportRuleOutImpl value,
+    $Res Function(_$ImportRuleOutImpl) then,
+  ) = __$$ImportRuleOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'payeePattern') String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') int priority,
+  });
+}
+
+/// @nodoc
+class __$$ImportRuleOutImplCopyWithImpl<$Res>
+    extends _$ImportRuleOutCopyWithImpl<$Res, _$ImportRuleOutImpl>
+    implements _$$ImportRuleOutImplCopyWith<$Res> {
+  __$$ImportRuleOutImplCopyWithImpl(
+    _$ImportRuleOutImpl _value,
+    $Res Function(_$ImportRuleOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportRuleOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? payeePattern = null,
+    Object? categoryId = freezed,
+    Object? priority = null,
+  }) {
+    return _then(
+      _$ImportRuleOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        payeePattern: null == payeePattern
+            ? _value.payeePattern
+            : payeePattern // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        priority: null == priority
+            ? _value.priority
+            : priority // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportRuleOutImpl implements _ImportRuleOut {
+  const _$ImportRuleOutImpl({
+    required this.id,
+    @JsonKey(name: 'payeePattern') required this.payeePattern,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'priority') this.priority = 0,
+  });
+
+  factory _$ImportRuleOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportRuleOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'payeePattern')
+  final String payeePattern;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  @JsonKey(name: 'priority')
+  final int priority;
+
+  @override
+  String toString() {
+    return 'ImportRuleOut(id: $id, payeePattern: $payeePattern, categoryId: $categoryId, priority: $priority)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportRuleOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.payeePattern, payeePattern) ||
+                other.payeePattern == payeePattern) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.priority, priority) ||
+                other.priority == priority));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, payeePattern, categoryId, priority);
+
+  /// Create a copy of ImportRuleOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportRuleOutImplCopyWith<_$ImportRuleOutImpl> get copyWith =>
+      __$$ImportRuleOutImplCopyWithImpl<_$ImportRuleOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportRuleOutImplToJson(this);
+  }
+}
+
+abstract class _ImportRuleOut implements ImportRuleOut {
+  const factory _ImportRuleOut({
+    required final String id,
+    @JsonKey(name: 'payeePattern') required final String payeePattern,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'priority') final int priority,
+  }) = _$ImportRuleOutImpl;
+
+  factory _ImportRuleOut.fromJson(Map<String, dynamic> json) =
+      _$ImportRuleOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'payeePattern')
+  String get payeePattern;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  @JsonKey(name: 'priority')
+  int get priority;
+
+  /// Create a copy of ImportRuleOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportRuleOutImplCopyWith<_$ImportRuleOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportRuleCreate _$ImportRuleCreateFromJson(Map<String, dynamic> json) {
+  return _ImportRuleCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportRuleCreate {
+  @JsonKey(name: 'payeePattern')
+  String get payeePattern => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'priority')
+  int get priority => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportRuleCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportRuleCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportRuleCreateCopyWith<ImportRuleCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportRuleCreateCopyWith<$Res> {
+  factory $ImportRuleCreateCopyWith(
+    ImportRuleCreate value,
+    $Res Function(ImportRuleCreate) then,
+  ) = _$ImportRuleCreateCopyWithImpl<$Res, ImportRuleCreate>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'payeePattern') String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') int priority,
+  });
+}
+
+/// @nodoc
+class _$ImportRuleCreateCopyWithImpl<$Res, $Val extends ImportRuleCreate>
+    implements $ImportRuleCreateCopyWith<$Res> {
+  _$ImportRuleCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportRuleCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? payeePattern = null,
+    Object? categoryId = freezed,
+    Object? priority = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            payeePattern: null == payeePattern
+                ? _value.payeePattern
+                : payeePattern // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            priority: null == priority
+                ? _value.priority
+                : priority // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportRuleCreateImplCopyWith<$Res>
+    implements $ImportRuleCreateCopyWith<$Res> {
+  factory _$$ImportRuleCreateImplCopyWith(
+    _$ImportRuleCreateImpl value,
+    $Res Function(_$ImportRuleCreateImpl) then,
+  ) = __$$ImportRuleCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'payeePattern') String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') int priority,
+  });
+}
+
+/// @nodoc
+class __$$ImportRuleCreateImplCopyWithImpl<$Res>
+    extends _$ImportRuleCreateCopyWithImpl<$Res, _$ImportRuleCreateImpl>
+    implements _$$ImportRuleCreateImplCopyWith<$Res> {
+  __$$ImportRuleCreateImplCopyWithImpl(
+    _$ImportRuleCreateImpl _value,
+    $Res Function(_$ImportRuleCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportRuleCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? payeePattern = null,
+    Object? categoryId = freezed,
+    Object? priority = null,
+  }) {
+    return _then(
+      _$ImportRuleCreateImpl(
+        payeePattern: null == payeePattern
+            ? _value.payeePattern
+            : payeePattern // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        priority: null == priority
+            ? _value.priority
+            : priority // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportRuleCreateImpl implements _ImportRuleCreate {
+  const _$ImportRuleCreateImpl({
+    @JsonKey(name: 'payeePattern') required this.payeePattern,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    @JsonKey(name: 'priority') required this.priority,
+  });
+
+  factory _$ImportRuleCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportRuleCreateImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'payeePattern')
+  final String payeePattern;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  @JsonKey(name: 'priority')
+  final int priority;
+
+  @override
+  String toString() {
+    return 'ImportRuleCreate(payeePattern: $payeePattern, categoryId: $categoryId, priority: $priority)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportRuleCreateImpl &&
+            (identical(other.payeePattern, payeePattern) ||
+                other.payeePattern == payeePattern) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.priority, priority) ||
+                other.priority == priority));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, payeePattern, categoryId, priority);
+
+  /// Create a copy of ImportRuleCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportRuleCreateImplCopyWith<_$ImportRuleCreateImpl> get copyWith =>
+      __$$ImportRuleCreateImplCopyWithImpl<_$ImportRuleCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportRuleCreateImplToJson(this);
+  }
+}
+
+abstract class _ImportRuleCreate implements ImportRuleCreate {
+  const factory _ImportRuleCreate({
+    @JsonKey(name: 'payeePattern') required final String payeePattern,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    @JsonKey(name: 'priority') required final int priority,
+  }) = _$ImportRuleCreateImpl;
+
+  factory _ImportRuleCreate.fromJson(Map<String, dynamic> json) =
+      _$ImportRuleCreateImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'payeePattern')
+  String get payeePattern;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  @JsonKey(name: 'priority')
+  int get priority;
+
+  /// Create a copy of ImportRuleCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportRuleCreateImplCopyWith<_$ImportRuleCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImportRuleCreated _$ImportRuleCreatedFromJson(Map<String, dynamic> json) {
+  return _ImportRuleCreated.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImportRuleCreated {
+  String get id => throw _privateConstructorUsedError;
+
+  /// Serializes this ImportRuleCreated to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImportRuleCreated
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImportRuleCreatedCopyWith<ImportRuleCreated> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImportRuleCreatedCopyWith<$Res> {
+  factory $ImportRuleCreatedCopyWith(
+    ImportRuleCreated value,
+    $Res Function(ImportRuleCreated) then,
+  ) = _$ImportRuleCreatedCopyWithImpl<$Res, ImportRuleCreated>;
+  @useResult
+  $Res call({String id});
+}
+
+/// @nodoc
+class _$ImportRuleCreatedCopyWithImpl<$Res, $Val extends ImportRuleCreated>
+    implements $ImportRuleCreatedCopyWith<$Res> {
+  _$ImportRuleCreatedCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImportRuleCreated
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ImportRuleCreatedImplCopyWith<$Res>
+    implements $ImportRuleCreatedCopyWith<$Res> {
+  factory _$$ImportRuleCreatedImplCopyWith(
+    _$ImportRuleCreatedImpl value,
+    $Res Function(_$ImportRuleCreatedImpl) then,
+  ) = __$$ImportRuleCreatedImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id});
+}
+
+/// @nodoc
+class __$$ImportRuleCreatedImplCopyWithImpl<$Res>
+    extends _$ImportRuleCreatedCopyWithImpl<$Res, _$ImportRuleCreatedImpl>
+    implements _$$ImportRuleCreatedImplCopyWith<$Res> {
+  __$$ImportRuleCreatedImplCopyWithImpl(
+    _$ImportRuleCreatedImpl _value,
+    $Res Function(_$ImportRuleCreatedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ImportRuleCreated
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null}) {
+    return _then(
+      _$ImportRuleCreatedImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImportRuleCreatedImpl implements _ImportRuleCreated {
+  const _$ImportRuleCreatedImpl({required this.id});
+
+  factory _$ImportRuleCreatedImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImportRuleCreatedImplFromJson(json);
+
+  @override
+  final String id;
+
+  @override
+  String toString() {
+    return 'ImportRuleCreated(id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImportRuleCreatedImpl &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id);
+
+  /// Create a copy of ImportRuleCreated
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImportRuleCreatedImplCopyWith<_$ImportRuleCreatedImpl> get copyWith =>
+      __$$ImportRuleCreatedImplCopyWithImpl<_$ImportRuleCreatedImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImportRuleCreatedImplToJson(this);
+  }
+}
+
+abstract class _ImportRuleCreated implements ImportRuleCreated {
+  const factory _ImportRuleCreated({required final String id}) =
+      _$ImportRuleCreatedImpl;
+
+  factory _ImportRuleCreated.fromJson(Map<String, dynamic> json) =
+      _$ImportRuleCreatedImpl.fromJson;
+
+  @override
+  String get id;
+
+  /// Create a copy of ImportRuleCreated
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImportRuleCreatedImplCopyWith<_$ImportRuleCreatedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

@@ -16875,6 +16875,214 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1Y'**
   String get expensesExchangeRateRangeChip1Y;
+
+  /// Title of the import wizard screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get expensesImportTitle;
+
+  /// Tab label for the import preview tab
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get expensesImportTabPreview;
+
+  /// Tab label for the import batches tab
+  ///
+  /// In en, this message translates to:
+  /// **'Batches'**
+  String get expensesImportTabBatches;
+
+  /// Tab label for the import rules tab
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get expensesImportTabRules;
+
+  /// File picker CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get expensesImportPickFile;
+
+  /// Hint shown under the file picker CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a CSV / OFX / QIF file from your device.'**
+  String get expensesImportPickFileHint;
+
+  /// Format text-field label
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get expensesImportFormatLabel;
+
+  /// Account id text-field label
+  ///
+  /// In en, this message translates to:
+  /// **'Account id'**
+  String get expensesImportAccountIdLabel;
+
+  /// Run preview CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get expensesImportRunPreview;
+
+  /// Commit import CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm import'**
+  String get expensesImportRunConfirm;
+
+  /// Snackbar after import confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {inserted}, skipped {skipped}, failed {failed}'**
+  String expensesImportResultSummary(
+    Object failed,
+    Object inserted,
+    Object skipped,
+  );
+
+  /// Empty state on the preview tab
+  ///
+  /// In en, this message translates to:
+  /// **'No preview yet. Pick a file and tap Preview.'**
+  String get expensesImportEmptyPreview;
+
+  /// Snackbar after failed preview
+  ///
+  /// In en, this message translates to:
+  /// **'Could not preview the file.'**
+  String get expensesImportPreviewError;
+
+  /// Snackbar after failed confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Could not commit the import.'**
+  String get expensesImportConfirmError;
+
+  /// Empty state for the batches tab
+  ///
+  /// In en, this message translates to:
+  /// **'No import batches yet.'**
+  String get expensesImportBatchesEmpty;
+
+  /// Error state for the batches tab
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load import batches.'**
+  String get expensesImportBatchesLoadError;
+
+  /// Rollback CTA on a batch row
+  ///
+  /// In en, this message translates to:
+  /// **'Rollback'**
+  String get expensesImportRollback;
+
+  /// Confirm dialog body before rollback
+  ///
+  /// In en, this message translates to:
+  /// **'Roll back this batch? Every imported transaction will be removed.'**
+  String get expensesImportRollbackConfirm;
+
+  /// Snackbar after successful rollback
+  ///
+  /// In en, this message translates to:
+  /// **'Rolled back {count} transaction(s).'**
+  String expensesImportRollbackDone(Object count);
+
+  /// Empty state for the rules tab
+  ///
+  /// In en, this message translates to:
+  /// **'No import rules yet.'**
+  String get expensesImportRulesEmpty;
+
+  /// Error state for the rules tab
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load import rules.'**
+  String get expensesImportRulesLoadError;
+
+  /// FAB CTA on the rules tab
+  ///
+  /// In en, this message translates to:
+  /// **'New rule'**
+  String get expensesImportRuleNew;
+
+  /// Edit dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit rule'**
+  String get expensesImportRuleEdit;
+
+  /// Pattern text-field label
+  ///
+  /// In en, this message translates to:
+  /// **'Payee pattern'**
+  String get expensesImportRulePatternLabel;
+
+  /// Pattern text-field hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. *amazon*'**
+  String get expensesImportRulePatternHint;
+
+  /// Category text-field label
+  ///
+  /// In en, this message translates to:
+  /// **'Category id (optional)'**
+  String get expensesImportRuleCategoryLabel;
+
+  /// Priority text-field label
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get expensesImportRulePriorityLabel;
+
+  /// Save rule CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get expensesImportRuleSave;
+
+  /// Cancel rule CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get expensesImportRuleCancel;
+
+  /// Snackbar after successful rule save
+  ///
+  /// In en, this message translates to:
+  /// **'Rule saved'**
+  String get expensesImportRuleSaved;
+
+  /// Snackbar after failed rule save
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the rule.'**
+  String get expensesImportRuleSaveError;
+
+  /// Delete rule CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expensesImportRuleDelete;
+
+  /// Snackbar after rule delete
+  ///
+  /// In en, this message translates to:
+  /// **'Rule deleted'**
+  String get expensesImportRuleDeleted;
+
+  /// Toolbar CTA to download the CSV starter template
+  ///
+  /// In en, this message translates to:
+  /// **'Download CSV template'**
+  String get expensesImportTemplateDownload;
 }
 
 class _AppLocalizationsDelegate

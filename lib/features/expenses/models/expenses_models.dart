@@ -848,6 +848,121 @@ extension RateHistoryOutDisplay on RateHistoryOut {
   }
 }
 
+// ─── Import Models (Phase 106, MOD-09) ─────────────────────────────────────
+
+@freezed
+class ParsedRowOut with _$ParsedRowOut {
+  const factory ParsedRowOut({
+    required int date,
+    required double amount,
+    required String currency,
+    required String description,
+    required String type,
+    required String hash,
+    @Default('') String comment,
+    @Default('') String categoryName,
+  }) = _ParsedRowOut;
+
+  factory ParsedRowOut.fromJson(Map<String, dynamic> json) =>
+      _$ParsedRowOutFromJson(json);
+}
+
+@freezed
+class ImportPreviewResponse with _$ImportPreviewResponse {
+  const factory ImportPreviewResponse({
+    @JsonKey(name: 'total_rows') required int totalRows,
+    @Default(<ParsedRowOut>[]) List<ParsedRowOut> rows,
+  }) = _ImportPreviewResponse;
+
+  factory ImportPreviewResponse.fromJson(Map<String, dynamic> json) =>
+      _$ImportPreviewResponseFromJson(json);
+}
+
+@freezed
+class ImportResult with _$ImportResult {
+  const factory ImportResult({
+    @Default(0) int inserted,
+    @Default(0) int skipped,
+    @Default(0) int failed,
+  }) = _ImportResult;
+
+  factory ImportResult.fromJson(Map<String, dynamic> json) =>
+      _$ImportResultFromJson(json);
+}
+
+/// `ImportBatchOut` uses camelCase on the wire (`filename`, `format`,
+/// `rowCount`, `importedAtMs`, `notes`) — diverges from the rest of the
+/// OpenAPI which is snake_case. Explicit `@JsonKey(name: ...)` annotations
+/// preserve intent against future codegen changes.
+@freezed
+class ImportBatchOut with _$ImportBatchOut {
+  const factory ImportBatchOut({
+    required String id,
+    @JsonKey(name: 'filename') @Default('') String filename,
+    @JsonKey(name: 'format') @Default('') String format,
+    @JsonKey(name: 'rowCount') @Default(0) int rowCount,
+    @JsonKey(name: 'importedAtMs') @Default('0') String importedAtMs,
+    @JsonKey(name: 'notes') @Default('') String notes,
+  }) = _ImportBatchOut;
+
+  factory ImportBatchOut.fromJson(Map<String, dynamic> json) =>
+      _$ImportBatchOutFromJson(json);
+}
+
+extension ImportBatchOutDisplay on ImportBatchOut {
+  /// Parse the Int64String `importedAtMs` into a DateTime. Falls back to
+  /// epoch-0 on parse errors so callers can format unconditionally.
+  DateTime get importedAt {
+    final ms = int.tryParse(importedAtMs);
+    if (ms == null || ms == 0) return DateTime.fromMillisecondsSinceEpoch(0);
+    return DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+}
+
+@freezed
+class DeletedCount with _$DeletedCount {
+  const factory DeletedCount({@Default(0) int deleted}) = _DeletedCount;
+
+  factory DeletedCount.fromJson(Map<String, dynamic> json) =>
+      _$DeletedCountFromJson(json);
+}
+
+/// `ImportRuleOut`, `ImportRuleCreate`, and `ImportRuleCreated` all use
+/// camelCase on the wire (`payeePattern`, `categoryId`, `priority`).
+/// Explicit `@JsonKey(name: ...)` annotations match the OpenAPI exactly.
+@freezed
+class ImportRuleOut with _$ImportRuleOut {
+  const factory ImportRuleOut({
+    required String id,
+    @JsonKey(name: 'payeePattern') required String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') @Default(0) int priority,
+  }) = _ImportRuleOut;
+
+  factory ImportRuleOut.fromJson(Map<String, dynamic> json) =>
+      _$ImportRuleOutFromJson(json);
+}
+
+@freezed
+class ImportRuleCreate with _$ImportRuleCreate {
+  const factory ImportRuleCreate({
+    @JsonKey(name: 'payeePattern') required String payeePattern,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @JsonKey(name: 'priority') required int priority,
+  }) = _ImportRuleCreate;
+
+  factory ImportRuleCreate.fromJson(Map<String, dynamic> json) =>
+      _$ImportRuleCreateFromJson(json);
+}
+
+@freezed
+class ImportRuleCreated with _$ImportRuleCreated {
+  const factory ImportRuleCreated({required String id}) = _ImportRuleCreated;
+
+  factory ImportRuleCreated.fromJson(Map<String, dynamic> json) =>
+      _$ImportRuleCreatedFromJson(json);
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

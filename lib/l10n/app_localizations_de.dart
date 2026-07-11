@@ -9107,4 +9107,117 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesExchangeRateRangeChip1Y => '1Y';
+
+  @override
+  String get expensesImportTitle => 'Import';
+
+  @override
+  String get expensesImportTabPreview => 'Preview';
+
+  @override
+  String get expensesImportTabBatches => 'Batches';
+
+  @override
+  String get expensesImportTabRules => 'Rules';
+
+  @override
+  String get expensesImportPickFile => 'Choose file';
+
+  @override
+  String get expensesImportPickFileHint =>
+      'Pick a CSV / OFX / QIF file from your device.';
+
+  @override
+  String get expensesImportFormatLabel => 'Format';
+
+  @override
+  String get expensesImportAccountIdLabel => 'Account id';
+
+  @override
+  String get expensesImportRunPreview => 'Preview';
+
+  @override
+  String get expensesImportRunConfirm => 'Confirm import';
+
+  @override
+  String expensesImportResultSummary(
+    Object failed,
+    Object inserted,
+    Object skipped,
+  ) {
+    return 'Imported $inserted, skipped $skipped, failed $failed';
+  }
+
+  @override
+  String get expensesImportEmptyPreview =>
+      'No preview yet. Pick a file and tap Preview.';
+
+  @override
+  String get expensesImportPreviewError => 'Could not preview the file.';
+
+  @override
+  String get expensesImportConfirmError => 'Could not commit the import.';
+
+  @override
+  String get expensesImportBatchesEmpty => 'No import batches yet.';
+
+  @override
+  String get expensesImportBatchesLoadError => 'Could not load import batches.';
+
+  @override
+  String get expensesImportRollback => 'Rollback';
+
+  @override
+  String get expensesImportRollbackConfirm =>
+      'Roll back this batch? Every imported transaction will be removed.';
+
+  @override
+  String expensesImportRollbackDone(Object count) {
+    return 'Rolled back $count transaction(s).';
+  }
+
+  @override
+  String get expensesImportRulesEmpty => 'No import rules yet.';
+
+  @override
+  String get expensesImportRulesLoadError => 'Could not load import rules.';
+
+  @override
+  String get expensesImportRuleNew => 'New rule';
+
+  @override
+  String get expensesImportRuleEdit => 'Edit rule';
+
+  @override
+  String get expensesImportRulePatternLabel => 'Payee pattern';
+
+  @override
+  String get expensesImportRulePatternHint => 'e.g. *amazon*';
+
+  @override
+  String get expensesImportRuleCategoryLabel => 'Category id (optional)';
+
+  @override
+  String get expensesImportRulePriorityLabel => 'Priority';
+
+  @override
+  String get expensesImportRuleSave => 'Save';
+
+  @override
+  String get expensesImportRuleCancel => 'Cancel';
+
+  @override
+  String get expensesImportRuleSaved => 'Rule saved';
+
+  @override
+  String get expensesImportRuleSaveError => 'Could not save the rule.';
+
+  @override
+  String get expensesImportRuleDelete => 'Delete';
+
+  @override
+  String get expensesImportRuleDeleted => 'Rule deleted';
+
+  @override
+  String get expensesImportTemplateDownload => 'Download CSV template';
 }
