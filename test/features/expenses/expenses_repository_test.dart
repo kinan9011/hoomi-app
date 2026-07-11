@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/data/expenses_repository.dart';
@@ -828,6 +830,152 @@ void main() {
       },
     );
   });
+
+  group('Import (Phase 106 — API-09)', () {
+    test('fetchImportTemplate GETs /import/template (text/csv)', () async {
+      adapter.responseHeadersOverride = <String, List<String>>{
+        'content-type': ['text/csv'],
+      };
+      adapter.onGet = (_) => 'date,amount,currency,description\n2026-01-01,1.00,USD,Test';
+      final csv = await repo.fetchImportTemplate();
+      expect(csv, contains('date,amount,currency'));
+      expect(adapter.lastGet, '/api/v1/expenses/import/template');
+    });
+
+    test('fetchImportBatches GETs /import/batches (camelCase)', () async {
+      adapter.onGet = (_) => [
+        {
+          'id': 'b1',
+          'filename': 'march.csv',
+          'format': 'csv-default',
+          'rowCount': 123,
+          'importedAtMs': '1700000000000',
+          'notes': 'march payroll',
+        },
+      ];
+      final batches = await repo.fetchImportBatches();
+      expect(batches, hasLength(1));
+      expect(batches.first.filename, 'march.csv');
+      expect(batches.first.rowCount, 123);
+      expect(adapter.lastGet, '/api/v1/expenses/import/batches');
+    });
+
+    test('rollbackImportBatch DELETEs /import/batches/{id}', () async {
+      adapter.onDelete = (_) {};
+      adapter.onDeleteJson = (_) => {'deleted': 7};
+      final out = await repo.rollbackImportBatch('batch-42');
+      expect(out.deleted, 7);
+      expect(adapter.lastDelete, '/api/v1/expenses/import/batches/batch-42');
+    });
+
+    test('fetchImportRules GETs /import/rules (camelCase)', () async {
+      adapter.onGet = (_) => [
+        {
+          'id': 'r1',
+          'payeePattern': '*amazon*',
+          'categoryId': 'c1',
+          'priority': 10,
+        },
+      ];
+      final rules = await repo.fetchImportRules();
+      expect(rules, hasLength(1));
+      expect(rules.first.payeePattern, '*amazon*');
+      expect(rules.first.priority, 10);
+      expect(adapter.lastGet, '/api/v1/expenses/import/rules');
+    });
+
+    test('createImportRule POSTs /import/rules', () async {
+      adapter.onPost = (_, __) => {'id': 'r-new'};
+      final out = await repo.createImportRule(
+        const ImportRuleCreate(
+          payeePattern: '*netflix*',
+          categoryId: 'c9',
+          priority: 3,
+        ),
+      );
+      expect(out.id, 'r-new');
+      expect(adapter.lastPost, '/api/v1/expenses/import/rules');
+    });
+
+    test('updateImportRule PUTs /import/rules/{id}', () async {
+      adapter.onPut = (_, __) => {'id': 'r1'};
+      final out = await repo.updateImportRule(
+        'r1',
+        const ImportRuleCreate(
+          payeePattern: '*hulu*',
+          categoryId: null,
+          priority: 7,
+        ),
+      );
+      expect(out.id, 'r1');
+      expect(adapter.lastPut, '/api/v1/expenses/import/rules/r1');
+    });
+
+    test('deleteImportRule DELETEs /import/rules/{id}', () async {
+      adapter.onDelete = (_) {};
+      await repo.deleteImportRule('r1');
+      expect(adapter.lastDelete, '/api/v1/expenses/import/rules/r1');
+    });
+
+    test(
+      'importPreview POSTs multipart /import/preview and decodes response',
+      () async {
+        adapter.onPostMultipartJson = (_) => {
+          'total_rows': 250,
+          'rows': [
+            {
+              'date': 1700000000000,
+              'amount': 1.0,
+              'currency': 'USD',
+              'description': 'A',
+              'type': 'expense',
+              'hash': 'h1',
+              'comment': '',
+              'categoryName': 'Food',
+            },
+          ],
+        };
+        final tmp = await _writeTempCsv('preview');
+        final resp = await repo.importPreview(
+          filePath: tmp.path,
+          format: 'csv-default',
+          accountId: 'acc1',
+        );
+        expect(resp.totalRows, 250);
+        expect(resp.rows, hasLength(1));
+        expect(resp.rows.first.description, 'A');
+        expect(adapter.lastPost, '/api/v1/expenses/import/preview');
+        expect(adapter.lastPostWasMultipart, isTrue);
+      },
+    );
+
+    test(
+      'importConfirm POSTs multipart /import/confirm and reads X-Batch-Id',
+      () async {
+        adapter.responseHeadersOverride = <String, List<String>>{
+          'x-batch-id': ['batch-from-server'],
+        };
+        adapter.onPostMultipartJson = (_) => {
+          'inserted': 100,
+          'skipped': 2,
+          'failed': 1,
+        };
+        final tmp = await _writeTempCsv('confirm');
+        final result = await repo.importConfirm(
+          filePath: tmp.path,
+          format: 'csv-default',
+          accountId: 'acc1',
+          notes: 'trial',
+        );
+        expect(result.result.inserted, 100);
+        expect(result.result.skipped, 2);
+        expect(result.result.failed, 1);
+        expect(result.batchId, 'batch-from-server');
+        expect(adapter.lastPost, '/api/v1/expenses/import/confirm');
+        expect(adapter.lastPostWasMultipart, isTrue);
+      },
+    );
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
@@ -838,7 +986,9 @@ class MockAdapter implements HttpClientAdapter {
   Function onPatch = (_, __) => null;
   Function onPut = (_, __) => null;
   void Function(String path)? onDelete;
+  Function onDeleteJson = (_) => <String, dynamic>{};
   Function onGetRaw = (_) => null;
+  Function onPostMultipartJson = (_) => <String, dynamic>{};
 
   String? lastGet;
   String? lastPost;
@@ -848,6 +998,12 @@ class MockAdapter implements HttpClientAdapter {
   Map<String, dynamic>? lastGetQuery;
   Map<String, dynamic>? lastPostBody;
   Map<String, dynamic>? lastPutBody;
+  bool lastPostWasMultipart = false;
+
+  /// Custom response headers to inject for the next request. Reset to null after
+  /// each request. Phase 106 uses this to assert the repository reads
+  /// `X-Batch-Id` from the import-confirm response.
+  Map<String, List<String>>? responseHeadersOverride;
 
   @override
   Future<ResponseBody> fetch(
@@ -862,6 +1018,7 @@ class MockAdapter implements HttpClientAdapter {
     final body = options.data is Map<String, dynamic>
         ? options.data as Map<String, dynamic>
         : null;
+    final isMultipart = options.data is FormData;
     dynamic result;
     switch (options.method) {
       case 'GET':
@@ -877,7 +1034,10 @@ class MockAdapter implements HttpClientAdapter {
       case 'POST':
         lastPost = path;
         lastPostBody = body;
-        result = onPost(path, body);
+        lastPostWasMultipart = isMultipart;
+        result = isMultipart
+            ? onPostMultipartJson(path)
+            : onPost(path, body);
       case 'PATCH':
         lastPatch = path;
         result = onPatch(path, body);
@@ -889,15 +1049,18 @@ class MockAdapter implements HttpClientAdapter {
       case 'DELETE':
         lastDelete = path;
         onDelete?.call(path);
-        result = null;
+        result = onDeleteJson(path);
     }
+    final headers = <String, List<String>>{
+      'content-type': ['application/json'],
+      'content-length': ['1'],
+      if (responseHeadersOverride != null) ...responseHeadersOverride!,
+    };
+    responseHeadersOverride = null;
     return ResponseBody.fromString(
       result == null ? '{}' : _encode(result),
       200,
-      headers: {
-        'content-type': ['application/json'],
-        'content-length': ['1'],
-      },
+      headers: headers,
     );
   }
 
@@ -914,4 +1077,14 @@ class MockAdapter implements HttpClientAdapter {
     if (data is String) return '"$data"';
     return data.toString();
   }
+}
+
+/// Writes a tiny real CSV file to a system temp dir so `MultipartFile.fromFile`
+/// can stat its length. The adapter never reads the file body — it only needs
+/// the path to exist.
+Future<File> _writeTempCsv(String tag) async {
+  final dir = await Directory.systemTemp.createTemp('hoomi_import_test_');
+  final f = File('${dir.path}/$tag.csv');
+  await f.writeAsString('date,amount,currency,description\n2026-01-01,1.00,USD,Test\n');
+  return f;
 }
