@@ -14,6 +14,7 @@
 - [x] **v7.0 Module Expansion** — Phases 78-87 (shipped 2026-07-11)
 - [x] **v7.1 Printing Expansion** — Phases 88-92 (shipped 2026-07-06) — [archive](.planning/milestones/v7.1-ROADMAP.md)
 - [x] **v7.2 Utilities Parity** — Phase 85 (shipped 2026-07-11) — [archive](.planning/milestones/v7.2-ROADMAP.md)
+- [x] **v7.3 Printing Module Compliance** — Phases 95-100 (shipped 2026-07-11)
 
 ## Phases
 
@@ -1838,4 +1839,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-05-08*
-*Last updated: 2026-07-05 — Phase 89 complete (Printers Klipper/Moonraker, 4/4 plans green)*
+*Last updated: 2026-07-11 — v7.3 milestone complete (Printing Module Compliance; 6 phases, 235 new tests)*
