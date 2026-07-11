@@ -315,11 +315,13 @@ void main() {
         final readingAt = DateTime(2026, 1, 4, 9, 45);
 
         final json = MeterReadingCreate(
+          meterId: 'meter-1',
           value: 12345.0,
           readingType: ReadingType.cumulative,
           readingAt: readingAt,
         ).toJson();
 
+        expect(json['MeterID'], 'meter-1');
         expect(json['readingAt'], readingAt.toUtc().toIso8601String());
       },
     );

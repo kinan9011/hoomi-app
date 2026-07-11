@@ -60,6 +60,7 @@ class _UtilitiesReadingFormSheetState
           .submit(
             widget.meterId,
             MeterReadingCreate(
+              meterId: widget.meterId,
               value: parsed,
               readingType: _type,
               readingAt: _readingAt,

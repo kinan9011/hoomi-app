@@ -135,7 +135,7 @@ Map<String, dynamic> _$$MeterContractCreateImplToJson(
   'periodKind': _$PeriodKindEnumMap[instance.periodKind]!,
   'periodStart': _dateTimeToJson(instance.periodStart),
   'validFrom': _dateTimeToJson(instance.validFrom),
-  'validUntil': instance.validUntil?.toIso8601String(),
+  'validUntil': _nullableDateTimeToJson(instance.validUntil),
   'autoRenew': instance.autoRenew,
   'basePrice': instance.basePrice,
   'includedUnits': instance.includedUnits,
@@ -492,7 +492,7 @@ _$MeterReadingCreateImpl _$$MeterReadingCreateImplFromJson(
 Map<String, dynamic> _$$MeterReadingCreateImplToJson(
   _$MeterReadingCreateImpl instance,
 ) => <String, dynamic>{
-  'meterId': instance.meterId,
+  'MeterID': instance.meterId,
   'deviceId': instance.deviceId,
   'value': instance.value,
   'readingType': _$ReadingTypeEnumMap[instance.readingType]!,

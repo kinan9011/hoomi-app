@@ -169,6 +169,10 @@ class MeterContractCreate with _$MeterContractCreate {
     required DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? validUntil,
     @Default(false) bool autoRenew,
     @Default(0.0) double basePrice,
@@ -445,7 +449,7 @@ class MeterDeviceOut with _$MeterDeviceOut {
 @freezed
 class MeterReadingCreate with _$MeterReadingCreate {
   const factory MeterReadingCreate({
-    String? meterId,
+    @JsonKey(name: 'MeterID') String? meterId,
     String? deviceId,
     required double value,
     required ReadingType readingType,

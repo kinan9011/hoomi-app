@@ -148,6 +148,7 @@ void main() {
       final reading = await repository.createReading(
         meterId,
         MeterReadingCreate(
+          meterId: meterId,
           value: 12345.0,
           readingType: ReadingType.cumulative,
           readingAt: jan15,
