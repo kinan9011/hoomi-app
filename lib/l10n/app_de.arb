@@ -13,5 +13,17 @@
   "utilitiesCostBreakdownBase": "Grundpreis",
   "utilitiesCostBreakdownOverage": "Mehrverbrauch",
   "utilitiesCostBreakdownStanding": "Grundgebühr",
-  "utilitiesCostBreakdownTotal": "Gesamt"
+  "utilitiesCostBreakdownTotal": "Gesamt",
+  "pantryBatchesTitle": "Chargen",
+  "dashboardNoActiveShoppingList": "Keine aktive Einkaufsliste",
+  "dashboardMaintenanceTitle": "Wartungswarnungen",
+  "upgradeToUnlock": "Upgrade zum Freischalten",
+  "navTags": "Tags",
+  "mealPlanNotesLabel": "Notizen (optional)",
+  "recipeGalleryTitle": "Galerie",
+  "recipeGalleryAdd": "Foto hinzufügen",
+  "recipeGalleryDelete": "Foto löschen",
+  "recipeLinksAdd": "Link hinzufügen",
+  "recipeLinksUnlink": "Link entfernen",
+  "recipeScrapeSaveButton": "Rezept speichern"
 }

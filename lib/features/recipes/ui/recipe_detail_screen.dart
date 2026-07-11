@@ -19,7 +19,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/recipe_detail_controller.dart';
 import '../models/recipe_models.dart';
 import 'widgets/recipe_add_to_list_sheet.dart';
-import 'widgets/recipe_gallery_strip.dart';
+import 'widgets/recipe_gallery_manager.dart';
 import 'widgets/recipe_ingredient_row.dart';
 import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
@@ -207,7 +207,7 @@ class RecipeDetailScreen extends ConsumerWidget {
           _stepsSection(context, recipe, textTheme, controller),
           const SizedBox(height: HoomiSpacing.xl),
           if (recipe.photos.isNotEmpty) ...[
-            _gallerySection(recipe, textTheme),
+            _gallerySection(context, recipe, textTheme),
             const SizedBox(height: HoomiSpacing.xl),
           ],
           if (recipe.tags.isNotEmpty) ...[
@@ -617,13 +617,13 @@ class RecipeDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _gallerySection(RecipeOut recipe, TextTheme textTheme) {
+  Widget _gallerySection(BuildContext context, RecipeOut recipe, TextTheme textTheme) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(label: 'Gallery'),
+        SectionHeader(label: AppLocalizations.of(context)!.recipeGalleryTitle),
         const SizedBox(height: HoomiSpacing.md),
-        RecipeGalleryStrip(recipeId: recipe.id, photos: recipe.photos),
+        RecipeGalleryManager(recipeId: recipe.id, photos: recipe.photos),
       ],
     );
   }

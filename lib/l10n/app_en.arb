@@ -1854,12 +1854,33 @@
   "recipeIngredientsTitle": "Ingredients",
   "recipeStepsTitle": "Steps",
   "recipePhotosTitle": "Photos",
+  "recipeGalleryTitle": "Gallery",
+  "recipeGalleryAdd": "Add photo",
+  "recipeGallerySetCover": "Set as cover",
+  "recipeGalleryEditCaption": "Edit caption",
+  "recipeGalleryReplaceImage": "Replace image",
+  "recipeGalleryDelete": "Delete photo",
+  "recipeGalleryConfirmDeleteTitle": "Delete photo?",
+  "recipeGalleryConfirmDeleteBody": "This photo will be removed from the recipe gallery.",
+  "recipeGalleryCaptionHint": "Photo caption (optional)",
+  "recipeGalleryCover": "Cover",
+  "recipeGalleryReorderHint": "Long-press for menu, use arrows to reorder",
+  "recipeLinksAdd": "Add link",
+  "recipeLinksUnlink": "Unlink",
+  "recipeLinksPickerTitle": "Link to another recipe",
+  "recipeLinksPickerSearchHint": "Search recipes…",
+  "recipeLinksEmpty": "No recipes found",
+  "recipeStepAddSubStep": "Add sub-step",
+  "recipeStepSubStepHint": "Sub-step text",
+  "recipeStepUploadPhoto": "Upload photo",
+  "recipeScrapePartialWarning": "Partial scrape — review carefully",
   "recipeFavoriteAction": "Favourite",
   "recipeReadinessReady": "Ready to cook",
   "recipeReadinessPartial": "Partially ready",
   "recipeReadinessMissing": "Ingredients missing",
   "recipeReadinessNeedsLinking": "Needs linking",
   "recipeAddToShoppingList": "Add to Shopping List",
+  "recipeScrapeSaveButton": "Save Recipe",
   "mealPlanTitle": "Meal Plan",
   "mealSlotBreakfast": "Breakfast",
   "mealSlotLunch": "Lunch",
@@ -5478,5 +5499,108 @@
   "utilitiesContractsNoContractSelected": "No contract selected — adjustments and payments are unavailable until you attach a contract.",
   "@utilitiesContractsNoContractSelected": {
     "description": "Hint inside prepayment/payment sections when the meter has no contract"
+  },
+  "dashboardPantryExpiryTitle": "Pantry Expiry",
+  "@dashboardPantryExpiryTitle": {
+    "description": "Title for the dashboard pantry expiry widget section"
+  },
+  "dashboardNoActiveShoppingList": "No active shopping list",
+  "@dashboardNoActiveShoppingList": {
+    "description": "Empty state for the active shopping list widget on the dashboard"
+  },
+  "dashboardShoppingListItemsCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@dashboardShoppingListItemsCount": {
+    "description": "Item count summary under the active shopping list widget",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dashboardMaintenanceTitle": "Maintenance Alerts",
+  "@dashboardMaintenanceTitle": {
+    "description": "Section header for the maintenance alerts widget on the dashboard"
+  },
+  "dashboardMaintenanceCostsLabel": "Maintenance Costs",
+  "@dashboardMaintenanceCostsLabel": {
+    "description": "Label for the maintenance costs stat tile on the dashboard"
+  },
+  "dashboardUpcomingMaintenanceLabel": "Upcoming Maintenance",
+  "@dashboardUpcomingMaintenanceLabel": {
+    "description": "Label for the upcoming maintenance stat tile on the dashboard"
+  },
+  "dashboardMaintenanceAlertSemantics": "Maintenance alert for {itemName}. Status: {status}.",
+  "@dashboardMaintenanceAlertSemantics": {
+    "description": "Semantics label for the maintenance alert list row",
+    "placeholders": {
+      "itemName": { "type": "String" },
+      "status": { "type": "String" }
+    }
+  },
+  "upgradeToUnlock": "Upgrade to unlock",
+  "@upgradeToUnlock": {
+    "description": "Label shown on a stat card when a higher subscription tier is required"
+  },
+  "navTags": "Tags",
+  "@navTags": {
+    "description": "Tags module label in navigation destinations"
+  },
+  "locationsRefreshError": "Failed to refresh locations. Check your connection.",
+  "@locationsRefreshError": {
+    "description": "Background error snackbar message on the locations screen"
+  },
+  "locationsLoading": "Loading locations...",
+  "@locationsLoading": {
+    "description": "Loading view message on the locations screen"
+  },
+  "locationsLoadError": "Hoomi could not load locations. Check the connection and try again.",
+  "@locationsLoadError": {
+    "description": "Full-screen error message on the locations screen"
+  },
+  "locationsReloadAction": "Reload Locations",
+  "@locationsReloadAction": {
+    "description": "Retry button label on the locations error view"
+  },
+  "locationsAddTooltip": "Add Location",
+  "@locationsAddTooltip": {
+    "description": "FAB tooltip on the locations screen"
+  },
+  "pantryBatchesTitle": "Batches",
+  "@pantryBatchesTitle": {
+    "description": "Title for the food and supplies batch list screens"
+  },
+  "pantryBatchesLoading": "Loading batches...",
+  "@pantryBatchesLoading": {
+    "description": "Loading state for the batch list screens"
+  },
+  "pantryBatchesError": "Could not load batches.",
+  "@pantryBatchesError": {
+    "description": "Error state for the batch list screens"
+  },
+  "pantryBatchesEmptyTitle": "No batches yet",
+  "@pantryBatchesEmptyTitle": {
+    "description": "Empty state title for the batch list screens"
+  },
+  "pantryBatchesEmptyBody": "Add a batch to track stock and expiry.",
+  "@pantryBatchesEmptyBody": {
+    "description": "Empty state body for the batch list screens"
+  },
+  "pantryBatchesEmptyCta": "Add first batch",
+  "@pantryBatchesEmptyCta": {
+    "description": "Empty state CTA button on the batch list screens"
+  },
+  "pantryBatchLotLabel": "Lot",
+  "@pantryBatchLotLabel": {
+    "description": "Lot number label on batch rows"
+  },
+  "pantryBatchManufacturerLabel": "Manufacturer",
+  "@pantryBatchManufacturerLabel": {
+    "description": "Manufacturer label on batch rows"
+  },
+  "pantryBatchPriceLabel": "Price",
+  "@pantryBatchPriceLabel": {
+    "description": "Price label on batch rows"
+  },
+  "mealPlanNotesLabel": "Notes (optional)",
+  "@mealPlanNotesLabel": {
+    "description": "Notes field label on the meal plan day sheet"
   }
 }
