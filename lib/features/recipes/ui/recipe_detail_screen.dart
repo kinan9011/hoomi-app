@@ -23,6 +23,7 @@ import 'widgets/recipe_gallery_manager.dart';
 import 'widgets/recipe_ingredient_row.dart';
 import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
+import 'widgets/recipe_step_edit_dialog.dart';
 import 'widgets/recipe_tag_row.dart';
 import 'widgets/recipe_card.dart';
 
@@ -477,41 +478,7 @@ class RecipeDetailScreen extends ConsumerWidget {
     BuildContext context,
     RecipeDetailController controller,
   ) {
-    final titleCtrl = TextEditingController();
-    final bodyCtrl = TextEditingController();
-    final durationCtrl = TextEditingController();
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Add Step'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title (optional)')),
-            const SizedBox(height: 8),
-            TextField(controller: bodyCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Instructions *')),
-            const SizedBox(height: 8),
-            TextField(controller: durationCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Duration (min)')),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () {
-              final body = bodyCtrl.text.trim();
-              if (body.isEmpty) return;
-              controller.createStep(RecipeStepCreate(
-                title: titleCtrl.text.trim().isEmpty ? null : titleCtrl.text.trim(),
-                body: body,
-                durationMinutes: int.tryParse(durationCtrl.text),
-              ));
-              Navigator.pop(ctx);
-            },
-            child: const Text('Add'),
-          ),
-        ],
-      ),
-    );
+    showRecipeStepEditDialog(context: context, recipeId: recipeId);
   }
 
   void _showEditIngredientDialog(
@@ -575,46 +542,7 @@ class RecipeDetailScreen extends ConsumerWidget {
     RecipeDetailController controller,
     RecipeStepOut step,
   ) {
-    final titleCtrl = TextEditingController(text: step.title);
-    final bodyCtrl = TextEditingController(text: step.body);
-    final durationCtrl = TextEditingController(
-      text: step.durationMinutes > 0 ? step.durationMinutes.toString() : '',
-    );
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Edit Step'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title (optional)')),
-            const SizedBox(height: 8),
-            TextField(controller: bodyCtrl, maxLines: 3, decoration: const InputDecoration(labelText: 'Instructions *')),
-            const SizedBox(height: 8),
-            TextField(controller: durationCtrl, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Duration (min)')),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () {
-              final body = bodyCtrl.text.trim();
-              if (body.isEmpty) return;
-              controller.updateStep(
-                step.id,
-                RecipeStepUpdate(
-                  title: titleCtrl.text.trim().isEmpty ? null : titleCtrl.text.trim(),
-                  body: body,
-                  durationMinutes: int.tryParse(durationCtrl.text),
-                ),
-              );
-              Navigator.pop(ctx);
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
+    showRecipeStepEditDialog(context: context, recipeId: recipeId, initial: step);
   }
 
   Widget _gallerySection(BuildContext context, RecipeOut recipe, TextTheme textTheme) {

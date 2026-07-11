@@ -89,7 +89,45 @@ class RecipeStepRow extends ConsumerWidget {
               children: [
                 if (step.title.isNotEmpty)
                   Text(step.title, style: textTheme.titleLarge),
-                Text(step.body, style: textTheme.bodyLarge),
+                if (step.body.isNotEmpty)
+                  Text(step.body, style: textTheme.bodyLarge),
+                if (step.subSteps.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: HoomiSpacing.lg,
+                      top: HoomiSpacing.xs,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final sub in step.subSteps)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: HoomiSpacing.xs,
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '• ',
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: colors.inkSoft,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    sub.text,
+                                    style: textTheme.bodyMedium?.copyWith(
+                                      color: colors.inkSoft,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 if (step.durationMinutes > 0)
                   Text(
                     '${step.durationMinutes} min',
