@@ -388,7 +388,7 @@ class _RestockSheetWrapper extends ConsumerWidget {
             );
         }
       },
-      onBatchSubmit: (_) async {},
+      onBatchSubmit: (food, supplies) async {},
     );
   }
 }
@@ -417,16 +417,18 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
     return PantryBatchFormSheet(
       mode: PantryBatchFormMode.editBatch,
       initialBatch: batch,
-      onBatchSubmit: (req) async {
+      onBatchSubmit: (food, supplies) async {
+        final req = supplies!;
         await controller.updateBatch(
           batch.id,
           SupplyItemBatchUpdate(
             quantity: req.quantity,
+            price: req.price,
             notes: req.notes,
             purchaseDate: req.purchaseDate,
-            batchNumber: '',
-            lotNumber: '',
-            manufacturer: '',
+            batchNumber: req.batchNumber,
+            lotNumber: req.lotNumber,
+            manufacturer: req.manufacturer,
           ),
         );
         if (!context.mounted) return;
@@ -447,7 +449,6 @@ class _EditBatchSheetWrapper extends ConsumerWidget {
             );
         }
       },
-      onRestockSubmit: (_) async {},
     );
   }
 }

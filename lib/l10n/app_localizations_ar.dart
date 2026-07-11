@@ -8636,6 +8636,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pantryBatchPriceLabel => 'السعر';
 
   @override
+  String get pantryBatchNumberLabel => 'رقم الدفعة';
+
+  @override
+  String get pantryBatchExpiryDateLabel => 'تاريخ انتهاء الصلاحية (اختياري)';
+
+  @override
+  String get pantryBatchExpiryDateNotSet => 'غير محدد';
+
+  @override
   String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
 
   @override

@@ -16072,6 +16072,24 @@ abstract class AppLocalizations {
   /// **'Price'**
   String get pantryBatchPriceLabel;
 
+  /// Batch number field label on the batch form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Batch number'**
+  String get pantryBatchNumberLabel;
+
+  /// Expiry date field label on the food batch form sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date (optional)'**
+  String get pantryBatchExpiryDateLabel;
+
+  /// Placeholder shown when no expiry date has been picked
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get pantryBatchExpiryDateNotSet;
+
   /// Notes field label on the meal plan day sheet
   ///
   /// In en, this message translates to:

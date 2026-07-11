@@ -8666,6 +8666,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pantryBatchPriceLabel => 'Price';
 
   @override
+  String get pantryBatchNumberLabel => 'Batch number';
+
+  @override
+  String get pantryBatchExpiryDateLabel => 'Expiry date (optional)';
+
+  @override
+  String get pantryBatchExpiryDateNotSet => 'Not set';
+
+  @override
   String get mealPlanNotesLabel => 'Notes (optional)';
 
   @override

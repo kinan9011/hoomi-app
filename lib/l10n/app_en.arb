@@ -5603,6 +5603,18 @@
   "@pantryBatchPriceLabel": {
     "description": "Price label on batch rows"
   },
+  "pantryBatchNumberLabel": "Batch number",
+  "@pantryBatchNumberLabel": {
+    "description": "Batch number field label on the batch form sheet"
+  },
+  "pantryBatchExpiryDateLabel": "Expiry date (optional)",
+  "@pantryBatchExpiryDateLabel": {
+    "description": "Expiry date field label on the food batch form sheet"
+  },
+  "pantryBatchExpiryDateNotSet": "Not set",
+  "@pantryBatchExpiryDateNotSet": {
+    "description": "Placeholder shown when no expiry date has been picked"
+  },
   "mealPlanNotesLabel": "Notes (optional)",
   "@mealPlanNotesLabel": {
     "description": "Notes field label on the meal plan day sheet"

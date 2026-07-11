@@ -269,7 +269,12 @@ class _PrintingDashboardScreenState
     // State guard 3: empty — no spools exist
     if (spoolsState.status == PrintingSpoolsStatus.empty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.printingDashboardTitle)),
+        appBar: AppBar(title: Text(l10n.printingDashboardTitle),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppRoutes.dashboard),
+          ),
+        ),
         body: EmptyStateView(
           icon: Icons.print_outlined,
           title: l10n.printingEmptyHeading,

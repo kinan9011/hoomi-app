@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../auth/auth_controller.dart';
+import '../../auth/models/auth_models.dart';
+import '../../../core/permissions/auth_user_permissions.dart';
 import 'quick_create_sheet.dart';
 
 /// Permission-gated FAB for quick creation of items, locations, tags, pantry
@@ -78,11 +80,11 @@ class QuickCreateFab extends ConsumerWidget {
     );
   }
 
-  static _CreateFlags _resolvePermissions(dynamic user) {
+  static _CreateFlags _resolvePermissions(AuthUser user) {
     return _CreateFlags(
-      canItems: user.can('items:write') as bool,
-      canLocations: user.can('locations:write') as bool,
-      canTags: user.can('tags:write') as bool,
+      canItems: user.can('items:write'),
+      canLocations: user.can('locations:write'),
+      canTags: user.can('tags:write'),
       // No granular permission strings exist for pantry/supplies/shopping/recipes
       // write yet — backend enforces on the create endpoints themselves.
       // Ponytail: show affordances unconditionally; tighten when permission
