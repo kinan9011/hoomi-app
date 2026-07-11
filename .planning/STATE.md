@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v7.3
 milestone_name: Printing Module Compliance
 status: in_progress
-stopped_at: phase 95 (Path + DTO foundational fixes) ready to plan
-last_updated: "2026-07-11T18:30:00.000Z"
+stopped_at: phase 95 complete; phase 96 (missing repo methods) next
+last_updated: "2026-07-11T19:00:00.000Z"
 last_activity: 2026-07-11
 progress:
   total_phases: 6
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 1
+  total_plans: 4
+  completed_plans: 4
+  percent: 17
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,20 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 95 (Path + DTO foundational fixes) — ready to plan
-Status: Milestone v7.3 started; phases 95-100 added to roadmap (initial bug-bash round)
-Last activity: 2026-07-11 — v7.3 milestone kicked off; phase 95 next
+Phase: 96 (Missing repository methods: extra-field-defs + cross-module labels)
+Status: Milestone v7.3 phase 95 complete (112 new tests, all 12 silent-breakage fixes landed)
+Last activity: 2026-07-11 — phase 95 merged to master; 90/90 printing data+model tests pass
+
+## Phase progress
+
+| # | Phase | Status | Sub-plans | Tests |
+|---|---|---|---:|---:|
+| 95 | Path + DTO foundational fixes | ✅ Complete | 4/4 | 112 new |
+| 96 | Missing repository methods | ○ Pending | 0/- | 0 |
+| 97 | Form/sheet UX correctness | ○ Pending | 0/- | 0 |
+| 98 | Missing UI surfaces | ○ Pending | 0/- | 0 |
+| 99 | Test coverage | ○ Pending | 0/- | 0 |
+| 100 | E2E verification | ○ Pending | 0/- | 0 |
 
 ## Current Position
 
