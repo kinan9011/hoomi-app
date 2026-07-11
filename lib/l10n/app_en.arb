@@ -5800,5 +5800,57 @@
   "foodAuditByLocation": "By location",
   "@foodAuditByLocation": {
     "description": "By location menu item on dashboard"
+  },
+  "expensesDashboardTitle": "Expenses",
+  "@expensesDashboardTitle": {
+    "description": "Phase 112 — Expenses dashboard section title"
+  },
+  "expensesDashboardNetThisMonth": "This month",
+  "@expensesDashboardNetThisMonth": {
+    "description": "Net this month stat label"
+  },
+  "expensesDashboardActiveBudgets": "Budgets",
+  "@expensesDashboardActiveBudgets": {
+    "description": "Active budgets stat label"
+  },
+  "expensesDashboardLowestBalance": "Lowest balance",
+  "@expensesDashboardLowestBalance": {
+    "description": "Lowest account balance stat label"
+  },
+  "expensesDashboardEmpty": "No expenses yet — tap + to add a transaction.",
+  "@expensesDashboardEmpty": {
+    "description": "Empty state copy for expenses dashboard section"
+  },
+  "expensesDashboardRetry": "Retry",
+  "@expensesDashboardRetry": {
+    "description": "Retry button on expenses dashboard inline error"
+  },
+  "expensesDashboardSeeAll": "See all",
+  "@expensesDashboardSeeAll": {
+    "description": "See all link in expenses dashboard sections"
+  },
+  "expensesRecentTitle": "Recent",
+  "@expensesRecentTitle": {
+    "description": "Recent transactions widget header"
+  },
+  "expensesRecentEmpty": "No transactions yet.",
+  "@expensesRecentEmpty": {
+    "description": "Empty state for recent transactions widget"
+  },
+  "expensesBudgetsTitle": "Budgets",
+  "@expensesBudgetsTitle": {
+    "description": "Budget progress widget header"
+  },
+  "expensesBudgetsManage": "Manage",
+  "@expensesBudgetsManage": {
+    "description": "Manage link in budget progress widget"
+  },
+  "expensesBudgetsEmpty": "No active budgets.",
+  "@expensesBudgetsEmpty": {
+    "description": "Empty state for budget progress widget"
+  },
+  "expensesLowBalanceTitle": "Low balance",
+  "@expensesLowBalanceTitle": {
+    "description": "Low balance alert widget header"
   }
 }

@@ -16341,6 +16341,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By location'**
   String get foodAuditByLocation;
+
+  /// Phase 112 — Expenses dashboard section title
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesDashboardTitle;
+
+  /// Net this month stat label
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get expensesDashboardNetThisMonth;
+
+  /// Active budgets stat label
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get expensesDashboardActiveBudgets;
+
+  /// Lowest account balance stat label
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest balance'**
+  String get expensesDashboardLowestBalance;
+
+  /// Empty state copy for expenses dashboard section
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet — tap + to add a transaction.'**
+  String get expensesDashboardEmpty;
+
+  /// Retry button on expenses dashboard inline error
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get expensesDashboardRetry;
+
+  /// See all link in expenses dashboard sections
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get expensesDashboardSeeAll;
+
+  /// Recent transactions widget header
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get expensesRecentTitle;
+
+  /// Empty state for recent transactions widget
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet.'**
+  String get expensesRecentEmpty;
+
+  /// Budget progress widget header
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get expensesBudgetsTitle;
+
+  /// Manage link in budget progress widget
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get expensesBudgetsManage;
+
+  /// Empty state for budget progress widget
+  ///
+  /// In en, this message translates to:
+  /// **'No active budgets.'**
+  String get expensesBudgetsEmpty;
+
+  /// Low balance alert widget header
+  ///
+  /// In en, this message translates to:
+  /// **'Low balance'**
+  String get expensesLowBalanceTitle;
 }
 
 class _AppLocalizationsDelegate

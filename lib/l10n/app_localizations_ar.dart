@@ -8787,4 +8787,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodAuditByLocation => 'حسب الموقع';
+
+  @override
+  String get expensesDashboardTitle => 'Expenses';
+
+  @override
+  String get expensesDashboardNetThisMonth => 'This month';
+
+  @override
+  String get expensesDashboardActiveBudgets => 'Budgets';
+
+  @override
+  String get expensesDashboardLowestBalance => 'Lowest balance';
+
+  @override
+  String get expensesDashboardEmpty =>
+      'No expenses yet — tap + to add a transaction.';
+
+  @override
+  String get expensesDashboardRetry => 'Retry';
+
+  @override
+  String get expensesDashboardSeeAll => 'See all';
+
+  @override
+  String get expensesRecentTitle => 'Recent';
+
+  @override
+  String get expensesRecentEmpty => 'No transactions yet.';
+
+  @override
+  String get expensesBudgetsTitle => 'Budgets';
+
+  @override
+  String get expensesBudgetsManage => 'Manage';
+
+  @override
+  String get expensesBudgetsEmpty => 'No active budgets.';
+
+  @override
+  String get expensesLowBalanceTitle => 'Low balance';
 }
