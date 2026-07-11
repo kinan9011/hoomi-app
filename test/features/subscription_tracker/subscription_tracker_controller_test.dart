@@ -314,4 +314,55 @@ void main() {
       expect(c.tags, isEmpty);
     });
   });
+
+  // ─── DateTime serialization (regression: Go RFC3339 parse failure) ─────────
+
+  group('TrackedSubscriptionCreate toJson', () {
+    test('required DateTime fields serialize with UTC timezone', () {
+      final c = TrackedSubscriptionCreate(
+        name: 'X',
+        category: 'media',
+        amount: 10,
+        currency: 'usd',
+        billingCycle: 'monthly',
+        nextBilling: DateTime(2026, 8, 10, 14, 17, 9, 810, 246),
+        startedAt: DateTime(2026, 1, 1, 12, 0, 0),
+      );
+      final j = c.toJson();
+      final next = j['nextBilling'] as String;
+      final started = j['startedAt'] as String;
+      expect(next, contains(RegExp(r'(Z|[+-]\d{2}:\d{2})$')));
+      expect(started, contains(RegExp(r'(Z|[+-]\d{2}:\d{2})$')));
+    });
+
+    test('nullable DateTime fields serialize with UTC timezone', () {
+      final c = TrackedSubscriptionUpdate(
+        cancelBy: DateTime(2026, 8, 10, 14, 17, 9, 810, 246),
+      );
+      final j = c.toJson();
+      final cancel = j['cancelBy'] as String?;
+      expect(cancel, isNotNull);
+      expect(cancel, contains(RegExp(r'(Z|[+-]\d{2}:\d{2})$')));
+    });
+  });
+
+  group('TrackedSubscriptionOut toJson', () {
+    test('required DateTime fields serialize with UTC timezone', () {
+      final out = TrackedSubscriptionOut(
+        id: 's1',
+        name: 'X',
+        category: 'media',
+        amount: 10,
+        currency: 'USD',
+        billingCycle: 'monthly',
+        nextBilling: DateTime(2026, 8, 10, 14, 17, 9, 810, 246),
+        startedAt: DateTime(2026, 1, 1, 12, 0, 0),
+      );
+      final j = out.toJson();
+      final next = j['nextBilling'] as String;
+      final started = j['startedAt'] as String;
+      expect(next, contains(RegExp(r'(Z|[+-]\d{2}:\d{2})$')));
+      expect(started, contains(RegExp(r'(Z|[+-]\d{2}:\d{2})$')));
+    });
+  });
 }

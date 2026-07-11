@@ -33,7 +33,9 @@ mixin _$TrackedSubscriptionCreate {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   String? get paymentMethod => throw _privateConstructorUsedError;
@@ -71,7 +73,9 @@ abstract class $TrackedSubscriptionCreateCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     bool autoRenew,
     String? paymentMethod,
@@ -223,7 +227,9 @@ abstract class _$$TrackedSubscriptionCreateImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     bool autoRenew,
     String? paymentMethod,
@@ -369,7 +375,9 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
     required this.currency,
     required this.billingCycle,
     this.customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.startedAt,
     this.autoRenew = true,
     this.paymentMethod,
@@ -408,8 +416,10 @@ class _$TrackedSubscriptionCreateImpl implements _TrackedSubscriptionCreate {
   @override
   final int? customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime startedAt;
   @override
   @JsonKey()
@@ -533,7 +543,9 @@ abstract class _TrackedSubscriptionCreate implements TrackedSubscriptionCreate {
     required final String currency,
     required final String billingCycle,
     final int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime startedAt,
     final bool autoRenew,
     final String? paymentMethod,
@@ -571,8 +583,10 @@ abstract class _TrackedSubscriptionCreate implements TrackedSubscriptionCreate {
   @override
   int? get customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt;
   @override
   bool get autoRenew;
@@ -1308,7 +1322,9 @@ mixin _$TrackedSubscriptionOut {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get cancelledAt => throw _privateConstructorUsedError;
@@ -1360,7 +1376,9 @@ abstract class $TrackedSubscriptionOutCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1581,7 +1599,9 @@ abstract class _$$TrackedSubscriptionOutImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1793,7 +1813,9 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
     this.currency = 'USD',
     this.billingCycle = 'monthly',
     this.customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -1864,8 +1886,10 @@ class _$TrackedSubscriptionOutImpl implements _TrackedSubscriptionOut {
   @override
   final int? customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime startedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -2035,7 +2059,9 @@ abstract class _TrackedSubscriptionOut implements TrackedSubscriptionOut {
     final String currency,
     final String billingCycle,
     final int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -2103,8 +2129,10 @@ abstract class _TrackedSubscriptionOut implements TrackedSubscriptionOut {
   @override
   int? get customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -6445,7 +6473,9 @@ mixin _$SubscriptionContractEndingOut {
   String get currency => throw _privateConstructorUsedError;
   String get billingCycle => throw _privateConstructorUsedError;
   int? get customDays => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get cancelledAt => throw _privateConstructorUsedError;
@@ -6503,7 +6533,9 @@ abstract class $SubscriptionContractEndingOutCopyWith<$Res> {
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -6734,7 +6766,9 @@ abstract class _$$SubscriptionContractEndingOutImplCopyWith<$Res>
     String currency,
     String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -6960,7 +6994,9 @@ class _$SubscriptionContractEndingOutImpl
     this.currency = 'USD',
     this.billingCycle = 'monthly',
     this.customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -7037,8 +7073,10 @@ class _$SubscriptionContractEndingOutImpl
   @override
   final int? customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime startedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -7216,7 +7254,9 @@ abstract class _SubscriptionContractEndingOut
     final String currency,
     final String billingCycle,
     final int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime startedAt,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
@@ -7289,8 +7329,10 @@ abstract class _SubscriptionContractEndingOut
   @override
   int? get customDays;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get nextBilling;
   @override
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get startedAt;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)

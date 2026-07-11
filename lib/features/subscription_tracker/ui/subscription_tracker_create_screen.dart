@@ -7,6 +7,7 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../data/subscription_tracker_list_controller.dart';
+import '../data/subscription_tracker_stats_provider.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/category_badge.dart';
 
@@ -218,6 +219,9 @@ class _SubscriptionTrackerCreateScreenState
                 notes: _notesController.text.trim(),
               ),
             );
+        ref.invalidate(subscriptionTrackerStatsProvider);
+        ref.invalidate(subscriptionTrackerUpcomingProvider);
+        ref.invalidate(subscriptionTrackerListControllerProvider);
         if (mounted) {
           setState(() => _isSubmitting = false);
           ScaffoldMessenger.of(context)

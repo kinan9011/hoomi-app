@@ -33,7 +33,9 @@ class TrackedSubscriptionCreate with _$TrackedSubscriptionCreate {
     required String currency,
     required String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime startedAt,
     @Default(true) bool autoRenew,
     String? paymentMethod,
@@ -101,7 +103,9 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime startedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? cancelledAt,
@@ -462,7 +466,9 @@ class SubscriptionContractEndingOut
     @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime nextBilling,
+    @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required DateTime startedAt,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? cancelledAt,
@@ -734,7 +740,20 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
+String? _nullableDateTimeToJson(DateTime? value) =>
+    value?.toUtc().toIso8601String();
+
+DateTime _dateTimeFromJson(Object? value) {
+  final parsed = _nullableDateTimeFromJson(value);
+  if (parsed == null) {
+    throw FormatException(
+      'Expected non-null ISO-8601 datetime string, got: $value',
+    );
+  }
+  return parsed;
+}
+
+String _dateTimeToJson(DateTime value) => value.toUtc().toIso8601String();
 
 double _doubleFromJson(Object? value) {
   if (value == null) return 0;
