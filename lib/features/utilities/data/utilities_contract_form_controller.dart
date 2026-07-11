@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../models/utilities_models.dart';
+import 'utilities_contract_list_controller.dart';
 import 'utilities_repository.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
@@ -41,6 +42,7 @@ final contractFormControllerProvider =
       ContractFormState
     >(
       (ref) => ContractFormController(
+        ref: ref,
         repository: ref.read(utilitiesRepositoryProvider),
       ),
     );
@@ -48,10 +50,14 @@ final contractFormControllerProvider =
 // ─── Controller ───────────────────────────────────────────────────────────────
 
 class ContractFormController extends StateNotifier<ContractFormState> {
-  ContractFormController({required UtilitiesRepository repository})
-    : _repository = repository,
-      super(const ContractFormState.initial());
+  ContractFormController({
+    required Ref ref,
+    required UtilitiesRepository repository,
+  }) : _ref = ref,
+       _repository = repository,
+       super(const ContractFormState.initial());
 
+  final Ref _ref;
   final UtilitiesRepository _repository;
 
   Future<MeterContractOut> submit(
@@ -66,6 +72,9 @@ class ContractFormController extends StateNotifier<ContractFormState> {
       final contract = await _repository.createContract(meterId, request);
       if (mounted) {
         state = state.copyWith(status: ContractFormStatus.success);
+        _ref
+            .read(contractListControllerProvider(meterId).notifier)
+            .refresh();
       }
       return contract;
     } on DioException catch (error) {
@@ -95,6 +104,9 @@ class ContractFormController extends StateNotifier<ContractFormState> {
       final contract = await _repository.updateContract(contractId, request);
       if (mounted) {
         state = state.copyWith(status: ContractFormStatus.success);
+        _ref
+            .read(contractListControllerProvider(meterId).notifier)
+            .refresh();
       }
       return contract;
     } on DioException catch (error) {

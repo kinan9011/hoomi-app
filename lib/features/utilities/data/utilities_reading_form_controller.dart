@@ -69,7 +69,9 @@ class ReadingFormController extends StateNotifier<ReadingFormState> {
       final reading = await _repository.createReading(meterId, request);
       if (mounted) {
         state = state.copyWith(status: ReadingFormStatus.success);
-        _ref.invalidate(readingHistoryControllerProvider(meterId));
+        _ref
+            .read(readingHistoryControllerProvider(meterId).notifier)
+            .refresh();
       }
       return reading;
     } on DioException catch (error) {

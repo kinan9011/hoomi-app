@@ -1070,6 +1070,12 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
       previous,
       next,
     ) {
+      if (next.status == ReadingHistoryStatus.initial &&
+          previous?.status != ReadingHistoryStatus.initial) {
+        ref
+            .read(readingHistoryControllerProvider(widget.meter.id).notifier)
+            .refresh();
+      }
       if (next.error != null && previous?.error != next.error) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
