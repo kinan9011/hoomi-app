@@ -8,12 +8,12 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/wallet_list_controller.dart';
+import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 
-/// S1 — Wallet list with Active and Archived tabs.
-class ExpensesWalletListScreen extends ConsumerWidget {
-  const ExpensesWalletListScreen({super.key});
+/// S1 — Account list with Active and Archived tabs.
+class ExpensesAccountListScreen extends ConsumerWidget {
+  const ExpensesAccountListScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,95 +43,95 @@ class ExpensesWalletListScreen extends ConsumerWidget {
           child: const Icon(Icons.add),
         ),
         body: const TabBarView(
-          children: [_ActiveWalletList(), _ArchivedWalletList()],
+          children: [_ActiveAccountList(), _ArchivedAccountList()],
         ),
       ),
     );
   }
 }
 
-// ─── Active Wallet List ───────────────────────────────────────────────────────
+// ─── Active Account List ───────────────────────────────────────────────────────
 
-class _ActiveWalletList extends ConsumerWidget {
-  const _ActiveWalletList();
+class _ActiveAccountList extends ConsumerWidget {
+  const _ActiveAccountList();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(walletListControllerProvider);
+    final state = ref.watch(accountListControllerProvider);
 
     switch (state.status) {
-      case WalletListStatus.initial:
-      case WalletListStatus.loading:
+      case AccountListStatus.initial:
+      case AccountListStatus.loading:
         return const LoadingView();
-      case WalletListStatus.error:
+      case AccountListStatus.error:
         return ErrorView(
           message: l10n.expensesWalletsLoadError,
-          onRetry: () => ref.read(walletListControllerProvider.notifier).load(),
+          onRetry: () => ref.read(accountListControllerProvider.notifier).load(),
         );
-      case WalletListStatus.loaded:
-        final wallets = state.activeWallets;
-        if (wallets.isEmpty) {
-          return _WalletEmptyState(showCta: true);
+      case AccountListStatus.loaded:
+        final accounts = state.activeAccounts;
+        if (accounts.isEmpty) {
+          return _AccountEmptyState(showCta: true);
         }
         return ListView.separated(
           padding: const EdgeInsets.only(
             top: HoomiSpacing.sm,
             bottom: HoomiSpacing.xl2,
           ),
-          itemCount: wallets.length,
+          itemCount: accounts.length,
           separatorBuilder: (ctx, idx) => Divider(color: colors.hairlineSoft),
-          itemBuilder: (ctx, i) => _WalletCard(wallet: wallets[i]),
+          itemBuilder: (ctx, i) => _AccountCard(account: accounts[i]),
         );
     }
   }
 }
 
-// ─── Archived Wallet List ─────────────────────────────────────────────────────
+// ─── Archived Account List ─────────────────────────────────────────────────────
 
-class _ArchivedWalletList extends ConsumerWidget {
-  const _ArchivedWalletList();
+class _ArchivedAccountList extends ConsumerWidget {
+  const _ArchivedAccountList();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(walletListControllerProvider);
+    final state = ref.watch(accountListControllerProvider);
 
     switch (state.status) {
-      case WalletListStatus.initial:
-      case WalletListStatus.loading:
+      case AccountListStatus.initial:
+      case AccountListStatus.loading:
         return const LoadingView();
-      case WalletListStatus.error:
+      case AccountListStatus.error:
         return ErrorView(
           message: l10n.expensesWalletsLoadError,
-          onRetry: () => ref.read(walletListControllerProvider.notifier).load(),
+          onRetry: () => ref.read(accountListControllerProvider.notifier).load(),
         );
-      case WalletListStatus.loaded:
-        final wallets = state.archivedWallets;
-        if (wallets.isEmpty) {
-          return _WalletEmptyState(showCta: false);
+      case AccountListStatus.loaded:
+        final accounts = state.archivedAccounts;
+        if (accounts.isEmpty) {
+          return _AccountEmptyState(showCta: false);
         }
         return ListView.separated(
           padding: const EdgeInsets.only(
             top: HoomiSpacing.sm,
             bottom: HoomiSpacing.xl2,
           ),
-          itemCount: wallets.length,
+          itemCount: accounts.length,
           separatorBuilder: (ctx, idx) => Divider(color: colors.hairlineSoft),
-          itemBuilder: (ctx, i) => _WalletCard(wallet: wallets[i]),
+          itemBuilder: (ctx, i) => _AccountCard(account: accounts[i]),
         );
     }
   }
 }
 
-// ─── Wallet Card ──────────────────────────────────────────────────────────────
+// ─── Account Card ──────────────────────────────────────────────────────────────
 
-class _WalletCard extends StatelessWidget {
-  const _WalletCard({required this.wallet});
+class _AccountCard extends StatelessWidget {
+  const _AccountCard({required this.account});
 
-  final WalletOut wallet;
+  final AccountOut account;
 
   @override
   Widget build(BuildContext context) {
@@ -139,11 +139,11 @@ class _WalletCard extends StatelessWidget {
 
     return Semantics(
       label:
-          '${wallet.name}, ${wallet.currency}, ${wallet.balance.toStringAsFixed(2)}'
-          '${wallet.isArchived ? ', archived' : ''}',
+          '${account.name}, ${account.currency}, ${(double.tryParse(account.balance) ?? 0).toStringAsFixed(2)}'
+          '${account.status == AccountStatus.archived ? ', archived' : ''}',
       button: true,
       child: InkWell(
-        onTap: () => context.push(AppRoutes.expensesWalletDetail(wallet.id)),
+        onTap: () => context.push(AppRoutes.expensesWalletDetail(account.id)),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: HoomiSpacing.md,
@@ -165,14 +165,14 @@ class _WalletCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          wallet.name,
+                          account.name,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: colors.ink,
                           ),
                         ),
-                        if (wallet.isArchived) ...[
+                        if (account.status == AccountStatus.archived) ...[
                           const SizedBox(width: HoomiSpacing.xs),
                           const _ArchivedBadge(),
                         ],
@@ -180,7 +180,7 @@ class _WalletCard extends StatelessWidget {
                     ),
                     const SizedBox(height: HoomiSpacing.xs),
                     Text(
-                      wallet.currency,
+                      account.currency,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
@@ -194,7 +194,7 @@ class _WalletCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    wallet.balance.toStringAsFixed(2),
+                    (double.tryParse(account.balance) ?? 0).toStringAsFixed(2),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -245,8 +245,8 @@ class _ArchivedBadge extends StatelessWidget {
 
 // ─── Empty State ──────────────────────────────────────────────────────────────
 
-class _WalletEmptyState extends StatelessWidget {
-  const _WalletEmptyState({required this.showCta});
+class _AccountEmptyState extends StatelessWidget {
+  const _AccountEmptyState({required this.showCta});
 
   final bool showCta;
 

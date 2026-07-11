@@ -8,37 +8,37 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/wallet_detail_controller.dart';
-import '../data/wallet_list_controller.dart';
+import '../data/account_detail_controller.dart';
+import '../data/account_list_controller.dart';
 import '../models/expenses_models.dart';
 
-/// S2 — Wallet detail screen with balance card, detail rows, archive/delete.
-class ExpensesWalletDetailScreen extends ConsumerWidget {
-  const ExpensesWalletDetailScreen({super.key, required this.walletId});
+/// S2 — Account detail screen with balance card, detail rows, archive/delete.
+class ExpensesAccountDetailScreen extends ConsumerWidget {
+  const ExpensesAccountDetailScreen({super.key, required this.accountId});
 
-  final String walletId;
+  final String accountId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final asyncWallet = ref.watch(walletDetailControllerProvider(walletId));
+    final asyncAccount = ref.watch(accountDetailControllerProvider(accountId));
 
     return Scaffold(
       appBar: AppBar(
-        title: asyncWallet.maybeWhen(
-          data: (w) => Text(w.name),
+        title: asyncAccount.maybeWhen(
+          data: (a) => Text(a.name),
           orElse: () => const SizedBox.shrink(),
         ),
-        actions: asyncWallet.maybeWhen(
-          data: (wallet) => [
+        actions: asyncAccount.maybeWhen(
+          data: (account) => [
             IconButton(
               icon: const Icon(Icons.edit_outlined),
               tooltip: l10n.expensesEditWalletTooltip,
               onPressed: () =>
-                  context.push(AppRoutes.expensesWalletEdit(walletId)),
+                  context.push(AppRoutes.expensesWalletEdit(accountId)),
             ),
-            if (wallet.isArchived)
+            if (account.status == AccountStatus.archived)
               IconButton(
                 icon: const Icon(Icons.unarchive_outlined),
                 tooltip: l10n.expensesUnarchiveWalletTooltip,
@@ -61,15 +61,15 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
         ),
       ),
       body: SafeArea(
-        child: asyncWallet.when(
+        child: asyncAccount.when(
           loading: () => const LoadingView(),
           error: (e, _) => ErrorView(
             message: l10n.expensesWalletLoadError,
             onRetry: () => ref
-                .read(walletDetailControllerProvider(walletId).notifier)
+                .read(accountDetailControllerProvider(accountId).notifier)
                 .load(),
           ),
-          data: (wallet) => _WalletDetailBody(wallet: wallet),
+          data: (account) => _AccountDetailBody(account: account),
         ),
       ),
     );
@@ -124,8 +124,8 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                   Navigator.pop(context);
                   try {
                     await ref
-                        .read(walletListControllerProvider.notifier)
-                        .archive(walletId);
+                        .read(accountListControllerProvider.notifier)
+                        .archive(accountId);
                     if (!context.mounted) return;
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -193,8 +193,8 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                   Navigator.pop(context);
                   try {
                     await ref
-                        .read(walletListControllerProvider.notifier)
-                        .unarchive(walletId);
+                        .read(accountListControllerProvider.notifier)
+                        .unarchive(accountId);
                     if (!context.mounted) return;
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -273,8 +273,8 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
                   Navigator.pop(context);
                   try {
                     await ref
-                        .read(walletListControllerProvider.notifier)
-                        .delete(walletId);
+                        .read(accountListControllerProvider.notifier)
+                        .delete(accountId);
                     if (!context.mounted) return;
                     context.pop();
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -307,10 +307,10 @@ class ExpensesWalletDetailScreen extends ConsumerWidget {
 
 // ─── Detail Body ──────────────────────────────────────────────────────────────
 
-class _WalletDetailBody extends StatelessWidget {
-  const _WalletDetailBody({required this.wallet});
+class _AccountDetailBody extends StatelessWidget {
+  const _AccountDetailBody({required this.account});
 
-  final WalletOut wallet;
+  final AccountOut account;
 
   @override
   Widget build(BuildContext context) {
@@ -349,7 +349,7 @@ class _WalletDetailBody extends StatelessWidget {
                   ),
                   const SizedBox(height: HoomiSpacing.xs),
                   Text(
-                    '${wallet.balance.toStringAsFixed(2)} ${wallet.currency}',
+                    '${(double.tryParse(account.balance) ?? 0).toStringAsFixed(2)} ${account.currency}',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w600,
@@ -364,23 +364,23 @@ class _WalletDetailBody extends StatelessWidget {
             _DetailRow(
               icon: Icons.label_outline,
               label: l10n.expensesWalletNameLabel,
-              value: wallet.name,
+              value: account.name,
             ),
             Divider(color: colors.hairlineSoft),
             _DetailRow(
               icon: Icons.currency_exchange_outlined,
               label: l10n.expensesWalletCurrencyLabel,
-              value: wallet.currency,
+              value: account.currency,
             ),
-            if (wallet.notes.isNotEmpty) ...[
+            if (account.comment.isNotEmpty) ...[
               Divider(color: colors.hairlineSoft),
               _DetailRow(
                 icon: Icons.notes_outlined,
                 label: l10n.expensesWalletNotesLabel,
-                value: wallet.notes,
+                value: account.comment,
               ),
             ],
-            if (wallet.isArchived) ...[
+            if (account.status == AccountStatus.archived) ...[
               Divider(color: colors.hairlineSoft),
               _DetailRow(
                 icon: Icons.archive_outlined,
@@ -398,7 +398,7 @@ class _WalletDetailBody extends StatelessWidget {
               title: Text(l10n.expensesTransactionViewTransactions),
               trailing: const Icon(Icons.chevron_right),
               onTap: () =>
-                  context.push(AppRoutes.expensesWalletTransactions(wallet.id)),
+                  context.push(AppRoutes.expensesWalletTransactions(account.id)),
             ),
             Divider(color: colors.hairlineSoft),
           ],

@@ -2,48 +2,179 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hoomi_app/features/expenses/models/expenses_models.dart';
 
 void main() {
-  group('WalletOut JSON parsing', () {
+  group('AccountOut JSON parsing (v7.4 — backend OpenAPI alignment)', () {
     test('parses required fields correctly', () {
       final json = {
-        'id': 'w1',
+        'id': 'a1',
         'name': 'Main',
+        'category': 'Cash',
+        'accountType': 'cash',
         'currency': 'USD',
-        'balance': 100.0,
-        'is_archived': false,
+        'balance': '1000',
+        'icon': '12',
+        'color': '#F44336',
+        'comment': 'Daily spending',
+        'displayOrder': 1,
+        'hidden': false,
+        'deleted': false,
+        'status': 'active',
       };
-      final wallet = WalletOut.fromJson(json);
-      expect(wallet.id, 'w1');
-      expect(wallet.name, 'Main');
-      expect(wallet.currency, 'USD');
-      expect(wallet.balance, 100.0);
-      expect(wallet.isArchived, false);
+      final account = AccountOut.fromJson(json);
+      expect(account.id, 'a1');
+      expect(account.name, 'Main');
+      expect(account.category, 'Cash');
+      expect(account.accountType, 'cash');
+      expect(account.currency, 'USD');
+      expect(account.balance, '1000');
+      expect(account.color, '#F44336');
+      expect(account.comment, 'Daily spending');
+      expect(account.status, AccountStatus.active);
     });
 
-    test('is_archived=true sets isArchived=true', () {
+    test('status=archived maps to AccountStatus.archived', () {
       final json = {
-        'id': 'w2',
-        'name': 'Savings',
+        'id': 'a2',
+        'name': 'Old',
+        'category': '',
+        'accountType': 'bank',
         'currency': 'EUR',
-        'balance': 500.0,
-        'is_archived': true,
+        'balance': '0',
+        'icon': '0',
+        'color': '#9E9E9E',
+        'comment': '',
+        'displayOrder': 0,
+        'hidden': false,
+        'deleted': false,
+        'status': 'archived',
       };
-      final wallet = WalletOut.fromJson(json);
-      expect(wallet.isArchived, true);
+      final account = AccountOut.fromJson(json);
+      expect(account.status, AccountStatus.archived);
     });
 
-    test('missing balance defaults to 0.0', () {
+    test('status=closed maps to AccountStatus.closed', () {
       final json = {
-        'id': 'w3',
-        'name': 'Empty',
-        'currency': 'SYP',
-        'is_archived': false,
+        'id': 'a3',
+        'name': 'Closed',
+        'category': '',
+        'accountType': 'bank',
+        'currency': 'EUR',
+        'balance': '0',
+        'icon': '0',
+        'color': '#9E9E9E',
+        'comment': '',
+        'displayOrder': 0,
+        'hidden': false,
+        'deleted': false,
+        'status': 'closed',
       };
-      final wallet = WalletOut.fromJson(json);
-      expect(wallet.balance, 0.0);
+      final account = AccountOut.fromJson(json);
+      expect(account.status, AccountStatus.closed);
+    });
+
+    test('missing balance defaults to "0"', () {
+      final json = {
+        'id': 'a4',
+        'name': 'Empty',
+        'category': '',
+        'accountType': 'cash',
+        'currency': 'SYP',
+        'icon': '0',
+        'color': '#9E9E9E',
+        'comment': '',
+        'displayOrder': 0,
+        'hidden': false,
+        'deleted': false,
+        'status': 'active',
+      };
+      final account = AccountOut.fromJson(json);
+      expect(account.balance, '0');
+    });
+
+    test('AccountCreate serializes to backend expected shape', () {
+      final req = AccountCreate(
+        name: 'Test',
+        category: 'Cash',
+        accountType: 'cash',
+        currency: 'eur',
+        initialBalance: '500',
+      );
+      final json = req.toJson();
+      expect(json['name'], 'Test');
+      expect(json['category'], 'Cash');
+      expect(json['accountType'], 'cash');
+      expect(json['currency'], 'eur');
+      expect(json['initialBalance'], '500');
     });
   });
 
-  group('CategoryOut JSON parsing', () {
+  group('AccountBalanceOut JSON parsing', () {
+    test('parses accountId and balance', () {
+      final json = {'accountId': 'a1', 'balance': '12345'};
+      final out = AccountBalanceOut.fromJson(json);
+      expect(out.accountId, 'a1');
+      expect(out.balance, '12345');
+    });
+  });
+
+  group('MoveTransactionsRequest JSON', () {
+    test('serializes targetAccountId', () {
+      final req = MoveTransactionsRequest(targetAccountId: 'target-id');
+      expect(req.toJson()['targetAccountId'], 'target-id');
+    });
+  });
+
+  group('ReconciliationStatement JSON parsing', () {
+    test('parses accountId and rows', () {
+      final json = {
+        'accountId': 'a1',
+        'rows': [
+          {
+            'id': 'tx1',
+            'transactionTime': '1700000000000',
+            'amount': '100',
+            'runningBalance': '1100',
+            'comment': 'Salary',
+          },
+        ],
+      };
+      final stmt = ReconciliationStatement.fromJson(json);
+      expect(stmt.accountId, 'a1');
+      expect(stmt.rows.length, 1);
+      expect(stmt.rows.first.id, 'tx1');
+      expect(stmt.rows.first.amount, '100');
+      expect(stmt.rows.first.runningBalance, '1100');
+      expect(stmt.rows.first.comment, 'Salary');
+    });
+  });
+
+  group('TransactionOut JSON parsing (v7.4 — accountId snake_case)', () {
+    test('parses backend snake_case keys (accountId, sourceAccountId)', () {
+      final json = {
+        'id': 'tx1',
+        'accountId': 'a1',
+        'amount': '1500',
+        'type': 'expense',
+        'categoryId': 'c1',
+        'payee': 'Acme',
+        'comment': 'Lunch',
+        'sourceAccountId': 'a1',
+        'destinationAccountId': 'a2',
+        'destinationAmount': '1450',
+        'rate': '0.9667',
+      };
+      final tx = TransactionOut.fromJson(json);
+      expect(tx.accountId, 'a1');
+      expect(tx.amount, '1500');
+      expect(tx.type, TransactionType.expense);
+      expect(tx.payee, 'Acme');
+      expect(tx.comment, 'Lunch');
+      expect(tx.destinationAccountId, 'a2');
+      expect(tx.destinationAmount, '1450');
+      expect(tx.rate, '0.9667');
+    });
+  });
+
+  group('CategoryOut JSON parsing (kept shape)', () {
     test('parses required fields correctly', () {
       final json = {
         'id': 'c1',

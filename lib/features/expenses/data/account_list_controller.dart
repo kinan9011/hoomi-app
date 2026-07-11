@@ -7,41 +7,43 @@ import 'expenses_repository.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
-enum WalletListStatus { initial, loading, loaded, error }
+enum AccountListStatus { initial, loading, loaded, error }
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
-class WalletListState {
-  const WalletListState({
+class AccountListState {
+  const AccountListState({
     required this.status,
-    required this.wallets,
+    required this.accounts,
     this.error,
   });
 
-  const WalletListState.initial()
-    : status = WalletListStatus.initial,
-      wallets = const <WalletOut>[],
+  const AccountListState.initial()
+    : status = AccountListStatus.initial,
+      accounts = const <AccountOut>[],
       error = null;
 
-  final WalletListStatus status;
-  final List<WalletOut> wallets;
+  final AccountListStatus status;
+  final List<AccountOut> accounts;
   final Object? error;
 
-  List<WalletOut> get activeWallets =>
-      wallets.where((w) => !w.isArchived).toList(growable: false);
+  List<AccountOut> get activeAccounts =>
+      accounts.where((a) => a.status != AccountStatus.archived && a.status != AccountStatus.closed)
+          .toList(growable: false);
 
-  List<WalletOut> get archivedWallets =>
-      wallets.where((w) => w.isArchived).toList(growable: false);
+  List<AccountOut> get archivedAccounts =>
+      accounts.where((a) => a.status == AccountStatus.archived || a.status == AccountStatus.closed)
+          .toList(growable: false);
 
-  WalletListState copyWith({
-    WalletListStatus? status,
-    List<WalletOut>? wallets,
+  AccountListState copyWith({
+    AccountListStatus? status,
+    List<AccountOut>? accounts,
     Object? error,
     bool clearError = false,
   }) {
-    return WalletListState(
+    return AccountListState(
       status: status ?? this.status,
-      wallets: wallets ?? this.wallets,
+      accounts: accounts ?? this.accounts,
       error: clearError ? null : (error ?? this.error),
     );
   }
@@ -49,11 +51,11 @@ class WalletListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final walletListControllerProvider =
-    StateNotifierProvider<WalletListController, WalletListState>((ref) {
+final accountListControllerProvider =
+    StateNotifierProvider<AccountListController, AccountListState>((ref) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return WalletListController(
+      return AccountListController(
         repository: ref.read(expensesRepositoryProvider),
         cancelToken: cancelToken,
       )..load();
@@ -61,99 +63,101 @@ final walletListControllerProvider =
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class WalletListController extends StateNotifier<WalletListState> {
-  WalletListController({
+class AccountListController extends StateNotifier<AccountListState> {
+  AccountListController({
     required ExpensesRepository repository,
     required CancelToken cancelToken,
   }) : _repository = repository,
        _cancelToken = cancelToken,
-       super(const WalletListState.initial());
+       super(const AccountListState.initial());
 
   final ExpensesRepository _repository;
   final CancelToken _cancelToken;
 
   Future<void> load() async {
-    state = state.copyWith(status: WalletListStatus.loading, clearError: true);
+    state = state.copyWith(status: AccountListStatus.loading, clearError: true);
     try {
-      final wallets = await _repository.fetchWallets(cancelToken: _cancelToken);
+      final accounts = await _repository.fetchAccounts(cancelToken: _cancelToken);
       if (!mounted) return;
       state = state.copyWith(
-        status: WalletListStatus.loaded,
-        wallets: wallets,
+        status: AccountListStatus.loaded,
+        accounts: accounts,
         clearError: true,
       );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(error, null, '[WalletListController] load failed');
-      state = state.copyWith(status: WalletListStatus.error, error: error);
+      printError(error, null, '[AccountListController] load failed');
+      state = state.copyWith(status: AccountListStatus.error, error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[WalletListController] load failed');
-      state = state.copyWith(status: WalletListStatus.error, error: error);
+      printError(error, null, '[AccountListController] load failed');
+      state = state.copyWith(status: AccountListStatus.error, error: error);
     }
   }
 
   Future<void> archive(String id) async {
     try {
-      await _repository.archiveWallet(id, cancelToken: _cancelToken);
+      await _repository.updateAccount(
+        id,
+        const AccountUpdate(status: AccountStatus.archived),
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
-      final updated = state.wallets
-          .map((w) {
-            return w.id == id ? w.copyWith(isArchived: true) : w;
-          })
-          .toList(growable: false);
-      state = state.copyWith(wallets: updated);
+      final updated = state.accounts.map((a) {
+        return a.id == id ? a.copyWith(status: AccountStatus.archived) : a;
+      }).toList(growable: false);
+      state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(error, null, '[WalletListController] archive failed');
+      printError(error, null, '[AccountListController] archive failed');
       state = state.copyWith(error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[WalletListController] archive failed');
+      printError(error, null, '[AccountListController] archive failed');
       state = state.copyWith(error: error);
     }
   }
 
   Future<void> unarchive(String id) async {
     try {
-      await _repository.unarchiveWallet(id, cancelToken: _cancelToken);
+      await _repository.updateAccount(
+        id,
+        const AccountUpdate(status: AccountStatus.active),
+        cancelToken: _cancelToken,
+      );
       if (!mounted) return;
-      final updated = state.wallets
-          .map((w) {
-            return w.id == id ? w.copyWith(isArchived: false) : w;
-          })
-          .toList(growable: false);
-      state = state.copyWith(wallets: updated);
+      final updated = state.accounts.map((a) {
+        return a.id == id ? a.copyWith(status: AccountStatus.active) : a;
+      }).toList(growable: false);
+      state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(error, null, '[WalletListController] unarchive failed');
+      printError(error, null, '[AccountListController] unarchive failed');
       state = state.copyWith(error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[WalletListController] unarchive failed');
+      printError(error, null, '[AccountListController] unarchive failed');
       state = state.copyWith(error: error);
     }
   }
 
   Future<void> delete(String id) async {
     try {
-      await _repository.deleteWallet(id, cancelToken: _cancelToken);
+      await _repository.deleteAccount(id, cancelToken: _cancelToken);
       if (!mounted) return;
-      final updated = state.wallets
-          .where((w) => w.id != id)
-          .toList(growable: false);
-      state = state.copyWith(wallets: updated);
+      final updated = state.accounts.where((a) => a.id != id).toList(growable: false);
+      state = state.copyWith(accounts: updated);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(error, null, '[WalletListController] delete failed');
+      printError(error, null, '[AccountListController] delete failed');
       state = state.copyWith(error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(error, null, '[WalletListController] delete failed');
+      printError(error, null, '[AccountListController] delete failed');
       state = state.copyWith(error: error);
     }
   }

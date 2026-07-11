@@ -86,43 +86,6 @@ class TransactionFormController extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  Future<TransactionOut> uploadAttachment(
-    String txId,
-    String filePath,
-    String fileName,
-  ) async {
-    state = const AsyncValue.loading();
-    try {
-      final transaction = await _repository.uploadAttachment(
-        txId,
-        filePath,
-        fileName,
-        cancelToken: _cancelToken,
-      );
-      if (mounted) state = const AsyncValue.data(null);
-      return transaction;
-    } on DioException catch (error, st) {
-      if (error.type == DioExceptionType.cancel) rethrow;
-      if (!mounted) rethrow;
-      printError(
-        error,
-        st,
-        '[TransactionFormController] uploadAttachment failed',
-      );
-      state = AsyncValue.error(error, st);
-      rethrow;
-    } catch (error, st) {
-      if (!mounted) rethrow;
-      printError(
-        error,
-        st,
-        '[TransactionFormController] uploadAttachment failed',
-      );
-      state = AsyncValue.error(error, st);
-      rethrow;
-    }
-  }
-
   /// Returns transactionId when in edit mode, null when in create mode.
   String? get transactionId => _transactionId;
 }

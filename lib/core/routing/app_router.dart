@@ -118,25 +118,15 @@ import '../../features/subscription_tracker/ui/subscription_tracker_import_scree
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/expenses/ui/expenses_category_form_screen.dart';
 import '../../features/expenses/ui/expenses_category_list_screen.dart';
-import '../../features/expenses/ui/expenses_wallet_list_screen.dart';
-import '../../features/expenses/ui/expenses_wallet_detail_screen.dart';
-import '../../features/expenses/ui/expenses_wallet_form_screen.dart';
+import '../../features/expenses/ui/expenses_account_list_screen.dart';
+import '../../features/expenses/ui/expenses_account_detail_screen.dart';
+import '../../features/expenses/ui/expenses_account_form_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_list_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_detail_screen.dart';
 import '../../features/expenses/ui/expenses_transaction_form_screen.dart';
-import '../../features/expenses/ui/expenses_transaction_fx_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_list_screen.dart';
 import '../../features/expenses/ui/expenses_budget_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
-import '../../features/expenses/ui/expenses_recurring_rule_list_screen.dart';
-import '../../features/expenses/ui/expenses_recurring_rule_form_screen.dart';
-import '../../features/expenses/ui/expenses_recurring_rule_detail_screen.dart';
-import '../../features/expenses/ui/expenses_debt_list_screen.dart';
-import '../../features/expenses/ui/expenses_debt_form_screen.dart';
-import '../../features/expenses/ui/expenses_debt_detail_screen.dart';
-import '../../features/expenses/ui/expenses_event_list_screen.dart';
-import '../../features/expenses/ui/expenses_event_form_screen.dart';
-import '../../features/expenses/ui/expenses_event_detail_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -808,28 +798,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'expenses/wallets',
-                builder: (c, s) => const ExpensesWalletListScreen(),
+                builder: (c, s) => const ExpensesAccountListScreen(),
                 routes: [
                   GoRoute(
                     path: 'create',
-                    builder: (c, s) => const ExpensesWalletFormScreen(),
+                    builder: (c, s) => const ExpensesAccountFormScreen(),
                   ),
                   GoRoute(
                     path: ':id',
-                    builder: (c, s) => ExpensesWalletDetailScreen(
-                      walletId: s.pathParameters['id']!,
+                    builder: (c, s) => ExpensesAccountDetailScreen(
+                      accountId: s.pathParameters['id']!,
                     ),
                     routes: [
                       GoRoute(
                         path: 'edit',
-                        builder: (c, s) => ExpensesWalletFormScreen(
-                          walletId: s.pathParameters['id']!,
+                        builder: (c, s) => ExpensesAccountFormScreen(
+                          accountId: s.pathParameters['id']!,
                         ),
                       ),
                       GoRoute(
                         path: 'transactions',
                         builder: (c, s) => ExpensesTransactionListScreen(
-                          walletId: s.pathParameters['id']!,
+                          accountId: s.pathParameters['id']!,
                         ),
                       ),
                     ],
@@ -855,13 +845,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'expenses/transactions/create',
                 builder: (c, s) => ExpensesTransactionFormScreen(
-                  walletId: s.uri.queryParameters['walletId'],
-                ),
-              ),
-              GoRoute(
-                path: 'expenses/transactions/fx-transfer',
-                builder: (c, s) => ExpensesTransactionFxFormScreen(
-                  walletId: s.uri.queryParameters['walletId'],
+                  accountId: s.uri.queryParameters['accountId'],
                 ),
               ),
               GoRoute(
@@ -874,7 +858,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     path: 'edit',
                     builder: (c, s) => ExpensesTransactionFormScreen(
                       transactionId: s.pathParameters['txId']!,
-                      walletId: s.uri.queryParameters['walletId'],
+                      accountId: s.uri.queryParameters['accountId'],
                     ),
                   ),
                 ],
@@ -903,78 +887,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
-              GoRoute(
-                path: 'expenses/recurring-rules',
-                builder: (c, s) => const ExpensesRecurringRuleListScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) => const ExpensesRecurringRuleFormScreen(),
-                  ),
-                  GoRoute(
-                    path: ':ruleId',
-                    builder: (c, s) => ExpensesRecurringRuleDetailScreen(
-                      ruleId: s.pathParameters['ruleId']!,
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) => ExpensesRecurringRuleFormScreen(
-                          ruleId: s.pathParameters['ruleId'],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'expenses/debts',
-                builder: (c, s) => const ExpensesDebtListScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) => const ExpensesDebtFormScreen(),
-                  ),
-                  GoRoute(
-                    path: ':debtId',
-                    builder: (c, s) => ExpensesDebtDetailScreen(
-                      debtId: s.pathParameters['debtId']!,
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) => ExpensesDebtFormScreen(
-                          debtId: s.pathParameters['debtId'],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: 'expenses/events',
-                builder: (c, s) => const ExpensesEventListScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) => const ExpensesEventFormScreen(),
-                  ),
-                  GoRoute(
-                    path: ':eventId',
-                    builder: (c, s) => ExpensesEventDetailScreen(
-                      eventId: s.pathParameters['eventId']!,
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) => ExpensesEventFormScreen(
-                          eventId: s.pathParameters['eventId'],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+              // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.subscriptions,
                 builder: (context, state) => const PaywallScreen(),

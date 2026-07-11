@@ -17,11 +17,11 @@ import '../models/expenses_models.dart';
 class ExpensesTransactionFormScreen extends ConsumerStatefulWidget {
   const ExpensesTransactionFormScreen({
     super.key,
-    this.walletId,
+    this.accountId,
     this.transactionId,
   });
 
-  final String? walletId;
+  final String? accountId;
   final String? transactionId;
 
   @override
@@ -36,21 +36,21 @@ class _ExpensesTransactionFormScreenState
   final _notesController = TextEditingController();
 
   TransactionType _selectedType = TransactionType.expense;
-  String? _selectedWalletId;
+  String? _selectedAccountId;
   String? _selectedCategoryId;
   DateTime? _selectedDate;
   XFile? _pickedXFile;
   PlatformFile? _pickedPlatformFile;
   bool _submitting = false;
   String? _amountError;
-  String? _walletError;
+  String? _accountError;
 
   bool get _isEdit => widget.transactionId != null;
 
   @override
   void initState() {
     super.initState();
-    _selectedWalletId = widget.walletId;
+    _selectedAccountId = widget.accountId;
     if (_isEdit) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _prefill());
     }
@@ -63,14 +63,12 @@ class _ExpensesTransactionFormScreenState
     asyncTx.whenData((tx) {
       if (!mounted) return;
       setState(() {
-        _amountController.text = tx.amount.toStringAsFixed(2);
-        _selectedType = tx.type == TransactionType.fxTransfer
-            ? TransactionType.transfer
-            : tx.type;
-        _selectedWalletId = tx.walletId;
+        _amountController.text = (double.tryParse(tx.amount) ?? 0).toStringAsFixed(2);
+        _selectedType = tx.type;
+        _selectedAccountId = tx.accountId;
         _selectedCategoryId = tx.categoryId;
         _payeeController.text = tx.payee;
-        _notesController.text = tx.notes;
+        _notesController.text = tx.comment;
         _selectedDate = tx.date;
       });
     });
@@ -87,22 +85,22 @@ class _ExpensesTransactionFormScreenState
   bool _validate() {
     final l10n = AppLocalizations.of(context)!;
     String? amountErr;
-    String? walletErr;
+    String? accountErr;
 
     final parsed = double.tryParse(_amountController.text.trim());
     if (parsed == null || parsed <= 0) {
       amountErr = l10n.expensesTransactionAmountInvalid;
     }
-    if (_selectedWalletId == null || _selectedWalletId!.isEmpty) {
-      walletErr = l10n.expensesTransactionWalletRequired;
+    if (_selectedAccountId == null || _selectedAccountId!.isEmpty) {
+      accountErr = l10n.expensesTransactionWalletRequired;
     }
 
     setState(() {
       _amountError = amountErr;
-      _walletError = walletErr;
+      _accountError = accountErr;
     });
 
-    return amountErr == null && walletErr == null;
+    return amountErr == null && accountErr == null;
   }
 
   void _openCalculator(BuildContext context) {
@@ -160,7 +158,7 @@ class _ExpensesTransactionFormScreenState
         transactionFormControllerProvider(widget.transactionId).notifier,
       );
 
-      final amount = double.parse(_amountController.text.trim());
+      final amount = _amountController.text.trim();
       final payee = _payeeController.text.trim();
       final notes = _notesController.text.trim();
 
@@ -168,12 +166,12 @@ class _ExpensesTransactionFormScreenState
       if (!_isEdit) {
         tx = await controller.saveCreate(
           TransactionCreate(
-            walletId: _selectedWalletId!,
+            accountId: _selectedAccountId!,
             amount: amount,
             type: _selectedType,
             categoryId: _selectedCategoryId,
             payee: payee,
-            notes: notes,
+            comment: notes,
             date: _selectedDate,
           ),
         );
@@ -185,21 +183,15 @@ class _ExpensesTransactionFormScreenState
             type: _selectedType,
             categoryId: _selectedCategoryId,
             payee: payee,
-            notes: notes,
+            comment: notes,
             date: _selectedDate,
           ),
         );
       }
 
-      // Upload attachment if selected
-      final filePath = _pickedXFile?.path ?? _pickedPlatformFile?.path;
-      final fileName = _pickedXFile?.name ?? _pickedPlatformFile?.name;
-      if (filePath != null && fileName != null) {
-        await controller.uploadAttachment(tx.id, filePath, fileName);
-      }
-
+      // Upload attachment handled in Phase 107 (pictures CRUD).
       if (!mounted) return;
-      ref.invalidate(transactionListControllerProvider(tx.walletId));
+      ref.invalidate(transactionListControllerProvider(tx.accountId));
       if (!mounted) return;
       context.pop(true);
     } catch (_) {
@@ -300,18 +292,18 @@ class _ExpensesTransactionFormScreenState
                 ),
                 const SizedBox(height: HoomiSpacing.md),
 
-                // 3. Wallet selector (plain text field since wallet list
-                //    provider integration is future work — pre-filled from walletId)
+                // 3. Account selector (plain text field since account list
+                //    provider integration is future work — pre-filled from accountId)
                 TextFormField(
-                  initialValue: _selectedWalletId ?? '',
+                  initialValue: _selectedAccountId ?? '',
                   enabled: !_submitting,
                   onChanged: (v) => setState(
                     () =>
-                        _selectedWalletId = v.trim().isEmpty ? null : v.trim(),
+                        _selectedAccountId = v.trim().isEmpty ? null : v.trim(),
                   ),
                   decoration: InputDecoration(
                     labelText: l10n.expensesTransactionWalletLabel,
-                    errorText: _walletError,
+                    errorText: _accountError,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),

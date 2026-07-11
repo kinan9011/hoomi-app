@@ -1,26 +1,25 @@
 // Expenses module REST API path constants.
+// Matches Hoomi backend Expenses API v1.0.0 (openapi.yaml).
 // ignore_for_file: prefer_single_quotes
 
 abstract final class ExpensesApiPaths {
-  /// List / create expenses.
-  static const String expenses = '/api/v1/expenses';
+  /// List / create accounts.
+  static const String accounts = '/api/v1/expenses/accounts';
 
-  /// GET / PUT / DELETE a single expense.
-  static String expense(String id) => '/api/v1/expenses/$id';
+  /// GET / PATCH / DELETE a single account.
+  static String account(String id) => '/api/v1/expenses/accounts/$id';
 
-  /// List / create wallets.
-  static const String wallets = '/api/v1/expenses/wallets';
+  /// Get live balance for an account.
+  static String accountBalance(String id) =>
+      '/api/v1/expenses/accounts/$id/balance';
 
-  /// GET / PATCH / DELETE a single wallet.
-  static String wallet(String id) => '/api/v1/expenses/wallets/$id';
+  /// Move all transactions from one account to another.
+  static String accountMoveTransactions(String id) =>
+      '/api/v1/expenses/accounts/$id/move-transactions';
 
-  /// Archive a wallet.
-  static String walletArchive(String id) =>
-      '/api/v1/expenses/wallets/$id/archive';
-
-  /// Unarchive a wallet.
-  static String walletUnarchive(String id) =>
-      '/api/v1/expenses/wallets/$id/unarchive';
+  /// Get reconciliation statement (cleared vs uncleared) for an account.
+  static String accountReconciliation(String id) =>
+      '/api/v1/expenses/accounts/$id/reconciliation';
 
   /// List / create categories.
   static const String categories = '/api/v1/expenses/categories';
@@ -28,61 +27,177 @@ abstract final class ExpensesApiPaths {
   /// GET / PATCH / DELETE a single category.
   static String category(String id) => '/api/v1/expenses/categories/$id';
 
-  /// List / create transactions (global).
+  /// Reset categories to defaults (factory seed).
+  static const String categoriesResetDefaults =
+      '/api/v1/expenses/categories/reset-defaults';
+
+  /// Reorder categories (drag-and-drop save).
+  static const String categoriesReorder = '/api/v1/expenses/categories/reorder';
+
+  /// List / create transactions.
   static const String transactions = '/api/v1/expenses/transactions';
 
   /// GET / PATCH / DELETE a single transaction.
   static String transaction(String id) => '/api/v1/expenses/transactions/$id';
 
-  /// Per-wallet transaction list.
-  static String walletTransactions(String walletId) =>
-      '/api/v1/expenses/wallets/$walletId/transactions';
+  /// Batch delete transactions.
+  static const String transactionsBatchDelete =
+      '/api/v1/expenses/transactions/batch';
 
-  /// Attachment upload / delete.
-  static String transactionAttachment(String id) =>
-      '/api/v1/expenses/transactions/$id/attachment';
+  /// Calendar view (month grid with per-day totals).
+  static const String transactionsCalendar =
+      '/api/v1/expenses/transactions/calendar';
 
-  /// FX transfer creation endpoint.
-  static const String transactionsFxTransfer =
-      '/api/v1/expenses/transactions/fx-transfer';
+  /// Export filtered transactions as CSV.
+  static const String transactionsExport =
+      '/api/v1/expenses/transactions/export';
+
+  /// Transactions with geolocation (map view).
+  static const String transactionsMap = '/api/v1/expenses/transactions/map';
+
+  /// Check if a transaction is a duplicate of an existing one.
+  static const String transactionsDuplicateCheck =
+      '/api/v1/expenses/transactions/duplicate-check';
+
+  /// Get tags assigned to a transaction.
+  static String transactionTags(String id) =>
+      '/api/v1/expenses/transactions/$id/tags';
+
+  /// Assign tags to a transaction (replaces existing).
+  static String transactionTagsAssign(String id) =>
+      '/api/v1/expenses/transactions/$id/tags';
+
+  /// Set geolocation for a transaction.
+  static String transactionLocation(String id) =>
+      '/api/v1/expenses/transactions/$id/location';
+
+  /// List / upload pictures for a transaction.
+  static String transactionPictures(String id) =>
+      '/api/v1/expenses/transactions/$id/pictures';
+
+  /// Delete a single picture.
+  static String transactionPicture(String txId, String pictureId) =>
+      '/api/v1/expenses/transactions/$txId/pictures/$pictureId';
+
+  /// List / create tag groups.
+  static const String tagGroups = '/api/v1/expenses/tag-groups';
+
+  /// GET / PUT / DELETE a single tag group.
+  static String tagGroup(String id) => '/api/v1/expenses/tag-groups/$id';
+
+  /// Reorder tag groups.
+  static const String tagGroupsReorder = '/api/v1/expenses/tag-groups/reorder';
+
+  /// List / create tags.
+  static const String tags = '/api/v1/expenses/tags';
+
+  /// GET / PUT / DELETE a single tag.
+  static String tag(String id) => '/api/v1/expenses/tags/$id';
+
+  /// Reorder tags within a group.
+  static const String tagsReorder = '/api/v1/expenses/tags/reorder';
+
+  /// List / create transaction templates.
+  static const String templates = '/api/v1/expenses/templates';
+
+  /// Match templates against a payee/description (autocomplete).
+  static const String templatesMatch = '/api/v1/expenses/templates/match';
+
+  /// GET / PUT / DELETE a single template.
+  static String template(String id) => '/api/v1/expenses/templates/$id';
+
+  /// Assign tags to a template.
+  static String templateTags(String id) =>
+      '/api/v1/expenses/templates/$id/tags';
+
+  /// List cached exchange rates.
+  static const String exchangeRates = '/api/v1/expenses/exchange-rates';
+
+  /// Force-refresh exchange rates from provider.
+  static const String exchangeRatesRefresh =
+      '/api/v1/expenses/exchange-rates/refresh';
+
+  /// Get exchange-rate history for a pair.
+  static const String exchangeRatesHistory =
+      '/api/v1/expenses/exchange-rates/history';
+
+  /// Set custom exchange rate for a pair.
+  static String exchangeRate(String from, String to) =>
+      '/api/v1/expenses/exchange-rates/$from/$to';
+
+  /// Preview a CSV import before committing.
+  static const String importPreview = '/api/v1/expenses/import/preview';
+
+  /// Commit a previewed import.
+  static const String importConfirm = '/api/v1/expenses/import/confirm';
+
+  /// List import batches (for rollback).
+  static const String importBatches = '/api/v1/expenses/import/batches';
+
+  /// Rollback an import batch.
+  static String importBatch(String batchId) =>
+      '/api/v1/expenses/import/batches/$batchId';
+
+  /// List / create import rules.
+  static const String importRules = '/api/v1/expenses/import/rules';
+
+  /// GET / PUT / DELETE a single import rule.
+  static String importRule(String id) => '/api/v1/expenses/import/rules/$id';
+
+  /// Download a CSV template.
+  static const String importTemplate = '/api/v1/expenses/import/template';
+
+  /// Recognize a receipt (multipart upload → prefill transaction).
+  static const String receiptsRecognize = '/api/v1/expenses/receipts/recognize';
+
+  /// Statistics: category breakdown.
+  static const String statsCategories =
+      '/api/v1/expenses/statistics/categories';
+
+  /// Statistics: monthly trends.
+  static const String statsMonthly = '/api/v1/expenses/statistics/monthly';
+
+  /// Statistics: asset trends.
+  static const String statsAssetTrends =
+      '/api/v1/expenses/statistics/asset-trends';
+
+  /// Statistics: amounts query.
+  static const String statsAmounts = '/api/v1/expenses/statistics/amounts';
+
+  /// Statistics: sankey flow.
+  static const String statsSankey = '/api/v1/expenses/statistics/sankey';
+
+  /// Statistics: heatmap.
+  static const String statsHeatmap = '/api/v1/expenses/statistics/heatmap';
+
+  /// List / create saved analysis configs (explorers).
+  static const String explorers = '/api/v1/expenses/analysis-configs';
+
+  /// GET / PUT / DELETE a single explorer.
+  static String explorer(String id) =>
+      '/api/v1/expenses/analysis-configs/$id';
+
+  /// Get results for a saved explorer.
+  static String explorerResults(String id) =>
+      '/api/v1/expenses/analysis-configs/$id/results';
 
   /// List / create budgets.
   static const String budgets = '/api/v1/expenses/budgets';
 
-  /// GET / PATCH / DELETE a single budget.
+  /// GET / PUT / DELETE a single budget.
   static String budget(String id) => '/api/v1/expenses/budgets/$id';
 
-  /// List / create recurring rules.
-  static const String recurringRules = '/api/v1/expenses/recurring-rules';
+  /// Get progress for a budget (spent vs cap).
+  static String budgetProgress(String id) =>
+      '/api/v1/expenses/budgets/$id/progress';
 
-  /// GET / PATCH / DELETE a single recurring rule.
-  static String recurringRule(String id) =>
-      '/api/v1/expenses/recurring-rules/$id';
+  /// Get per-group format preferences.
+  static const String formatPreferences = '/api/v1/expenses/settings/format';
 
-  /// Pause / resume a recurring rule.
-  static String recurringRulePause(String id) =>
-      '/api/v1/expenses/recurring-rules/$id/pause';
+  /// MCP JSON-RPC 2.0 endpoint for AI assistants.
+  static const String mcp = '/api/v1/expenses/mcp';
 
-  /// List / create debts.
-  static const String debts = '/api/v1/expenses/debts';
-
-  /// GET / PATCH / DELETE a single debt.
-  static String debt(String id) => '/api/v1/expenses/debts/$id';
-
-  /// Settle a debt.
-  static String debtSettle(String id) => '/api/v1/expenses/debts/$id/settle';
-
-  /// List / create finance events.
-  static const String events = '/api/v1/expenses/events';
-
-  /// GET / PATCH / DELETE a single finance event.
-  static String event(String id) => '/api/v1/expenses/events/$id';
-
-  /// List transactions linked to an event.
-  static String eventTransactions(String eventId) =>
-      '/api/v1/expenses/events/$eventId/transactions';
-
-  /// Link / unlink a specific transaction from an event.
-  static String eventTransaction(String eventId, String txId) =>
-      '/api/v1/expenses/events/$eventId/transactions/$txId';
+  /// Server-side map tile proxy.
+  static String mapTile(String provider, int z, int x, int y) =>
+      '/api/v1/expenses/map/tiles/$provider/$z/$x/$y';
 }

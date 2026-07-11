@@ -48,12 +48,12 @@ final transactionListControllerProvider =
       TransactionListController,
       TransactionListState,
       String
-    >((ref, walletId) {
+    >((ref, accountId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return TransactionListController(
         repository: ref.read(expensesRepositoryProvider),
-        walletId: walletId,
+        accountId: accountId,
         cancelToken: cancelToken,
       )..load();
     });
@@ -63,15 +63,15 @@ final transactionListControllerProvider =
 class TransactionListController extends StateNotifier<TransactionListState> {
   TransactionListController({
     required ExpensesRepository repository,
-    required String walletId,
+    required String accountId,
     required CancelToken cancelToken,
   }) : _repository = repository,
-       _walletId = walletId,
+       _accountId = accountId,
        _cancelToken = cancelToken,
        super(const TransactionListState.initial());
 
   final ExpensesRepository _repository;
-  final String _walletId;
+  final String _accountId;
   final CancelToken _cancelToken;
 
   Future<void> load() async {
@@ -81,7 +81,7 @@ class TransactionListController extends StateNotifier<TransactionListState> {
     );
     try {
       final transactions = await _repository.fetchTransactions(
-        _walletId,
+        query: {'accountId': _accountId},
         cancelToken: _cancelToken,
       );
       if (!mounted) return;

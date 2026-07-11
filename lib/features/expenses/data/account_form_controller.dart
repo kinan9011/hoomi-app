@@ -6,89 +6,86 @@ import '../models/expenses_models.dart';
 import 'expenses_repository.dart';
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
-// Key is nullable String: null = create mode, non-null = edit mode (rule id).
+// Key is nullable String: null = create mode, non-null = edit mode (account id).
 
-final recurringRuleFormControllerProvider =
+final accountFormControllerProvider =
     StateNotifierProvider.family<
-      RecurringRuleFormController,
+      AccountFormController,
       AsyncValue<void>,
       String?
-    >((ref, ruleId) {
+    >((ref, accountId) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
-      return RecurringRuleFormController(
+      return AccountFormController(
         repository: ref.read(expensesRepositoryProvider),
-        ruleId: ruleId,
+        accountId: accountId,
         cancelToken: cancelToken,
       );
     });
 
 // ─── Controller ───────────────────────────────────────────────────────────────
 
-class RecurringRuleFormController extends StateNotifier<AsyncValue<void>> {
-  RecurringRuleFormController({
+class AccountFormController extends StateNotifier<AsyncValue<void>> {
+  AccountFormController({
     required ExpensesRepository repository,
-    required String? ruleId,
+    required String? accountId,
     required CancelToken cancelToken,
   }) : _repository = repository,
-       _ruleId = ruleId,
+       _accountId = accountId,
        _cancelToken = cancelToken,
        super(const AsyncValue.data(null));
 
   final ExpensesRepository _repository;
-  final String? _ruleId;
+  final String? _accountId;
   final CancelToken _cancelToken;
 
-  Future<RecurringRuleOut> saveCreate(RecurringRuleCreate request) async {
+  Future<AccountOut> saveCreate(AccountCreate request) async {
     state = const AsyncValue.loading();
     try {
-      final rule = await _repository.createRecurringRule(
+      final account = await _repository.createAccount(
         request,
         cancelToken: _cancelToken,
       );
       if (mounted) state = const AsyncValue.data(null);
-      return rule;
+      return account;
     } on DioException catch (error, st) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(error, st, '[RecurringRuleFormController] saveCreate failed');
+      printError(error, st, '[AccountFormController] saveCreate failed');
       state = AsyncValue.error(error, st);
       rethrow;
     } catch (error, st) {
       if (!mounted) rethrow;
-      printError(error, st, '[RecurringRuleFormController] saveCreate failed');
+      printError(error, st, '[AccountFormController] saveCreate failed');
       state = AsyncValue.error(error, st);
       rethrow;
     }
   }
 
-  Future<RecurringRuleOut> saveEdit(
-    String id,
-    RecurringRuleUpdate request,
-  ) async {
+  Future<AccountOut> saveEdit(String id, AccountUpdate request) async {
     state = const AsyncValue.loading();
     try {
-      final rule = await _repository.updateRecurringRule(
+      final account = await _repository.updateAccount(
         id,
         request,
         cancelToken: _cancelToken,
       );
       if (mounted) state = const AsyncValue.data(null);
-      return rule;
+      return account;
     } on DioException catch (error, st) {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
-      printError(error, st, '[RecurringRuleFormController] saveEdit failed');
+      printError(error, st, '[AccountFormController] saveEdit failed');
       state = AsyncValue.error(error, st);
       rethrow;
     } catch (error, st) {
       if (!mounted) rethrow;
-      printError(error, st, '[RecurringRuleFormController] saveEdit failed');
+      printError(error, st, '[AccountFormController] saveEdit failed');
       state = AsyncValue.error(error, st);
       rethrow;
     }
   }
 
-  /// Returns ruleId when in edit mode, null when in create mode.
-  String? get ruleId => _ruleId;
+  /// Returns accountId when in edit mode, null when in create mode.
+  String? get accountId => _accountId;
 }

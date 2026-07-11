@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/api/expenses_api_paths.dart';
-import '../../../core/logging/logs.dart';
 import '../models/expenses_models.dart';
 
 final expensesRepositoryProvider = Provider<ExpensesRepository>((ref) {
@@ -16,89 +15,114 @@ class ExpensesRepository {
 
   final Dio _dio;
 
-  // ─── Wallets ──────────────────────────────────────────────────────────────────
+  // ─── Accounts ──────────────────────────────────────────────────────────────
 
-  Future<List<WalletOut>> fetchWallets({CancelToken? cancelToken}) async {
+  Future<List<AccountOut>> fetchAccounts({CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.wallets,
+        ExpensesApiPaths.accounts,
         cancelToken: cancelToken,
       ),
     );
     final data = response.data ?? const <dynamic>[];
     return data
         .whereType<Map<String, dynamic>>()
-        .map(WalletOut.fromJson)
+        .map(AccountOut.fromJson)
         .toList(growable: false);
   }
 
-  Future<WalletOut> fetchWallet(String id, {CancelToken? cancelToken}) async {
+  Future<AccountOut> fetchAccount(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
-        ExpensesApiPaths.wallet(id),
+        ExpensesApiPaths.account(id),
         cancelToken: cancelToken,
       ),
     );
-    return WalletOut.fromJson(response.data ?? const {});
+    return AccountOut.fromJson(response.data ?? const {});
   }
 
-  Future<WalletOut> createWallet(
-    WalletCreate request, {
+  Future<AccountOut> createAccount(
+    AccountCreate request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.wallets,
+        ExpensesApiPaths.accounts,
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
     );
-    return WalletOut.fromJson(response.data ?? const {});
+    return AccountOut.fromJson(response.data ?? const {});
   }
 
-  Future<WalletOut> updateWallet(
+  Future<AccountOut> updateAccount(
     String id,
-    WalletUpdate request, {
+    AccountUpdate request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.patch<Map<String, dynamic>>(
-        ExpensesApiPaths.wallet(id),
+        ExpensesApiPaths.account(id),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
     );
-    return WalletOut.fromJson(response.data ?? const {});
+    return AccountOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> archiveWallet(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.post<void>(
-        ExpensesApiPaths.walletArchive(id),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<void> unarchiveWallet(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.post<void>(
-        ExpensesApiPaths.walletUnarchive(id),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<void> deleteWallet(String id, {CancelToken? cancelToken}) async {
+  Future<void> deleteAccount(String id, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
-        ExpensesApiPaths.wallet(id),
+        ExpensesApiPaths.account(id),
         cancelToken: cancelToken,
       ),
     );
   }
 
-  // ─── Categories ───────────────────────────────────────────────────────────────
+  Future<AccountBalanceOut> fetchAccountBalance(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.accountBalance(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return AccountBalanceOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> moveAccountTransactions(
+    String id,
+    MoveTransactionsRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.post<void>(
+        ExpensesApiPaths.accountMoveTransactions(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<ReconciliationStatement> fetchAccountReconciliation(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.accountReconciliation(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ReconciliationStatement.fromJson(response.data ?? const {});
+  }
+
+  // ─── Categories ────────────────────────────────────────────────────────────
 
   Future<List<CategoryOut>> fetchCategories({CancelToken? cancelToken}) async {
     final response = await _guard(
@@ -165,15 +189,16 @@ class ExpensesRepository {
     );
   }
 
-  // ─── Transactions ─────────────────────────────────────────────────────────────
+  // ─── Transactions (basic CRUD; expanded in Phase 102) ─────────────────────
 
-  Future<List<TransactionOut>> fetchTransactions(
-    String walletId, {
+  Future<List<TransactionOut>> fetchTransactions({
+    Map<String, dynamic>? query,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.walletTransactions(walletId),
+        ExpensesApiPaths.transactions,
+        queryParameters: query,
         cancelToken: cancelToken,
       ),
     );
@@ -226,7 +251,10 @@ class ExpensesRepository {
     return TransactionOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteTransaction(String id, {CancelToken? cancelToken}) async {
+  Future<void> deleteTransaction(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
         ExpensesApiPaths.transaction(id),
@@ -235,49 +263,7 @@ class ExpensesRepository {
     );
   }
 
-  Future<TransactionOut> createFxTransfer(
-    FxTransferCreate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.transactionsFxTransfer,
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return TransactionOut.fromJson(response.data ?? const {});
-  }
-
-  Future<TransactionOut> uploadAttachment(
-    String txId,
-    String filePath,
-    String fileName, {
-    CancelToken? cancelToken,
-  }) async {
-    final formData = FormData.fromMap({
-      'file': await MultipartFile.fromFile(filePath, filename: fileName),
-    });
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.transactionAttachment(txId),
-        data: formData,
-        cancelToken: cancelToken,
-      ),
-    );
-    return TransactionOut.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteAttachment(String txId, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.transactionAttachment(txId),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  // ─── Budgets ─────────────────────────────────────────────────────────────────
+  // ─── Budgets (basic CRUD; progress added in Phase 110) ────────────────────
 
   Future<List<BudgetOut>> fetchBudgets({CancelToken? cancelToken}) async {
     final response = await _guard(
@@ -293,7 +279,10 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
-  Future<BudgetOut> fetchBudget(String id, {CancelToken? cancelToken}) async {
+  Future<BudgetOut> fetchBudget(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         ExpensesApiPaths.budget(id),
@@ -341,291 +330,13 @@ class ExpensesRepository {
     );
   }
 
-  // ─── Recurring Rules ─────────────────────────────────────────────────────────
-
-  Future<List<RecurringRuleOut>> fetchRecurringRules({
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.recurringRules,
-        cancelToken: cancelToken,
-      ),
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(RecurringRuleOut.fromJson)
-        .toList(growable: false);
-  }
-
-  Future<RecurringRuleOut> fetchRecurringRule(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        ExpensesApiPaths.recurringRule(id),
-        cancelToken: cancelToken,
-      ),
-    );
-    return RecurringRuleOut.fromJson(response.data ?? const {});
-  }
-
-  Future<RecurringRuleOut> createRecurringRule(
-    RecurringRuleCreate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.recurringRules,
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return RecurringRuleOut.fromJson(response.data ?? const {});
-  }
-
-  Future<RecurringRuleOut> updateRecurringRule(
-    String id,
-    RecurringRuleUpdate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        ExpensesApiPaths.recurringRule(id),
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return RecurringRuleOut.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteRecurringRule(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.recurringRule(id),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<RecurringRuleOut> pauseRecurringRule(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.recurringRulePause(id),
-        data: <String, dynamic>{},
-        cancelToken: cancelToken,
-      ),
-    );
-    return RecurringRuleOut.fromJson(response.data ?? const {});
-  }
-
-  // ─── Debts ───────────────────────────────────────────────────────────────────
-
-  Future<List<DebtOut>> fetchDebts({CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.debts,
-        cancelToken: cancelToken,
-      ),
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(DebtOut.fromJson)
-        .toList(growable: false);
-  }
-
-  Future<DebtOut> fetchDebt(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        ExpensesApiPaths.debt(id),
-        cancelToken: cancelToken,
-      ),
-    );
-    return DebtOut.fromJson(response.data ?? const {});
-  }
-
-  Future<DebtOut> createDebt(
-    DebtCreate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.debts,
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return DebtOut.fromJson(response.data ?? const {});
-  }
-
-  Future<DebtOut> updateDebt(
-    String id,
-    DebtUpdate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        ExpensesApiPaths.debt(id),
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return DebtOut.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteDebt(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.debt(id),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<DebtOut> settleDebt(String id, {CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.debtSettle(id),
-        data: <String, dynamic>{},
-        cancelToken: cancelToken,
-      ),
-    );
-    return DebtOut.fromJson(response.data ?? const {});
-  }
-
-  // ─── Finance Events ───────────────────────────────────────────────────────────
-
-  Future<List<FinanceEventOut>> fetchEvents({CancelToken? cancelToken}) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.events,
-        cancelToken: cancelToken,
-      ),
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(FinanceEventOut.fromJson)
-        .toList(growable: false);
-  }
-
-  Future<FinanceEventOut> fetchEvent(
-    String id, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
-        ExpensesApiPaths.event(id),
-        cancelToken: cancelToken,
-      ),
-    );
-    return FinanceEventOut.fromJson(response.data ?? const {});
-  }
-
-  Future<FinanceEventOut> createEvent(
-    FinanceEventCreate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.post<Map<String, dynamic>>(
-        ExpensesApiPaths.events,
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return FinanceEventOut.fromJson(response.data ?? const {});
-  }
-
-  Future<FinanceEventOut> updateEvent(
-    String id,
-    FinanceEventUpdate request, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.patch<Map<String, dynamic>>(
-        ExpensesApiPaths.event(id),
-        data: request.toJson(),
-        cancelToken: cancelToken,
-      ),
-    );
-    return FinanceEventOut.fromJson(response.data ?? const {});
-  }
-
-  Future<void> deleteEvent(String id, {CancelToken? cancelToken}) async {
-    await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.event(id),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<List<TransactionOut>> fetchEventTransactions(
-    String eventId, {
-    CancelToken? cancelToken,
-  }) async {
-    final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        ExpensesApiPaths.eventTransactions(eventId),
-        cancelToken: cancelToken,
-      ),
-    );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(TransactionOut.fromJson)
-        .toList(growable: false);
-  }
-
-  Future<void> linkTransactionToEvent(
-    String eventId,
-    String txId, {
-    CancelToken? cancelToken,
-  }) async {
-    await _guard(
-      () => _dio.post<void>(
-        ExpensesApiPaths.eventTransaction(eventId, txId),
-        data: <String, dynamic>{},
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  Future<void> unlinkTransactionFromEvent(
-    String eventId,
-    String txId, {
-    CancelToken? cancelToken,
-  }) async {
-    await _guard(
-      () => _dio.delete<void>(
-        ExpensesApiPaths.eventTransaction(eventId, txId),
-        cancelToken: cancelToken,
-      ),
-    );
-  }
-
-  // ─── Guard ────────────────────────────────────────────────────────────────────
+  // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {
     try {
       return await request();
-    } on DioException catch (error) {
-      if (error.type == DioExceptionType.cancel) rethrow;
-      printError(
-        error,
-        error.stackTrace,
-        '[ExpensesRepository] request failed',
-      );
-      throw ApiErrorMapper.map(error);
+    } on DioException catch (e) {
+      throw ApiErrorMapper.map(e);
     }
   }
 }

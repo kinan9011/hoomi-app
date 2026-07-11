@@ -5,23 +5,23 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/wallet_detail_controller.dart';
-import '../data/wallet_form_controller.dart';
+import '../data/account_detail_controller.dart';
+import '../data/account_form_controller.dart';
 import '../models/expenses_models.dart';
 
-/// S3 — Wallet create / edit form.
-class ExpensesWalletFormScreen extends ConsumerStatefulWidget {
-  const ExpensesWalletFormScreen({super.key, this.walletId});
+/// S3 — Account create / edit form.
+class ExpensesAccountFormScreen extends ConsumerStatefulWidget {
+  const ExpensesAccountFormScreen({super.key, this.accountId});
 
-  final String? walletId;
+  final String? accountId;
 
   @override
-  ConsumerState<ExpensesWalletFormScreen> createState() =>
-      _ExpensesWalletFormScreenState();
+  ConsumerState<ExpensesAccountFormScreen> createState() =>
+      _ExpensesAccountFormScreenState();
 }
 
-class _ExpensesWalletFormScreenState
-    extends ConsumerState<ExpensesWalletFormScreen> {
+class _ExpensesAccountFormScreenState
+    extends ConsumerState<ExpensesAccountFormScreen> {
   final _nameController = TextEditingController();
   final _currencyController = TextEditingController();
   final _notesController = TextEditingController();
@@ -30,7 +30,7 @@ class _ExpensesWalletFormScreenState
   String? _nameError;
   String? _currencyError;
 
-  bool get _isEdit => widget.walletId != null;
+  bool get _isEdit => widget.accountId != null;
 
   @override
   void initState() {
@@ -41,15 +41,15 @@ class _ExpensesWalletFormScreenState
   }
 
   Future<void> _prefill() async {
-    final asyncWallet = ref.read(
-      walletDetailControllerProvider(widget.walletId!),
+    final asyncAccount = ref.read(
+      accountDetailControllerProvider(widget.accountId!),
     );
-    asyncWallet.whenData((wallet) {
+    asyncAccount.whenData((account) {
       if (!mounted) return;
       setState(() {
-        _nameController.text = wallet.name;
-        _currencyController.text = wallet.currency;
-        _notesController.text = wallet.notes;
+        _nameController.text = account.name;
+        _currencyController.text = account.currency;
+        _notesController.text = account.comment;
       });
     });
   }
@@ -94,24 +94,23 @@ class _ExpensesWalletFormScreenState
 
     try {
       final controller = ref.read(
-        walletFormControllerProvider(widget.walletId).notifier,
+        accountFormControllerProvider(widget.accountId).notifier,
       );
 
       if (_isEdit) {
         await controller.saveEdit(
-          widget.walletId!,
-          WalletUpdate(
+          widget.accountId!,
+          AccountUpdate(
             name: _nameController.text.trim(),
-            currency: _currencyController.text.trim(),
-            notes: _notesController.text.trim(),
+            comment: _notesController.text.trim(),
           ),
         );
       } else {
         await controller.saveCreate(
-          WalletCreate(
+          AccountCreate(
             name: _nameController.text.trim(),
             currency: _currencyController.text.trim(),
-            notes: _notesController.text.trim(),
+            comment: _notesController.text.trim(),
           ),
         );
       }

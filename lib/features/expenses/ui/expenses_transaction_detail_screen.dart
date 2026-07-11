@@ -2,18 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:path/path.dart' as p;
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/logging/logs.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
-import '../../../core/widgets/image_viewer/image_actions.dart';
-import '../../../core/widgets/image_viewer/image_viewer_entry.dart';
-import '../../../core/widgets/image_viewer/viewer_image.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/expenses_repository.dart';
 import '../data/transaction_detail_controller.dart';
 import '../data/transaction_list_controller.dart';
 import '../models/expenses_models.dart';
@@ -125,7 +118,7 @@ class ExpensesTransactionDetailScreen extends ConsumerWidget {
 
     try {
       await ref
-          .read(transactionListControllerProvider(tx.walletId).notifier)
+          .read(transactionListControllerProvider(tx.accountId).notifier)
           .delete(transactionId);
       if (!context.mounted) return;
       context.pop();
@@ -160,7 +153,6 @@ class _TransactionDetailBody extends StatelessWidget {
       case TransactionType.expense:
         amountColor = Colors.red;
       case TransactionType.transfer:
-      case TransactionType.fxTransfer:
         amountColor = Colors.blue;
     }
 
@@ -172,8 +164,6 @@ class _TransactionDetailBody extends StatelessWidget {
         typeLabel = l10n.expensesTransactionTypeExpense;
       case TransactionType.transfer:
         typeLabel = l10n.expensesTransactionTypeTransfer;
-      case TransactionType.fxTransfer:
-        typeLabel = l10n.expensesTransactionTypeFxTransfer;
     }
 
     return Padding(
@@ -221,11 +211,11 @@ class _TransactionDetailBody extends StatelessWidget {
             value: typeLabel,
           ),
           Divider(color: colors.hairlineSoft),
-          // Wallet
+          // Account
           _DetailRow(
             icon: Icons.account_balance_wallet_outlined,
             label: l10n.expensesTransactionWalletLabel,
-            value: transaction.walletId,
+            value: transaction.accountId,
           ),
           // Date
           if (transaction.date != null) ...[
@@ -255,132 +245,22 @@ class _TransactionDetailBody extends StatelessWidget {
             ),
           ],
           // Notes
-          if (transaction.notes.isNotEmpty) ...[
+          if (transaction.comment.isNotEmpty) ...[
             Divider(color: colors.hairlineSoft),
             _DetailRow(
               icon: Icons.notes_outlined,
               label: l10n.expensesTransactionNotesLabel,
-              value: transaction.notes,
+              value: transaction.comment,
             ),
           ],
-          // Attachment
-          if (transaction.attachmentUrl != null) ...[
-            const SizedBox(height: HoomiSpacing.lg),
-            Text(
-              l10n.expensesTransactionAttachmentLabel,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: colors.inkMuted,
-              ),
-            ),
-            const SizedBox(height: HoomiSpacing.sm),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: _AttachmentWidget(
-                transactionId: transaction.id,
-                url: transaction.attachmentUrl!,
-              ),
-            ),
-          ],
+          // Attachment — handled in Phase 107 (pictures CRUD).
         ],
       ),
     );
   }
 }
 
-// ─── Attachment Widget ────────────────────────────────────────────────────────
-
-Future<bool> _pushExpenseEdit(
-  BuildContext context, {
-  required WidgetRef ref,
-  required String transactionId,
-  required ImageEditResult result,
-}) async {
-  final l10n = AppLocalizations.of(context)!;
-  final messenger = ScaffoldMessenger.of(context);
-  final repository = ref.read(expensesRepositoryProvider);
-  final filename = p.basename(result.croppedFile.path);
-  try {
-    await repository.uploadAttachment(
-      transactionId,
-      result.croppedFile.path,
-      filename,
-    );
-    messenger.clearSnackBars();
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerEditSynced)),
-    );
-    return true;
-  } catch (e) {
-    printError(e, null, '[ExpensesDetail] replace attachment failed');
-    messenger.clearSnackBars();
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.imageViewerEditSyncFailed)),
-    );
-    return false;
-  }
-}
-
-class _AttachmentWidget extends ConsumerWidget {
-  const _AttachmentWidget({required this.transactionId, required this.url});
-
-  final String transactionId;
-  final String url;
-
-  bool get _isImage {
-    final lower = url.toLowerCase().split('?').first;
-    return lower.endsWith('.jpg') ||
-        lower.endsWith('.jpeg') ||
-        lower.endsWith('.png') ||
-        lower.endsWith('.gif') ||
-        lower.endsWith('.webp');
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (_isImage) {
-      return GestureDetector(
-        onTap: () => ImageViewer.openOne(
-          context,
-          image: ViewerImage.url(url, heroTag: 'expense-attachment-$url'),
-          onEdit: (result) => _pushExpenseEdit(
-            context,
-            ref: ref,
-            transactionId: transactionId,
-            result: result,
-          ),
-        ),
-        child: Hero(
-          tag: 'expense-attachment-$url',
-          child: Image.network(
-            url,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) => const Padding(
-              padding: EdgeInsets.all(HoomiSpacing.lg),
-              child: Icon(Icons.broken_image_outlined, size: 48),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return ListTile(
-      leading: const Icon(Icons.attach_file_outlined),
-      title: Text(Uri.parse(url).pathSegments.lastOrNull ?? 'Attachment'),
-      trailing: TextButton(
-        onPressed: () async {
-          try {
-            await launchUrl(Uri.parse(url));
-          } catch (_) {
-            // ignore launch errors silently
-          }
-        },
-        child: const Text('Open'),
-      ),
-    );
-  }
-}
+// _AttachmentWidget + _pushExpenseEdit removed in Phase 101 (attachment field deleted; replaced by pictures in Phase 107).
 
 // ─── Detail Row ───────────────────────────────────────────────────────────────
 

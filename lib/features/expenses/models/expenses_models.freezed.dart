@@ -15,54 +15,87 @@ final _privateConstructorUsedError = UnsupportedError(
   'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
 );
 
-WalletCreate _$WalletCreateFromJson(Map<String, dynamic> json) {
-  return _WalletCreate.fromJson(json);
+AccountCreate _$AccountCreateFromJson(Map<String, dynamic> json) {
+  return _AccountCreate.fromJson(json);
 }
 
 /// @nodoc
-mixin _$WalletCreate {
+mixin _$AccountCreate {
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category')
+  String get category => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountType')
+  String get accountType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'parentAccountId')
+  String? get parentAccountId => throw _privateConstructorUsedError;
   String get currency => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  @JsonKey(name: 'icon')
+  String get icon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'color')
+  String get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'initialBalance')
+  String get initialBalance => throw _privateConstructorUsedError;
+  @JsonKey(name: 'comment')
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'status')
+  AccountStatus? get status => throw _privateConstructorUsedError;
 
-  /// Serializes this WalletCreate to a JSON map.
+  /// Serializes this AccountCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of WalletCreate
+  /// Create a copy of AccountCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $WalletCreateCopyWith<WalletCreate> get copyWith =>
+  $AccountCreateCopyWith<AccountCreate> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $WalletCreateCopyWith<$Res> {
-  factory $WalletCreateCopyWith(
-    WalletCreate value,
-    $Res Function(WalletCreate) then,
-  ) = _$WalletCreateCopyWithImpl<$Res, WalletCreate>;
+abstract class $AccountCreateCopyWith<$Res> {
+  factory $AccountCreateCopyWith(
+    AccountCreate value,
+    $Res Function(AccountCreate) then,
+  ) = _$AccountCreateCopyWithImpl<$Res, AccountCreate>;
   @useResult
-  $Res call({String name, String currency, String notes});
+  $Res call({
+    String name,
+    @JsonKey(name: 'category') String category,
+    @JsonKey(name: 'accountType') String accountType,
+    @JsonKey(name: 'parentAccountId') String? parentAccountId,
+    String currency,
+    @JsonKey(name: 'icon') String icon,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'initialBalance') String initialBalance,
+    @JsonKey(name: 'comment') String comment,
+    @JsonKey(name: 'status') AccountStatus? status,
+  });
 }
 
 /// @nodoc
-class _$WalletCreateCopyWithImpl<$Res, $Val extends WalletCreate>
-    implements $WalletCreateCopyWith<$Res> {
-  _$WalletCreateCopyWithImpl(this._value, this._then);
+class _$AccountCreateCopyWithImpl<$Res, $Val extends AccountCreate>
+    implements $AccountCreateCopyWith<$Res> {
+  _$AccountCreateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of WalletCreate
+  /// Create a copy of AccountCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? name = null,
+    Object? category = null,
+    Object? accountType = null,
+    Object? parentAccountId = freezed,
     Object? currency = null,
-    Object? notes = null,
+    Object? icon = null,
+    Object? color = null,
+    Object? initialBalance = null,
+    Object? comment = null,
+    Object? status = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -70,14 +103,42 @@ class _$WalletCreateCopyWithImpl<$Res, $Val extends WalletCreate>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
+            category: null == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as String,
+            accountType: null == accountType
+                ? _value.accountType
+                : accountType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            parentAccountId: freezed == parentAccountId
+                ? _value.parentAccountId
+                : parentAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             currency: null == currency
                 ? _value.currency
                 : currency // ignore: cast_nullable_to_non_nullable
                       as String,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
                       as String,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
+            initialBalance: null == initialBalance
+                ? _value.initialBalance
+                : initialBalance // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as AccountStatus?,
           )
           as $Val,
     );
@@ -85,49 +146,95 @@ class _$WalletCreateCopyWithImpl<$Res, $Val extends WalletCreate>
 }
 
 /// @nodoc
-abstract class _$$WalletCreateImplCopyWith<$Res>
-    implements $WalletCreateCopyWith<$Res> {
-  factory _$$WalletCreateImplCopyWith(
-    _$WalletCreateImpl value,
-    $Res Function(_$WalletCreateImpl) then,
-  ) = __$$WalletCreateImplCopyWithImpl<$Res>;
+abstract class _$$AccountCreateImplCopyWith<$Res>
+    implements $AccountCreateCopyWith<$Res> {
+  factory _$$AccountCreateImplCopyWith(
+    _$AccountCreateImpl value,
+    $Res Function(_$AccountCreateImpl) then,
+  ) = __$$AccountCreateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String name, String currency, String notes});
+  $Res call({
+    String name,
+    @JsonKey(name: 'category') String category,
+    @JsonKey(name: 'accountType') String accountType,
+    @JsonKey(name: 'parentAccountId') String? parentAccountId,
+    String currency,
+    @JsonKey(name: 'icon') String icon,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'initialBalance') String initialBalance,
+    @JsonKey(name: 'comment') String comment,
+    @JsonKey(name: 'status') AccountStatus? status,
+  });
 }
 
 /// @nodoc
-class __$$WalletCreateImplCopyWithImpl<$Res>
-    extends _$WalletCreateCopyWithImpl<$Res, _$WalletCreateImpl>
-    implements _$$WalletCreateImplCopyWith<$Res> {
-  __$$WalletCreateImplCopyWithImpl(
-    _$WalletCreateImpl _value,
-    $Res Function(_$WalletCreateImpl) _then,
+class __$$AccountCreateImplCopyWithImpl<$Res>
+    extends _$AccountCreateCopyWithImpl<$Res, _$AccountCreateImpl>
+    implements _$$AccountCreateImplCopyWith<$Res> {
+  __$$AccountCreateImplCopyWithImpl(
+    _$AccountCreateImpl _value,
+    $Res Function(_$AccountCreateImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of WalletCreate
+  /// Create a copy of AccountCreate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? name = null,
+    Object? category = null,
+    Object? accountType = null,
+    Object? parentAccountId = freezed,
     Object? currency = null,
-    Object? notes = null,
+    Object? icon = null,
+    Object? color = null,
+    Object? initialBalance = null,
+    Object? comment = null,
+    Object? status = freezed,
   }) {
     return _then(
-      _$WalletCreateImpl(
+      _$AccountCreateImpl(
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        category: null == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as String,
+        accountType: null == accountType
+            ? _value.accountType
+            : accountType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        parentAccountId: freezed == parentAccountId
+            ? _value.parentAccountId
+            : parentAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         currency: null == currency
             ? _value.currency
             : currency // ignore: cast_nullable_to_non_nullable
                   as String,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
                   as String,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
+        initialBalance: null == initialBalance
+            ? _value.initialBalance
+            : initialBalance // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as AccountStatus?,
       ),
     );
   }
@@ -135,131 +242,242 @@ class __$$WalletCreateImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$WalletCreateImpl implements _WalletCreate {
-  const _$WalletCreateImpl({
+class _$AccountCreateImpl implements _AccountCreate {
+  const _$AccountCreateImpl({
     required this.name,
-    required this.currency,
-    this.notes = '',
+    @JsonKey(name: 'category') this.category = '',
+    @JsonKey(name: 'accountType') this.accountType = '',
+    @JsonKey(name: 'parentAccountId') this.parentAccountId,
+    this.currency = 'eur',
+    @JsonKey(name: 'icon') this.icon = '0',
+    @JsonKey(name: 'color') this.color = '#9E9E9E',
+    @JsonKey(name: 'initialBalance') this.initialBalance = '0',
+    @JsonKey(name: 'comment') this.comment = '',
+    @JsonKey(name: 'status') this.status,
   });
 
-  factory _$WalletCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WalletCreateImplFromJson(json);
+  factory _$AccountCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AccountCreateImplFromJson(json);
 
   @override
   final String name;
   @override
-  final String currency;
+  @JsonKey(name: 'category')
+  final String category;
+  @override
+  @JsonKey(name: 'accountType')
+  final String accountType;
+  @override
+  @JsonKey(name: 'parentAccountId')
+  final String? parentAccountId;
   @override
   @JsonKey()
-  final String notes;
+  final String currency;
+  @override
+  @JsonKey(name: 'icon')
+  final String icon;
+  @override
+  @JsonKey(name: 'color')
+  final String color;
+  @override
+  @JsonKey(name: 'initialBalance')
+  final String initialBalance;
+  @override
+  @JsonKey(name: 'comment')
+  final String comment;
+  @override
+  @JsonKey(name: 'status')
+  final AccountStatus? status;
 
   @override
   String toString() {
-    return 'WalletCreate(name: $name, currency: $currency, notes: $notes)';
+    return 'AccountCreate(name: $name, category: $category, accountType: $accountType, parentAccountId: $parentAccountId, currency: $currency, icon: $icon, color: $color, initialBalance: $initialBalance, comment: $comment, status: $status)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$WalletCreateImpl &&
+            other is _$AccountCreateImpl &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.accountType, accountType) ||
+                other.accountType == accountType) &&
+            (identical(other.parentAccountId, parentAccountId) ||
+                other.parentAccountId == parentAccountId) &&
             (identical(other.currency, currency) ||
                 other.currency == currency) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.initialBalance, initialBalance) ||
+                other.initialBalance == initialBalance) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.status, status) || other.status == status));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, currency, notes);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    category,
+    accountType,
+    parentAccountId,
+    currency,
+    icon,
+    color,
+    initialBalance,
+    comment,
+    status,
+  );
 
-  /// Create a copy of WalletCreate
+  /// Create a copy of AccountCreate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$WalletCreateImplCopyWith<_$WalletCreateImpl> get copyWith =>
-      __$$WalletCreateImplCopyWithImpl<_$WalletCreateImpl>(this, _$identity);
+  _$$AccountCreateImplCopyWith<_$AccountCreateImpl> get copyWith =>
+      __$$AccountCreateImplCopyWithImpl<_$AccountCreateImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$WalletCreateImplToJson(this);
+    return _$$AccountCreateImplToJson(this);
   }
 }
 
-abstract class _WalletCreate implements WalletCreate {
-  const factory _WalletCreate({
+abstract class _AccountCreate implements AccountCreate {
+  const factory _AccountCreate({
     required final String name,
-    required final String currency,
-    final String notes,
-  }) = _$WalletCreateImpl;
+    @JsonKey(name: 'category') final String category,
+    @JsonKey(name: 'accountType') final String accountType,
+    @JsonKey(name: 'parentAccountId') final String? parentAccountId,
+    final String currency,
+    @JsonKey(name: 'icon') final String icon,
+    @JsonKey(name: 'color') final String color,
+    @JsonKey(name: 'initialBalance') final String initialBalance,
+    @JsonKey(name: 'comment') final String comment,
+    @JsonKey(name: 'status') final AccountStatus? status,
+  }) = _$AccountCreateImpl;
 
-  factory _WalletCreate.fromJson(Map<String, dynamic> json) =
-      _$WalletCreateImpl.fromJson;
+  factory _AccountCreate.fromJson(Map<String, dynamic> json) =
+      _$AccountCreateImpl.fromJson;
 
   @override
   String get name;
   @override
+  @JsonKey(name: 'category')
+  String get category;
+  @override
+  @JsonKey(name: 'accountType')
+  String get accountType;
+  @override
+  @JsonKey(name: 'parentAccountId')
+  String? get parentAccountId;
+  @override
   String get currency;
   @override
-  String get notes;
+  @JsonKey(name: 'icon')
+  String get icon;
+  @override
+  @JsonKey(name: 'color')
+  String get color;
+  @override
+  @JsonKey(name: 'initialBalance')
+  String get initialBalance;
+  @override
+  @JsonKey(name: 'comment')
+  String get comment;
+  @override
+  @JsonKey(name: 'status')
+  AccountStatus? get status;
 
-  /// Create a copy of WalletCreate
+  /// Create a copy of AccountCreate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WalletCreateImplCopyWith<_$WalletCreateImpl> get copyWith =>
+  _$$AccountCreateImplCopyWith<_$AccountCreateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
-WalletUpdate _$WalletUpdateFromJson(Map<String, dynamic> json) {
-  return _WalletUpdate.fromJson(json);
+AccountUpdate _$AccountUpdateFromJson(Map<String, dynamic> json) {
+  return _AccountUpdate.fromJson(json);
 }
 
 /// @nodoc
-mixin _$WalletUpdate {
+mixin _$AccountUpdate {
   String? get name => throw _privateConstructorUsedError;
-  String? get currency => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category')
+  String? get category => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountType')
+  String? get accountType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'icon')
+  String? get icon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'color')
+  String? get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'comment')
+  String? get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hidden')
+  bool? get hidden => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder => throw _privateConstructorUsedError;
+  @JsonKey(name: 'status')
+  AccountStatus? get status => throw _privateConstructorUsedError;
 
-  /// Serializes this WalletUpdate to a JSON map.
+  /// Serializes this AccountUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of WalletUpdate
+  /// Create a copy of AccountUpdate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $WalletUpdateCopyWith<WalletUpdate> get copyWith =>
+  $AccountUpdateCopyWith<AccountUpdate> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $WalletUpdateCopyWith<$Res> {
-  factory $WalletUpdateCopyWith(
-    WalletUpdate value,
-    $Res Function(WalletUpdate) then,
-  ) = _$WalletUpdateCopyWithImpl<$Res, WalletUpdate>;
+abstract class $AccountUpdateCopyWith<$Res> {
+  factory $AccountUpdateCopyWith(
+    AccountUpdate value,
+    $Res Function(AccountUpdate) then,
+  ) = _$AccountUpdateCopyWithImpl<$Res, AccountUpdate>;
   @useResult
-  $Res call({String? name, String? currency, String? notes});
+  $Res call({
+    String? name,
+    @JsonKey(name: 'category') String? category,
+    @JsonKey(name: 'accountType') String? accountType,
+    @JsonKey(name: 'icon') String? icon,
+    @JsonKey(name: 'color') String? color,
+    @JsonKey(name: 'comment') String? comment,
+    @JsonKey(name: 'hidden') bool? hidden,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    @JsonKey(name: 'status') AccountStatus? status,
+  });
 }
 
 /// @nodoc
-class _$WalletUpdateCopyWithImpl<$Res, $Val extends WalletUpdate>
-    implements $WalletUpdateCopyWith<$Res> {
-  _$WalletUpdateCopyWithImpl(this._value, this._then);
+class _$AccountUpdateCopyWithImpl<$Res, $Val extends AccountUpdate>
+    implements $AccountUpdateCopyWith<$Res> {
+  _$AccountUpdateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of WalletUpdate
+  /// Create a copy of AccountUpdate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? name = freezed,
-    Object? currency = freezed,
-    Object? notes = freezed,
+    Object? category = freezed,
+    Object? accountType = freezed,
+    Object? icon = freezed,
+    Object? color = freezed,
+    Object? comment = freezed,
+    Object? hidden = freezed,
+    Object? displayOrder = freezed,
+    Object? status = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -267,14 +485,38 @@ class _$WalletUpdateCopyWithImpl<$Res, $Val extends WalletUpdate>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String?,
-            currency: freezed == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
+            category: freezed == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
                       as String?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            accountType: freezed == accountType
+                ? _value.accountType
+                : accountType // ignore: cast_nullable_to_non_nullable
                       as String?,
+            icon: freezed == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            comment: freezed == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            hidden: freezed == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            displayOrder: freezed == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as AccountStatus?,
           )
           as $Val,
     );
@@ -282,49 +524,89 @@ class _$WalletUpdateCopyWithImpl<$Res, $Val extends WalletUpdate>
 }
 
 /// @nodoc
-abstract class _$$WalletUpdateImplCopyWith<$Res>
-    implements $WalletUpdateCopyWith<$Res> {
-  factory _$$WalletUpdateImplCopyWith(
-    _$WalletUpdateImpl value,
-    $Res Function(_$WalletUpdateImpl) then,
-  ) = __$$WalletUpdateImplCopyWithImpl<$Res>;
+abstract class _$$AccountUpdateImplCopyWith<$Res>
+    implements $AccountUpdateCopyWith<$Res> {
+  factory _$$AccountUpdateImplCopyWith(
+    _$AccountUpdateImpl value,
+    $Res Function(_$AccountUpdateImpl) then,
+  ) = __$$AccountUpdateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? name, String? currency, String? notes});
+  $Res call({
+    String? name,
+    @JsonKey(name: 'category') String? category,
+    @JsonKey(name: 'accountType') String? accountType,
+    @JsonKey(name: 'icon') String? icon,
+    @JsonKey(name: 'color') String? color,
+    @JsonKey(name: 'comment') String? comment,
+    @JsonKey(name: 'hidden') bool? hidden,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    @JsonKey(name: 'status') AccountStatus? status,
+  });
 }
 
 /// @nodoc
-class __$$WalletUpdateImplCopyWithImpl<$Res>
-    extends _$WalletUpdateCopyWithImpl<$Res, _$WalletUpdateImpl>
-    implements _$$WalletUpdateImplCopyWith<$Res> {
-  __$$WalletUpdateImplCopyWithImpl(
-    _$WalletUpdateImpl _value,
-    $Res Function(_$WalletUpdateImpl) _then,
+class __$$AccountUpdateImplCopyWithImpl<$Res>
+    extends _$AccountUpdateCopyWithImpl<$Res, _$AccountUpdateImpl>
+    implements _$$AccountUpdateImplCopyWith<$Res> {
+  __$$AccountUpdateImplCopyWithImpl(
+    _$AccountUpdateImpl _value,
+    $Res Function(_$AccountUpdateImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of WalletUpdate
+  /// Create a copy of AccountUpdate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? name = freezed,
-    Object? currency = freezed,
-    Object? notes = freezed,
+    Object? category = freezed,
+    Object? accountType = freezed,
+    Object? icon = freezed,
+    Object? color = freezed,
+    Object? comment = freezed,
+    Object? hidden = freezed,
+    Object? displayOrder = freezed,
+    Object? status = freezed,
   }) {
     return _then(
-      _$WalletUpdateImpl(
+      _$AccountUpdateImpl(
         name: freezed == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String?,
-        currency: freezed == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
+        category: freezed == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
                   as String?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        accountType: freezed == accountType
+            ? _value.accountType
+            : accountType // ignore: cast_nullable_to_non_nullable
                   as String?,
+        icon: freezed == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        comment: freezed == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        hidden: freezed == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        displayOrder: freezed == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as AccountStatus?,
       ),
     );
   }
@@ -332,118 +614,221 @@ class __$$WalletUpdateImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$WalletUpdateImpl implements _WalletUpdate {
-  const _$WalletUpdateImpl({this.name, this.currency, this.notes});
+class _$AccountUpdateImpl implements _AccountUpdate {
+  const _$AccountUpdateImpl({
+    this.name,
+    @JsonKey(name: 'category') this.category,
+    @JsonKey(name: 'accountType') this.accountType,
+    @JsonKey(name: 'icon') this.icon,
+    @JsonKey(name: 'color') this.color,
+    @JsonKey(name: 'comment') this.comment,
+    @JsonKey(name: 'hidden') this.hidden,
+    @JsonKey(name: 'displayOrder') this.displayOrder,
+    @JsonKey(name: 'status') this.status,
+  });
 
-  factory _$WalletUpdateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WalletUpdateImplFromJson(json);
+  factory _$AccountUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AccountUpdateImplFromJson(json);
 
   @override
   final String? name;
   @override
-  final String? currency;
+  @JsonKey(name: 'category')
+  final String? category;
   @override
-  final String? notes;
+  @JsonKey(name: 'accountType')
+  final String? accountType;
+  @override
+  @JsonKey(name: 'icon')
+  final String? icon;
+  @override
+  @JsonKey(name: 'color')
+  final String? color;
+  @override
+  @JsonKey(name: 'comment')
+  final String? comment;
+  @override
+  @JsonKey(name: 'hidden')
+  final bool? hidden;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int? displayOrder;
+  @override
+  @JsonKey(name: 'status')
+  final AccountStatus? status;
 
   @override
   String toString() {
-    return 'WalletUpdate(name: $name, currency: $currency, notes: $notes)';
+    return 'AccountUpdate(name: $name, category: $category, accountType: $accountType, icon: $icon, color: $color, comment: $comment, hidden: $hidden, displayOrder: $displayOrder, status: $status)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$WalletUpdateImpl &&
+            other is _$AccountUpdateImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.accountType, accountType) ||
+                other.accountType == accountType) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.status, status) || other.status == status));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, currency, notes);
+  int get hashCode => Object.hash(
+    runtimeType,
+    name,
+    category,
+    accountType,
+    icon,
+    color,
+    comment,
+    hidden,
+    displayOrder,
+    status,
+  );
 
-  /// Create a copy of WalletUpdate
+  /// Create a copy of AccountUpdate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$WalletUpdateImplCopyWith<_$WalletUpdateImpl> get copyWith =>
-      __$$WalletUpdateImplCopyWithImpl<_$WalletUpdateImpl>(this, _$identity);
+  _$$AccountUpdateImplCopyWith<_$AccountUpdateImpl> get copyWith =>
+      __$$AccountUpdateImplCopyWithImpl<_$AccountUpdateImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$WalletUpdateImplToJson(this);
+    return _$$AccountUpdateImplToJson(this);
   }
 }
 
-abstract class _WalletUpdate implements WalletUpdate {
-  const factory _WalletUpdate({
+abstract class _AccountUpdate implements AccountUpdate {
+  const factory _AccountUpdate({
     final String? name,
-    final String? currency,
-    final String? notes,
-  }) = _$WalletUpdateImpl;
+    @JsonKey(name: 'category') final String? category,
+    @JsonKey(name: 'accountType') final String? accountType,
+    @JsonKey(name: 'icon') final String? icon,
+    @JsonKey(name: 'color') final String? color,
+    @JsonKey(name: 'comment') final String? comment,
+    @JsonKey(name: 'hidden') final bool? hidden,
+    @JsonKey(name: 'displayOrder') final int? displayOrder,
+    @JsonKey(name: 'status') final AccountStatus? status,
+  }) = _$AccountUpdateImpl;
 
-  factory _WalletUpdate.fromJson(Map<String, dynamic> json) =
-      _$WalletUpdateImpl.fromJson;
+  factory _AccountUpdate.fromJson(Map<String, dynamic> json) =
+      _$AccountUpdateImpl.fromJson;
 
   @override
   String? get name;
   @override
-  String? get currency;
+  @JsonKey(name: 'category')
+  String? get category;
   @override
-  String? get notes;
+  @JsonKey(name: 'accountType')
+  String? get accountType;
+  @override
+  @JsonKey(name: 'icon')
+  String? get icon;
+  @override
+  @JsonKey(name: 'color')
+  String? get color;
+  @override
+  @JsonKey(name: 'comment')
+  String? get comment;
+  @override
+  @JsonKey(name: 'hidden')
+  bool? get hidden;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder;
+  @override
+  @JsonKey(name: 'status')
+  AccountStatus? get status;
 
-  /// Create a copy of WalletUpdate
+  /// Create a copy of AccountUpdate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WalletUpdateImplCopyWith<_$WalletUpdateImpl> get copyWith =>
+  _$$AccountUpdateImplCopyWith<_$AccountUpdateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
-WalletOut _$WalletOutFromJson(Map<String, dynamic> json) {
-  return _WalletOut.fromJson(json);
+AccountOut _$AccountOutFromJson(Map<String, dynamic> json) {
+  return _AccountOut.fromJson(json);
 }
 
 /// @nodoc
-mixin _$WalletOut {
+mixin _$AccountOut {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category')
+  String get category => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountType')
+  String get accountType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'parentAccountId')
+  String? get parentAccountId => throw _privateConstructorUsedError;
   String get currency => throw _privateConstructorUsedError;
-  double get balance => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_archived')
-  bool get isArchived => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  @JsonKey(name: 'balance')
+  String get balance => throw _privateConstructorUsedError;
+  @JsonKey(name: 'icon')
+  String get icon => throw _privateConstructorUsedError;
+  @JsonKey(name: 'color')
+  String get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'comment')
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hidden')
+  bool get hidden => throw _privateConstructorUsedError;
+  @JsonKey(name: 'deleted')
+  bool get deleted => throw _privateConstructorUsedError;
+  @JsonKey(name: 'status')
+  AccountStatus get status => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get updatedAt => throw _privateConstructorUsedError;
 
-  /// Serializes this WalletOut to a JSON map.
+  /// Serializes this AccountOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of WalletOut
+  /// Create a copy of AccountOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $WalletOutCopyWith<WalletOut> get copyWith =>
+  $AccountOutCopyWith<AccountOut> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $WalletOutCopyWith<$Res> {
-  factory $WalletOutCopyWith(WalletOut value, $Res Function(WalletOut) then) =
-      _$WalletOutCopyWithImpl<$Res, WalletOut>;
+abstract class $AccountOutCopyWith<$Res> {
+  factory $AccountOutCopyWith(
+    AccountOut value,
+    $Res Function(AccountOut) then,
+  ) = _$AccountOutCopyWithImpl<$Res, AccountOut>;
   @useResult
   $Res call({
     String id,
     String name,
+    @JsonKey(name: 'category') String category,
+    @JsonKey(name: 'accountType') String accountType,
+    @JsonKey(name: 'parentAccountId') String? parentAccountId,
     String currency,
-    double balance,
-    @JsonKey(name: 'is_archived') bool isArchived,
-    String notes,
+    @JsonKey(name: 'balance') String balance,
+    @JsonKey(name: 'icon') String icon,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'comment') String comment,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'hidden') bool hidden,
+    @JsonKey(name: 'deleted') bool deleted,
+    @JsonKey(name: 'status') AccountStatus status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -458,26 +843,34 @@ abstract class $WalletOutCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$WalletOutCopyWithImpl<$Res, $Val extends WalletOut>
-    implements $WalletOutCopyWith<$Res> {
-  _$WalletOutCopyWithImpl(this._value, this._then);
+class _$AccountOutCopyWithImpl<$Res, $Val extends AccountOut>
+    implements $AccountOutCopyWith<$Res> {
+  _$AccountOutCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of WalletOut
+  /// Create a copy of AccountOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? category = null,
+    Object? accountType = null,
+    Object? parentAccountId = freezed,
     Object? currency = null,
     Object? balance = null,
-    Object? isArchived = null,
-    Object? notes = null,
+    Object? icon = null,
+    Object? color = null,
+    Object? comment = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? status = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -491,6 +884,18 @@ class _$WalletOutCopyWithImpl<$Res, $Val extends WalletOut>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
+            category: null == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as String,
+            accountType: null == accountType
+                ? _value.accountType
+                : accountType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            parentAccountId: freezed == parentAccountId
+                ? _value.parentAccountId
+                : parentAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             currency: null == currency
                 ? _value.currency
                 : currency // ignore: cast_nullable_to_non_nullable
@@ -498,15 +903,35 @@ class _$WalletOutCopyWithImpl<$Res, $Val extends WalletOut>
             balance: null == balance
                 ? _value.balance
                 : balance // ignore: cast_nullable_to_non_nullable
-                      as double,
-            isArchived: null == isArchived
-                ? _value.isArchived
-                : isArchived // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
                       as String,
+            icon: null == icon
+                ? _value.icon
+                : icon // ignore: cast_nullable_to_non_nullable
+                      as String,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            hidden: null == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            deleted: null == deleted
+                ? _value.deleted
+                : deleted // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as AccountStatus,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -522,21 +947,29 @@ class _$WalletOutCopyWithImpl<$Res, $Val extends WalletOut>
 }
 
 /// @nodoc
-abstract class _$$WalletOutImplCopyWith<$Res>
-    implements $WalletOutCopyWith<$Res> {
-  factory _$$WalletOutImplCopyWith(
-    _$WalletOutImpl value,
-    $Res Function(_$WalletOutImpl) then,
-  ) = __$$WalletOutImplCopyWithImpl<$Res>;
+abstract class _$$AccountOutImplCopyWith<$Res>
+    implements $AccountOutCopyWith<$Res> {
+  factory _$$AccountOutImplCopyWith(
+    _$AccountOutImpl value,
+    $Res Function(_$AccountOutImpl) then,
+  ) = __$$AccountOutImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
     String id,
     String name,
+    @JsonKey(name: 'category') String category,
+    @JsonKey(name: 'accountType') String accountType,
+    @JsonKey(name: 'parentAccountId') String? parentAccountId,
     String currency,
-    double balance,
-    @JsonKey(name: 'is_archived') bool isArchived,
-    String notes,
+    @JsonKey(name: 'balance') String balance,
+    @JsonKey(name: 'icon') String icon,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'comment') String comment,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'hidden') bool hidden,
+    @JsonKey(name: 'deleted') bool deleted,
+    @JsonKey(name: 'status') AccountStatus status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -551,30 +984,38 @@ abstract class _$$WalletOutImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$WalletOutImplCopyWithImpl<$Res>
-    extends _$WalletOutCopyWithImpl<$Res, _$WalletOutImpl>
-    implements _$$WalletOutImplCopyWith<$Res> {
-  __$$WalletOutImplCopyWithImpl(
-    _$WalletOutImpl _value,
-    $Res Function(_$WalletOutImpl) _then,
+class __$$AccountOutImplCopyWithImpl<$Res>
+    extends _$AccountOutCopyWithImpl<$Res, _$AccountOutImpl>
+    implements _$$AccountOutImplCopyWith<$Res> {
+  __$$AccountOutImplCopyWithImpl(
+    _$AccountOutImpl _value,
+    $Res Function(_$AccountOutImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of WalletOut
+  /// Create a copy of AccountOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? category = null,
+    Object? accountType = null,
+    Object? parentAccountId = freezed,
     Object? currency = null,
     Object? balance = null,
-    Object? isArchived = null,
-    Object? notes = null,
+    Object? icon = null,
+    Object? color = null,
+    Object? comment = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? status = null,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
     return _then(
-      _$WalletOutImpl(
+      _$AccountOutImpl(
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
@@ -583,6 +1024,18 @@ class __$$WalletOutImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        category: null == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as String,
+        accountType: null == accountType
+            ? _value.accountType
+            : accountType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        parentAccountId: freezed == parentAccountId
+            ? _value.parentAccountId
+            : parentAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         currency: null == currency
             ? _value.currency
             : currency // ignore: cast_nullable_to_non_nullable
@@ -590,15 +1043,35 @@ class __$$WalletOutImplCopyWithImpl<$Res>
         balance: null == balance
             ? _value.balance
             : balance // ignore: cast_nullable_to_non_nullable
-                  as double,
-        isArchived: null == isArchived
-            ? _value.isArchived
-            : isArchived // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
                   as String,
+        icon: null == icon
+            ? _value.icon
+            : icon // ignore: cast_nullable_to_non_nullable
+                  as String,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        hidden: null == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        deleted: null == deleted
+            ? _value.deleted
+            : deleted // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as AccountStatus,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -614,14 +1087,22 @@ class __$$WalletOutImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$WalletOutImpl implements _WalletOut {
-  const _$WalletOutImpl({
+class _$AccountOutImpl implements _AccountOut {
+  const _$AccountOutImpl({
     required this.id,
     required this.name,
-    required this.currency,
-    this.balance = 0.0,
-    @JsonKey(name: 'is_archived') this.isArchived = false,
-    this.notes = '',
+    @JsonKey(name: 'category') this.category = '',
+    @JsonKey(name: 'accountType') this.accountType = '',
+    @JsonKey(name: 'parentAccountId') this.parentAccountId,
+    this.currency = 'eur',
+    @JsonKey(name: 'balance') this.balance = '0',
+    @JsonKey(name: 'icon') this.icon = '0',
+    @JsonKey(name: 'color') this.color = '#9E9E9E',
+    @JsonKey(name: 'comment') this.comment = '',
+    @JsonKey(name: 'displayOrder') this.displayOrder = 0,
+    @JsonKey(name: 'hidden') this.hidden = false,
+    @JsonKey(name: 'deleted') this.deleted = false,
+    @JsonKey(name: 'status') this.status = AccountStatus.active,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -634,24 +1115,49 @@ class _$WalletOutImpl implements _WalletOut {
     this.updatedAt,
   });
 
-  factory _$WalletOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$WalletOutImplFromJson(json);
+  factory _$AccountOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AccountOutImplFromJson(json);
 
   @override
   final String id;
   @override
   final String name;
   @override
+  @JsonKey(name: 'category')
+  final String category;
+  @override
+  @JsonKey(name: 'accountType')
+  final String accountType;
+  @override
+  @JsonKey(name: 'parentAccountId')
+  final String? parentAccountId;
+  @override
+  @JsonKey()
   final String currency;
   @override
-  @JsonKey()
-  final double balance;
+  @JsonKey(name: 'balance')
+  final String balance;
   @override
-  @JsonKey(name: 'is_archived')
-  final bool isArchived;
+  @JsonKey(name: 'icon')
+  final String icon;
   @override
-  @JsonKey()
-  final String notes;
+  @JsonKey(name: 'color')
+  final String color;
+  @override
+  @JsonKey(name: 'comment')
+  final String comment;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+  @override
+  @JsonKey(name: 'hidden')
+  final bool hidden;
+  @override
+  @JsonKey(name: 'deleted')
+  final bool deleted;
+  @override
+  @JsonKey(name: 'status')
+  final AccountStatus status;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
@@ -661,22 +1167,33 @@ class _$WalletOutImpl implements _WalletOut {
 
   @override
   String toString() {
-    return 'WalletOut(id: $id, name: $name, currency: $currency, balance: $balance, isArchived: $isArchived, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'AccountOut(id: $id, name: $name, category: $category, accountType: $accountType, parentAccountId: $parentAccountId, currency: $currency, balance: $balance, icon: $icon, color: $color, comment: $comment, displayOrder: $displayOrder, hidden: $hidden, deleted: $deleted, status: $status, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$WalletOutImpl &&
+            other is _$AccountOutImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
+            (identical(other.accountType, accountType) ||
+                other.accountType == accountType) &&
+            (identical(other.parentAccountId, parentAccountId) ||
+                other.parentAccountId == parentAccountId) &&
             (identical(other.currency, currency) ||
                 other.currency == currency) &&
             (identical(other.balance, balance) || other.balance == balance) &&
-            (identical(other.isArchived, isArchived) ||
-                other.isArchived == isArchived) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
+            (identical(other.deleted, deleted) || other.deleted == deleted) &&
+            (identical(other.status, status) || other.status == status) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -689,36 +1206,52 @@ class _$WalletOutImpl implements _WalletOut {
     runtimeType,
     id,
     name,
+    category,
+    accountType,
+    parentAccountId,
     currency,
     balance,
-    isArchived,
-    notes,
+    icon,
+    color,
+    comment,
+    displayOrder,
+    hidden,
+    deleted,
+    status,
     createdAt,
     updatedAt,
   );
 
-  /// Create a copy of WalletOut
+  /// Create a copy of AccountOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$WalletOutImplCopyWith<_$WalletOutImpl> get copyWith =>
-      __$$WalletOutImplCopyWithImpl<_$WalletOutImpl>(this, _$identity);
+  _$$AccountOutImplCopyWith<_$AccountOutImpl> get copyWith =>
+      __$$AccountOutImplCopyWithImpl<_$AccountOutImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$WalletOutImplToJson(this);
+    return _$$AccountOutImplToJson(this);
   }
 }
 
-abstract class _WalletOut implements WalletOut {
-  const factory _WalletOut({
+abstract class _AccountOut implements AccountOut {
+  const factory _AccountOut({
     required final String id,
     required final String name,
-    required final String currency,
-    final double balance,
-    @JsonKey(name: 'is_archived') final bool isArchived,
-    final String notes,
+    @JsonKey(name: 'category') final String category,
+    @JsonKey(name: 'accountType') final String accountType,
+    @JsonKey(name: 'parentAccountId') final String? parentAccountId,
+    final String currency,
+    @JsonKey(name: 'balance') final String balance,
+    @JsonKey(name: 'icon') final String icon,
+    @JsonKey(name: 'color') final String color,
+    @JsonKey(name: 'comment') final String comment,
+    @JsonKey(name: 'displayOrder') final int displayOrder,
+    @JsonKey(name: 'hidden') final bool hidden,
+    @JsonKey(name: 'deleted') final bool deleted,
+    @JsonKey(name: 'status') final AccountStatus status,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -729,24 +1262,50 @@ abstract class _WalletOut implements WalletOut {
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? updatedAt,
-  }) = _$WalletOutImpl;
+  }) = _$AccountOutImpl;
 
-  factory _WalletOut.fromJson(Map<String, dynamic> json) =
-      _$WalletOutImpl.fromJson;
+  factory _AccountOut.fromJson(Map<String, dynamic> json) =
+      _$AccountOutImpl.fromJson;
 
   @override
   String get id;
   @override
   String get name;
   @override
+  @JsonKey(name: 'category')
+  String get category;
+  @override
+  @JsonKey(name: 'accountType')
+  String get accountType;
+  @override
+  @JsonKey(name: 'parentAccountId')
+  String? get parentAccountId;
+  @override
   String get currency;
   @override
-  double get balance;
+  @JsonKey(name: 'balance')
+  String get balance;
   @override
-  @JsonKey(name: 'is_archived')
-  bool get isArchived;
+  @JsonKey(name: 'icon')
+  String get icon;
   @override
-  String get notes;
+  @JsonKey(name: 'color')
+  String get color;
+  @override
+  @JsonKey(name: 'comment')
+  String get comment;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+  @override
+  @JsonKey(name: 'hidden')
+  bool get hidden;
+  @override
+  @JsonKey(name: 'deleted')
+  bool get deleted;
+  @override
+  @JsonKey(name: 'status')
+  AccountStatus get status;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;
@@ -754,12 +1313,838 @@ abstract class _WalletOut implements WalletOut {
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get updatedAt;
 
-  /// Create a copy of WalletOut
+  /// Create a copy of AccountOut
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$WalletOutImplCopyWith<_$WalletOutImpl> get copyWith =>
+  _$$AccountOutImplCopyWith<_$AccountOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+AccountBalanceOut _$AccountBalanceOutFromJson(Map<String, dynamic> json) {
+  return _AccountBalanceOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AccountBalanceOut {
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'balance')
+  String get balance => throw _privateConstructorUsedError;
+
+  /// Serializes this AccountBalanceOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AccountBalanceOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AccountBalanceOutCopyWith<AccountBalanceOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AccountBalanceOutCopyWith<$Res> {
+  factory $AccountBalanceOutCopyWith(
+    AccountBalanceOut value,
+    $Res Function(AccountBalanceOut) then,
+  ) = _$AccountBalanceOutCopyWithImpl<$Res, AccountBalanceOut>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'balance') String balance,
+  });
+}
+
+/// @nodoc
+class _$AccountBalanceOutCopyWithImpl<$Res, $Val extends AccountBalanceOut>
+    implements $AccountBalanceOutCopyWith<$Res> {
+  _$AccountBalanceOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AccountBalanceOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? accountId = null, Object? balance = null}) {
+    return _then(
+      _value.copyWith(
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            balance: null == balance
+                ? _value.balance
+                : balance // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AccountBalanceOutImplCopyWith<$Res>
+    implements $AccountBalanceOutCopyWith<$Res> {
+  factory _$$AccountBalanceOutImplCopyWith(
+    _$AccountBalanceOutImpl value,
+    $Res Function(_$AccountBalanceOutImpl) then,
+  ) = __$$AccountBalanceOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'balance') String balance,
+  });
+}
+
+/// @nodoc
+class __$$AccountBalanceOutImplCopyWithImpl<$Res>
+    extends _$AccountBalanceOutCopyWithImpl<$Res, _$AccountBalanceOutImpl>
+    implements _$$AccountBalanceOutImplCopyWith<$Res> {
+  __$$AccountBalanceOutImplCopyWithImpl(
+    _$AccountBalanceOutImpl _value,
+    $Res Function(_$AccountBalanceOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AccountBalanceOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? accountId = null, Object? balance = null}) {
+    return _then(
+      _$AccountBalanceOutImpl(
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        balance: null == balance
+            ? _value.balance
+            : balance // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AccountBalanceOutImpl implements _AccountBalanceOut {
+  const _$AccountBalanceOutImpl({
+    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'balance') this.balance = '0',
+  });
+
+  factory _$AccountBalanceOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AccountBalanceOutImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'accountId')
+  final String accountId;
+  @override
+  @JsonKey(name: 'balance')
+  final String balance;
+
+  @override
+  String toString() {
+    return 'AccountBalanceOut(accountId: $accountId, balance: $balance)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AccountBalanceOutImpl &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.balance, balance) || other.balance == balance));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, accountId, balance);
+
+  /// Create a copy of AccountBalanceOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AccountBalanceOutImplCopyWith<_$AccountBalanceOutImpl> get copyWith =>
+      __$$AccountBalanceOutImplCopyWithImpl<_$AccountBalanceOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AccountBalanceOutImplToJson(this);
+  }
+}
+
+abstract class _AccountBalanceOut implements AccountBalanceOut {
+  const factory _AccountBalanceOut({
+    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'balance') final String balance,
+  }) = _$AccountBalanceOutImpl;
+
+  factory _AccountBalanceOut.fromJson(Map<String, dynamic> json) =
+      _$AccountBalanceOutImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'accountId')
+  String get accountId;
+  @override
+  @JsonKey(name: 'balance')
+  String get balance;
+
+  /// Create a copy of AccountBalanceOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AccountBalanceOutImplCopyWith<_$AccountBalanceOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MoveTransactionsRequest _$MoveTransactionsRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _MoveTransactionsRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MoveTransactionsRequest {
+  @JsonKey(name: 'targetAccountId')
+  String get targetAccountId => throw _privateConstructorUsedError;
+
+  /// Serializes this MoveTransactionsRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MoveTransactionsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MoveTransactionsRequestCopyWith<MoveTransactionsRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MoveTransactionsRequestCopyWith<$Res> {
+  factory $MoveTransactionsRequestCopyWith(
+    MoveTransactionsRequest value,
+    $Res Function(MoveTransactionsRequest) then,
+  ) = _$MoveTransactionsRequestCopyWithImpl<$Res, MoveTransactionsRequest>;
+  @useResult
+  $Res call({@JsonKey(name: 'targetAccountId') String targetAccountId});
+}
+
+/// @nodoc
+class _$MoveTransactionsRequestCopyWithImpl<
+  $Res,
+  $Val extends MoveTransactionsRequest
+>
+    implements $MoveTransactionsRequestCopyWith<$Res> {
+  _$MoveTransactionsRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MoveTransactionsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? targetAccountId = null}) {
+    return _then(
+      _value.copyWith(
+            targetAccountId: null == targetAccountId
+                ? _value.targetAccountId
+                : targetAccountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MoveTransactionsRequestImplCopyWith<$Res>
+    implements $MoveTransactionsRequestCopyWith<$Res> {
+  factory _$$MoveTransactionsRequestImplCopyWith(
+    _$MoveTransactionsRequestImpl value,
+    $Res Function(_$MoveTransactionsRequestImpl) then,
+  ) = __$$MoveTransactionsRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({@JsonKey(name: 'targetAccountId') String targetAccountId});
+}
+
+/// @nodoc
+class __$$MoveTransactionsRequestImplCopyWithImpl<$Res>
+    extends
+        _$MoveTransactionsRequestCopyWithImpl<
+          $Res,
+          _$MoveTransactionsRequestImpl
+        >
+    implements _$$MoveTransactionsRequestImplCopyWith<$Res> {
+  __$$MoveTransactionsRequestImplCopyWithImpl(
+    _$MoveTransactionsRequestImpl _value,
+    $Res Function(_$MoveTransactionsRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MoveTransactionsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? targetAccountId = null}) {
+    return _then(
+      _$MoveTransactionsRequestImpl(
+        targetAccountId: null == targetAccountId
+            ? _value.targetAccountId
+            : targetAccountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MoveTransactionsRequestImpl implements _MoveTransactionsRequest {
+  const _$MoveTransactionsRequestImpl({
+    @JsonKey(name: 'targetAccountId') required this.targetAccountId,
+  });
+
+  factory _$MoveTransactionsRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MoveTransactionsRequestImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'targetAccountId')
+  final String targetAccountId;
+
+  @override
+  String toString() {
+    return 'MoveTransactionsRequest(targetAccountId: $targetAccountId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MoveTransactionsRequestImpl &&
+            (identical(other.targetAccountId, targetAccountId) ||
+                other.targetAccountId == targetAccountId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, targetAccountId);
+
+  /// Create a copy of MoveTransactionsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MoveTransactionsRequestImplCopyWith<_$MoveTransactionsRequestImpl>
+  get copyWith =>
+      __$$MoveTransactionsRequestImplCopyWithImpl<
+        _$MoveTransactionsRequestImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MoveTransactionsRequestImplToJson(this);
+  }
+}
+
+abstract class _MoveTransactionsRequest implements MoveTransactionsRequest {
+  const factory _MoveTransactionsRequest({
+    @JsonKey(name: 'targetAccountId') required final String targetAccountId,
+  }) = _$MoveTransactionsRequestImpl;
+
+  factory _MoveTransactionsRequest.fromJson(Map<String, dynamic> json) =
+      _$MoveTransactionsRequestImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'targetAccountId')
+  String get targetAccountId;
+
+  /// Create a copy of MoveTransactionsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MoveTransactionsRequestImplCopyWith<_$MoveTransactionsRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ReconciliationRow _$ReconciliationRowFromJson(Map<String, dynamic> json) {
+  return _ReconciliationRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ReconciliationRow {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'amount')
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'runningBalance')
+  String get runningBalance => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+
+  /// Serializes this ReconciliationRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ReconciliationRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ReconciliationRowCopyWith<ReconciliationRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ReconciliationRowCopyWith<$Res> {
+  factory $ReconciliationRowCopyWith(
+    ReconciliationRow value,
+    $Res Function(ReconciliationRow) then,
+  ) = _$ReconciliationRowCopyWithImpl<$Res, ReconciliationRow>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'runningBalance') String runningBalance,
+    String comment,
+  });
+}
+
+/// @nodoc
+class _$ReconciliationRowCopyWithImpl<$Res, $Val extends ReconciliationRow>
+    implements $ReconciliationRowCopyWith<$Res> {
+  _$ReconciliationRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ReconciliationRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionTime = null,
+    Object? amount = null,
+    Object? runningBalance = null,
+    Object? comment = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionTime: null == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            runningBalance: null == runningBalance
+                ? _value.runningBalance
+                : runningBalance // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ReconciliationRowImplCopyWith<$Res>
+    implements $ReconciliationRowCopyWith<$Res> {
+  factory _$$ReconciliationRowImplCopyWith(
+    _$ReconciliationRowImpl value,
+    $Res Function(_$ReconciliationRowImpl) then,
+  ) = __$$ReconciliationRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'runningBalance') String runningBalance,
+    String comment,
+  });
+}
+
+/// @nodoc
+class __$$ReconciliationRowImplCopyWithImpl<$Res>
+    extends _$ReconciliationRowCopyWithImpl<$Res, _$ReconciliationRowImpl>
+    implements _$$ReconciliationRowImplCopyWith<$Res> {
+  __$$ReconciliationRowImplCopyWithImpl(
+    _$ReconciliationRowImpl _value,
+    $Res Function(_$ReconciliationRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ReconciliationRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionTime = null,
+    Object? amount = null,
+    Object? runningBalance = null,
+    Object? comment = null,
+  }) {
+    return _then(
+      _$ReconciliationRowImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionTime: null == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        runningBalance: null == runningBalance
+            ? _value.runningBalance
+            : runningBalance // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ReconciliationRowImpl implements _ReconciliationRow {
+  const _$ReconciliationRowImpl({
+    required this.id,
+    @JsonKey(name: 'transactionTime') this.transactionTime = '0',
+    @JsonKey(name: 'amount') this.amount = '0',
+    @JsonKey(name: 'runningBalance') this.runningBalance = '0',
+    this.comment = '',
+  });
+
+  factory _$ReconciliationRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ReconciliationRowImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String transactionTime;
+  @override
+  @JsonKey(name: 'amount')
+  final String amount;
+  @override
+  @JsonKey(name: 'runningBalance')
+  final String runningBalance;
+  @override
+  @JsonKey()
+  final String comment;
+
+  @override
+  String toString() {
+    return 'ReconciliationRow(id: $id, transactionTime: $transactionTime, amount: $amount, runningBalance: $runningBalance, comment: $comment)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReconciliationRowImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.runningBalance, runningBalance) ||
+                other.runningBalance == runningBalance) &&
+            (identical(other.comment, comment) || other.comment == comment));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    transactionTime,
+    amount,
+    runningBalance,
+    comment,
+  );
+
+  /// Create a copy of ReconciliationRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReconciliationRowImplCopyWith<_$ReconciliationRowImpl> get copyWith =>
+      __$$ReconciliationRowImplCopyWithImpl<_$ReconciliationRowImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ReconciliationRowImplToJson(this);
+  }
+}
+
+abstract class _ReconciliationRow implements ReconciliationRow {
+  const factory _ReconciliationRow({
+    required final String id,
+    @JsonKey(name: 'transactionTime') final String transactionTime,
+    @JsonKey(name: 'amount') final String amount,
+    @JsonKey(name: 'runningBalance') final String runningBalance,
+    final String comment,
+  }) = _$ReconciliationRowImpl;
+
+  factory _ReconciliationRow.fromJson(Map<String, dynamic> json) =
+      _$ReconciliationRowImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime;
+  @override
+  @JsonKey(name: 'amount')
+  String get amount;
+  @override
+  @JsonKey(name: 'runningBalance')
+  String get runningBalance;
+  @override
+  String get comment;
+
+  /// Create a copy of ReconciliationRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ReconciliationRowImplCopyWith<_$ReconciliationRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ReconciliationStatement _$ReconciliationStatementFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ReconciliationStatement.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ReconciliationStatement {
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  List<ReconciliationRow> get rows => throw _privateConstructorUsedError;
+
+  /// Serializes this ReconciliationStatement to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ReconciliationStatement
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ReconciliationStatementCopyWith<ReconciliationStatement> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ReconciliationStatementCopyWith<$Res> {
+  factory $ReconciliationStatementCopyWith(
+    ReconciliationStatement value,
+    $Res Function(ReconciliationStatement) then,
+  ) = _$ReconciliationStatementCopyWithImpl<$Res, ReconciliationStatement>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'accountId') String accountId,
+    List<ReconciliationRow> rows,
+  });
+}
+
+/// @nodoc
+class _$ReconciliationStatementCopyWithImpl<
+  $Res,
+  $Val extends ReconciliationStatement
+>
+    implements $ReconciliationStatementCopyWith<$Res> {
+  _$ReconciliationStatementCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ReconciliationStatement
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? accountId = null, Object? rows = null}) {
+    return _then(
+      _value.copyWith(
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            rows: null == rows
+                ? _value.rows
+                : rows // ignore: cast_nullable_to_non_nullable
+                      as List<ReconciliationRow>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ReconciliationStatementImplCopyWith<$Res>
+    implements $ReconciliationStatementCopyWith<$Res> {
+  factory _$$ReconciliationStatementImplCopyWith(
+    _$ReconciliationStatementImpl value,
+    $Res Function(_$ReconciliationStatementImpl) then,
+  ) = __$$ReconciliationStatementImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'accountId') String accountId,
+    List<ReconciliationRow> rows,
+  });
+}
+
+/// @nodoc
+class __$$ReconciliationStatementImplCopyWithImpl<$Res>
+    extends
+        _$ReconciliationStatementCopyWithImpl<
+          $Res,
+          _$ReconciliationStatementImpl
+        >
+    implements _$$ReconciliationStatementImplCopyWith<$Res> {
+  __$$ReconciliationStatementImplCopyWithImpl(
+    _$ReconciliationStatementImpl _value,
+    $Res Function(_$ReconciliationStatementImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ReconciliationStatement
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? accountId = null, Object? rows = null}) {
+    return _then(
+      _$ReconciliationStatementImpl(
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        rows: null == rows
+            ? _value._rows
+            : rows // ignore: cast_nullable_to_non_nullable
+                  as List<ReconciliationRow>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ReconciliationStatementImpl implements _ReconciliationStatement {
+  const _$ReconciliationStatementImpl({
+    @JsonKey(name: 'accountId') required this.accountId,
+    final List<ReconciliationRow> rows = const <ReconciliationRow>[],
+  }) : _rows = rows;
+
+  factory _$ReconciliationStatementImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ReconciliationStatementImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'accountId')
+  final String accountId;
+  final List<ReconciliationRow> _rows;
+  @override
+  @JsonKey()
+  List<ReconciliationRow> get rows {
+    if (_rows is EqualUnmodifiableListView) return _rows;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_rows);
+  }
+
+  @override
+  String toString() {
+    return 'ReconciliationStatement(accountId: $accountId, rows: $rows)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReconciliationStatementImpl &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            const DeepCollectionEquality().equals(other._rows, _rows));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    accountId,
+    const DeepCollectionEquality().hash(_rows),
+  );
+
+  /// Create a copy of ReconciliationStatement
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReconciliationStatementImplCopyWith<_$ReconciliationStatementImpl>
+  get copyWith =>
+      __$$ReconciliationStatementImplCopyWithImpl<
+        _$ReconciliationStatementImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ReconciliationStatementImplToJson(this);
+  }
+}
+
+abstract class _ReconciliationStatement implements ReconciliationStatement {
+  const factory _ReconciliationStatement({
+    @JsonKey(name: 'accountId') required final String accountId,
+    final List<ReconciliationRow> rows,
+  }) = _$ReconciliationStatementImpl;
+
+  factory _ReconciliationStatement.fromJson(Map<String, dynamic> json) =
+      _$ReconciliationStatementImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'accountId')
+  String get accountId;
+  @override
+  List<ReconciliationRow> get rows;
+
+  /// Create a copy of ReconciliationStatement
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ReconciliationStatementImplCopyWith<_$ReconciliationStatementImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 CategoryCreate _$CategoryCreateFromJson(Map<String, dynamic> json) {
@@ -1594,22 +2979,22 @@ TransactionOut _$TransactionOutFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$TransactionOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'wallet_id')
-  String get walletId => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
   TransactionType get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String get payee => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  @JsonKey(name: 'attachment_url')
-  String? get attachmentUrl => throw _privateConstructorUsedError;
-  @JsonKey(name: 'dest_wallet_id')
-  String? get destWalletId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'dest_amount')
-  double? get destAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'fx_rate')
-  double? get fxRate => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sourceAccountId')
+  String? get sourceAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destinationAccountId')
+  String? get destinationAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destinationAmount')
+  String? get destinationAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rate')
+  String? get rate => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get date => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -1634,16 +3019,16 @@ abstract class $TransactionOutCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
+    @JsonKey(name: 'accountId') String accountId,
+    String amount,
     TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String payee,
-    String notes,
-    @JsonKey(name: 'attachment_url') String? attachmentUrl,
-    @JsonKey(name: 'dest_wallet_id') String? destWalletId,
-    @JsonKey(name: 'dest_amount') double? destAmount,
-    @JsonKey(name: 'fx_rate') double? fxRate,
+    String comment,
+    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') String? destinationAmount,
+    @JsonKey(name: 'rate') String? rate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1673,16 +3058,16 @@ class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
   @override
   $Res call({
     Object? id = null,
-    Object? walletId = null,
+    Object? accountId = null,
     Object? amount = null,
     Object? type = null,
     Object? categoryId = freezed,
     Object? payee = null,
-    Object? notes = null,
-    Object? attachmentUrl = freezed,
-    Object? destWalletId = freezed,
-    Object? destAmount = freezed,
-    Object? fxRate = freezed,
+    Object? comment = null,
+    Object? sourceAccountId = freezed,
+    Object? destinationAccountId = freezed,
+    Object? destinationAmount = freezed,
+    Object? rate = freezed,
     Object? date = freezed,
     Object? createdAt = freezed,
   }) {
@@ -1692,14 +3077,14 @@ class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            walletId: null == walletId
-                ? _value.walletId
-                : walletId // ignore: cast_nullable_to_non_nullable
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
                       as String,
             amount: null == amount
                 ? _value.amount
                 : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
+                      as String,
             type: null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -1712,26 +3097,26 @@ class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
                 ? _value.payee
                 : payee // ignore: cast_nullable_to_non_nullable
                       as String,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
                       as String,
-            attachmentUrl: freezed == attachmentUrl
-                ? _value.attachmentUrl
-                : attachmentUrl // ignore: cast_nullable_to_non_nullable
+            sourceAccountId: freezed == sourceAccountId
+                ? _value.sourceAccountId
+                : sourceAccountId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            destWalletId: freezed == destWalletId
-                ? _value.destWalletId
-                : destWalletId // ignore: cast_nullable_to_non_nullable
+            destinationAccountId: freezed == destinationAccountId
+                ? _value.destinationAccountId
+                : destinationAccountId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            destAmount: freezed == destAmount
-                ? _value.destAmount
-                : destAmount // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            fxRate: freezed == fxRate
-                ? _value.fxRate
-                : fxRate // ignore: cast_nullable_to_non_nullable
-                      as double?,
+            destinationAmount: freezed == destinationAmount
+                ? _value.destinationAmount
+                : destinationAmount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            rate: freezed == rate
+                ? _value.rate
+                : rate // ignore: cast_nullable_to_non_nullable
+                      as String?,
             date: freezed == date
                 ? _value.date
                 : date // ignore: cast_nullable_to_non_nullable
@@ -1757,16 +3142,16 @@ abstract class _$$TransactionOutImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
+    @JsonKey(name: 'accountId') String accountId,
+    String amount,
     TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String payee,
-    String notes,
-    @JsonKey(name: 'attachment_url') String? attachmentUrl,
-    @JsonKey(name: 'dest_wallet_id') String? destWalletId,
-    @JsonKey(name: 'dest_amount') double? destAmount,
-    @JsonKey(name: 'fx_rate') double? fxRate,
+    String comment,
+    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') String? destinationAmount,
+    @JsonKey(name: 'rate') String? rate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1795,16 +3180,16 @@ class __$$TransactionOutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? walletId = null,
+    Object? accountId = null,
     Object? amount = null,
     Object? type = null,
     Object? categoryId = freezed,
     Object? payee = null,
-    Object? notes = null,
-    Object? attachmentUrl = freezed,
-    Object? destWalletId = freezed,
-    Object? destAmount = freezed,
-    Object? fxRate = freezed,
+    Object? comment = null,
+    Object? sourceAccountId = freezed,
+    Object? destinationAccountId = freezed,
+    Object? destinationAmount = freezed,
+    Object? rate = freezed,
     Object? date = freezed,
     Object? createdAt = freezed,
   }) {
@@ -1814,14 +3199,14 @@ class __$$TransactionOutImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        walletId: null == walletId
-            ? _value.walletId
-            : walletId // ignore: cast_nullable_to_non_nullable
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
                   as String,
         amount: null == amount
             ? _value.amount
             : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
+                  as String,
         type: null == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -1834,26 +3219,26 @@ class __$$TransactionOutImplCopyWithImpl<$Res>
             ? _value.payee
             : payee // ignore: cast_nullable_to_non_nullable
                   as String,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
                   as String,
-        attachmentUrl: freezed == attachmentUrl
-            ? _value.attachmentUrl
-            : attachmentUrl // ignore: cast_nullable_to_non_nullable
+        sourceAccountId: freezed == sourceAccountId
+            ? _value.sourceAccountId
+            : sourceAccountId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        destWalletId: freezed == destWalletId
-            ? _value.destWalletId
-            : destWalletId // ignore: cast_nullable_to_non_nullable
+        destinationAccountId: freezed == destinationAccountId
+            ? _value.destinationAccountId
+            : destinationAccountId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        destAmount: freezed == destAmount
-            ? _value.destAmount
-            : destAmount // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        fxRate: freezed == fxRate
-            ? _value.fxRate
-            : fxRate // ignore: cast_nullable_to_non_nullable
-                  as double?,
+        destinationAmount: freezed == destinationAmount
+            ? _value.destinationAmount
+            : destinationAmount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        rate: freezed == rate
+            ? _value.rate
+            : rate // ignore: cast_nullable_to_non_nullable
+                  as String?,
         date: freezed == date
             ? _value.date
             : date // ignore: cast_nullable_to_non_nullable
@@ -1872,16 +3257,16 @@ class __$$TransactionOutImplCopyWithImpl<$Res>
 class _$TransactionOutImpl implements _TransactionOut {
   const _$TransactionOutImpl({
     required this.id,
-    @JsonKey(name: 'wallet_id') required this.walletId,
+    @JsonKey(name: 'accountId') required this.accountId,
     required this.amount,
     required this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.payee = '',
-    this.notes = '',
-    @JsonKey(name: 'attachment_url') this.attachmentUrl,
-    @JsonKey(name: 'dest_wallet_id') this.destWalletId,
-    @JsonKey(name: 'dest_amount') this.destAmount,
-    @JsonKey(name: 'fx_rate') this.fxRate,
+    this.comment = '',
+    @JsonKey(name: 'sourceAccountId') this.sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') this.destinationAccountId,
+    @JsonKey(name: 'destinationAmount') this.destinationAmount,
+    @JsonKey(name: 'rate') this.rate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -1900,33 +3285,33 @@ class _$TransactionOutImpl implements _TransactionOut {
   @override
   final String id;
   @override
-  @JsonKey(name: 'wallet_id')
-  final String walletId;
+  @JsonKey(name: 'accountId')
+  final String accountId;
   @override
-  final double amount;
+  final String amount;
   @override
   final TransactionType type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   @JsonKey()
   final String payee;
   @override
   @JsonKey()
-  final String notes;
+  final String comment;
   @override
-  @JsonKey(name: 'attachment_url')
-  final String? attachmentUrl;
+  @JsonKey(name: 'sourceAccountId')
+  final String? sourceAccountId;
   @override
-  @JsonKey(name: 'dest_wallet_id')
-  final String? destWalletId;
+  @JsonKey(name: 'destinationAccountId')
+  final String? destinationAccountId;
   @override
-  @JsonKey(name: 'dest_amount')
-  final double? destAmount;
+  @JsonKey(name: 'destinationAmount')
+  final String? destinationAmount;
   @override
-  @JsonKey(name: 'fx_rate')
-  final double? fxRate;
+  @JsonKey(name: 'rate')
+  final String? rate;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? date;
@@ -1936,7 +3321,7 @@ class _$TransactionOutImpl implements _TransactionOut {
 
   @override
   String toString() {
-    return 'TransactionOut(id: $id, walletId: $walletId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, notes: $notes, attachmentUrl: $attachmentUrl, destWalletId: $destWalletId, destAmount: $destAmount, fxRate: $fxRate, date: $date, createdAt: $createdAt)';
+    return 'TransactionOut(id: $id, accountId: $accountId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, sourceAccountId: $sourceAccountId, destinationAccountId: $destinationAccountId, destinationAmount: $destinationAmount, rate: $rate, date: $date, createdAt: $createdAt)';
   }
 
   @override
@@ -1945,21 +3330,21 @@ class _$TransactionOutImpl implements _TransactionOut {
         (other.runtimeType == runtimeType &&
             other is _$TransactionOutImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.walletId, walletId) ||
-                other.walletId == walletId) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
             (identical(other.amount, amount) || other.amount == amount) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.attachmentUrl, attachmentUrl) ||
-                other.attachmentUrl == attachmentUrl) &&
-            (identical(other.destWalletId, destWalletId) ||
-                other.destWalletId == destWalletId) &&
-            (identical(other.destAmount, destAmount) ||
-                other.destAmount == destAmount) &&
-            (identical(other.fxRate, fxRate) || other.fxRate == fxRate) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.sourceAccountId, sourceAccountId) ||
+                other.sourceAccountId == sourceAccountId) &&
+            (identical(other.destinationAccountId, destinationAccountId) ||
+                other.destinationAccountId == destinationAccountId) &&
+            (identical(other.destinationAmount, destinationAmount) ||
+                other.destinationAmount == destinationAmount) &&
+            (identical(other.rate, rate) || other.rate == rate) &&
             (identical(other.date, date) || other.date == date) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
@@ -1970,16 +3355,16 @@ class _$TransactionOutImpl implements _TransactionOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    walletId,
+    accountId,
     amount,
     type,
     categoryId,
     payee,
-    notes,
-    attachmentUrl,
-    destWalletId,
-    destAmount,
-    fxRate,
+    comment,
+    sourceAccountId,
+    destinationAccountId,
+    destinationAmount,
+    rate,
     date,
     createdAt,
   );
@@ -2004,16 +3389,16 @@ class _$TransactionOutImpl implements _TransactionOut {
 abstract class _TransactionOut implements TransactionOut {
   const factory _TransactionOut({
     required final String id,
-    @JsonKey(name: 'wallet_id') required final String walletId,
-    required final double amount,
+    @JsonKey(name: 'accountId') required final String accountId,
+    required final String amount,
     required final TransactionType type,
-    @JsonKey(name: 'category_id') final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String payee,
-    final String notes,
-    @JsonKey(name: 'attachment_url') final String? attachmentUrl,
-    @JsonKey(name: 'dest_wallet_id') final String? destWalletId,
-    @JsonKey(name: 'dest_amount') final double? destAmount,
-    @JsonKey(name: 'fx_rate') final double? fxRate,
+    final String comment,
+    @JsonKey(name: 'sourceAccountId') final String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') final String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') final String? destinationAmount,
+    @JsonKey(name: 'rate') final String? rate,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -2032,31 +3417,31 @@ abstract class _TransactionOut implements TransactionOut {
   @override
   String get id;
   @override
-  @JsonKey(name: 'wallet_id')
-  String get walletId;
+  @JsonKey(name: 'accountId')
+  String get accountId;
   @override
-  double get amount;
+  String get amount;
   @override
   TransactionType get type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String get payee;
   @override
-  String get notes;
+  String get comment;
   @override
-  @JsonKey(name: 'attachment_url')
-  String? get attachmentUrl;
+  @JsonKey(name: 'sourceAccountId')
+  String? get sourceAccountId;
   @override
-  @JsonKey(name: 'dest_wallet_id')
-  String? get destWalletId;
+  @JsonKey(name: 'destinationAccountId')
+  String? get destinationAccountId;
   @override
-  @JsonKey(name: 'dest_amount')
-  double? get destAmount;
+  @JsonKey(name: 'destinationAmount')
+  String? get destinationAmount;
   @override
-  @JsonKey(name: 'fx_rate')
-  double? get fxRate;
+  @JsonKey(name: 'rate')
+  String? get rate;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get date;
@@ -2078,14 +3463,22 @@ TransactionCreate _$TransactionCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TransactionCreate {
-  @JsonKey(name: 'wallet_id')
-  String get walletId => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
   TransactionType get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String get payee => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sourceAccountId')
+  String? get sourceAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destinationAccountId')
+  String? get destinationAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destinationAmount')
+  String? get destinationAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rate')
+  String? get rate => throw _privateConstructorUsedError;
   DateTime? get date => throw _privateConstructorUsedError;
 
   /// Serializes this TransactionCreate to a JSON map.
@@ -2106,12 +3499,16 @@ abstract class $TransactionCreateCopyWith<$Res> {
   ) = _$TransactionCreateCopyWithImpl<$Res, TransactionCreate>;
   @useResult
   $Res call({
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
+    @JsonKey(name: 'accountId') String accountId,
+    String amount,
     TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String payee,
-    String notes,
+    String comment,
+    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') String? destinationAmount,
+    @JsonKey(name: 'rate') String? rate,
     DateTime? date,
   });
 }
@@ -2131,24 +3528,28 @@ class _$TransactionCreateCopyWithImpl<$Res, $Val extends TransactionCreate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? walletId = null,
+    Object? accountId = null,
     Object? amount = null,
     Object? type = null,
     Object? categoryId = freezed,
     Object? payee = null,
-    Object? notes = null,
+    Object? comment = null,
+    Object? sourceAccountId = freezed,
+    Object? destinationAccountId = freezed,
+    Object? destinationAmount = freezed,
+    Object? rate = freezed,
     Object? date = freezed,
   }) {
     return _then(
       _value.copyWith(
-            walletId: null == walletId
-                ? _value.walletId
-                : walletId // ignore: cast_nullable_to_non_nullable
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
                       as String,
             amount: null == amount
                 ? _value.amount
                 : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
+                      as String,
             type: null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -2161,10 +3562,26 @@ class _$TransactionCreateCopyWithImpl<$Res, $Val extends TransactionCreate>
                 ? _value.payee
                 : payee // ignore: cast_nullable_to_non_nullable
                       as String,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
                       as String,
+            sourceAccountId: freezed == sourceAccountId
+                ? _value.sourceAccountId
+                : sourceAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            destinationAccountId: freezed == destinationAccountId
+                ? _value.destinationAccountId
+                : destinationAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            destinationAmount: freezed == destinationAmount
+                ? _value.destinationAmount
+                : destinationAmount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            rate: freezed == rate
+                ? _value.rate
+                : rate // ignore: cast_nullable_to_non_nullable
+                      as String?,
             date: freezed == date
                 ? _value.date
                 : date // ignore: cast_nullable_to_non_nullable
@@ -2185,12 +3602,16 @@ abstract class _$$TransactionCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
+    @JsonKey(name: 'accountId') String accountId,
+    String amount,
     TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String payee,
-    String notes,
+    String comment,
+    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') String? destinationAmount,
+    @JsonKey(name: 'rate') String? rate,
     DateTime? date,
   });
 }
@@ -2209,24 +3630,28 @@ class __$$TransactionCreateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? walletId = null,
+    Object? accountId = null,
     Object? amount = null,
     Object? type = null,
     Object? categoryId = freezed,
     Object? payee = null,
-    Object? notes = null,
+    Object? comment = null,
+    Object? sourceAccountId = freezed,
+    Object? destinationAccountId = freezed,
+    Object? destinationAmount = freezed,
+    Object? rate = freezed,
     Object? date = freezed,
   }) {
     return _then(
       _$TransactionCreateImpl(
-        walletId: null == walletId
-            ? _value.walletId
-            : walletId // ignore: cast_nullable_to_non_nullable
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
                   as String,
         amount: null == amount
             ? _value.amount
             : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
+                  as String,
         type: null == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -2239,10 +3664,26 @@ class __$$TransactionCreateImplCopyWithImpl<$Res>
             ? _value.payee
             : payee // ignore: cast_nullable_to_non_nullable
                   as String,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
                   as String,
+        sourceAccountId: freezed == sourceAccountId
+            ? _value.sourceAccountId
+            : sourceAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        destinationAccountId: freezed == destinationAccountId
+            ? _value.destinationAccountId
+            : destinationAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        destinationAmount: freezed == destinationAmount
+            ? _value.destinationAmount
+            : destinationAmount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        rate: freezed == rate
+            ? _value.rate
+            : rate // ignore: cast_nullable_to_non_nullable
+                  as String?,
         date: freezed == date
             ? _value.date
             : date // ignore: cast_nullable_to_non_nullable
@@ -2256,12 +3697,16 @@ class __$$TransactionCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TransactionCreateImpl implements _TransactionCreate {
   const _$TransactionCreateImpl({
-    @JsonKey(name: 'wallet_id') required this.walletId,
+    @JsonKey(name: 'accountId') required this.accountId,
     required this.amount,
     required this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.payee = '',
-    this.notes = '',
+    this.comment = '',
+    @JsonKey(name: 'sourceAccountId') this.sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') this.destinationAccountId,
+    @JsonKey(name: 'destinationAmount') this.destinationAmount,
+    @JsonKey(name: 'rate') this.rate,
     this.date,
   });
 
@@ -2269,27 +3714,39 @@ class _$TransactionCreateImpl implements _TransactionCreate {
       _$$TransactionCreateImplFromJson(json);
 
   @override
-  @JsonKey(name: 'wallet_id')
-  final String walletId;
+  @JsonKey(name: 'accountId')
+  final String accountId;
   @override
-  final double amount;
+  final String amount;
   @override
   final TransactionType type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   @JsonKey()
   final String payee;
   @override
   @JsonKey()
-  final String notes;
+  final String comment;
+  @override
+  @JsonKey(name: 'sourceAccountId')
+  final String? sourceAccountId;
+  @override
+  @JsonKey(name: 'destinationAccountId')
+  final String? destinationAccountId;
+  @override
+  @JsonKey(name: 'destinationAmount')
+  final String? destinationAmount;
+  @override
+  @JsonKey(name: 'rate')
+  final String? rate;
   @override
   final DateTime? date;
 
   @override
   String toString() {
-    return 'TransactionCreate(walletId: $walletId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, notes: $notes, date: $date)';
+    return 'TransactionCreate(accountId: $accountId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, sourceAccountId: $sourceAccountId, destinationAccountId: $destinationAccountId, destinationAmount: $destinationAmount, rate: $rate, date: $date)';
   }
 
   @override
@@ -2297,14 +3754,21 @@ class _$TransactionCreateImpl implements _TransactionCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TransactionCreateImpl &&
-            (identical(other.walletId, walletId) ||
-                other.walletId == walletId) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
             (identical(other.amount, amount) || other.amount == amount) &&
             (identical(other.type, type) || other.type == type) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.sourceAccountId, sourceAccountId) ||
+                other.sourceAccountId == sourceAccountId) &&
+            (identical(other.destinationAccountId, destinationAccountId) ||
+                other.destinationAccountId == destinationAccountId) &&
+            (identical(other.destinationAmount, destinationAmount) ||
+                other.destinationAmount == destinationAmount) &&
+            (identical(other.rate, rate) || other.rate == rate) &&
             (identical(other.date, date) || other.date == date));
   }
 
@@ -2312,12 +3776,16 @@ class _$TransactionCreateImpl implements _TransactionCreate {
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    walletId,
+    accountId,
     amount,
     type,
     categoryId,
     payee,
-    notes,
+    comment,
+    sourceAccountId,
+    destinationAccountId,
+    destinationAmount,
+    rate,
     date,
   );
 
@@ -2340,12 +3808,16 @@ class _$TransactionCreateImpl implements _TransactionCreate {
 
 abstract class _TransactionCreate implements TransactionCreate {
   const factory _TransactionCreate({
-    @JsonKey(name: 'wallet_id') required final String walletId,
-    required final double amount,
+    @JsonKey(name: 'accountId') required final String accountId,
+    required final String amount,
     required final TransactionType type,
-    @JsonKey(name: 'category_id') final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String payee,
-    final String notes,
+    final String comment,
+    @JsonKey(name: 'sourceAccountId') final String? sourceAccountId,
+    @JsonKey(name: 'destinationAccountId') final String? destinationAccountId,
+    @JsonKey(name: 'destinationAmount') final String? destinationAmount,
+    @JsonKey(name: 'rate') final String? rate,
     final DateTime? date,
   }) = _$TransactionCreateImpl;
 
@@ -2353,19 +3825,31 @@ abstract class _TransactionCreate implements TransactionCreate {
       _$TransactionCreateImpl.fromJson;
 
   @override
-  @JsonKey(name: 'wallet_id')
-  String get walletId;
+  @JsonKey(name: 'accountId')
+  String get accountId;
   @override
-  double get amount;
+  String get amount;
   @override
   TransactionType get type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String get payee;
   @override
-  String get notes;
+  String get comment;
+  @override
+  @JsonKey(name: 'sourceAccountId')
+  String? get sourceAccountId;
+  @override
+  @JsonKey(name: 'destinationAccountId')
+  String? get destinationAccountId;
+  @override
+  @JsonKey(name: 'destinationAmount')
+  String? get destinationAmount;
+  @override
+  @JsonKey(name: 'rate')
+  String? get rate;
   @override
   DateTime? get date;
 
@@ -2383,14 +3867,12 @@ TransactionUpdate _$TransactionUpdateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TransactionUpdate {
-  double? get amount => throw _privateConstructorUsedError;
+  String? get amount => throw _privateConstructorUsedError;
   TransactionType? get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
   String? get payee => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-  @JsonKey(name: 'attachment_url')
-  String? get attachmentUrl => throw _privateConstructorUsedError;
+  String? get comment => throw _privateConstructorUsedError;
   DateTime? get date => throw _privateConstructorUsedError;
 
   /// Serializes this TransactionUpdate to a JSON map.
@@ -2411,12 +3893,11 @@ abstract class $TransactionUpdateCopyWith<$Res> {
   ) = _$TransactionUpdateCopyWithImpl<$Res, TransactionUpdate>;
   @useResult
   $Res call({
-    double? amount,
+    String? amount,
     TransactionType? type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String? payee,
-    String? notes,
-    @JsonKey(name: 'attachment_url') String? attachmentUrl,
+    String? comment,
     DateTime? date,
   });
 }
@@ -2440,8 +3921,7 @@ class _$TransactionUpdateCopyWithImpl<$Res, $Val extends TransactionUpdate>
     Object? type = freezed,
     Object? categoryId = freezed,
     Object? payee = freezed,
-    Object? notes = freezed,
-    Object? attachmentUrl = freezed,
+    Object? comment = freezed,
     Object? date = freezed,
   }) {
     return _then(
@@ -2449,7 +3929,7 @@ class _$TransactionUpdateCopyWithImpl<$Res, $Val extends TransactionUpdate>
             amount: freezed == amount
                 ? _value.amount
                 : amount // ignore: cast_nullable_to_non_nullable
-                      as double?,
+                      as String?,
             type: freezed == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
@@ -2462,13 +3942,9 @@ class _$TransactionUpdateCopyWithImpl<$Res, $Val extends TransactionUpdate>
                 ? _value.payee
                 : payee // ignore: cast_nullable_to_non_nullable
                       as String?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            attachmentUrl: freezed == attachmentUrl
-                ? _value.attachmentUrl
-                : attachmentUrl // ignore: cast_nullable_to_non_nullable
+            comment: freezed == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
                       as String?,
             date: freezed == date
                 ? _value.date
@@ -2490,12 +3966,11 @@ abstract class _$$TransactionUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    double? amount,
+    String? amount,
     TransactionType? type,
-    @JsonKey(name: 'category_id') String? categoryId,
+    @JsonKey(name: 'categoryId') String? categoryId,
     String? payee,
-    String? notes,
-    @JsonKey(name: 'attachment_url') String? attachmentUrl,
+    String? comment,
     DateTime? date,
   });
 }
@@ -2518,8 +3993,7 @@ class __$$TransactionUpdateImplCopyWithImpl<$Res>
     Object? type = freezed,
     Object? categoryId = freezed,
     Object? payee = freezed,
-    Object? notes = freezed,
-    Object? attachmentUrl = freezed,
+    Object? comment = freezed,
     Object? date = freezed,
   }) {
     return _then(
@@ -2527,7 +4001,7 @@ class __$$TransactionUpdateImplCopyWithImpl<$Res>
         amount: freezed == amount
             ? _value.amount
             : amount // ignore: cast_nullable_to_non_nullable
-                  as double?,
+                  as String?,
         type: freezed == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
@@ -2540,13 +4014,9 @@ class __$$TransactionUpdateImplCopyWithImpl<$Res>
             ? _value.payee
             : payee // ignore: cast_nullable_to_non_nullable
                   as String?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        attachmentUrl: freezed == attachmentUrl
-            ? _value.attachmentUrl
-            : attachmentUrl // ignore: cast_nullable_to_non_nullable
+        comment: freezed == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
                   as String?,
         date: freezed == date
             ? _value.date
@@ -2563,10 +4033,9 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
   const _$TransactionUpdateImpl({
     this.amount,
     this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
+    @JsonKey(name: 'categoryId') this.categoryId,
     this.payee,
-    this.notes,
-    @JsonKey(name: 'attachment_url') this.attachmentUrl,
+    this.comment,
     this.date,
   });
 
@@ -2574,25 +4043,22 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
       _$$TransactionUpdateImplFromJson(json);
 
   @override
-  final double? amount;
+  final String? amount;
   @override
   final TransactionType? type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
   final String? payee;
   @override
-  final String? notes;
-  @override
-  @JsonKey(name: 'attachment_url')
-  final String? attachmentUrl;
+  final String? comment;
   @override
   final DateTime? date;
 
   @override
   String toString() {
-    return 'TransactionUpdate(amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, notes: $notes, attachmentUrl: $attachmentUrl, date: $date)';
+    return 'TransactionUpdate(amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, date: $date)';
   }
 
   @override
@@ -2605,24 +4071,14 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.attachmentUrl, attachmentUrl) ||
-                other.attachmentUrl == attachmentUrl) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.date, date) || other.date == date));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    amount,
-    type,
-    categoryId,
-    payee,
-    notes,
-    attachmentUrl,
-    date,
-  );
+  int get hashCode =>
+      Object.hash(runtimeType, amount, type, categoryId, payee, comment, date);
 
   /// Create a copy of TransactionUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -2643,12 +4099,11 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
 
 abstract class _TransactionUpdate implements TransactionUpdate {
   const factory _TransactionUpdate({
-    final double? amount,
+    final String? amount,
     final TransactionType? type,
-    @JsonKey(name: 'category_id') final String? categoryId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
     final String? payee,
-    final String? notes,
-    @JsonKey(name: 'attachment_url') final String? attachmentUrl,
+    final String? comment,
     final DateTime? date,
   }) = _$TransactionUpdateImpl;
 
@@ -2656,19 +4111,16 @@ abstract class _TransactionUpdate implements TransactionUpdate {
       _$TransactionUpdateImpl.fromJson;
 
   @override
-  double? get amount;
+  String? get amount;
   @override
   TransactionType? get type;
   @override
-  @JsonKey(name: 'category_id')
+  @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
   String? get payee;
   @override
-  String? get notes;
-  @override
-  @JsonKey(name: 'attachment_url')
-  String? get attachmentUrl;
+  String? get comment;
   @override
   DateTime? get date;
 
@@ -2677,321 +4129,6 @@ abstract class _TransactionUpdate implements TransactionUpdate {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$TransactionUpdateImplCopyWith<_$TransactionUpdateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-FxTransferCreate _$FxTransferCreateFromJson(Map<String, dynamic> json) {
-  return _FxTransferCreate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$FxTransferCreate {
-  @JsonKey(name: 'source_wallet_id')
-  String get sourceWalletId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'dest_wallet_id')
-  String get destWalletId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'source_amount')
-  double get sourceAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'dest_amount')
-  double get destAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'fx_rate')
-  double get fxRate => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  DateTime? get date => throw _privateConstructorUsedError;
-
-  /// Serializes this FxTransferCreate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of FxTransferCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $FxTransferCreateCopyWith<FxTransferCreate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $FxTransferCreateCopyWith<$Res> {
-  factory $FxTransferCreateCopyWith(
-    FxTransferCreate value,
-    $Res Function(FxTransferCreate) then,
-  ) = _$FxTransferCreateCopyWithImpl<$Res, FxTransferCreate>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'source_wallet_id') String sourceWalletId,
-    @JsonKey(name: 'dest_wallet_id') String destWalletId,
-    @JsonKey(name: 'source_amount') double sourceAmount,
-    @JsonKey(name: 'dest_amount') double destAmount,
-    @JsonKey(name: 'fx_rate') double fxRate,
-    String notes,
-    DateTime? date,
-  });
-}
-
-/// @nodoc
-class _$FxTransferCreateCopyWithImpl<$Res, $Val extends FxTransferCreate>
-    implements $FxTransferCreateCopyWith<$Res> {
-  _$FxTransferCreateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of FxTransferCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? sourceWalletId = null,
-    Object? destWalletId = null,
-    Object? sourceAmount = null,
-    Object? destAmount = null,
-    Object? fxRate = null,
-    Object? notes = null,
-    Object? date = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            sourceWalletId: null == sourceWalletId
-                ? _value.sourceWalletId
-                : sourceWalletId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            destWalletId: null == destWalletId
-                ? _value.destWalletId
-                : destWalletId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            sourceAmount: null == sourceAmount
-                ? _value.sourceAmount
-                : sourceAmount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            destAmount: null == destAmount
-                ? _value.destAmount
-                : destAmount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            fxRate: null == fxRate
-                ? _value.fxRate
-                : fxRate // ignore: cast_nullable_to_non_nullable
-                      as double,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-            date: freezed == date
-                ? _value.date
-                : date // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$FxTransferCreateImplCopyWith<$Res>
-    implements $FxTransferCreateCopyWith<$Res> {
-  factory _$$FxTransferCreateImplCopyWith(
-    _$FxTransferCreateImpl value,
-    $Res Function(_$FxTransferCreateImpl) then,
-  ) = __$$FxTransferCreateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'source_wallet_id') String sourceWalletId,
-    @JsonKey(name: 'dest_wallet_id') String destWalletId,
-    @JsonKey(name: 'source_amount') double sourceAmount,
-    @JsonKey(name: 'dest_amount') double destAmount,
-    @JsonKey(name: 'fx_rate') double fxRate,
-    String notes,
-    DateTime? date,
-  });
-}
-
-/// @nodoc
-class __$$FxTransferCreateImplCopyWithImpl<$Res>
-    extends _$FxTransferCreateCopyWithImpl<$Res, _$FxTransferCreateImpl>
-    implements _$$FxTransferCreateImplCopyWith<$Res> {
-  __$$FxTransferCreateImplCopyWithImpl(
-    _$FxTransferCreateImpl _value,
-    $Res Function(_$FxTransferCreateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of FxTransferCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? sourceWalletId = null,
-    Object? destWalletId = null,
-    Object? sourceAmount = null,
-    Object? destAmount = null,
-    Object? fxRate = null,
-    Object? notes = null,
-    Object? date = freezed,
-  }) {
-    return _then(
-      _$FxTransferCreateImpl(
-        sourceWalletId: null == sourceWalletId
-            ? _value.sourceWalletId
-            : sourceWalletId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        destWalletId: null == destWalletId
-            ? _value.destWalletId
-            : destWalletId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        sourceAmount: null == sourceAmount
-            ? _value.sourceAmount
-            : sourceAmount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        destAmount: null == destAmount
-            ? _value.destAmount
-            : destAmount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        fxRate: null == fxRate
-            ? _value.fxRate
-            : fxRate // ignore: cast_nullable_to_non_nullable
-                  as double,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-        date: freezed == date
-            ? _value.date
-            : date // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$FxTransferCreateImpl implements _FxTransferCreate {
-  const _$FxTransferCreateImpl({
-    @JsonKey(name: 'source_wallet_id') required this.sourceWalletId,
-    @JsonKey(name: 'dest_wallet_id') required this.destWalletId,
-    @JsonKey(name: 'source_amount') required this.sourceAmount,
-    @JsonKey(name: 'dest_amount') required this.destAmount,
-    @JsonKey(name: 'fx_rate') required this.fxRate,
-    this.notes = '',
-    this.date,
-  });
-
-  factory _$FxTransferCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FxTransferCreateImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'source_wallet_id')
-  final String sourceWalletId;
-  @override
-  @JsonKey(name: 'dest_wallet_id')
-  final String destWalletId;
-  @override
-  @JsonKey(name: 'source_amount')
-  final double sourceAmount;
-  @override
-  @JsonKey(name: 'dest_amount')
-  final double destAmount;
-  @override
-  @JsonKey(name: 'fx_rate')
-  final double fxRate;
-  @override
-  @JsonKey()
-  final String notes;
-  @override
-  final DateTime? date;
-
-  @override
-  String toString() {
-    return 'FxTransferCreate(sourceWalletId: $sourceWalletId, destWalletId: $destWalletId, sourceAmount: $sourceAmount, destAmount: $destAmount, fxRate: $fxRate, notes: $notes, date: $date)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FxTransferCreateImpl &&
-            (identical(other.sourceWalletId, sourceWalletId) ||
-                other.sourceWalletId == sourceWalletId) &&
-            (identical(other.destWalletId, destWalletId) ||
-                other.destWalletId == destWalletId) &&
-            (identical(other.sourceAmount, sourceAmount) ||
-                other.sourceAmount == sourceAmount) &&
-            (identical(other.destAmount, destAmount) ||
-                other.destAmount == destAmount) &&
-            (identical(other.fxRate, fxRate) || other.fxRate == fxRate) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.date, date) || other.date == date));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    sourceWalletId,
-    destWalletId,
-    sourceAmount,
-    destAmount,
-    fxRate,
-    notes,
-    date,
-  );
-
-  /// Create a copy of FxTransferCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FxTransferCreateImplCopyWith<_$FxTransferCreateImpl> get copyWith =>
-      __$$FxTransferCreateImplCopyWithImpl<_$FxTransferCreateImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FxTransferCreateImplToJson(this);
-  }
-}
-
-abstract class _FxTransferCreate implements FxTransferCreate {
-  const factory _FxTransferCreate({
-    @JsonKey(name: 'source_wallet_id') required final String sourceWalletId,
-    @JsonKey(name: 'dest_wallet_id') required final String destWalletId,
-    @JsonKey(name: 'source_amount') required final double sourceAmount,
-    @JsonKey(name: 'dest_amount') required final double destAmount,
-    @JsonKey(name: 'fx_rate') required final double fxRate,
-    final String notes,
-    final DateTime? date,
-  }) = _$FxTransferCreateImpl;
-
-  factory _FxTransferCreate.fromJson(Map<String, dynamic> json) =
-      _$FxTransferCreateImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'source_wallet_id')
-  String get sourceWalletId;
-  @override
-  @JsonKey(name: 'dest_wallet_id')
-  String get destWalletId;
-  @override
-  @JsonKey(name: 'source_amount')
-  double get sourceAmount;
-  @override
-  @JsonKey(name: 'dest_amount')
-  double get destAmount;
-  @override
-  @JsonKey(name: 'fx_rate')
-  double get fxRate;
-  @override
-  String get notes;
-  @override
-  DateTime? get date;
-
-  /// Create a copy of FxTransferCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FxTransferCreateImplCopyWith<_$FxTransferCreateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -3007,17 +4144,9 @@ mixin _$BudgetCreate {
   double get limit => throw _privateConstructorUsedError;
   @JsonKey(name: 'alert_threshold')
   double get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetCreate to a JSON map.
@@ -3043,13 +4172,11 @@ abstract class $BudgetCreateCopyWith<$Res> {
     double limit,
     @JsonKey(name: 'alert_threshold') double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3126,13 +4253,11 @@ abstract class _$$BudgetCreateImplCopyWith<$Res>
     double limit,
     @JsonKey(name: 'alert_threshold') double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3201,13 +4326,11 @@ class _$BudgetCreateImpl implements _BudgetCreate {
     required this.limit,
     @JsonKey(name: 'alert_threshold') this.alertThreshold = 0.75,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3228,18 +4351,10 @@ class _$BudgetCreateImpl implements _BudgetCreate {
   @JsonKey(name: 'alert_threshold')
   final double alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? endDate;
 
   @override
@@ -3296,13 +4411,11 @@ abstract class _BudgetCreate implements BudgetCreate {
     required final double limit,
     @JsonKey(name: 'alert_threshold') final double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3323,18 +4436,10 @@ abstract class _BudgetCreate implements BudgetCreate {
   @JsonKey(name: 'alert_threshold')
   double get alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate;
 
   /// Create a copy of BudgetCreate
@@ -3355,17 +4460,9 @@ mixin _$BudgetUpdate {
   double? get limit => throw _privateConstructorUsedError;
   @JsonKey(name: 'alert_threshold')
   double? get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetUpdate to a JSON map.
@@ -3390,13 +4487,11 @@ abstract class $BudgetUpdateCopyWith<$Res> {
     double? limit,
     @JsonKey(name: 'alert_threshold') double? alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3467,13 +4562,11 @@ abstract class _$$BudgetUpdateImplCopyWith<$Res>
     double? limit,
     @JsonKey(name: 'alert_threshold') double? alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3536,13 +4629,11 @@ class _$BudgetUpdateImpl implements _BudgetUpdate {
     this.limit,
     @JsonKey(name: 'alert_threshold') this.alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3560,18 +4651,10 @@ class _$BudgetUpdateImpl implements _BudgetUpdate {
   @JsonKey(name: 'alert_threshold')
   final double? alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? endDate;
 
   @override
@@ -3624,13 +4707,11 @@ abstract class _BudgetUpdate implements BudgetUpdate {
     final double? limit,
     @JsonKey(name: 'alert_threshold') final double? alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3648,18 +4729,10 @@ abstract class _BudgetUpdate implements BudgetUpdate {
   @JsonKey(name: 'alert_threshold')
   double? get alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate;
 
   /// Create a copy of BudgetUpdate
@@ -3685,17 +4758,9 @@ mixin _$BudgetOut {
   double get currentAmount => throw _privateConstructorUsedError;
   @JsonKey(name: 'alert_threshold')
   double get alertThreshold => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate => throw _privateConstructorUsedError;
 
   /// Serializes this BudgetOut to a JSON map.
@@ -3721,13 +4786,11 @@ abstract class $BudgetOutCopyWith<$Res> {
     @JsonKey(name: 'current_amount') double currentAmount,
     @JsonKey(name: 'alert_threshold') double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3816,13 +4879,11 @@ abstract class _$$BudgetOutImplCopyWith<$Res>
     @JsonKey(name: 'current_amount') double currentAmount,
     @JsonKey(name: 'alert_threshold') double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3903,13 +4964,11 @@ class _$BudgetOutImpl implements _BudgetOut {
     @JsonKey(name: 'current_amount') this.currentAmount = 0.0,
     @JsonKey(name: 'alert_threshold') this.alertThreshold = 0.75,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -3935,18 +4994,10 @@ class _$BudgetOutImpl implements _BudgetOut {
   @JsonKey(name: 'alert_threshold')
   final double alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? endDate;
 
   @override
@@ -4010,13 +5061,11 @@ abstract class _BudgetOut implements BudgetOut {
     @JsonKey(name: 'current_amount') final double currentAmount,
     @JsonKey(name: 'alert_threshold') final double alertThreshold,
     @JsonKey(
-      name: 'start_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     final DateTime? startDate,
     @JsonKey(
-      name: 'end_date',
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
@@ -4042,18 +5091,10 @@ abstract class _BudgetOut implements BudgetOut {
   @JsonKey(name: 'alert_threshold')
   double get alertThreshold;
   @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get startDate;
   @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get endDate;
 
   /// Create a copy of BudgetOut
@@ -4061,2975 +5102,5 @@ abstract class _BudgetOut implements BudgetOut {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$BudgetOutImplCopyWith<_$BudgetOutImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-RecurringRuleCreate _$RecurringRuleCreateFromJson(Map<String, dynamic> json) {
-  return _RecurringRuleCreate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$RecurringRuleCreate {
-  @JsonKey(name: 'wallet_id')
-  String get walletId => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  TransactionType get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
-  String? get categoryId => throw _privateConstructorUsedError;
-  RecurringSchedule get schedule => throw _privateConstructorUsedError;
-  String get payee => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this RecurringRuleCreate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of RecurringRuleCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RecurringRuleCreateCopyWith<RecurringRuleCreate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $RecurringRuleCreateCopyWith<$Res> {
-  factory $RecurringRuleCreateCopyWith(
-    RecurringRuleCreate value,
-    $Res Function(RecurringRuleCreate) then,
-  ) = _$RecurringRuleCreateCopyWithImpl<$Res, RecurringRuleCreate>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
-    TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule schedule,
-    String payee,
-    String notes,
-  });
-}
-
-/// @nodoc
-class _$RecurringRuleCreateCopyWithImpl<$Res, $Val extends RecurringRuleCreate>
-    implements $RecurringRuleCreateCopyWith<$Res> {
-  _$RecurringRuleCreateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of RecurringRuleCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? walletId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? schedule = null,
-    Object? payee = null,
-    Object? notes = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            walletId: null == walletId
-                ? _value.walletId
-                : walletId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            type: null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as TransactionType,
-            categoryId: freezed == categoryId
-                ? _value.categoryId
-                : categoryId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            schedule: null == schedule
-                ? _value.schedule
-                : schedule // ignore: cast_nullable_to_non_nullable
-                      as RecurringSchedule,
-            payee: null == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
-                      as String,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$RecurringRuleCreateImplCopyWith<$Res>
-    implements $RecurringRuleCreateCopyWith<$Res> {
-  factory _$$RecurringRuleCreateImplCopyWith(
-    _$RecurringRuleCreateImpl value,
-    $Res Function(_$RecurringRuleCreateImpl) then,
-  ) = __$$RecurringRuleCreateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
-    TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule schedule,
-    String payee,
-    String notes,
-  });
-}
-
-/// @nodoc
-class __$$RecurringRuleCreateImplCopyWithImpl<$Res>
-    extends _$RecurringRuleCreateCopyWithImpl<$Res, _$RecurringRuleCreateImpl>
-    implements _$$RecurringRuleCreateImplCopyWith<$Res> {
-  __$$RecurringRuleCreateImplCopyWithImpl(
-    _$RecurringRuleCreateImpl _value,
-    $Res Function(_$RecurringRuleCreateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of RecurringRuleCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? walletId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? schedule = null,
-    Object? payee = null,
-    Object? notes = null,
-  }) {
-    return _then(
-      _$RecurringRuleCreateImpl(
-        walletId: null == walletId
-            ? _value.walletId
-            : walletId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        type: null == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as TransactionType,
-        categoryId: freezed == categoryId
-            ? _value.categoryId
-            : categoryId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        schedule: null == schedule
-            ? _value.schedule
-            : schedule // ignore: cast_nullable_to_non_nullable
-                  as RecurringSchedule,
-        payee: null == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
-                  as String,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$RecurringRuleCreateImpl implements _RecurringRuleCreate {
-  const _$RecurringRuleCreateImpl({
-    @JsonKey(name: 'wallet_id') required this.walletId,
-    required this.amount,
-    required this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
-    required this.schedule,
-    this.payee = '',
-    this.notes = '',
-  });
-
-  factory _$RecurringRuleCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RecurringRuleCreateImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'wallet_id')
-  final String walletId;
-  @override
-  final double amount;
-  @override
-  final TransactionType type;
-  @override
-  @JsonKey(name: 'category_id')
-  final String? categoryId;
-  @override
-  final RecurringSchedule schedule;
-  @override
-  @JsonKey()
-  final String payee;
-  @override
-  @JsonKey()
-  final String notes;
-
-  @override
-  String toString() {
-    return 'RecurringRuleCreate(walletId: $walletId, amount: $amount, type: $type, categoryId: $categoryId, schedule: $schedule, payee: $payee, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecurringRuleCreateImpl &&
-            (identical(other.walletId, walletId) ||
-                other.walletId == walletId) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.schedule, schedule) ||
-                other.schedule == schedule) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    walletId,
-    amount,
-    type,
-    categoryId,
-    schedule,
-    payee,
-    notes,
-  );
-
-  /// Create a copy of RecurringRuleCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RecurringRuleCreateImplCopyWith<_$RecurringRuleCreateImpl> get copyWith =>
-      __$$RecurringRuleCreateImplCopyWithImpl<_$RecurringRuleCreateImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RecurringRuleCreateImplToJson(this);
-  }
-}
-
-abstract class _RecurringRuleCreate implements RecurringRuleCreate {
-  const factory _RecurringRuleCreate({
-    @JsonKey(name: 'wallet_id') required final String walletId,
-    required final double amount,
-    required final TransactionType type,
-    @JsonKey(name: 'category_id') final String? categoryId,
-    required final RecurringSchedule schedule,
-    final String payee,
-    final String notes,
-  }) = _$RecurringRuleCreateImpl;
-
-  factory _RecurringRuleCreate.fromJson(Map<String, dynamic> json) =
-      _$RecurringRuleCreateImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'wallet_id')
-  String get walletId;
-  @override
-  double get amount;
-  @override
-  TransactionType get type;
-  @override
-  @JsonKey(name: 'category_id')
-  String? get categoryId;
-  @override
-  RecurringSchedule get schedule;
-  @override
-  String get payee;
-  @override
-  String get notes;
-
-  /// Create a copy of RecurringRuleCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RecurringRuleCreateImplCopyWith<_$RecurringRuleCreateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-RecurringRuleUpdate _$RecurringRuleUpdateFromJson(Map<String, dynamic> json) {
-  return _RecurringRuleUpdate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$RecurringRuleUpdate {
-  double? get amount => throw _privateConstructorUsedError;
-  TransactionType? get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
-  String? get categoryId => throw _privateConstructorUsedError;
-  RecurringSchedule? get schedule => throw _privateConstructorUsedError;
-  String? get payee => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this RecurringRuleUpdate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of RecurringRuleUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RecurringRuleUpdateCopyWith<RecurringRuleUpdate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $RecurringRuleUpdateCopyWith<$Res> {
-  factory $RecurringRuleUpdateCopyWith(
-    RecurringRuleUpdate value,
-    $Res Function(RecurringRuleUpdate) then,
-  ) = _$RecurringRuleUpdateCopyWithImpl<$Res, RecurringRuleUpdate>;
-  @useResult
-  $Res call({
-    double? amount,
-    TransactionType? type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule? schedule,
-    String? payee,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class _$RecurringRuleUpdateCopyWithImpl<$Res, $Val extends RecurringRuleUpdate>
-    implements $RecurringRuleUpdateCopyWith<$Res> {
-  _$RecurringRuleUpdateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of RecurringRuleUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? amount = freezed,
-    Object? type = freezed,
-    Object? categoryId = freezed,
-    Object? schedule = freezed,
-    Object? payee = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            amount: freezed == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            type: freezed == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as TransactionType?,
-            categoryId: freezed == categoryId
-                ? _value.categoryId
-                : categoryId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            schedule: freezed == schedule
-                ? _value.schedule
-                : schedule // ignore: cast_nullable_to_non_nullable
-                      as RecurringSchedule?,
-            payee: freezed == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$RecurringRuleUpdateImplCopyWith<$Res>
-    implements $RecurringRuleUpdateCopyWith<$Res> {
-  factory _$$RecurringRuleUpdateImplCopyWith(
-    _$RecurringRuleUpdateImpl value,
-    $Res Function(_$RecurringRuleUpdateImpl) then,
-  ) = __$$RecurringRuleUpdateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    double? amount,
-    TransactionType? type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule? schedule,
-    String? payee,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class __$$RecurringRuleUpdateImplCopyWithImpl<$Res>
-    extends _$RecurringRuleUpdateCopyWithImpl<$Res, _$RecurringRuleUpdateImpl>
-    implements _$$RecurringRuleUpdateImplCopyWith<$Res> {
-  __$$RecurringRuleUpdateImplCopyWithImpl(
-    _$RecurringRuleUpdateImpl _value,
-    $Res Function(_$RecurringRuleUpdateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of RecurringRuleUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? amount = freezed,
-    Object? type = freezed,
-    Object? categoryId = freezed,
-    Object? schedule = freezed,
-    Object? payee = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _$RecurringRuleUpdateImpl(
-        amount: freezed == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        type: freezed == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as TransactionType?,
-        categoryId: freezed == categoryId
-            ? _value.categoryId
-            : categoryId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        schedule: freezed == schedule
-            ? _value.schedule
-            : schedule // ignore: cast_nullable_to_non_nullable
-                  as RecurringSchedule?,
-        payee: freezed == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$RecurringRuleUpdateImpl implements _RecurringRuleUpdate {
-  const _$RecurringRuleUpdateImpl({
-    this.amount,
-    this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
-    this.schedule,
-    this.payee,
-    this.notes,
-  });
-
-  factory _$RecurringRuleUpdateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RecurringRuleUpdateImplFromJson(json);
-
-  @override
-  final double? amount;
-  @override
-  final TransactionType? type;
-  @override
-  @JsonKey(name: 'category_id')
-  final String? categoryId;
-  @override
-  final RecurringSchedule? schedule;
-  @override
-  final String? payee;
-  @override
-  final String? notes;
-
-  @override
-  String toString() {
-    return 'RecurringRuleUpdate(amount: $amount, type: $type, categoryId: $categoryId, schedule: $schedule, payee: $payee, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecurringRuleUpdateImpl &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.schedule, schedule) ||
-                other.schedule == schedule) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    amount,
-    type,
-    categoryId,
-    schedule,
-    payee,
-    notes,
-  );
-
-  /// Create a copy of RecurringRuleUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RecurringRuleUpdateImplCopyWith<_$RecurringRuleUpdateImpl> get copyWith =>
-      __$$RecurringRuleUpdateImplCopyWithImpl<_$RecurringRuleUpdateImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RecurringRuleUpdateImplToJson(this);
-  }
-}
-
-abstract class _RecurringRuleUpdate implements RecurringRuleUpdate {
-  const factory _RecurringRuleUpdate({
-    final double? amount,
-    final TransactionType? type,
-    @JsonKey(name: 'category_id') final String? categoryId,
-    final RecurringSchedule? schedule,
-    final String? payee,
-    final String? notes,
-  }) = _$RecurringRuleUpdateImpl;
-
-  factory _RecurringRuleUpdate.fromJson(Map<String, dynamic> json) =
-      _$RecurringRuleUpdateImpl.fromJson;
-
-  @override
-  double? get amount;
-  @override
-  TransactionType? get type;
-  @override
-  @JsonKey(name: 'category_id')
-  String? get categoryId;
-  @override
-  RecurringSchedule? get schedule;
-  @override
-  String? get payee;
-  @override
-  String? get notes;
-
-  /// Create a copy of RecurringRuleUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RecurringRuleUpdateImplCopyWith<_$RecurringRuleUpdateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-RecurringRuleOut _$RecurringRuleOutFromJson(Map<String, dynamic> json) {
-  return _RecurringRuleOut.fromJson(json);
-}
-
-/// @nodoc
-mixin _$RecurringRuleOut {
-  String get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'wallet_id')
-  String get walletId => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  TransactionType get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'category_id')
-  String? get categoryId => throw _privateConstructorUsedError;
-  RecurringSchedule get schedule => throw _privateConstructorUsedError;
-  String get payee => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'next_run_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get nextRunDate => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_paused')
-  bool get isPaused => throw _privateConstructorUsedError;
-
-  /// Serializes this RecurringRuleOut to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of RecurringRuleOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $RecurringRuleOutCopyWith<RecurringRuleOut> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $RecurringRuleOutCopyWith<$Res> {
-  factory $RecurringRuleOutCopyWith(
-    RecurringRuleOut value,
-    $Res Function(RecurringRuleOut) then,
-  ) = _$RecurringRuleOutCopyWithImpl<$Res, RecurringRuleOut>;
-  @useResult
-  $Res call({
-    String id,
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
-    TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule schedule,
-    String payee,
-    String notes,
-    @JsonKey(
-      name: 'next_run_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? nextRunDate,
-    @JsonKey(name: 'is_paused') bool isPaused,
-  });
-}
-
-/// @nodoc
-class _$RecurringRuleOutCopyWithImpl<$Res, $Val extends RecurringRuleOut>
-    implements $RecurringRuleOutCopyWith<$Res> {
-  _$RecurringRuleOutCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of RecurringRuleOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? walletId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? schedule = null,
-    Object? payee = null,
-    Object? notes = null,
-    Object? nextRunDate = freezed,
-    Object? isPaused = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            walletId: null == walletId
-                ? _value.walletId
-                : walletId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            type: null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as TransactionType,
-            categoryId: freezed == categoryId
-                ? _value.categoryId
-                : categoryId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            schedule: null == schedule
-                ? _value.schedule
-                : schedule // ignore: cast_nullable_to_non_nullable
-                      as RecurringSchedule,
-            payee: null == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
-                      as String,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-            nextRunDate: freezed == nextRunDate
-                ? _value.nextRunDate
-                : nextRunDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            isPaused: null == isPaused
-                ? _value.isPaused
-                : isPaused // ignore: cast_nullable_to_non_nullable
-                      as bool,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$RecurringRuleOutImplCopyWith<$Res>
-    implements $RecurringRuleOutCopyWith<$Res> {
-  factory _$$RecurringRuleOutImplCopyWith(
-    _$RecurringRuleOutImpl value,
-    $Res Function(_$RecurringRuleOutImpl) then,
-  ) = __$$RecurringRuleOutImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    @JsonKey(name: 'wallet_id') String walletId,
-    double amount,
-    TransactionType type,
-    @JsonKey(name: 'category_id') String? categoryId,
-    RecurringSchedule schedule,
-    String payee,
-    String notes,
-    @JsonKey(
-      name: 'next_run_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? nextRunDate,
-    @JsonKey(name: 'is_paused') bool isPaused,
-  });
-}
-
-/// @nodoc
-class __$$RecurringRuleOutImplCopyWithImpl<$Res>
-    extends _$RecurringRuleOutCopyWithImpl<$Res, _$RecurringRuleOutImpl>
-    implements _$$RecurringRuleOutImplCopyWith<$Res> {
-  __$$RecurringRuleOutImplCopyWithImpl(
-    _$RecurringRuleOutImpl _value,
-    $Res Function(_$RecurringRuleOutImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of RecurringRuleOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? walletId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? schedule = null,
-    Object? payee = null,
-    Object? notes = null,
-    Object? nextRunDate = freezed,
-    Object? isPaused = null,
-  }) {
-    return _then(
-      _$RecurringRuleOutImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        walletId: null == walletId
-            ? _value.walletId
-            : walletId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        type: null == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as TransactionType,
-        categoryId: freezed == categoryId
-            ? _value.categoryId
-            : categoryId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        schedule: null == schedule
-            ? _value.schedule
-            : schedule // ignore: cast_nullable_to_non_nullable
-                  as RecurringSchedule,
-        payee: null == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
-                  as String,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-        nextRunDate: freezed == nextRunDate
-            ? _value.nextRunDate
-            : nextRunDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        isPaused: null == isPaused
-            ? _value.isPaused
-            : isPaused // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$RecurringRuleOutImpl implements _RecurringRuleOut {
-  const _$RecurringRuleOutImpl({
-    required this.id,
-    @JsonKey(name: 'wallet_id') required this.walletId,
-    required this.amount,
-    required this.type,
-    @JsonKey(name: 'category_id') this.categoryId,
-    required this.schedule,
-    this.payee = '',
-    this.notes = '',
-    @JsonKey(
-      name: 'next_run_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.nextRunDate,
-    @JsonKey(name: 'is_paused') this.isPaused = false,
-  });
-
-  factory _$RecurringRuleOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$RecurringRuleOutImplFromJson(json);
-
-  @override
-  final String id;
-  @override
-  @JsonKey(name: 'wallet_id')
-  final String walletId;
-  @override
-  final double amount;
-  @override
-  final TransactionType type;
-  @override
-  @JsonKey(name: 'category_id')
-  final String? categoryId;
-  @override
-  final RecurringSchedule schedule;
-  @override
-  @JsonKey()
-  final String payee;
-  @override
-  @JsonKey()
-  final String notes;
-  @override
-  @JsonKey(
-    name: 'next_run_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? nextRunDate;
-  @override
-  @JsonKey(name: 'is_paused')
-  final bool isPaused;
-
-  @override
-  String toString() {
-    return 'RecurringRuleOut(id: $id, walletId: $walletId, amount: $amount, type: $type, categoryId: $categoryId, schedule: $schedule, payee: $payee, notes: $notes, nextRunDate: $nextRunDate, isPaused: $isPaused)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$RecurringRuleOutImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.walletId, walletId) ||
-                other.walletId == walletId) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.schedule, schedule) ||
-                other.schedule == schedule) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.nextRunDate, nextRunDate) ||
-                other.nextRunDate == nextRunDate) &&
-            (identical(other.isPaused, isPaused) ||
-                other.isPaused == isPaused));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    walletId,
-    amount,
-    type,
-    categoryId,
-    schedule,
-    payee,
-    notes,
-    nextRunDate,
-    isPaused,
-  );
-
-  /// Create a copy of RecurringRuleOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$RecurringRuleOutImplCopyWith<_$RecurringRuleOutImpl> get copyWith =>
-      __$$RecurringRuleOutImplCopyWithImpl<_$RecurringRuleOutImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$RecurringRuleOutImplToJson(this);
-  }
-}
-
-abstract class _RecurringRuleOut implements RecurringRuleOut {
-  const factory _RecurringRuleOut({
-    required final String id,
-    @JsonKey(name: 'wallet_id') required final String walletId,
-    required final double amount,
-    required final TransactionType type,
-    @JsonKey(name: 'category_id') final String? categoryId,
-    required final RecurringSchedule schedule,
-    final String payee,
-    final String notes,
-    @JsonKey(
-      name: 'next_run_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? nextRunDate,
-    @JsonKey(name: 'is_paused') final bool isPaused,
-  }) = _$RecurringRuleOutImpl;
-
-  factory _RecurringRuleOut.fromJson(Map<String, dynamic> json) =
-      _$RecurringRuleOutImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  @JsonKey(name: 'wallet_id')
-  String get walletId;
-  @override
-  double get amount;
-  @override
-  TransactionType get type;
-  @override
-  @JsonKey(name: 'category_id')
-  String? get categoryId;
-  @override
-  RecurringSchedule get schedule;
-  @override
-  String get payee;
-  @override
-  String get notes;
-  @override
-  @JsonKey(
-    name: 'next_run_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get nextRunDate;
-  @override
-  @JsonKey(name: 'is_paused')
-  bool get isPaused;
-
-  /// Create a copy of RecurringRuleOut
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RecurringRuleOutImplCopyWith<_$RecurringRuleOutImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-DebtCreate _$DebtCreateFromJson(Map<String, dynamic> json) {
-  return _DebtCreate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$DebtCreate {
-  String get counterparty => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  String get currency => throw _privateConstructorUsedError;
-  DebtDirection get direction => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this DebtCreate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of DebtCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $DebtCreateCopyWith<DebtCreate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $DebtCreateCopyWith<$Res> {
-  factory $DebtCreateCopyWith(
-    DebtCreate value,
-    $Res Function(DebtCreate) then,
-  ) = _$DebtCreateCopyWithImpl<$Res, DebtCreate>;
-  @useResult
-  $Res call({
-    String counterparty,
-    double amount,
-    String currency,
-    DebtDirection direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    String notes,
-  });
-}
-
-/// @nodoc
-class _$DebtCreateCopyWithImpl<$Res, $Val extends DebtCreate>
-    implements $DebtCreateCopyWith<$Res> {
-  _$DebtCreateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of DebtCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? counterparty = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? direction = null,
-    Object? dueDate = freezed,
-    Object? notes = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            counterparty: null == counterparty
-                ? _value.counterparty
-                : counterparty // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            currency: null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String,
-            direction: null == direction
-                ? _value.direction
-                : direction // ignore: cast_nullable_to_non_nullable
-                      as DebtDirection,
-            dueDate: freezed == dueDate
-                ? _value.dueDate
-                : dueDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$DebtCreateImplCopyWith<$Res>
-    implements $DebtCreateCopyWith<$Res> {
-  factory _$$DebtCreateImplCopyWith(
-    _$DebtCreateImpl value,
-    $Res Function(_$DebtCreateImpl) then,
-  ) = __$$DebtCreateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String counterparty,
-    double amount,
-    String currency,
-    DebtDirection direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    String notes,
-  });
-}
-
-/// @nodoc
-class __$$DebtCreateImplCopyWithImpl<$Res>
-    extends _$DebtCreateCopyWithImpl<$Res, _$DebtCreateImpl>
-    implements _$$DebtCreateImplCopyWith<$Res> {
-  __$$DebtCreateImplCopyWithImpl(
-    _$DebtCreateImpl _value,
-    $Res Function(_$DebtCreateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of DebtCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? counterparty = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? direction = null,
-    Object? dueDate = freezed,
-    Object? notes = null,
-  }) {
-    return _then(
-      _$DebtCreateImpl(
-        counterparty: null == counterparty
-            ? _value.counterparty
-            : counterparty // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        currency: null == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String,
-        direction: null == direction
-            ? _value.direction
-            : direction // ignore: cast_nullable_to_non_nullable
-                  as DebtDirection,
-        dueDate: freezed == dueDate
-            ? _value.dueDate
-            : dueDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$DebtCreateImpl implements _DebtCreate {
-  const _$DebtCreateImpl({
-    required this.counterparty,
-    required this.amount,
-    required this.currency,
-    required this.direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.dueDate,
-    this.notes = '',
-  });
-
-  factory _$DebtCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$DebtCreateImplFromJson(json);
-
-  @override
-  final String counterparty;
-  @override
-  final double amount;
-  @override
-  final String currency;
-  @override
-  final DebtDirection direction;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? dueDate;
-  @override
-  @JsonKey()
-  final String notes;
-
-  @override
-  String toString() {
-    return 'DebtCreate(counterparty: $counterparty, amount: $amount, currency: $currency, direction: $direction, dueDate: $dueDate, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DebtCreateImpl &&
-            (identical(other.counterparty, counterparty) ||
-                other.counterparty == counterparty) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.direction, direction) ||
-                other.direction == direction) &&
-            (identical(other.dueDate, dueDate) || other.dueDate == dueDate) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    counterparty,
-    amount,
-    currency,
-    direction,
-    dueDate,
-    notes,
-  );
-
-  /// Create a copy of DebtCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DebtCreateImplCopyWith<_$DebtCreateImpl> get copyWith =>
-      __$$DebtCreateImplCopyWithImpl<_$DebtCreateImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$DebtCreateImplToJson(this);
-  }
-}
-
-abstract class _DebtCreate implements DebtCreate {
-  const factory _DebtCreate({
-    required final String counterparty,
-    required final double amount,
-    required final String currency,
-    required final DebtDirection direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? dueDate,
-    final String notes,
-  }) = _$DebtCreateImpl;
-
-  factory _DebtCreate.fromJson(Map<String, dynamic> json) =
-      _$DebtCreateImpl.fromJson;
-
-  @override
-  String get counterparty;
-  @override
-  double get amount;
-  @override
-  String get currency;
-  @override
-  DebtDirection get direction;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate;
-  @override
-  String get notes;
-
-  /// Create a copy of DebtCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$DebtCreateImplCopyWith<_$DebtCreateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-DebtUpdate _$DebtUpdateFromJson(Map<String, dynamic> json) {
-  return _DebtUpdate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$DebtUpdate {
-  String? get counterparty => throw _privateConstructorUsedError;
-  double? get amount => throw _privateConstructorUsedError;
-  String? get currency => throw _privateConstructorUsedError;
-  DebtDirection? get direction => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this DebtUpdate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of DebtUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $DebtUpdateCopyWith<DebtUpdate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $DebtUpdateCopyWith<$Res> {
-  factory $DebtUpdateCopyWith(
-    DebtUpdate value,
-    $Res Function(DebtUpdate) then,
-  ) = _$DebtUpdateCopyWithImpl<$Res, DebtUpdate>;
-  @useResult
-  $Res call({
-    String? counterparty,
-    double? amount,
-    String? currency,
-    DebtDirection? direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class _$DebtUpdateCopyWithImpl<$Res, $Val extends DebtUpdate>
-    implements $DebtUpdateCopyWith<$Res> {
-  _$DebtUpdateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of DebtUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? counterparty = freezed,
-    Object? amount = freezed,
-    Object? currency = freezed,
-    Object? direction = freezed,
-    Object? dueDate = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            counterparty: freezed == counterparty
-                ? _value.counterparty
-                : counterparty // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            amount: freezed == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            currency: freezed == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            direction: freezed == direction
-                ? _value.direction
-                : direction // ignore: cast_nullable_to_non_nullable
-                      as DebtDirection?,
-            dueDate: freezed == dueDate
-                ? _value.dueDate
-                : dueDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$DebtUpdateImplCopyWith<$Res>
-    implements $DebtUpdateCopyWith<$Res> {
-  factory _$$DebtUpdateImplCopyWith(
-    _$DebtUpdateImpl value,
-    $Res Function(_$DebtUpdateImpl) then,
-  ) = __$$DebtUpdateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String? counterparty,
-    double? amount,
-    String? currency,
-    DebtDirection? direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    String? notes,
-  });
-}
-
-/// @nodoc
-class __$$DebtUpdateImplCopyWithImpl<$Res>
-    extends _$DebtUpdateCopyWithImpl<$Res, _$DebtUpdateImpl>
-    implements _$$DebtUpdateImplCopyWith<$Res> {
-  __$$DebtUpdateImplCopyWithImpl(
-    _$DebtUpdateImpl _value,
-    $Res Function(_$DebtUpdateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of DebtUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? counterparty = freezed,
-    Object? amount = freezed,
-    Object? currency = freezed,
-    Object? direction = freezed,
-    Object? dueDate = freezed,
-    Object? notes = freezed,
-  }) {
-    return _then(
-      _$DebtUpdateImpl(
-        counterparty: freezed == counterparty
-            ? _value.counterparty
-            : counterparty // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        amount: freezed == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        currency: freezed == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        direction: freezed == direction
-            ? _value.direction
-            : direction // ignore: cast_nullable_to_non_nullable
-                  as DebtDirection?,
-        dueDate: freezed == dueDate
-            ? _value.dueDate
-            : dueDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$DebtUpdateImpl implements _DebtUpdate {
-  const _$DebtUpdateImpl({
-    this.counterparty,
-    this.amount,
-    this.currency,
-    this.direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.dueDate,
-    this.notes,
-  });
-
-  factory _$DebtUpdateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$DebtUpdateImplFromJson(json);
-
-  @override
-  final String? counterparty;
-  @override
-  final double? amount;
-  @override
-  final String? currency;
-  @override
-  final DebtDirection? direction;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? dueDate;
-  @override
-  final String? notes;
-
-  @override
-  String toString() {
-    return 'DebtUpdate(counterparty: $counterparty, amount: $amount, currency: $currency, direction: $direction, dueDate: $dueDate, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DebtUpdateImpl &&
-            (identical(other.counterparty, counterparty) ||
-                other.counterparty == counterparty) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.direction, direction) ||
-                other.direction == direction) &&
-            (identical(other.dueDate, dueDate) || other.dueDate == dueDate) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    counterparty,
-    amount,
-    currency,
-    direction,
-    dueDate,
-    notes,
-  );
-
-  /// Create a copy of DebtUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DebtUpdateImplCopyWith<_$DebtUpdateImpl> get copyWith =>
-      __$$DebtUpdateImplCopyWithImpl<_$DebtUpdateImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$DebtUpdateImplToJson(this);
-  }
-}
-
-abstract class _DebtUpdate implements DebtUpdate {
-  const factory _DebtUpdate({
-    final String? counterparty,
-    final double? amount,
-    final String? currency,
-    final DebtDirection? direction,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? dueDate,
-    final String? notes,
-  }) = _$DebtUpdateImpl;
-
-  factory _DebtUpdate.fromJson(Map<String, dynamic> json) =
-      _$DebtUpdateImpl.fromJson;
-
-  @override
-  String? get counterparty;
-  @override
-  double? get amount;
-  @override
-  String? get currency;
-  @override
-  DebtDirection? get direction;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate;
-  @override
-  String? get notes;
-
-  /// Create a copy of DebtUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$DebtUpdateImplCopyWith<_$DebtUpdateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-DebtOut _$DebtOutFromJson(Map<String, dynamic> json) {
-  return _DebtOut.fromJson(json);
-}
-
-/// @nodoc
-mixin _$DebtOut {
-  String get id => throw _privateConstructorUsedError;
-  String get counterparty => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  String get currency => throw _privateConstructorUsedError;
-  DebtDirection get direction => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_paid')
-  bool get isPaid => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'settled_at',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get settledAt => throw _privateConstructorUsedError;
-  String get notes => throw _privateConstructorUsedError;
-
-  /// Serializes this DebtOut to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of DebtOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $DebtOutCopyWith<DebtOut> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $DebtOutCopyWith<$Res> {
-  factory $DebtOutCopyWith(DebtOut value, $Res Function(DebtOut) then) =
-      _$DebtOutCopyWithImpl<$Res, DebtOut>;
-  @useResult
-  $Res call({
-    String id,
-    String counterparty,
-    double amount,
-    String currency,
-    DebtDirection direction,
-    @JsonKey(name: 'is_paid') bool isPaid,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    @JsonKey(
-      name: 'settled_at',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? settledAt,
-    String notes,
-  });
-}
-
-/// @nodoc
-class _$DebtOutCopyWithImpl<$Res, $Val extends DebtOut>
-    implements $DebtOutCopyWith<$Res> {
-  _$DebtOutCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of DebtOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? counterparty = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? direction = null,
-    Object? isPaid = null,
-    Object? dueDate = freezed,
-    Object? settledAt = freezed,
-    Object? notes = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            counterparty: null == counterparty
-                ? _value.counterparty
-                : counterparty // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            currency: null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String,
-            direction: null == direction
-                ? _value.direction
-                : direction // ignore: cast_nullable_to_non_nullable
-                      as DebtDirection,
-            isPaid: null == isPaid
-                ? _value.isPaid
-                : isPaid // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            dueDate: freezed == dueDate
-                ? _value.dueDate
-                : dueDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            settledAt: freezed == settledAt
-                ? _value.settledAt
-                : settledAt // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            notes: null == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$DebtOutImplCopyWith<$Res> implements $DebtOutCopyWith<$Res> {
-  factory _$$DebtOutImplCopyWith(
-    _$DebtOutImpl value,
-    $Res Function(_$DebtOutImpl) then,
-  ) = __$$DebtOutImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String counterparty,
-    double amount,
-    String currency,
-    DebtDirection direction,
-    @JsonKey(name: 'is_paid') bool isPaid,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? dueDate,
-    @JsonKey(
-      name: 'settled_at',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? settledAt,
-    String notes,
-  });
-}
-
-/// @nodoc
-class __$$DebtOutImplCopyWithImpl<$Res>
-    extends _$DebtOutCopyWithImpl<$Res, _$DebtOutImpl>
-    implements _$$DebtOutImplCopyWith<$Res> {
-  __$$DebtOutImplCopyWithImpl(
-    _$DebtOutImpl _value,
-    $Res Function(_$DebtOutImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of DebtOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? counterparty = null,
-    Object? amount = null,
-    Object? currency = null,
-    Object? direction = null,
-    Object? isPaid = null,
-    Object? dueDate = freezed,
-    Object? settledAt = freezed,
-    Object? notes = null,
-  }) {
-    return _then(
-      _$DebtOutImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        counterparty: null == counterparty
-            ? _value.counterparty
-            : counterparty // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        currency: null == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String,
-        direction: null == direction
-            ? _value.direction
-            : direction // ignore: cast_nullable_to_non_nullable
-                  as DebtDirection,
-        isPaid: null == isPaid
-            ? _value.isPaid
-            : isPaid // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        dueDate: freezed == dueDate
-            ? _value.dueDate
-            : dueDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        settledAt: freezed == settledAt
-            ? _value.settledAt
-            : settledAt // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        notes: null == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$DebtOutImpl implements _DebtOut {
-  const _$DebtOutImpl({
-    required this.id,
-    required this.counterparty,
-    required this.amount,
-    required this.currency,
-    required this.direction,
-    @JsonKey(name: 'is_paid') this.isPaid = false,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.dueDate,
-    @JsonKey(
-      name: 'settled_at',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.settledAt,
-    this.notes = '',
-  });
-
-  factory _$DebtOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$DebtOutImplFromJson(json);
-
-  @override
-  final String id;
-  @override
-  final String counterparty;
-  @override
-  final double amount;
-  @override
-  final String currency;
-  @override
-  final DebtDirection direction;
-  @override
-  @JsonKey(name: 'is_paid')
-  final bool isPaid;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? dueDate;
-  @override
-  @JsonKey(
-    name: 'settled_at',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? settledAt;
-  @override
-  @JsonKey()
-  final String notes;
-
-  @override
-  String toString() {
-    return 'DebtOut(id: $id, counterparty: $counterparty, amount: $amount, currency: $currency, direction: $direction, isPaid: $isPaid, dueDate: $dueDate, settledAt: $settledAt, notes: $notes)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$DebtOutImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.counterparty, counterparty) ||
-                other.counterparty == counterparty) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.currency, currency) ||
-                other.currency == currency) &&
-            (identical(other.direction, direction) ||
-                other.direction == direction) &&
-            (identical(other.isPaid, isPaid) || other.isPaid == isPaid) &&
-            (identical(other.dueDate, dueDate) || other.dueDate == dueDate) &&
-            (identical(other.settledAt, settledAt) ||
-                other.settledAt == settledAt) &&
-            (identical(other.notes, notes) || other.notes == notes));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    counterparty,
-    amount,
-    currency,
-    direction,
-    isPaid,
-    dueDate,
-    settledAt,
-    notes,
-  );
-
-  /// Create a copy of DebtOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$DebtOutImplCopyWith<_$DebtOutImpl> get copyWith =>
-      __$$DebtOutImplCopyWithImpl<_$DebtOutImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$DebtOutImplToJson(this);
-  }
-}
-
-abstract class _DebtOut implements DebtOut {
-  const factory _DebtOut({
-    required final String id,
-    required final String counterparty,
-    required final double amount,
-    required final String currency,
-    required final DebtDirection direction,
-    @JsonKey(name: 'is_paid') final bool isPaid,
-    @JsonKey(
-      name: 'due_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? dueDate,
-    @JsonKey(
-      name: 'settled_at',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? settledAt,
-    final String notes,
-  }) = _$DebtOutImpl;
-
-  factory _DebtOut.fromJson(Map<String, dynamic> json) = _$DebtOutImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get counterparty;
-  @override
-  double get amount;
-  @override
-  String get currency;
-  @override
-  DebtDirection get direction;
-  @override
-  @JsonKey(name: 'is_paid')
-  bool get isPaid;
-  @override
-  @JsonKey(
-    name: 'due_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get dueDate;
-  @override
-  @JsonKey(
-    name: 'settled_at',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get settledAt;
-  @override
-  String get notes;
-
-  /// Create a copy of DebtOut
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$DebtOutImplCopyWith<_$DebtOutImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-FinanceEventCreate _$FinanceEventCreateFromJson(Map<String, dynamic> json) {
-  return _FinanceEventCreate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$FinanceEventCreate {
-  String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate => throw _privateConstructorUsedError;
-
-  /// Serializes this FinanceEventCreate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of FinanceEventCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $FinanceEventCreateCopyWith<FinanceEventCreate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $FinanceEventCreateCopyWith<$Res> {
-  factory $FinanceEventCreateCopyWith(
-    FinanceEventCreate value,
-    $Res Function(FinanceEventCreate) then,
-  ) = _$FinanceEventCreateCopyWithImpl<$Res, FinanceEventCreate>;
-  @useResult
-  $Res call({
-    String name,
-    String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-  });
-}
-
-/// @nodoc
-class _$FinanceEventCreateCopyWithImpl<$Res, $Val extends FinanceEventCreate>
-    implements $FinanceEventCreateCopyWith<$Res> {
-  _$FinanceEventCreateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of FinanceEventCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = null,
-    Object? description = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: null == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$FinanceEventCreateImplCopyWith<$Res>
-    implements $FinanceEventCreateCopyWith<$Res> {
-  factory _$$FinanceEventCreateImplCopyWith(
-    _$FinanceEventCreateImpl value,
-    $Res Function(_$FinanceEventCreateImpl) then,
-  ) = __$$FinanceEventCreateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String name,
-    String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-  });
-}
-
-/// @nodoc
-class __$$FinanceEventCreateImplCopyWithImpl<$Res>
-    extends _$FinanceEventCreateCopyWithImpl<$Res, _$FinanceEventCreateImpl>
-    implements _$$FinanceEventCreateImplCopyWith<$Res> {
-  __$$FinanceEventCreateImplCopyWithImpl(
-    _$FinanceEventCreateImpl _value,
-    $Res Function(_$FinanceEventCreateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of FinanceEventCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = null,
-    Object? description = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-  }) {
-    return _then(
-      _$FinanceEventCreateImpl(
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: null == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$FinanceEventCreateImpl implements _FinanceEventCreate {
-  const _$FinanceEventCreateImpl({
-    required this.name,
-    this.description = '',
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
-  });
-
-  factory _$FinanceEventCreateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FinanceEventCreateImplFromJson(json);
-
-  @override
-  final String name;
-  @override
-  @JsonKey()
-  final String description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? endDate;
-
-  @override
-  String toString() {
-    return 'FinanceEventCreate(name: $name, description: $description, startDate: $startDate, endDate: $endDate)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FinanceEventCreateImpl &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, description, startDate, endDate);
-
-  /// Create a copy of FinanceEventCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FinanceEventCreateImplCopyWith<_$FinanceEventCreateImpl> get copyWith =>
-      __$$FinanceEventCreateImplCopyWithImpl<_$FinanceEventCreateImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FinanceEventCreateImplToJson(this);
-  }
-}
-
-abstract class _FinanceEventCreate implements FinanceEventCreate {
-  const factory _FinanceEventCreate({
-    required final String name,
-    final String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
-  }) = _$FinanceEventCreateImpl;
-
-  factory _FinanceEventCreate.fromJson(Map<String, dynamic> json) =
-      _$FinanceEventCreateImpl.fromJson;
-
-  @override
-  String get name;
-  @override
-  String get description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate;
-
-  /// Create a copy of FinanceEventCreate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FinanceEventCreateImplCopyWith<_$FinanceEventCreateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-FinanceEventUpdate _$FinanceEventUpdateFromJson(Map<String, dynamic> json) {
-  return _FinanceEventUpdate.fromJson(json);
-}
-
-/// @nodoc
-mixin _$FinanceEventUpdate {
-  String? get name => throw _privateConstructorUsedError;
-  String? get description => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate => throw _privateConstructorUsedError;
-
-  /// Serializes this FinanceEventUpdate to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of FinanceEventUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $FinanceEventUpdateCopyWith<FinanceEventUpdate> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $FinanceEventUpdateCopyWith<$Res> {
-  factory $FinanceEventUpdateCopyWith(
-    FinanceEventUpdate value,
-    $Res Function(FinanceEventUpdate) then,
-  ) = _$FinanceEventUpdateCopyWithImpl<$Res, FinanceEventUpdate>;
-  @useResult
-  $Res call({
-    String? name,
-    String? description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-  });
-}
-
-/// @nodoc
-class _$FinanceEventUpdateCopyWithImpl<$Res, $Val extends FinanceEventUpdate>
-    implements $FinanceEventUpdateCopyWith<$Res> {
-  _$FinanceEventUpdateCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of FinanceEventUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = freezed,
-    Object? description = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            name: freezed == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            description: freezed == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$FinanceEventUpdateImplCopyWith<$Res>
-    implements $FinanceEventUpdateCopyWith<$Res> {
-  factory _$$FinanceEventUpdateImplCopyWith(
-    _$FinanceEventUpdateImpl value,
-    $Res Function(_$FinanceEventUpdateImpl) then,
-  ) = __$$FinanceEventUpdateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String? name,
-    String? description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-  });
-}
-
-/// @nodoc
-class __$$FinanceEventUpdateImplCopyWithImpl<$Res>
-    extends _$FinanceEventUpdateCopyWithImpl<$Res, _$FinanceEventUpdateImpl>
-    implements _$$FinanceEventUpdateImplCopyWith<$Res> {
-  __$$FinanceEventUpdateImplCopyWithImpl(
-    _$FinanceEventUpdateImpl _value,
-    $Res Function(_$FinanceEventUpdateImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of FinanceEventUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = freezed,
-    Object? description = freezed,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-  }) {
-    return _then(
-      _$FinanceEventUpdateImpl(
-        name: freezed == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        description: freezed == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$FinanceEventUpdateImpl implements _FinanceEventUpdate {
-  const _$FinanceEventUpdateImpl({
-    this.name,
-    this.description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
-  });
-
-  factory _$FinanceEventUpdateImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FinanceEventUpdateImplFromJson(json);
-
-  @override
-  final String? name;
-  @override
-  final String? description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? endDate;
-
-  @override
-  String toString() {
-    return 'FinanceEventUpdate(name: $name, description: $description, startDate: $startDate, endDate: $endDate)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FinanceEventUpdateImpl &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode =>
-      Object.hash(runtimeType, name, description, startDate, endDate);
-
-  /// Create a copy of FinanceEventUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FinanceEventUpdateImplCopyWith<_$FinanceEventUpdateImpl> get copyWith =>
-      __$$FinanceEventUpdateImplCopyWithImpl<_$FinanceEventUpdateImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FinanceEventUpdateImplToJson(this);
-  }
-}
-
-abstract class _FinanceEventUpdate implements FinanceEventUpdate {
-  const factory _FinanceEventUpdate({
-    final String? name,
-    final String? description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
-  }) = _$FinanceEventUpdateImpl;
-
-  factory _FinanceEventUpdate.fromJson(Map<String, dynamic> json) =
-      _$FinanceEventUpdateImpl.fromJson;
-
-  @override
-  String? get name;
-  @override
-  String? get description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate;
-
-  /// Create a copy of FinanceEventUpdate
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FinanceEventUpdateImplCopyWith<_$FinanceEventUpdateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-FinanceEventOut _$FinanceEventOutFromJson(Map<String, dynamic> json) {
-  return _FinanceEventOut.fromJson(json);
-}
-
-/// @nodoc
-mixin _$FinanceEventOut {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate => throw _privateConstructorUsedError;
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate => throw _privateConstructorUsedError;
-  @JsonKey(name: 'total_spend')
-  double get totalSpend => throw _privateConstructorUsedError;
-
-  /// Serializes this FinanceEventOut to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of FinanceEventOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $FinanceEventOutCopyWith<FinanceEventOut> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $FinanceEventOutCopyWith<$Res> {
-  factory $FinanceEventOutCopyWith(
-    FinanceEventOut value,
-    $Res Function(FinanceEventOut) then,
-  ) = _$FinanceEventOutCopyWithImpl<$Res, FinanceEventOut>;
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-    @JsonKey(name: 'total_spend') double totalSpend,
-  });
-}
-
-/// @nodoc
-class _$FinanceEventOutCopyWithImpl<$Res, $Val extends FinanceEventOut>
-    implements $FinanceEventOutCopyWith<$Res> {
-  _$FinanceEventOutCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of FinanceEventOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-    Object? totalSpend = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            description: null == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            startDate: freezed == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            endDate: freezed == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            totalSpend: null == totalSpend
-                ? _value.totalSpend
-                : totalSpend // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
-  }
-}
-
-/// @nodoc
-abstract class _$$FinanceEventOutImplCopyWith<$Res>
-    implements $FinanceEventOutCopyWith<$Res> {
-  factory _$$FinanceEventOutImplCopyWith(
-    _$FinanceEventOutImpl value,
-    $Res Function(_$FinanceEventOutImpl) then,
-  ) = __$$FinanceEventOutImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? endDate,
-    @JsonKey(name: 'total_spend') double totalSpend,
-  });
-}
-
-/// @nodoc
-class __$$FinanceEventOutImplCopyWithImpl<$Res>
-    extends _$FinanceEventOutCopyWithImpl<$Res, _$FinanceEventOutImpl>
-    implements _$$FinanceEventOutImplCopyWith<$Res> {
-  __$$FinanceEventOutImplCopyWithImpl(
-    _$FinanceEventOutImpl _value,
-    $Res Function(_$FinanceEventOutImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of FinanceEventOut
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
-    Object? startDate = freezed,
-    Object? endDate = freezed,
-    Object? totalSpend = null,
-  }) {
-    return _then(
-      _$FinanceEventOutImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        description: null == description
-            ? _value.description
-            : description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        startDate: freezed == startDate
-            ? _value.startDate
-            : startDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        endDate: freezed == endDate
-            ? _value.endDate
-            : endDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        totalSpend: null == totalSpend
-            ? _value.totalSpend
-            : totalSpend // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$FinanceEventOutImpl implements _FinanceEventOut {
-  const _$FinanceEventOutImpl({
-    required this.id,
-    required this.name,
-    this.description = '',
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.endDate,
-    @JsonKey(name: 'total_spend') this.totalSpend = 0.0,
-  });
-
-  factory _$FinanceEventOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$FinanceEventOutImplFromJson(json);
-
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  @JsonKey()
-  final String description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  final DateTime? endDate;
-  @override
-  @JsonKey(name: 'total_spend')
-  final double totalSpend;
-
-  @override
-  String toString() {
-    return 'FinanceEventOut(id: $id, name: $name, description: $description, startDate: $startDate, endDate: $endDate, totalSpend: $totalSpend)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$FinanceEventOutImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.startDate, startDate) ||
-                other.startDate == startDate) &&
-            (identical(other.endDate, endDate) || other.endDate == endDate) &&
-            (identical(other.totalSpend, totalSpend) ||
-                other.totalSpend == totalSpend));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    description,
-    startDate,
-    endDate,
-    totalSpend,
-  );
-
-  /// Create a copy of FinanceEventOut
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$FinanceEventOutImplCopyWith<_$FinanceEventOutImpl> get copyWith =>
-      __$$FinanceEventOutImplCopyWithImpl<_$FinanceEventOutImpl>(
-        this,
-        _$identity,
-      );
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$FinanceEventOutImplToJson(this);
-  }
-}
-
-abstract class _FinanceEventOut implements FinanceEventOut {
-  const factory _FinanceEventOut({
-    required final String id,
-    required final String name,
-    final String description,
-    @JsonKey(
-      name: 'start_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? startDate,
-    @JsonKey(
-      name: 'end_date',
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? endDate,
-    @JsonKey(name: 'total_spend') final double totalSpend,
-  }) = _$FinanceEventOutImpl;
-
-  factory _FinanceEventOut.fromJson(Map<String, dynamic> json) =
-      _$FinanceEventOutImpl.fromJson;
-
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String get description;
-  @override
-  @JsonKey(
-    name: 'start_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get startDate;
-  @override
-  @JsonKey(
-    name: 'end_date',
-    fromJson: _nullableDateTimeFromJson,
-    toJson: _nullableDateTimeToJson,
-  )
-  DateTime? get endDate;
-  @override
-  @JsonKey(name: 'total_spend')
-  double get totalSpend;
-
-  /// Create a copy of FinanceEventOut
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$FinanceEventOutImplCopyWith<_$FinanceEventOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

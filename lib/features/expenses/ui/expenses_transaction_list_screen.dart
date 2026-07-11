@@ -10,24 +10,24 @@ import '../../../l10n/app_localizations.dart';
 import '../data/transaction_list_controller.dart';
 import '../models/expenses_models.dart';
 
-/// S1 — Wallet-scoped transaction list screen.
+/// S1 — Account-scoped transaction list screen.
 class ExpensesTransactionListScreen extends ConsumerWidget {
-  const ExpensesTransactionListScreen({super.key, required this.walletId});
+  const ExpensesTransactionListScreen({super.key, required this.accountId});
 
-  final String walletId;
+  final String accountId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final state = ref.watch(transactionListControllerProvider(walletId));
+    final state = ref.watch(transactionListControllerProvider(accountId));
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.expensesTransactionTitle)),
       body: SafeArea(child: _buildBody(context, ref, state, l10n, colors)),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push(
-          '${AppRoutes.expensesTransactionCreate}?walletId=$walletId',
+          '${AppRoutes.expensesTransactionCreate}?accountId=$accountId',
         ),
         child: const Icon(Icons.add),
       ),
@@ -64,7 +64,7 @@ class ExpensesTransactionListScreen extends ConsumerWidget {
                 TextButton(
                   onPressed: () => ref
                       .read(
-                        transactionListControllerProvider(walletId).notifier,
+                        transactionListControllerProvider(accountId).notifier,
                       )
                       .load(),
                   child: const Text('Retry'),
@@ -153,7 +153,6 @@ class _TransactionTile extends StatelessWidget {
         amountPrefix = '-';
         amountColor = Colors.red;
       case TransactionType.transfer:
-      case TransactionType.fxTransfer:
         iconColor = Colors.blue;
         amountPrefix = '';
         amountColor = Colors.blue;
@@ -167,8 +166,6 @@ class _TransactionTile extends StatelessWidget {
         typeLabel = l10n.expensesTransactionTypeExpense;
       case TransactionType.transfer:
         typeLabel = l10n.expensesTransactionTypeTransfer;
-      case TransactionType.fxTransfer:
-        typeLabel = l10n.expensesTransactionTypeFxTransfer;
     }
 
     final title = transaction.payee.isNotEmpty ? transaction.payee : typeLabel;
