@@ -151,7 +151,13 @@ class _PrintingPrinterFormSheetState
                         return l10n.printingPrinterUrlRequired;
                       }
                       final t = v.trim();
-                      if (!t.startsWith('http://') && !t.startsWith('https://')) {
+                      // Accept any URL scheme: http(s):// and ws(s)://. The
+                      // backend normalizes ws/wss to ws internally; the UI
+                      // keeps the user's literal form.
+                      if (!t.startsWith('http://') &&
+                          !t.startsWith('https://') &&
+                          !t.startsWith('ws://') &&
+                          !t.startsWith('wss://')) {
                         return l10n.invalidServerUrlError;
                       }
                       return null;
@@ -433,6 +439,18 @@ class _PrintingPrinterFormSheetState
   Future<void> _onTestConnection(AppLocalizations l10n) async {
     final url = _urlCtrl.text.trim();
     if (url.isEmpty) return;
+
+    // SSRF preflight (divergence #4): reject loopback / link-local hosts
+    // before hitting the backend, which would otherwise SSRF itself.
+    final rejection = _ssrfPreflightRejection(url);
+    if (rejection != null) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(rejection)),
+      );
+      return;
+    }
+
     final apiKey = _apiKeyMode == _ApiKeyMode.set
         ? _apiKeyCtrl.text.trim()
         : null;
@@ -529,6 +547,71 @@ String _printerErrorMessage(AppLocalizations l10n, Object? error) {
     return error.message;
   }
   return l10n.printingPrinterSaveErrorSnackbar;
+}
+
+/// Returns a localized rejection message if [url] targets a loopback or
+/// link-local host (per divergence #4). Returns null if the URL is safe
+/// to probe. Hostname comparisons are case-insensitive.
+String? _ssrfPreflightRejection(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri == null) return null;
+  final host = uri.host;
+  if (host.isEmpty) return null;
+  final lower = host.toLowerCase();
+
+  // Plain 'localhost' and any *.localhost subdomain (RFC 6761).
+  if (lower == 'localhost' || lower.endsWith('.localhost')) {
+    return 'Cannot test a printer on a loopback or link-local address';
+  }
+
+  // IPv4 literals — parse and inspect the first octet / ranges.
+  final ipv4 = _parseIpv4(lower);
+  if (ipv4 != null) {
+    final a = ipv4[0];
+    final b = ipv4[1];
+    // 127.0.0.0/8 — loopback.
+    if (a == 127) {
+      return 'Cannot test a printer on a loopback or link-local address';
+    }
+    // 169.254.0.0/16 — link-local (includes 169.254.169.254 cloud metadata).
+    if (a == 169 && b == 254) {
+      return 'Cannot test a printer on a loopback or link-local address';
+    }
+  }
+
+  // IPv6 — strip brackets if present.
+  if (lower.startsWith('[') && lower.endsWith(']')) {
+    final inner = lower.substring(1, lower.length - 1);
+    if (inner == '::1' || inner == '::') {
+      return 'Cannot test a printer on a loopback or link-local address';
+    }
+    // fe80::/10 — link-local IPv6.
+    if (inner.startsWith('fe8') ||
+        inner.startsWith('fe9') ||
+        inner.startsWith('fea') ||
+        inner.startsWith('feb')) {
+      return 'Cannot test a printer on a loopback or link-local address';
+    }
+  }
+  if (lower == '::1') {
+    return 'Cannot test a printer on a loopback or link-local address';
+  }
+
+  return null;
+}
+
+/// Parses an IPv4 dotted-quad into four octets, or null on malformed input.
+List<int>? _parseIpv4(String s) {
+  final parts = s.split('.');
+  if (parts.length != 4) return null;
+  final out = <int>[];
+  for (final p in parts) {
+    if (p.isEmpty || p.length > 3) return null;
+    final n = int.tryParse(p);
+    if (n == null || n < 0 || n > 255) return null;
+    out.add(n);
+  }
+  return out;
 }
 
 class _RestartBanner extends StatelessWidget {
