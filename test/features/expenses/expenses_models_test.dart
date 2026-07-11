@@ -498,6 +498,40 @@ void main() {
     });
   });
 
+  group('ReceiptResult JSON parsing (Phase 107 — MOD-10)', () {
+    test('parses full backend shape', () {
+      final json = {
+        'amount': '1299',
+        'currency': 'USD',
+        'merchant': 'Coffee Shop',
+        'date': '2026-05-17',
+        'categoryHint': 'Food',
+        'confidence': 0.87,
+        'taxAmount': '120',
+      };
+      final r = ReceiptResult.fromJson(json);
+      expect(r.amount, '1299');
+      expect(r.currency, 'USD');
+      expect(r.merchant, 'Coffee Shop');
+      expect(r.date, '2026-05-17');
+      expect(r.categoryHint, 'Food');
+      expect(r.confidence, closeTo(0.87, 1e-9));
+      expect(r.taxAmount, '120');
+    });
+
+    test('taxAmount is optional', () {
+      final r = ReceiptResult.fromJson({
+        'amount': '500',
+        'currency': 'EUR',
+        'merchant': 'X',
+        'date': '2026-01-01',
+        'categoryHint': '',
+        'confidence': 0.5,
+      });
+      expect(r.taxAmount, isNull);
+    });
+  });
+
   group('TagOut + AssignTagsRequest JSON (Phase 102 dependency)', () {
     test('TagOut parses required fields', () {
       final json = {

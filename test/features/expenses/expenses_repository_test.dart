@@ -378,6 +378,31 @@ void main() {
     );
   });
 
+  group('Receipt recognition (Phase 107 — API-10)', () {
+    test(
+      'recognizeReceipt POSTs multipart /receipts/recognize and decodes',
+      () async {
+        adapter.onPostMultipartJson = (_) => {
+          'amount': '1299',
+          'currency': 'USD',
+          'merchant': 'Coffee Shop',
+          'date': '2026-05-17',
+          'categoryHint': 'Food',
+          'confidence': 0.9,
+          'taxAmount': '120',
+        };
+        final tmp = await _writeTempImage('receipt');
+        final result = await repo.recognizeReceipt(tmp.path);
+        expect(result.amount, '1299');
+        expect(result.merchant, 'Coffee Shop');
+        expect(result.confidence, closeTo(0.9, 1e-9));
+        expect(result.taxAmount, '120');
+        expect(adapter.lastPost, '/api/v1/expenses/receipts/recognize');
+        expect(adapter.lastPostWasMultipart, isTrue);
+      },
+    );
+  });
+
   group('Export (Phase 102 — API-03)', () {
     test('exportTransactionsCsv GETs /transactions/export', () async {
       // Export returns text/csv; the adapter mock returns JSON-encoded
@@ -1086,5 +1111,14 @@ Future<File> _writeTempCsv(String tag) async {
   final dir = await Directory.systemTemp.createTemp('hoomi_import_test_');
   final f = File('${dir.path}/$tag.csv');
   await f.writeAsString('date,amount,currency,description\n2026-01-01,1.00,USD,Test\n');
+  return f;
+}
+
+/// Writes a tiny real file so `MultipartFile.fromFile` can stat its length for
+/// the receipt-recognize multipart test. Body is never read by the mock.
+Future<File> _writeTempImage(String tag) async {
+  final dir = await Directory.systemTemp.createTemp('hoomi_receipt_test_');
+  final f = File('${dir.path}/$tag.jpg');
+  await f.writeAsBytes(<int>[0xFF, 0xD8, 0xFF, 0xD9]);
   return f;
 }
