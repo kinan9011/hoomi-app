@@ -3676,6 +3676,58 @@
   "@utilitiesWidgetSectionHeader": {
     "description": "Section header for the Utilities widget on the dashboard"
   },
+  "utilitiesWidgetSummaryTitle": "Multi-Meter Summary",
+  "@utilitiesWidgetSummaryTitle": {
+    "description": "Dashboard widget title for the multi-meter utilities summary"
+  },
+  "utilitiesWidgetTrendTitle": "Consumption Trend",
+  "@utilitiesWidgetTrendTitle": {
+    "description": "Dashboard widget title for utility consumption sparkline trends"
+  },
+  "utilitiesWidgetBreakdownTitle": "Cost Breakdown",
+  "@utilitiesWidgetBreakdownTitle": {
+    "description": "Dashboard widget title for utility cost breakdown doughnut"
+  },
+  "utilitiesWidgetHealthTitle": "Ingestion Health",
+  "@utilitiesWidgetHealthTitle": {
+    "description": "Dashboard widget title for utility ingestion freshness"
+  },
+  "utilitiesWidgetNoData": "No data",
+  "@utilitiesWidgetNoData": {
+    "description": "Empty state text for utility dashboard widgets with no chart data"
+  },
+  "utilitiesWidgetLastReading": "Last reading",
+  "@utilitiesWidgetLastReading": {
+    "description": "Label for a meter's last reading timestamp in the ingestion health widget"
+  },
+  "utilitiesWidgetStale": "Stale > 24h",
+  "@utilitiesWidgetStale": {
+    "description": "Badge for meters with no reading in the last 24 hours"
+  },
+  "utilitiesWidgetFresh": "Fresh",
+  "@utilitiesWidgetFresh": {
+    "description": "Badge for meters with a reading in the last 24 hours"
+  },
+  "utilitiesNever": "Never",
+  "@utilitiesNever": {
+    "description": "Fallback timestamp label when a meter has no readings"
+  },
+  "utilitiesCostBreakdownBase": "Base",
+  "@utilitiesCostBreakdownBase": {
+    "description": "Legend label for base cost in utility cost breakdown"
+  },
+  "utilitiesCostBreakdownOverage": "Overage",
+  "@utilitiesCostBreakdownOverage": {
+    "description": "Legend label for overage cost in utility cost breakdown"
+  },
+  "utilitiesCostBreakdownStanding": "Standing",
+  "@utilitiesCostBreakdownStanding": {
+    "description": "Legend label for standing cost in utility cost breakdown"
+  },
+  "utilitiesCostBreakdownTotal": "Total",
+  "@utilitiesCostBreakdownTotal": {
+    "description": "Center label for total cost in utility cost breakdown"
+  },
   "utilitiesEmptyHeading": "No meters yet",
   "@utilitiesEmptyHeading": {
     "description": "Empty state heading on the Utilities dashboard"

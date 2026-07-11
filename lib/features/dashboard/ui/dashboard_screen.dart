@@ -28,7 +28,7 @@ import 'widgets/active_shopping_list_widget.dart';
 import 'widgets/pantry_expiry_widget.dart';
 import '../../printing/ui/widgets/printing_spools_widget.dart';
 import '../../subscription_tracker/ui/widgets/subscription_tracker_widget.dart';
-import '../../utilities/ui/widgets/utilities_dashboard_widget.dart';
+import '../registry.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -47,16 +47,12 @@ class DashboardScreen extends ConsumerWidget {
 
     // SCR-03: Show spinner while collection membership is being checked (D-09).
     if (collectionState.groupInfo is AsyncLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     // SCR-03: When fetch fails (e.g. user has no group / 404), show NoCollectionsScreen (D-10).
     if (collectionState.groupInfo is AsyncError) {
-      return const Scaffold(
-        body: Center(child: NoCollectionsScreen()),
-      );
+      return const Scaffold(body: Center(child: NoCollectionsScreen()));
     }
 
     if (state.isInitialLoading) {
@@ -116,7 +112,12 @@ class DashboardScreen extends ConsumerWidget {
                             stats: state.stats.data,
                             maintenanceCount:
                                 state.maintenanceAlerts.data?.length ?? 0,
-                            currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
+                            currency:
+                                collectionState
+                                    .groupInfo
+                                    .valueOrNull
+                                    ?.currency ??
+                                'USD',
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           const SectionHeader(label: 'Inventory Snapshot'),
@@ -126,7 +127,12 @@ class DashboardScreen extends ConsumerWidget {
                             maintenanceCount:
                                 state.maintenanceAlerts.data?.length ?? 0,
                             onRetry: controller.reloadStats,
-                            currency: collectionState.groupInfo.valueOrNull?.currency ?? 'USD',
+                            currency:
+                                collectionState
+                                    .groupInfo
+                                    .valueOrNull
+                                    ?.currency ??
+                                'USD',
                           ),
                           SizedBox(height: density.gap),
                           const GatedStatsSection(),
@@ -169,12 +175,14 @@ class DashboardScreen extends ConsumerWidget {
                             child: SubscriptionTrackerWidget(),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
-                          SectionHeader(label: l10n.utilitiesWidgetSectionHeader),
+                          SectionHeader(
+                            label: l10n.utilitiesWidgetSectionHeader,
+                          ),
                           const SizedBox(height: HoomiSpacing.sm),
                           const SubscriptionGuard(
                             requiredTier: SubscriptionTier.premium,
                             featureName: 'Utilities',
-                            child: UtilitiesDashboardWidget(),
+                            child: _UtilitiesDashboardWidgets(),
                           ),
                           const SizedBox(height: HoomiSpacing.lg),
                           MaintenanceAlertsSection(
@@ -197,6 +205,24 @@ class DashboardScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _UtilitiesDashboardWidgets extends StatelessWidget {
+  const _UtilitiesDashboardWidgets();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < utilitiesDashboardWidgets.length; i++) ...[
+          utilitiesDashboardWidgets[i].builder(),
+          if (i != utilitiesDashboardWidgets.length - 1)
+            const SizedBox(height: HoomiSpacing.md),
+        ],
+      ],
     );
   }
 }

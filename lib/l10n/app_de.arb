@@ -1,0 +1,17 @@
+{
+  "@@locale": "de",
+  "utilitiesWidgetSectionHeader": "Versorger",
+  "utilitiesWidgetSummaryTitle": "Mehrzähler-Übersicht",
+  "utilitiesWidgetTrendTitle": "Verbrauchstrend",
+  "utilitiesWidgetBreakdownTitle": "Kostenaufschlüsselung",
+  "utilitiesWidgetHealthTitle": "Erfassungsstatus",
+  "utilitiesWidgetNoData": "Keine Daten",
+  "utilitiesWidgetLastReading": "Letzter Messwert",
+  "utilitiesWidgetStale": "Veraltet > 24h",
+  "utilitiesWidgetFresh": "Aktuell",
+  "utilitiesNever": "Nie",
+  "utilitiesCostBreakdownBase": "Grundpreis",
+  "utilitiesCostBreakdownOverage": "Mehrverbrauch",
+  "utilitiesCostBreakdownStanding": "Grundgebühr",
+  "utilitiesCostBreakdownTotal": "Gesamt"
+}

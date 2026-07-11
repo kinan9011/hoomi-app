@@ -6929,6 +6929,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get utilitiesWidgetSectionHeader => 'Utilities';
 
   @override
+  String get utilitiesWidgetSummaryTitle => 'Multi-Meter Summary';
+
+  @override
+  String get utilitiesWidgetTrendTitle => 'Consumption Trend';
+
+  @override
+  String get utilitiesWidgetBreakdownTitle => 'Cost Breakdown';
+
+  @override
+  String get utilitiesWidgetHealthTitle => 'Ingestion Health';
+
+  @override
+  String get utilitiesWidgetNoData => 'No data';
+
+  @override
+  String get utilitiesWidgetLastReading => 'Last reading';
+
+  @override
+  String get utilitiesWidgetStale => 'Stale > 24h';
+
+  @override
+  String get utilitiesWidgetFresh => 'Fresh';
+
+  @override
+  String get utilitiesNever => 'Never';
+
+  @override
+  String get utilitiesCostBreakdownBase => 'Base';
+
+  @override
+  String get utilitiesCostBreakdownOverage => 'Overage';
+
+  @override
+  String get utilitiesCostBreakdownStanding => 'Standing';
+
+  @override
+  String get utilitiesCostBreakdownTotal => 'Total';
+
+  @override
   String get utilitiesEmptyHeading => 'No meters yet';
 
   @override

@@ -12986,6 +12986,84 @@ abstract class AppLocalizations {
   /// **'Utilities'**
   String get utilitiesWidgetSectionHeader;
 
+  /// Dashboard widget title for the multi-meter utilities summary
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Meter Summary'**
+  String get utilitiesWidgetSummaryTitle;
+
+  /// Dashboard widget title for utility consumption sparkline trends
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption Trend'**
+  String get utilitiesWidgetTrendTitle;
+
+  /// Dashboard widget title for utility cost breakdown doughnut
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Breakdown'**
+  String get utilitiesWidgetBreakdownTitle;
+
+  /// Dashboard widget title for utility ingestion freshness
+  ///
+  /// In en, this message translates to:
+  /// **'Ingestion Health'**
+  String get utilitiesWidgetHealthTitle;
+
+  /// Empty state text for utility dashboard widgets with no chart data
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get utilitiesWidgetNoData;
+
+  /// Label for a meter's last reading timestamp in the ingestion health widget
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading'**
+  String get utilitiesWidgetLastReading;
+
+  /// Badge for meters with no reading in the last 24 hours
+  ///
+  /// In en, this message translates to:
+  /// **'Stale > 24h'**
+  String get utilitiesWidgetStale;
+
+  /// Badge for meters with a reading in the last 24 hours
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh'**
+  String get utilitiesWidgetFresh;
+
+  /// Fallback timestamp label when a meter has no readings
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get utilitiesNever;
+
+  /// Legend label for base cost in utility cost breakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Base'**
+  String get utilitiesCostBreakdownBase;
+
+  /// Legend label for overage cost in utility cost breakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Overage'**
+  String get utilitiesCostBreakdownOverage;
+
+  /// Legend label for standing cost in utility cost breakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Standing'**
+  String get utilitiesCostBreakdownStanding;
+
+  /// Center label for total cost in utility cost breakdown
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get utilitiesCostBreakdownTotal;
+
   /// Empty state heading on the Utilities dashboard
   ///
   /// In en, this message translates to:

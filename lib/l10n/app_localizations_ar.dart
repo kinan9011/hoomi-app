@@ -6908,6 +6908,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get utilitiesWidgetSectionHeader => 'المرافق';
 
   @override
+  String get utilitiesWidgetSummaryTitle => 'ملخص العدادات المتعددة';
+
+  @override
+  String get utilitiesWidgetTrendTitle => 'اتجاه الاستهلاك';
+
+  @override
+  String get utilitiesWidgetBreakdownTitle => 'تفصيل التكلفة';
+
+  @override
+  String get utilitiesWidgetHealthTitle => 'حالة الاستيراد';
+
+  @override
+  String get utilitiesWidgetNoData => 'لا توجد بيانات';
+
+  @override
+  String get utilitiesWidgetLastReading => 'آخر قراءة';
+
+  @override
+  String get utilitiesWidgetStale => 'قديمة > 24 ساعة';
+
+  @override
+  String get utilitiesWidgetFresh => 'حديثة';
+
+  @override
+  String get utilitiesNever => 'مطلقاً';
+
+  @override
+  String get utilitiesCostBreakdownBase => 'أساسي';
+
+  @override
+  String get utilitiesCostBreakdownOverage => 'زيادة';
+
+  @override
+  String get utilitiesCostBreakdownStanding => 'ثابت';
+
+  @override
+  String get utilitiesCostBreakdownTotal => 'الإجمالي';
+
+  @override
   String get utilitiesEmptyHeading => 'لا توجد عدّادات بعد';
 
   @override
