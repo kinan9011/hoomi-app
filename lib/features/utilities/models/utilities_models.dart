@@ -250,8 +250,7 @@ class MeterContractOut with _$MeterContractOut {
     @Default(0.0) double includedUnits,
     @Default(0.0) double unitRate,
     @Default(0.0) double standingCharge,
-    @Default(StandingChargeCycle.none)
-    StandingChargeCycle standingChargeCycle,
+    @Default(StandingChargeCycle.none) StandingChargeCycle standingChargeCycle,
     @Default(0.0) double prepaymentAmount,
     @Default(PrepaymentCycle.monthly) PrepaymentCycle prepaymentCycle,
     @Default('') String notes,
@@ -503,10 +502,8 @@ class ImportReadingsResult with _$ImportReadingsResult {
 
 @freezed
 class ImportRowError with _$ImportRowError {
-  const factory ImportRowError({
-    required int row,
-    required String error,
-  }) = _ImportRowError;
+  const factory ImportRowError({required int row, required String error}) =
+      _ImportRowError;
 
   factory ImportRowError.fromJson(Map<String, dynamic> json) =>
       _$ImportRowErrorFromJson(json);

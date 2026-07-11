@@ -44,10 +44,7 @@ void main() {
   group('ContractPaymentListController', () {
     test('PAY-01: load() sets loaded state with items', () async {
       when(
-        () => repo.fetchPayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => repo.fetchPayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('pay1', 100)]);
 
       await controller.load();
@@ -58,10 +55,7 @@ void main() {
 
     test('PAY-02: empty result sets empty state', () async {
       when(
-        () => repo.fetchPayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => repo.fetchPayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => const <MeterPaymentOut>[]);
 
       await controller.load();
@@ -71,10 +65,7 @@ void main() {
 
     test('PAY-03: add() prepends new payment', () async {
       when(
-        () => repo.fetchPayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => repo.fetchPayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('pay1', 100)]);
       when(
         () => repo.createPayment(
@@ -86,10 +77,7 @@ void main() {
 
       await controller.load();
       await controller.add(
-        MeterPaymentCreate(
-          amount: 50,
-          paidAt: DateTime.utc(2026, 2, 1),
-        ),
+        MeterPaymentCreate(amount: 50, paidAt: DateTime.utc(2026, 2, 1)),
       );
 
       expect(controller.state.items.map((i) => i.id), ['pay2', 'pay1']);
@@ -97,16 +85,11 @@ void main() {
 
     test('PAY-04: delete() removes payment and toggles to empty', () async {
       when(
-        () => repo.fetchPayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => repo.fetchPayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('pay1', 100)]);
       when(
-        () => repo.deletePayment(
-          'pay1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () =>
+            repo.deletePayment('pay1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async {});
 
       await controller.load();
@@ -118,10 +101,7 @@ void main() {
 
     test('PAY-05: patch() replaces by id', () async {
       when(
-        () => repo.fetchPayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () => repo.fetchPayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('pay1', 100)]);
       when(
         () => repo.patchPayment(
@@ -132,10 +112,7 @@ void main() {
       ).thenAnswer((_) async => item('pay1', 175));
 
       await controller.load();
-      await controller.patch(
-        'pay1',
-        const MeterPaymentUpdate(amount: 175),
-      );
+      await controller.patch('pay1', const MeterPaymentUpdate(amount: 175));
 
       expect(controller.state.items.first.amount, 175);
     });

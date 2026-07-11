@@ -31,7 +31,8 @@ class _FakeUtilitiesRepository extends UtilitiesRepository {
   final statsCalls = <String>[];
 
   @override
-  Future<List<MeterOut>> fetchMeters({CancelToken? cancelToken}) async => meters;
+  Future<List<MeterOut>> fetchMeters({CancelToken? cancelToken}) async =>
+      meters;
 
   @override
   Future<MeterStatsOut> fetchMeterStats(
@@ -45,7 +46,13 @@ class _FakeUtilitiesRepository extends UtilitiesRepository {
 }
 
 MeterOut _meter(String id, String name, MeterType type) {
-  return MeterOut(id: id, groupId: 'group-1', name: name, type: type, unit: 'kWh');
+  return MeterOut(
+    id: id,
+    groupId: 'group-1',
+    name: name,
+    type: type,
+    unit: 'kWh',
+  );
 }
 
 MeterStatsOut _stats(String meterId) {

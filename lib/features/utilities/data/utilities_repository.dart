@@ -272,10 +272,7 @@ class UtilitiesRepository {
     return MeterDeviceOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deleteDevice(
-    String deviceId, {
-    CancelToken? cancelToken,
-  }) async {
+  Future<void> deleteDevice(String deviceId, {CancelToken? cancelToken}) async {
     await _guard(
       () => _dio.delete<void>(
         UtilitiesApiPaths.device(deviceId),
@@ -436,7 +433,10 @@ class UtilitiesRepository {
     return MeterPaymentOut.fromJson(response.data ?? const {});
   }
 
-  Future<void> deletePayment(String paymentId, {CancelToken? cancelToken}) async {
+  Future<void> deletePayment(
+    String paymentId, {
+    CancelToken? cancelToken,
+  }) async {
     await _guard(
       () => _dio.delete<void>(
         UtilitiesApiPaths.payment(paymentId),
@@ -502,10 +502,9 @@ class UtilitiesRepository {
     final ts = DateTime.now().millisecondsSinceEpoch;
     final file = File('${dir.path}/readings_${meterId}_$ts.csv');
     await file.writeAsBytes(bytes, flush: true);
-    await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'text/csv')],
-      subject: 'Meter Readings',
-    );
+    await Share.shareXFiles([
+      XFile(file.path, mimeType: 'text/csv'),
+    ], subject: 'Meter Readings');
     return file.path;
   }
 
@@ -539,7 +538,9 @@ class UtilitiesRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         UtilitiesApiPaths.ingest,
-        data: {'readings': items.map((r) => r.toJson()).toList(growable: false)},
+        data: {
+          'readings': items.map((r) => r.toJson()).toList(growable: false),
+        },
         options: Options(headers: {'X-API-Key': apiKey}),
         cancelToken: cancelToken,
       ),

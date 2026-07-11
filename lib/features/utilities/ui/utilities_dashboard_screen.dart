@@ -274,13 +274,10 @@ class _UtilitiesDashboardScreenState
                     child: Semantics(
                       label: l10n.utilitiesFilterByType,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
-                        child: _buildTypeFilterRow(
-                          context,
-                          l10n,
-                          colors,
-                          hPad,
+                        padding: EdgeInsets.symmetric(
+                          vertical: HoomiSpacing.sm,
                         ),
+                        child: _buildTypeFilterRow(context, l10n, colors, hPad),
                       ),
                     ),
                   ),
@@ -363,9 +360,7 @@ class _UtilitiesDashboardScreenState
             avatar: Icon(
               meterTypeIcon(type),
               size: 16,
-              color: selected
-                  ? colors.accentInk
-                  : meterTypeColor(colors, type),
+              color: selected ? colors.accentInk : meterTypeColor(colors, type),
             ),
             label: Text(meterTypeLabel(l10n, type)),
             onSelected: (_) => _toggleType(type),
@@ -428,13 +423,15 @@ class _UtilitiesDashboardScreenState
 
   List<MeterOut> _filterMeters(List<MeterOut> meters) {
     final query = _searchQuery.trim().toLowerCase();
-    return meters.where((m) {
-      if (_selectedTypes.isNotEmpty && !_selectedTypes.contains(m.type)) {
-        return false;
-      }
-      if (query.isEmpty) return true;
-      return m.name.toLowerCase().contains(query);
-    }).toList(growable: false);
+    return meters
+        .where((m) {
+          if (_selectedTypes.isNotEmpty && !_selectedTypes.contains(m.type)) {
+            return false;
+          }
+          if (query.isEmpty) return true;
+          return m.name.toLowerCase().contains(query);
+        })
+        .toList(growable: false);
   }
 }
 
@@ -459,10 +456,7 @@ class _CardSkeleton extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: base,
-            ),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: base),
           ),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(

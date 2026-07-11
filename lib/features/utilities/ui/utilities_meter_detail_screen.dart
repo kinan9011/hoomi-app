@@ -30,20 +30,18 @@ final _meterDetailProvider = FutureProvider.autoDispose
     );
 
 final _meterStatsProvider = FutureProvider.autoDispose
-    .family<MeterStatsOut?, String>(
-      (ref, id) async {
-        try {
-          return await ref
-              .read(utilitiesRepositoryProvider)
-              .fetchMeterStats(
-                id,
-                query: const StatsQuery(granularity: StatsGranularity.month),
-              );
-        } catch (_) {
-          return null;
-        }
-      },
-    );
+    .family<MeterStatsOut?, String>((ref, id) async {
+      try {
+        return await ref
+            .read(utilitiesRepositoryProvider)
+            .fetchMeterStats(
+              id,
+              query: const StatsQuery(granularity: StatsGranularity.month),
+            );
+      } catch (_) {
+        return null;
+      }
+    });
 
 // ─── Reading-type / source labels ─────────────────────────────────────────────
 
@@ -244,9 +242,7 @@ class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.danger,
-                ),
+                style: FilledButton.styleFrom(backgroundColor: colors.danger),
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(l10n.utilitiesMeterHeaderDelete),
               ),
@@ -361,11 +357,7 @@ class _MeterHeader extends StatelessWidget {
               shape: BoxShape.circle,
               color: typeColor.withValues(alpha: 0.12),
             ),
-            child: Icon(
-              meterTypeIcon(meter.type),
-              size: 24,
-              color: typeColor,
-            ),
+            child: Icon(meterTypeIcon(meter.type), size: 24, color: typeColor),
           ),
           const SizedBox(width: HoomiSpacing.md),
           Expanded(
@@ -406,16 +398,20 @@ class _InlineMeterEditor extends ConsumerStatefulWidget {
 }
 
 class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
-  late final TextEditingController _nameController =
-      TextEditingController(text: widget.meter.name);
-  late final TextEditingController _unitController =
-      TextEditingController(text: widget.meter.unit);
+  late final TextEditingController _nameController = TextEditingController(
+    text: widget.meter.name,
+  );
+  late final TextEditingController _unitController = TextEditingController(
+    text: widget.meter.unit,
+  );
   late final TextEditingController _meterNumberController =
       TextEditingController(text: widget.meter.meterNumber ?? '');
-  late final TextEditingController _notesController =
-      TextEditingController(text: widget.meter.notes);
-  late final TextEditingController _iconController =
-      TextEditingController(text: widget.meter.icon ?? '');
+  late final TextEditingController _notesController = TextEditingController(
+    text: widget.meter.notes,
+  );
+  late final TextEditingController _iconController = TextEditingController(
+    text: widget.meter.icon ?? '',
+  );
   late MeterType _type = widget.meter.type;
   bool _saving = false;
   bool _dirty = false;
@@ -463,7 +459,9 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
     final meterNumber = _meterNumberController.text.trim();
     final icon = _iconController.text.trim();
     try {
-      await ref.read(utilitiesRepositoryProvider).updateMeter(
+      await ref
+          .read(utilitiesRepositoryProvider)
+          .updateMeter(
             widget.meter.id,
             MeterUpdate(
               name: name,
@@ -625,14 +623,14 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
 
 extension MeterOutUpdate on MeterOut {
   MeterUpdate toUpdate() => MeterUpdate(
-        name: name,
-        unit: unit,
-        type: type,
-        icon: icon,
-        meterNumber: meterNumber,
-        notes: notes,
-        active: active,
-      );
+    name: name,
+    unit: unit,
+    type: type,
+    icon: icon,
+    meterNumber: meterNumber,
+    notes: notes,
+    active: active,
+  );
 }
 
 // ─── Stats section (5 tiles) ─────────────────────────────────────────────────
@@ -787,10 +785,7 @@ class _StatTile extends StatelessWidget {
                   const SizedBox(width: 2),
                   Text(
                     unit,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: colors.inkMuted,
-                    ),
+                    style: TextStyle(fontSize: 12, color: colors.inkMuted),
                   ),
                 ],
               ],
@@ -820,8 +815,10 @@ class _PriorPeriodStrip extends ConsumerWidget {
         final cmp = stats?.comparison;
         if (cmp == null) return const SizedBox.shrink();
         final consDelta = _pctDelta(stats!.consumed, cmp.consumed);
-        final costDelta =
-            _pctDelta(stats.costToDate.total, cmp.costToDate.total);
+        final costDelta = _pctDelta(
+          stats.costToDate.total,
+          cmp.costToDate.total,
+        );
         return Container(
           padding: const EdgeInsets.symmetric(
             horizontal: HoomiSpacing.md,
@@ -889,7 +886,9 @@ class _DeltaChip extends StatelessWidget {
     };
     final text = delta == null
         ? '—'
-        : (delta! > 0 ? '+${delta!.toStringAsFixed(1)}%' : '${delta!.toStringAsFixed(1)}%');
+        : (delta! > 0
+              ? '+${delta!.toStringAsFixed(1)}%'
+              : '${delta!.toStringAsFixed(1)}%');
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: HoomiSpacing.sm,
@@ -901,7 +900,11 @@ class _DeltaChip extends StatelessWidget {
       ),
       child: Text(
         '$label: $text',
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color),
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
       ),
     );
   }
@@ -954,7 +957,9 @@ class _UsageSection extends ConsumerWidget {
               style: TextStyle(color: colors.inkMuted, fontSize: 13),
             );
           }
-          final anomalyText = l10n.utilitiesStatsAnomaliesBadge(stats.anomalies.length);
+          final anomalyText = l10n.utilitiesStatsAnomaliesBadge(
+            stats.anomalies.length,
+          );
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -967,10 +972,11 @@ class _UsageSection extends ConsumerWidget {
                   vertical: HoomiSpacing.xs,
                 ),
                 decoration: BoxDecoration(
-                  color: (stats.anomalies.isEmpty
-                          ? colors.success
-                          : colors.warning)
-                      .withValues(alpha: 0.12),
+                  color:
+                      (stats.anomalies.isEmpty
+                              ? colors.success
+                              : colors.warning)
+                          .withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(HoomiSpacing.radiusXs),
                 ),
                 child: Text(
@@ -1001,27 +1007,33 @@ class _UsageChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (series.isEmpty) return const SizedBox.shrink();
-    final maxV = series.fold<double>(0, (a, b) => b.consumption > a ? b.consumption : a);
+    final maxV = series.fold<double>(
+      0,
+      (a, b) => b.consumption > a ? b.consumption : a,
+    );
     if (maxV == 0) return const SizedBox.shrink();
     return SizedBox(
       height: 80,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
-        children: series.take(30).map((bucket) {
-          final h = (bucket.consumption / maxV).clamp(0.0, 1.0) * 80;
-          return Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 1),
-              child: Container(
-                height: h == 0 ? 2 : h,
-                decoration: BoxDecoration(
-                  color: colors.accent,
-                  borderRadius: BorderRadius.circular(2),
+        children: series
+            .take(30)
+            .map((bucket) {
+              final h = (bucket.consumption / maxV).clamp(0.0, 1.0) * 80;
+              return Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 1),
+                  child: Container(
+                    height: h == 0 ? 2 : h,
+                    decoration: BoxDecoration(
+                      color: colors.accent,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          );
-        }).toList(growable: false),
+              );
+            })
+            .toList(growable: false),
       ),
     );
   }
@@ -1089,11 +1101,7 @@ class _DevicesSection extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.xs),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.devices_other,
-                    size: 18,
-                    color: colors.inkSoft,
-                  ),
+                  Icon(Icons.devices_other, size: 18, color: colors.inkSoft),
                   const SizedBox(width: HoomiSpacing.sm),
                   Expanded(
                     child: Text(
@@ -1124,7 +1132,13 @@ class _DevicesSection extends ConsumerWidget {
         break;
     }
 
-    return SectionCard(title: l10n.utilitiesDevicesSectionTitle, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children));
+    return SectionCard(
+      title: l10n.utilitiesDevicesSectionTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
   }
 }
 
@@ -1236,7 +1250,10 @@ class _ContractsSection extends ConsumerWidget {
 
     return SectionCard(
       title: l10n.utilitiesContractsSectionTitle,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
     );
   }
 }
@@ -1274,8 +1291,10 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
 
     final state = ref.watch(readingHistoryControllerProvider(widget.meter.id));
 
-    ref.listen(readingHistoryControllerProvider(widget.meter.id),
-        (previous, next) {
+    ref.listen(readingHistoryControllerProvider(widget.meter.id), (
+      previous,
+      next,
+    ) {
       if (next.error != null && previous?.error != next.error) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.utilitiesReadingDeleteError)),
@@ -1327,12 +1346,14 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
         break;
       case ReadingHistoryStatus.loaded:
         for (final r in state.readings.take(15)) {
-          body.add(_ReadingRow(
-            reading: r,
-            unit: widget.meter.unit,
-            onEdit: () => _showEditSheet(context, l10n, r),
-            onDelete: () => _confirmDelete(context, l10n, r),
-          ));
+          body.add(
+            _ReadingRow(
+              reading: r,
+              unit: widget.meter.unit,
+              onEdit: () => _showEditSheet(context, l10n, r),
+              onDelete: () => _confirmDelete(context, l10n, r),
+            ),
+          );
         }
         if (state.readings.length > 15) {
           body.add(
@@ -1398,9 +1419,12 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                 onPressed: state.isLoadingMore
                     ? null
                     : () => ref
-                        .read(readingHistoryControllerProvider(widget.meter.id)
-                            .notifier)
-                        .loadMore(),
+                          .read(
+                            readingHistoryControllerProvider(
+                              widget.meter.id,
+                            ).notifier,
+                          )
+                          .loadMore(),
                 child: Text(l10n.utilitiesReadingsLoadingMore),
               ),
             ),
@@ -1449,8 +1473,9 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
     AppLocalizations l10n,
     MeterReadingOut reading,
   ) async {
-    final valueController =
-        TextEditingController(text: reading.value.toString());
+    final valueController = TextEditingController(
+      text: reading.value.toString(),
+    );
     DateTime pickedDate = reading.readingAt;
     bool submitting = false;
     String? error;
@@ -1471,8 +1496,7 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                 left: HoomiSpacing.lg,
                 right: HoomiSpacing.lg,
                 top: HoomiSpacing.lg,
-                bottom: MediaQuery.of(ctx).viewInsets.bottom +
-                    HoomiSpacing.lg,
+                bottom: MediaQuery.of(ctx).viewInsets.bottom + HoomiSpacing.lg,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -1483,17 +1507,16 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
-                      color: Theme.of(ctx)
-                          .extension<HoomiColors>()!
-                          .ink,
+                      color: Theme.of(ctx).extension<HoomiColors>()!.ink,
                     ),
                   ),
                   const SizedBox(height: HoomiSpacing.md),
                   TextField(
                     controller: valueController,
                     enabled: !submitting,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: l10n.utilitiesReadingValue,
                       errorText: error,
@@ -1515,13 +1538,17 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                             if (!ctx.mounted) return;
                             final time = await showTimePicker(
                               context: ctx,
-                              initialTime:
-                                  TimeOfDay.fromDateTime(pickedDate),
+                              initialTime: TimeOfDay.fromDateTime(pickedDate),
                             );
                             if (time == null) return;
                             setLocal(() {
-                              pickedDate = DateTime(date.year, date.month,
-                                  date.day, time.hour, time.minute);
+                              pickedDate = DateTime(
+                                date.year,
+                                date.month,
+                                date.day,
+                                time.hour,
+                                time.minute,
+                              );
                             });
                           },
                     child: InputDecorator(
@@ -1541,8 +1568,7 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                           onPressed: submitting
                               ? null
                               : () => Navigator.pop(ctx),
-                          child: Text(
-                              l10n.utilitiesInlineCancelAction),
+                          child: Text(l10n.utilitiesInlineCancelAction),
                         ),
                       ),
                       const SizedBox(width: HoomiSpacing.md),
@@ -1551,11 +1577,14 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                           onPressed: submitting
                               ? null
                               : () async {
-                                  final parsed =
-                                      double.tryParse(valueController.text.trim());
+                                  final parsed = double.tryParse(
+                                    valueController.text.trim(),
+                                  );
                                   if (parsed == null) {
-                                    setLocal(() => error =
-                                        l10n.utilitiesReadingValueRequired);
+                                    setLocal(
+                                      () => error =
+                                          l10n.utilitiesReadingValueRequired,
+                                    );
                                     return;
                                   }
                                   setLocal(() {
@@ -1564,8 +1593,10 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                                   });
                                   try {
                                     await ref
-                                        .read(readingEditControllerProvider
-                                            .notifier)
+                                        .read(
+                                          readingEditControllerProvider
+                                              .notifier,
+                                        )
                                         .patch(
                                           widget.meter.id,
                                           reading.id,
@@ -1581,8 +1612,7 @@ class _ReadingsSectionState extends ConsumerState<_ReadingsSection> {
                                     });
                                   }
                                 },
-                          child: Text(
-                              l10n.utilitiesReadingSaveChanges),
+                          child: Text(l10n.utilitiesReadingSaveChanges),
                         ),
                       ),
                     ],
@@ -1701,8 +1731,9 @@ class _ReadingRow extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: colors.info.withValues(alpha: 0.12),
-                        borderRadius:
-                            BorderRadius.circular(HoomiSpacing.radiusXs),
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusXs,
+                        ),
                       ),
                       child: Text(
                         typeLabel,
@@ -1720,8 +1751,9 @@ class _ReadingRow extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: colors.surfaceAlt,
-                        borderRadius:
-                            BorderRadius.circular(HoomiSpacing.radiusXs),
+                        borderRadius: BorderRadius.circular(
+                          HoomiSpacing.radiusXs,
+                        ),
                       ),
                       child: Text(
                         sourceLabel,
@@ -1773,11 +1805,13 @@ class _PrepaymentSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final contracts =
-        ref.watch(contractListControllerProvider(meter.id)).contracts;
+    final contracts = ref
+        .watch(contractListControllerProvider(meter.id))
+        .contracts;
     final contractId = contracts.isNotEmpty ? contracts.first.id : null;
-    final prepayState =
-        contractId == null ? null : ref.watch(contractPrepaymentListControllerProvider(contractId));
+    final prepayState = contractId == null
+        ? null
+        : ref.watch(contractPrepaymentListControllerProvider(contractId));
 
     final children = <Widget>[];
     if (contractId == null) {
@@ -1850,25 +1884,29 @@ class _PrepaymentSection extends ConsumerWidget {
           break;
         case PrepaymentListStatus.loaded:
           for (final a in prepayState.items) {
-            children.add(_PrepaymentRow(
-              item: a,
-              onEdit: () =>
-                  _editAdjustment(context, ref, l10n, contractId, a),
-              onDelete: () =>
-                  _deleteAdjustment(context, ref, l10n, contractId, a),
-            ));
+            children.add(
+              _PrepaymentRow(
+                item: a,
+                onEdit: () =>
+                    _editAdjustment(context, ref, l10n, contractId, a),
+                onDelete: () =>
+                    _deleteAdjustment(context, ref, l10n, contractId, a),
+              ),
+            );
           }
           break;
       }
-      children.add(_PrepaymentInlineAdd(
-        contractId: contractId,
-        meterId: meter.id,
-      ));
+      children.add(
+        _PrepaymentInlineAdd(contractId: contractId, meterId: meter.id),
+      );
     }
 
     return SectionCard(
       title: l10n.utilitiesPrepaymentSectionTitle,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
     );
   }
 
@@ -1879,8 +1917,7 @@ class _PrepaymentSection extends ConsumerWidget {
     String contractId,
     PrepaymentAdjustmentOut a,
   ) async {
-    final amountController =
-        TextEditingController(text: a.amount.toString());
+    final amountController = TextEditingController(text: a.amount.toString());
     final noteController = TextEditingController(text: a.note);
     DateTime pickedDate = a.effectiveFrom;
     bool submitting = false;
@@ -1901,8 +1938,7 @@ class _PrepaymentSection extends ConsumerWidget {
               left: HoomiSpacing.lg,
               right: HoomiSpacing.lg,
               top: HoomiSpacing.lg,
-              bottom: MediaQuery.of(ctx).viewInsets.bottom +
-                  HoomiSpacing.lg,
+              bottom: MediaQuery.of(ctx).viewInsets.bottom + HoomiSpacing.lg,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1913,9 +1949,7 @@ class _PrepaymentSection extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Theme.of(ctx)
-                        .extension<HoomiColors>()!
-                        .ink,
+                    color: Theme.of(ctx).extension<HoomiColors>()!.ink,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -1951,28 +1985,24 @@ class _PrepaymentSection extends ConsumerWidget {
                     decoration: InputDecoration(
                       labelText: l10n.utilitiesInlineDateLabel,
                     ),
-                    child: Text(
-                      DateFormat('d MMM yyyy').format(pickedDate),
-                    ),
+                    child: Text(DateFormat('d MMM yyyy').format(pickedDate)),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextField(
                   controller: noteController,
                   enabled: !submitting,
-                  decoration:
-                      InputDecoration(labelText: l10n.utilitiesInlineNoteLabel),
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesInlineNoteLabel,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: submitting
-                            ? null
-                            : () => Navigator.pop(ctx),
-                        child: Text(
-                            l10n.utilitiesInlineCancelAction),
+                        onPressed: submitting ? null : () => Navigator.pop(ctx),
+                        child: Text(l10n.utilitiesInlineCancelAction),
                       ),
                     ),
                     const SizedBox(width: HoomiSpacing.md),
@@ -1982,10 +2012,13 @@ class _PrepaymentSection extends ConsumerWidget {
                             ? null
                             : () async {
                                 final parsed = double.tryParse(
-                                    amountController.text.trim());
+                                  amountController.text.trim(),
+                                );
                                 if (parsed == null) {
-                                  setLocal(() => amountError =
-                                      l10n.utilitiesReadingValueRequired);
+                                  setLocal(
+                                    () => amountError =
+                                        l10n.utilitiesReadingValueRequired,
+                                  );
                                   return;
                                 }
                                 setLocal(() {
@@ -1994,9 +2027,11 @@ class _PrepaymentSection extends ConsumerWidget {
                                 });
                                 try {
                                   await ref
-                                      .read(contractPrepaymentListControllerProvider(
-                                              contractId)
-                                          .notifier)
+                                      .read(
+                                        contractPrepaymentListControllerProvider(
+                                          contractId,
+                                        ).notifier,
+                                      )
                                       .patch(
                                         a.id,
                                         PrepaymentAdjustmentUpdate(
@@ -2012,11 +2047,11 @@ class _PrepaymentSection extends ConsumerWidget {
                                     submitting = false;
                                   });
                                   if (ctx.mounted) {
-                                    ScaffoldMessenger.of(ctx)
-                                        .showSnackBar(
+                                    ScaffoldMessenger.of(ctx).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                            l10n.utilitiesPrepaymentUpdateError),
+                                          l10n.utilitiesPrepaymentUpdateError,
+                                        ),
                                       ),
                                     );
                                   }
@@ -2137,11 +2172,7 @@ class _PrepaymentRow extends StatelessWidget {
           ),
           IconButton(
             tooltip: l10n.utilitiesInlineDeleteTooltip,
-            icon: Icon(
-              Icons.delete_outline,
-              size: 18,
-              color: colors.danger,
-            ),
+            icon: Icon(Icons.delete_outline, size: 18, color: colors.danger),
             onPressed: onDelete,
           ),
         ],
@@ -2151,10 +2182,7 @@ class _PrepaymentRow extends StatelessWidget {
 }
 
 class _PrepaymentInlineAdd extends ConsumerStatefulWidget {
-  const _PrepaymentInlineAdd({
-    required this.contractId,
-    required this.meterId,
-  });
+  const _PrepaymentInlineAdd({required this.contractId, required this.meterId});
 
   final String contractId;
   final String meterId;
@@ -2164,8 +2192,7 @@ class _PrepaymentInlineAdd extends ConsumerStatefulWidget {
       _PrepaymentInlineAddState();
 }
 
-class _PrepaymentInlineAddState
-    extends ConsumerState<_PrepaymentInlineAdd> {
+class _PrepaymentInlineAddState extends ConsumerState<_PrepaymentInlineAdd> {
   final _amountController = TextEditingController();
   final _noteController = TextEditingController();
   DateTime _date = DateTime.now();
@@ -2193,8 +2220,11 @@ class _PrepaymentInlineAddState
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
-          .read(contractPrepaymentListControllerProvider(widget.contractId)
-              .notifier)
+          .read(
+            contractPrepaymentListControllerProvider(
+              widget.contractId,
+            ).notifier,
+          )
           .add(
             PrepaymentAdjustmentCreate(
               amount: parsed,
@@ -2262,8 +2292,9 @@ class _PrepaymentInlineAddState
                             context: context,
                             initialDate: _date,
                             firstDate: DateTime(2000),
-                            lastDate:
-                                DateTime.now().add(const Duration(days: 1)),
+                            lastDate: DateTime.now().add(
+                              const Duration(days: 1),
+                            ),
                           );
                           if (picked != null) {
                             setState(() => _date = picked);
@@ -2276,10 +2307,7 @@ class _PrepaymentInlineAddState
                     ),
                     child: Text(
                       DateFormat('d MMM yyyy').format(_date),
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: colors.ink,
-                      ),
+                      style: TextStyle(fontSize: 14, color: colors.ink),
                     ),
                   ),
                 ),
@@ -2320,11 +2348,13 @@ class _PaymentsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
-    final contracts =
-        ref.watch(contractListControllerProvider(meter.id)).contracts;
+    final contracts = ref
+        .watch(contractListControllerProvider(meter.id))
+        .contracts;
     final contractId = contracts.isNotEmpty ? contracts.first.id : null;
-    final state =
-        contractId == null ? null : ref.watch(contractPaymentListControllerProvider(contractId));
+    final state = contractId == null
+        ? null
+        : ref.watch(contractPaymentListControllerProvider(contractId));
 
     final total = state?.items.fold<double>(0, (a, p) => a + p.amount) ?? 0;
 
@@ -2427,19 +2457,20 @@ class _PaymentsSection extends ConsumerWidget {
           break;
         case PaymentListStatus.loaded:
           for (final p in state.items) {
-            children.add(_PaymentRow(
-              payment: p,
-              onEdit: () => _editPayment(context, ref, l10n, contractId, p),
-              onDelete: () =>
-                  _deletePayment(context, ref, l10n, contractId, p),
-            ));
+            children.add(
+              _PaymentRow(
+                payment: p,
+                onEdit: () => _editPayment(context, ref, l10n, contractId, p),
+                onDelete: () =>
+                    _deletePayment(context, ref, l10n, contractId, p),
+              ),
+            );
           }
           break;
       }
-      children.add(_PaymentInlineAdd(
-        contractId: contractId,
-        meterId: meter.id,
-      ));
+      children.add(
+        _PaymentInlineAdd(contractId: contractId, meterId: meter.id),
+      );
     }
 
     return SectionCard(
@@ -2458,8 +2489,7 @@ class _PaymentsSection extends ConsumerWidget {
     String contractId,
     MeterPaymentOut p,
   ) async {
-    final amountController =
-        TextEditingController(text: p.amount.toString());
+    final amountController = TextEditingController(text: p.amount.toString());
     final noteController = TextEditingController(text: p.note);
     DateTime pickedDate = p.paidAt;
     bool submitting = false;
@@ -2480,8 +2510,7 @@ class _PaymentsSection extends ConsumerWidget {
               left: HoomiSpacing.lg,
               right: HoomiSpacing.lg,
               top: HoomiSpacing.lg,
-              bottom: MediaQuery.of(ctx).viewInsets.bottom +
-                  HoomiSpacing.lg,
+              bottom: MediaQuery.of(ctx).viewInsets.bottom + HoomiSpacing.lg,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -2492,9 +2521,7 @@ class _PaymentsSection extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Theme.of(ctx)
-                        .extension<HoomiColors>()!
-                        .ink,
+                    color: Theme.of(ctx).extension<HoomiColors>()!.ink,
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.md),
@@ -2530,28 +2557,24 @@ class _PaymentsSection extends ConsumerWidget {
                     decoration: InputDecoration(
                       labelText: l10n.utilitiesInlineDateLabel,
                     ),
-                    child: Text(
-                      DateFormat('d MMM yyyy').format(pickedDate),
-                    ),
+                    child: Text(DateFormat('d MMM yyyy').format(pickedDate)),
                   ),
                 ),
                 const SizedBox(height: HoomiSpacing.sm),
                 TextField(
                   controller: noteController,
                   enabled: !submitting,
-                  decoration:
-                      InputDecoration(labelText: l10n.utilitiesInlineNoteLabel),
+                  decoration: InputDecoration(
+                    labelText: l10n.utilitiesInlineNoteLabel,
+                  ),
                 ),
                 const SizedBox(height: HoomiSpacing.lg),
                 Row(
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: submitting
-                            ? null
-                            : () => Navigator.pop(ctx),
-                        child: Text(
-                            l10n.utilitiesInlineCancelAction),
+                        onPressed: submitting ? null : () => Navigator.pop(ctx),
+                        child: Text(l10n.utilitiesInlineCancelAction),
                       ),
                     ),
                     const SizedBox(width: HoomiSpacing.md),
@@ -2561,10 +2584,13 @@ class _PaymentsSection extends ConsumerWidget {
                             ? null
                             : () async {
                                 final parsed = double.tryParse(
-                                    amountController.text.trim());
+                                  amountController.text.trim(),
+                                );
                                 if (parsed == null) {
-                                  setLocal(() => amountError =
-                                      l10n.utilitiesReadingValueRequired);
+                                  setLocal(
+                                    () => amountError =
+                                        l10n.utilitiesReadingValueRequired,
+                                  );
                                   return;
                                 }
                                 setLocal(() {
@@ -2573,9 +2599,11 @@ class _PaymentsSection extends ConsumerWidget {
                                 });
                                 try {
                                   await ref
-                                      .read(contractPaymentListControllerProvider(
-                                              contractId)
-                                          .notifier)
+                                      .read(
+                                        contractPaymentListControllerProvider(
+                                          contractId,
+                                        ).notifier,
+                                      )
                                       .patch(
                                         p.id,
                                         MeterPaymentUpdate(
@@ -2591,11 +2619,11 @@ class _PaymentsSection extends ConsumerWidget {
                                     submitting = false;
                                   });
                                   if (ctx.mounted) {
-                                    ScaffoldMessenger.of(ctx)
-                                        .showSnackBar(
+                                    ScaffoldMessenger.of(ctx).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                            l10n.utilitiesPaymentUpdateError),
+                                          l10n.utilitiesPaymentUpdateError,
+                                        ),
                                       ),
                                     );
                                   }
@@ -2716,11 +2744,7 @@ class _PaymentRow extends StatelessWidget {
           ),
           IconButton(
             tooltip: l10n.utilitiesInlineDeleteTooltip,
-            icon: Icon(
-              Icons.delete_outline,
-              size: 18,
-              color: colors.danger,
-            ),
+            icon: Icon(Icons.delete_outline, size: 18, color: colors.danger),
             onPressed: onDelete,
           ),
         ],
@@ -2730,17 +2754,13 @@ class _PaymentRow extends StatelessWidget {
 }
 
 class _PaymentInlineAdd extends ConsumerStatefulWidget {
-  const _PaymentInlineAdd({
-    required this.contractId,
-    required this.meterId,
-  });
+  const _PaymentInlineAdd({required this.contractId, required this.meterId});
 
   final String contractId;
   final String meterId;
 
   @override
-  ConsumerState<_PaymentInlineAdd> createState() =>
-      _PaymentInlineAddState();
+  ConsumerState<_PaymentInlineAdd> createState() => _PaymentInlineAddState();
 }
 
 class _PaymentInlineAddState extends ConsumerState<_PaymentInlineAdd> {
@@ -2770,8 +2790,9 @@ class _PaymentInlineAddState extends ConsumerState<_PaymentInlineAdd> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
-          .read(contractPaymentListControllerProvider(widget.contractId)
-              .notifier)
+          .read(
+            contractPaymentListControllerProvider(widget.contractId).notifier,
+          )
           .add(
             MeterPaymentCreate(
               amount: parsed,
@@ -2839,8 +2860,9 @@ class _PaymentInlineAddState extends ConsumerState<_PaymentInlineAdd> {
                             context: context,
                             initialDate: _date,
                             firstDate: DateTime(2000),
-                            lastDate:
-                                DateTime.now().add(const Duration(days: 1)),
+                            lastDate: DateTime.now().add(
+                              const Duration(days: 1),
+                            ),
                           );
                           if (picked != null) {
                             setState(() => _date = picked);
@@ -2853,10 +2875,7 @@ class _PaymentInlineAddState extends ConsumerState<_PaymentInlineAdd> {
                     ),
                     child: Text(
                       DateFormat('d MMM yyyy').format(_date),
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: colors.ink,
-                      ),
+                      style: TextStyle(fontSize: 14, color: colors.ink),
                     ),
                   ),
                 ),

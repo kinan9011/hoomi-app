@@ -122,10 +122,7 @@ final _statsQueryProvider = StateProvider.autoDispose<_StatsQueryParams>(
 );
 
 class _StatsQueryParams {
-  const _StatsQueryParams({
-    this.range,
-    this.compare = false,
-  });
+  const _StatsQueryParams({this.range, this.compare = false});
 
   final _RangeSelection? range;
   final bool compare;
@@ -138,45 +135,43 @@ class _StatsQueryParams {
   }
 }
 
-final _meterStatsProvider =
-    FutureProvider.autoDispose.family<MeterStatsOut, String>(
-  (ref, meterId) async {
-    final params = ref.watch(_statsQueryProvider);
-    final repo = ref.watch(utilitiesRepositoryProvider);
-    final range = params.range;
-    if (range == null) {
-      return repo.fetchMeterStats(meterId);
-    }
-    return repo.fetchMeterStats(
-      meterId,
-      query: StatsQuery(
-        granularity: range.granularity,
-        from: range.from,
-        to: range.to,
-      ),
-    );
-  },
-);
+final _meterStatsProvider = FutureProvider.autoDispose
+    .family<MeterStatsOut, String>((ref, meterId) async {
+      final params = ref.watch(_statsQueryProvider);
+      final repo = ref.watch(utilitiesRepositoryProvider);
+      final range = params.range;
+      if (range == null) {
+        return repo.fetchMeterStats(meterId);
+      }
+      return repo.fetchMeterStats(
+        meterId,
+        query: StatsQuery(
+          granularity: range.granularity,
+          from: range.from,
+          to: range.to,
+        ),
+      );
+    });
 
 final _comparisonStatsProvider = FutureProvider.autoDispose
     .family<MeterStatsOut?, String>((ref, meterId) async {
-  final params = ref.watch(_statsQueryProvider);
-  if (!params.compare || params.range == null) return null;
-  final repo = ref.watch(utilitiesRepositoryProvider);
-  final range = params.range;
-  final span = range!.to.difference(range.from);
-  final priorTo = range.from.subtract(const Duration(seconds: 1));
-  final priorFrom = priorTo.subtract(span);
-  return repo.fetchMeterStats(
-    meterId,
-    query: StatsQuery(
-      granularity: range.granularity,
-      from: priorFrom,
-      to: priorTo,
-      compare: 'prior',
-    ),
-  );
-});
+      final params = ref.watch(_statsQueryProvider);
+      if (!params.compare || params.range == null) return null;
+      final repo = ref.watch(utilitiesRepositoryProvider);
+      final range = params.range;
+      final span = range!.to.difference(range.from);
+      final priorTo = range.from.subtract(const Duration(seconds: 1));
+      final priorFrom = priorTo.subtract(span);
+      return repo.fetchMeterStats(
+        meterId,
+        query: StatsQuery(
+          granularity: range.granularity,
+          from: priorFrom,
+          to: priorTo,
+          compare: 'prior',
+        ),
+      );
+    });
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
@@ -190,9 +185,7 @@ class UtilitiesStatsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.utilitiesStatsTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.utilitiesStatsTitle)),
       body: _StatsBody(meterId: meterId),
     );
   }
@@ -267,9 +260,9 @@ class _StatsBodyState extends ConsumerState<_StatsBody> {
         picked.start.isAfter(today) ||
         picked.end.isAfter(today)) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesStatsCustomInvalid)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesStatsCustomInvalid)));
       return;
     }
     setState(() {
@@ -375,10 +368,7 @@ class _StatsView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _PeriodTabs(
-            current: period,
-            onSelected: onPeriodSelected,
-          ),
+          _PeriodTabs(current: period, onSelected: onPeriodSelected),
           _GranularityRow(
             granularity: granularityOverride ?? _rangeGranularity(period),
             onChanged: onGranularityChanged,
@@ -408,10 +398,7 @@ class _StatsView extends StatelessWidget {
             )
           else ...[
             _TilesRow(stats: stats),
-            _ChartCard(
-              series: series,
-              showCost: showCost,
-            ),
+            _ChartCard(series: series, showCost: showCost),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: HoomiSpacing.md,
@@ -587,10 +574,7 @@ class _StatsHeader extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Switch(
-                value: showCost,
-                onChanged: onShowCostChanged,
-              ),
+              Switch(value: showCost, onChanged: onShowCostChanged),
               Text(l10n.utilitiesStatsShowCost),
             ],
           ),
@@ -627,7 +611,7 @@ class _TilesRow extends StatelessWidget {
     final avg = buckets.isEmpty
         ? 0.0
         : buckets.map((b) => b.consumption).reduce((a, b) => a + b) /
-            buckets.length;
+              buckets.length;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -706,7 +690,9 @@ class _Tile extends StatelessWidget {
           children: [
             Text(
               label,
-              style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
+              ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
@@ -736,17 +722,13 @@ class _ChartCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
 
     final consumptionSpots = series
-        .map((b) => FlSpot(
-              b.at.millisecondsSinceEpoch.toDouble(),
-              b.consumption,
-            ))
+        .map(
+          (b) => FlSpot(b.at.millisecondsSinceEpoch.toDouble(), b.consumption),
+        )
         .toList();
     final costSpots = series
         .where((b) => b.cost != null)
-        .map((b) => FlSpot(
-              b.at.millisecondsSinceEpoch.toDouble(),
-              b.cost!,
-            ))
+        .map((b) => FlSpot(b.at.millisecondsSinceEpoch.toDouble(), b.cost!))
         .toList();
 
     final bars = <LineChartBarData>[
@@ -785,7 +767,7 @@ class _ChartCard extends StatelessWidget {
 
     final semanticsLabel = showCost
         ? '${l10n.semanticsLineChart}: ${l10n.utilitiesStatsTotalUsage} + '
-            '${l10n.utilitiesStatsShowCost}'
+              '${l10n.utilitiesStatsShowCost}'
         : '${l10n.semanticsLineChart}: ${l10n.utilitiesStatsTotalUsage}';
 
     return Padding(
@@ -829,8 +811,9 @@ class _ChartCard extends StatelessWidget {
                             return SideTitleWidget(
                               meta: meta,
                               child: Text(
-                                NumberFormat.compact(locale: locale)
-                                    .format(value),
+                                NumberFormat.compact(
+                                  locale: locale,
+                                ).format(value),
                                 style: theme.textTheme.bodySmall,
                               ),
                             );
@@ -888,8 +871,9 @@ class _DeltaStrip extends StatelessWidget {
         : (current.consumed - prior.consumed) / prior.consumed * 100.0;
     final currentCost = current.costToDate.total;
     final priorCost = prior.costToDate.total;
-    final costPct =
-        priorCost == 0 ? null : (currentCost - priorCost) / priorCost * 100.0;
+    final costPct = priorCost == 0
+        ? null
+        : (currentCost - priorCost) / priorCost * 100.0;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -939,12 +923,14 @@ class _DeltaChip extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HoomiColors>()!;
     final value = pct;
-    final text = value == null ? '—' : '${value >= 0 ? '+' : ''}${value.toStringAsFixed(1)}%';
+    final text = value == null
+        ? '—'
+        : '${value >= 0 ? '+' : ''}${value.toStringAsFixed(1)}%';
     final color = value == null
         ? colors.inkMuted
         : value >= 0
-            ? positiveColor
-            : negativeColor;
+        ? positiveColor
+        : negativeColor;
     return Container(
       padding: const EdgeInsets.all(HoomiSpacing.sm),
       decoration: BoxDecoration(
@@ -1003,7 +989,9 @@ class _DeviceBreakdown extends StatelessWidget {
           if (items.isEmpty)
             Text(
               l10n.utilitiesStatsNoDevices,
-              style: theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.inkMuted,
+              ),
             )
           else
             for (final item in items)
@@ -1108,8 +1096,9 @@ class _AnomaliesSection extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.sm),
               child: Text(
                 l10n.utilitiesStatsNoAnomalies,
-                style:
-                    theme.textTheme.bodySmall?.copyWith(color: colors.inkMuted),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colors.inkMuted,
+                ),
               ),
             )
           else

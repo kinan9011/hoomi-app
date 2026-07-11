@@ -68,24 +68,26 @@ class CsvImportRowException implements Exception {
   final int rowIndex;
   final String message;
   @override
-  String toString() =>
-      'CsvImportRowException(row=$rowIndex): $message';
+  String toString() => 'CsvImportRowException(row=$rowIndex): $message';
 }
 
 // ─── Parsing helpers ──────────────────────────────────────────────────────────
 
-const List<String> _requiredCsvHeader = [
-  'readingAt',
-  'value',
-  'readingType',
-];
+const List<String> _requiredCsvHeader = ['readingAt', 'value', 'readingType'];
 
 ({List<String> header, List<List<String>> rows, List<String> warnings})
 _parseRawCsv(String text) {
   final warnings = <String>[];
-  final lines = const LineSplitter().convert(text).where((l) => l.isNotEmpty).toList();
+  final lines = const LineSplitter()
+      .convert(text)
+      .where((l) => l.isNotEmpty)
+      .toList();
   if (lines.isEmpty) {
-    return (header: const <String>[], rows: const <List<String>>[], warnings: warnings);
+    return (
+      header: const <String>[],
+      rows: const <List<String>>[],
+      warnings: warnings,
+    );
   }
   final rawHeader = _splitCsvLine(lines.first);
   final header = rawHeader.map((h) => h.trim()).toList(growable: false);
@@ -155,10 +157,7 @@ ReadingSource _readingSourceFromString(String s) {
 }
 
 ({List<ImportReadingRow> rows, List<ImportRowError> failed})
-_parseValidatedRows(
-  List<String> header,
-  List<List<String>> body,
-) {
+_parseValidatedRows(List<String> header, List<List<String>> body) {
   final ixReadingAt = header.indexOf('readingAt');
   final ixValue = header.indexOf('value');
   final ixReadingType = header.indexOf('readingType');
@@ -172,9 +171,7 @@ _parseValidatedRows(
     final line = body[i];
     final rowNum = i + 2;
     try {
-      if (ixReadingAt < 0 ||
-          ixValue < 0 ||
-          ixReadingType < 0) {
+      if (ixReadingAt < 0 || ixValue < 0 || ixReadingType < 0) {
         throw const FormatException('required column missing');
       }
       final readingAt = DateTime.parse(line[ixReadingAt].trim());
@@ -200,9 +197,7 @@ _parseValidatedRows(
         ),
       );
     } catch (e) {
-      failed.add(
-        ImportRowError(row: rowNum, error: e.toString()),
-      );
+      failed.add(ImportRowError(row: rowNum, error: e.toString()));
     }
   }
   return (rows: rows, failed: failed);
@@ -239,10 +234,7 @@ class UtilitiesCsvImportController extends StateNotifier<CsvImportState> {
   /// Parse pasted CSV, validate header (`readingAt,value,readingType` required),
   /// POST via `importReadings`. Returns the resulting `CsvImportState` aggregate:
   /// `{imported, failed[], total}`.
-  Future<CsvImportState> importFromText(
-    String meterId,
-    String csvText,
-  ) async {
+  Future<CsvImportState> importFromText(String meterId, String csvText) async {
     state = state.copyWith(
       status: CsvImportStatus.parsing,
       imported: 0,

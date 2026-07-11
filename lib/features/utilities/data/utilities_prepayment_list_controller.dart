@@ -51,7 +51,8 @@ class ContractPrepaymentListState {
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
-final contractPrepaymentListControllerProvider = StateNotifierProvider.autoDispose
+final contractPrepaymentListControllerProvider = StateNotifierProvider
+    .autoDispose
     .family<
       ContractPrepaymentListController,
       ContractPrepaymentListState,
@@ -85,9 +86,7 @@ class ContractPrepaymentListController
 
   Future<void> load() async {
     state = state.copyWith(
-      status: state.items.isEmpty
-          ? PrepaymentListStatus.loading
-          : state.status,
+      status: state.items.isEmpty ? PrepaymentListStatus.loading : state.status,
       clearError: true,
       clearBackgroundError: true,
     );
@@ -106,11 +105,7 @@ class ContractPrepaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPrepaymentListController] load failed',
-      );
+      printError(error, null, '[ContractPrepaymentListController] load failed');
       if (state.items.isEmpty) {
         state = state.copyWith(
           status: PrepaymentListStatus.failure,
@@ -121,11 +116,7 @@ class ContractPrepaymentListController
       }
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPrepaymentListController] load failed',
-      );
+      printError(error, null, '[ContractPrepaymentListController] load failed');
       if (state.items.isEmpty) {
         state = state.copyWith(
           status: PrepaymentListStatus.failure,
@@ -162,19 +153,11 @@ class ContractPrepaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPrepaymentListController] add failed',
-      );
+      printError(error, null, '[ContractPrepaymentListController] add failed');
       state = state.copyWith(backgroundError: true, error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPrepaymentListController] add failed',
-      );
+      printError(error, null, '[ContractPrepaymentListController] add failed');
       state = state.copyWith(backgroundError: true, error: error);
     }
   }
@@ -183,9 +166,7 @@ class ContractPrepaymentListController
     final prev = state.items;
     state = state.copyWith(
       items: prev.where((i) => i.id != id).toList(growable: false),
-      status: prev.length == 1
-          ? PrepaymentListStatus.empty
-          : state.status,
+      status: prev.length == 1 ? PrepaymentListStatus.empty : state.status,
     );
     try {
       await _repository.deletePrepayment(id, cancelToken: _cancelToken);

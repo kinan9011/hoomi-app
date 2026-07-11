@@ -49,43 +49,29 @@ void main() {
 
   group('ReadingEditController', () {
     test('RE-01: patch() succeeds and returns reading', () async {
-      when(
-        () => repo.patchReading(
-          'm1',
-          'r1',
-          any(),
-        ),
-      ).thenAnswer((_) async {
+      when(() => repo.patchReading('m1', 'r1', any())).thenAnswer((_) async {
         final base = _reading('r1');
         return base.copyWith(value: 200);
       });
 
       final ctrl = container.read(readingEditControllerProvider.notifier);
-      final result = await ctrl.patch(
-        'm1',
-        'r1',
-        value: 200,
-      );
+      final result = await ctrl.patch('m1', 'r1', value: 200);
 
       expect(result.value, 200);
       expect(ctrl.state.status, ReadingEditStatus.success);
     });
 
-    test('RE-02: patch() without any update args throws ArgumentError', () async {
-      final ctrl = container.read(readingEditControllerProvider.notifier);
-      expect(
-        () => ctrl.patch('m1', 'r1'),
-        throwsA(isA<ArgumentError>()),
-      );
-    });
+    test(
+      'RE-02: patch() without any update args throws ArgumentError',
+      () async {
+        final ctrl = container.read(readingEditControllerProvider.notifier);
+        expect(() => ctrl.patch('m1', 'r1'), throwsA(isA<ArgumentError>()));
+      },
+    );
 
     test('RE-03: patch() sets failure state when repository throws', () async {
       when(
-        () => repo.patchReading(
-          'm1',
-          'r1',
-          any(),
-        ),
+        () => repo.patchReading('m1', 'r1', any()),
       ).thenThrow(Exception('boom'));
 
       final ctrl = container.read(readingEditControllerProvider.notifier);
@@ -98,11 +84,7 @@ void main() {
 
     test('RE-04: clearFeedback() resets state to idle', () async {
       when(
-        () => repo.patchReading(
-          'm1',
-          'r1',
-          any(),
-        ),
+        () => repo.patchReading('m1', 'r1', any()),
       ).thenAnswer((_) async => _reading('r1'));
 
       final ctrl = container.read(readingEditControllerProvider.notifier);

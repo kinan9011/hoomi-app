@@ -123,10 +123,7 @@ class _UtilitiesCsvImportSheetState
     });
   }
 
-  Future<void> _submit(
-    AppLocalizations l10n,
-    HoomiColors colors,
-  ) async {
+  Future<void> _submit(AppLocalizations l10n, HoomiColors colors) async {
     final text = _pasteController.text;
     if (text.trim().isEmpty) return;
     FocusScope.of(context).unfocus();
@@ -142,14 +139,14 @@ class _UtilitiesCsvImportSheetState
           total: result.total,
         );
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesCsvImportSuccess)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesCsvImportSuccess)));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.utilitiesCsvImportFailure)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.utilitiesCsvImportFailure)));
     }
   }
 
@@ -157,7 +154,11 @@ class _UtilitiesCsvImportSheetState
     await Clipboard.setData(ClipboardData(text: _csvTemplate()));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.utilitiesCsvImportDownloadTemplate)),
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context)!.utilitiesCsvImportDownloadTemplate,
+        ),
+      ),
     );
   }
 
@@ -172,7 +173,9 @@ class _UtilitiesCsvImportSheetState
     final lines = _text.trim().isEmpty
         ? const <String>[]
         : const LineSplitter().convert(_text);
-    final headerRow = lines.isEmpty ? const <String>[] : _splitLine(lines.first);
+    final headerRow = lines.isEmpty
+        ? const <String>[]
+        : _splitLine(lines.first);
     final rows = _parseRows(_text);
     final missing = headerRow.isEmpty
         ? const <String>[]
@@ -183,7 +186,9 @@ class _UtilitiesCsvImportSheetState
         : null;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SingleChildScrollView(
         controller: _scrollController,
         padding: const EdgeInsets.all(HoomiSpacing.lg),
@@ -242,9 +247,7 @@ class _UtilitiesCsvImportSheetState
             ),
             const SizedBox(height: HoomiSpacing.sm),
             _HeaderStatus(
-              headerValid: headerRow.isEmpty
-                  ? null
-                  : missing.isEmpty,
+              headerValid: headerRow.isEmpty ? null : missing.isEmpty,
               missing: missing,
               l10n: l10n,
               colors: colors,
@@ -260,11 +263,7 @@ class _UtilitiesCsvImportSheetState
               ),
             ),
             const SizedBox(height: HoomiSpacing.xs),
-            _PreviewTable(
-              header: headerRow,
-              rows: preview,
-              colors: colors,
-            ),
+            _PreviewTable(header: headerRow, rows: preview, colors: colors),
             const SizedBox(height: HoomiSpacing.xs),
             Text(
               l10n.utilitiesCsvImportRowSummary(rows.length),
@@ -272,11 +271,7 @@ class _UtilitiesCsvImportSheetState
             ),
             if (_snapshot != null) ...[
               const SizedBox(height: HoomiSpacing.md),
-              _ResultBlock(
-                snapshot: _snapshot!,
-                l10n: l10n,
-                colors: colors,
-              ),
+              _ResultBlock(snapshot: _snapshot!, l10n: l10n, colors: colors),
             ],
             const SizedBox(height: HoomiSpacing.lg),
             Row(
@@ -293,9 +288,12 @@ class _UtilitiesCsvImportSheetState
                 Expanded(
                   child: FilledButton(
                     onPressed:
-                        submitting || parsing || headerRow.isEmpty || missing.isNotEmpty
-                            ? null
-                            : () => _submit(l10n, colors),
+                        submitting ||
+                            parsing ||
+                            headerRow.isEmpty ||
+                            missing.isNotEmpty
+                        ? null
+                        : () => _submit(l10n, colors),
                     child: submitting || parsing
                         ? SizedBox(
                             width: 18,
@@ -339,20 +337,23 @@ class _HeaderStatus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final msg = serverError ??
+    final msg =
+        serverError ??
         (missing.isNotEmpty
             ? l10n.utilitiesCsvImportHeaderMissing(missing.join(', '))
-            : (headerValid == true ? l10n.utilitiesCsvImportHeaderValid : null));
+            : (headerValid == true
+                  ? l10n.utilitiesCsvImportHeaderValid
+                  : null));
     final color = serverError != null || missing.isNotEmpty
         ? colors.danger
         : headerValid == true
-            ? colors.success
-            : colors.inkMuted;
+        ? colors.success
+        : colors.inkMuted;
     final icon = missing.isNotEmpty || serverError != null
         ? Icons.error_outline
         : headerValid == true
-            ? Icons.check_circle_outline
-            : Icons.info_outline;
+        ? Icons.check_circle_outline
+        : Icons.info_outline;
     return Container(
       padding: const EdgeInsets.all(HoomiSpacing.sm),
       decoration: BoxDecoration(
@@ -417,15 +418,21 @@ class _PreviewTable extends StatelessWidget {
         columns: header
             .map((h) => DataColumn(label: Text(h)))
             .toList(growable: false),
-        rows: rows.map((row) {
-          return DataRow(
-            cells: header.asMap().entries.map((entry) {
-              final i = entry.key;
-              final value = i < row.length ? row[i] : '';
-              return DataCell(Text(value));
-            }).toList(growable: false),
-          );
-        }).toList(growable: false),
+        rows: rows
+            .map((row) {
+              return DataRow(
+                cells: header
+                    .asMap()
+                    .entries
+                    .map((entry) {
+                      final i = entry.key;
+                      final value = i < row.length ? row[i] : '';
+                      return DataCell(Text(value));
+                    })
+                    .toList(growable: false),
+              );
+            })
+            .toList(growable: false),
       ),
     );
   }

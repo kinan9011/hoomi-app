@@ -234,10 +234,7 @@ class UtilitiesMeterCard extends ConsumerWidget {
                         l10n.utilitiesCardCostToDate(
                           stats!.costToDate.total.toStringAsFixed(2),
                         ),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: colors.inkMuted,
-                        ),
+                        style: TextStyle(fontSize: 11, color: colors.inkMuted),
                       ),
                     ],
                   ],

@@ -92,10 +92,7 @@ class ContractFormController extends StateNotifier<ContractFormState> {
       clearError: true,
     );
     try {
-      final contract = await _repository.updateContract(
-        contractId,
-        request,
-      );
+      final contract = await _repository.updateContract(contractId, request);
       if (mounted) {
         state = state.copyWith(status: ContractFormStatus.success);
       }

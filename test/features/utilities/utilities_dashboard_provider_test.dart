@@ -14,9 +14,27 @@ void main() {
   group('primary meter selection', () {
     test('selects first electricity meter when present', () {
       final meters = [
-        MeterOut(id: '1', groupId: 'g1', name: 'Gas', type: MeterType.gas, unit: 'm3'),
-        MeterOut(id: '2', groupId: 'g1', name: 'Elec', type: MeterType.electricity, unit: 'kWh'),
-        MeterOut(id: '3', groupId: 'g1', name: 'Elec2', type: MeterType.electricity, unit: 'kWh'),
+        MeterOut(
+          id: '1',
+          groupId: 'g1',
+          name: 'Gas',
+          type: MeterType.gas,
+          unit: 'm3',
+        ),
+        MeterOut(
+          id: '2',
+          groupId: 'g1',
+          name: 'Elec',
+          type: MeterType.electricity,
+          unit: 'kWh',
+        ),
+        MeterOut(
+          id: '3',
+          groupId: 'g1',
+          name: 'Elec2',
+          type: MeterType.electricity,
+          unit: 'kWh',
+        ),
       ];
       final primary = selectPrimaryMeter(meters);
       expect(primary?.id, '2');
@@ -25,8 +43,20 @@ void main() {
 
     test('falls back to first meter when no electricity meter', () {
       final meters = [
-        MeterOut(id: '1', groupId: 'g1', name: 'Gas', type: MeterType.gas, unit: 'm3'),
-        MeterOut(id: '2', groupId: 'g1', name: 'Water', type: MeterType.water, unit: 'L'),
+        MeterOut(
+          id: '1',
+          groupId: 'g1',
+          name: 'Gas',
+          type: MeterType.gas,
+          unit: 'm3',
+        ),
+        MeterOut(
+          id: '2',
+          groupId: 'g1',
+          name: 'Water',
+          type: MeterType.water,
+          unit: 'L',
+        ),
       ];
       final primary = selectPrimaryMeter(meters);
       expect(primary?.id, '1');

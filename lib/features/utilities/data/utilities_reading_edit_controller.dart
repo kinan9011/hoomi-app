@@ -37,10 +37,7 @@ class ReadingEditState {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final readingEditControllerProvider =
-    StateNotifierProvider.autoDispose<
-      ReadingEditController,
-      ReadingEditState
-    >(
+    StateNotifierProvider.autoDispose<ReadingEditController, ReadingEditState>(
       (ref) => ReadingEditController(
         ref: ref,
         repository: ref.read(utilitiesRepositoryProvider),
@@ -71,10 +68,7 @@ class ReadingEditController extends StateNotifier<ReadingEditState> {
         'ReadingEditController.patch requires at least one of value or readingAt',
       );
     }
-    final request = MeterReadingUpdate(
-      value: value,
-      readingAt: readingAt,
-    );
+    final request = MeterReadingUpdate(value: value, readingAt: readingAt);
     state = state.copyWith(
       status: ReadingEditStatus.submitting,
       clearError: true,
@@ -94,18 +88,12 @@ class ReadingEditController extends StateNotifier<ReadingEditState> {
       if (error.type == DioExceptionType.cancel) rethrow;
       if (!mounted) rethrow;
       printError(error, null, '[ReadingEditController] patch failed');
-      state = state.copyWith(
-        status: ReadingEditStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: ReadingEditStatus.failure, error: error);
       rethrow;
     } catch (error) {
       if (!mounted) rethrow;
       printError(error, null, '[ReadingEditController] patch failed');
-      state = state.copyWith(
-        status: ReadingEditStatus.failure,
-        error: error,
-      );
+      state = state.copyWith(status: ReadingEditStatus.failure, error: error);
       rethrow;
     }
   }

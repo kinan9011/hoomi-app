@@ -6,7 +6,10 @@ import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/widgets/utilities_meter_card.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
-MeterOut _meter({String name = 'Kitchen Power', MeterType type = MeterType.electricity}) {
+MeterOut _meter({
+  String name = 'Kitchen Power',
+  MeterType type = MeterType.electricity,
+}) {
   return MeterOut(
     id: 'meter-1',
     groupId: 'g1',
@@ -43,18 +46,23 @@ Widget _host(Widget child) {
 }
 
 void main() {
-  testWidgets('shows consumption + balance badge + cost-to-date when stats provided', (tester) async {
-    await tester.pumpWidget(
-      _host(UtilitiesMeterCard(meter: _meter(), stats: _stats(), onTap: () {})),
-    );
-    await tester.pumpAndSettle();
+  testWidgets(
+    'shows consumption + balance badge + cost-to-date when stats provided',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          UtilitiesMeterCard(meter: _meter(), stats: _stats(), onTap: () {}),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.textContaining('125'), findsOneWidget);
-    expect(find.text('On track'), findsOneWidget);
-    expect(find.textContaining('+12.34'), findsOneWidget);
-    expect(find.textContaining('25.50'), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
-  });
+      expect(find.textContaining('125'), findsOneWidget);
+      expect(find.text('On track'), findsOneWidget);
+      expect(find.textContaining('+12.34'), findsOneWidget);
+      expect(find.textContaining('25.50'), findsOneWidget);
+      expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    },
+  );
 
   testWidgets('shows shortfall badge when balance is negative', (tester) async {
     await tester.pumpWidget(

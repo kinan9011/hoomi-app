@@ -31,10 +31,7 @@ void main() {
   group('UtilitiesCsvImportController', () {
     test('CSV-01: missing required header column yields failure', () async {
       final ctrl = container.read(csvImportControllerProvider.notifier);
-      final result = await ctrl.importFromText(
-        'm1',
-        'foo,bar\n1,2\n',
-      );
+      final result = await ctrl.importFromText('m1', 'foo,bar\n1,2\n');
 
       expect(result.status, CsvImportStatus.failure);
       expect(result.error, isA<CsvImportHeaderException>());
@@ -51,54 +48,40 @@ void main() {
       expect(result.total, 0);
     });
 
-    test('CSV-03: valid rows sum imported across repository responses',
-        () async {
-      when(
-        () => repo.importReadings(
-          'm1',
-          any(),
-        ),
-      ).thenAnswer(
-        (_) async => ImportReadingsResult(
-          imported: 2,
-          failed: const [],
-        ),
-      );
-
-      final ctrl = container.read(csvImportControllerProvider.notifier);
-      final result = await ctrl.importFromText(
-        'm1',
-        'readingAt,value,readingType\n'
-        '2026-01-01T00:00:00Z,10.5,cumulative\n'
-        '2026-01-02T00:00:00Z,11.0,cumulative\n',
-      );
-
-      expect(result.status, CsvImportStatus.success);
-      expect(result.imported, 2);
-      expect(result.total, 2);
-    });
-
     test(
-      'CSV-04: bad row is reported in failed[] and total still counts it',
+      'CSV-03: valid rows sum imported across repository responses',
       () async {
-        when(
-          () => repo.importReadings(
-            'm1',
-            any(),
-          ),
-        ).thenAnswer(
-          (_) async => const ImportReadingsResult(
-            imported: 1,
-            failed: [],
-          ),
+        when(() => repo.importReadings('m1', any())).thenAnswer(
+          (_) async => ImportReadingsResult(imported: 2, failed: const []),
         );
 
         final ctrl = container.read(csvImportControllerProvider.notifier);
         final result = await ctrl.importFromText(
           'm1',
           'readingAt,value,readingType\n'
-          '2026-01-01T00:00:00Z,10.5,cumulative\n'
-          'not-a-date,oops,unknown\n',
+              '2026-01-01T00:00:00Z,10.5,cumulative\n'
+              '2026-01-02T00:00:00Z,11.0,cumulative\n',
+        );
+
+        expect(result.status, CsvImportStatus.success);
+        expect(result.imported, 2);
+        expect(result.total, 2);
+      },
+    );
+
+    test(
+      'CSV-04: bad row is reported in failed[] and total still counts it',
+      () async {
+        when(() => repo.importReadings('m1', any())).thenAnswer(
+          (_) async => const ImportReadingsResult(imported: 1, failed: []),
+        );
+
+        final ctrl = container.read(csvImportControllerProvider.notifier);
+        final result = await ctrl.importFromText(
+          'm1',
+          'readingAt,value,readingType\n'
+              '2026-01-01T00:00:00Z,10.5,cumulative\n'
+              'not-a-date,oops,unknown\n',
         );
 
         expect(result.total, 2);
@@ -107,30 +90,24 @@ void main() {
       },
     );
 
-    test('CSV-05: returns {imported, failed[], total} aggregate shape',
-        () async {
-      when(
-        () => repo.importReadings(
+    test(
+      'CSV-05: returns {imported, failed[], total} aggregate shape',
+      () async {
+        when(() => repo.importReadings('m1', any())).thenAnswer(
+          (_) async => const ImportReadingsResult(imported: 1, failed: []),
+        );
+
+        final ctrl = container.read(csvImportControllerProvider.notifier);
+        final result = await ctrl.importFromText(
           'm1',
-          any(),
-        ),
-      ).thenAnswer(
-        (_) async => const ImportReadingsResult(
-          imported: 1,
-          failed: [],
-        ),
-      );
+          'readingAt,value,readingType\n'
+              '2026-01-01T00:00:00Z,10.5,cumulative\n',
+        );
 
-      final ctrl = container.read(csvImportControllerProvider.notifier);
-      final result = await ctrl.importFromText(
-        'm1',
-        'readingAt,value,readingType\n'
-        '2026-01-01T00:00:00Z,10.5,cumulative\n',
-      );
-
-      expect(result.imported, 1);
-      expect(result.failed, isA<List<ImportRowError>>());
-      expect(result.total, 1);
-    });
+        expect(result.imported, 1);
+        expect(result.failed, isA<List<ImportRowError>>());
+        expect(result.total, 1);
+      },
+    );
   });
 }

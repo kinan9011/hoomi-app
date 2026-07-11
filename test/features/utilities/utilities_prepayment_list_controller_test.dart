@@ -46,10 +46,8 @@ void main() {
   group('ContractPrepaymentListController', () {
     test('PR-01: load() puts controller in loaded with items', () async {
       when(
-        () => repo.fetchPrepayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () =>
+            repo.fetchPrepayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('p1', 50), item('p2', 25)]);
 
       await controller.load();
@@ -61,10 +59,8 @@ void main() {
 
     test('PR-02: load() with empty list sets empty state', () async {
       when(
-        () => repo.fetchPrepayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () =>
+            repo.fetchPrepayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => const <PrepaymentAdjustmentOut>[]);
 
       await controller.load();
@@ -75,10 +71,8 @@ void main() {
 
     test('PR-03: add() prepends the created item optimistically', () async {
       when(
-        () => repo.fetchPrepayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () =>
+            repo.fetchPrepayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('p1', 50)]);
       when(
         () => repo.createPrepayment(
@@ -99,33 +93,34 @@ void main() {
       expect(controller.state.items.map((i) => i.id), ['p2', 'p1']);
     });
 
-    test('PR-04: delete() removes the item and returns empty when last', () async {
-      when(
-        () => repo.fetchPrepayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async => [item('p1', 50)]);
-      when(
-        () => repo.deletePrepayment(
-          'p1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
-      ).thenAnswer((_) async {});
+    test(
+      'PR-04: delete() removes the item and returns empty when last',
+      () async {
+        when(
+          () => repo.fetchPrepayments(
+            'c1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async => [item('p1', 50)]);
+        when(
+          () => repo.deletePrepayment(
+            'p1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((_) async {});
 
-      await controller.load();
-      await controller.delete('p1');
+        await controller.load();
+        await controller.delete('p1');
 
-      expect(controller.state.items, isEmpty);
-      expect(controller.state.status, PrepaymentListStatus.empty);
-    });
+        expect(controller.state.items, isEmpty);
+        expect(controller.state.status, PrepaymentListStatus.empty);
+      },
+    );
 
     test('PR-05: patch() replaces the matching item by id', () async {
       when(
-        () => repo.fetchPrepayments(
-          'c1',
-          cancelToken: any(named: 'cancelToken'),
-        ),
+        () =>
+            repo.fetchPrepayments('c1', cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) async => [item('p1', 50)]);
       when(
         () => repo.patchPrepayment(

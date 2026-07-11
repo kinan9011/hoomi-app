@@ -184,10 +184,7 @@ class DeviceListController extends StateNotifier<DeviceListState> {
       status: prev.length == 1 ? DeviceListStatus.empty : state.status,
     );
     try {
-      await _repository.deleteDevice(
-        deviceId,
-        cancelToken: _cancelToken,
-      );
+      await _repository.deleteDevice(deviceId, cancelToken: _cancelToken);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;

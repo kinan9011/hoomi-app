@@ -174,8 +174,7 @@ class _UtilitiesContractFormScreenState
     final currencyErr = currencyValue.length < 3
         ? l10n.utilitiesContractCurrencyRequired
         : null;
-    final contractNumberErr =
-        _contractNumberController.text.trim().length > 64
+    final contractNumberErr = _contractNumberController.text.trim().length > 64
         ? l10n.utilitiesContractNumberTooLong
         : null;
     final notesErr = _notesController.text.trim().length > 500
@@ -358,9 +357,7 @@ class _UtilitiesContractFormScreenState
                     controller: _contractNumberController,
                     enabled: !_submitting,
                     maxLength: 64,
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(64),
-                    ],
+                    inputFormatters: [LengthLimitingTextInputFormatter(64)],
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
                       counterText: '',
@@ -555,7 +552,7 @@ class _UtilitiesContractFormScreenState
                       onChanged: _submitting
                           ? null
                           : (val) =>
-                              setState(() => _standingChargeCycle = val!),
+                                setState(() => _standingChargeCycle = val!),
                     ),
                   ),
                 ],
@@ -600,8 +597,7 @@ class _UtilitiesContractFormScreenState
                   _AllowanceWarnSlider(
                     value: _allowanceWarnPercent,
                     enabled: !_submitting,
-                    onChanged: (v) =>
-                        setState(() => _allowanceWarnPercent = v),
+                    onChanged: (v) => setState(() => _allowanceWarnPercent = v),
                   ),
                 ],
                 const SizedBox(height: HoomiSpacing.md),
@@ -613,9 +609,7 @@ class _UtilitiesContractFormScreenState
                     enabled: !_submitting,
                     maxLines: 4,
                     maxLength: 500,
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(500),
-                    ],
+                    inputFormatters: [LengthLimitingTextInputFormatter(500)],
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
                     ),
@@ -678,7 +672,9 @@ class _SectionLabel extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             errorText!,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
           ),
         ],
       ],
@@ -710,9 +706,7 @@ class _LabeledField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.textTheme.titleSmall?.copyWith(
-            color: colors.ink,
-          ),
+          style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
         ),
         const SizedBox(height: HoomiSpacing.xs),
         child,
@@ -901,7 +895,9 @@ class _CurrencyPicker extends StatelessWidget {
               child: Text(l10n.utilitiesContractCurrencyCustom),
             ),
           ],
-          onChanged: enabled ? (v) => v == null ? null : onPresetChanged(v) : null,
+          onChanged: enabled
+              ? (v) => v == null ? null : onPresetChanged(v)
+              : null,
         ),
         if (isCustom) ...[
           const SizedBox(height: HoomiSpacing.sm),
@@ -978,7 +974,10 @@ class _DatePickerField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.titleSmall?.copyWith(color: colors.ink)),
+        Text(
+          label,
+          style: theme.textTheme.titleSmall?.copyWith(color: colors.ink),
+        ),
         const SizedBox(height: HoomiSpacing.xs),
         InkWell(
           onTap: enabled
@@ -1097,12 +1096,11 @@ MeterContractUpdate _createAsUpdate(MeterContractCreate r) =>
 
 // ─── Localized Enum Labels ────────────────────────────────────────────────────
 
-String billingModelLabel(AppLocalizations l10n, BillingModel b) =>
-    switch (b) {
-      BillingModel.perUnit => l10n.utilitiesBillingModelPerUnit,
-      BillingModel.allowance => l10n.utilitiesBillingModelAllowance,
-      BillingModel.flatRate => l10n.utilitiesBillingModelFlatRate,
-    };
+String billingModelLabel(AppLocalizations l10n, BillingModel b) => switch (b) {
+  BillingModel.perUnit => l10n.utilitiesBillingModelPerUnit,
+  BillingModel.allowance => l10n.utilitiesBillingModelAllowance,
+  BillingModel.flatRate => l10n.utilitiesBillingModelFlatRate,
+};
 
 String periodKindLabel(AppLocalizations l10n, PeriodKind p) => switch (p) {
   PeriodKind.monthly => l10n.utilitiesContractBillingMonthly,
@@ -1110,10 +1108,7 @@ String periodKindLabel(AppLocalizations l10n, PeriodKind p) => switch (p) {
   PeriodKind.yearly => l10n.utilitiesContractBillingAnnual,
 };
 
-String standingChargeCycleLabel(
-  AppLocalizations l10n,
-  StandingChargeCycle c,
-) =>
+String standingChargeCycleLabel(AppLocalizations l10n, StandingChargeCycle c) =>
     switch (c) {
       StandingChargeCycle.none => l10n.utilitiesStandingChargeCycleNone,
       StandingChargeCycle.daily => l10n.utilitiesStandingChargeCycleDaily,

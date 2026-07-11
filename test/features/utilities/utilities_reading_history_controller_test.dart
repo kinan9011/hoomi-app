@@ -83,10 +83,7 @@ void main() {
 
       await ctrl.patchReading('m1', 'r1', value: 999);
 
-      expect(
-        ctrl.state.readings.firstWhere((r) => r.id == 'r1').value,
-        999,
-      );
+      expect(ctrl.state.readings.firstWhere((r) => r.id == 'r1').value, 999);
     });
 
     test('RH-03: patchReading() without args throws ArgumentError', () async {

@@ -165,10 +165,7 @@ class ContractListController extends StateNotifier<ContractListState> {
     );
 
     try {
-      await _repository.deleteContract(
-        contractId,
-        cancelToken: _cancelToken,
-      );
+      await _repository.deleteContract(contractId, cancelToken: _cancelToken);
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;

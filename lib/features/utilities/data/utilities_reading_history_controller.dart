@@ -193,9 +193,7 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
   Future<void> deleteReading(String meterId, String readingId) async {
     final prev = state.readings;
     state = state.copyWith(
-      readings: prev
-          .where((r) => r.id != readingId)
-          .toList(growable: false),
+      readings: prev.where((r) => r.id != readingId).toList(growable: false),
       totalCount: state.totalCount > 0 ? state.totalCount - 1 : 0,
     );
     try {
@@ -271,31 +269,17 @@ class ReadingHistoryController extends StateNotifier<ReadingHistoryState> {
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ReadingHistoryController] patchReading failed',
-      );
+      printError(error, null, '[ReadingHistoryController] patchReading failed');
       if (previous != null) {
-        state = state.copyWith(
-          readings: prev,
-          error: error,
-        );
+        state = state.copyWith(readings: prev, error: error);
       } else {
         state = state.copyWith(error: error);
       }
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ReadingHistoryController] patchReading failed',
-      );
+      printError(error, null, '[ReadingHistoryController] patchReading failed');
       if (previous != null) {
-        state = state.copyWith(
-          readings: prev,
-          error: error,
-        );
+        state = state.copyWith(readings: prev, error: error);
       } else {
         state = state.copyWith(error: error);
       }

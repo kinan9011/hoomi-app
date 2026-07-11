@@ -140,12 +140,7 @@ class _UtilitiesReadingFormSheetState
             initialValue: _source,
             decoration: InputDecoration(labelText: l10n.utilitiesReadingSource),
             items: ReadingSource.values
-                .map(
-                  (s) => DropdownMenuItem(
-                    value: s,
-                    child: Text(s.name),
-                  ),
-                )
+                .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
                 .toList(),
             onChanged: _submitting
                 ? null
@@ -205,8 +200,7 @@ class _TypeToggle extends StatelessWidget {
         ),
       ],
       selected: {type},
-      onSelectionChanged:
-          onChanged == null ? null : (s) => onChanged!(s.first),
+      onSelectionChanged: onChanged == null ? null : (s) => onChanged!(s.first),
       style: SegmentedButton.styleFrom(
         selectedBackgroundColor: colors.accentSoft,
         selectedForegroundColor: colors.accent,

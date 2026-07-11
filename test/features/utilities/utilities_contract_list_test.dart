@@ -8,10 +8,7 @@ bool _isContractActive(MeterContractOut c, DateTime now) {
   return true;
 }
 
-MeterContractOut _build({
-  required DateTime validFrom,
-  DateTime? validUntil,
-}) {
+MeterContractOut _build({required DateTime validFrom, DateTime? validUntil}) {
   return MeterContractOut(
     id: 'id',
     groupId: 'group',

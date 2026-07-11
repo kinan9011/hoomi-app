@@ -52,11 +52,10 @@ class ContractPaymentListState {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 final contractPaymentListControllerProvider = StateNotifierProvider.autoDispose
-    .family<
-      ContractPaymentListController,
-      ContractPaymentListState,
-      String
-    >((ref, contractId) {
+    .family<ContractPaymentListController, ContractPaymentListState, String>((
+      ref,
+      contractId,
+    ) {
       final cancelToken = CancelToken();
       ref.onDispose(cancelToken.cancel);
       return ContractPaymentListController(
@@ -85,9 +84,7 @@ class ContractPaymentListController
 
   Future<void> load() async {
     state = state.copyWith(
-      status: state.items.isEmpty
-          ? PaymentListStatus.loading
-          : state.status,
+      status: state.items.isEmpty ? PaymentListStatus.loading : state.status,
       clearError: true,
       clearBackgroundError: true,
     );
@@ -106,31 +103,17 @@ class ContractPaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] load failed',
-      );
+      printError(error, null, '[ContractPaymentListController] load failed');
       if (state.items.isEmpty) {
-        state = state.copyWith(
-          status: PaymentListStatus.failure,
-          error: error,
-        );
+        state = state.copyWith(status: PaymentListStatus.failure, error: error);
       } else {
         state = state.copyWith(backgroundError: true, error: error);
       }
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] load failed',
-      );
+      printError(error, null, '[ContractPaymentListController] load failed');
       if (state.items.isEmpty) {
-        state = state.copyWith(
-          status: PaymentListStatus.failure,
-          error: error,
-        );
+        state = state.copyWith(status: PaymentListStatus.failure, error: error);
       } else {
         state = state.copyWith(backgroundError: true, error: error);
       }
@@ -162,19 +145,11 @@ class ContractPaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] add failed',
-      );
+      printError(error, null, '[ContractPaymentListController] add failed');
       state = state.copyWith(backgroundError: true, error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] add failed',
-      );
+      printError(error, null, '[ContractPaymentListController] add failed');
       state = state.copyWith(backgroundError: true, error: error);
     }
   }
@@ -190,11 +165,7 @@ class ContractPaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] delete failed',
-      );
+      printError(error, null, '[ContractPaymentListController] delete failed');
       state = state.copyWith(
         items: prev,
         status: PaymentListStatus.loaded,
@@ -203,11 +174,7 @@ class ContractPaymentListController
       );
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] delete failed',
-      );
+      printError(error, null, '[ContractPaymentListController] delete failed');
       state = state.copyWith(
         items: prev,
         status: PaymentListStatus.loaded,
@@ -233,19 +200,11 @@ class ContractPaymentListController
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] patch failed',
-      );
+      printError(error, null, '[ContractPaymentListController] patch failed');
       state = state.copyWith(backgroundError: true, error: error);
     } catch (error) {
       if (!mounted) return;
-      printError(
-        error,
-        null,
-        '[ContractPaymentListController] patch failed',
-      );
+      printError(error, null, '[ContractPaymentListController] patch failed');
       state = state.copyWith(backgroundError: true, error: error);
     }
   }
