@@ -7,6 +7,7 @@ import 'package:hoomi_app/core/theme/hoomi_colors.dart';
 import 'package:hoomi_app/features/utilities/data/utilities_repository.dart';
 import 'package:hoomi_app/features/utilities/models/utilities_models.dart';
 import 'package:hoomi_app/features/utilities/ui/utilities_meter_detail_screen.dart';
+import 'package:hoomi_app/features/utilities/ui/widgets/utilities_reading_form_sheet.dart';
 import 'package:hoomi_app/l10n/app_localizations.dart';
 
 class _FakeUtilitiesRepository extends UtilitiesRepository {
@@ -92,7 +93,7 @@ Widget _host(_FakeUtilitiesRepository repo, String initialLocation) {
 }
 
 void main() {
-  testWidgets('85-10 detail exposes meter editor as expansion tile', (
+  testWidgets('85-10 detail exposes add-reading FAB and edit AppBar action', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -100,7 +101,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byType(ExpansionTile), findsOneWidget);
+    expect(find.byType(ExpansionTile), findsNothing);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(
+      find.widgetWithText(FloatingActionButton, 'Add reading'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.edit_outlined).first);
+    await tester.pumpAndSettle();
     expect(find.text('Meter number'), findsOneWidget);
   });
 
@@ -113,7 +121,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Add reading'), findsOneWidget);
+    expect(
+      find.widgetWithText(FloatingActionButton, 'Add reading'),
+      findsOneWidget,
+    );
+    expect(find.byType(UtilitiesReadingFormSheet), findsOneWidget);
   });
 
   testWidgets('85-10 openContract query opens contract form route', (
