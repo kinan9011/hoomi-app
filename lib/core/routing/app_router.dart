@@ -129,6 +129,8 @@ import '../../features/expenses/ui/expenses_budget_form_screen.dart';
 import '../../features/expenses/ui/expenses_budget_detail_screen.dart';
 import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
 import '../../features/expenses/ui/expenses_tags_screen.dart';
+import '../../features/expenses/ui/expenses_templates_screen.dart';
+import '../../features/expenses/ui/expenses_template_form_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -907,6 +909,22 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              GoRoute(
+                path: 'expenses/templates',
+                builder: (c, s) => const ExpensesTemplatesScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesTemplateFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':templateId/edit',
+                    builder: (c, s) => ExpensesTemplateFormScreen(
+                      templateId: s.pathParameters['templateId']!,
+                    ),
+                  ),
+                ],
+              ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.subscriptions,
@@ -1368,6 +1386,12 @@ abstract final class AppRoutes {
   static String expensesTagsByGroup(String groupId) =>
       '/expenses/tags/groups/$groupId';
 
+  // Expenses — Templates (Phase 104)
+  static String expensesTemplatesList() => '/expenses/templates';
+  static String expensesTemplatesCreate() => '/expenses/templates/create';
+  static String expensesTemplateEdit(String id) =>
+      '/expenses/templates/$id/edit';
+
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';
   static String recurringRuleCreate() => '/expenses/recurring-rules/create';
@@ -1443,6 +1467,7 @@ const _protectedPaths = <String>{
   AppRoutes.expensesCategoryCreate,
   AppRoutes.expensesTags,
   AppRoutes.expensesTagGroups,
+  '/expenses/templates',
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',
