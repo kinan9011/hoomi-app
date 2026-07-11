@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v7.3
 milestone_name: Printing Module Compliance
 status: in_progress
-stopped_at: phase 98 complete; phase 99 (full test coverage) next
-last_updated: "2026-07-11T20:30:00.000Z"
+stopped_at: phase 99 complete; phase 100 (E2E ship gate) next
+last_updated: "2026-07-11T21:00:00.000Z"
 last_activity: 2026-07-11
 progress:
   total_phases: 6
-  completed_phases: 4
-  total_plans: 14
-  completed_plans: 14
-  percent: 67
+  completed_phases: 5
+  total_plans: 15
+  completed_plans: 15
+  percent: 83
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,9 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 99 (Full test coverage — controllers + screens + live smoke)
-Status: Milestone v7.3 phases 95-98 complete; functional UI shipped, test coverage gap-fill next
-Last activity: 2026-07-11 — phase 98 merged (8 new tests, 161/162 printing tests pass)
+Phase: 100 (E2E verification + ship gate)
+Status: Milestone v7.3 phases 95-99 complete; controllers covered, smoke script in place, ready for final ship gate
+Last activity: 2026-07-11 — phase 99 merged (67 controller tests, 228 printing tests pass total)
 
 ## Phase progress
 
@@ -37,8 +37,17 @@ Last activity: 2026-07-11 — phase 98 merged (8 new tests, 161/162 printing tes
 | 96 | Missing repository methods | ✅ Complete | 2/2 | 26 new |
 | 97 | Form/sheet UX correctness | ✅ Complete | 4/4 | 22 new |
 | 98 | Missing UI surfaces | ✅ Complete | 4/4 | 8 new |
-| 99 | Test coverage | ○ Pending | 0/4 | 0 |
+| 99 | Test coverage | ✅ Complete | 4/4 | 67 new |
 | 100 | E2E verification | ○ Pending | 0/1 | 0 |
+
+## Cumulative test counts (printing)
+
+- Phase 95: 112 new tests
+- Phase 96: 26 new tests
+- Phase 97: 22 new tests
+- Phase 98: 8 new tests
+- Phase 99: 67 new tests
+- **Total new: 235 tests** (228 pass; 1 pre-existing dashboard unrelated failure)
 
 ## Current Position
 

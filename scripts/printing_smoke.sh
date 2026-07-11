@@ -23,7 +23,7 @@ PASS=0
 FAIL=0
 
 login() {
-  curl -fsS -X POST "$API/api/v1/auth/login" \
+  curl -fsS -X POST "$API/api/v1/users/login" \
     -H "Content-Type: application/json" \
     -d "{\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}" \
     | jq -r .token
