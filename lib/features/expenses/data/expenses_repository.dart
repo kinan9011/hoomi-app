@@ -1021,6 +1021,121 @@ class ExpensesRepository {
     return response.data ?? '';
   }
 
+  // ─── Statistics (Phase 108, API-11) ────────────────────────────────────────
+
+  Future<List<CategoryStatRow>> fetchStatsCategories(
+    StatsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsCategories,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(CategoryStatRow.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<MonthlyTrendRow>> fetchStatsMonthly(
+    StatsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsMonthly,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(MonthlyTrendRow.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<AssetTrendPoint>> fetchStatsAssetTrends(
+    StatsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsAssetTrends,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(AssetTrendPoint.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<SankeyFlowRow>> fetchStatsSankey(
+    StatsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsSankey,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(SankeyFlowRow.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<HeatmapDayRow>> fetchStatsHeatmap(
+    StatsQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsHeatmap,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(HeatmapDayRow.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<AmountsQueryRow>> fetchStatsAmounts(
+    StatsQuery query, {
+    AmountsGroupBy groupBy = AmountsGroupBy.category,
+    CancelToken? cancelToken,
+  }) async {
+    final params = <String, dynamic>{
+      ...query.toQueryParameters(),
+      'groupBy': groupBy.wireValue,
+    };
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.statsAmounts,
+        queryParameters: params,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(AmountsQueryRow.fromJson)
+        .toList(growable: false);
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -15624,3 +15624,1733 @@ abstract class _ImportRuleCreated implements ImportRuleCreated {
   _$$ImportRuleCreatedImplCopyWith<_$ImportRuleCreatedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+StatsQuery _$StatsQueryFromJson(Map<String, dynamic> json) {
+  return _StatsQuery.fromJson(json);
+}
+
+/// @nodoc
+mixin _$StatsQuery {
+  String get startTime => throw _privateConstructorUsedError;
+  String get endTime => throw _privateConstructorUsedError;
+  String? get accountId => throw _privateConstructorUsedError;
+  String? get categoryId => throw _privateConstructorUsedError;
+  List<String> get tagIds => throw _privateConstructorUsedError;
+  TransactionType? get type => throw _privateConstructorUsedError;
+  StatsGranularity? get granularity => throw _privateConstructorUsedError;
+
+  /// Serializes this StatsQuery to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of StatsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $StatsQueryCopyWith<StatsQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $StatsQueryCopyWith<$Res> {
+  factory $StatsQueryCopyWith(
+    StatsQuery value,
+    $Res Function(StatsQuery) then,
+  ) = _$StatsQueryCopyWithImpl<$Res, StatsQuery>;
+  @useResult
+  $Res call({
+    String startTime,
+    String endTime,
+    String? accountId,
+    String? categoryId,
+    List<String> tagIds,
+    TransactionType? type,
+    StatsGranularity? granularity,
+  });
+}
+
+/// @nodoc
+class _$StatsQueryCopyWithImpl<$Res, $Val extends StatsQuery>
+    implements $StatsQueryCopyWith<$Res> {
+  _$StatsQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of StatsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? startTime = null,
+    Object? endTime = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? tagIds = null,
+    Object? type = freezed,
+    Object? granularity = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            startTime: null == startTime
+                ? _value.startTime
+                : startTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            endTime: null == endTime
+                ? _value.endTime
+                : endTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            accountId: freezed == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as TransactionType?,
+            granularity: freezed == granularity
+                ? _value.granularity
+                : granularity // ignore: cast_nullable_to_non_nullable
+                      as StatsGranularity?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$StatsQueryImplCopyWith<$Res>
+    implements $StatsQueryCopyWith<$Res> {
+  factory _$$StatsQueryImplCopyWith(
+    _$StatsQueryImpl value,
+    $Res Function(_$StatsQueryImpl) then,
+  ) = __$$StatsQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String startTime,
+    String endTime,
+    String? accountId,
+    String? categoryId,
+    List<String> tagIds,
+    TransactionType? type,
+    StatsGranularity? granularity,
+  });
+}
+
+/// @nodoc
+class __$$StatsQueryImplCopyWithImpl<$Res>
+    extends _$StatsQueryCopyWithImpl<$Res, _$StatsQueryImpl>
+    implements _$$StatsQueryImplCopyWith<$Res> {
+  __$$StatsQueryImplCopyWithImpl(
+    _$StatsQueryImpl _value,
+    $Res Function(_$StatsQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of StatsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? startTime = null,
+    Object? endTime = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? tagIds = null,
+    Object? type = freezed,
+    Object? granularity = freezed,
+  }) {
+    return _then(
+      _$StatsQueryImpl(
+        startTime: null == startTime
+            ? _value.startTime
+            : startTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        endTime: null == endTime
+            ? _value.endTime
+            : endTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        accountId: freezed == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as TransactionType?,
+        granularity: freezed == granularity
+            ? _value.granularity
+            : granularity // ignore: cast_nullable_to_non_nullable
+                  as StatsGranularity?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$StatsQueryImpl extends _StatsQuery {
+  const _$StatsQueryImpl({
+    this.startTime = '0',
+    this.endTime = '0',
+    this.accountId,
+    this.categoryId,
+    final List<String> tagIds = const <String>[],
+    this.type,
+    this.granularity,
+  }) : _tagIds = tagIds,
+       super._();
+
+  factory _$StatsQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$StatsQueryImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String startTime;
+  @override
+  @JsonKey()
+  final String endTime;
+  @override
+  final String? accountId;
+  @override
+  final String? categoryId;
+  final List<String> _tagIds;
+  @override
+  @JsonKey()
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  final TransactionType? type;
+  @override
+  final StatsGranularity? granularity;
+
+  @override
+  String toString() {
+    return 'StatsQuery(startTime: $startTime, endTime: $endTime, accountId: $accountId, categoryId: $categoryId, tagIds: $tagIds, type: $type, granularity: $granularity)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$StatsQueryImpl &&
+            (identical(other.startTime, startTime) ||
+                other.startTime == startTime) &&
+            (identical(other.endTime, endTime) || other.endTime == endTime) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.granularity, granularity) ||
+                other.granularity == granularity));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    startTime,
+    endTime,
+    accountId,
+    categoryId,
+    const DeepCollectionEquality().hash(_tagIds),
+    type,
+    granularity,
+  );
+
+  /// Create a copy of StatsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StatsQueryImplCopyWith<_$StatsQueryImpl> get copyWith =>
+      __$$StatsQueryImplCopyWithImpl<_$StatsQueryImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$StatsQueryImplToJson(this);
+  }
+}
+
+abstract class _StatsQuery extends StatsQuery {
+  const factory _StatsQuery({
+    final String startTime,
+    final String endTime,
+    final String? accountId,
+    final String? categoryId,
+    final List<String> tagIds,
+    final TransactionType? type,
+    final StatsGranularity? granularity,
+  }) = _$StatsQueryImpl;
+  const _StatsQuery._() : super._();
+
+  factory _StatsQuery.fromJson(Map<String, dynamic> json) =
+      _$StatsQueryImpl.fromJson;
+
+  @override
+  String get startTime;
+  @override
+  String get endTime;
+  @override
+  String? get accountId;
+  @override
+  String? get categoryId;
+  @override
+  List<String> get tagIds;
+  @override
+  TransactionType? get type;
+  @override
+  StatsGranularity? get granularity;
+
+  /// Create a copy of StatsQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StatsQueryImplCopyWith<_$StatsQueryImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CategoryStatRow _$CategoryStatRowFromJson(Map<String, dynamic> json) {
+  return _CategoryStatRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CategoryStatRow {
+  @JsonKey(name: 'categoryId')
+  String get categoryId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryName')
+  String get categoryName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'color')
+  String get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'amount')
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'currency')
+  String get currency => throw _privateConstructorUsedError;
+
+  /// Serializes this CategoryStatRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CategoryStatRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CategoryStatRowCopyWith<CategoryStatRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CategoryStatRowCopyWith<$Res> {
+  factory $CategoryStatRowCopyWith(
+    CategoryStatRow value,
+    $Res Function(CategoryStatRow) then,
+  ) = _$CategoryStatRowCopyWithImpl<$Res, CategoryStatRow>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'categoryId') String categoryId,
+    @JsonKey(name: 'categoryName') String categoryName,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'currency') String currency,
+  });
+}
+
+/// @nodoc
+class _$CategoryStatRowCopyWithImpl<$Res, $Val extends CategoryStatRow>
+    implements $CategoryStatRowCopyWith<$Res> {
+  _$CategoryStatRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CategoryStatRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = null,
+    Object? categoryName = null,
+    Object? color = null,
+    Object? amount = null,
+    Object? currency = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            categoryId: null == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            categoryName: null == categoryName
+                ? _value.categoryName
+                : categoryName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            currency: null == currency
+                ? _value.currency
+                : currency // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CategoryStatRowImplCopyWith<$Res>
+    implements $CategoryStatRowCopyWith<$Res> {
+  factory _$$CategoryStatRowImplCopyWith(
+    _$CategoryStatRowImpl value,
+    $Res Function(_$CategoryStatRowImpl) then,
+  ) = __$$CategoryStatRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'categoryId') String categoryId,
+    @JsonKey(name: 'categoryName') String categoryName,
+    @JsonKey(name: 'color') String color,
+    @JsonKey(name: 'amount') String amount,
+    @JsonKey(name: 'currency') String currency,
+  });
+}
+
+/// @nodoc
+class __$$CategoryStatRowImplCopyWithImpl<$Res>
+    extends _$CategoryStatRowCopyWithImpl<$Res, _$CategoryStatRowImpl>
+    implements _$$CategoryStatRowImplCopyWith<$Res> {
+  __$$CategoryStatRowImplCopyWithImpl(
+    _$CategoryStatRowImpl _value,
+    $Res Function(_$CategoryStatRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CategoryStatRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? categoryId = null,
+    Object? categoryName = null,
+    Object? color = null,
+    Object? amount = null,
+    Object? currency = null,
+  }) {
+    return _then(
+      _$CategoryStatRowImpl(
+        categoryId: null == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        categoryName: null == categoryName
+            ? _value.categoryName
+            : categoryName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currency: null == currency
+            ? _value.currency
+            : currency // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CategoryStatRowImpl implements _CategoryStatRow {
+  const _$CategoryStatRowImpl({
+    @JsonKey(name: 'categoryId') required this.categoryId,
+    @JsonKey(name: 'categoryName') required this.categoryName,
+    @JsonKey(name: 'color') this.color = '#9E9E9E',
+    @JsonKey(name: 'amount') this.amount = '0',
+    @JsonKey(name: 'currency') this.currency = '',
+  });
+
+  factory _$CategoryStatRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CategoryStatRowImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'categoryId')
+  final String categoryId;
+  @override
+  @JsonKey(name: 'categoryName')
+  final String categoryName;
+  @override
+  @JsonKey(name: 'color')
+  final String color;
+  @override
+  @JsonKey(name: 'amount')
+  final String amount;
+  @override
+  @JsonKey(name: 'currency')
+  final String currency;
+
+  @override
+  String toString() {
+    return 'CategoryStatRow(categoryId: $categoryId, categoryName: $categoryName, color: $color, amount: $amount, currency: $currency)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CategoryStatRowImpl &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.categoryName, categoryName) ||
+                other.categoryName == categoryName) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.currency, currency) ||
+                other.currency == currency));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    categoryId,
+    categoryName,
+    color,
+    amount,
+    currency,
+  );
+
+  /// Create a copy of CategoryStatRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CategoryStatRowImplCopyWith<_$CategoryStatRowImpl> get copyWith =>
+      __$$CategoryStatRowImplCopyWithImpl<_$CategoryStatRowImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CategoryStatRowImplToJson(this);
+  }
+}
+
+abstract class _CategoryStatRow implements CategoryStatRow {
+  const factory _CategoryStatRow({
+    @JsonKey(name: 'categoryId') required final String categoryId,
+    @JsonKey(name: 'categoryName') required final String categoryName,
+    @JsonKey(name: 'color') final String color,
+    @JsonKey(name: 'amount') final String amount,
+    @JsonKey(name: 'currency') final String currency,
+  }) = _$CategoryStatRowImpl;
+
+  factory _CategoryStatRow.fromJson(Map<String, dynamic> json) =
+      _$CategoryStatRowImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'categoryId')
+  String get categoryId;
+  @override
+  @JsonKey(name: 'categoryName')
+  String get categoryName;
+  @override
+  @JsonKey(name: 'color')
+  String get color;
+  @override
+  @JsonKey(name: 'amount')
+  String get amount;
+  @override
+  @JsonKey(name: 'currency')
+  String get currency;
+
+  /// Create a copy of CategoryStatRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CategoryStatRowImplCopyWith<_$CategoryStatRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MonthlyTrendRow _$MonthlyTrendRowFromJson(Map<String, dynamic> json) {
+  return _MonthlyTrendRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MonthlyTrendRow {
+  @JsonKey(name: 'month')
+  String get month => throw _privateConstructorUsedError;
+  @JsonKey(name: 'income')
+  String get income => throw _privateConstructorUsedError;
+  @JsonKey(name: 'expense')
+  String get expense => throw _privateConstructorUsedError;
+
+  /// Serializes this MonthlyTrendRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MonthlyTrendRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MonthlyTrendRowCopyWith<MonthlyTrendRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MonthlyTrendRowCopyWith<$Res> {
+  factory $MonthlyTrendRowCopyWith(
+    MonthlyTrendRow value,
+    $Res Function(MonthlyTrendRow) then,
+  ) = _$MonthlyTrendRowCopyWithImpl<$Res, MonthlyTrendRow>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'month') String month,
+    @JsonKey(name: 'income') String income,
+    @JsonKey(name: 'expense') String expense,
+  });
+}
+
+/// @nodoc
+class _$MonthlyTrendRowCopyWithImpl<$Res, $Val extends MonthlyTrendRow>
+    implements $MonthlyTrendRowCopyWith<$Res> {
+  _$MonthlyTrendRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MonthlyTrendRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? month = null,
+    Object? income = null,
+    Object? expense = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            month: null == month
+                ? _value.month
+                : month // ignore: cast_nullable_to_non_nullable
+                      as String,
+            income: null == income
+                ? _value.income
+                : income // ignore: cast_nullable_to_non_nullable
+                      as String,
+            expense: null == expense
+                ? _value.expense
+                : expense // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$MonthlyTrendRowImplCopyWith<$Res>
+    implements $MonthlyTrendRowCopyWith<$Res> {
+  factory _$$MonthlyTrendRowImplCopyWith(
+    _$MonthlyTrendRowImpl value,
+    $Res Function(_$MonthlyTrendRowImpl) then,
+  ) = __$$MonthlyTrendRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'month') String month,
+    @JsonKey(name: 'income') String income,
+    @JsonKey(name: 'expense') String expense,
+  });
+}
+
+/// @nodoc
+class __$$MonthlyTrendRowImplCopyWithImpl<$Res>
+    extends _$MonthlyTrendRowCopyWithImpl<$Res, _$MonthlyTrendRowImpl>
+    implements _$$MonthlyTrendRowImplCopyWith<$Res> {
+  __$$MonthlyTrendRowImplCopyWithImpl(
+    _$MonthlyTrendRowImpl _value,
+    $Res Function(_$MonthlyTrendRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of MonthlyTrendRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? month = null,
+    Object? income = null,
+    Object? expense = null,
+  }) {
+    return _then(
+      _$MonthlyTrendRowImpl(
+        month: null == month
+            ? _value.month
+            : month // ignore: cast_nullable_to_non_nullable
+                  as String,
+        income: null == income
+            ? _value.income
+            : income // ignore: cast_nullable_to_non_nullable
+                  as String,
+        expense: null == expense
+            ? _value.expense
+            : expense // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MonthlyTrendRowImpl implements _MonthlyTrendRow {
+  const _$MonthlyTrendRowImpl({
+    @JsonKey(name: 'month') required this.month,
+    @JsonKey(name: 'income') this.income = '0',
+    @JsonKey(name: 'expense') this.expense = '0',
+  });
+
+  factory _$MonthlyTrendRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MonthlyTrendRowImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'month')
+  final String month;
+  @override
+  @JsonKey(name: 'income')
+  final String income;
+  @override
+  @JsonKey(name: 'expense')
+  final String expense;
+
+  @override
+  String toString() {
+    return 'MonthlyTrendRow(month: $month, income: $income, expense: $expense)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MonthlyTrendRowImpl &&
+            (identical(other.month, month) || other.month == month) &&
+            (identical(other.income, income) || other.income == income) &&
+            (identical(other.expense, expense) || other.expense == expense));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, month, income, expense);
+
+  /// Create a copy of MonthlyTrendRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MonthlyTrendRowImplCopyWith<_$MonthlyTrendRowImpl> get copyWith =>
+      __$$MonthlyTrendRowImplCopyWithImpl<_$MonthlyTrendRowImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MonthlyTrendRowImplToJson(this);
+  }
+}
+
+abstract class _MonthlyTrendRow implements MonthlyTrendRow {
+  const factory _MonthlyTrendRow({
+    @JsonKey(name: 'month') required final String month,
+    @JsonKey(name: 'income') final String income,
+    @JsonKey(name: 'expense') final String expense,
+  }) = _$MonthlyTrendRowImpl;
+
+  factory _MonthlyTrendRow.fromJson(Map<String, dynamic> json) =
+      _$MonthlyTrendRowImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'month')
+  String get month;
+  @override
+  @JsonKey(name: 'income')
+  String get income;
+  @override
+  @JsonKey(name: 'expense')
+  String get expense;
+
+  /// Create a copy of MonthlyTrendRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MonthlyTrendRowImplCopyWith<_$MonthlyTrendRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AssetTrendPoint _$AssetTrendPointFromJson(Map<String, dynamic> json) {
+  return _AssetTrendPoint.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AssetTrendPoint {
+  @JsonKey(name: 'date')
+  String get date => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'balance')
+  String get balance => throw _privateConstructorUsedError;
+
+  /// Serializes this AssetTrendPoint to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AssetTrendPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AssetTrendPointCopyWith<AssetTrendPoint> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AssetTrendPointCopyWith<$Res> {
+  factory $AssetTrendPointCopyWith(
+    AssetTrendPoint value,
+    $Res Function(AssetTrendPoint) then,
+  ) = _$AssetTrendPointCopyWithImpl<$Res, AssetTrendPoint>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'balance') String balance,
+  });
+}
+
+/// @nodoc
+class _$AssetTrendPointCopyWithImpl<$Res, $Val extends AssetTrendPoint>
+    implements $AssetTrendPointCopyWith<$Res> {
+  _$AssetTrendPointCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AssetTrendPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? accountId = null,
+    Object? balance = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            date: null == date
+                ? _value.date
+                : date // ignore: cast_nullable_to_non_nullable
+                      as String,
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            balance: null == balance
+                ? _value.balance
+                : balance // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AssetTrendPointImplCopyWith<$Res>
+    implements $AssetTrendPointCopyWith<$Res> {
+  factory _$$AssetTrendPointImplCopyWith(
+    _$AssetTrendPointImpl value,
+    $Res Function(_$AssetTrendPointImpl) then,
+  ) = __$$AssetTrendPointImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'balance') String balance,
+  });
+}
+
+/// @nodoc
+class __$$AssetTrendPointImplCopyWithImpl<$Res>
+    extends _$AssetTrendPointCopyWithImpl<$Res, _$AssetTrendPointImpl>
+    implements _$$AssetTrendPointImplCopyWith<$Res> {
+  __$$AssetTrendPointImplCopyWithImpl(
+    _$AssetTrendPointImpl _value,
+    $Res Function(_$AssetTrendPointImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AssetTrendPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? accountId = null,
+    Object? balance = null,
+  }) {
+    return _then(
+      _$AssetTrendPointImpl(
+        date: null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        balance: null == balance
+            ? _value.balance
+            : balance // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AssetTrendPointImpl implements _AssetTrendPoint {
+  const _$AssetTrendPointImpl({
+    @JsonKey(name: 'date') required this.date,
+    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'balance') this.balance = '0',
+  });
+
+  factory _$AssetTrendPointImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AssetTrendPointImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'date')
+  final String date;
+  @override
+  @JsonKey(name: 'accountId')
+  final String accountId;
+  @override
+  @JsonKey(name: 'balance')
+  final String balance;
+
+  @override
+  String toString() {
+    return 'AssetTrendPoint(date: $date, accountId: $accountId, balance: $balance)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AssetTrendPointImpl &&
+            (identical(other.date, date) || other.date == date) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.balance, balance) || other.balance == balance));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, date, accountId, balance);
+
+  /// Create a copy of AssetTrendPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AssetTrendPointImplCopyWith<_$AssetTrendPointImpl> get copyWith =>
+      __$$AssetTrendPointImplCopyWithImpl<_$AssetTrendPointImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AssetTrendPointImplToJson(this);
+  }
+}
+
+abstract class _AssetTrendPoint implements AssetTrendPoint {
+  const factory _AssetTrendPoint({
+    @JsonKey(name: 'date') required final String date,
+    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'balance') final String balance,
+  }) = _$AssetTrendPointImpl;
+
+  factory _AssetTrendPoint.fromJson(Map<String, dynamic> json) =
+      _$AssetTrendPointImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'date')
+  String get date;
+  @override
+  @JsonKey(name: 'accountId')
+  String get accountId;
+  @override
+  @JsonKey(name: 'balance')
+  String get balance;
+
+  /// Create a copy of AssetTrendPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AssetTrendPointImplCopyWith<_$AssetTrendPointImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SankeyFlowRow _$SankeyFlowRowFromJson(Map<String, dynamic> json) {
+  return _SankeyFlowRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SankeyFlowRow {
+  @JsonKey(name: 'source')
+  String get source => throw _privateConstructorUsedError;
+  @JsonKey(name: 'target')
+  String get target => throw _privateConstructorUsedError;
+  @JsonKey(name: 'value')
+  String get value => throw _privateConstructorUsedError;
+
+  /// Serializes this SankeyFlowRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SankeyFlowRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SankeyFlowRowCopyWith<SankeyFlowRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SankeyFlowRowCopyWith<$Res> {
+  factory $SankeyFlowRowCopyWith(
+    SankeyFlowRow value,
+    $Res Function(SankeyFlowRow) then,
+  ) = _$SankeyFlowRowCopyWithImpl<$Res, SankeyFlowRow>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'source') String source,
+    @JsonKey(name: 'target') String target,
+    @JsonKey(name: 'value') String value,
+  });
+}
+
+/// @nodoc
+class _$SankeyFlowRowCopyWithImpl<$Res, $Val extends SankeyFlowRow>
+    implements $SankeyFlowRowCopyWith<$Res> {
+  _$SankeyFlowRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SankeyFlowRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? source = null,
+    Object? target = null,
+    Object? value = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            target: null == target
+                ? _value.target
+                : target // ignore: cast_nullable_to_non_nullable
+                      as String,
+            value: null == value
+                ? _value.value
+                : value // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SankeyFlowRowImplCopyWith<$Res>
+    implements $SankeyFlowRowCopyWith<$Res> {
+  factory _$$SankeyFlowRowImplCopyWith(
+    _$SankeyFlowRowImpl value,
+    $Res Function(_$SankeyFlowRowImpl) then,
+  ) = __$$SankeyFlowRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'source') String source,
+    @JsonKey(name: 'target') String target,
+    @JsonKey(name: 'value') String value,
+  });
+}
+
+/// @nodoc
+class __$$SankeyFlowRowImplCopyWithImpl<$Res>
+    extends _$SankeyFlowRowCopyWithImpl<$Res, _$SankeyFlowRowImpl>
+    implements _$$SankeyFlowRowImplCopyWith<$Res> {
+  __$$SankeyFlowRowImplCopyWithImpl(
+    _$SankeyFlowRowImpl _value,
+    $Res Function(_$SankeyFlowRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SankeyFlowRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? source = null,
+    Object? target = null,
+    Object? value = null,
+  }) {
+    return _then(
+      _$SankeyFlowRowImpl(
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        target: null == target
+            ? _value.target
+            : target // ignore: cast_nullable_to_non_nullable
+                  as String,
+        value: null == value
+            ? _value.value
+            : value // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SankeyFlowRowImpl implements _SankeyFlowRow {
+  const _$SankeyFlowRowImpl({
+    @JsonKey(name: 'source') required this.source,
+    @JsonKey(name: 'target') required this.target,
+    @JsonKey(name: 'value') this.value = '0',
+  });
+
+  factory _$SankeyFlowRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SankeyFlowRowImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'source')
+  final String source;
+  @override
+  @JsonKey(name: 'target')
+  final String target;
+  @override
+  @JsonKey(name: 'value')
+  final String value;
+
+  @override
+  String toString() {
+    return 'SankeyFlowRow(source: $source, target: $target, value: $value)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SankeyFlowRowImpl &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.target, target) || other.target == target) &&
+            (identical(other.value, value) || other.value == value));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, source, target, value);
+
+  /// Create a copy of SankeyFlowRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SankeyFlowRowImplCopyWith<_$SankeyFlowRowImpl> get copyWith =>
+      __$$SankeyFlowRowImplCopyWithImpl<_$SankeyFlowRowImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SankeyFlowRowImplToJson(this);
+  }
+}
+
+abstract class _SankeyFlowRow implements SankeyFlowRow {
+  const factory _SankeyFlowRow({
+    @JsonKey(name: 'source') required final String source,
+    @JsonKey(name: 'target') required final String target,
+    @JsonKey(name: 'value') final String value,
+  }) = _$SankeyFlowRowImpl;
+
+  factory _SankeyFlowRow.fromJson(Map<String, dynamic> json) =
+      _$SankeyFlowRowImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'source')
+  String get source;
+  @override
+  @JsonKey(name: 'target')
+  String get target;
+  @override
+  @JsonKey(name: 'value')
+  String get value;
+
+  /// Create a copy of SankeyFlowRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SankeyFlowRowImplCopyWith<_$SankeyFlowRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+HeatmapDayRow _$HeatmapDayRowFromJson(Map<String, dynamic> json) {
+  return _HeatmapDayRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$HeatmapDayRow {
+  @JsonKey(name: 'date')
+  String get date => throw _privateConstructorUsedError;
+  @JsonKey(name: 'count')
+  int get count => throw _privateConstructorUsedError;
+  @JsonKey(name: 'amount')
+  String get amount => throw _privateConstructorUsedError;
+
+  /// Serializes this HeatmapDayRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of HeatmapDayRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $HeatmapDayRowCopyWith<HeatmapDayRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $HeatmapDayRowCopyWith<$Res> {
+  factory $HeatmapDayRowCopyWith(
+    HeatmapDayRow value,
+    $Res Function(HeatmapDayRow) then,
+  ) = _$HeatmapDayRowCopyWithImpl<$Res, HeatmapDayRow>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'count') int count,
+    @JsonKey(name: 'amount') String amount,
+  });
+}
+
+/// @nodoc
+class _$HeatmapDayRowCopyWithImpl<$Res, $Val extends HeatmapDayRow>
+    implements $HeatmapDayRowCopyWith<$Res> {
+  _$HeatmapDayRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of HeatmapDayRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? count = null,
+    Object? amount = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            date: null == date
+                ? _value.date
+                : date // ignore: cast_nullable_to_non_nullable
+                      as String,
+            count: null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                      as int,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$HeatmapDayRowImplCopyWith<$Res>
+    implements $HeatmapDayRowCopyWith<$Res> {
+  factory _$$HeatmapDayRowImplCopyWith(
+    _$HeatmapDayRowImpl value,
+    $Res Function(_$HeatmapDayRowImpl) then,
+  ) = __$$HeatmapDayRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'date') String date,
+    @JsonKey(name: 'count') int count,
+    @JsonKey(name: 'amount') String amount,
+  });
+}
+
+/// @nodoc
+class __$$HeatmapDayRowImplCopyWithImpl<$Res>
+    extends _$HeatmapDayRowCopyWithImpl<$Res, _$HeatmapDayRowImpl>
+    implements _$$HeatmapDayRowImplCopyWith<$Res> {
+  __$$HeatmapDayRowImplCopyWithImpl(
+    _$HeatmapDayRowImpl _value,
+    $Res Function(_$HeatmapDayRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of HeatmapDayRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? date = null,
+    Object? count = null,
+    Object? amount = null,
+  }) {
+    return _then(
+      _$HeatmapDayRowImpl(
+        date: null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+        count: null == count
+            ? _value.count
+            : count // ignore: cast_nullable_to_non_nullable
+                  as int,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$HeatmapDayRowImpl implements _HeatmapDayRow {
+  const _$HeatmapDayRowImpl({
+    @JsonKey(name: 'date') required this.date,
+    @JsonKey(name: 'count') this.count = 0,
+    @JsonKey(name: 'amount') this.amount = '0',
+  });
+
+  factory _$HeatmapDayRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$HeatmapDayRowImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'date')
+  final String date;
+  @override
+  @JsonKey(name: 'count')
+  final int count;
+  @override
+  @JsonKey(name: 'amount')
+  final String amount;
+
+  @override
+  String toString() {
+    return 'HeatmapDayRow(date: $date, count: $count, amount: $amount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$HeatmapDayRowImpl &&
+            (identical(other.date, date) || other.date == date) &&
+            (identical(other.count, count) || other.count == count) &&
+            (identical(other.amount, amount) || other.amount == amount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, date, count, amount);
+
+  /// Create a copy of HeatmapDayRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$HeatmapDayRowImplCopyWith<_$HeatmapDayRowImpl> get copyWith =>
+      __$$HeatmapDayRowImplCopyWithImpl<_$HeatmapDayRowImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$HeatmapDayRowImplToJson(this);
+  }
+}
+
+abstract class _HeatmapDayRow implements HeatmapDayRow {
+  const factory _HeatmapDayRow({
+    @JsonKey(name: 'date') required final String date,
+    @JsonKey(name: 'count') final int count,
+    @JsonKey(name: 'amount') final String amount,
+  }) = _$HeatmapDayRowImpl;
+
+  factory _HeatmapDayRow.fromJson(Map<String, dynamic> json) =
+      _$HeatmapDayRowImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'date')
+  String get date;
+  @override
+  @JsonKey(name: 'count')
+  int get count;
+  @override
+  @JsonKey(name: 'amount')
+  String get amount;
+
+  /// Create a copy of HeatmapDayRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$HeatmapDayRowImplCopyWith<_$HeatmapDayRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AmountsQueryRow _$AmountsQueryRowFromJson(Map<String, dynamic> json) {
+  return _AmountsQueryRow.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AmountsQueryRow {
+  @JsonKey(name: 'dimensionId')
+  String get dimensionId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'dimensionName')
+  String get dimensionName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'totalIncome')
+  String get totalIncome => throw _privateConstructorUsedError;
+  @JsonKey(name: 'totalExpense')
+  String get totalExpense => throw _privateConstructorUsedError;
+  @JsonKey(name: 'net')
+  String get net => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionCount')
+  int get transactionCount => throw _privateConstructorUsedError;
+
+  /// Serializes this AmountsQueryRow to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AmountsQueryRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AmountsQueryRowCopyWith<AmountsQueryRow> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AmountsQueryRowCopyWith<$Res> {
+  factory $AmountsQueryRowCopyWith(
+    AmountsQueryRow value,
+    $Res Function(AmountsQueryRow) then,
+  ) = _$AmountsQueryRowCopyWithImpl<$Res, AmountsQueryRow>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'dimensionId') String dimensionId,
+    @JsonKey(name: 'dimensionName') String dimensionName,
+    @JsonKey(name: 'totalIncome') String totalIncome,
+    @JsonKey(name: 'totalExpense') String totalExpense,
+    @JsonKey(name: 'net') String net,
+    @JsonKey(name: 'transactionCount') int transactionCount,
+  });
+}
+
+/// @nodoc
+class _$AmountsQueryRowCopyWithImpl<$Res, $Val extends AmountsQueryRow>
+    implements $AmountsQueryRowCopyWith<$Res> {
+  _$AmountsQueryRowCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AmountsQueryRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? dimensionId = null,
+    Object? dimensionName = null,
+    Object? totalIncome = null,
+    Object? totalExpense = null,
+    Object? net = null,
+    Object? transactionCount = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            dimensionId: null == dimensionId
+                ? _value.dimensionId
+                : dimensionId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            dimensionName: null == dimensionName
+                ? _value.dimensionName
+                : dimensionName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            totalIncome: null == totalIncome
+                ? _value.totalIncome
+                : totalIncome // ignore: cast_nullable_to_non_nullable
+                      as String,
+            totalExpense: null == totalExpense
+                ? _value.totalExpense
+                : totalExpense // ignore: cast_nullable_to_non_nullable
+                      as String,
+            net: null == net
+                ? _value.net
+                : net // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionCount: null == transactionCount
+                ? _value.transactionCount
+                : transactionCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AmountsQueryRowImplCopyWith<$Res>
+    implements $AmountsQueryRowCopyWith<$Res> {
+  factory _$$AmountsQueryRowImplCopyWith(
+    _$AmountsQueryRowImpl value,
+    $Res Function(_$AmountsQueryRowImpl) then,
+  ) = __$$AmountsQueryRowImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'dimensionId') String dimensionId,
+    @JsonKey(name: 'dimensionName') String dimensionName,
+    @JsonKey(name: 'totalIncome') String totalIncome,
+    @JsonKey(name: 'totalExpense') String totalExpense,
+    @JsonKey(name: 'net') String net,
+    @JsonKey(name: 'transactionCount') int transactionCount,
+  });
+}
+
+/// @nodoc
+class __$$AmountsQueryRowImplCopyWithImpl<$Res>
+    extends _$AmountsQueryRowCopyWithImpl<$Res, _$AmountsQueryRowImpl>
+    implements _$$AmountsQueryRowImplCopyWith<$Res> {
+  __$$AmountsQueryRowImplCopyWithImpl(
+    _$AmountsQueryRowImpl _value,
+    $Res Function(_$AmountsQueryRowImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AmountsQueryRow
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? dimensionId = null,
+    Object? dimensionName = null,
+    Object? totalIncome = null,
+    Object? totalExpense = null,
+    Object? net = null,
+    Object? transactionCount = null,
+  }) {
+    return _then(
+      _$AmountsQueryRowImpl(
+        dimensionId: null == dimensionId
+            ? _value.dimensionId
+            : dimensionId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        dimensionName: null == dimensionName
+            ? _value.dimensionName
+            : dimensionName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        totalIncome: null == totalIncome
+            ? _value.totalIncome
+            : totalIncome // ignore: cast_nullable_to_non_nullable
+                  as String,
+        totalExpense: null == totalExpense
+            ? _value.totalExpense
+            : totalExpense // ignore: cast_nullable_to_non_nullable
+                  as String,
+        net: null == net
+            ? _value.net
+            : net // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionCount: null == transactionCount
+            ? _value.transactionCount
+            : transactionCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AmountsQueryRowImpl implements _AmountsQueryRow {
+  const _$AmountsQueryRowImpl({
+    @JsonKey(name: 'dimensionId') required this.dimensionId,
+    @JsonKey(name: 'dimensionName') required this.dimensionName,
+    @JsonKey(name: 'totalIncome') this.totalIncome = '0',
+    @JsonKey(name: 'totalExpense') this.totalExpense = '0',
+    @JsonKey(name: 'net') this.net = '0',
+    @JsonKey(name: 'transactionCount') this.transactionCount = 0,
+  });
+
+  factory _$AmountsQueryRowImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AmountsQueryRowImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'dimensionId')
+  final String dimensionId;
+  @override
+  @JsonKey(name: 'dimensionName')
+  final String dimensionName;
+  @override
+  @JsonKey(name: 'totalIncome')
+  final String totalIncome;
+  @override
+  @JsonKey(name: 'totalExpense')
+  final String totalExpense;
+  @override
+  @JsonKey(name: 'net')
+  final String net;
+  @override
+  @JsonKey(name: 'transactionCount')
+  final int transactionCount;
+
+  @override
+  String toString() {
+    return 'AmountsQueryRow(dimensionId: $dimensionId, dimensionName: $dimensionName, totalIncome: $totalIncome, totalExpense: $totalExpense, net: $net, transactionCount: $transactionCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AmountsQueryRowImpl &&
+            (identical(other.dimensionId, dimensionId) ||
+                other.dimensionId == dimensionId) &&
+            (identical(other.dimensionName, dimensionName) ||
+                other.dimensionName == dimensionName) &&
+            (identical(other.totalIncome, totalIncome) ||
+                other.totalIncome == totalIncome) &&
+            (identical(other.totalExpense, totalExpense) ||
+                other.totalExpense == totalExpense) &&
+            (identical(other.net, net) || other.net == net) &&
+            (identical(other.transactionCount, transactionCount) ||
+                other.transactionCount == transactionCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    dimensionId,
+    dimensionName,
+    totalIncome,
+    totalExpense,
+    net,
+    transactionCount,
+  );
+
+  /// Create a copy of AmountsQueryRow
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AmountsQueryRowImplCopyWith<_$AmountsQueryRowImpl> get copyWith =>
+      __$$AmountsQueryRowImplCopyWithImpl<_$AmountsQueryRowImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$AmountsQueryRowImplToJson(this);
+  }
+}
+
+abstract class _AmountsQueryRow implements AmountsQueryRow {
+  const factory _AmountsQueryRow({
+    @JsonKey(name: 'dimensionId') required final String dimensionId,
+    @JsonKey(name: 'dimensionName') required final String dimensionName,
+    @JsonKey(name: 'totalIncome') final String totalIncome,
+    @JsonKey(name: 'totalExpense') final String totalExpense,
+    @JsonKey(name: 'net') final String net,
+    @JsonKey(name: 'transactionCount') final int transactionCount,
+  }) = _$AmountsQueryRowImpl;
+
+  factory _AmountsQueryRow.fromJson(Map<String, dynamic> json) =
+      _$AmountsQueryRowImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'dimensionId')
+  String get dimensionId;
+  @override
+  @JsonKey(name: 'dimensionName')
+  String get dimensionName;
+  @override
+  @JsonKey(name: 'totalIncome')
+  String get totalIncome;
+  @override
+  @JsonKey(name: 'totalExpense')
+  String get totalExpense;
+  @override
+  @JsonKey(name: 'net')
+  String get net;
+  @override
+  @JsonKey(name: 'transactionCount')
+  int get transactionCount;
+
+  /// Create a copy of AmountsQueryRow
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AmountsQueryRowImplCopyWith<_$AmountsQueryRowImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

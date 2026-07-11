@@ -133,6 +133,7 @@ import '../../features/expenses/ui/expenses_templates_screen.dart';
 import '../../features/expenses/ui/expenses_template_form_screen.dart';
 import '../../features/expenses/ui/expenses_exchange_rates_screen.dart';
 import '../../features/expenses/ui/expenses_import_screen.dart';
+import '../../features/expenses/ui/expenses_statistics_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -936,6 +937,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: 'expenses/import',
                 builder: (c, s) => const ExpensesImportScreen(),
               ),
+              GoRoute(
+                path: 'expenses/statistics',
+                builder: (c, s) => const ExpensesStatisticsScreen(),
+              ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.subscriptions,
@@ -1409,6 +1414,9 @@ abstract final class AppRoutes {
   // Expenses — Import wizard (Phase 106)
   static const String expensesImport = '/expenses/import';
 
+  // Expenses — Statistics dashboard (Phase 108)
+  static const String expensesStatistics = '/expenses/statistics';
+
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';
   static String recurringRuleCreate() => '/expenses/recurring-rules/create';
@@ -1487,6 +1495,7 @@ const _protectedPaths = <String>{
   '/expenses/templates',
   AppRoutes.expensesExchangeRates,
   AppRoutes.expensesImport,
+  AppRoutes.expensesStatistics,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',

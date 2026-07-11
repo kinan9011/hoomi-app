@@ -1,0 +1,253 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/theme/hoomi_colors.dart';
+import '../../../core/theme/hoomi_spacing.dart';
+import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/loading_view.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/statistics_controller.dart';
+import '../models/expenses_models.dart';
+import 'expenses_statistics_amounts.dart';
+import 'expenses_statistics_asset_trends_line.dart';
+import 'expenses_statistics_categories_pie.dart';
+import 'expenses_statistics_heatmap.dart';
+import 'expenses_statistics_monthly_bar.dart';
+import 'expenses_statistics_sankey.dart';
+
+/// Statistics dashboard (Phase 108 — UI-11). Top filter (date range + type +
+/// amounts groupBy) feeds all 6 chart cards.
+class ExpensesStatisticsScreen extends ConsumerStatefulWidget {
+  const ExpensesStatisticsScreen({super.key});
+
+  @override
+  ConsumerState<ExpensesStatisticsScreen> createState() =>
+      _ExpensesStatisticsScreenState();
+}
+
+class _ExpensesStatisticsScreenState
+    extends ConsumerState<ExpensesStatisticsScreen> {
+  late DateTime _from;
+  late DateTime _to;
+  TransactionType? _type;
+  AmountsGroupBy _groupBy = AmountsGroupBy.category;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _to = DateTime(now.year, now.month, now.day, 23, 59, 59);
+    _from = DateTime(now.year - 1, now.month, now.day);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reload());
+  }
+
+  StatsQuery get _currentQuery => StatsQuery(
+    startTime: _from.millisecondsSinceEpoch.toString(),
+    endTime: _to.millisecondsSinceEpoch.toString(),
+    type: _type,
+    granularity: StatsGranularity.monthly,
+  );
+
+  void _reload() {
+    ref
+        .read(statisticsControllerProvider.notifier)
+        .load(_currentQuery);
+  }
+
+  Future<void> _pickDateRange() async {
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now().add(const Duration(days: 1)),
+      initialDateRange: DateTimeRange(start: _from, end: _to),
+    );
+    if (picked == null) return;
+    if (!mounted) return;
+    setState(() {
+      _from = DateTime(picked.start.year, picked.start.month, picked.start.day);
+      _to = DateTime(picked.end.year, picked.end.month, picked.end.day, 23, 59, 59);
+    });
+    _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final state = ref.watch(statisticsControllerProvider);
+    final controller = ref.read(statisticsControllerProvider.notifier);
+    final locale = Localizations.localeOf(context).toString();
+    final dateFmt = DateFormat.yMMMd(locale);
+
+    Widget body;
+    switch (state.status) {
+      case StatisticsSectionStatus.idle:
+      case StatisticsSectionStatus.loading:
+        body = const LoadingView();
+      case StatisticsSectionStatus.error:
+        body = ErrorView(
+          message: l10n.expensesStatisticsLoadError,
+          onRetry: _reload,
+        );
+      case StatisticsSectionStatus.loaded:
+        body = RefreshIndicator(
+          onRefresh: () async => _reload(),
+          child: ListView(
+            padding: const EdgeInsets.symmetric(vertical: HoomiSpacing.md),
+            children: [
+              _SectionCard(
+                title: l10n.expensesStatisticsCategoriesTitle,
+                child: ExpensesCategoriesPieChart(rows: state.categories),
+              ),
+              _SectionCard(
+                title: l10n.expensesStatisticsMonthlyTitle,
+                child: ExpensesMonthlyBarChart(rows: state.monthly),
+              ),
+              _SectionCard(
+                title: l10n.expensesStatisticsAssetTrendsTitle,
+                child: ExpensesAssetTrendsLineChart(rows: state.assetTrends),
+              ),
+              _SectionCard(
+                title: l10n.expensesStatisticsSankeyTitle,
+                child: ExpensesSankeyChart(rows: state.sankey),
+              ),
+              _SectionCard(
+                title: l10n.expensesStatisticsHeatmapTitle,
+                child: ExpensesHeatmapChart(rows: state.heatmap),
+              ),
+              _SectionCard(
+                title: l10n.expensesStatisticsAmountsTitle,
+                child: Column(
+                  children: [
+                    SegmentedButton<AmountsGroupBy>(
+                      segments: [
+                        ButtonSegment(
+                          value: AmountsGroupBy.account,
+                          label: Text(l10n.expensesStatisticsGroupByAccount),
+                        ),
+                        ButtonSegment(
+                          value: AmountsGroupBy.category,
+                          label: Text(l10n.expensesStatisticsGroupByCategory),
+                        ),
+                        ButtonSegment(
+                          value: AmountsGroupBy.tag,
+                          label: Text(l10n.expensesStatisticsGroupByTag),
+                        ),
+                      ],
+                      selected: {_groupBy},
+                      onSelectionChanged: (sel) {
+                        setState(() => _groupBy = sel.first);
+                        controller.setAmountsGroupBy(sel.first);
+                      },
+                    ),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    ExpensesAmountsChart(rows: state.amounts),
+                  ],
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.lg),
+            ],
+          ),
+        );
+    }
+
+    return Scaffold(
+      backgroundColor: colors.surface,
+      appBar: AppBar(
+        title: Text(l10n.expensesStatisticsTitle),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HoomiSpacing.md,
+                vertical: HoomiSpacing.sm,
+              ),
+              child: Wrap(
+                spacing: HoomiSpacing.sm,
+                runSpacing: HoomiSpacing.sm,
+                children: [
+                  FilterChip(
+                    label: Text(
+                      '${dateFmt.format(_from)} → ${dateFmt.format(_to)}',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    avatar: const Icon(Icons.calendar_today, size: 16),
+                    onSelected: (_) => _pickDateRange(),
+                  ),
+                  DropdownButton<TransactionType?>(
+                    value: _type,
+                    hint: Text(l10n.expensesStatisticsTypeAll),
+                    onChanged: (next) {
+                      setState(() => _type = next);
+                      _reload();
+                    },
+                    items: [
+                      DropdownMenuItem(
+                        value: null,
+                        child: Text(l10n.expensesStatisticsTypeAll),
+                      ),
+                      DropdownMenuItem(
+                        value: TransactionType.expense,
+                        child: Text(l10n.expensesStatisticsTypeExpense),
+                      ),
+                      DropdownMenuItem(
+                        value: TransactionType.income,
+                        child: Text(l10n.expensesStatisticsTypeIncome),
+                      ),
+                      DropdownMenuItem(
+                        value: TransactionType.transfer,
+                        child: Text(l10n.expensesStatisticsTypeTransfer),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HoomiSpacing.md,
+        vertical: HoomiSpacing.sm,
+      ),
+      child: Card(
+        color: colors.surface,
+        child: Padding(
+          padding: const EdgeInsets.all(HoomiSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: HoomiSpacing.md),
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

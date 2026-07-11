@@ -982,6 +982,249 @@ class ImportRuleCreated with _$ImportRuleCreated {
       _$ImportRuleCreatedFromJson(json);
 }
 
+// ─── Statistics Models (Phase 108, MOD-11) ───────────────────────────────────
+
+/// Date-range / filter envelope shared by all 6 `/statistics/*` endpoints.
+/// All `Int64` shape values are `String` (epoch ms). `tagIds` defaults to an
+/// empty list so the wire `tagIds=[]` is emitted only when non-empty.
+@freezed
+class StatsQuery with _$StatsQuery {
+  const factory StatsQuery({
+    @Default('0') String startTime,
+    @Default('0') String endTime,
+    String? accountId,
+    String? categoryId,
+    @Default(<String>[]) List<String> tagIds,
+    TransactionType? type,
+    StatsGranularity? granularity,
+  }) = _StatsQuery;
+
+  factory StatsQuery.fromJson(Map<String, dynamic> json) =>
+      _$StatsQueryFromJson(json);
+
+  const StatsQuery._();
+
+  /// Composite cache key for the family-keyed dashboard controller.
+  String get cacheKey => '$startTime|$endTime|'
+      '${accountId ?? ''}|${categoryId ?? ''}|'
+      '${tagIds.join(",")}|${type?.wireValue ?? ""}|'
+      '${granularity?.wireValue ?? ""}';
+
+  /// Build the Dio query string, omitting empty/optional fields.
+  Map<String, dynamic> toQueryParameters() {
+    final out = <String, dynamic>{
+      'startTime': startTime,
+      'endTime': endTime,
+    };
+    if (accountId != null && accountId!.isNotEmpty) {
+      out['accountId'] = accountId;
+    }
+    if (categoryId != null && categoryId!.isNotEmpty) {
+      out['categoryId'] = categoryId;
+    }
+    if (tagIds.isNotEmpty) {
+      out['tagIds'] = tagIds;
+    }
+    if (type != null) {
+      out['type'] = type!.wireValue;
+    }
+    if (granularity != null) {
+      out['granularity'] = granularity!.wireValue;
+    }
+    return out;
+  }
+}
+
+enum StatsGranularity {
+  @JsonValue('daily')
+  daily,
+  @JsonValue('weekly')
+  weekly,
+  @JsonValue('monthly')
+  monthly;
+
+  String get wireValue {
+    switch (this) {
+      case StatsGranularity.daily:
+        return 'daily';
+      case StatsGranularity.weekly:
+        return 'weekly';
+      case StatsGranularity.monthly:
+        return 'monthly';
+    }
+  }
+}
+
+extension TransactionTypeWire on TransactionType {
+  String get wireValue {
+    switch (this) {
+      case TransactionType.income:
+        return 'income';
+      case TransactionType.expense:
+        return 'expense';
+      case TransactionType.transfer:
+        return 'transfer';
+      case TransactionType.modifyBalance:
+        return 'modify_balance';
+    }
+  }
+}
+
+@freezed
+class CategoryStatRow with _$CategoryStatRow {
+  const factory CategoryStatRow({
+    @JsonKey(name: 'categoryId') required String categoryId,
+    @JsonKey(name: 'categoryName') required String categoryName,
+    @JsonKey(name: 'color') @Default('#9E9E9E') String color,
+    @JsonKey(name: 'amount') @Default('0') String amount,
+    @JsonKey(name: 'currency') @Default('') String currency,
+  }) = _CategoryStatRow;
+
+  factory CategoryStatRow.fromJson(Map<String, dynamic> json) =>
+      _$CategoryStatRowFromJson(json);
+}
+
+extension CategoryStatRowDisplay on CategoryStatRow {
+  /// Display amount as a `double` (Int64String → double). Returns 0 on parse errors.
+  double get displayAmount {
+    final n = double.tryParse(amount);
+    return n ?? 0;
+  }
+}
+
+@freezed
+class MonthlyTrendRow with _$MonthlyTrendRow {
+  const factory MonthlyTrendRow({
+    @JsonKey(name: 'month') required String month,
+    @JsonKey(name: 'income') @Default('0') String income,
+    @JsonKey(name: 'expense') @Default('0') String expense,
+  }) = _MonthlyTrendRow;
+
+  factory MonthlyTrendRow.fromJson(Map<String, dynamic> json) =>
+      _$MonthlyTrendRowFromJson(json);
+}
+
+extension MonthlyTrendRowDisplay on MonthlyTrendRow {
+  double get displayIncome {
+    final n = double.tryParse(income);
+    return n ?? 0;
+  }
+
+  double get displayExpense {
+    final n = double.tryParse(expense);
+    return n ?? 0;
+  }
+}
+
+@freezed
+class AssetTrendPoint with _$AssetTrendPoint {
+  const factory AssetTrendPoint({
+    @JsonKey(name: 'date') required String date,
+    @JsonKey(name: 'accountId') required String accountId,
+    @JsonKey(name: 'balance') @Default('0') String balance,
+  }) = _AssetTrendPoint;
+
+  factory AssetTrendPoint.fromJson(Map<String, dynamic> json) =>
+      _$AssetTrendPointFromJson(json);
+}
+
+extension AssetTrendPointDisplay on AssetTrendPoint {
+  double get displayBalance {
+    final n = double.tryParse(balance);
+    return n ?? 0;
+  }
+}
+
+@freezed
+class SankeyFlowRow with _$SankeyFlowRow {
+  const factory SankeyFlowRow({
+    @JsonKey(name: 'source') required String source,
+    @JsonKey(name: 'target') required String target,
+    @JsonKey(name: 'value') @Default('0') String value,
+  }) = _SankeyFlowRow;
+
+  factory SankeyFlowRow.fromJson(Map<String, dynamic> json) =>
+      _$SankeyFlowRowFromJson(json);
+}
+
+extension SankeyFlowRowDisplay on SankeyFlowRow {
+  double get displayValue {
+    final n = double.tryParse(value);
+    return n ?? 0;
+  }
+}
+
+@freezed
+class HeatmapDayRow with _$HeatmapDayRow {
+  const factory HeatmapDayRow({
+    @JsonKey(name: 'date') required String date,
+    @JsonKey(name: 'count') @Default(0) int count,
+    @JsonKey(name: 'amount') @Default('0') String amount,
+  }) = _HeatmapDayRow;
+
+  factory HeatmapDayRow.fromJson(Map<String, dynamic> json) =>
+      _$HeatmapDayRowFromJson(json);
+}
+
+extension HeatmapDayRowDisplay on HeatmapDayRow {
+  double get displayAmount {
+    final n = double.tryParse(amount);
+    return n ?? 0;
+  }
+}
+
+@freezed
+class AmountsQueryRow with _$AmountsQueryRow {
+  const factory AmountsQueryRow({
+    @JsonKey(name: 'dimensionId') required String dimensionId,
+    @JsonKey(name: 'dimensionName') required String dimensionName,
+    @JsonKey(name: 'totalIncome') @Default('0') String totalIncome,
+    @JsonKey(name: 'totalExpense') @Default('0') String totalExpense,
+    @JsonKey(name: 'net') @Default('0') String net,
+    @JsonKey(name: 'transactionCount') @Default(0) int transactionCount,
+  }) = _AmountsQueryRow;
+
+  factory AmountsQueryRow.fromJson(Map<String, dynamic> json) =>
+      _$AmountsQueryRowFromJson(json);
+}
+
+extension AmountsQueryRowDisplay on AmountsQueryRow {
+  double get displayIncome {
+    final n = double.tryParse(totalIncome);
+    return n ?? 0;
+  }
+
+  double get displayExpense {
+    final n = double.tryParse(totalExpense);
+    return n ?? 0;
+  }
+
+  double get displayNet {
+    final n = double.tryParse(net);
+    return n ?? 0;
+  }
+}
+
+enum AmountsGroupBy {
+  @JsonValue('account')
+  account,
+  @JsonValue('category')
+  category,
+  @JsonValue('tag')
+  tag;
+
+  String get wireValue {
+    switch (this) {
+      case AmountsGroupBy.account:
+        return 'account';
+      case AmountsGroupBy.category:
+        return 'category';
+      case AmountsGroupBy.tag:
+        return 'tag';
+    }
+  }
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

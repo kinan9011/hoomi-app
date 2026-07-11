@@ -1211,3 +1211,140 @@ _$ImportRuleCreatedImpl _$$ImportRuleCreatedImplFromJson(
 Map<String, dynamic> _$$ImportRuleCreatedImplToJson(
   _$ImportRuleCreatedImpl instance,
 ) => <String, dynamic>{'id': instance.id};
+
+_$StatsQueryImpl _$$StatsQueryImplFromJson(Map<String, dynamic> json) =>
+    _$StatsQueryImpl(
+      startTime: json['startTime'] as String? ?? '0',
+      endTime: json['endTime'] as String? ?? '0',
+      accountId: json['accountId'] as String?,
+      categoryId: json['categoryId'] as String?,
+      tagIds:
+          (json['tagIds'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
+      type: $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']),
+      granularity: $enumDecodeNullable(
+        _$StatsGranularityEnumMap,
+        json['granularity'],
+      ),
+    );
+
+Map<String, dynamic> _$$StatsQueryImplToJson(_$StatsQueryImpl instance) =>
+    <String, dynamic>{
+      'startTime': instance.startTime,
+      'endTime': instance.endTime,
+      'accountId': instance.accountId,
+      'categoryId': instance.categoryId,
+      'tagIds': instance.tagIds,
+      'type': _$TransactionTypeEnumMap[instance.type],
+      'granularity': _$StatsGranularityEnumMap[instance.granularity],
+    };
+
+const _$StatsGranularityEnumMap = {
+  StatsGranularity.daily: 'daily',
+  StatsGranularity.weekly: 'weekly',
+  StatsGranularity.monthly: 'monthly',
+};
+
+_$CategoryStatRowImpl _$$CategoryStatRowImplFromJson(
+  Map<String, dynamic> json,
+) => _$CategoryStatRowImpl(
+  categoryId: json['categoryId'] as String,
+  categoryName: json['categoryName'] as String,
+  color: json['color'] as String? ?? '#9E9E9E',
+  amount: json['amount'] as String? ?? '0',
+  currency: json['currency'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$CategoryStatRowImplToJson(
+  _$CategoryStatRowImpl instance,
+) => <String, dynamic>{
+  'categoryId': instance.categoryId,
+  'categoryName': instance.categoryName,
+  'color': instance.color,
+  'amount': instance.amount,
+  'currency': instance.currency,
+};
+
+_$MonthlyTrendRowImpl _$$MonthlyTrendRowImplFromJson(
+  Map<String, dynamic> json,
+) => _$MonthlyTrendRowImpl(
+  month: json['month'] as String,
+  income: json['income'] as String? ?? '0',
+  expense: json['expense'] as String? ?? '0',
+);
+
+Map<String, dynamic> _$$MonthlyTrendRowImplToJson(
+  _$MonthlyTrendRowImpl instance,
+) => <String, dynamic>{
+  'month': instance.month,
+  'income': instance.income,
+  'expense': instance.expense,
+};
+
+_$AssetTrendPointImpl _$$AssetTrendPointImplFromJson(
+  Map<String, dynamic> json,
+) => _$AssetTrendPointImpl(
+  date: json['date'] as String,
+  accountId: json['accountId'] as String,
+  balance: json['balance'] as String? ?? '0',
+);
+
+Map<String, dynamic> _$$AssetTrendPointImplToJson(
+  _$AssetTrendPointImpl instance,
+) => <String, dynamic>{
+  'date': instance.date,
+  'accountId': instance.accountId,
+  'balance': instance.balance,
+};
+
+_$SankeyFlowRowImpl _$$SankeyFlowRowImplFromJson(Map<String, dynamic> json) =>
+    _$SankeyFlowRowImpl(
+      source: json['source'] as String,
+      target: json['target'] as String,
+      value: json['value'] as String? ?? '0',
+    );
+
+Map<String, dynamic> _$$SankeyFlowRowImplToJson(_$SankeyFlowRowImpl instance) =>
+    <String, dynamic>{
+      'source': instance.source,
+      'target': instance.target,
+      'value': instance.value,
+    };
+
+_$HeatmapDayRowImpl _$$HeatmapDayRowImplFromJson(Map<String, dynamic> json) =>
+    _$HeatmapDayRowImpl(
+      date: json['date'] as String,
+      count: (json['count'] as num?)?.toInt() ?? 0,
+      amount: json['amount'] as String? ?? '0',
+    );
+
+Map<String, dynamic> _$$HeatmapDayRowImplToJson(_$HeatmapDayRowImpl instance) =>
+    <String, dynamic>{
+      'date': instance.date,
+      'count': instance.count,
+      'amount': instance.amount,
+    };
+
+_$AmountsQueryRowImpl _$$AmountsQueryRowImplFromJson(
+  Map<String, dynamic> json,
+) => _$AmountsQueryRowImpl(
+  dimensionId: json['dimensionId'] as String,
+  dimensionName: json['dimensionName'] as String,
+  totalIncome: json['totalIncome'] as String? ?? '0',
+  totalExpense: json['totalExpense'] as String? ?? '0',
+  net: json['net'] as String? ?? '0',
+  transactionCount: (json['transactionCount'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$AmountsQueryRowImplToJson(
+  _$AmountsQueryRowImpl instance,
+) => <String, dynamic>{
+  'dimensionId': instance.dimensionId,
+  'dimensionName': instance.dimensionName,
+  'totalIncome': instance.totalIncome,
+  'totalExpense': instance.totalExpense,
+  'net': instance.net,
+  'transactionCount': instance.transactionCount,
+};

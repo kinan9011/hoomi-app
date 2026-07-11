@@ -9238,4 +9238,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesImportTemplateDownload => 'تنزيل قالب CSV';
+
+  @override
+  String get expensesStatisticsTitle => 'الإحصاءات';
+
+  @override
+  String get expensesStatisticsLoadError => 'تعذّر تحميل الإحصاءات.';
+
+  @override
+  String get expensesStatisticsTypeAll => 'كل الأنواع';
+
+  @override
+  String get expensesStatisticsTypeExpense => 'المصروفات';
+
+  @override
+  String get expensesStatisticsTypeIncome => 'الإيرادات';
+
+  @override
+  String get expensesStatisticsTypeTransfer => 'التحويلات';
+
+  @override
+  String get expensesStatisticsGroupByAccount => 'حسب الحساب';
+
+  @override
+  String get expensesStatisticsGroupByCategory => 'حسب الفئة';
+
+  @override
+  String get expensesStatisticsGroupByTag => 'حسب الوسم';
+
+  @override
+  String get expensesStatisticsCategoriesTitle => 'حسب الفئة';
+
+  @override
+  String get expensesStatisticsCategoriesEmpty =>
+      'لا توجد بيانات فئات لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsMonthlyTitle => 'الاتجاه الشهري';
+
+  @override
+  String get expensesStatisticsMonthlyEmpty =>
+      'لا توجد بيانات شهرية لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsMonthlyLegendIncome => 'الإيراد';
+
+  @override
+  String get expensesStatisticsMonthlyLegendExpense => 'المصروف';
+
+  @override
+  String get expensesStatisticsAssetTrendsTitle => 'اتجاه الأصول';
+
+  @override
+  String get expensesStatisticsAssetTrendsEmpty =>
+      'لا توجد بيانات اتجاه الأصول لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsSankeyTitle => 'تدفق الإيرادات إلى المصروفات';
+
+  @override
+  String get expensesStatisticsSankeyEmpty =>
+      'لا توجد بيانات تدفق لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsHeatmapTitle => 'خريطة النشاط الحرارية';
+
+  @override
+  String get expensesStatisticsHeatmapEmpty =>
+      'لا توجد بيانات نشاط لهذا التصفية.';
+
+  @override
+  String get expensesStatisticsAmountsTitle => 'المبالغ';
+
+  @override
+  String get expensesStatisticsAmountsEmpty =>
+      'لا توجد بيانات مبالغ لهذا التصفية.';
 }

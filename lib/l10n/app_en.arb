@@ -6302,5 +6302,98 @@
   "expensesImportTemplateDownload": "Download CSV template",
   "@expensesImportTemplateDownload": {
     "description": "Toolbar CTA to download the CSV starter template"
+  },
+
+  "expensesStatisticsTitle": "Statistics",
+  "@expensesStatisticsTitle": {
+    "description": "Title for the statistics dashboard screen"
+  },
+  "expensesStatisticsLoadError": "Could not load statistics.",
+  "@expensesStatisticsLoadError": {
+    "description": "Error message when the dashboard fails to load"
+  },
+  "expensesStatisticsTypeAll": "All types",
+  "@expensesStatisticsTypeAll": {
+    "description": "Filter dropdown option meaning no transaction-type filter"
+  },
+  "expensesStatisticsTypeExpense": "Expenses",
+  "@expensesStatisticsTypeExpense": {
+    "description": "Filter dropdown label for expense type"
+  },
+  "expensesStatisticsTypeIncome": "Income",
+  "@expensesStatisticsTypeIncome": {
+    "description": "Filter dropdown label for income type"
+  },
+  "expensesStatisticsTypeTransfer": "Transfers",
+  "@expensesStatisticsTypeTransfer": {
+    "description": "Filter dropdown label for transfer type"
+  },
+  "expensesStatisticsGroupByAccount": "By account",
+  "@expensesStatisticsGroupByAccount": {
+    "description": "Toggle: amount grouping by account"
+  },
+  "expensesStatisticsGroupByCategory": "By category",
+  "@expensesStatisticsGroupByCategory": {
+    "description": "Toggle: amount grouping by category"
+  },
+  "expensesStatisticsGroupByTag": "By tag",
+  "@expensesStatisticsGroupByTag": {
+    "description": "Toggle: amount grouping by tag"
+  },
+  "expensesStatisticsCategoriesTitle": "By category",
+  "@expensesStatisticsCategoriesTitle": {
+    "description": "Section header for the categories pie chart"
+  },
+  "expensesStatisticsCategoriesEmpty": "No category data for this filter.",
+  "@expensesStatisticsCategoriesEmpty": {
+    "description": "Empty state for the categories chart"
+  },
+  "expensesStatisticsMonthlyTitle": "Monthly trend",
+  "@expensesStatisticsMonthlyTitle": {
+    "description": "Section header for the monthly bar chart"
+  },
+  "expensesStatisticsMonthlyEmpty": "No monthly data for this filter.",
+  "@expensesStatisticsMonthlyEmpty": {
+    "description": "Empty state for the monthly chart"
+  },
+  "expensesStatisticsMonthlyLegendIncome": "Income",
+  "@expensesStatisticsMonthlyLegendIncome": {
+    "description": "Income legend entry"
+  },
+  "expensesStatisticsMonthlyLegendExpense": "Expense",
+  "@expensesStatisticsMonthlyLegendExpense": {
+    "description": "Expense legend entry"
+  },
+  "expensesStatisticsAssetTrendsTitle": "Asset trends",
+  "@expensesStatisticsAssetTrendsTitle": {
+    "description": "Section header for asset-trends line chart"
+  },
+  "expensesStatisticsAssetTrendsEmpty": "No asset-trend data for this filter.",
+  "@expensesStatisticsAssetTrendsEmpty": {
+    "description": "Empty state for asset-trends chart"
+  },
+  "expensesStatisticsSankeyTitle": "Income → expense flow",
+  "@expensesStatisticsSankeyTitle": {
+    "description": "Section header for the sankey chart"
+  },
+  "expensesStatisticsSankeyEmpty": "No flow data for this filter.",
+  "@expensesStatisticsSankeyEmpty": {
+    "description": "Empty state for the sankey chart"
+  },
+  "expensesStatisticsHeatmapTitle": "Activity heatmap",
+  "@expensesStatisticsHeatmapTitle": {
+    "description": "Section header for the heatmap chart"
+  },
+  "expensesStatisticsHeatmapEmpty": "No activity data for this filter.",
+  "@expensesStatisticsHeatmapEmpty": {
+    "description": "Empty state for the heatmap chart"
+  },
+  "expensesStatisticsAmountsTitle": "Amounts",
+  "@expensesStatisticsAmountsTitle": {
+    "description": "Section header for the amounts chart"
+  },
+  "expensesStatisticsAmountsEmpty": "No amount data for this filter.",
+  "@expensesStatisticsAmountsEmpty": {
+    "description": "Empty state for the amounts chart"
   }
 }

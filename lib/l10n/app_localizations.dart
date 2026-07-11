@@ -17173,6 +17173,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download CSV template'**
   String get expensesImportTemplateDownload;
+
+  /// Title for the statistics dashboard screen
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get expensesStatisticsTitle;
+
+  /// Error message when the dashboard fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load statistics.'**
+  String get expensesStatisticsLoadError;
+
+  /// Filter dropdown option meaning no transaction-type filter
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get expensesStatisticsTypeAll;
+
+  /// Filter dropdown label for expense type
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesStatisticsTypeExpense;
+
+  /// Filter dropdown label for income type
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get expensesStatisticsTypeIncome;
+
+  /// Filter dropdown label for transfer type
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get expensesStatisticsTypeTransfer;
+
+  /// Toggle: amount grouping by account
+  ///
+  /// In en, this message translates to:
+  /// **'By account'**
+  String get expensesStatisticsGroupByAccount;
+
+  /// Toggle: amount grouping by category
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get expensesStatisticsGroupByCategory;
+
+  /// Toggle: amount grouping by tag
+  ///
+  /// In en, this message translates to:
+  /// **'By tag'**
+  String get expensesStatisticsGroupByTag;
+
+  /// Section header for the categories pie chart
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get expensesStatisticsCategoriesTitle;
+
+  /// Empty state for the categories chart
+  ///
+  /// In en, this message translates to:
+  /// **'No category data for this filter.'**
+  String get expensesStatisticsCategoriesEmpty;
+
+  /// Section header for the monthly bar chart
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly trend'**
+  String get expensesStatisticsMonthlyTitle;
+
+  /// Empty state for the monthly chart
+  ///
+  /// In en, this message translates to:
+  /// **'No monthly data for this filter.'**
+  String get expensesStatisticsMonthlyEmpty;
+
+  /// Income legend entry
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get expensesStatisticsMonthlyLegendIncome;
+
+  /// Expense legend entry
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expensesStatisticsMonthlyLegendExpense;
+
+  /// Section header for asset-trends line chart
+  ///
+  /// In en, this message translates to:
+  /// **'Asset trends'**
+  String get expensesStatisticsAssetTrendsTitle;
+
+  /// Empty state for asset-trends chart
+  ///
+  /// In en, this message translates to:
+  /// **'No asset-trend data for this filter.'**
+  String get expensesStatisticsAssetTrendsEmpty;
+
+  /// Section header for the sankey chart
+  ///
+  /// In en, this message translates to:
+  /// **'Income → expense flow'**
+  String get expensesStatisticsSankeyTitle;
+
+  /// Empty state for the sankey chart
+  ///
+  /// In en, this message translates to:
+  /// **'No flow data for this filter.'**
+  String get expensesStatisticsSankeyEmpty;
+
+  /// Section header for the heatmap chart
+  ///
+  /// In en, this message translates to:
+  /// **'Activity heatmap'**
+  String get expensesStatisticsHeatmapTitle;
+
+  /// Empty state for the heatmap chart
+  ///
+  /// In en, this message translates to:
+  /// **'No activity data for this filter.'**
+  String get expensesStatisticsHeatmapEmpty;
+
+  /// Section header for the amounts chart
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get expensesStatisticsAmountsTitle;
+
+  /// Empty state for the amounts chart
+  ///
+  /// In en, this message translates to:
+  /// **'No amount data for this filter.'**
+  String get expensesStatisticsAmountsEmpty;
 }
 
 class _AppLocalizationsDelegate

@@ -9268,4 +9268,78 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesImportTemplateDownload => 'Download CSV template';
+
+  @override
+  String get expensesStatisticsTitle => 'Statistics';
+
+  @override
+  String get expensesStatisticsLoadError => 'Could not load statistics.';
+
+  @override
+  String get expensesStatisticsTypeAll => 'All types';
+
+  @override
+  String get expensesStatisticsTypeExpense => 'Expenses';
+
+  @override
+  String get expensesStatisticsTypeIncome => 'Income';
+
+  @override
+  String get expensesStatisticsTypeTransfer => 'Transfers';
+
+  @override
+  String get expensesStatisticsGroupByAccount => 'By account';
+
+  @override
+  String get expensesStatisticsGroupByCategory => 'By category';
+
+  @override
+  String get expensesStatisticsGroupByTag => 'By tag';
+
+  @override
+  String get expensesStatisticsCategoriesTitle => 'By category';
+
+  @override
+  String get expensesStatisticsCategoriesEmpty =>
+      'No category data for this filter.';
+
+  @override
+  String get expensesStatisticsMonthlyTitle => 'Monthly trend';
+
+  @override
+  String get expensesStatisticsMonthlyEmpty =>
+      'No monthly data for this filter.';
+
+  @override
+  String get expensesStatisticsMonthlyLegendIncome => 'Income';
+
+  @override
+  String get expensesStatisticsMonthlyLegendExpense => 'Expense';
+
+  @override
+  String get expensesStatisticsAssetTrendsTitle => 'Asset trends';
+
+  @override
+  String get expensesStatisticsAssetTrendsEmpty =>
+      'No asset-trend data for this filter.';
+
+  @override
+  String get expensesStatisticsSankeyTitle => 'Income → expense flow';
+
+  @override
+  String get expensesStatisticsSankeyEmpty => 'No flow data for this filter.';
+
+  @override
+  String get expensesStatisticsHeatmapTitle => 'Activity heatmap';
+
+  @override
+  String get expensesStatisticsHeatmapEmpty =>
+      'No activity data for this filter.';
+
+  @override
+  String get expensesStatisticsAmountsTitle => 'Amounts';
+
+  @override
+  String get expensesStatisticsAmountsEmpty =>
+      'No amount data for this filter.';
 }
