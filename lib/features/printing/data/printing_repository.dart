@@ -368,26 +368,128 @@ Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cance
   }
 
   // ─── Label ──────────────────────────────────────────────────────────────────
+  // docs/api/labels.md. Print trigger is a GET `?print=true` query on the
+  // same `/labelmaker/spool/{id}` endpoint — no separate POST handler.
 
-  Future<Uint8List> fetchSpoolLabel(String id, {CancelToken? cancelToken}) async {
+  /// GET /labelmaker/spool/{id}[?print=true] — PNG bytes for the spool
+  /// label. When [print] is true the host's default printer receives the
+  /// label and the response body is empty (still typed as bytes to keep the
+  /// return shape uniform).
+  Future<Uint8List> fetchSpoolLabel(
+    String id, {
+    bool print = false,
+    CancelToken? cancelToken,
+  }) async {
+    final queryParameters =
+        print ? <String, dynamic>{'print': 'true'} : null;
     final response = await _guard(
       () => _dio.get<List<int>>(
         PrintingApiPaths.spoolLabel(id),
+        queryParameters: queryParameters,
         options: Options(responseType: ResponseType.bytes),
         cancelToken: cancelToken,
       ),
     );
-    return Uint8List.fromList(response.data ?? const []);
+    return Uint8List.fromList(response.data ?? const <int>[]);
   }
 
-  /// GET /labelmaker/spool/{id}?print=true — sends the label to the
-  /// host's default printer. The response body is empty; the server
-  /// returns 200 OK on success (see docs/api/labels.md).
-  Future<void> printSpoolLabel(String id, {CancelToken? cancelToken}) async {
+  /// GET /labelmaker/item/{id} — PNG bytes for a cross-module item label.
+  Future<Uint8List> fetchItemLabel(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        PrintingApiPaths.itemLabel(id),
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const <int>[]);
+  }
+
+  /// GET /labelmaker/asset/{id} — PNG bytes for a cross-module asset label.
+  Future<Uint8List> fetchAssetLabel(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        PrintingApiPaths.assetLabel(id),
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return Uint8List.fromList(response.data ?? const <int>[]);
+  }
+
+  // ─── Extra Field Definitions (Phase 96) ────────────────────────────────────
+  // docs/api/extra-field-defs.md. `entity` is one of
+  // `manufacturer` | `filament` | `spool` (validated inline by the backend,
+  // divergence #21). `choices` round-trip: server treats `"null"`, `""`,
+  // `"[]"` as the empty array (divergence #22). The delete path returns
+  // `{ "error": "..." }` 404 inline (divergence #25).
+
+  /// GET /extra-field-defs?entity=spool — defensive against both bare list
+  /// and `{items:[...]}` envelope shapes.
+  Future<List<ExtraFieldDefOut>> fetchExtraFieldDefs({
+    String? entity,
+    CancelToken? cancelToken,
+  }) async {
+    final queryParameters = entity != null
+        ? <String, dynamic>{'entity': entity}
+        : null;
+    final response = await _guard(
+      () => _dio.get<dynamic>(
+        PrintingApiPaths.extraFieldDefs,
+        queryParameters: queryParameters,
+        cancelToken: cancelToken,
+      ),
+    );
+    return _parseListOrEnvelope<ExtraFieldDefOut>(
+      response.data,
+      ExtraFieldDefOut.fromJson,
+    );
+  }
+
+  /// POST /extra-field-defs — returns the full Out shape (id + timestamps).
+  Future<ExtraFieldDefOut> createExtraFieldDef(
+    ExtraFieldDefCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        PrintingApiPaths.extraFieldDefs,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExtraFieldDefOut.fromJson(response.data ?? const {});
+  }
+
+  /// PUT /extra-field-defs/{id}. The wire body omits `entityType` because the
+  /// backend rejects changes to that field (delete + recreate instead).
+  Future<ExtraFieldDefOut> updateExtraFieldDef(
+    String id,
+    ExtraFieldDefUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        PrintingApiPaths.extraFieldDef(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExtraFieldDefOut.fromJson(response.data ?? const {});
+  }
+
+  /// DELETE /extra-field-defs/{id}. 404 inline-error if the def is not in
+  /// this group's data (divergence #25); caller inspects the AppException.
+  Future<void> deleteExtraFieldDef(String id, {CancelToken? cancelToken}) async {
     await _guard<void>(
-      () => _dio.post<void>(
-        PrintingApiPaths.spoolLabel(id),
-        queryParameters: const {'print': 'true'},
+      () => _dio.delete<void>(
+        PrintingApiPaths.extraFieldDef(id),
         cancelToken: cancelToken,
       ),
     );

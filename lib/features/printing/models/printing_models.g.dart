@@ -1108,3 +1108,91 @@ Map<String, dynamic> _$$BackupImportResultImplToJson(
   'skipped': instance.skipped,
   'errors': instance.errors,
 };
+
+_$ExtraFieldDefCreateImpl _$$ExtraFieldDefCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExtraFieldDefCreateImpl(
+  entityType: json['entityType'] as String,
+  name: json['name'] as String,
+  fieldType: json['fieldType'] as String,
+  unit: json['unit'] as String?,
+  defaultValue: json['defaultValue'] as String?,
+  choices:
+      (json['choices'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  multiChoice: json['multiChoice'] as bool? ?? false,
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$ExtraFieldDefCreateImplToJson(
+  _$ExtraFieldDefCreateImpl instance,
+) => <String, dynamic>{
+  'entityType': instance.entityType,
+  'name': instance.name,
+  'fieldType': instance.fieldType,
+  'unit': instance.unit,
+  'defaultValue': instance.defaultValue,
+  'choices': instance.choices,
+  'multiChoice': instance.multiChoice,
+  'sortOrder': instance.sortOrder,
+};
+
+_$ExtraFieldDefUpdateImpl _$$ExtraFieldDefUpdateImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExtraFieldDefUpdateImpl(
+  name: json['name'] as String,
+  fieldType: json['fieldType'] as String,
+  unit: json['unit'] as String?,
+  defaultValue: json['defaultValue'] as String?,
+  choices:
+      (json['choices'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  multiChoice: json['multiChoice'] as bool? ?? false,
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$ExtraFieldDefUpdateImplToJson(
+  _$ExtraFieldDefUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'fieldType': instance.fieldType,
+  'unit': instance.unit,
+  'defaultValue': instance.defaultValue,
+  'choices': instance.choices,
+  'multiChoice': instance.multiChoice,
+  'sortOrder': instance.sortOrder,
+};
+
+_$ExtraFieldDefOutImpl _$$ExtraFieldDefOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExtraFieldDefOutImpl(
+  id: json['id'] as String,
+  entityType: json['entityType'] as String,
+  name: json['name'] as String,
+  fieldType: json['fieldType'] as String,
+  unit: json['unit'] as String?,
+  defaultValue: json['defaultValue'] as String?,
+  choices:
+      (json['choices'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  multiChoice: json['multiChoice'] as bool? ?? false,
+  sortOrder: (json['sortOrder'] as num?)?.toInt() ?? 0,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+  updatedAt: DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$$ExtraFieldDefOutImplToJson(
+  _$ExtraFieldDefOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'entityType': instance.entityType,
+  'name': instance.name,
+  'fieldType': instance.fieldType,
+  'unit': instance.unit,
+  'defaultValue': instance.defaultValue,
+  'choices': instance.choices,
+  'multiChoice': instance.multiChoice,
+  'sortOrder': instance.sortOrder,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'updatedAt': instance.updatedAt.toIso8601String(),
+};
