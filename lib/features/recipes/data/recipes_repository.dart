@@ -300,6 +300,16 @@ class RecipesRepository {
     );
   }
 
+  Future<void> reorderPhotos(String recipeId, List<String> photoIds, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.put<void>(
+        PantryApiPaths.recipePhotosReorder(recipeId),
+        data: <String, dynamic>{'photoIds': photoIds},
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Tags ─────────────────────────────────────────────────────────────────────
 
   Future<List<TagOut>> fetchTags({CancelToken? cancelToken}) async {

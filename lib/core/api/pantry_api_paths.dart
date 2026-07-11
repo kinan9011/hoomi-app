@@ -184,6 +184,10 @@ abstract final class PantryApiPaths {
   static String recipePhotoCover(String recipeId, String photoId) =>
       '/api/v1/recipes/$recipeId/photos/$photoId/cover';
 
+  /// Reorder photos for a recipe (PUT).
+  static String recipePhotosReorder(String id) =>
+      '/api/v1/recipes/$id/photos/reorder';
+
   /// Attach a tag to a recipe (POST).
   static String recipeTagAttach(String id) => '/api/v1/recipes/$id/tags';
 

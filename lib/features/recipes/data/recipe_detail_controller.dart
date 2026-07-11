@@ -361,6 +361,67 @@ class RecipeDetailController extends StateNotifier<RecipeDetailState> {
         () => _repository.setPhotoCover(state.recipeId, photoId, cancelToken: _cancelToken),
       );
 
+  Future<void> reorderPhotos(List<String> photoIds) =>
+      _runPhotoMutation(
+        () => _repository.reorderPhotos(state.recipeId, photoIds, cancelToken: _cancelToken),
+      );
+
+  Future<void> updatePhotoCaption(String photoId, String? caption) =>
+      _runPhotoMutation(
+        () => _repository.updatePhoto(
+          state.recipeId,
+          photoId,
+          RecipePhotoUpdate(caption: caption),
+          cancelToken: _cancelToken,
+        ),
+      );
+
+  // ─── Related Recipe Links ─────────────────────────────────────────────────────
+
+  Future<void> linkRelated(String targetId) async {
+    try {
+      await _repository.linkRelated(state.recipeId, targetId, cancelToken: _cancelToken);
+      await _loadDetail(refreshing: true);
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] linkRelated failed');
+      state = state.copyWith(
+        favoriteStatus: RecipeMutationStatus.failure,
+        favoriteError: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] linkRelated failed');
+      state = state.copyWith(
+        favoriteStatus: RecipeMutationStatus.failure,
+        favoriteError: error,
+      );
+    }
+  }
+
+  Future<void> unlinkRelated(String targetId) async {
+    try {
+      await _repository.unlinkRelated(state.recipeId, targetId, cancelToken: _cancelToken);
+      await _loadDetail(refreshing: true);
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] unlinkRelated failed');
+      state = state.copyWith(
+        favoriteStatus: RecipeMutationStatus.failure,
+        favoriteError: error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[RecipeDetailController] unlinkRelated failed');
+      state = state.copyWith(
+        favoriteStatus: RecipeMutationStatus.failure,
+        favoriteError: error,
+      );
+    }
+  }
+
   void clearPhotoFeedback() {
     state = state.copyWith(
       photoStatus: RecipeMutationStatus.idle,
