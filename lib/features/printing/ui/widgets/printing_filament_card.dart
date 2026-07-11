@@ -28,10 +28,11 @@ class PrintingFilamentCard extends ConsumerWidget {
 
     // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.info;
-    if (filament.colorHex.isNotEmpty) {
-      final h = filament.colorHex.trim().startsWith('#')
-          ? filament.colorHex.trim().substring(1)
-          : filament.colorHex.trim();
+    final firstColor = filament.colors.isNotEmpty ? filament.colors.first : '';
+    if (firstColor.isNotEmpty) {
+      final h = firstColor.trim().startsWith('#')
+          ? firstColor.trim().substring(1)
+          : firstColor.trim();
       if (h.length == 6 || h.length == 8) {
         try {
           swatchColor = Color(
@@ -42,7 +43,8 @@ class PrintingFilamentCard extends ConsumerWidget {
       }
     }
 
-    final hasManufacturer = filament.manufacturer.isNotEmpty;
+    final manufacturerName = filament.manufacturer?.name ?? '';
+    final hasManufacturer = manufacturerName.isNotEmpty;
 
     return Semantics(
       label: '${filament.name}, ${filament.type}',
@@ -79,7 +81,7 @@ class PrintingFilamentCard extends ConsumerWidget {
                         const SizedBox(width: HoomiSpacing.sm),
                         Expanded(
                           child: Text(
-                            filament.manufacturer,
+                            manufacturerName,
                             style: TextStyle(
                               fontSize: 13,
                               color: colors.inkMuted,

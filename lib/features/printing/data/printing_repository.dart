@@ -19,6 +19,11 @@ final printingRepositoryProvider = Provider<PrintingRepository>((ref) {
 /// need explicit `?limit=` to bound response size.
 const int kPrintingDefaultPageSize = 50;
 
+/// Client-side row cap for `batchCreateSpools`. The backend enforces the
+/// same limit per item (count 1..50) and per request — defensive cap here
+/// avoids a wasted round-trip on over-sized batches.
+const int kBatchSpoolRowCap = 50;
+
 class PrintingRepository {
   const PrintingRepository(this._dio);
 
@@ -603,32 +608,35 @@ class PrintingRepository {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.spoolsBulk,
-        data: BulkOperationRequest(spoolIds: ids, action: 'delete').toJson(),
+        data: BulkSpoolRequest(action: 'delete', ids: ids).toJson(),
         cancelToken: cancelToken,
       ),
     );
     return BulkOperationResult.fromJson(response.data ?? const {});
   }
 
-  /// POST /spools/batch with `{spools: [...]}`. Caller enforces a
-  /// 500-row client cap (server hard-limit is the same — divergence
-  /// not yet documented, defensive on the client).
+  /// POST /spools/batch with a **flat array** of [SpoolBatchCreate] items,
+  /// each carrying `count 1..50` (server hard-cap — divergence not yet
+  /// numbered; defensive on the client). Wraps each [SpoolCreate] via
+  /// `withCount(1)` and asserts the caller didn't exceed 50 rows.
   Future<List<SpoolOut>> batchCreateSpools(
     List<SpoolCreate> spools, {
     CancelToken? cancelToken,
   }) async {
+    if (spools.length > kBatchSpoolRowCap) {
+      throw ArgumentError(
+        'batchCreateSpools: ${spools.length} rows exceeds cap of $kBatchSpoolRowCap',
+      );
+    }
+    final items = spools.map((s) => s.withCount(1)).toList(growable: false);
     final response = await _guard(
-      () => _dio.post<List<dynamic>>(
+      () => _dio.post<dynamic>(
         PrintingApiPaths.spoolsBatch,
-        data: SpoolCreateList(spools: spools).toJson(),
+        data: items.map((i) => i.toJson()).toList(growable: false),
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(SpoolOut.fromJson)
-        .toList(growable: false);
+    return _parseListOrEnvelope<SpoolOut>(response.data, SpoolOut.fromJson);
   }
 
   // ─── Backup (Phase 92) ─────────────────────────────────────────────────────

@@ -92,7 +92,8 @@ class _SpoolMiniRow extends StatelessWidget {
   Widget build(BuildContext context) {
     // WR-01: Robust hex color parsing — handles no-# prefix, 6 and 8 char forms.
     Color swatchColor = colors.info;
-    final colorHex = spool.filament?.colorHex;
+    final colorsList = spool.filament?.colors ?? const <String>[];
+    final colorHex = colorsList.isNotEmpty ? colorsList.first : null;
     if (colorHex != null && colorHex.isNotEmpty) {
       final h = colorHex.trim().startsWith('#')
           ? colorHex.trim().substring(1)
