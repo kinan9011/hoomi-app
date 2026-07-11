@@ -161,6 +161,7 @@ class _RecipeCreateScreenState extends ConsumerState<RecipeCreateScreen> {
               ))
           .toList(),
       steps: scrape.recipe.steps,
+      // ponytail: divergence #11 — backend omits tags when empty; pass null-safely
       tags: scrape.tags,
     );
     try {

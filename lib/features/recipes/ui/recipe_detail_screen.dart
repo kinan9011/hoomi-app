@@ -25,6 +25,7 @@ import 'widgets/recipe_readiness_badge.dart';
 import 'widgets/recipe_step_row.dart';
 import 'widgets/recipe_step_edit_dialog.dart';
 import 'widgets/recipe_tag_row.dart';
+import 'widgets/recipe_link_picker_sheet.dart';
 import 'widgets/recipe_card.dart';
 
 Future<bool> _pushCoverEdit(
@@ -216,7 +217,7 @@ class RecipeDetailScreen extends ConsumerWidget {
             const SizedBox(height: HoomiSpacing.xl),
           ],
           if (recipe.relatedRecipes.isNotEmpty) ...[
-            _relatedSection(recipe, context, textTheme),
+            _relatedSection(recipe, context, ref, textTheme),
             const SizedBox(height: HoomiSpacing.xl),
           ],
         ],
@@ -567,13 +568,23 @@ class RecipeDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _relatedSection(RecipeOut recipe, BuildContext context, TextTheme textTheme) {
+  Widget _relatedSection(RecipeOut recipe, BuildContext context, WidgetRef ref, TextTheme textTheme) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<HoomiColors>()!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(label: 'Related Recipes'),
+        SectionHeader(
+          label: 'Related Recipes',
+          actionLabel: l10n.recipeLinksAdd,
+          onAction: () => showRecipeLinkPickerSheet(
+            context: context,
+            recipeId: recipe.id,
+            detail: recipe,
+          ),
+        ),
         SizedBox(
-          height: 120,
+          height: 140,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: recipe.relatedRecipes.length,
@@ -582,9 +593,43 @@ class RecipeDetailScreen extends ConsumerWidget {
               final r = recipe.relatedRecipes[i];
               return SizedBox(
                 width: 160,
-                child: RecipeCard(
-                  recipe: r,
-                  onTap: () => context.push(AppRoutes.recipeDetail(r.id)),
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: RecipeCard(
+                        recipe: r,
+                        onTap: () => context.push(AppRoutes.recipeDetail(r.id)),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: PopupMenuButton<String>(
+                        icon: Container(
+                          decoration: BoxDecoration(
+                            color: colors.surface.withValues(alpha: 0.85),
+                            shape: BoxShape.circle,
+                          ),
+                          padding: const EdgeInsets.all(4),
+                          child: const Icon(Icons.more_vert, size: 16),
+                        ),
+                        onSelected: (v) {
+                          if (v == 'unlink') {
+                            ref
+                                .read(recipeDetailControllerProvider(recipe.id)
+                                    .notifier)
+                                .unlinkRelated(r.id);
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'unlink',
+                            child: Text(l10n.recipeLinksUnlink),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               );
             },

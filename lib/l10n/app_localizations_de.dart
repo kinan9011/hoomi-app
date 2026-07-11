@@ -4477,6 +4477,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String get recipePhotosTitle => 'Photos';
 
   @override
+  String get recipeGalleryTitle => 'Galerie';
+
+  @override
+  String get recipeGalleryAdd => 'Foto hinzufügen';
+
+  @override
+  String get recipeGallerySetCover => 'Set as cover';
+
+  @override
+  String get recipeGalleryEditCaption => 'Edit caption';
+
+  @override
+  String get recipeGalleryReplaceImage => 'Replace image';
+
+  @override
+  String get recipeGalleryDelete => 'Foto löschen';
+
+  @override
+  String get recipeGalleryConfirmDeleteTitle => 'Delete photo?';
+
+  @override
+  String get recipeGalleryConfirmDeleteBody =>
+      'This photo will be removed from the recipe gallery.';
+
+  @override
+  String get recipeGalleryCaptionHint => 'Photo caption (optional)';
+
+  @override
+  String get recipeGalleryCover => 'Cover';
+
+  @override
+  String get recipeGalleryReorderHint =>
+      'Long-press for menu, use arrows to reorder';
+
+  @override
+  String get recipeLinksAdd => 'Link hinzufügen';
+
+  @override
+  String get recipeLinksUnlink => 'Link entfernen';
+
+  @override
+  String get recipeLinksPickerTitle => 'Link to another recipe';
+
+  @override
+  String get recipeLinksPickerSearchHint => 'Search recipes…';
+
+  @override
+  String get recipeLinksEmpty => 'No recipes found';
+
+  @override
+  String get recipeStepAddSubStep => 'Add sub-step';
+
+  @override
+  String get recipeStepSubStepHint => 'Sub-step text';
+
+  @override
+  String get recipeStepUploadPhoto => 'Upload photo';
+
+  @override
+  String get recipeScrapePartialWarning => 'Partial scrape — review carefully';
+
+  @override
   String get recipeFavoriteAction => 'Favourite';
 
   @override
@@ -4493,6 +4555,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get recipeAddToShoppingList => 'Add to Shopping List';
+
+  @override
+  String get recipeScrapeSaveButton => 'Rezept speichern';
 
   @override
   String get mealPlanTitle => 'Meal Plan';
@@ -8505,4 +8570,89 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get utilitiesContractsNoContractSelected =>
       'No contract selected — adjustments and payments are unavailable until you attach a contract.';
+
+  @override
+  String get dashboardPantryExpiryTitle => 'Pantry Expiry';
+
+  @override
+  String get dashboardNoActiveShoppingList => 'Keine aktive Einkaufsliste';
+
+  @override
+  String dashboardShoppingListItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardMaintenanceTitle => 'Wartungswarnungen';
+
+  @override
+  String get dashboardMaintenanceCostsLabel => 'Maintenance Costs';
+
+  @override
+  String get dashboardUpcomingMaintenanceLabel => 'Upcoming Maintenance';
+
+  @override
+  String dashboardMaintenanceAlertSemantics(String itemName, String status) {
+    return 'Maintenance alert for $itemName. Status: $status.';
+  }
+
+  @override
+  String get upgradeToUnlock => 'Upgrade zum Freischalten';
+
+  @override
+  String get navTags => 'Tags';
+
+  @override
+  String get locationsRefreshError =>
+      'Failed to refresh locations. Check your connection.';
+
+  @override
+  String get locationsLoading => 'Loading locations...';
+
+  @override
+  String get locationsLoadError =>
+      'Hoomi could not load locations. Check the connection and try again.';
+
+  @override
+  String get locationsReloadAction => 'Reload Locations';
+
+  @override
+  String get locationsAddTooltip => 'Add Location';
+
+  @override
+  String get pantryBatchesTitle => 'Chargen';
+
+  @override
+  String get pantryBatchesLoading => 'Loading batches...';
+
+  @override
+  String get pantryBatchesError => 'Could not load batches.';
+
+  @override
+  String get pantryBatchesEmptyTitle => 'No batches yet';
+
+  @override
+  String get pantryBatchesEmptyBody => 'Add a batch to track stock and expiry.';
+
+  @override
+  String get pantryBatchesEmptyCta => 'Add first batch';
+
+  @override
+  String get pantryBatchLotLabel => 'Lot';
+
+  @override
+  String get pantryBatchManufacturerLabel => 'Manufacturer';
+
+  @override
+  String get pantryBatchPriceLabel => 'Price';
+
+  @override
+  String get mealPlanNotesLabel => 'Notizen (optional)';
 }

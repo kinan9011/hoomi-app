@@ -8398,6 +8398,126 @@ abstract class AppLocalizations {
   /// **'Photos'**
   String get recipePhotosTitle;
 
+  /// No description provided for @recipeGalleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get recipeGalleryTitle;
+
+  /// No description provided for @recipeGalleryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get recipeGalleryAdd;
+
+  /// No description provided for @recipeGallerySetCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as cover'**
+  String get recipeGallerySetCover;
+
+  /// No description provided for @recipeGalleryEditCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit caption'**
+  String get recipeGalleryEditCaption;
+
+  /// No description provided for @recipeGalleryReplaceImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace image'**
+  String get recipeGalleryReplaceImage;
+
+  /// No description provided for @recipeGalleryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get recipeGalleryDelete;
+
+  /// No description provided for @recipeGalleryConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo?'**
+  String get recipeGalleryConfirmDeleteTitle;
+
+  /// No description provided for @recipeGalleryConfirmDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo will be removed from the recipe gallery.'**
+  String get recipeGalleryConfirmDeleteBody;
+
+  /// No description provided for @recipeGalleryCaptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo caption (optional)'**
+  String get recipeGalleryCaptionHint;
+
+  /// No description provided for @recipeGalleryCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get recipeGalleryCover;
+
+  /// No description provided for @recipeGalleryReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press for menu, use arrows to reorder'**
+  String get recipeGalleryReorderHint;
+
+  /// No description provided for @recipeLinksAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get recipeLinksAdd;
+
+  /// No description provided for @recipeLinksUnlink.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get recipeLinksUnlink;
+
+  /// No description provided for @recipeLinksPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to another recipe'**
+  String get recipeLinksPickerTitle;
+
+  /// No description provided for @recipeLinksPickerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search recipes…'**
+  String get recipeLinksPickerSearchHint;
+
+  /// No description provided for @recipeLinksEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipes found'**
+  String get recipeLinksEmpty;
+
+  /// No description provided for @recipeStepAddSubStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sub-step'**
+  String get recipeStepAddSubStep;
+
+  /// No description provided for @recipeStepSubStepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-step text'**
+  String get recipeStepSubStepHint;
+
+  /// No description provided for @recipeStepUploadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photo'**
+  String get recipeStepUploadPhoto;
+
+  /// No description provided for @recipeScrapePartialWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial scrape — review carefully'**
+  String get recipeScrapePartialWarning;
+
   /// No description provided for @recipeFavoriteAction.
   ///
   /// In en, this message translates to:
@@ -8433,6 +8553,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to Shopping List'**
   String get recipeAddToShoppingList;
+
+  /// No description provided for @recipeScrapeSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Recipe'**
+  String get recipeScrapeSaveButton;
 
   /// No description provided for @mealPlanTitle.
   ///
@@ -15783,6 +15909,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contract selected — adjustments and payments are unavailable until you attach a contract.'**
   String get utilitiesContractsNoContractSelected;
+
+  /// Title for the dashboard pantry expiry widget section
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry Expiry'**
+  String get dashboardPantryExpiryTitle;
+
+  /// Empty state for the active shopping list widget on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'No active shopping list'**
+  String get dashboardNoActiveShoppingList;
+
+  /// Item count summary under the active shopping list widget
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String dashboardShoppingListItemsCount(int count);
+
+  /// Section header for the maintenance alerts widget on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Alerts'**
+  String get dashboardMaintenanceTitle;
+
+  /// Label for the maintenance costs stat tile on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Costs'**
+  String get dashboardMaintenanceCostsLabel;
+
+  /// Label for the upcoming maintenance stat tile on the dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Maintenance'**
+  String get dashboardUpcomingMaintenanceLabel;
+
+  /// Semantics label for the maintenance alert list row
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance alert for {itemName}. Status: {status}.'**
+  String dashboardMaintenanceAlertSemantics(String itemName, String status);
+
+  /// Label shown on a stat card when a higher subscription tier is required
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to unlock'**
+  String get upgradeToUnlock;
+
+  /// Tags module label in navigation destinations
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get navTags;
+
+  /// Background error snackbar message on the locations screen
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to refresh locations. Check your connection.'**
+  String get locationsRefreshError;
+
+  /// Loading view message on the locations screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading locations...'**
+  String get locationsLoading;
+
+  /// Full-screen error message on the locations screen
+  ///
+  /// In en, this message translates to:
+  /// **'Hoomi could not load locations. Check the connection and try again.'**
+  String get locationsLoadError;
+
+  /// Retry button label on the locations error view
+  ///
+  /// In en, this message translates to:
+  /// **'Reload Locations'**
+  String get locationsReloadAction;
+
+  /// FAB tooltip on the locations screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add Location'**
+  String get locationsAddTooltip;
+
+  /// Title for the food and supplies batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'Batches'**
+  String get pantryBatchesTitle;
+
+  /// Loading state for the batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'Loading batches...'**
+  String get pantryBatchesLoading;
+
+  /// Error state for the batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load batches.'**
+  String get pantryBatchesError;
+
+  /// Empty state title for the batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'No batches yet'**
+  String get pantryBatchesEmptyTitle;
+
+  /// Empty state body for the batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'Add a batch to track stock and expiry.'**
+  String get pantryBatchesEmptyBody;
+
+  /// Empty state CTA button on the batch list screens
+  ///
+  /// In en, this message translates to:
+  /// **'Add first batch'**
+  String get pantryBatchesEmptyCta;
+
+  /// Lot number label on batch rows
+  ///
+  /// In en, this message translates to:
+  /// **'Lot'**
+  String get pantryBatchLotLabel;
+
+  /// Manufacturer label on batch rows
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get pantryBatchManufacturerLabel;
+
+  /// Price label on batch rows
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get pantryBatchPriceLabel;
+
+  /// Notes field label on the meal plan day sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get mealPlanNotesLabel;
 }
 
 class _AppLocalizationsDelegate

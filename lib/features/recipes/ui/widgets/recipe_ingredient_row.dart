@@ -49,6 +49,7 @@ class RecipeIngredientRow extends StatelessWidget {
             ),
           ),
           Text(
+            // ponytail: divergence #10 — requiredQuantity mirrors quantity server-side; display quantity only
             '${ingredient.quantity} ${ingredient.unit}',
             style: textTheme.bodyMedium?.copyWith(color: colors.inkSoft),
           ),

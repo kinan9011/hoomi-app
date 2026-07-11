@@ -4475,6 +4475,68 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipePhotosTitle => 'الصور';
 
   @override
+  String get recipeGalleryTitle => 'المعرض';
+
+  @override
+  String get recipeGalleryAdd => 'إضافة صورة';
+
+  @override
+  String get recipeGallerySetCover => 'تعيين كغلاف';
+
+  @override
+  String get recipeGalleryEditCaption => 'تعديل الوصف';
+
+  @override
+  String get recipeGalleryReplaceImage => 'استبدال الصورة';
+
+  @override
+  String get recipeGalleryDelete => 'حذف الصورة';
+
+  @override
+  String get recipeGalleryConfirmDeleteTitle => 'حذف الصورة؟';
+
+  @override
+  String get recipeGalleryConfirmDeleteBody =>
+      'سيتم حذف هذه الصورة من معرض الوصفة.';
+
+  @override
+  String get recipeGalleryCaptionHint => 'وصف الصورة (اختياري)';
+
+  @override
+  String get recipeGalleryCover => 'غلاف';
+
+  @override
+  String get recipeGalleryReorderHint =>
+      'اضغط مطولاً للقائمة، استخدم الأسهم للترتيب';
+
+  @override
+  String get recipeLinksAdd => 'إضافة رابط';
+
+  @override
+  String get recipeLinksUnlink => 'إلغاء الربط';
+
+  @override
+  String get recipeLinksPickerTitle => 'ربط وصفة أخرى';
+
+  @override
+  String get recipeLinksPickerSearchHint => 'بحث عن وصفات…';
+
+  @override
+  String get recipeLinksEmpty => 'لا توجد وصفات';
+
+  @override
+  String get recipeStepAddSubStep => 'إضافة خطوة فرعية';
+
+  @override
+  String get recipeStepSubStepHint => 'نص الخطوة الفرعية';
+
+  @override
+  String get recipeStepUploadPhoto => 'رفع صورة';
+
+  @override
+  String get recipeScrapePartialWarning => 'سحب جزئي — راجع بعناية';
+
+  @override
   String get recipeFavoriteAction => 'المفضلة';
 
   @override
@@ -4491,6 +4553,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recipeAddToShoppingList => 'إضافة إلى قائمة التسوق';
+
+  @override
+  String get recipeScrapeSaveButton => 'حفظ الوصفة';
 
   @override
   String get mealPlanTitle => 'خطة الوجبات';
@@ -8475,4 +8540,88 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get utilitiesContractsNoContractSelected =>
       'No contract selected — adjustments and payments are unavailable until you attach a contract.';
+
+  @override
+  String get dashboardPantryExpiryTitle => 'صلاحية المؤن';
+
+  @override
+  String get dashboardNoActiveShoppingList => 'لا توجد قائمة تسوق نشطة';
+
+  @override
+  String dashboardShoppingListItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+      zero: 'لا توجد عناصر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardMaintenanceTitle => 'تنبيهات الصيانة';
+
+  @override
+  String get dashboardMaintenanceCostsLabel => 'تكاليف الصيانة';
+
+  @override
+  String get dashboardUpcomingMaintenanceLabel => 'الصيانة القادمة';
+
+  @override
+  String dashboardMaintenanceAlertSemantics(String itemName, String status) {
+    return 'تنبيه صيانة لـ $itemName. الحالة: $status.';
+  }
+
+  @override
+  String get upgradeToUnlock => 'ترقية لفتح';
+
+  @override
+  String get navTags => 'العلامات';
+
+  @override
+  String get locationsRefreshError => 'تعذر تحديث المواقع. تحقق من اتصالك.';
+
+  @override
+  String get locationsLoading => 'جارٍ تحميل المواقع...';
+
+  @override
+  String get locationsLoadError =>
+      'تعذر على Hoomi تحميل المواقع. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get locationsReloadAction => 'إعادة تحميل المواقع';
+
+  @override
+  String get locationsAddTooltip => 'إضافة موقع';
+
+  @override
+  String get pantryBatchesTitle => 'الدفعات';
+
+  @override
+  String get pantryBatchesLoading => 'جارٍ تحميل الدفعات...';
+
+  @override
+  String get pantryBatchesError => 'تعذر تحميل الدفعات.';
+
+  @override
+  String get pantryBatchesEmptyTitle => 'لا توجد دفعات بعد';
+
+  @override
+  String get pantryBatchesEmptyBody => 'أضف دفعة لتتبع المخزون والصلاحية.';
+
+  @override
+  String get pantryBatchesEmptyCta => 'إضافة أول دفعة';
+
+  @override
+  String get pantryBatchLotLabel => 'التشغيلة';
+
+  @override
+  String get pantryBatchManufacturerLabel => 'المُصنِّع';
+
+  @override
+  String get pantryBatchPriceLabel => 'السعر';
+
+  @override
+  String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
 }
