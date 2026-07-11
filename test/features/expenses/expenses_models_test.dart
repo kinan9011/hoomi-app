@@ -864,6 +864,152 @@ void main() {
       expect(q.range.wireValue, '7D');
     });
   });
+
+  group('Statistics JSON (Phase 108 — MOD-11)', () {
+    test('StatsQuery serialises start/end + filters', () {
+      const q = StatsQuery(
+        startTime: '1700000000000',
+        endTime: '1730000000000',
+        accountId: 'a1',
+        categoryId: 'c1',
+        tagIds: ['t1', 't2'],
+        type: TransactionType.expense,
+        granularity: StatsGranularity.monthly,
+      );
+      final params = q.toQueryParameters();
+      expect(params['startTime'], '1700000000000');
+      expect(params['endTime'], '1730000000000');
+      expect(params['accountId'], 'a1');
+      expect(params['categoryId'], 'c1');
+      expect(params['tagIds'], ['t1', 't2']);
+      expect(params['type'], 'expense');
+      expect(params['granularity'], 'monthly');
+    });
+
+    test('StatsQuery omits empty optional fields', () {
+      const q = StatsQuery(startTime: '0', endTime: '0');
+      final params = q.toQueryParameters();
+      expect(params.containsKey('accountId'), isFalse);
+      expect(params.containsKey('categoryId'), isFalse);
+      expect(params.containsKey('tagIds'), isFalse);
+      expect(params.containsKey('type'), isFalse);
+      expect(params.containsKey('granularity'), isFalse);
+    });
+
+    test('StatsQuery cacheKey differs on filter changes', () {
+      const base = StatsQuery(startTime: '0', endTime: '1');
+      const withAccount = StatsQuery(
+        startTime: '0',
+        endTime: '1',
+        accountId: 'a1',
+      );
+      expect(base.cacheKey == withAccount.cacheKey, isFalse);
+    });
+
+    test('StatsGranularity wireValue round-trips', () {
+      expect(StatsGranularity.daily.wireValue, 'daily');
+      expect(StatsGranularity.weekly.wireValue, 'weekly');
+      expect(StatsGranularity.monthly.wireValue, 'monthly');
+    });
+
+    test('CategoryStatRow parses required fields', () {
+      final r = CategoryStatRow.fromJson(<String, dynamic>{
+        'categoryId': 'c1',
+        'categoryName': 'Food',
+        'color': '#F44336',
+        'amount': '1299',
+        'currency': 'EUR',
+      });
+      expect(r.categoryId, 'c1');
+      expect(r.categoryName, 'Food');
+      expect(r.color, '#F44336');
+      expect(r.amount, '1299');
+      expect(r.currency, 'EUR');
+      expect(r.displayAmount, closeTo(1299, 1e-6));
+    });
+
+    test('MonthlyTrendRow parses month + Int64 incomes', () {
+      final r = MonthlyTrendRow.fromJson(<String, dynamic>{
+        'month': '2026-01',
+        'income': '500000',
+        'expense': '300000',
+      });
+      expect(r.month, '2026-01');
+      expect(r.income, '500000');
+      expect(r.expense, '300000');
+      expect(r.displayIncome, closeTo(500000, 1e-6));
+      expect(r.displayExpense, closeTo(300000, 1e-6));
+    });
+
+    test('AssetTrendPoint parses date + accountId + balance', () {
+      final r = AssetTrendPoint.fromJson(<String, dynamic>{
+        'date': '2026-05-17',
+        'accountId': 'acc1',
+        'balance': '12345',
+      });
+      expect(r.date, '2026-05-17');
+      expect(r.accountId, 'acc1');
+      expect(r.balance, '12345');
+      expect(r.displayBalance, closeTo(12345, 1e-6));
+    });
+
+    test('SankeyFlowRow parses source/target/value', () {
+      final r = SankeyFlowRow.fromJson(<String, dynamic>{
+        'source': 'Salary',
+        'target': 'Rent',
+        'value': '120000',
+      });
+      expect(r.source, 'Salary');
+      expect(r.target, 'Rent');
+      expect(r.value, '120000');
+      expect(r.displayValue, closeTo(120000, 1e-6));
+    });
+
+    test('HeatmapDayRow parses date + count + amount', () {
+      final r = HeatmapDayRow.fromJson(<String, dynamic>{
+        'date': '2026-05-17',
+        'count': 7,
+        'amount': '5000',
+      });
+      expect(r.date, '2026-05-17');
+      expect(r.count, 7);
+      expect(r.amount, '5000');
+      expect(r.displayAmount, closeTo(5000, 1e-6));
+    });
+
+    test('AmountsQueryRow parses all required + transactionCount', () {
+      final r = AmountsQueryRow.fromJson(<String, dynamic>{
+        'dimensionId': 'd1',
+        'dimensionName': 'Food',
+        'totalIncome': '1000',
+        'totalExpense': '2000',
+        'net': '-1000',
+        'transactionCount': 12,
+      });
+      expect(r.dimensionId, 'd1');
+      expect(r.dimensionName, 'Food');
+      expect(r.totalIncome, '1000');
+      expect(r.totalExpense, '2000');
+      expect(r.net, '-1000');
+      expect(r.transactionCount, 12);
+      expect(r.displayIncome, closeTo(1000, 1e-6));
+      expect(r.displayExpense, closeTo(2000, 1e-6));
+      expect(r.displayNet, closeTo(-1000, 1e-6));
+    });
+
+    test('AmountsGroupBy wireValue round-trips', () {
+      expect(AmountsGroupBy.account.wireValue, 'account');
+      expect(AmountsGroupBy.category.wireValue, 'category');
+      expect(AmountsGroupBy.tag.wireValue, 'tag');
+    });
+
+    test('TransactionType wireValue mapping', () {
+      expect(TransactionType.expense.wireValue, 'expense');
+      expect(TransactionType.income.wireValue, 'income');
+      expect(TransactionType.transfer.wireValue, 'transfer');
+      expect(TransactionType.modifyBalance.wireValue, 'modify_balance');
+    });
+  });
 }
 
 /// Builds a minimal TransactionOut JSON for tests. Pass `extra` to override

@@ -1001,6 +1001,112 @@ void main() {
       },
     );
   });
+
+  group('Statistics (Phase 108 — API-11)', () {
+    const query = StatsQuery(
+      startTime: '1700000000000',
+      endTime: '1730000000000',
+      accountId: 'a1',
+      type: TransactionType.expense,
+      granularity: StatsGranularity.monthly,
+    );
+
+    test('fetchStatsCategories GETs /statistics/categories', () async {
+      adapter.onGet = (_) => [
+        {
+          'categoryId': 'c1',
+          'categoryName': 'Food',
+          'color': '#F44336',
+          'amount': '1299',
+          'currency': 'EUR',
+        },
+      ];
+      final rows = await repo.fetchStatsCategories(query);
+      expect(rows, hasLength(1));
+      expect(rows.first.categoryName, 'Food');
+      expect(rows.first.displayAmount, closeTo(1299, 1e-6));
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/categories');
+      expect(adapter.lastGetQuery, {
+        'startTime': '1700000000000',
+        'endTime': '1730000000000',
+        'accountId': 'a1',
+        'type': 'expense',
+        'granularity': 'monthly',
+      });
+    });
+
+    test('fetchStatsMonthly GETs /statistics/monthly', () async {
+      adapter.onGet = (_) => [
+        {'month': '2026-01', 'income': '500', 'expense': '300'},
+      ];
+      final rows = await repo.fetchStatsMonthly(query);
+      expect(rows, hasLength(1));
+      expect(rows.first.month, '2026-01');
+      expect(rows.first.displayIncome, closeTo(500, 1e-6));
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/monthly');
+    });
+
+    test('fetchStatsAssetTrends GETs /statistics/asset-trends', () async {
+      adapter.onGet = (_) => [
+        {'date': '2026-05-17', 'accountId': 'acc1', 'balance': '12345'},
+      ];
+      final rows = await repo.fetchStatsAssetTrends(query);
+      expect(rows, hasLength(1));
+      expect(rows.first.accountId, 'acc1');
+      expect(rows.first.balance, '12345');
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/asset-trends');
+    });
+
+    test('fetchStatsSankey GETs /statistics/sankey', () async {
+      adapter.onGet = (_) => [
+        {'source': 'Salary', 'target': 'Rent', 'value': '1200'},
+      ];
+      final rows = await repo.fetchStatsSankey(query);
+      expect(rows, hasLength(1));
+      expect(rows.first.source, 'Salary');
+      expect(rows.first.target, 'Rent');
+      expect(rows.first.displayValue, closeTo(1200, 1e-6));
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/sankey');
+    });
+
+    test('fetchStatsHeatmap GETs /statistics/heatmap', () async {
+      adapter.onGet = (_) => [
+        {'date': '2026-05-17', 'count': 7, 'amount': '5000'},
+      ];
+      final rows = await repo.fetchStatsHeatmap(query);
+      expect(rows, hasLength(1));
+      expect(rows.first.count, 7);
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/heatmap');
+    });
+
+    test('fetchStatsAmounts GETs /statistics/amounts with groupBy', () async {
+      adapter.onGet = (_) => [
+        {
+          'dimensionId': 'd1',
+          'dimensionName': 'Food',
+          'totalIncome': '100',
+          'totalExpense': '200',
+          'net': '-100',
+          'transactionCount': 12,
+        },
+      ];
+      final rows = await repo.fetchStatsAmounts(
+        query,
+        groupBy: AmountsGroupBy.category,
+      );
+      expect(rows, hasLength(1));
+      expect(rows.first.dimensionName, 'Food');
+      expect(rows.first.displayNet, closeTo(-100, 1e-6));
+      expect(adapter.lastGet, '/api/v1/expenses/statistics/amounts');
+      expect(adapter.lastGetQuery, containsPair('groupBy', 'category'));
+    });
+
+    test('fetchStatsAmounts defaults groupBy to category', () async {
+      adapter.onGet = (_) => [];
+      await repo.fetchStatsAmounts(query);
+      expect(adapter.lastGetQuery, containsPair('groupBy', 'category'));
+    });
+  });
 }
 
 /// Minimal mock adapter that records the last request and returns canned data.
