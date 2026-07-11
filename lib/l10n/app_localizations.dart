@@ -10518,7 +10518,7 @@ abstract class AppLocalizations {
   /// **'Remove row'**
   String get printingBatchCreateRemoveRow;
 
-  /// Helper text shown at the bottom of the batch form when the 500-row cap is reached
+  /// Helper text shown at the bottom of the batch form when the 50-row cap is reached
   ///
   /// In en, this message translates to:
   /// **'Maximum 50 rows reached.'**
