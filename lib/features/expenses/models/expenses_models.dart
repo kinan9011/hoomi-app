@@ -711,6 +711,143 @@ class BudgetOut with _$BudgetOut {
       _$BudgetOutFromJson(json);
 }
 
+// ─── Exchange Rate Models (Phase 105, MOD-08) ────────────────────────────────
+
+enum ExchangeRateHistoryRange {
+  @JsonValue('24H')
+  h24,
+  @JsonValue('7D')
+  d7,
+  @JsonValue('30D')
+  d30,
+  @JsonValue('90D')
+  d90,
+  @JsonValue('1Y')
+  y1;
+
+  String get wireValue {
+    switch (this) {
+      case ExchangeRateHistoryRange.h24:
+        return '24H';
+      case ExchangeRateHistoryRange.d7:
+        return '7D';
+      case ExchangeRateHistoryRange.d30:
+        return '30D';
+      case ExchangeRateHistoryRange.d90:
+        return '90D';
+      case ExchangeRateHistoryRange.y1:
+        return '1Y';
+    }
+  }
+}
+
+@freezed
+class ExchangeRateOut with _$ExchangeRateOut {
+  const factory ExchangeRateOut({
+    @JsonKey(name: 'from_currency') required String fromCurrency,
+    @JsonKey(name: 'to_currency') required String toCurrency,
+    required String rate,
+    @JsonKey(name: 'source_name') required String sourceName,
+    @JsonKey(name: 'fetched_at_ms') required int fetchedAtMs,
+    @JsonKey(name: 'is_custom') required bool isCustom,
+  }) = _ExchangeRateOut;
+
+  factory ExchangeRateOut.fromJson(Map<String, dynamic> json) =>
+      _$ExchangeRateOutFromJson(json);
+}
+
+extension ExchangeRateOutDisplay on ExchangeRateOut {
+  /// Display rate (divide Int64String-by-1e8 backing value). Returns 0 on parse errors.
+  double get displayRate {
+    final n = int.tryParse(rate);
+    if (n == null) return 0;
+    return n / 1e8;
+  }
+
+  DateTime get fetchedAt =>
+      DateTime.fromMillisecondsSinceEpoch(fetchedAtMs);
+}
+
+@freezed
+class RateFetchResult with _$RateFetchResult {
+  const factory RateFetchResult({
+    required String source,
+    required int count,
+    String? error,
+  }) = _RateFetchResult;
+
+  factory RateFetchResult.fromJson(Map<String, dynamic> json) =>
+      _$RateFetchResultFromJson(json);
+}
+
+@freezed
+class SetExchangeRateRequest with _$SetExchangeRateRequest {
+  const factory SetExchangeRateRequest({required String rate}) =
+      _SetExchangeRateRequest;
+
+  factory SetExchangeRateRequest.fromJson(Map<String, dynamic> json) =>
+      _$SetExchangeRateRequestFromJson(json);
+}
+
+@freezed
+class ExchangeRateHistoryQuery with _$ExchangeRateHistoryQuery {
+  const factory ExchangeRateHistoryQuery({
+    @JsonKey(name: 'fromCurrency') required String fromCurrency,
+    @JsonKey(name: 'toCurrency') required String toCurrency,
+    @Default(ExchangeRateHistoryRange.d7) ExchangeRateHistoryRange range,
+  }) = _ExchangeRateHistoryQuery;
+
+  factory ExchangeRateHistoryQuery.fromJson(Map<String, dynamic> json) =>
+      _$ExchangeRateHistoryQueryFromJson(json);
+
+  const ExchangeRateHistoryQuery._();
+
+  /// Composite cache key for the family-keyed history controller.
+  String get cacheKey => '${fromCurrency.toUpperCase()}|'
+      '${toCurrency.toUpperCase()}|${range.wireValue}';
+
+  Map<String, dynamic> toQueryParameters() => <String, dynamic>{
+    'fromCurrency': fromCurrency,
+    'toCurrency': toCurrency,
+    'range': range.wireValue,
+  };
+}
+
+@freezed
+class RateHistoryOut with _$RateHistoryOut {
+  // Backend diverges from the rest of the API: `sourceName` + `fetchedAtMs`
+  // are wire-camelCase. The freezed default key derivation would lowercase
+  // `sourceName` → `sourceName` for Dart but the JSON already matches that,
+  // so only `fetchedAtMs` (which becomes `fetchedAtMs` in JSON; default
+  // `fromJson` would still match since freezed defaults to camelCase keys).
+  // Explicit `@JsonKey` annotations preserve intent regardless of future
+  // codegen changes.
+  const factory RateHistoryOut({
+    required String id,
+    required String rate,
+    @JsonKey(name: 'sourceName') required String sourceName,
+    @JsonKey(name: 'fetchedAtMs') required String fetchedAtMs,
+    @JsonKey(name: 'deltaPct') required double deltaPct,
+  }) = _RateHistoryOut;
+
+  factory RateHistoryOut.fromJson(Map<String, dynamic> json) =>
+      _$RateHistoryOutFromJson(json);
+}
+
+extension RateHistoryOutDisplay on RateHistoryOut {
+  DateTime get fetchedAt {
+    final ms = int.tryParse(fetchedAtMs);
+    if (ms == null || ms == 0) return DateTime.fromMillisecondsSinceEpoch(0);
+    return DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  double get displayRate {
+    final n = int.tryParse(rate);
+    if (n == null) return 0;
+    return n / 1e8;
+  }
+}
+
 // ─── Private Serialization Helpers ───────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {

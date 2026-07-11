@@ -16713,6 +16713,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not search templates.'**
   String get expensesTemplateMatchLoadError;
+
+  /// Exchange rates screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange Rates'**
+  String get expensesExchangeRatesTitle;
+
+  /// Exchange rates empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rates yet'**
+  String get expensesExchangeRatesEmpty;
+
+  /// Exchange rates empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Pull to refresh once you\'ve added accounts in multiple currencies.'**
+  String get expensesExchangeRatesEmptyBody;
+
+  /// Refresh-now FAB / action
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get expensesExchangeRateRefreshCta;
+
+  /// Per-row action to set a manual override rate
+  ///
+  /// In en, this message translates to:
+  /// **'Set custom'**
+  String get expensesExchangeRateSetCta;
+
+  /// Per-row action to view history chart
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get expensesExchangeRateHistoryCta;
+
+  /// List-level error message
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load exchange rates.'**
+  String get expensesExchangeRateLoadError;
+
+  /// Refresh-action error message
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh from the central-bank feed. Try again later.'**
+  String get expensesExchangeRateRefreshError;
+
+  /// Snackbar after refresh; pluralised by # sources
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshed from {count} source{s}'**
+  String expensesExchangeRateRefreshSuccess(int count, String s);
+
+  /// Custom-rate set dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Set custom rate'**
+  String get expensesExchangeRateSetDialogTitle;
+
+  /// From-currency input label
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get expensesExchangeRateSetFromLabel;
+
+  /// To-currency input label
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get expensesExchangeRateSetToLabel;
+
+  /// Rate input label
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get expensesExchangeRateSetRateLabel;
+
+  /// Rate input hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.10'**
+  String get expensesExchangeRateSetRateHint;
+
+  /// Save-rate button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get expensesExchangeRateSetSave;
+
+  /// Cancel-rate button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get expensesExchangeRateSetCancel;
+
+  /// Snackbar after successful set
+  ///
+  /// In en, this message translates to:
+  /// **'Custom rate saved'**
+  String get expensesExchangeRateSetSaved;
+
+  /// Snackbar after failed set
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the custom rate.'**
+  String get expensesExchangeRateSetSaveError;
+
+  /// Validator message when fields empty
+  ///
+  /// In en, this message translates to:
+  /// **'From, to, and rate are required.'**
+  String get expensesExchangeRateSetRequired;
+
+  /// Suffix shown on manually-overridden rows
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get expensesExchangeRateSourceCustom;
+
+  /// History chart card title
+  ///
+  /// In en, this message translates to:
+  /// **'Rate history'**
+  String get expensesExchangeRateHistoryTitle;
+
+  /// History card empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get expensesExchangeRateHistoryEmpty;
+
+  /// No description provided for @expensesExchangeRateRangeChip24H.
+  ///
+  /// In en, this message translates to:
+  /// **'24H'**
+  String get expensesExchangeRateRangeChip24H;
+
+  /// No description provided for @expensesExchangeRateRangeChip7D.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get expensesExchangeRateRangeChip7D;
+
+  /// No description provided for @expensesExchangeRateRangeChip30D.
+  ///
+  /// In en, this message translates to:
+  /// **'30D'**
+  String get expensesExchangeRateRangeChip30D;
+
+  /// No description provided for @expensesExchangeRateRangeChip90D.
+  ///
+  /// In en, this message translates to:
+  /// **'90D'**
+  String get expensesExchangeRateRangeChip90D;
+
+  /// No description provided for @expensesExchangeRateRangeChip1Y.
+  ///
+  /// In en, this message translates to:
+  /// **'1Y'**
+  String get expensesExchangeRateRangeChip1Y;
 }
 
 class _AppLocalizationsDelegate

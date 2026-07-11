@@ -978,3 +978,94 @@ Map<String, dynamic> _$$BudgetOutImplToJson(_$BudgetOutImpl instance) =>
       'startDate': _nullableDateTimeToJson(instance.startDate),
       'endDate': _nullableDateTimeToJson(instance.endDate),
     };
+
+_$ExchangeRateOutImpl _$$ExchangeRateOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExchangeRateOutImpl(
+  fromCurrency: json['from_currency'] as String,
+  toCurrency: json['to_currency'] as String,
+  rate: json['rate'] as String,
+  sourceName: json['source_name'] as String,
+  fetchedAtMs: (json['fetched_at_ms'] as num).toInt(),
+  isCustom: json['is_custom'] as bool,
+);
+
+Map<String, dynamic> _$$ExchangeRateOutImplToJson(
+  _$ExchangeRateOutImpl instance,
+) => <String, dynamic>{
+  'from_currency': instance.fromCurrency,
+  'to_currency': instance.toCurrency,
+  'rate': instance.rate,
+  'source_name': instance.sourceName,
+  'fetched_at_ms': instance.fetchedAtMs,
+  'is_custom': instance.isCustom,
+};
+
+_$RateFetchResultImpl _$$RateFetchResultImplFromJson(
+  Map<String, dynamic> json,
+) => _$RateFetchResultImpl(
+  source: json['source'] as String,
+  count: (json['count'] as num).toInt(),
+  error: json['error'] as String?,
+);
+
+Map<String, dynamic> _$$RateFetchResultImplToJson(
+  _$RateFetchResultImpl instance,
+) => <String, dynamic>{
+  'source': instance.source,
+  'count': instance.count,
+  'error': instance.error,
+};
+
+_$SetExchangeRateRequestImpl _$$SetExchangeRateRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SetExchangeRateRequestImpl(rate: json['rate'] as String);
+
+Map<String, dynamic> _$$SetExchangeRateRequestImplToJson(
+  _$SetExchangeRateRequestImpl instance,
+) => <String, dynamic>{'rate': instance.rate};
+
+_$ExchangeRateHistoryQueryImpl _$$ExchangeRateHistoryQueryImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExchangeRateHistoryQueryImpl(
+  fromCurrency: json['fromCurrency'] as String,
+  toCurrency: json['toCurrency'] as String,
+  range:
+      $enumDecodeNullable(_$ExchangeRateHistoryRangeEnumMap, json['range']) ??
+      ExchangeRateHistoryRange.d7,
+);
+
+Map<String, dynamic> _$$ExchangeRateHistoryQueryImplToJson(
+  _$ExchangeRateHistoryQueryImpl instance,
+) => <String, dynamic>{
+  'fromCurrency': instance.fromCurrency,
+  'toCurrency': instance.toCurrency,
+  'range': _$ExchangeRateHistoryRangeEnumMap[instance.range]!,
+};
+
+const _$ExchangeRateHistoryRangeEnumMap = {
+  ExchangeRateHistoryRange.h24: '24H',
+  ExchangeRateHistoryRange.d7: '7D',
+  ExchangeRateHistoryRange.d30: '30D',
+  ExchangeRateHistoryRange.d90: '90D',
+  ExchangeRateHistoryRange.y1: '1Y',
+};
+
+_$RateHistoryOutImpl _$$RateHistoryOutImplFromJson(Map<String, dynamic> json) =>
+    _$RateHistoryOutImpl(
+      id: json['id'] as String,
+      rate: json['rate'] as String,
+      sourceName: json['sourceName'] as String,
+      fetchedAtMs: json['fetchedAtMs'] as String,
+      deltaPct: (json['deltaPct'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$$RateHistoryOutImplToJson(
+  _$RateHistoryOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'rate': instance.rate,
+  'sourceName': instance.sourceName,
+  'fetchedAtMs': instance.fetchedAtMs,
+  'deltaPct': instance.deltaPct,
+};

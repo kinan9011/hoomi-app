@@ -8993,4 +8993,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesTemplateMatchLoadError => 'تعذّر البحث في القوالب.';
+
+  @override
+  String get expensesExchangeRatesTitle => 'أسعار الصرف';
+
+  @override
+  String get expensesExchangeRatesEmpty => 'لا توجد أسعار صرف بعد';
+
+  @override
+  String get expensesExchangeRatesEmptyBody =>
+      'حدّث الأسعار بعد إضافة حسابات بعملات مختلفة.';
+
+  @override
+  String get expensesExchangeRateRefreshCta => 'تحديث';
+
+  @override
+  String get expensesExchangeRateSetCta => 'تخصيص';
+
+  @override
+  String get expensesExchangeRateHistoryCta => 'السجل';
+
+  @override
+  String get expensesExchangeRateLoadError => 'تعذّر تحميل أسعار الصرف.';
+
+  @override
+  String get expensesExchangeRateRefreshError =>
+      'تعذّر التحديث من المصدر. حاول لاحقاً.';
+
+  @override
+  String expensesExchangeRateRefreshSuccess(int count, String s) {
+    return 'تم التحديث من $count مصدر$s';
+  }
+
+  @override
+  String get expensesExchangeRateSetDialogTitle => 'تخصيص سعر الصرف';
+
+  @override
+  String get expensesExchangeRateSetFromLabel => 'من';
+
+  @override
+  String get expensesExchangeRateSetToLabel => 'إلى';
+
+  @override
+  String get expensesExchangeRateSetRateLabel => 'السعر';
+
+  @override
+  String get expensesExchangeRateSetRateHint => 'مثال: 1.10';
+
+  @override
+  String get expensesExchangeRateSetSave => 'حفظ';
+
+  @override
+  String get expensesExchangeRateSetCancel => 'إلغاء';
+
+  @override
+  String get expensesExchangeRateSetSaved => 'تم حفظ السعر المخصص';
+
+  @override
+  String get expensesExchangeRateSetSaveError => 'تعذّر حفظ السعر المخصص.';
+
+  @override
+  String get expensesExchangeRateSetRequired => 'الحقول من وإلى والسعر مطلوبة.';
+
+  @override
+  String get expensesExchangeRateSourceCustom => 'مخصص';
+
+  @override
+  String get expensesExchangeRateHistoryTitle => 'سعر الصرف السابق';
+
+  @override
+  String get expensesExchangeRateHistoryEmpty => 'لا يوجد سجل بعد';
+
+  @override
+  String get expensesExchangeRateRangeChip24H => '٢٤س';
+
+  @override
+  String get expensesExchangeRateRangeChip7D => '٧ي';
+
+  @override
+  String get expensesExchangeRateRangeChip30D => '٣٠ي';
+
+  @override
+  String get expensesExchangeRateRangeChip90D => '٩٠ي';
+
+  @override
+  String get expensesExchangeRateRangeChip1Y => 'سنة';
 }

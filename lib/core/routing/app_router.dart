@@ -131,6 +131,7 @@ import '../../features/expenses/ui/expenses_tag_groups_screen.dart';
 import '../../features/expenses/ui/expenses_tags_screen.dart';
 import '../../features/expenses/ui/expenses_templates_screen.dart';
 import '../../features/expenses/ui/expenses_template_form_screen.dart';
+import '../../features/expenses/ui/expenses_exchange_rates_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -925,6 +926,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                   ),
                 ],
               ),
+              GoRoute(
+                path: 'expenses/exchange-rates',
+                builder: (c, s) =>
+                    const ExpensesExchangeRatesScreen(),
+              ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.subscriptions,
@@ -1392,6 +1398,9 @@ abstract final class AppRoutes {
   static String expensesTemplateEdit(String id) =>
       '/expenses/templates/$id/edit';
 
+  // Expenses — Exchange Rates (Phase 105)
+  static const String expensesExchangeRates = '/expenses/exchange-rates';
+
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';
   static String recurringRuleCreate() => '/expenses/recurring-rules/create';
@@ -1468,6 +1477,7 @@ const _protectedPaths = <String>{
   AppRoutes.expensesTags,
   AppRoutes.expensesTagGroups,
   '/expenses/templates',
+  AppRoutes.expensesExchangeRates,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',

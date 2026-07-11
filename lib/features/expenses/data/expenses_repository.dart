@@ -748,6 +748,74 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Exchange Rates (Phase 105, API-08) ───────────────────────────────────
+
+  Future<List<ExchangeRateOut>> fetchExchangeRates({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.exchangeRates,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(ExchangeRateOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<RateFetchResult>> refreshExchangeRates({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<List<dynamic>>(
+        ExpensesApiPaths.exchangeRatesRefresh,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(RateFetchResult.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<RateHistoryOut>> fetchExchangeRateHistory(
+    ExchangeRateHistoryQuery query, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.exchangeRatesHistory,
+        queryParameters: query.toQueryParameters(),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(RateHistoryOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<ExchangeRateOut> setCustomExchangeRate(
+    String from,
+    String to,
+    SetExchangeRateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.exchangeRate(from, to),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExchangeRateOut.fromJson(response.data ?? const {});
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

@@ -9020,4 +9020,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesTemplateMatchLoadError => 'Could not search templates.';
+
+  @override
+  String get expensesExchangeRatesTitle => 'Exchange Rates';
+
+  @override
+  String get expensesExchangeRatesEmpty => 'No exchange rates yet';
+
+  @override
+  String get expensesExchangeRatesEmptyBody =>
+      'Pull to refresh once you\'ve added accounts in multiple currencies.';
+
+  @override
+  String get expensesExchangeRateRefreshCta => 'Refresh';
+
+  @override
+  String get expensesExchangeRateSetCta => 'Set custom';
+
+  @override
+  String get expensesExchangeRateHistoryCta => 'History';
+
+  @override
+  String get expensesExchangeRateLoadError => 'Could not load exchange rates.';
+
+  @override
+  String get expensesExchangeRateRefreshError =>
+      'Could not refresh from the central-bank feed. Try again later.';
+
+  @override
+  String expensesExchangeRateRefreshSuccess(int count, String s) {
+    return 'Refreshed from $count source$s';
+  }
+
+  @override
+  String get expensesExchangeRateSetDialogTitle => 'Set custom rate';
+
+  @override
+  String get expensesExchangeRateSetFromLabel => 'From';
+
+  @override
+  String get expensesExchangeRateSetToLabel => 'To';
+
+  @override
+  String get expensesExchangeRateSetRateLabel => 'Rate';
+
+  @override
+  String get expensesExchangeRateSetRateHint => 'e.g. 1.10';
+
+  @override
+  String get expensesExchangeRateSetSave => 'Save';
+
+  @override
+  String get expensesExchangeRateSetCancel => 'Cancel';
+
+  @override
+  String get expensesExchangeRateSetSaved => 'Custom rate saved';
+
+  @override
+  String get expensesExchangeRateSetSaveError =>
+      'Could not save the custom rate.';
+
+  @override
+  String get expensesExchangeRateSetRequired =>
+      'From, to, and rate are required.';
+
+  @override
+  String get expensesExchangeRateSourceCustom => 'Custom';
+
+  @override
+  String get expensesExchangeRateHistoryTitle => 'Rate history';
+
+  @override
+  String get expensesExchangeRateHistoryEmpty => 'No history yet';
+
+  @override
+  String get expensesExchangeRateRangeChip24H => '24H';
+
+  @override
+  String get expensesExchangeRateRangeChip7D => '7D';
+
+  @override
+  String get expensesExchangeRateRangeChip30D => '30D';
+
+  @override
+  String get expensesExchangeRateRangeChip90D => '90D';
+
+  @override
+  String get expensesExchangeRateRangeChip1Y => '1Y';
 }

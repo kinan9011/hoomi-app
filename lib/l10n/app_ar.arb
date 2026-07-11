@@ -2936,5 +2936,38 @@
   "expensesTemplateMatchTitle": "مطابقة قالب",
   "expensesTemplateMatchHint": "الصق اسم المستفيد أو الوصف",
   "expensesTemplateMatchEmpty": "لا توجد قوالب مطابقة",
-  "expensesTemplateMatchLoadError": "تعذّر البحث في القوالب."
+  "expensesTemplateMatchLoadError": "تعذّر البحث في القوالب.",
+  "expensesExchangeRatesTitle": "أسعار الصرف",
+  "expensesExchangeRatesEmpty": "لا توجد أسعار صرف بعد",
+  "expensesExchangeRatesEmptyBody": "حدّث الأسعار بعد إضافة حسابات بعملات مختلفة.",
+  "expensesExchangeRateRefreshCta": "تحديث",
+  "expensesExchangeRateSetCta": "تخصيص",
+  "expensesExchangeRateHistoryCta": "السجل",
+  "expensesExchangeRateLoadError": "تعذّر تحميل أسعار الصرف.",
+  "expensesExchangeRateRefreshError": "تعذّر التحديث من المصدر. حاول لاحقاً.",
+  "expensesExchangeRateRefreshSuccess": "تم التحديث من {count} مصدر{s}",
+  "@expensesExchangeRateRefreshSuccess": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "s": { "type": "String" }
+    }
+  },
+  "expensesExchangeRateSetDialogTitle": "تخصيص سعر الصرف",
+  "expensesExchangeRateSetFromLabel": "من",
+  "expensesExchangeRateSetToLabel": "إلى",
+  "expensesExchangeRateSetRateLabel": "السعر",
+  "expensesExchangeRateSetRateHint": "مثال: 1.10",
+  "expensesExchangeRateSetSave": "حفظ",
+  "expensesExchangeRateSetCancel": "إلغاء",
+  "expensesExchangeRateSetSaved": "تم حفظ السعر المخصص",
+  "expensesExchangeRateSetSaveError": "تعذّر حفظ السعر المخصص.",
+  "expensesExchangeRateSetRequired": "الحقول من وإلى والسعر مطلوبة.",
+  "expensesExchangeRateSourceCustom": "مخصص",
+  "expensesExchangeRateHistoryTitle": "سعر الصرف السابق",
+  "expensesExchangeRateHistoryEmpty": "لا يوجد سجل بعد",
+  "expensesExchangeRateRangeChip24H": "٢٤س",
+  "expensesExchangeRateRangeChip7D": "٧ي",
+  "expensesExchangeRateRangeChip30D": "٣٠ي",
+  "expensesExchangeRateRangeChip90D": "٩٠ي",
+  "expensesExchangeRateRangeChip1Y": "سنة"
 }

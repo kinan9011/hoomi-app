@@ -12396,3 +12396,1141 @@ abstract class _BudgetOut implements BudgetOut {
   _$$BudgetOutImplCopyWith<_$BudgetOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ExchangeRateOut _$ExchangeRateOutFromJson(Map<String, dynamic> json) {
+  return _ExchangeRateOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExchangeRateOut {
+  @JsonKey(name: 'from_currency')
+  String get fromCurrency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'to_currency')
+  String get toCurrency => throw _privateConstructorUsedError;
+  String get rate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'source_name')
+  String get sourceName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fetched_at_ms')
+  int get fetchedAtMs => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_custom')
+  bool get isCustom => throw _privateConstructorUsedError;
+
+  /// Serializes this ExchangeRateOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExchangeRateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExchangeRateOutCopyWith<ExchangeRateOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExchangeRateOutCopyWith<$Res> {
+  factory $ExchangeRateOutCopyWith(
+    ExchangeRateOut value,
+    $Res Function(ExchangeRateOut) then,
+  ) = _$ExchangeRateOutCopyWithImpl<$Res, ExchangeRateOut>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'from_currency') String fromCurrency,
+    @JsonKey(name: 'to_currency') String toCurrency,
+    String rate,
+    @JsonKey(name: 'source_name') String sourceName,
+    @JsonKey(name: 'fetched_at_ms') int fetchedAtMs,
+    @JsonKey(name: 'is_custom') bool isCustom,
+  });
+}
+
+/// @nodoc
+class _$ExchangeRateOutCopyWithImpl<$Res, $Val extends ExchangeRateOut>
+    implements $ExchangeRateOutCopyWith<$Res> {
+  _$ExchangeRateOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExchangeRateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? fromCurrency = null,
+    Object? toCurrency = null,
+    Object? rate = null,
+    Object? sourceName = null,
+    Object? fetchedAtMs = null,
+    Object? isCustom = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            fromCurrency: null == fromCurrency
+                ? _value.fromCurrency
+                : fromCurrency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            toCurrency: null == toCurrency
+                ? _value.toCurrency
+                : toCurrency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            rate: null == rate
+                ? _value.rate
+                : rate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            sourceName: null == sourceName
+                ? _value.sourceName
+                : sourceName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fetchedAtMs: null == fetchedAtMs
+                ? _value.fetchedAtMs
+                : fetchedAtMs // ignore: cast_nullable_to_non_nullable
+                      as int,
+            isCustom: null == isCustom
+                ? _value.isCustom
+                : isCustom // ignore: cast_nullable_to_non_nullable
+                      as bool,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExchangeRateOutImplCopyWith<$Res>
+    implements $ExchangeRateOutCopyWith<$Res> {
+  factory _$$ExchangeRateOutImplCopyWith(
+    _$ExchangeRateOutImpl value,
+    $Res Function(_$ExchangeRateOutImpl) then,
+  ) = __$$ExchangeRateOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'from_currency') String fromCurrency,
+    @JsonKey(name: 'to_currency') String toCurrency,
+    String rate,
+    @JsonKey(name: 'source_name') String sourceName,
+    @JsonKey(name: 'fetched_at_ms') int fetchedAtMs,
+    @JsonKey(name: 'is_custom') bool isCustom,
+  });
+}
+
+/// @nodoc
+class __$$ExchangeRateOutImplCopyWithImpl<$Res>
+    extends _$ExchangeRateOutCopyWithImpl<$Res, _$ExchangeRateOutImpl>
+    implements _$$ExchangeRateOutImplCopyWith<$Res> {
+  __$$ExchangeRateOutImplCopyWithImpl(
+    _$ExchangeRateOutImpl _value,
+    $Res Function(_$ExchangeRateOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExchangeRateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? fromCurrency = null,
+    Object? toCurrency = null,
+    Object? rate = null,
+    Object? sourceName = null,
+    Object? fetchedAtMs = null,
+    Object? isCustom = null,
+  }) {
+    return _then(
+      _$ExchangeRateOutImpl(
+        fromCurrency: null == fromCurrency
+            ? _value.fromCurrency
+            : fromCurrency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        toCurrency: null == toCurrency
+            ? _value.toCurrency
+            : toCurrency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        rate: null == rate
+            ? _value.rate
+            : rate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        sourceName: null == sourceName
+            ? _value.sourceName
+            : sourceName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fetchedAtMs: null == fetchedAtMs
+            ? _value.fetchedAtMs
+            : fetchedAtMs // ignore: cast_nullable_to_non_nullable
+                  as int,
+        isCustom: null == isCustom
+            ? _value.isCustom
+            : isCustom // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExchangeRateOutImpl implements _ExchangeRateOut {
+  const _$ExchangeRateOutImpl({
+    @JsonKey(name: 'from_currency') required this.fromCurrency,
+    @JsonKey(name: 'to_currency') required this.toCurrency,
+    required this.rate,
+    @JsonKey(name: 'source_name') required this.sourceName,
+    @JsonKey(name: 'fetched_at_ms') required this.fetchedAtMs,
+    @JsonKey(name: 'is_custom') required this.isCustom,
+  });
+
+  factory _$ExchangeRateOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExchangeRateOutImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'from_currency')
+  final String fromCurrency;
+  @override
+  @JsonKey(name: 'to_currency')
+  final String toCurrency;
+  @override
+  final String rate;
+  @override
+  @JsonKey(name: 'source_name')
+  final String sourceName;
+  @override
+  @JsonKey(name: 'fetched_at_ms')
+  final int fetchedAtMs;
+  @override
+  @JsonKey(name: 'is_custom')
+  final bool isCustom;
+
+  @override
+  String toString() {
+    return 'ExchangeRateOut(fromCurrency: $fromCurrency, toCurrency: $toCurrency, rate: $rate, sourceName: $sourceName, fetchedAtMs: $fetchedAtMs, isCustom: $isCustom)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExchangeRateOutImpl &&
+            (identical(other.fromCurrency, fromCurrency) ||
+                other.fromCurrency == fromCurrency) &&
+            (identical(other.toCurrency, toCurrency) ||
+                other.toCurrency == toCurrency) &&
+            (identical(other.rate, rate) || other.rate == rate) &&
+            (identical(other.sourceName, sourceName) ||
+                other.sourceName == sourceName) &&
+            (identical(other.fetchedAtMs, fetchedAtMs) ||
+                other.fetchedAtMs == fetchedAtMs) &&
+            (identical(other.isCustom, isCustom) ||
+                other.isCustom == isCustom));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    fromCurrency,
+    toCurrency,
+    rate,
+    sourceName,
+    fetchedAtMs,
+    isCustom,
+  );
+
+  /// Create a copy of ExchangeRateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExchangeRateOutImplCopyWith<_$ExchangeRateOutImpl> get copyWith =>
+      __$$ExchangeRateOutImplCopyWithImpl<_$ExchangeRateOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExchangeRateOutImplToJson(this);
+  }
+}
+
+abstract class _ExchangeRateOut implements ExchangeRateOut {
+  const factory _ExchangeRateOut({
+    @JsonKey(name: 'from_currency') required final String fromCurrency,
+    @JsonKey(name: 'to_currency') required final String toCurrency,
+    required final String rate,
+    @JsonKey(name: 'source_name') required final String sourceName,
+    @JsonKey(name: 'fetched_at_ms') required final int fetchedAtMs,
+    @JsonKey(name: 'is_custom') required final bool isCustom,
+  }) = _$ExchangeRateOutImpl;
+
+  factory _ExchangeRateOut.fromJson(Map<String, dynamic> json) =
+      _$ExchangeRateOutImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'from_currency')
+  String get fromCurrency;
+  @override
+  @JsonKey(name: 'to_currency')
+  String get toCurrency;
+  @override
+  String get rate;
+  @override
+  @JsonKey(name: 'source_name')
+  String get sourceName;
+  @override
+  @JsonKey(name: 'fetched_at_ms')
+  int get fetchedAtMs;
+  @override
+  @JsonKey(name: 'is_custom')
+  bool get isCustom;
+
+  /// Create a copy of ExchangeRateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExchangeRateOutImplCopyWith<_$ExchangeRateOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+RateFetchResult _$RateFetchResultFromJson(Map<String, dynamic> json) {
+  return _RateFetchResult.fromJson(json);
+}
+
+/// @nodoc
+mixin _$RateFetchResult {
+  String get source => throw _privateConstructorUsedError;
+  int get count => throw _privateConstructorUsedError;
+  String? get error => throw _privateConstructorUsedError;
+
+  /// Serializes this RateFetchResult to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of RateFetchResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $RateFetchResultCopyWith<RateFetchResult> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $RateFetchResultCopyWith<$Res> {
+  factory $RateFetchResultCopyWith(
+    RateFetchResult value,
+    $Res Function(RateFetchResult) then,
+  ) = _$RateFetchResultCopyWithImpl<$Res, RateFetchResult>;
+  @useResult
+  $Res call({String source, int count, String? error});
+}
+
+/// @nodoc
+class _$RateFetchResultCopyWithImpl<$Res, $Val extends RateFetchResult>
+    implements $RateFetchResultCopyWith<$Res> {
+  _$RateFetchResultCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of RateFetchResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? source = null,
+    Object? count = null,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            source: null == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String,
+            count: null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                      as int,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$RateFetchResultImplCopyWith<$Res>
+    implements $RateFetchResultCopyWith<$Res> {
+  factory _$$RateFetchResultImplCopyWith(
+    _$RateFetchResultImpl value,
+    $Res Function(_$RateFetchResultImpl) then,
+  ) = __$$RateFetchResultImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String source, int count, String? error});
+}
+
+/// @nodoc
+class __$$RateFetchResultImplCopyWithImpl<$Res>
+    extends _$RateFetchResultCopyWithImpl<$Res, _$RateFetchResultImpl>
+    implements _$$RateFetchResultImplCopyWith<$Res> {
+  __$$RateFetchResultImplCopyWithImpl(
+    _$RateFetchResultImpl _value,
+    $Res Function(_$RateFetchResultImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of RateFetchResult
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? source = null,
+    Object? count = null,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _$RateFetchResultImpl(
+        source: null == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String,
+        count: null == count
+            ? _value.count
+            : count // ignore: cast_nullable_to_non_nullable
+                  as int,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$RateFetchResultImpl implements _RateFetchResult {
+  const _$RateFetchResultImpl({
+    required this.source,
+    required this.count,
+    this.error,
+  });
+
+  factory _$RateFetchResultImpl.fromJson(Map<String, dynamic> json) =>
+      _$$RateFetchResultImplFromJson(json);
+
+  @override
+  final String source;
+  @override
+  final int count;
+  @override
+  final String? error;
+
+  @override
+  String toString() {
+    return 'RateFetchResult(source: $source, count: $count, error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RateFetchResultImpl &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.count, count) || other.count == count) &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, source, count, error);
+
+  /// Create a copy of RateFetchResult
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RateFetchResultImplCopyWith<_$RateFetchResultImpl> get copyWith =>
+      __$$RateFetchResultImplCopyWithImpl<_$RateFetchResultImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$RateFetchResultImplToJson(this);
+  }
+}
+
+abstract class _RateFetchResult implements RateFetchResult {
+  const factory _RateFetchResult({
+    required final String source,
+    required final int count,
+    final String? error,
+  }) = _$RateFetchResultImpl;
+
+  factory _RateFetchResult.fromJson(Map<String, dynamic> json) =
+      _$RateFetchResultImpl.fromJson;
+
+  @override
+  String get source;
+  @override
+  int get count;
+  @override
+  String? get error;
+
+  /// Create a copy of RateFetchResult
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RateFetchResultImplCopyWith<_$RateFetchResultImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SetExchangeRateRequest _$SetExchangeRateRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _SetExchangeRateRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SetExchangeRateRequest {
+  String get rate => throw _privateConstructorUsedError;
+
+  /// Serializes this SetExchangeRateRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SetExchangeRateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SetExchangeRateRequestCopyWith<SetExchangeRateRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SetExchangeRateRequestCopyWith<$Res> {
+  factory $SetExchangeRateRequestCopyWith(
+    SetExchangeRateRequest value,
+    $Res Function(SetExchangeRateRequest) then,
+  ) = _$SetExchangeRateRequestCopyWithImpl<$Res, SetExchangeRateRequest>;
+  @useResult
+  $Res call({String rate});
+}
+
+/// @nodoc
+class _$SetExchangeRateRequestCopyWithImpl<
+  $Res,
+  $Val extends SetExchangeRateRequest
+>
+    implements $SetExchangeRateRequestCopyWith<$Res> {
+  _$SetExchangeRateRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SetExchangeRateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? rate = null}) {
+    return _then(
+      _value.copyWith(
+            rate: null == rate
+                ? _value.rate
+                : rate // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SetExchangeRateRequestImplCopyWith<$Res>
+    implements $SetExchangeRateRequestCopyWith<$Res> {
+  factory _$$SetExchangeRateRequestImplCopyWith(
+    _$SetExchangeRateRequestImpl value,
+    $Res Function(_$SetExchangeRateRequestImpl) then,
+  ) = __$$SetExchangeRateRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String rate});
+}
+
+/// @nodoc
+class __$$SetExchangeRateRequestImplCopyWithImpl<$Res>
+    extends
+        _$SetExchangeRateRequestCopyWithImpl<$Res, _$SetExchangeRateRequestImpl>
+    implements _$$SetExchangeRateRequestImplCopyWith<$Res> {
+  __$$SetExchangeRateRequestImplCopyWithImpl(
+    _$SetExchangeRateRequestImpl _value,
+    $Res Function(_$SetExchangeRateRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SetExchangeRateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? rate = null}) {
+    return _then(
+      _$SetExchangeRateRequestImpl(
+        rate: null == rate
+            ? _value.rate
+            : rate // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SetExchangeRateRequestImpl implements _SetExchangeRateRequest {
+  const _$SetExchangeRateRequestImpl({required this.rate});
+
+  factory _$SetExchangeRateRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SetExchangeRateRequestImplFromJson(json);
+
+  @override
+  final String rate;
+
+  @override
+  String toString() {
+    return 'SetExchangeRateRequest(rate: $rate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SetExchangeRateRequestImpl &&
+            (identical(other.rate, rate) || other.rate == rate));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, rate);
+
+  /// Create a copy of SetExchangeRateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SetExchangeRateRequestImplCopyWith<_$SetExchangeRateRequestImpl>
+  get copyWith =>
+      __$$SetExchangeRateRequestImplCopyWithImpl<_$SetExchangeRateRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SetExchangeRateRequestImplToJson(this);
+  }
+}
+
+abstract class _SetExchangeRateRequest implements SetExchangeRateRequest {
+  const factory _SetExchangeRateRequest({required final String rate}) =
+      _$SetExchangeRateRequestImpl;
+
+  factory _SetExchangeRateRequest.fromJson(Map<String, dynamic> json) =
+      _$SetExchangeRateRequestImpl.fromJson;
+
+  @override
+  String get rate;
+
+  /// Create a copy of SetExchangeRateRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SetExchangeRateRequestImplCopyWith<_$SetExchangeRateRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ExchangeRateHistoryQuery _$ExchangeRateHistoryQueryFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ExchangeRateHistoryQuery.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExchangeRateHistoryQuery {
+  @JsonKey(name: 'fromCurrency')
+  String get fromCurrency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'toCurrency')
+  String get toCurrency => throw _privateConstructorUsedError;
+  ExchangeRateHistoryRange get range => throw _privateConstructorUsedError;
+
+  /// Serializes this ExchangeRateHistoryQuery to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExchangeRateHistoryQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExchangeRateHistoryQueryCopyWith<ExchangeRateHistoryQuery> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExchangeRateHistoryQueryCopyWith<$Res> {
+  factory $ExchangeRateHistoryQueryCopyWith(
+    ExchangeRateHistoryQuery value,
+    $Res Function(ExchangeRateHistoryQuery) then,
+  ) = _$ExchangeRateHistoryQueryCopyWithImpl<$Res, ExchangeRateHistoryQuery>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'fromCurrency') String fromCurrency,
+    @JsonKey(name: 'toCurrency') String toCurrency,
+    ExchangeRateHistoryRange range,
+  });
+}
+
+/// @nodoc
+class _$ExchangeRateHistoryQueryCopyWithImpl<
+  $Res,
+  $Val extends ExchangeRateHistoryQuery
+>
+    implements $ExchangeRateHistoryQueryCopyWith<$Res> {
+  _$ExchangeRateHistoryQueryCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExchangeRateHistoryQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? fromCurrency = null,
+    Object? toCurrency = null,
+    Object? range = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            fromCurrency: null == fromCurrency
+                ? _value.fromCurrency
+                : fromCurrency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            toCurrency: null == toCurrency
+                ? _value.toCurrency
+                : toCurrency // ignore: cast_nullable_to_non_nullable
+                      as String,
+            range: null == range
+                ? _value.range
+                : range // ignore: cast_nullable_to_non_nullable
+                      as ExchangeRateHistoryRange,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExchangeRateHistoryQueryImplCopyWith<$Res>
+    implements $ExchangeRateHistoryQueryCopyWith<$Res> {
+  factory _$$ExchangeRateHistoryQueryImplCopyWith(
+    _$ExchangeRateHistoryQueryImpl value,
+    $Res Function(_$ExchangeRateHistoryQueryImpl) then,
+  ) = __$$ExchangeRateHistoryQueryImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'fromCurrency') String fromCurrency,
+    @JsonKey(name: 'toCurrency') String toCurrency,
+    ExchangeRateHistoryRange range,
+  });
+}
+
+/// @nodoc
+class __$$ExchangeRateHistoryQueryImplCopyWithImpl<$Res>
+    extends
+        _$ExchangeRateHistoryQueryCopyWithImpl<
+          $Res,
+          _$ExchangeRateHistoryQueryImpl
+        >
+    implements _$$ExchangeRateHistoryQueryImplCopyWith<$Res> {
+  __$$ExchangeRateHistoryQueryImplCopyWithImpl(
+    _$ExchangeRateHistoryQueryImpl _value,
+    $Res Function(_$ExchangeRateHistoryQueryImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExchangeRateHistoryQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? fromCurrency = null,
+    Object? toCurrency = null,
+    Object? range = null,
+  }) {
+    return _then(
+      _$ExchangeRateHistoryQueryImpl(
+        fromCurrency: null == fromCurrency
+            ? _value.fromCurrency
+            : fromCurrency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        toCurrency: null == toCurrency
+            ? _value.toCurrency
+            : toCurrency // ignore: cast_nullable_to_non_nullable
+                  as String,
+        range: null == range
+            ? _value.range
+            : range // ignore: cast_nullable_to_non_nullable
+                  as ExchangeRateHistoryRange,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExchangeRateHistoryQueryImpl extends _ExchangeRateHistoryQuery {
+  const _$ExchangeRateHistoryQueryImpl({
+    @JsonKey(name: 'fromCurrency') required this.fromCurrency,
+    @JsonKey(name: 'toCurrency') required this.toCurrency,
+    this.range = ExchangeRateHistoryRange.d7,
+  }) : super._();
+
+  factory _$ExchangeRateHistoryQueryImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExchangeRateHistoryQueryImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'fromCurrency')
+  final String fromCurrency;
+  @override
+  @JsonKey(name: 'toCurrency')
+  final String toCurrency;
+  @override
+  @JsonKey()
+  final ExchangeRateHistoryRange range;
+
+  @override
+  String toString() {
+    return 'ExchangeRateHistoryQuery(fromCurrency: $fromCurrency, toCurrency: $toCurrency, range: $range)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExchangeRateHistoryQueryImpl &&
+            (identical(other.fromCurrency, fromCurrency) ||
+                other.fromCurrency == fromCurrency) &&
+            (identical(other.toCurrency, toCurrency) ||
+                other.toCurrency == toCurrency) &&
+            (identical(other.range, range) || other.range == range));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, fromCurrency, toCurrency, range);
+
+  /// Create a copy of ExchangeRateHistoryQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExchangeRateHistoryQueryImplCopyWith<_$ExchangeRateHistoryQueryImpl>
+  get copyWith =>
+      __$$ExchangeRateHistoryQueryImplCopyWithImpl<
+        _$ExchangeRateHistoryQueryImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExchangeRateHistoryQueryImplToJson(this);
+  }
+}
+
+abstract class _ExchangeRateHistoryQuery extends ExchangeRateHistoryQuery {
+  const factory _ExchangeRateHistoryQuery({
+    @JsonKey(name: 'fromCurrency') required final String fromCurrency,
+    @JsonKey(name: 'toCurrency') required final String toCurrency,
+    final ExchangeRateHistoryRange range,
+  }) = _$ExchangeRateHistoryQueryImpl;
+  const _ExchangeRateHistoryQuery._() : super._();
+
+  factory _ExchangeRateHistoryQuery.fromJson(Map<String, dynamic> json) =
+      _$ExchangeRateHistoryQueryImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'fromCurrency')
+  String get fromCurrency;
+  @override
+  @JsonKey(name: 'toCurrency')
+  String get toCurrency;
+  @override
+  ExchangeRateHistoryRange get range;
+
+  /// Create a copy of ExchangeRateHistoryQuery
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExchangeRateHistoryQueryImplCopyWith<_$ExchangeRateHistoryQueryImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+RateHistoryOut _$RateHistoryOutFromJson(Map<String, dynamic> json) {
+  return _RateHistoryOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$RateHistoryOut {
+  String get id => throw _privateConstructorUsedError;
+  String get rate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'sourceName')
+  String get sourceName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fetchedAtMs')
+  String get fetchedAtMs => throw _privateConstructorUsedError;
+  @JsonKey(name: 'deltaPct')
+  double get deltaPct => throw _privateConstructorUsedError;
+
+  /// Serializes this RateHistoryOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of RateHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $RateHistoryOutCopyWith<RateHistoryOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $RateHistoryOutCopyWith<$Res> {
+  factory $RateHistoryOutCopyWith(
+    RateHistoryOut value,
+    $Res Function(RateHistoryOut) then,
+  ) = _$RateHistoryOutCopyWithImpl<$Res, RateHistoryOut>;
+  @useResult
+  $Res call({
+    String id,
+    String rate,
+    @JsonKey(name: 'sourceName') String sourceName,
+    @JsonKey(name: 'fetchedAtMs') String fetchedAtMs,
+    @JsonKey(name: 'deltaPct') double deltaPct,
+  });
+}
+
+/// @nodoc
+class _$RateHistoryOutCopyWithImpl<$Res, $Val extends RateHistoryOut>
+    implements $RateHistoryOutCopyWith<$Res> {
+  _$RateHistoryOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of RateHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? rate = null,
+    Object? sourceName = null,
+    Object? fetchedAtMs = null,
+    Object? deltaPct = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            rate: null == rate
+                ? _value.rate
+                : rate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            sourceName: null == sourceName
+                ? _value.sourceName
+                : sourceName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fetchedAtMs: null == fetchedAtMs
+                ? _value.fetchedAtMs
+                : fetchedAtMs // ignore: cast_nullable_to_non_nullable
+                      as String,
+            deltaPct: null == deltaPct
+                ? _value.deltaPct
+                : deltaPct // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$RateHistoryOutImplCopyWith<$Res>
+    implements $RateHistoryOutCopyWith<$Res> {
+  factory _$$RateHistoryOutImplCopyWith(
+    _$RateHistoryOutImpl value,
+    $Res Function(_$RateHistoryOutImpl) then,
+  ) = __$$RateHistoryOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String rate,
+    @JsonKey(name: 'sourceName') String sourceName,
+    @JsonKey(name: 'fetchedAtMs') String fetchedAtMs,
+    @JsonKey(name: 'deltaPct') double deltaPct,
+  });
+}
+
+/// @nodoc
+class __$$RateHistoryOutImplCopyWithImpl<$Res>
+    extends _$RateHistoryOutCopyWithImpl<$Res, _$RateHistoryOutImpl>
+    implements _$$RateHistoryOutImplCopyWith<$Res> {
+  __$$RateHistoryOutImplCopyWithImpl(
+    _$RateHistoryOutImpl _value,
+    $Res Function(_$RateHistoryOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of RateHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? rate = null,
+    Object? sourceName = null,
+    Object? fetchedAtMs = null,
+    Object? deltaPct = null,
+  }) {
+    return _then(
+      _$RateHistoryOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        rate: null == rate
+            ? _value.rate
+            : rate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        sourceName: null == sourceName
+            ? _value.sourceName
+            : sourceName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fetchedAtMs: null == fetchedAtMs
+            ? _value.fetchedAtMs
+            : fetchedAtMs // ignore: cast_nullable_to_non_nullable
+                  as String,
+        deltaPct: null == deltaPct
+            ? _value.deltaPct
+            : deltaPct // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$RateHistoryOutImpl implements _RateHistoryOut {
+  const _$RateHistoryOutImpl({
+    required this.id,
+    required this.rate,
+    @JsonKey(name: 'sourceName') required this.sourceName,
+    @JsonKey(name: 'fetchedAtMs') required this.fetchedAtMs,
+    @JsonKey(name: 'deltaPct') required this.deltaPct,
+  });
+
+  factory _$RateHistoryOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$RateHistoryOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String rate;
+  @override
+  @JsonKey(name: 'sourceName')
+  final String sourceName;
+  @override
+  @JsonKey(name: 'fetchedAtMs')
+  final String fetchedAtMs;
+  @override
+  @JsonKey(name: 'deltaPct')
+  final double deltaPct;
+
+  @override
+  String toString() {
+    return 'RateHistoryOut(id: $id, rate: $rate, sourceName: $sourceName, fetchedAtMs: $fetchedAtMs, deltaPct: $deltaPct)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RateHistoryOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.rate, rate) || other.rate == rate) &&
+            (identical(other.sourceName, sourceName) ||
+                other.sourceName == sourceName) &&
+            (identical(other.fetchedAtMs, fetchedAtMs) ||
+                other.fetchedAtMs == fetchedAtMs) &&
+            (identical(other.deltaPct, deltaPct) ||
+                other.deltaPct == deltaPct));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, id, rate, sourceName, fetchedAtMs, deltaPct);
+
+  /// Create a copy of RateHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RateHistoryOutImplCopyWith<_$RateHistoryOutImpl> get copyWith =>
+      __$$RateHistoryOutImplCopyWithImpl<_$RateHistoryOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$RateHistoryOutImplToJson(this);
+  }
+}
+
+abstract class _RateHistoryOut implements RateHistoryOut {
+  const factory _RateHistoryOut({
+    required final String id,
+    required final String rate,
+    @JsonKey(name: 'sourceName') required final String sourceName,
+    @JsonKey(name: 'fetchedAtMs') required final String fetchedAtMs,
+    @JsonKey(name: 'deltaPct') required final double deltaPct,
+  }) = _$RateHistoryOutImpl;
+
+  factory _RateHistoryOut.fromJson(Map<String, dynamic> json) =
+      _$RateHistoryOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get rate;
+  @override
+  @JsonKey(name: 'sourceName')
+  String get sourceName;
+  @override
+  @JsonKey(name: 'fetchedAtMs')
+  String get fetchedAtMs;
+  @override
+  @JsonKey(name: 'deltaPct')
+  double get deltaPct;
+
+  /// Create a copy of RateHistoryOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RateHistoryOutImplCopyWith<_$RateHistoryOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

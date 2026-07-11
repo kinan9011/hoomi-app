@@ -6054,5 +6054,102 @@
   "expensesTemplateMatchLoadError": "Could not search templates.",
   "@expensesTemplateMatchLoadError": {
     "description": "Match dialog error message"
-  }
+  },
+  "expensesExchangeRatesTitle": "Exchange Rates",
+  "@expensesExchangeRatesTitle": {
+    "description": "Exchange rates screen title"
+  },
+  "expensesExchangeRatesEmpty": "No exchange rates yet",
+  "@expensesExchangeRatesEmpty": {
+    "description": "Exchange rates empty state title"
+  },
+  "expensesExchangeRatesEmptyBody": "Pull to refresh once you've added accounts in multiple currencies.",
+  "@expensesExchangeRatesEmptyBody": {
+    "description": "Exchange rates empty state body"
+  },
+  "expensesExchangeRateRefreshCta": "Refresh",
+  "@expensesExchangeRateRefreshCta": {
+    "description": "Refresh-now FAB / action"
+  },
+  "expensesExchangeRateSetCta": "Set custom",
+  "@expensesExchangeRateSetCta": {
+    "description": "Per-row action to set a manual override rate"
+  },
+  "expensesExchangeRateHistoryCta": "History",
+  "@expensesExchangeRateHistoryCta": {
+    "description": "Per-row action to view history chart"
+  },
+  "expensesExchangeRateLoadError": "Could not load exchange rates.",
+  "@expensesExchangeRateLoadError": {
+    "description": "List-level error message"
+  },
+  "expensesExchangeRateRefreshError": "Could not refresh from the central-bank feed. Try again later.",
+  "@expensesExchangeRateRefreshError": {
+    "description": "Refresh-action error message"
+  },
+  "expensesExchangeRateRefreshSuccess": "Refreshed from {count} source{s}",
+  "@expensesExchangeRateRefreshSuccess": {
+    "description": "Snackbar after refresh; pluralised by # sources",
+    "placeholders": {
+      "count": { "type": "int" },
+      "s": { "type": "String" }
+    }
+  },
+  "expensesExchangeRateSetDialogTitle": "Set custom rate",
+  "@expensesExchangeRateSetDialogTitle": {
+    "description": "Custom-rate set dialog title"
+  },
+  "expensesExchangeRateSetFromLabel": "From",
+  "@expensesExchangeRateSetFromLabel": {
+    "description": "From-currency input label"
+  },
+  "expensesExchangeRateSetToLabel": "To",
+  "@expensesExchangeRateSetToLabel": {
+    "description": "To-currency input label"
+  },
+  "expensesExchangeRateSetRateLabel": "Rate",
+  "@expensesExchangeRateSetRateLabel": {
+    "description": "Rate input label"
+  },
+  "expensesExchangeRateSetRateHint": "e.g. 1.10",
+  "@expensesExchangeRateSetRateHint": {
+    "description": "Rate input hint"
+  },
+  "expensesExchangeRateSetSave": "Save",
+  "@expensesExchangeRateSetSave": {
+    "description": "Save-rate button"
+  },
+  "expensesExchangeRateSetCancel": "Cancel",
+  "@expensesExchangeRateSetCancel": {
+    "description": "Cancel-rate button"
+  },
+  "expensesExchangeRateSetSaved": "Custom rate saved",
+  "@expensesExchangeRateSetSaved": {
+    "description": "Snackbar after successful set"
+  },
+  "expensesExchangeRateSetSaveError": "Could not save the custom rate.",
+  "@expensesExchangeRateSetSaveError": {
+    "description": "Snackbar after failed set"
+  },
+  "expensesExchangeRateSetRequired": "From, to, and rate are required.",
+  "@expensesExchangeRateSetRequired": {
+    "description": "Validator message when fields empty"
+  },
+  "expensesExchangeRateSourceCustom": "Custom",
+  "@expensesExchangeRateSourceCustom": {
+    "description": "Suffix shown on manually-overridden rows"
+  },
+  "expensesExchangeRateHistoryTitle": "Rate history",
+  "@expensesExchangeRateHistoryTitle": {
+    "description": "History chart card title"
+  },
+  "expensesExchangeRateHistoryEmpty": "No history yet",
+  "@expensesExchangeRateHistoryEmpty": {
+    "description": "History card empty state"
+  },
+  "expensesExchangeRateRangeChip24H": "24H",
+  "expensesExchangeRateRangeChip7D": "7D",
+  "expensesExchangeRateRangeChip30D": "30D",
+  "expensesExchangeRateRangeChip90D": "90D",
+  "expensesExchangeRateRangeChip1Y": "1Y"
 }
