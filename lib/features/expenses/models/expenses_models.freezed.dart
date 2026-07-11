@@ -2972,104 +2972,84 @@ abstract class _CategoryOut implements CategoryOut {
       throw _privateConstructorUsedError;
 }
 
-TransactionOut _$TransactionOutFromJson(Map<String, dynamic> json) {
-  return _TransactionOut.fromJson(json);
+TagOut _$TagOutFromJson(Map<String, dynamic> json) {
+  return _TagOut.fromJson(json);
 }
 
 /// @nodoc
-mixin _$TransactionOut {
+mixin _$TagOut {
   String get id => throw _privateConstructorUsedError;
-  @JsonKey(name: 'accountId')
-  String get accountId => throw _privateConstructorUsedError;
-  String get amount => throw _privateConstructorUsedError;
-  TransactionType get type => throw _privateConstructorUsedError;
-  @JsonKey(name: 'categoryId')
-  String? get categoryId => throw _privateConstructorUsedError;
-  String get payee => throw _privateConstructorUsedError;
-  String get comment => throw _privateConstructorUsedError;
-  @JsonKey(name: 'sourceAccountId')
-  String? get sourceAccountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'destinationAccountId')
-  String? get destinationAccountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'destinationAmount')
-  String? get destinationAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'rate')
-  String? get rate => throw _privateConstructorUsedError;
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get date => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String get color => throw _privateConstructorUsedError;
+  int get displayOrder => throw _privateConstructorUsedError;
+  bool get hidden => throw _privateConstructorUsedError;
+  bool get deleted => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
 
-  /// Serializes this TransactionOut to a JSON map.
+  /// Serializes this TagOut to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of TransactionOut
+  /// Create a copy of TagOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $TransactionOutCopyWith<TransactionOut> get copyWith =>
-      throw _privateConstructorUsedError;
+  $TagOutCopyWith<TagOut> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $TransactionOutCopyWith<$Res> {
-  factory $TransactionOutCopyWith(
-    TransactionOut value,
-    $Res Function(TransactionOut) then,
-  ) = _$TransactionOutCopyWithImpl<$Res, TransactionOut>;
+abstract class $TagOutCopyWith<$Res> {
+  factory $TagOutCopyWith(TagOut value, $Res Function(TagOut) then) =
+      _$TagOutCopyWithImpl<$Res, TagOut>;
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'accountId') String accountId,
-    String amount,
-    TransactionType type,
-    @JsonKey(name: 'categoryId') String? categoryId,
-    String payee,
-    String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? date,
+    String name,
+    String color,
+    int displayOrder,
+    bool hidden,
+    bool deleted,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   });
 }
 
 /// @nodoc
-class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
-    implements $TransactionOutCopyWith<$Res> {
-  _$TransactionOutCopyWithImpl(this._value, this._then);
+class _$TagOutCopyWithImpl<$Res, $Val extends TagOut>
+    implements $TagOutCopyWith<$Res> {
+  _$TagOutCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of TransactionOut
+  /// Create a copy of TagOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? accountId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? payee = null,
-    Object? comment = null,
-    Object? sourceAccountId = freezed,
-    Object? destinationAccountId = freezed,
-    Object? destinationAmount = freezed,
-    Object? rate = freezed,
-    Object? date = freezed,
+    Object? name = null,
+    Object? color = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? tagGroupId = freezed,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -3077,53 +3057,37 @@ class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            accountId: null == accountId
-                ? _value.accountId
-                : accountId // ignore: cast_nullable_to_non_nullable
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
                       as String,
-            type: null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as TransactionType,
-            categoryId: freezed == categoryId
-                ? _value.categoryId
-                : categoryId // ignore: cast_nullable_to_non_nullable
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            hidden: null == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            deleted: null == deleted
+                ? _value.deleted
+                : deleted // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            tagGroupId: freezed == tagGroupId
+                ? _value.tagGroupId
+                : tagGroupId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            payee: null == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
-                      as String,
-            comment: null == comment
-                ? _value.comment
-                : comment // ignore: cast_nullable_to_non_nullable
-                      as String,
-            sourceAccountId: freezed == sourceAccountId
-                ? _value.sourceAccountId
-                : sourceAccountId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            destinationAccountId: freezed == destinationAccountId
-                ? _value.destinationAccountId
-                : destinationAccountId // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            destinationAmount: freezed == destinationAmount
-                ? _value.destinationAmount
-                : destinationAmount // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            rate: freezed == rate
-                ? _value.rate
-                : rate // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            date: freezed == date
-                ? _value.date
-                : date // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
                       as DateTime?,
           )
           as $Val,
@@ -3132,120 +3096,95 @@ class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
 }
 
 /// @nodoc
-abstract class _$$TransactionOutImplCopyWith<$Res>
-    implements $TransactionOutCopyWith<$Res> {
-  factory _$$TransactionOutImplCopyWith(
-    _$TransactionOutImpl value,
-    $Res Function(_$TransactionOutImpl) then,
-  ) = __$$TransactionOutImplCopyWithImpl<$Res>;
+abstract class _$$TagOutImplCopyWith<$Res> implements $TagOutCopyWith<$Res> {
+  factory _$$TagOutImplCopyWith(
+    _$TagOutImpl value,
+    $Res Function(_$TagOutImpl) then,
+  ) = __$$TagOutImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
     String id,
-    @JsonKey(name: 'accountId') String accountId,
-    String amount,
-    TransactionType type,
-    @JsonKey(name: 'categoryId') String? categoryId,
-    String payee,
-    String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    DateTime? date,
+    String name,
+    String color,
+    int displayOrder,
+    bool hidden,
+    bool deleted,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
   });
 }
 
 /// @nodoc
-class __$$TransactionOutImplCopyWithImpl<$Res>
-    extends _$TransactionOutCopyWithImpl<$Res, _$TransactionOutImpl>
-    implements _$$TransactionOutImplCopyWith<$Res> {
-  __$$TransactionOutImplCopyWithImpl(
-    _$TransactionOutImpl _value,
-    $Res Function(_$TransactionOutImpl) _then,
+class __$$TagOutImplCopyWithImpl<$Res>
+    extends _$TagOutCopyWithImpl<$Res, _$TagOutImpl>
+    implements _$$TagOutImplCopyWith<$Res> {
+  __$$TagOutImplCopyWithImpl(
+    _$TagOutImpl _value,
+    $Res Function(_$TagOutImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of TransactionOut
+  /// Create a copy of TagOut
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? id = null,
-    Object? accountId = null,
-    Object? amount = null,
-    Object? type = null,
-    Object? categoryId = freezed,
-    Object? payee = null,
-    Object? comment = null,
-    Object? sourceAccountId = freezed,
-    Object? destinationAccountId = freezed,
-    Object? destinationAmount = freezed,
-    Object? rate = freezed,
-    Object? date = freezed,
+    Object? name = null,
+    Object? color = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? tagGroupId = freezed,
     Object? createdAt = freezed,
+    Object? updatedAt = freezed,
   }) {
     return _then(
-      _$TransactionOutImpl(
+      _$TagOutImpl(
         id: null == id
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        accountId: null == accountId
-            ? _value.accountId
-            : accountId // ignore: cast_nullable_to_non_nullable
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
                   as String,
-        type: null == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as TransactionType,
-        categoryId: freezed == categoryId
-            ? _value.categoryId
-            : categoryId // ignore: cast_nullable_to_non_nullable
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        hidden: null == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        deleted: null == deleted
+            ? _value.deleted
+            : deleted // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        tagGroupId: freezed == tagGroupId
+            ? _value.tagGroupId
+            : tagGroupId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        payee: null == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
-                  as String,
-        comment: null == comment
-            ? _value.comment
-            : comment // ignore: cast_nullable_to_non_nullable
-                  as String,
-        sourceAccountId: freezed == sourceAccountId
-            ? _value.sourceAccountId
-            : sourceAccountId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        destinationAccountId: freezed == destinationAccountId
-            ? _value.destinationAccountId
-            : destinationAccountId // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        destinationAmount: freezed == destinationAmount
-            ? _value.destinationAmount
-            : destinationAmount // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        rate: freezed == rate
-            ? _value.rate
-            : rate // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        date: freezed == date
-            ? _value.date
-            : date // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
                   as DateTime?,
       ),
     );
@@ -3254,100 +3193,79 @@ class __$$TransactionOutImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$TransactionOutImpl implements _TransactionOut {
-  const _$TransactionOutImpl({
+class _$TagOutImpl implements _TagOut {
+  const _$TagOutImpl({
     required this.id,
-    @JsonKey(name: 'accountId') required this.accountId,
-    required this.amount,
-    required this.type,
-    @JsonKey(name: 'categoryId') this.categoryId,
-    this.payee = '',
-    this.comment = '',
-    @JsonKey(name: 'sourceAccountId') this.sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') this.destinationAccountId,
-    @JsonKey(name: 'destinationAmount') this.destinationAmount,
-    @JsonKey(name: 'rate') this.rate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    this.date,
+    required this.name,
+    this.color = '#9E9E9E',
+    this.displayOrder = 0,
+    this.hidden = false,
+    this.deleted = false,
+    @JsonKey(name: 'tagGroupId') this.tagGroupId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
     )
     this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
   });
 
-  factory _$TransactionOutImpl.fromJson(Map<String, dynamic> json) =>
-      _$$TransactionOutImplFromJson(json);
+  factory _$TagOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagOutImplFromJson(json);
 
   @override
   final String id;
   @override
-  @JsonKey(name: 'accountId')
-  final String accountId;
-  @override
-  final String amount;
-  @override
-  final TransactionType type;
-  @override
-  @JsonKey(name: 'categoryId')
-  final String? categoryId;
+  final String name;
   @override
   @JsonKey()
-  final String payee;
+  final String color;
   @override
   @JsonKey()
-  final String comment;
+  final int displayOrder;
   @override
-  @JsonKey(name: 'sourceAccountId')
-  final String? sourceAccountId;
+  @JsonKey()
+  final bool hidden;
   @override
-  @JsonKey(name: 'destinationAccountId')
-  final String? destinationAccountId;
+  @JsonKey()
+  final bool deleted;
   @override
-  @JsonKey(name: 'destinationAmount')
-  final String? destinationAmount;
-  @override
-  @JsonKey(name: 'rate')
-  final String? rate;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  final DateTime? date;
+  @JsonKey(name: 'tagGroupId')
+  final String? tagGroupId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
 
   @override
   String toString() {
-    return 'TransactionOut(id: $id, accountId: $accountId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, sourceAccountId: $sourceAccountId, destinationAccountId: $destinationAccountId, destinationAmount: $destinationAmount, rate: $rate, date: $date, createdAt: $createdAt)';
+    return 'TagOut(id: $id, name: $name, color: $color, displayOrder: $displayOrder, hidden: $hidden, deleted: $deleted, tagGroupId: $tagGroupId, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$TransactionOutImpl &&
+            other is _$TagOutImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.accountId, accountId) ||
-                other.accountId == accountId) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
-            (identical(other.comment, comment) || other.comment == comment) &&
-            (identical(other.sourceAccountId, sourceAccountId) ||
-                other.sourceAccountId == sourceAccountId) &&
-            (identical(other.destinationAccountId, destinationAccountId) ||
-                other.destinationAccountId == destinationAccountId) &&
-            (identical(other.destinationAmount, destinationAmount) ||
-                other.destinationAmount == destinationAmount) &&
-            (identical(other.rate, rate) || other.rate == rate) &&
-            (identical(other.date, date) || other.date == date) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
+            (identical(other.deleted, deleted) || other.deleted == deleted) &&
+            (identical(other.tagGroupId, tagGroupId) ||
+                other.tagGroupId == tagGroupId) &&
             (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -3355,106 +3273,427 @@ class _$TransactionOutImpl implements _TransactionOut {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    accountId,
-    amount,
-    type,
-    categoryId,
-    payee,
-    comment,
-    sourceAccountId,
-    destinationAccountId,
-    destinationAmount,
-    rate,
-    date,
+    name,
+    color,
+    displayOrder,
+    hidden,
+    deleted,
+    tagGroupId,
     createdAt,
+    updatedAt,
   );
 
-  /// Create a copy of TransactionOut
+  /// Create a copy of TagOut
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$TransactionOutImplCopyWith<_$TransactionOutImpl> get copyWith =>
-      __$$TransactionOutImplCopyWithImpl<_$TransactionOutImpl>(
+  _$$TagOutImplCopyWith<_$TagOutImpl> get copyWith =>
+      __$$TagOutImplCopyWithImpl<_$TagOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagOutImplToJson(this);
+  }
+}
+
+abstract class _TagOut implements TagOut {
+  const factory _TagOut({
+    required final String id,
+    required final String name,
+    final String color,
+    final int displayOrder,
+    final bool hidden,
+    final bool deleted,
+    @JsonKey(name: 'tagGroupId') final String? tagGroupId,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$TagOutImpl;
+
+  factory _TagOut.fromJson(Map<String, dynamic> json) = _$TagOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String get color;
+  @override
+  int get displayOrder;
+  @override
+  bool get hidden;
+  @override
+  bool get deleted;
+  @override
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of TagOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagOutImplCopyWith<_$TagOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+AssignTagsRequest _$AssignTagsRequestFromJson(Map<String, dynamic> json) {
+  return _AssignTagsRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$AssignTagsRequest {
+  List<String> get tagIds => throw _privateConstructorUsedError;
+
+  /// Serializes this AssignTagsRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of AssignTagsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $AssignTagsRequestCopyWith<AssignTagsRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $AssignTagsRequestCopyWith<$Res> {
+  factory $AssignTagsRequestCopyWith(
+    AssignTagsRequest value,
+    $Res Function(AssignTagsRequest) then,
+  ) = _$AssignTagsRequestCopyWithImpl<$Res, AssignTagsRequest>;
+  @useResult
+  $Res call({List<String> tagIds});
+}
+
+/// @nodoc
+class _$AssignTagsRequestCopyWithImpl<$Res, $Val extends AssignTagsRequest>
+    implements $AssignTagsRequestCopyWith<$Res> {
+  _$AssignTagsRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of AssignTagsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? tagIds = null}) {
+    return _then(
+      _value.copyWith(
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$AssignTagsRequestImplCopyWith<$Res>
+    implements $AssignTagsRequestCopyWith<$Res> {
+  factory _$$AssignTagsRequestImplCopyWith(
+    _$AssignTagsRequestImpl value,
+    $Res Function(_$AssignTagsRequestImpl) then,
+  ) = __$$AssignTagsRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<String> tagIds});
+}
+
+/// @nodoc
+class __$$AssignTagsRequestImplCopyWithImpl<$Res>
+    extends _$AssignTagsRequestCopyWithImpl<$Res, _$AssignTagsRequestImpl>
+    implements _$$AssignTagsRequestImplCopyWith<$Res> {
+  __$$AssignTagsRequestImplCopyWithImpl(
+    _$AssignTagsRequestImpl _value,
+    $Res Function(_$AssignTagsRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AssignTagsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? tagIds = null}) {
+    return _then(
+      _$AssignTagsRequestImpl(
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$AssignTagsRequestImpl implements _AssignTagsRequest {
+  const _$AssignTagsRequestImpl({final List<String> tagIds = const <String>[]})
+    : _tagIds = tagIds;
+
+  factory _$AssignTagsRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AssignTagsRequestImplFromJson(json);
+
+  final List<String> _tagIds;
+  @override
+  @JsonKey()
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  String toString() {
+    return 'AssignTagsRequest(tagIds: $tagIds)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AssignTagsRequestImpl &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_tagIds));
+
+  /// Create a copy of AssignTagsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AssignTagsRequestImplCopyWith<_$AssignTagsRequestImpl> get copyWith =>
+      __$$AssignTagsRequestImplCopyWithImpl<_$AssignTagsRequestImpl>(
         this,
         _$identity,
       );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TransactionOutImplToJson(this);
+    return _$$AssignTagsRequestImplToJson(this);
   }
 }
 
-abstract class _TransactionOut implements TransactionOut {
-  const factory _TransactionOut({
-    required final String id,
-    @JsonKey(name: 'accountId') required final String accountId,
-    required final String amount,
-    required final TransactionType type,
+abstract class _AssignTagsRequest implements AssignTagsRequest {
+  const factory _AssignTagsRequest({final List<String> tagIds}) =
+      _$AssignTagsRequestImpl;
+
+  factory _AssignTagsRequest.fromJson(Map<String, dynamic> json) =
+      _$AssignTagsRequestImpl.fromJson;
+
+  @override
+  List<String> get tagIds;
+
+  /// Create a copy of AssignTagsRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AssignTagsRequestImplCopyWith<_$AssignTagsRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TransactionSplitLine _$TransactionSplitLineFromJson(Map<String, dynamic> json) {
+  return _TransactionSplitLine.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TransactionSplitLine {
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+
+  /// Serializes this TransactionSplitLine to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TransactionSplitLine
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TransactionSplitLineCopyWith<TransactionSplitLine> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TransactionSplitLineCopyWith<$Res> {
+  factory $TransactionSplitLineCopyWith(
+    TransactionSplitLine value,
+    $Res Function(TransactionSplitLine) then,
+  ) = _$TransactionSplitLineCopyWithImpl<$Res, TransactionSplitLine>;
+  @useResult
+  $Res call({@JsonKey(name: 'categoryId') String? categoryId, String amount});
+}
+
+/// @nodoc
+class _$TransactionSplitLineCopyWithImpl<
+  $Res,
+  $Val extends TransactionSplitLine
+>
+    implements $TransactionSplitLineCopyWith<$Res> {
+  _$TransactionSplitLineCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TransactionSplitLine
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? categoryId = freezed, Object? amount = null}) {
+    return _then(
+      _value.copyWith(
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TransactionSplitLineImplCopyWith<$Res>
+    implements $TransactionSplitLineCopyWith<$Res> {
+  factory _$$TransactionSplitLineImplCopyWith(
+    _$TransactionSplitLineImpl value,
+    $Res Function(_$TransactionSplitLineImpl) then,
+  ) = __$$TransactionSplitLineImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({@JsonKey(name: 'categoryId') String? categoryId, String amount});
+}
+
+/// @nodoc
+class __$$TransactionSplitLineImplCopyWithImpl<$Res>
+    extends _$TransactionSplitLineCopyWithImpl<$Res, _$TransactionSplitLineImpl>
+    implements _$$TransactionSplitLineImplCopyWith<$Res> {
+  __$$TransactionSplitLineImplCopyWithImpl(
+    _$TransactionSplitLineImpl _value,
+    $Res Function(_$TransactionSplitLineImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TransactionSplitLine
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? categoryId = freezed, Object? amount = null}) {
+    return _then(
+      _$TransactionSplitLineImpl(
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TransactionSplitLineImpl implements _TransactionSplitLine {
+  const _$TransactionSplitLineImpl({
+    @JsonKey(name: 'categoryId') this.categoryId,
+    this.amount = '0',
+  });
+
+  factory _$TransactionSplitLineImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TransactionSplitLineImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  @JsonKey()
+  final String amount;
+
+  @override
+  String toString() {
+    return 'TransactionSplitLine(categoryId: $categoryId, amount: $amount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TransactionSplitLineImpl &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, categoryId, amount);
+
+  /// Create a copy of TransactionSplitLine
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TransactionSplitLineImplCopyWith<_$TransactionSplitLineImpl>
+  get copyWith =>
+      __$$TransactionSplitLineImplCopyWithImpl<_$TransactionSplitLineImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TransactionSplitLineImplToJson(this);
+  }
+}
+
+abstract class _TransactionSplitLine implements TransactionSplitLine {
+  const factory _TransactionSplitLine({
     @JsonKey(name: 'categoryId') final String? categoryId,
-    final String payee,
-    final String comment,
-    @JsonKey(name: 'sourceAccountId') final String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') final String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') final String? destinationAmount,
-    @JsonKey(name: 'rate') final String? rate,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? date,
-    @JsonKey(
-      fromJson: _nullableDateTimeFromJson,
-      toJson: _nullableDateTimeToJson,
-    )
-    final DateTime? createdAt,
-  }) = _$TransactionOutImpl;
+    final String amount,
+  }) = _$TransactionSplitLineImpl;
 
-  factory _TransactionOut.fromJson(Map<String, dynamic> json) =
-      _$TransactionOutImpl.fromJson;
+  factory _TransactionSplitLine.fromJson(Map<String, dynamic> json) =
+      _$TransactionSplitLineImpl.fromJson;
 
-  @override
-  String get id;
-  @override
-  @JsonKey(name: 'accountId')
-  String get accountId;
-  @override
-  String get amount;
-  @override
-  TransactionType get type;
   @override
   @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
-  String get payee;
-  @override
-  String get comment;
-  @override
-  @JsonKey(name: 'sourceAccountId')
-  String? get sourceAccountId;
-  @override
-  @JsonKey(name: 'destinationAccountId')
-  String? get destinationAccountId;
-  @override
-  @JsonKey(name: 'destinationAmount')
-  String? get destinationAmount;
-  @override
-  @JsonKey(name: 'rate')
-  String? get rate;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get date;
-  @override
-  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-  DateTime? get createdAt;
+  String get amount;
 
-  /// Create a copy of TransactionOut
+  /// Create a copy of TransactionSplitLine
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TransactionOutImplCopyWith<_$TransactionOutImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$TransactionSplitLineImplCopyWith<_$TransactionSplitLineImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 TransactionCreate _$TransactionCreateFromJson(Map<String, dynamic> json) {
@@ -3463,23 +3702,37 @@ TransactionCreate _$TransactionCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$TransactionCreate {
+  TransactionType get type => throw _privateConstructorUsedError;
   @JsonKey(name: 'accountId')
   String get accountId => throw _privateConstructorUsedError;
-  String get amount => throw _privateConstructorUsedError;
-  TransactionType get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
-  String get payee => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAmount')
+  String get destAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset => throw _privateConstructorUsedError;
   String get comment => throw _privateConstructorUsedError;
-  @JsonKey(name: 'sourceAccountId')
-  String? get sourceAccountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'destinationAccountId')
-  String? get destinationAccountId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'destinationAmount')
-  String? get destinationAmount => throw _privateConstructorUsedError;
-  @JsonKey(name: 'rate')
-  String? get rate => throw _privateConstructorUsedError;
-  DateTime? get date => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String? get locationName => throw _privateConstructorUsedError;
+  String get merchant => throw _privateConstructorUsedError;
+  TransactionStatus? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referenceId')
+  String? get referenceId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'batchId')
+  String? get batchId => throw _privateConstructorUsedError;
 
   /// Serializes this TransactionCreate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3499,17 +3752,24 @@ abstract class $TransactionCreateCopyWith<$Res> {
   ) = _$TransactionCreateCopyWithImpl<$Res, TransactionCreate>;
   @useResult
   $Res call({
-    @JsonKey(name: 'accountId') String accountId,
-    String amount,
     TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    String payee,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
     String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
   });
 }
 
@@ -3528,64 +3788,99 @@ class _$TransactionCreateCopyWithImpl<$Res, $Val extends TransactionCreate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? accountId = null,
-    Object? amount = null,
     Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
     Object? categoryId = freezed,
-    Object? payee = null,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
     Object? comment = null,
-    Object? sourceAccountId = freezed,
-    Object? destinationAccountId = freezed,
-    Object? destinationAmount = freezed,
-    Object? rate = freezed,
-    Object? date = freezed,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = freezed,
+    Object? referenceId = freezed,
+    Object? batchId = freezed,
   }) {
     return _then(
       _value.copyWith(
-            accountId: null == accountId
-                ? _value.accountId
-                : accountId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as String,
             type: null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
                       as TransactionType,
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            destAccountId: freezed == destAccountId
+                ? _value.destAccountId
+                : destAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             categoryId: freezed == categoryId
                 ? _value.categoryId
                 : categoryId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            payee: null == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
                       as String,
+            destAmount: null == destAmount
+                ? _value.destAmount
+                : destAmount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionTime: null == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            timezoneUtcOffset: null == timezoneUtcOffset
+                ? _value.timezoneUtcOffset
+                : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                      as int,
             comment: null == comment
                 ? _value.comment
                 : comment // ignore: cast_nullable_to_non_nullable
                       as String,
-            sourceAccountId: freezed == sourceAccountId
-                ? _value.sourceAccountId
-                : sourceAccountId // ignore: cast_nullable_to_non_nullable
+            hideAmount: null == hideAmount
+                ? _value.hideAmount
+                : hideAmount // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            scheduledCreated: null == scheduledCreated
+                ? _value.scheduledCreated
+                : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            geoLongitude: freezed == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            geoLatitude: freezed == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            locationName: freezed == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
                       as String?,
-            destinationAccountId: freezed == destinationAccountId
-                ? _value.destinationAccountId
-                : destinationAccountId // ignore: cast_nullable_to_non_nullable
+            merchant: null == merchant
+                ? _value.merchant
+                : merchant // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as TransactionStatus?,
+            referenceId: freezed == referenceId
+                ? _value.referenceId
+                : referenceId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            destinationAmount: freezed == destinationAmount
-                ? _value.destinationAmount
-                : destinationAmount // ignore: cast_nullable_to_non_nullable
+            batchId: freezed == batchId
+                ? _value.batchId
+                : batchId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            rate: freezed == rate
-                ? _value.rate
-                : rate // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            date: freezed == date
-                ? _value.date
-                : date // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
           )
           as $Val,
     );
@@ -3602,17 +3897,24 @@ abstract class _$$TransactionCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'accountId') String accountId,
-    String amount,
     TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    String payee,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
     String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
   });
 }
 
@@ -3630,64 +3932,99 @@ class __$$TransactionCreateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? accountId = null,
-    Object? amount = null,
     Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
     Object? categoryId = freezed,
-    Object? payee = null,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
     Object? comment = null,
-    Object? sourceAccountId = freezed,
-    Object? destinationAccountId = freezed,
-    Object? destinationAmount = freezed,
-    Object? rate = freezed,
-    Object? date = freezed,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = freezed,
+    Object? referenceId = freezed,
+    Object? batchId = freezed,
   }) {
     return _then(
       _$TransactionCreateImpl(
-        accountId: null == accountId
-            ? _value.accountId
-            : accountId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as String,
         type: null == type
             ? _value.type
             : type // ignore: cast_nullable_to_non_nullable
                   as TransactionType,
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destAccountId: freezed == destAccountId
+            ? _value.destAccountId
+            : destAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         categoryId: freezed == categoryId
             ? _value.categoryId
             : categoryId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        payee: null == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
                   as String,
+        destAmount: null == destAmount
+            ? _value.destAmount
+            : destAmount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionTime: null == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        timezoneUtcOffset: null == timezoneUtcOffset
+            ? _value.timezoneUtcOffset
+            : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                  as int,
         comment: null == comment
             ? _value.comment
             : comment // ignore: cast_nullable_to_non_nullable
                   as String,
-        sourceAccountId: freezed == sourceAccountId
-            ? _value.sourceAccountId
-            : sourceAccountId // ignore: cast_nullable_to_non_nullable
+        hideAmount: null == hideAmount
+            ? _value.hideAmount
+            : hideAmount // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scheduledCreated: null == scheduledCreated
+            ? _value.scheduledCreated
+            : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        geoLongitude: freezed == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        geoLatitude: freezed == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        locationName: freezed == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
                   as String?,
-        destinationAccountId: freezed == destinationAccountId
-            ? _value.destinationAccountId
-            : destinationAccountId // ignore: cast_nullable_to_non_nullable
+        merchant: null == merchant
+            ? _value.merchant
+            : merchant // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as TransactionStatus?,
+        referenceId: freezed == referenceId
+            ? _value.referenceId
+            : referenceId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        destinationAmount: freezed == destinationAmount
-            ? _value.destinationAmount
-            : destinationAmount // ignore: cast_nullable_to_non_nullable
+        batchId: freezed == batchId
+            ? _value.batchId
+            : batchId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        rate: freezed == rate
-            ? _value.rate
-            : rate // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        date: freezed == date
-            ? _value.date
-            : date // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
       ),
     );
   }
@@ -3697,56 +4034,84 @@ class __$$TransactionCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TransactionCreateImpl implements _TransactionCreate {
   const _$TransactionCreateImpl({
-    @JsonKey(name: 'accountId') required this.accountId,
-    required this.amount,
     required this.type,
+    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'destAccountId') this.destAccountId,
     @JsonKey(name: 'categoryId') this.categoryId,
-    this.payee = '',
+    required this.amount,
+    @JsonKey(name: 'destAmount') this.destAmount = '0',
+    @JsonKey(name: 'transactionTime') this.transactionTime = '0',
+    @JsonKey(name: 'timezoneUtcOffset') this.timezoneUtcOffset = 0,
     this.comment = '',
-    @JsonKey(name: 'sourceAccountId') this.sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') this.destinationAccountId,
-    @JsonKey(name: 'destinationAmount') this.destinationAmount,
-    @JsonKey(name: 'rate') this.rate,
-    this.date,
+    @JsonKey(name: 'hideAmount') this.hideAmount = false,
+    @JsonKey(name: 'scheduledCreated') this.scheduledCreated = false,
+    @JsonKey(name: 'geoLongitude') this.geoLongitude,
+    @JsonKey(name: 'geoLatitude') this.geoLatitude,
+    @JsonKey(name: 'locationName') this.locationName,
+    this.merchant = '',
+    this.status,
+    @JsonKey(name: 'referenceId') this.referenceId,
+    @JsonKey(name: 'batchId') this.batchId,
   });
 
   factory _$TransactionCreateImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionCreateImplFromJson(json);
 
   @override
+  final TransactionType type;
+  @override
   @JsonKey(name: 'accountId')
   final String accountId;
   @override
-  final String amount;
-  @override
-  final TransactionType type;
+  @JsonKey(name: 'destAccountId')
+  final String? destAccountId;
   @override
   @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
-  @JsonKey()
-  final String payee;
+  final String amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  final String destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  final int timezoneUtcOffset;
   @override
   @JsonKey()
   final String comment;
   @override
-  @JsonKey(name: 'sourceAccountId')
-  final String? sourceAccountId;
+  @JsonKey(name: 'hideAmount')
+  final bool hideAmount;
   @override
-  @JsonKey(name: 'destinationAccountId')
-  final String? destinationAccountId;
+  @JsonKey(name: 'scheduledCreated')
+  final bool scheduledCreated;
   @override
-  @JsonKey(name: 'destinationAmount')
-  final String? destinationAmount;
+  @JsonKey(name: 'geoLongitude')
+  final double? geoLongitude;
   @override
-  @JsonKey(name: 'rate')
-  final String? rate;
+  @JsonKey(name: 'geoLatitude')
+  final double? geoLatitude;
   @override
-  final DateTime? date;
+  @JsonKey(name: 'locationName')
+  final String? locationName;
+  @override
+  @JsonKey()
+  final String merchant;
+  @override
+  final TransactionStatus? status;
+  @override
+  @JsonKey(name: 'referenceId')
+  final String? referenceId;
+  @override
+  @JsonKey(name: 'batchId')
+  final String? batchId;
 
   @override
   String toString() {
-    return 'TransactionCreate(accountId: $accountId, amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, sourceAccountId: $sourceAccountId, destinationAccountId: $destinationAccountId, destinationAmount: $destinationAmount, rate: $rate, date: $date)';
+    return 'TransactionCreate(type: $type, accountId: $accountId, destAccountId: $destAccountId, categoryId: $categoryId, amount: $amount, destAmount: $destAmount, transactionTime: $transactionTime, timezoneUtcOffset: $timezoneUtcOffset, comment: $comment, hideAmount: $hideAmount, scheduledCreated: $scheduledCreated, geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName, merchant: $merchant, status: $status, referenceId: $referenceId, batchId: $batchId)';
   }
 
   @override
@@ -3754,39 +4119,61 @@ class _$TransactionCreateImpl implements _TransactionCreate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TransactionCreateImpl &&
+            (identical(other.type, type) || other.type == type) &&
             (identical(other.accountId, accountId) ||
                 other.accountId == accountId) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
+            (identical(other.destAccountId, destAccountId) ||
+                other.destAccountId == destAccountId) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.destAmount, destAmount) ||
+                other.destAmount == destAmount) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.timezoneUtcOffset, timezoneUtcOffset) ||
+                other.timezoneUtcOffset == timezoneUtcOffset) &&
             (identical(other.comment, comment) || other.comment == comment) &&
-            (identical(other.sourceAccountId, sourceAccountId) ||
-                other.sourceAccountId == sourceAccountId) &&
-            (identical(other.destinationAccountId, destinationAccountId) ||
-                other.destinationAccountId == destinationAccountId) &&
-            (identical(other.destinationAmount, destinationAmount) ||
-                other.destinationAmount == destinationAmount) &&
-            (identical(other.rate, rate) || other.rate == rate) &&
-            (identical(other.date, date) || other.date == date));
+            (identical(other.hideAmount, hideAmount) ||
+                other.hideAmount == hideAmount) &&
+            (identical(other.scheduledCreated, scheduledCreated) ||
+                other.scheduledCreated == scheduledCreated) &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.merchant, merchant) ||
+                other.merchant == merchant) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.referenceId, referenceId) ||
+                other.referenceId == referenceId) &&
+            (identical(other.batchId, batchId) || other.batchId == batchId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    accountId,
-    amount,
     type,
+    accountId,
+    destAccountId,
     categoryId,
-    payee,
+    amount,
+    destAmount,
+    transactionTime,
+    timezoneUtcOffset,
     comment,
-    sourceAccountId,
-    destinationAccountId,
-    destinationAmount,
-    rate,
-    date,
+    hideAmount,
+    scheduledCreated,
+    geoLongitude,
+    geoLatitude,
+    locationName,
+    merchant,
+    status,
+    referenceId,
+    batchId,
   );
 
   /// Create a copy of TransactionCreate
@@ -3808,50 +4195,78 @@ class _$TransactionCreateImpl implements _TransactionCreate {
 
 abstract class _TransactionCreate implements TransactionCreate {
   const factory _TransactionCreate({
-    @JsonKey(name: 'accountId') required final String accountId,
-    required final String amount,
     required final TransactionType type,
+    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'destAccountId') final String? destAccountId,
     @JsonKey(name: 'categoryId') final String? categoryId,
-    final String payee,
+    required final String amount,
+    @JsonKey(name: 'destAmount') final String destAmount,
+    @JsonKey(name: 'transactionTime') final String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') final int timezoneUtcOffset,
     final String comment,
-    @JsonKey(name: 'sourceAccountId') final String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') final String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') final String? destinationAmount,
-    @JsonKey(name: 'rate') final String? rate,
-    final DateTime? date,
+    @JsonKey(name: 'hideAmount') final bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') final bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') final double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') final double? geoLatitude,
+    @JsonKey(name: 'locationName') final String? locationName,
+    final String merchant,
+    final TransactionStatus? status,
+    @JsonKey(name: 'referenceId') final String? referenceId,
+    @JsonKey(name: 'batchId') final String? batchId,
   }) = _$TransactionCreateImpl;
 
   factory _TransactionCreate.fromJson(Map<String, dynamic> json) =
       _$TransactionCreateImpl.fromJson;
 
   @override
+  TransactionType get type;
+  @override
   @JsonKey(name: 'accountId')
   String get accountId;
   @override
-  String get amount;
-  @override
-  TransactionType get type;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId;
   @override
   @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
-  String get payee;
+  String get amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  String get destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset;
   @override
   String get comment;
   @override
-  @JsonKey(name: 'sourceAccountId')
-  String? get sourceAccountId;
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount;
   @override
-  @JsonKey(name: 'destinationAccountId')
-  String? get destinationAccountId;
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated;
   @override
-  @JsonKey(name: 'destinationAmount')
-  String? get destinationAmount;
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude;
   @override
-  @JsonKey(name: 'rate')
-  String? get rate;
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude;
   @override
-  DateTime? get date;
+  @JsonKey(name: 'locationName')
+  String? get locationName;
+  @override
+  String get merchant;
+  @override
+  TransactionStatus? get status;
+  @override
+  @JsonKey(name: 'referenceId')
+  String? get referenceId;
+  @override
+  @JsonKey(name: 'batchId')
+  String? get batchId;
 
   /// Create a copy of TransactionCreate
   /// with the given fields replaced by the non-null parameter values.
@@ -3861,19 +4276,661 @@ abstract class _TransactionCreate implements TransactionCreate {
       throw _privateConstructorUsedError;
 }
 
+TransactionCreateWithSplits _$TransactionCreateWithSplitsFromJson(
+  Map<String, dynamic> json,
+) {
+  return _TransactionCreateWithSplits.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TransactionCreateWithSplits {
+  TransactionType get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAmount')
+  String get destAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String? get locationName => throw _privateConstructorUsedError;
+  String get merchant => throw _privateConstructorUsedError;
+  TransactionStatus? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referenceId')
+  String? get referenceId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'batchId')
+  String? get batchId => throw _privateConstructorUsedError;
+  List<TransactionSplitLine> get splits => throw _privateConstructorUsedError;
+
+  /// Serializes this TransactionCreateWithSplits to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TransactionCreateWithSplits
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TransactionCreateWithSplitsCopyWith<TransactionCreateWithSplits>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TransactionCreateWithSplitsCopyWith<$Res> {
+  factory $TransactionCreateWithSplitsCopyWith(
+    TransactionCreateWithSplits value,
+    $Res Function(TransactionCreateWithSplits) then,
+  ) =
+      _$TransactionCreateWithSplitsCopyWithImpl<
+        $Res,
+        TransactionCreateWithSplits
+      >;
+  @useResult
+  $Res call({
+    TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
+    String comment,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
+    List<TransactionSplitLine> splits,
+  });
+}
+
+/// @nodoc
+class _$TransactionCreateWithSplitsCopyWithImpl<
+  $Res,
+  $Val extends TransactionCreateWithSplits
+>
+    implements $TransactionCreateWithSplitsCopyWith<$Res> {
+  _$TransactionCreateWithSplitsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TransactionCreateWithSplits
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
+    Object? comment = null,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = freezed,
+    Object? referenceId = freezed,
+    Object? batchId = freezed,
+    Object? splits = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as TransactionType,
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            destAccountId: freezed == destAccountId
+                ? _value.destAccountId
+                : destAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            destAmount: null == destAmount
+                ? _value.destAmount
+                : destAmount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionTime: null == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            timezoneUtcOffset: null == timezoneUtcOffset
+                ? _value.timezoneUtcOffset
+                : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                      as int,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            hideAmount: null == hideAmount
+                ? _value.hideAmount
+                : hideAmount // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            scheduledCreated: null == scheduledCreated
+                ? _value.scheduledCreated
+                : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            geoLongitude: freezed == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            geoLatitude: freezed == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            locationName: freezed == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            merchant: null == merchant
+                ? _value.merchant
+                : merchant // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as TransactionStatus?,
+            referenceId: freezed == referenceId
+                ? _value.referenceId
+                : referenceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            batchId: freezed == batchId
+                ? _value.batchId
+                : batchId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            splits: null == splits
+                ? _value.splits
+                : splits // ignore: cast_nullable_to_non_nullable
+                      as List<TransactionSplitLine>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TransactionCreateWithSplitsImplCopyWith<$Res>
+    implements $TransactionCreateWithSplitsCopyWith<$Res> {
+  factory _$$TransactionCreateWithSplitsImplCopyWith(
+    _$TransactionCreateWithSplitsImpl value,
+    $Res Function(_$TransactionCreateWithSplitsImpl) then,
+  ) = __$$TransactionCreateWithSplitsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
+    String comment,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
+    List<TransactionSplitLine> splits,
+  });
+}
+
+/// @nodoc
+class __$$TransactionCreateWithSplitsImplCopyWithImpl<$Res>
+    extends
+        _$TransactionCreateWithSplitsCopyWithImpl<
+          $Res,
+          _$TransactionCreateWithSplitsImpl
+        >
+    implements _$$TransactionCreateWithSplitsImplCopyWith<$Res> {
+  __$$TransactionCreateWithSplitsImplCopyWithImpl(
+    _$TransactionCreateWithSplitsImpl _value,
+    $Res Function(_$TransactionCreateWithSplitsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TransactionCreateWithSplits
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
+    Object? comment = null,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = freezed,
+    Object? referenceId = freezed,
+    Object? batchId = freezed,
+    Object? splits = null,
+  }) {
+    return _then(
+      _$TransactionCreateWithSplitsImpl(
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as TransactionType,
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destAccountId: freezed == destAccountId
+            ? _value.destAccountId
+            : destAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destAmount: null == destAmount
+            ? _value.destAmount
+            : destAmount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionTime: null == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        timezoneUtcOffset: null == timezoneUtcOffset
+            ? _value.timezoneUtcOffset
+            : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                  as int,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        hideAmount: null == hideAmount
+            ? _value.hideAmount
+            : hideAmount // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scheduledCreated: null == scheduledCreated
+            ? _value.scheduledCreated
+            : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        geoLongitude: freezed == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        geoLatitude: freezed == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        locationName: freezed == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        merchant: null == merchant
+            ? _value.merchant
+            : merchant // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as TransactionStatus?,
+        referenceId: freezed == referenceId
+            ? _value.referenceId
+            : referenceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        batchId: freezed == batchId
+            ? _value.batchId
+            : batchId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        splits: null == splits
+            ? _value._splits
+            : splits // ignore: cast_nullable_to_non_nullable
+                  as List<TransactionSplitLine>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TransactionCreateWithSplitsImpl
+    implements _TransactionCreateWithSplits {
+  const _$TransactionCreateWithSplitsImpl({
+    required this.type,
+    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'destAccountId') this.destAccountId,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    required this.amount,
+    @JsonKey(name: 'destAmount') this.destAmount = '0',
+    @JsonKey(name: 'transactionTime') this.transactionTime = '0',
+    @JsonKey(name: 'timezoneUtcOffset') this.timezoneUtcOffset = 0,
+    this.comment = '',
+    @JsonKey(name: 'hideAmount') this.hideAmount = false,
+    @JsonKey(name: 'scheduledCreated') this.scheduledCreated = false,
+    @JsonKey(name: 'geoLongitude') this.geoLongitude,
+    @JsonKey(name: 'geoLatitude') this.geoLatitude,
+    @JsonKey(name: 'locationName') this.locationName,
+    this.merchant = '',
+    this.status,
+    @JsonKey(name: 'referenceId') this.referenceId,
+    @JsonKey(name: 'batchId') this.batchId,
+    final List<TransactionSplitLine> splits = const <TransactionSplitLine>[],
+  }) : _splits = splits;
+
+  factory _$TransactionCreateWithSplitsImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$TransactionCreateWithSplitsImplFromJson(json);
+
+  @override
+  final TransactionType type;
+  @override
+  @JsonKey(name: 'accountId')
+  final String accountId;
+  @override
+  @JsonKey(name: 'destAccountId')
+  final String? destAccountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  final String amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  final String destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  final int timezoneUtcOffset;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  @JsonKey(name: 'hideAmount')
+  final bool hideAmount;
+  @override
+  @JsonKey(name: 'scheduledCreated')
+  final bool scheduledCreated;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  final double? geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  final double? geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  final String? locationName;
+  @override
+  @JsonKey()
+  final String merchant;
+  @override
+  final TransactionStatus? status;
+  @override
+  @JsonKey(name: 'referenceId')
+  final String? referenceId;
+  @override
+  @JsonKey(name: 'batchId')
+  final String? batchId;
+  final List<TransactionSplitLine> _splits;
+  @override
+  @JsonKey()
+  List<TransactionSplitLine> get splits {
+    if (_splits is EqualUnmodifiableListView) return _splits;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_splits);
+  }
+
+  @override
+  String toString() {
+    return 'TransactionCreateWithSplits(type: $type, accountId: $accountId, destAccountId: $destAccountId, categoryId: $categoryId, amount: $amount, destAmount: $destAmount, transactionTime: $transactionTime, timezoneUtcOffset: $timezoneUtcOffset, comment: $comment, hideAmount: $hideAmount, scheduledCreated: $scheduledCreated, geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName, merchant: $merchant, status: $status, referenceId: $referenceId, batchId: $batchId, splits: $splits)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TransactionCreateWithSplitsImpl &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.destAccountId, destAccountId) ||
+                other.destAccountId == destAccountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.destAmount, destAmount) ||
+                other.destAmount == destAmount) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.timezoneUtcOffset, timezoneUtcOffset) ||
+                other.timezoneUtcOffset == timezoneUtcOffset) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.hideAmount, hideAmount) ||
+                other.hideAmount == hideAmount) &&
+            (identical(other.scheduledCreated, scheduledCreated) ||
+                other.scheduledCreated == scheduledCreated) &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.merchant, merchant) ||
+                other.merchant == merchant) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.referenceId, referenceId) ||
+                other.referenceId == referenceId) &&
+            (identical(other.batchId, batchId) || other.batchId == batchId) &&
+            const DeepCollectionEquality().equals(other._splits, _splits));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    type,
+    accountId,
+    destAccountId,
+    categoryId,
+    amount,
+    destAmount,
+    transactionTime,
+    timezoneUtcOffset,
+    comment,
+    hideAmount,
+    scheduledCreated,
+    geoLongitude,
+    geoLatitude,
+    locationName,
+    merchant,
+    status,
+    referenceId,
+    batchId,
+    const DeepCollectionEquality().hash(_splits),
+  ]);
+
+  /// Create a copy of TransactionCreateWithSplits
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TransactionCreateWithSplitsImplCopyWith<_$TransactionCreateWithSplitsImpl>
+  get copyWith =>
+      __$$TransactionCreateWithSplitsImplCopyWithImpl<
+        _$TransactionCreateWithSplitsImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TransactionCreateWithSplitsImplToJson(this);
+  }
+}
+
+abstract class _TransactionCreateWithSplits
+    implements TransactionCreateWithSplits {
+  const factory _TransactionCreateWithSplits({
+    required final TransactionType type,
+    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'destAccountId') final String? destAccountId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    required final String amount,
+    @JsonKey(name: 'destAmount') final String destAmount,
+    @JsonKey(name: 'transactionTime') final String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') final int timezoneUtcOffset,
+    final String comment,
+    @JsonKey(name: 'hideAmount') final bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') final bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') final double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') final double? geoLatitude,
+    @JsonKey(name: 'locationName') final String? locationName,
+    final String merchant,
+    final TransactionStatus? status,
+    @JsonKey(name: 'referenceId') final String? referenceId,
+    @JsonKey(name: 'batchId') final String? batchId,
+    final List<TransactionSplitLine> splits,
+  }) = _$TransactionCreateWithSplitsImpl;
+
+  factory _TransactionCreateWithSplits.fromJson(Map<String, dynamic> json) =
+      _$TransactionCreateWithSplitsImpl.fromJson;
+
+  @override
+  TransactionType get type;
+  @override
+  @JsonKey(name: 'accountId')
+  String get accountId;
+  @override
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  String get amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  String get destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset;
+  @override
+  String get comment;
+  @override
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount;
+  @override
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  String? get locationName;
+  @override
+  String get merchant;
+  @override
+  TransactionStatus? get status;
+  @override
+  @JsonKey(name: 'referenceId')
+  String? get referenceId;
+  @override
+  @JsonKey(name: 'batchId')
+  String? get batchId;
+  @override
+  List<TransactionSplitLine> get splits;
+
+  /// Create a copy of TransactionCreateWithSplits
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TransactionCreateWithSplitsImplCopyWith<_$TransactionCreateWithSplitsImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 TransactionUpdate _$TransactionUpdateFromJson(Map<String, dynamic> json) {
   return _TransactionUpdate.fromJson(json);
 }
 
 /// @nodoc
 mixin _$TransactionUpdate {
-  String? get amount => throw _privateConstructorUsedError;
-  TransactionType? get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String? get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId => throw _privateConstructorUsedError;
   @JsonKey(name: 'categoryId')
   String? get categoryId => throw _privateConstructorUsedError;
-  String? get payee => throw _privateConstructorUsedError;
+  String? get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAmount')
+  String? get destAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String? get transactionTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezoneUtcOffset')
+  int? get timezoneUtcOffset => throw _privateConstructorUsedError;
   String? get comment => throw _privateConstructorUsedError;
-  DateTime? get date => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hideAmount')
+  bool? get hideAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String? get locationName => throw _privateConstructorUsedError;
+  String? get merchant => throw _privateConstructorUsedError;
+  TransactionStatus? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referenceId')
+  String? get referenceId => throw _privateConstructorUsedError;
 
   /// Serializes this TransactionUpdate to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -3893,12 +4950,21 @@ abstract class $TransactionUpdateCopyWith<$Res> {
   ) = _$TransactionUpdateCopyWithImpl<$Res, TransactionUpdate>;
   @useResult
   $Res call({
-    String? amount,
-    TransactionType? type,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    String? payee,
+    String? amount,
+    @JsonKey(name: 'destAmount') String? destAmount,
+    @JsonKey(name: 'transactionTime') String? transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int? timezoneUtcOffset,
     String? comment,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') bool? hideAmount,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String? merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
   });
 }
 
@@ -3917,39 +4983,84 @@ class _$TransactionUpdateCopyWithImpl<$Res, $Val extends TransactionUpdate>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? amount = freezed,
-    Object? type = freezed,
+    Object? accountId = freezed,
+    Object? destAccountId = freezed,
     Object? categoryId = freezed,
-    Object? payee = freezed,
+    Object? amount = freezed,
+    Object? destAmount = freezed,
+    Object? transactionTime = freezed,
+    Object? timezoneUtcOffset = freezed,
     Object? comment = freezed,
-    Object? date = freezed,
+    Object? hideAmount = freezed,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = freezed,
+    Object? status = freezed,
+    Object? referenceId = freezed,
   }) {
     return _then(
       _value.copyWith(
-            amount: freezed == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
+            accountId: freezed == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            type: freezed == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as TransactionType?,
+            destAccountId: freezed == destAccountId
+                ? _value.destAccountId
+                : destAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             categoryId: freezed == categoryId
                 ? _value.categoryId
                 : categoryId // ignore: cast_nullable_to_non_nullable
                       as String?,
-            payee: freezed == payee
-                ? _value.payee
-                : payee // ignore: cast_nullable_to_non_nullable
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
                       as String?,
+            destAmount: freezed == destAmount
+                ? _value.destAmount
+                : destAmount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            transactionTime: freezed == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            timezoneUtcOffset: freezed == timezoneUtcOffset
+                ? _value.timezoneUtcOffset
+                : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                      as int?,
             comment: freezed == comment
                 ? _value.comment
                 : comment // ignore: cast_nullable_to_non_nullable
                       as String?,
-            date: freezed == date
-                ? _value.date
-                : date // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
+            hideAmount: freezed == hideAmount
+                ? _value.hideAmount
+                : hideAmount // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            geoLongitude: freezed == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            geoLatitude: freezed == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            locationName: freezed == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            merchant: freezed == merchant
+                ? _value.merchant
+                : merchant // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as TransactionStatus?,
+            referenceId: freezed == referenceId
+                ? _value.referenceId
+                : referenceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -3966,12 +5077,21 @@ abstract class _$$TransactionUpdateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String? amount,
-    TransactionType? type,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    String? payee,
+    String? amount,
+    @JsonKey(name: 'destAmount') String? destAmount,
+    @JsonKey(name: 'transactionTime') String? transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int? timezoneUtcOffset,
     String? comment,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') bool? hideAmount,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String? merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
   });
 }
 
@@ -3989,39 +5109,84 @@ class __$$TransactionUpdateImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? amount = freezed,
-    Object? type = freezed,
+    Object? accountId = freezed,
+    Object? destAccountId = freezed,
     Object? categoryId = freezed,
-    Object? payee = freezed,
+    Object? amount = freezed,
+    Object? destAmount = freezed,
+    Object? transactionTime = freezed,
+    Object? timezoneUtcOffset = freezed,
     Object? comment = freezed,
-    Object? date = freezed,
+    Object? hideAmount = freezed,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = freezed,
+    Object? status = freezed,
+    Object? referenceId = freezed,
   }) {
     return _then(
       _$TransactionUpdateImpl(
-        amount: freezed == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
+        accountId: freezed == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        type: freezed == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as TransactionType?,
+        destAccountId: freezed == destAccountId
+            ? _value.destAccountId
+            : destAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         categoryId: freezed == categoryId
             ? _value.categoryId
             : categoryId // ignore: cast_nullable_to_non_nullable
                   as String?,
-        payee: freezed == payee
-            ? _value.payee
-            : payee // ignore: cast_nullable_to_non_nullable
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
                   as String?,
+        destAmount: freezed == destAmount
+            ? _value.destAmount
+            : destAmount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        transactionTime: freezed == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        timezoneUtcOffset: freezed == timezoneUtcOffset
+            ? _value.timezoneUtcOffset
+            : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                  as int?,
         comment: freezed == comment
             ? _value.comment
             : comment // ignore: cast_nullable_to_non_nullable
                   as String?,
-        date: freezed == date
-            ? _value.date
-            : date // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
+        hideAmount: freezed == hideAmount
+            ? _value.hideAmount
+            : hideAmount // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        geoLongitude: freezed == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        geoLatitude: freezed == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        locationName: freezed == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        merchant: freezed == merchant
+            ? _value.merchant
+            : merchant // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as TransactionStatus?,
+        referenceId: freezed == referenceId
+            ? _value.referenceId
+            : referenceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -4031,34 +5196,71 @@ class __$$TransactionUpdateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TransactionUpdateImpl implements _TransactionUpdate {
   const _$TransactionUpdateImpl({
-    this.amount,
-    this.type,
+    @JsonKey(name: 'accountId') this.accountId,
+    @JsonKey(name: 'destAccountId') this.destAccountId,
     @JsonKey(name: 'categoryId') this.categoryId,
-    this.payee,
+    this.amount,
+    @JsonKey(name: 'destAmount') this.destAmount,
+    @JsonKey(name: 'transactionTime') this.transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') this.timezoneUtcOffset,
     this.comment,
-    this.date,
+    @JsonKey(name: 'hideAmount') this.hideAmount,
+    @JsonKey(name: 'geoLongitude') this.geoLongitude,
+    @JsonKey(name: 'geoLatitude') this.geoLatitude,
+    @JsonKey(name: 'locationName') this.locationName,
+    this.merchant,
+    this.status,
+    @JsonKey(name: 'referenceId') this.referenceId,
   });
 
   factory _$TransactionUpdateImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionUpdateImplFromJson(json);
 
   @override
-  final String? amount;
+  @JsonKey(name: 'accountId')
+  final String? accountId;
   @override
-  final TransactionType? type;
+  @JsonKey(name: 'destAccountId')
+  final String? destAccountId;
   @override
   @JsonKey(name: 'categoryId')
   final String? categoryId;
   @override
-  final String? payee;
+  final String? amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  final String? destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String? transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  final int? timezoneUtcOffset;
   @override
   final String? comment;
   @override
-  final DateTime? date;
+  @JsonKey(name: 'hideAmount')
+  final bool? hideAmount;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  final double? geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  final double? geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  final String? locationName;
+  @override
+  final String? merchant;
+  @override
+  final TransactionStatus? status;
+  @override
+  @JsonKey(name: 'referenceId')
+  final String? referenceId;
 
   @override
   String toString() {
-    return 'TransactionUpdate(amount: $amount, type: $type, categoryId: $categoryId, payee: $payee, comment: $comment, date: $date)';
+    return 'TransactionUpdate(accountId: $accountId, destAccountId: $destAccountId, categoryId: $categoryId, amount: $amount, destAmount: $destAmount, transactionTime: $transactionTime, timezoneUtcOffset: $timezoneUtcOffset, comment: $comment, hideAmount: $hideAmount, geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName, merchant: $merchant, status: $status, referenceId: $referenceId)';
   }
 
   @override
@@ -4066,19 +5268,55 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TransactionUpdateImpl &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.type, type) || other.type == type) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.destAccountId, destAccountId) ||
+                other.destAccountId == destAccountId) &&
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
-            (identical(other.payee, payee) || other.payee == payee) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.destAmount, destAmount) ||
+                other.destAmount == destAmount) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.timezoneUtcOffset, timezoneUtcOffset) ||
+                other.timezoneUtcOffset == timezoneUtcOffset) &&
             (identical(other.comment, comment) || other.comment == comment) &&
-            (identical(other.date, date) || other.date == date));
+            (identical(other.hideAmount, hideAmount) ||
+                other.hideAmount == hideAmount) &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.merchant, merchant) ||
+                other.merchant == merchant) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.referenceId, referenceId) ||
+                other.referenceId == referenceId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, amount, type, categoryId, payee, comment, date);
+  int get hashCode => Object.hash(
+    runtimeType,
+    accountId,
+    destAccountId,
+    categoryId,
+    amount,
+    destAmount,
+    transactionTime,
+    timezoneUtcOffset,
+    comment,
+    hideAmount,
+    geoLongitude,
+    geoLatitude,
+    locationName,
+    merchant,
+    status,
+    referenceId,
+  );
 
   /// Create a copy of TransactionUpdate
   /// with the given fields replaced by the non-null parameter values.
@@ -4099,36 +5337,2392 @@ class _$TransactionUpdateImpl implements _TransactionUpdate {
 
 abstract class _TransactionUpdate implements TransactionUpdate {
   const factory _TransactionUpdate({
-    final String? amount,
-    final TransactionType? type,
+    @JsonKey(name: 'accountId') final String? accountId,
+    @JsonKey(name: 'destAccountId') final String? destAccountId,
     @JsonKey(name: 'categoryId') final String? categoryId,
-    final String? payee,
+    final String? amount,
+    @JsonKey(name: 'destAmount') final String? destAmount,
+    @JsonKey(name: 'transactionTime') final String? transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') final int? timezoneUtcOffset,
     final String? comment,
-    final DateTime? date,
+    @JsonKey(name: 'hideAmount') final bool? hideAmount,
+    @JsonKey(name: 'geoLongitude') final double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') final double? geoLatitude,
+    @JsonKey(name: 'locationName') final String? locationName,
+    final String? merchant,
+    final TransactionStatus? status,
+    @JsonKey(name: 'referenceId') final String? referenceId,
   }) = _$TransactionUpdateImpl;
 
   factory _TransactionUpdate.fromJson(Map<String, dynamic> json) =
       _$TransactionUpdateImpl.fromJson;
 
   @override
-  String? get amount;
+  @JsonKey(name: 'accountId')
+  String? get accountId;
   @override
-  TransactionType? get type;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId;
   @override
   @JsonKey(name: 'categoryId')
   String? get categoryId;
   @override
-  String? get payee;
+  String? get amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  String? get destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String? get transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  int? get timezoneUtcOffset;
   @override
   String? get comment;
   @override
-  DateTime? get date;
+  @JsonKey(name: 'hideAmount')
+  bool? get hideAmount;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  String? get locationName;
+  @override
+  String? get merchant;
+  @override
+  TransactionStatus? get status;
+  @override
+  @JsonKey(name: 'referenceId')
+  String? get referenceId;
 
   /// Create a copy of TransactionUpdate
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$TransactionUpdateImplCopyWith<_$TransactionUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TransactionOut _$TransactionOutFromJson(Map<String, dynamic> json) {
+  return _TransactionOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TransactionOut {
+  String get id => throw _privateConstructorUsedError;
+  TransactionType get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'destAmount')
+  String get destAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedId')
+  String? get relatedId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String? get locationName => throw _privateConstructorUsedError;
+  String get merchant => throw _privateConstructorUsedError;
+  TransactionStatus get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'exchangeRate')
+  String get exchangeRate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'referenceId')
+  String? get referenceId => throw _privateConstructorUsedError;
+  List<TagOut> get tags => throw _privateConstructorUsedError;
+  @JsonKey(name: 'splitLines')
+  List<TransactionSplitLine> get splitLines =>
+      throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this TransactionOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TransactionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TransactionOutCopyWith<TransactionOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TransactionOutCopyWith<$Res> {
+  factory $TransactionOutCopyWith(
+    TransactionOut value,
+    $Res Function(TransactionOut) then,
+  ) = _$TransactionOutCopyWithImpl<$Res, TransactionOut>;
+  @useResult
+  $Res call({
+    String id,
+    TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
+    String comment,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'relatedId') String? relatedId,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus status,
+    @JsonKey(name: 'exchangeRate') String exchangeRate,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    List<TagOut> tags,
+    @JsonKey(name: 'splitLines') List<TransactionSplitLine> splitLines,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$TransactionOutCopyWithImpl<$Res, $Val extends TransactionOut>
+    implements $TransactionOutCopyWith<$Res> {
+  _$TransactionOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TransactionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
+    Object? comment = null,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? relatedId = freezed,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = null,
+    Object? exchangeRate = null,
+    Object? referenceId = freezed,
+    Object? tags = null,
+    Object? splitLines = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as TransactionType,
+            accountId: null == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            destAccountId: freezed == destAccountId
+                ? _value.destAccountId
+                : destAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            destAmount: null == destAmount
+                ? _value.destAmount
+                : destAmount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionTime: null == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            timezoneUtcOffset: null == timezoneUtcOffset
+                ? _value.timezoneUtcOffset
+                : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                      as int,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            hideAmount: null == hideAmount
+                ? _value.hideAmount
+                : hideAmount // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            scheduledCreated: null == scheduledCreated
+                ? _value.scheduledCreated
+                : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            relatedId: freezed == relatedId
+                ? _value.relatedId
+                : relatedId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            geoLongitude: freezed == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            geoLatitude: freezed == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double?,
+            locationName: freezed == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            merchant: null == merchant
+                ? _value.merchant
+                : merchant // ignore: cast_nullable_to_non_nullable
+                      as String,
+            status: null == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as TransactionStatus,
+            exchangeRate: null == exchangeRate
+                ? _value.exchangeRate
+                : exchangeRate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            referenceId: freezed == referenceId
+                ? _value.referenceId
+                : referenceId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tags: null == tags
+                ? _value.tags
+                : tags // ignore: cast_nullable_to_non_nullable
+                      as List<TagOut>,
+            splitLines: null == splitLines
+                ? _value.splitLines
+                : splitLines // ignore: cast_nullable_to_non_nullable
+                      as List<TransactionSplitLine>,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TransactionOutImplCopyWith<$Res>
+    implements $TransactionOutCopyWith<$Res> {
+  factory _$$TransactionOutImplCopyWith(
+    _$TransactionOutImpl value,
+    $Res Function(_$TransactionOutImpl) then,
+  ) = __$$TransactionOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    TransactionType type,
+    @JsonKey(name: 'accountId') String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'destAmount') String destAmount,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int timezoneUtcOffset,
+    String comment,
+    @JsonKey(name: 'hideAmount') bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') bool scheduledCreated,
+    @JsonKey(name: 'relatedId') String? relatedId,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String merchant,
+    TransactionStatus status,
+    @JsonKey(name: 'exchangeRate') String exchangeRate,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    List<TagOut> tags,
+    @JsonKey(name: 'splitLines') List<TransactionSplitLine> splitLines,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$TransactionOutImplCopyWithImpl<$Res>
+    extends _$TransactionOutCopyWithImpl<$Res, _$TransactionOutImpl>
+    implements _$$TransactionOutImplCopyWith<$Res> {
+  __$$TransactionOutImplCopyWithImpl(
+    _$TransactionOutImpl _value,
+    $Res Function(_$TransactionOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TransactionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? type = null,
+    Object? accountId = null,
+    Object? destAccountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? destAmount = null,
+    Object? transactionTime = null,
+    Object? timezoneUtcOffset = null,
+    Object? comment = null,
+    Object? hideAmount = null,
+    Object? scheduledCreated = null,
+    Object? relatedId = freezed,
+    Object? geoLongitude = freezed,
+    Object? geoLatitude = freezed,
+    Object? locationName = freezed,
+    Object? merchant = null,
+    Object? status = null,
+    Object? exchangeRate = null,
+    Object? referenceId = freezed,
+    Object? tags = null,
+    Object? splitLines = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$TransactionOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as TransactionType,
+        accountId: null == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destAccountId: freezed == destAccountId
+            ? _value.destAccountId
+            : destAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        destAmount: null == destAmount
+            ? _value.destAmount
+            : destAmount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionTime: null == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        timezoneUtcOffset: null == timezoneUtcOffset
+            ? _value.timezoneUtcOffset
+            : timezoneUtcOffset // ignore: cast_nullable_to_non_nullable
+                  as int,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        hideAmount: null == hideAmount
+            ? _value.hideAmount
+            : hideAmount // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scheduledCreated: null == scheduledCreated
+            ? _value.scheduledCreated
+            : scheduledCreated // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        relatedId: freezed == relatedId
+            ? _value.relatedId
+            : relatedId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        geoLongitude: freezed == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        geoLatitude: freezed == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double?,
+        locationName: freezed == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        merchant: null == merchant
+            ? _value.merchant
+            : merchant // ignore: cast_nullable_to_non_nullable
+                  as String,
+        status: null == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as TransactionStatus,
+        exchangeRate: null == exchangeRate
+            ? _value.exchangeRate
+            : exchangeRate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        referenceId: freezed == referenceId
+            ? _value.referenceId
+            : referenceId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tags: null == tags
+            ? _value._tags
+            : tags // ignore: cast_nullable_to_non_nullable
+                  as List<TagOut>,
+        splitLines: null == splitLines
+            ? _value._splitLines
+            : splitLines // ignore: cast_nullable_to_non_nullable
+                  as List<TransactionSplitLine>,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TransactionOutImpl implements _TransactionOut {
+  const _$TransactionOutImpl({
+    required this.id,
+    required this.type,
+    @JsonKey(name: 'accountId') required this.accountId,
+    @JsonKey(name: 'destAccountId') this.destAccountId,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    required this.amount,
+    @JsonKey(name: 'destAmount') this.destAmount = '0',
+    @JsonKey(name: 'transactionTime') this.transactionTime = '0',
+    @JsonKey(name: 'timezoneUtcOffset') this.timezoneUtcOffset = 0,
+    this.comment = '',
+    @JsonKey(name: 'hideAmount') this.hideAmount = false,
+    @JsonKey(name: 'scheduledCreated') this.scheduledCreated = false,
+    @JsonKey(name: 'relatedId') this.relatedId,
+    @JsonKey(name: 'geoLongitude') this.geoLongitude,
+    @JsonKey(name: 'geoLatitude') this.geoLatitude,
+    @JsonKey(name: 'locationName') this.locationName,
+    this.merchant = '',
+    this.status = TransactionStatus.cleared,
+    @JsonKey(name: 'exchangeRate') this.exchangeRate = '1',
+    @JsonKey(name: 'referenceId') this.referenceId,
+    final List<TagOut> tags = const <TagOut>[],
+    @JsonKey(name: 'splitLines')
+    final List<TransactionSplitLine> splitLines =
+        const <TransactionSplitLine>[],
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  }) : _tags = tags,
+       _splitLines = splitLines;
+
+  factory _$TransactionOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TransactionOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final TransactionType type;
+  @override
+  @JsonKey(name: 'accountId')
+  final String accountId;
+  @override
+  @JsonKey(name: 'destAccountId')
+  final String? destAccountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  final String amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  final String destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  final int timezoneUtcOffset;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  @JsonKey(name: 'hideAmount')
+  final bool hideAmount;
+  @override
+  @JsonKey(name: 'scheduledCreated')
+  final bool scheduledCreated;
+  @override
+  @JsonKey(name: 'relatedId')
+  final String? relatedId;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  final double? geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  final double? geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  final String? locationName;
+  @override
+  @JsonKey()
+  final String merchant;
+  @override
+  @JsonKey()
+  final TransactionStatus status;
+  @override
+  @JsonKey(name: 'exchangeRate')
+  final String exchangeRate;
+  @override
+  @JsonKey(name: 'referenceId')
+  final String? referenceId;
+  final List<TagOut> _tags;
+  @override
+  @JsonKey()
+  List<TagOut> get tags {
+    if (_tags is EqualUnmodifiableListView) return _tags;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tags);
+  }
+
+  final List<TransactionSplitLine> _splitLines;
+  @override
+  @JsonKey(name: 'splitLines')
+  List<TransactionSplitLine> get splitLines {
+    if (_splitLines is EqualUnmodifiableListView) return _splitLines;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_splitLines);
+  }
+
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'TransactionOut(id: $id, type: $type, accountId: $accountId, destAccountId: $destAccountId, categoryId: $categoryId, amount: $amount, destAmount: $destAmount, transactionTime: $transactionTime, timezoneUtcOffset: $timezoneUtcOffset, comment: $comment, hideAmount: $hideAmount, scheduledCreated: $scheduledCreated, relatedId: $relatedId, geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName, merchant: $merchant, status: $status, exchangeRate: $exchangeRate, referenceId: $referenceId, tags: $tags, splitLines: $splitLines, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TransactionOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.destAccountId, destAccountId) ||
+                other.destAccountId == destAccountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.destAmount, destAmount) ||
+                other.destAmount == destAmount) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.timezoneUtcOffset, timezoneUtcOffset) ||
+                other.timezoneUtcOffset == timezoneUtcOffset) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.hideAmount, hideAmount) ||
+                other.hideAmount == hideAmount) &&
+            (identical(other.scheduledCreated, scheduledCreated) ||
+                other.scheduledCreated == scheduledCreated) &&
+            (identical(other.relatedId, relatedId) ||
+                other.relatedId == relatedId) &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.merchant, merchant) ||
+                other.merchant == merchant) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.exchangeRate, exchangeRate) ||
+                other.exchangeRate == exchangeRate) &&
+            (identical(other.referenceId, referenceId) ||
+                other.referenceId == referenceId) &&
+            const DeepCollectionEquality().equals(other._tags, _tags) &&
+            const DeepCollectionEquality().equals(
+              other._splitLines,
+              _splitLines,
+            ) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    type,
+    accountId,
+    destAccountId,
+    categoryId,
+    amount,
+    destAmount,
+    transactionTime,
+    timezoneUtcOffset,
+    comment,
+    hideAmount,
+    scheduledCreated,
+    relatedId,
+    geoLongitude,
+    geoLatitude,
+    locationName,
+    merchant,
+    status,
+    exchangeRate,
+    referenceId,
+    const DeepCollectionEquality().hash(_tags),
+    const DeepCollectionEquality().hash(_splitLines),
+    createdAt,
+    updatedAt,
+  ]);
+
+  /// Create a copy of TransactionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TransactionOutImplCopyWith<_$TransactionOutImpl> get copyWith =>
+      __$$TransactionOutImplCopyWithImpl<_$TransactionOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TransactionOutImplToJson(this);
+  }
+}
+
+abstract class _TransactionOut implements TransactionOut {
+  const factory _TransactionOut({
+    required final String id,
+    required final TransactionType type,
+    @JsonKey(name: 'accountId') required final String accountId,
+    @JsonKey(name: 'destAccountId') final String? destAccountId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    required final String amount,
+    @JsonKey(name: 'destAmount') final String destAmount,
+    @JsonKey(name: 'transactionTime') final String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') final int timezoneUtcOffset,
+    final String comment,
+    @JsonKey(name: 'hideAmount') final bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') final bool scheduledCreated,
+    @JsonKey(name: 'relatedId') final String? relatedId,
+    @JsonKey(name: 'geoLongitude') final double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') final double? geoLatitude,
+    @JsonKey(name: 'locationName') final String? locationName,
+    final String merchant,
+    final TransactionStatus status,
+    @JsonKey(name: 'exchangeRate') final String exchangeRate,
+    @JsonKey(name: 'referenceId') final String? referenceId,
+    final List<TagOut> tags,
+    @JsonKey(name: 'splitLines') final List<TransactionSplitLine> splitLines,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$TransactionOutImpl;
+
+  factory _TransactionOut.fromJson(Map<String, dynamic> json) =
+      _$TransactionOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  TransactionType get type;
+  @override
+  @JsonKey(name: 'accountId')
+  String get accountId;
+  @override
+  @JsonKey(name: 'destAccountId')
+  String? get destAccountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  String get amount;
+  @override
+  @JsonKey(name: 'destAmount')
+  String get destAmount;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime;
+  @override
+  @JsonKey(name: 'timezoneUtcOffset')
+  int get timezoneUtcOffset;
+  @override
+  String get comment;
+  @override
+  @JsonKey(name: 'hideAmount')
+  bool get hideAmount;
+  @override
+  @JsonKey(name: 'scheduledCreated')
+  bool get scheduledCreated;
+  @override
+  @JsonKey(name: 'relatedId')
+  String? get relatedId;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  double? get geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  double? get geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  String? get locationName;
+  @override
+  String get merchant;
+  @override
+  TransactionStatus get status;
+  @override
+  @JsonKey(name: 'exchangeRate')
+  String get exchangeRate;
+  @override
+  @JsonKey(name: 'referenceId')
+  String? get referenceId;
+  @override
+  List<TagOut> get tags;
+  @override
+  @JsonKey(name: 'splitLines')
+  List<TransactionSplitLine> get splitLines;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of TransactionOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TransactionOutImplCopyWith<_$TransactionOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+CalendarOut _$CalendarOutFromJson(Map<String, dynamic> json) {
+  return _CalendarOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$CalendarOut {
+  Map<String, List<TransactionOut>> get days =>
+      throw _privateConstructorUsedError;
+
+  /// Serializes this CalendarOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of CalendarOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $CalendarOutCopyWith<CalendarOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CalendarOutCopyWith<$Res> {
+  factory $CalendarOutCopyWith(
+    CalendarOut value,
+    $Res Function(CalendarOut) then,
+  ) = _$CalendarOutCopyWithImpl<$Res, CalendarOut>;
+  @useResult
+  $Res call({Map<String, List<TransactionOut>> days});
+}
+
+/// @nodoc
+class _$CalendarOutCopyWithImpl<$Res, $Val extends CalendarOut>
+    implements $CalendarOutCopyWith<$Res> {
+  _$CalendarOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of CalendarOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? days = null}) {
+    return _then(
+      _value.copyWith(
+            days: null == days
+                ? _value.days
+                : days // ignore: cast_nullable_to_non_nullable
+                      as Map<String, List<TransactionOut>>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$CalendarOutImplCopyWith<$Res>
+    implements $CalendarOutCopyWith<$Res> {
+  factory _$$CalendarOutImplCopyWith(
+    _$CalendarOutImpl value,
+    $Res Function(_$CalendarOutImpl) then,
+  ) = __$$CalendarOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, List<TransactionOut>> days});
+}
+
+/// @nodoc
+class __$$CalendarOutImplCopyWithImpl<$Res>
+    extends _$CalendarOutCopyWithImpl<$Res, _$CalendarOutImpl>
+    implements _$$CalendarOutImplCopyWith<$Res> {
+  __$$CalendarOutImplCopyWithImpl(
+    _$CalendarOutImpl _value,
+    $Res Function(_$CalendarOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of CalendarOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? days = null}) {
+    return _then(
+      _$CalendarOutImpl(
+        days: null == days
+            ? _value._days
+            : days // ignore: cast_nullable_to_non_nullable
+                  as Map<String, List<TransactionOut>>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$CalendarOutImpl implements _CalendarOut {
+  const _$CalendarOutImpl({
+    final Map<String, List<TransactionOut>> days =
+        const <String, List<TransactionOut>>{},
+  }) : _days = days;
+
+  factory _$CalendarOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$CalendarOutImplFromJson(json);
+
+  final Map<String, List<TransactionOut>> _days;
+  @override
+  @JsonKey()
+  Map<String, List<TransactionOut>> get days {
+    if (_days is EqualUnmodifiableMapView) return _days;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_days);
+  }
+
+  @override
+  String toString() {
+    return 'CalendarOut(days: $days)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CalendarOutImpl &&
+            const DeepCollectionEquality().equals(other._days, _days));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_days));
+
+  /// Create a copy of CalendarOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CalendarOutImplCopyWith<_$CalendarOutImpl> get copyWith =>
+      __$$CalendarOutImplCopyWithImpl<_$CalendarOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$CalendarOutImplToJson(this);
+  }
+}
+
+abstract class _CalendarOut implements CalendarOut {
+  const factory _CalendarOut({final Map<String, List<TransactionOut>> days}) =
+      _$CalendarOutImpl;
+
+  factory _CalendarOut.fromJson(Map<String, dynamic> json) =
+      _$CalendarOutImpl.fromJson;
+
+  @override
+  Map<String, List<TransactionOut>> get days;
+
+  /// Create a copy of CalendarOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$CalendarOutImplCopyWith<_$CalendarOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TransactionMapPoint _$TransactionMapPointFromJson(Map<String, dynamic> json) {
+  return _TransactionMapPoint.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TransactionMapPoint {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLongitude')
+  double get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String get locationName => throw _privateConstructorUsedError;
+  TransactionType get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category_name')
+  String get categoryName => throw _privateConstructorUsedError;
+
+  /// Serializes this TransactionMapPoint to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TransactionMapPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TransactionMapPointCopyWith<TransactionMapPoint> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TransactionMapPointCopyWith<$Res> {
+  factory $TransactionMapPointCopyWith(
+    TransactionMapPoint value,
+    $Res Function(TransactionMapPoint) then,
+  ) = _$TransactionMapPointCopyWithImpl<$Res, TransactionMapPoint>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    String amount,
+    String comment,
+    @JsonKey(name: 'geoLongitude') double geoLongitude,
+    @JsonKey(name: 'geoLatitude') double geoLatitude,
+    @JsonKey(name: 'locationName') String locationName,
+    TransactionType type,
+    @JsonKey(name: 'category_name') String categoryName,
+  });
+}
+
+/// @nodoc
+class _$TransactionMapPointCopyWithImpl<$Res, $Val extends TransactionMapPoint>
+    implements $TransactionMapPointCopyWith<$Res> {
+  _$TransactionMapPointCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TransactionMapPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionTime = null,
+    Object? amount = null,
+    Object? comment = null,
+    Object? geoLongitude = null,
+    Object? geoLatitude = null,
+    Object? locationName = null,
+    Object? type = null,
+    Object? categoryName = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionTime: null == transactionTime
+                ? _value.transactionTime
+                : transactionTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            geoLongitude: null == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double,
+            geoLatitude: null == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double,
+            locationName: null == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            type: null == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as TransactionType,
+            categoryName: null == categoryName
+                ? _value.categoryName
+                : categoryName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TransactionMapPointImplCopyWith<$Res>
+    implements $TransactionMapPointCopyWith<$Res> {
+  factory _$$TransactionMapPointImplCopyWith(
+    _$TransactionMapPointImpl value,
+    $Res Function(_$TransactionMapPointImpl) then,
+  ) = __$$TransactionMapPointImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionTime') String transactionTime,
+    String amount,
+    String comment,
+    @JsonKey(name: 'geoLongitude') double geoLongitude,
+    @JsonKey(name: 'geoLatitude') double geoLatitude,
+    @JsonKey(name: 'locationName') String locationName,
+    TransactionType type,
+    @JsonKey(name: 'category_name') String categoryName,
+  });
+}
+
+/// @nodoc
+class __$$TransactionMapPointImplCopyWithImpl<$Res>
+    extends _$TransactionMapPointCopyWithImpl<$Res, _$TransactionMapPointImpl>
+    implements _$$TransactionMapPointImplCopyWith<$Res> {
+  __$$TransactionMapPointImplCopyWithImpl(
+    _$TransactionMapPointImpl _value,
+    $Res Function(_$TransactionMapPointImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TransactionMapPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionTime = null,
+    Object? amount = null,
+    Object? comment = null,
+    Object? geoLongitude = null,
+    Object? geoLatitude = null,
+    Object? locationName = null,
+    Object? type = null,
+    Object? categoryName = null,
+  }) {
+    return _then(
+      _$TransactionMapPointImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionTime: null == transactionTime
+            ? _value.transactionTime
+            : transactionTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        geoLongitude: null == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double,
+        geoLatitude: null == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double,
+        locationName: null == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        type: null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as TransactionType,
+        categoryName: null == categoryName
+            ? _value.categoryName
+            : categoryName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TransactionMapPointImpl implements _TransactionMapPoint {
+  const _$TransactionMapPointImpl({
+    required this.id,
+    @JsonKey(name: 'transactionTime') this.transactionTime = '0',
+    this.amount = '0',
+    this.comment = '',
+    @JsonKey(name: 'geoLongitude') this.geoLongitude = 0.0,
+    @JsonKey(name: 'geoLatitude') this.geoLatitude = 0.0,
+    @JsonKey(name: 'locationName') this.locationName = '',
+    this.type = TransactionType.expense,
+    @JsonKey(name: 'category_name') this.categoryName = '',
+  });
+
+  factory _$TransactionMapPointImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TransactionMapPointImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'transactionTime')
+  final String transactionTime;
+  @override
+  @JsonKey()
+  final String amount;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  final double geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  final double geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  final String locationName;
+  @override
+  @JsonKey()
+  final TransactionType type;
+  @override
+  @JsonKey(name: 'category_name')
+  final String categoryName;
+
+  @override
+  String toString() {
+    return 'TransactionMapPoint(id: $id, transactionTime: $transactionTime, amount: $amount, comment: $comment, geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName, type: $type, categoryName: $categoryName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TransactionMapPointImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.transactionTime, transactionTime) ||
+                other.transactionTime == transactionTime) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.categoryName, categoryName) ||
+                other.categoryName == categoryName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    transactionTime,
+    amount,
+    comment,
+    geoLongitude,
+    geoLatitude,
+    locationName,
+    type,
+    categoryName,
+  );
+
+  /// Create a copy of TransactionMapPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TransactionMapPointImplCopyWith<_$TransactionMapPointImpl> get copyWith =>
+      __$$TransactionMapPointImplCopyWithImpl<_$TransactionMapPointImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TransactionMapPointImplToJson(this);
+  }
+}
+
+abstract class _TransactionMapPoint implements TransactionMapPoint {
+  const factory _TransactionMapPoint({
+    required final String id,
+    @JsonKey(name: 'transactionTime') final String transactionTime,
+    final String amount,
+    final String comment,
+    @JsonKey(name: 'geoLongitude') final double geoLongitude,
+    @JsonKey(name: 'geoLatitude') final double geoLatitude,
+    @JsonKey(name: 'locationName') final String locationName,
+    final TransactionType type,
+    @JsonKey(name: 'category_name') final String categoryName,
+  }) = _$TransactionMapPointImpl;
+
+  factory _TransactionMapPoint.fromJson(Map<String, dynamic> json) =
+      _$TransactionMapPointImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'transactionTime')
+  String get transactionTime;
+  @override
+  String get amount;
+  @override
+  String get comment;
+  @override
+  @JsonKey(name: 'geoLongitude')
+  double get geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  double get geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  String get locationName;
+  @override
+  TransactionType get type;
+  @override
+  @JsonKey(name: 'category_name')
+  String get categoryName;
+
+  /// Create a copy of TransactionMapPoint
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TransactionMapPointImplCopyWith<_$TransactionMapPointImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+DuplicateCheckOut _$DuplicateCheckOutFromJson(Map<String, dynamic> json) {
+  return _DuplicateCheckOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$DuplicateCheckOut {
+  @JsonKey(name: 'isDuplicate')
+  bool get isDuplicate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'existingTransactionId')
+  String? get existingTransactionId => throw _privateConstructorUsedError;
+
+  /// Serializes this DuplicateCheckOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of DuplicateCheckOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $DuplicateCheckOutCopyWith<DuplicateCheckOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $DuplicateCheckOutCopyWith<$Res> {
+  factory $DuplicateCheckOutCopyWith(
+    DuplicateCheckOut value,
+    $Res Function(DuplicateCheckOut) then,
+  ) = _$DuplicateCheckOutCopyWithImpl<$Res, DuplicateCheckOut>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'isDuplicate') bool isDuplicate,
+    @JsonKey(name: 'existingTransactionId') String? existingTransactionId,
+  });
+}
+
+/// @nodoc
+class _$DuplicateCheckOutCopyWithImpl<$Res, $Val extends DuplicateCheckOut>
+    implements $DuplicateCheckOutCopyWith<$Res> {
+  _$DuplicateCheckOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of DuplicateCheckOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isDuplicate = null,
+    Object? existingTransactionId = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            isDuplicate: null == isDuplicate
+                ? _value.isDuplicate
+                : isDuplicate // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            existingTransactionId: freezed == existingTransactionId
+                ? _value.existingTransactionId
+                : existingTransactionId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$DuplicateCheckOutImplCopyWith<$Res>
+    implements $DuplicateCheckOutCopyWith<$Res> {
+  factory _$$DuplicateCheckOutImplCopyWith(
+    _$DuplicateCheckOutImpl value,
+    $Res Function(_$DuplicateCheckOutImpl) then,
+  ) = __$$DuplicateCheckOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'isDuplicate') bool isDuplicate,
+    @JsonKey(name: 'existingTransactionId') String? existingTransactionId,
+  });
+}
+
+/// @nodoc
+class __$$DuplicateCheckOutImplCopyWithImpl<$Res>
+    extends _$DuplicateCheckOutCopyWithImpl<$Res, _$DuplicateCheckOutImpl>
+    implements _$$DuplicateCheckOutImplCopyWith<$Res> {
+  __$$DuplicateCheckOutImplCopyWithImpl(
+    _$DuplicateCheckOutImpl _value,
+    $Res Function(_$DuplicateCheckOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of DuplicateCheckOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? isDuplicate = null,
+    Object? existingTransactionId = freezed,
+  }) {
+    return _then(
+      _$DuplicateCheckOutImpl(
+        isDuplicate: null == isDuplicate
+            ? _value.isDuplicate
+            : isDuplicate // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        existingTransactionId: freezed == existingTransactionId
+            ? _value.existingTransactionId
+            : existingTransactionId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$DuplicateCheckOutImpl implements _DuplicateCheckOut {
+  const _$DuplicateCheckOutImpl({
+    @JsonKey(name: 'isDuplicate') this.isDuplicate = false,
+    @JsonKey(name: 'existingTransactionId') this.existingTransactionId,
+  });
+
+  factory _$DuplicateCheckOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$DuplicateCheckOutImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'isDuplicate')
+  final bool isDuplicate;
+  @override
+  @JsonKey(name: 'existingTransactionId')
+  final String? existingTransactionId;
+
+  @override
+  String toString() {
+    return 'DuplicateCheckOut(isDuplicate: $isDuplicate, existingTransactionId: $existingTransactionId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DuplicateCheckOutImpl &&
+            (identical(other.isDuplicate, isDuplicate) ||
+                other.isDuplicate == isDuplicate) &&
+            (identical(other.existingTransactionId, existingTransactionId) ||
+                other.existingTransactionId == existingTransactionId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, isDuplicate, existingTransactionId);
+
+  /// Create a copy of DuplicateCheckOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DuplicateCheckOutImplCopyWith<_$DuplicateCheckOutImpl> get copyWith =>
+      __$$DuplicateCheckOutImplCopyWithImpl<_$DuplicateCheckOutImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$DuplicateCheckOutImplToJson(this);
+  }
+}
+
+abstract class _DuplicateCheckOut implements DuplicateCheckOut {
+  const factory _DuplicateCheckOut({
+    @JsonKey(name: 'isDuplicate') final bool isDuplicate,
+    @JsonKey(name: 'existingTransactionId') final String? existingTransactionId,
+  }) = _$DuplicateCheckOutImpl;
+
+  factory _DuplicateCheckOut.fromJson(Map<String, dynamic> json) =
+      _$DuplicateCheckOutImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'isDuplicate')
+  bool get isDuplicate;
+  @override
+  @JsonKey(name: 'existingTransactionId')
+  String? get existingTransactionId;
+
+  /// Create a copy of DuplicateCheckOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$DuplicateCheckOutImplCopyWith<_$DuplicateCheckOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SetLocationRequest _$SetLocationRequestFromJson(Map<String, dynamic> json) {
+  return _SetLocationRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SetLocationRequest {
+  @JsonKey(name: 'geoLongitude')
+  double get geoLongitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'geoLatitude')
+  double get geoLatitude => throw _privateConstructorUsedError;
+  @JsonKey(name: 'locationName')
+  String get locationName => throw _privateConstructorUsedError;
+
+  /// Serializes this SetLocationRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SetLocationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SetLocationRequestCopyWith<SetLocationRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SetLocationRequestCopyWith<$Res> {
+  factory $SetLocationRequestCopyWith(
+    SetLocationRequest value,
+    $Res Function(SetLocationRequest) then,
+  ) = _$SetLocationRequestCopyWithImpl<$Res, SetLocationRequest>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'geoLongitude') double geoLongitude,
+    @JsonKey(name: 'geoLatitude') double geoLatitude,
+    @JsonKey(name: 'locationName') String locationName,
+  });
+}
+
+/// @nodoc
+class _$SetLocationRequestCopyWithImpl<$Res, $Val extends SetLocationRequest>
+    implements $SetLocationRequestCopyWith<$Res> {
+  _$SetLocationRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SetLocationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? geoLongitude = null,
+    Object? geoLatitude = null,
+    Object? locationName = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            geoLongitude: null == geoLongitude
+                ? _value.geoLongitude
+                : geoLongitude // ignore: cast_nullable_to_non_nullable
+                      as double,
+            geoLatitude: null == geoLatitude
+                ? _value.geoLatitude
+                : geoLatitude // ignore: cast_nullable_to_non_nullable
+                      as double,
+            locationName: null == locationName
+                ? _value.locationName
+                : locationName // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$SetLocationRequestImplCopyWith<$Res>
+    implements $SetLocationRequestCopyWith<$Res> {
+  factory _$$SetLocationRequestImplCopyWith(
+    _$SetLocationRequestImpl value,
+    $Res Function(_$SetLocationRequestImpl) then,
+  ) = __$$SetLocationRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'geoLongitude') double geoLongitude,
+    @JsonKey(name: 'geoLatitude') double geoLatitude,
+    @JsonKey(name: 'locationName') String locationName,
+  });
+}
+
+/// @nodoc
+class __$$SetLocationRequestImplCopyWithImpl<$Res>
+    extends _$SetLocationRequestCopyWithImpl<$Res, _$SetLocationRequestImpl>
+    implements _$$SetLocationRequestImplCopyWith<$Res> {
+  __$$SetLocationRequestImplCopyWithImpl(
+    _$SetLocationRequestImpl _value,
+    $Res Function(_$SetLocationRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of SetLocationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? geoLongitude = null,
+    Object? geoLatitude = null,
+    Object? locationName = null,
+  }) {
+    return _then(
+      _$SetLocationRequestImpl(
+        geoLongitude: null == geoLongitude
+            ? _value.geoLongitude
+            : geoLongitude // ignore: cast_nullable_to_non_nullable
+                  as double,
+        geoLatitude: null == geoLatitude
+            ? _value.geoLatitude
+            : geoLatitude // ignore: cast_nullable_to_non_nullable
+                  as double,
+        locationName: null == locationName
+            ? _value.locationName
+            : locationName // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SetLocationRequestImpl implements _SetLocationRequest {
+  const _$SetLocationRequestImpl({
+    @JsonKey(name: 'geoLongitude') required this.geoLongitude,
+    @JsonKey(name: 'geoLatitude') required this.geoLatitude,
+    @JsonKey(name: 'locationName') required this.locationName,
+  });
+
+  factory _$SetLocationRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SetLocationRequestImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'geoLongitude')
+  final double geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  final double geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  final String locationName;
+
+  @override
+  String toString() {
+    return 'SetLocationRequest(geoLongitude: $geoLongitude, geoLatitude: $geoLatitude, locationName: $locationName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SetLocationRequestImpl &&
+            (identical(other.geoLongitude, geoLongitude) ||
+                other.geoLongitude == geoLongitude) &&
+            (identical(other.geoLatitude, geoLatitude) ||
+                other.geoLatitude == geoLatitude) &&
+            (identical(other.locationName, locationName) ||
+                other.locationName == locationName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, geoLongitude, geoLatitude, locationName);
+
+  /// Create a copy of SetLocationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SetLocationRequestImplCopyWith<_$SetLocationRequestImpl> get copyWith =>
+      __$$SetLocationRequestImplCopyWithImpl<_$SetLocationRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SetLocationRequestImplToJson(this);
+  }
+}
+
+abstract class _SetLocationRequest implements SetLocationRequest {
+  const factory _SetLocationRequest({
+    @JsonKey(name: 'geoLongitude') required final double geoLongitude,
+    @JsonKey(name: 'geoLatitude') required final double geoLatitude,
+    @JsonKey(name: 'locationName') required final String locationName,
+  }) = _$SetLocationRequestImpl;
+
+  factory _SetLocationRequest.fromJson(Map<String, dynamic> json) =
+      _$SetLocationRequestImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'geoLongitude')
+  double get geoLongitude;
+  @override
+  @JsonKey(name: 'geoLatitude')
+  double get geoLatitude;
+  @override
+  @JsonKey(name: 'locationName')
+  String get locationName;
+
+  /// Create a copy of SetLocationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SetLocationRequestImplCopyWith<_$SetLocationRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+BatchDeleteRequest _$BatchDeleteRequestFromJson(Map<String, dynamic> json) {
+  return _BatchDeleteRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$BatchDeleteRequest {
+  List<String> get ids => throw _privateConstructorUsedError;
+
+  /// Serializes this BatchDeleteRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of BatchDeleteRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $BatchDeleteRequestCopyWith<BatchDeleteRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $BatchDeleteRequestCopyWith<$Res> {
+  factory $BatchDeleteRequestCopyWith(
+    BatchDeleteRequest value,
+    $Res Function(BatchDeleteRequest) then,
+  ) = _$BatchDeleteRequestCopyWithImpl<$Res, BatchDeleteRequest>;
+  @useResult
+  $Res call({List<String> ids});
+}
+
+/// @nodoc
+class _$BatchDeleteRequestCopyWithImpl<$Res, $Val extends BatchDeleteRequest>
+    implements $BatchDeleteRequestCopyWith<$Res> {
+  _$BatchDeleteRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of BatchDeleteRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? ids = null}) {
+    return _then(
+      _value.copyWith(
+            ids: null == ids
+                ? _value.ids
+                : ids // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$BatchDeleteRequestImplCopyWith<$Res>
+    implements $BatchDeleteRequestCopyWith<$Res> {
+  factory _$$BatchDeleteRequestImplCopyWith(
+    _$BatchDeleteRequestImpl value,
+    $Res Function(_$BatchDeleteRequestImpl) then,
+  ) = __$$BatchDeleteRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<String> ids});
+}
+
+/// @nodoc
+class __$$BatchDeleteRequestImplCopyWithImpl<$Res>
+    extends _$BatchDeleteRequestCopyWithImpl<$Res, _$BatchDeleteRequestImpl>
+    implements _$$BatchDeleteRequestImplCopyWith<$Res> {
+  __$$BatchDeleteRequestImplCopyWithImpl(
+    _$BatchDeleteRequestImpl _value,
+    $Res Function(_$BatchDeleteRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of BatchDeleteRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? ids = null}) {
+    return _then(
+      _$BatchDeleteRequestImpl(
+        ids: null == ids
+            ? _value._ids
+            : ids // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$BatchDeleteRequestImpl implements _BatchDeleteRequest {
+  const _$BatchDeleteRequestImpl({final List<String> ids = const <String>[]})
+    : _ids = ids;
+
+  factory _$BatchDeleteRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$BatchDeleteRequestImplFromJson(json);
+
+  final List<String> _ids;
+  @override
+  @JsonKey()
+  List<String> get ids {
+    if (_ids is EqualUnmodifiableListView) return _ids;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_ids);
+  }
+
+  @override
+  String toString() {
+    return 'BatchDeleteRequest(ids: $ids)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$BatchDeleteRequestImpl &&
+            const DeepCollectionEquality().equals(other._ids, _ids));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_ids));
+
+  /// Create a copy of BatchDeleteRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$BatchDeleteRequestImplCopyWith<_$BatchDeleteRequestImpl> get copyWith =>
+      __$$BatchDeleteRequestImplCopyWithImpl<_$BatchDeleteRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$BatchDeleteRequestImplToJson(this);
+  }
+}
+
+abstract class _BatchDeleteRequest implements BatchDeleteRequest {
+  const factory _BatchDeleteRequest({final List<String> ids}) =
+      _$BatchDeleteRequestImpl;
+
+  factory _BatchDeleteRequest.fromJson(Map<String, dynamic> json) =
+      _$BatchDeleteRequestImpl.fromJson;
+
+  @override
+  List<String> get ids;
+
+  /// Create a copy of BatchDeleteRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$BatchDeleteRequestImplCopyWith<_$BatchDeleteRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PictureOut _$PictureOutFromJson(Map<String, dynamic> json) {
+  return _PictureOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PictureOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'transactionId')
+  String get transactionId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'groupId')
+  String get groupId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'storageBackend')
+  String get storageBackend => throw _privateConstructorUsedError;
+  @JsonKey(name: 'storagePath')
+  String get storagePath => throw _privateConstructorUsedError;
+  @JsonKey(name: 'originalFilename')
+  String get originalFilename => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fileSize')
+  String get fileSize => throw _privateConstructorUsedError;
+  @JsonKey(name: 'mimeType')
+  String get mimeType => throw _privateConstructorUsedError;
+  bool get deleted => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this PictureOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PictureOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PictureOutCopyWith<PictureOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PictureOutCopyWith<$Res> {
+  factory $PictureOutCopyWith(
+    PictureOut value,
+    $Res Function(PictureOut) then,
+  ) = _$PictureOutCopyWithImpl<$Res, PictureOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionId') String transactionId,
+    @JsonKey(name: 'groupId') String groupId,
+    @JsonKey(name: 'storageBackend') String storageBackend,
+    @JsonKey(name: 'storagePath') String storagePath,
+    @JsonKey(name: 'originalFilename') String originalFilename,
+    @JsonKey(name: 'fileSize') String fileSize,
+    @JsonKey(name: 'mimeType') String mimeType,
+    bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$PictureOutCopyWithImpl<$Res, $Val extends PictureOut>
+    implements $PictureOutCopyWith<$Res> {
+  _$PictureOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PictureOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionId = null,
+    Object? groupId = null,
+    Object? storageBackend = null,
+    Object? storagePath = null,
+    Object? originalFilename = null,
+    Object? fileSize = null,
+    Object? mimeType = null,
+    Object? deleted = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionId: null == transactionId
+                ? _value.transactionId
+                : transactionId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            storageBackend: null == storageBackend
+                ? _value.storageBackend
+                : storageBackend // ignore: cast_nullable_to_non_nullable
+                      as String,
+            storagePath: null == storagePath
+                ? _value.storagePath
+                : storagePath // ignore: cast_nullable_to_non_nullable
+                      as String,
+            originalFilename: null == originalFilename
+                ? _value.originalFilename
+                : originalFilename // ignore: cast_nullable_to_non_nullable
+                      as String,
+            fileSize: null == fileSize
+                ? _value.fileSize
+                : fileSize // ignore: cast_nullable_to_non_nullable
+                      as String,
+            mimeType: null == mimeType
+                ? _value.mimeType
+                : mimeType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            deleted: null == deleted
+                ? _value.deleted
+                : deleted // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PictureOutImplCopyWith<$Res>
+    implements $PictureOutCopyWith<$Res> {
+  factory _$$PictureOutImplCopyWith(
+    _$PictureOutImpl value,
+    $Res Function(_$PictureOutImpl) then,
+  ) = __$$PictureOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'transactionId') String transactionId,
+    @JsonKey(name: 'groupId') String groupId,
+    @JsonKey(name: 'storageBackend') String storageBackend,
+    @JsonKey(name: 'storagePath') String storagePath,
+    @JsonKey(name: 'originalFilename') String originalFilename,
+    @JsonKey(name: 'fileSize') String fileSize,
+    @JsonKey(name: 'mimeType') String mimeType,
+    bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$PictureOutImplCopyWithImpl<$Res>
+    extends _$PictureOutCopyWithImpl<$Res, _$PictureOutImpl>
+    implements _$$PictureOutImplCopyWith<$Res> {
+  __$$PictureOutImplCopyWithImpl(
+    _$PictureOutImpl _value,
+    $Res Function(_$PictureOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PictureOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? transactionId = null,
+    Object? groupId = null,
+    Object? storageBackend = null,
+    Object? storagePath = null,
+    Object? originalFilename = null,
+    Object? fileSize = null,
+    Object? mimeType = null,
+    Object? deleted = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$PictureOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionId: null == transactionId
+            ? _value.transactionId
+            : transactionId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        storageBackend: null == storageBackend
+            ? _value.storageBackend
+            : storageBackend // ignore: cast_nullable_to_non_nullable
+                  as String,
+        storagePath: null == storagePath
+            ? _value.storagePath
+            : storagePath // ignore: cast_nullable_to_non_nullable
+                  as String,
+        originalFilename: null == originalFilename
+            ? _value.originalFilename
+            : originalFilename // ignore: cast_nullable_to_non_nullable
+                  as String,
+        fileSize: null == fileSize
+            ? _value.fileSize
+            : fileSize // ignore: cast_nullable_to_non_nullable
+                  as String,
+        mimeType: null == mimeType
+            ? _value.mimeType
+            : mimeType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        deleted: null == deleted
+            ? _value.deleted
+            : deleted // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PictureOutImpl implements _PictureOut {
+  const _$PictureOutImpl({
+    required this.id,
+    @JsonKey(name: 'transactionId') required this.transactionId,
+    @JsonKey(name: 'groupId') required this.groupId,
+    @JsonKey(name: 'storageBackend') this.storageBackend = '',
+    @JsonKey(name: 'storagePath') this.storagePath = '',
+    @JsonKey(name: 'originalFilename') this.originalFilename = '',
+    @JsonKey(name: 'fileSize') this.fileSize = '0',
+    @JsonKey(name: 'mimeType') this.mimeType = '',
+    this.deleted = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$PictureOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PictureOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'transactionId')
+  final String transactionId;
+  @override
+  @JsonKey(name: 'groupId')
+  final String groupId;
+  @override
+  @JsonKey(name: 'storageBackend')
+  final String storageBackend;
+  @override
+  @JsonKey(name: 'storagePath')
+  final String storagePath;
+  @override
+  @JsonKey(name: 'originalFilename')
+  final String originalFilename;
+  @override
+  @JsonKey(name: 'fileSize')
+  final String fileSize;
+  @override
+  @JsonKey(name: 'mimeType')
+  final String mimeType;
+  @override
+  @JsonKey()
+  final bool deleted;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'PictureOut(id: $id, transactionId: $transactionId, groupId: $groupId, storageBackend: $storageBackend, storagePath: $storagePath, originalFilename: $originalFilename, fileSize: $fileSize, mimeType: $mimeType, deleted: $deleted, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PictureOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.transactionId, transactionId) ||
+                other.transactionId == transactionId) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.storageBackend, storageBackend) ||
+                other.storageBackend == storageBackend) &&
+            (identical(other.storagePath, storagePath) ||
+                other.storagePath == storagePath) &&
+            (identical(other.originalFilename, originalFilename) ||
+                other.originalFilename == originalFilename) &&
+            (identical(other.fileSize, fileSize) ||
+                other.fileSize == fileSize) &&
+            (identical(other.mimeType, mimeType) ||
+                other.mimeType == mimeType) &&
+            (identical(other.deleted, deleted) || other.deleted == deleted) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    transactionId,
+    groupId,
+    storageBackend,
+    storagePath,
+    originalFilename,
+    fileSize,
+    mimeType,
+    deleted,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of PictureOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PictureOutImplCopyWith<_$PictureOutImpl> get copyWith =>
+      __$$PictureOutImplCopyWithImpl<_$PictureOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PictureOutImplToJson(this);
+  }
+}
+
+abstract class _PictureOut implements PictureOut {
+  const factory _PictureOut({
+    required final String id,
+    @JsonKey(name: 'transactionId') required final String transactionId,
+    @JsonKey(name: 'groupId') required final String groupId,
+    @JsonKey(name: 'storageBackend') final String storageBackend,
+    @JsonKey(name: 'storagePath') final String storagePath,
+    @JsonKey(name: 'originalFilename') final String originalFilename,
+    @JsonKey(name: 'fileSize') final String fileSize,
+    @JsonKey(name: 'mimeType') final String mimeType,
+    final bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$PictureOutImpl;
+
+  factory _PictureOut.fromJson(Map<String, dynamic> json) =
+      _$PictureOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'transactionId')
+  String get transactionId;
+  @override
+  @JsonKey(name: 'groupId')
+  String get groupId;
+  @override
+  @JsonKey(name: 'storageBackend')
+  String get storageBackend;
+  @override
+  @JsonKey(name: 'storagePath')
+  String get storagePath;
+  @override
+  @JsonKey(name: 'originalFilename')
+  String get originalFilename;
+  @override
+  @JsonKey(name: 'fileSize')
+  String get fileSize;
+  @override
+  @JsonKey(name: 'mimeType')
+  String get mimeType;
+  @override
+  bool get deleted;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of PictureOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PictureOutImplCopyWith<_$PictureOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

@@ -147,30 +147,379 @@ void main() {
     });
   });
 
-  group('TransactionOut JSON parsing (v7.4 — accountId snake_case)', () {
-    test('parses backend snake_case keys (accountId, sourceAccountId)', () {
+  group('TransactionOut JSON parsing (v7.4 — Phase 102 backend shape)', () {
+    test('parses required fields correctly', () {
       final json = {
         'id': 'tx1',
+        'type': 'expense',
         'accountId': 'a1',
         'amount': '1500',
-        'type': 'expense',
-        'categoryId': 'c1',
-        'payee': 'Acme',
+        'destAmount': '1500',
+        'transactionTime': '1700000000000',
+        'timezoneUtcOffset': 0,
         'comment': 'Lunch',
-        'sourceAccountId': 'a1',
-        'destinationAccountId': 'a2',
-        'destinationAmount': '1450',
-        'rate': '0.9667',
+        'hideAmount': false,
+        'scheduledCreated': false,
+        'merchant': 'Acme',
+        'status': 'cleared',
+        'exchangeRate': '1',
+        'referenceId': null,
+        'tags': <Map<String, dynamic>>[],
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-01T00:00:00Z',
       };
       final tx = TransactionOut.fromJson(json);
+      expect(tx.id, 'tx1');
+      expect(tx.type, TransactionType.expense);
       expect(tx.accountId, 'a1');
       expect(tx.amount, '1500');
-      expect(tx.type, TransactionType.expense);
-      expect(tx.payee, 'Acme');
+      expect(tx.destAmount, '1500');
+      expect(tx.transactionTime, '1700000000000');
+      expect(tx.timezoneUtcOffset, 0);
       expect(tx.comment, 'Lunch');
-      expect(tx.destinationAccountId, 'a2');
-      expect(tx.destinationAmount, '1450');
-      expect(tx.rate, '0.9667');
+      expect(tx.hideAmount, false);
+      expect(tx.scheduledCreated, false);
+      expect(tx.merchant, 'Acme');
+      expect(tx.status, TransactionStatus.cleared);
+      expect(tx.exchangeRate, '1');
+      expect(tx.referenceId, isNull);
+      expect(tx.tags, isEmpty);
+      expect(tx.createdAt, isNotNull);
+      expect(tx.updatedAt, isNotNull);
+    });
+
+    test('status=pending maps to TransactionStatus.pending', () {
+      final json = _minimalTransactionOut(status: 'pending');
+      expect(TransactionOut.fromJson(json).status, TransactionStatus.pending);
+    });
+
+    test('status=reconciled maps to TransactionStatus.reconciled', () {
+      final json = _minimalTransactionOut(status: 'reconciled');
+      expect(
+        TransactionOut.fromJson(json).status,
+        TransactionStatus.reconciled,
+      );
+    });
+
+    test('type=modify_balance maps to TransactionType.modifyBalance', () {
+      final json = _minimalTransactionOut(type: 'modify_balance');
+      expect(
+        TransactionOut.fromJson(json).type,
+        TransactionType.modifyBalance,
+      );
+    });
+
+    test('transfer parses destAccountId + destAmount', () {
+      final json = _minimalTransactionOut(
+        type: 'transfer',
+        extra: {
+          'destAccountId': 'a2',
+          'destAmount': '1450',
+          'exchangeRate': '0.9667',
+        },
+      );
+      final tx = TransactionOut.fromJson(json);
+      expect(tx.type, TransactionType.transfer);
+      expect(tx.destAccountId, 'a2');
+      expect(tx.destAmount, '1450');
+      expect(tx.exchangeRate, '0.9667');
+    });
+
+    test('geo fields + merchant + status optional', () {
+      final json = _minimalTransactionOut(
+        extra: {
+          'geoLongitude': 12.5,
+          'geoLatitude': 41.9,
+          'locationName': 'Rome',
+          'merchant': 'Café Roma',
+          'status': 'pending',
+          'referenceId': 'receipt-uuid',
+        },
+      );
+      final tx = TransactionOut.fromJson(json);
+      expect(tx.geoLongitude, 12.5);
+      expect(tx.geoLatitude, 41.9);
+      expect(tx.locationName, 'Rome');
+      expect(tx.merchant, 'Café Roma');
+      expect(tx.status, TransactionStatus.pending);
+      expect(tx.referenceId, 'receipt-uuid');
+    });
+
+    test('tags array parses to TagOut list', () {
+      final json = _minimalTransactionOut(
+        extra: {
+          'tags': [
+            {
+              'id': 't1',
+              'name': 'Groceries',
+              'color': '#F44336',
+              'displayOrder': 0,
+              'hidden': false,
+              'deleted': false,
+              'createdAt': '2026-01-01T00:00:00Z',
+              'updatedAt': '2026-01-01T00:00:00Z',
+            },
+          ],
+        },
+      );
+      final tx = TransactionOut.fromJson(json);
+      expect(tx.tags, hasLength(1));
+      expect(tx.tags.first.id, 't1');
+      expect(tx.tags.first.name, 'Groceries');
+    });
+
+    test('date getter derives DateTime from transactionTime Int64String', () {
+      final json = _minimalTransactionOut(
+        extra: {'transactionTime': '1700000000000'},
+      );
+      final tx = TransactionOut.fromJson(json);
+      expect(tx.date, isNotNull);
+      expect(tx.date!.millisecondsSinceEpoch, 1700000000000);
+    });
+
+    test('date getter returns null on empty transactionTime', () {
+      final json = _minimalTransactionOut(extra: {'transactionTime': '0'});
+      final tx = TransactionOut.fromJson(json);
+      // Empty/zero transactionTime should yield null (matches existing helper).
+      expect(tx.date, isNull);
+    });
+  });
+
+  group('TransactionCreate JSON (Phase 102 — backend required fields)', () {
+    test('serializes required backend fields', () {
+      final req = TransactionCreate(
+        type: TransactionType.expense,
+        accountId: 'a1',
+        amount: '1500',
+        destAmount: '1500',
+        transactionTime: '1700000000000',
+        timezoneUtcOffset: 0,
+        comment: 'Lunch',
+        hideAmount: false,
+        scheduledCreated: false,
+      );
+      final json = req.toJson();
+      expect(json['type'], 'expense');
+      expect(json['accountId'], 'a1');
+      expect(json['amount'], '1500');
+      expect(json['destAmount'], '1500');
+      expect(json['transactionTime'], '1700000000000');
+      expect(json['timezoneUtcOffset'], 0);
+      expect(json['comment'], 'Lunch');
+      expect(json['hideAmount'], false);
+      expect(json['scheduledCreated'], false);
+    });
+
+    test('optional fields serialize when set', () {
+      final req = TransactionCreate(
+        type: TransactionType.transfer,
+        accountId: 'a1',
+        destAccountId: 'a2',
+        amount: '1500',
+        destAmount: '1450',
+        transactionTime: '1700000000000',
+        timezoneUtcOffset: 0,
+        comment: '',
+        hideAmount: false,
+        scheduledCreated: false,
+        merchant: 'Acme',
+        status: TransactionStatus.pending,
+        geoLongitude: 12.5,
+        geoLatitude: 41.9,
+        locationName: 'Rome',
+        referenceId: 'ref-1',
+      );
+      final json = req.toJson();
+      expect(json['destAccountId'], 'a2');
+      expect(json['merchant'], 'Acme');
+      expect(json['status'], 'pending');
+      expect(json['geoLongitude'], 12.5);
+      expect(json['geoLatitude'], 41.9);
+      expect(json['locationName'], 'Rome');
+      expect(json['referenceId'], 'ref-1');
+    });
+  });
+
+  group('TransactionSplitLine + TransactionCreateWithSplits JSON', () {
+    test('TransactionSplitLine serializes categoryId + amount', () {
+      final line = TransactionSplitLine(categoryId: 'c1', amount: '500');
+      final json = line.toJson();
+      expect(json['categoryId'], 'c1');
+      expect(json['amount'], '500');
+    });
+
+    test('TransactionCreateWithSplits includes splits list', () {
+      final req = TransactionCreateWithSplits(
+        type: TransactionType.expense,
+        accountId: 'a1',
+        amount: '1500',
+        destAmount: '1500',
+        transactionTime: '1700000000000',
+        timezoneUtcOffset: 0,
+        comment: '',
+        hideAmount: false,
+        scheduledCreated: false,
+        splits: [
+          TransactionSplitLine(categoryId: 'c1', amount: '1000'),
+          TransactionSplitLine(categoryId: 'c2', amount: '500'),
+        ],
+      );
+      final json = req.toJson();
+      expect(json['splits'], isA<List<dynamic>>());
+      expect((json['splits'] as List).length, 2);
+    });
+  });
+
+  group('CalendarOut JSON parsing', () {
+    test('parses days map of date-string to TransactionOut list', () {
+      final txJson = {
+        'id': 'tx1',
+        'type': 'expense',
+        'accountId': 'a1',
+        'amount': '100',
+        'destAmount': '100',
+        'transactionTime': '1700000000000',
+        'timezoneUtcOffset': 0,
+        'comment': '',
+        'hideAmount': false,
+        'scheduledCreated': false,
+        'merchant': '',
+        'status': 'cleared',
+        'exchangeRate': '1',
+        'referenceId': null,
+        'tags': <Map<String, dynamic>>[],
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-01T00:00:00Z',
+      };
+      final json = {
+        'days': {
+          '2026-01-15': [txJson],
+        },
+      };
+      final cal = CalendarOut.fromJson(json);
+      expect(cal.days.containsKey('2026-01-15'), isTrue);
+      expect(cal.days['2026-01-15'], hasLength(1));
+      expect(cal.days['2026-01-15']!.first.amount, '100');
+    });
+
+    test('empty days map parses to empty map', () {
+      final cal = CalendarOut.fromJson({'days': <String, dynamic>{}});
+      expect(cal.days, isEmpty);
+    });
+  });
+
+  group('TransactionMapPoint JSON parsing', () {
+    test('parses backend snake_case category_name', () {
+      final json = {
+        'id': 'p1',
+        'transactionTime': '1700000000000',
+        'amount': '100',
+        'comment': 'Coffee',
+        'geoLongitude': 12.5,
+        'geoLatitude': 41.9,
+        'locationName': 'Rome',
+        'type': 'expense',
+        'category_name': 'Food',
+      };
+      final p = TransactionMapPoint.fromJson(json);
+      expect(p.id, 'p1');
+      expect(p.amount, '100');
+      expect(p.comment, 'Coffee');
+      expect(p.geoLongitude, 12.5);
+      expect(p.geoLatitude, 41.9);
+      expect(p.locationName, 'Rome');
+      expect(p.type, TransactionType.expense);
+      expect(p.categoryName, 'Food');
+    });
+  });
+
+  group('DuplicateCheckOut JSON parsing', () {
+    test('isDuplicate=true with existingTransactionId', () {
+      final json = {'isDuplicate': true, 'existingTransactionId': 'tx9'};
+      final out = DuplicateCheckOut.fromJson(json);
+      expect(out.isDuplicate, true);
+      expect(out.existingTransactionId, 'tx9');
+    });
+
+    test('isDuplicate=false with null existingTransactionId', () {
+      final json = {'isDuplicate': false, 'existingTransactionId': null};
+      final out = DuplicateCheckOut.fromJson(json);
+      expect(out.isDuplicate, false);
+      expect(out.existingTransactionId, isNull);
+    });
+  });
+
+  group('SetLocationRequest JSON', () {
+    test('serializes geo + locationName', () {
+      final req = SetLocationRequest(
+        geoLongitude: 12.5,
+        geoLatitude: 41.9,
+        locationName: 'Rome',
+      );
+      final json = req.toJson();
+      expect(json['geoLongitude'], 12.5);
+      expect(json['geoLatitude'], 41.9);
+      expect(json['locationName'], 'Rome');
+    });
+  });
+
+  group('BatchDeleteRequest JSON', () {
+    test('serializes ids list', () {
+      final req = BatchDeleteRequest(ids: ['t1', 't2', 't3']);
+      expect(req.toJson()['ids'], ['t1', 't2', 't3']);
+    });
+  });
+
+  group('PictureOut JSON parsing', () {
+    test('parses full backend shape', () {
+      final json = {
+        'id': 'pic1',
+        'transactionId': 'tx1',
+        'groupId': 'g1',
+        'storageBackend': 'local',
+        'storagePath': '/srv/pic1.jpg',
+        'originalFilename': 'receipt.jpg',
+        'fileSize': '102400',
+        'mimeType': 'image/jpeg',
+        'deleted': false,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-01T00:00:00Z',
+      };
+      final pic = PictureOut.fromJson(json);
+      expect(pic.id, 'pic1');
+      expect(pic.transactionId, 'tx1');
+      expect(pic.groupId, 'g1');
+      expect(pic.storageBackend, 'local');
+      expect(pic.originalFilename, 'receipt.jpg');
+      expect(pic.fileSize, '102400');
+      expect(pic.mimeType, 'image/jpeg');
+      expect(pic.deleted, false);
+      expect(pic.createdAt, isNotNull);
+    });
+  });
+
+  group('TagOut + AssignTagsRequest JSON (Phase 102 dependency)', () {
+    test('TagOut parses required fields', () {
+      final json = {
+        'id': 't1',
+        'name': 'Groceries',
+        'color': '#F44336',
+        'displayOrder': 0,
+        'hidden': false,
+        'deleted': false,
+        'createdAt': '2026-01-01T00:00:00Z',
+        'updatedAt': '2026-01-01T00:00:00Z',
+      };
+      final tag = TagOut.fromJson(json);
+      expect(tag.id, 't1');
+      expect(tag.name, 'Groceries');
+      expect(tag.color, '#F44336');
+      expect(tag.tagGroupId, isNull);
+    });
+
+    test('AssignTagsRequest serializes tagIds list', () {
+      final req = AssignTagsRequest(tagIds: ['t1', 't2']);
+      expect(req.toJson()['tagIds'], ['t1', 't2']);
     });
   });
 
@@ -213,4 +562,33 @@ void main() {
       expect(category.transactionCount, 0);
     });
   });
+}
+
+/// Builds a minimal TransactionOut JSON for tests. Pass `extra` to override
+/// or add fields; pass `status` to override status; pass `type` to override type.
+Map<String, dynamic> _minimalTransactionOut({
+  String type = 'expense',
+  String status = 'cleared',
+  Map<String, dynamic> extra = const <String, dynamic>{},
+}) {
+  return <String, dynamic>{
+    'id': 'tx1',
+    'type': type,
+    'accountId': 'a1',
+    'amount': '100',
+    'destAmount': '100',
+    'transactionTime': '1700000000000',
+    'timezoneUtcOffset': 0,
+    'comment': '',
+    'hideAmount': false,
+    'scheduledCreated': false,
+    'merchant': '',
+    'status': status,
+    'exchangeRate': '1',
+    'referenceId': null,
+    'tags': <Map<String, dynamic>>[],
+    'createdAt': '2026-01-01T00:00:00Z',
+    'updatedAt': '2026-01-01T00:00:00Z',
+    ...extra,
+  };
 }

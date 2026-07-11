@@ -225,100 +225,397 @@ Map<String, dynamic> _$$CategoryOutImplToJson(_$CategoryOutImpl instance) =>
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
     };
 
-_$TransactionOutImpl _$$TransactionOutImplFromJson(Map<String, dynamic> json) =>
-    _$TransactionOutImpl(
-      id: json['id'] as String,
-      accountId: json['accountId'] as String,
-      amount: json['amount'] as String,
-      type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
-      categoryId: json['categoryId'] as String?,
-      payee: json['payee'] as String? ?? '',
-      comment: json['comment'] as String? ?? '',
-      sourceAccountId: json['sourceAccountId'] as String?,
-      destinationAccountId: json['destinationAccountId'] as String?,
-      destinationAmount: json['destinationAmount'] as String?,
-      rate: json['rate'] as String?,
-      date: _nullableDateTimeFromJson(json['date']),
-      createdAt: _nullableDateTimeFromJson(json['createdAt']),
-    );
+_$TagOutImpl _$$TagOutImplFromJson(Map<String, dynamic> json) => _$TagOutImpl(
+  id: json['id'] as String,
+  name: json['name'] as String,
+  color: json['color'] as String? ?? '#9E9E9E',
+  displayOrder: (json['displayOrder'] as num?)?.toInt() ?? 0,
+  hidden: json['hidden'] as bool? ?? false,
+  deleted: json['deleted'] as bool? ?? false,
+  tagGroupId: json['tagGroupId'] as String?,
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+);
 
-Map<String, dynamic> _$$TransactionOutImplToJson(
-  _$TransactionOutImpl instance,
+Map<String, dynamic> _$$TagOutImplToJson(_$TagOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'color': instance.color,
+      'displayOrder': instance.displayOrder,
+      'hidden': instance.hidden,
+      'deleted': instance.deleted,
+      'tagGroupId': instance.tagGroupId,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };
+
+_$AssignTagsRequestImpl _$$AssignTagsRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$AssignTagsRequestImpl(
+  tagIds:
+      (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+);
+
+Map<String, dynamic> _$$AssignTagsRequestImplToJson(
+  _$AssignTagsRequestImpl instance,
+) => <String, dynamic>{'tagIds': instance.tagIds};
+
+_$TransactionSplitLineImpl _$$TransactionSplitLineImplFromJson(
+  Map<String, dynamic> json,
+) => _$TransactionSplitLineImpl(
+  categoryId: json['categoryId'] as String?,
+  amount: json['amount'] as String? ?? '0',
+);
+
+Map<String, dynamic> _$$TransactionSplitLineImplToJson(
+  _$TransactionSplitLineImpl instance,
 ) => <String, dynamic>{
-  'id': instance.id,
-  'accountId': instance.accountId,
-  'amount': instance.amount,
-  'type': _$TransactionTypeEnumMap[instance.type]!,
   'categoryId': instance.categoryId,
-  'payee': instance.payee,
+  'amount': instance.amount,
+};
+
+_$TransactionCreateImpl _$$TransactionCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$TransactionCreateImpl(
+  type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
+  accountId: json['accountId'] as String,
+  destAccountId: json['destAccountId'] as String?,
+  categoryId: json['categoryId'] as String?,
+  amount: json['amount'] as String,
+  destAmount: json['destAmount'] as String? ?? '0',
+  transactionTime: json['transactionTime'] as String? ?? '0',
+  timezoneUtcOffset: (json['timezoneUtcOffset'] as num?)?.toInt() ?? 0,
+  comment: json['comment'] as String? ?? '',
+  hideAmount: json['hideAmount'] as bool? ?? false,
+  scheduledCreated: json['scheduledCreated'] as bool? ?? false,
+  geoLongitude: (json['geoLongitude'] as num?)?.toDouble(),
+  geoLatitude: (json['geoLatitude'] as num?)?.toDouble(),
+  locationName: json['locationName'] as String?,
+  merchant: json['merchant'] as String? ?? '',
+  status: $enumDecodeNullable(_$TransactionStatusEnumMap, json['status']),
+  referenceId: json['referenceId'] as String?,
+  batchId: json['batchId'] as String?,
+);
+
+Map<String, dynamic> _$$TransactionCreateImplToJson(
+  _$TransactionCreateImpl instance,
+) => <String, dynamic>{
+  'type': _$TransactionTypeEnumMap[instance.type]!,
+  'accountId': instance.accountId,
+  'destAccountId': instance.destAccountId,
+  'categoryId': instance.categoryId,
+  'amount': instance.amount,
+  'destAmount': instance.destAmount,
+  'transactionTime': instance.transactionTime,
+  'timezoneUtcOffset': instance.timezoneUtcOffset,
   'comment': instance.comment,
-  'sourceAccountId': instance.sourceAccountId,
-  'destinationAccountId': instance.destinationAccountId,
-  'destinationAmount': instance.destinationAmount,
-  'rate': instance.rate,
-  'date': _nullableDateTimeToJson(instance.date),
-  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'hideAmount': instance.hideAmount,
+  'scheduledCreated': instance.scheduledCreated,
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+  'merchant': instance.merchant,
+  'status': _$TransactionStatusEnumMap[instance.status],
+  'referenceId': instance.referenceId,
+  'batchId': instance.batchId,
 };
 
 const _$TransactionTypeEnumMap = {
   TransactionType.income: 'income',
   TransactionType.expense: 'expense',
   TransactionType.transfer: 'transfer',
+  TransactionType.modifyBalance: 'modify_balance',
 };
 
-_$TransactionCreateImpl _$$TransactionCreateImplFromJson(
+const _$TransactionStatusEnumMap = {
+  TransactionStatus.cleared: 'cleared',
+  TransactionStatus.pending: 'pending',
+  TransactionStatus.reconciled: 'reconciled',
+};
+
+_$TransactionCreateWithSplitsImpl _$$TransactionCreateWithSplitsImplFromJson(
   Map<String, dynamic> json,
-) => _$TransactionCreateImpl(
-  accountId: json['accountId'] as String,
-  amount: json['amount'] as String,
+) => _$TransactionCreateWithSplitsImpl(
   type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
+  accountId: json['accountId'] as String,
+  destAccountId: json['destAccountId'] as String?,
   categoryId: json['categoryId'] as String?,
-  payee: json['payee'] as String? ?? '',
+  amount: json['amount'] as String,
+  destAmount: json['destAmount'] as String? ?? '0',
+  transactionTime: json['transactionTime'] as String? ?? '0',
+  timezoneUtcOffset: (json['timezoneUtcOffset'] as num?)?.toInt() ?? 0,
   comment: json['comment'] as String? ?? '',
-  sourceAccountId: json['sourceAccountId'] as String?,
-  destinationAccountId: json['destinationAccountId'] as String?,
-  destinationAmount: json['destinationAmount'] as String?,
-  rate: json['rate'] as String?,
-  date: json['date'] == null ? null : DateTime.parse(json['date'] as String),
+  hideAmount: json['hideAmount'] as bool? ?? false,
+  scheduledCreated: json['scheduledCreated'] as bool? ?? false,
+  geoLongitude: (json['geoLongitude'] as num?)?.toDouble(),
+  geoLatitude: (json['geoLatitude'] as num?)?.toDouble(),
+  locationName: json['locationName'] as String?,
+  merchant: json['merchant'] as String? ?? '',
+  status: $enumDecodeNullable(_$TransactionStatusEnumMap, json['status']),
+  referenceId: json['referenceId'] as String?,
+  batchId: json['batchId'] as String?,
+  splits:
+      (json['splits'] as List<dynamic>?)
+          ?.map((e) => TransactionSplitLine.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TransactionSplitLine>[],
 );
 
-Map<String, dynamic> _$$TransactionCreateImplToJson(
-  _$TransactionCreateImpl instance,
+Map<String, dynamic> _$$TransactionCreateWithSplitsImplToJson(
+  _$TransactionCreateWithSplitsImpl instance,
 ) => <String, dynamic>{
-  'accountId': instance.accountId,
-  'amount': instance.amount,
   'type': _$TransactionTypeEnumMap[instance.type]!,
+  'accountId': instance.accountId,
+  'destAccountId': instance.destAccountId,
   'categoryId': instance.categoryId,
-  'payee': instance.payee,
+  'amount': instance.amount,
+  'destAmount': instance.destAmount,
+  'transactionTime': instance.transactionTime,
+  'timezoneUtcOffset': instance.timezoneUtcOffset,
   'comment': instance.comment,
-  'sourceAccountId': instance.sourceAccountId,
-  'destinationAccountId': instance.destinationAccountId,
-  'destinationAmount': instance.destinationAmount,
-  'rate': instance.rate,
-  'date': instance.date?.toIso8601String(),
+  'hideAmount': instance.hideAmount,
+  'scheduledCreated': instance.scheduledCreated,
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+  'merchant': instance.merchant,
+  'status': _$TransactionStatusEnumMap[instance.status],
+  'referenceId': instance.referenceId,
+  'batchId': instance.batchId,
+  'splits': instance.splits,
 };
 
 _$TransactionUpdateImpl _$$TransactionUpdateImplFromJson(
   Map<String, dynamic> json,
 ) => _$TransactionUpdateImpl(
-  amount: json['amount'] as String?,
-  type: $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']),
+  accountId: json['accountId'] as String?,
+  destAccountId: json['destAccountId'] as String?,
   categoryId: json['categoryId'] as String?,
-  payee: json['payee'] as String?,
+  amount: json['amount'] as String?,
+  destAmount: json['destAmount'] as String?,
+  transactionTime: json['transactionTime'] as String?,
+  timezoneUtcOffset: (json['timezoneUtcOffset'] as num?)?.toInt(),
   comment: json['comment'] as String?,
-  date: json['date'] == null ? null : DateTime.parse(json['date'] as String),
+  hideAmount: json['hideAmount'] as bool?,
+  geoLongitude: (json['geoLongitude'] as num?)?.toDouble(),
+  geoLatitude: (json['geoLatitude'] as num?)?.toDouble(),
+  locationName: json['locationName'] as String?,
+  merchant: json['merchant'] as String?,
+  status: $enumDecodeNullable(_$TransactionStatusEnumMap, json['status']),
+  referenceId: json['referenceId'] as String?,
 );
 
 Map<String, dynamic> _$$TransactionUpdateImplToJson(
   _$TransactionUpdateImpl instance,
 ) => <String, dynamic>{
-  'amount': instance.amount,
-  'type': _$TransactionTypeEnumMap[instance.type],
+  'accountId': instance.accountId,
+  'destAccountId': instance.destAccountId,
   'categoryId': instance.categoryId,
-  'payee': instance.payee,
+  'amount': instance.amount,
+  'destAmount': instance.destAmount,
+  'transactionTime': instance.transactionTime,
+  'timezoneUtcOffset': instance.timezoneUtcOffset,
   'comment': instance.comment,
-  'date': instance.date?.toIso8601String(),
+  'hideAmount': instance.hideAmount,
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+  'merchant': instance.merchant,
+  'status': _$TransactionStatusEnumMap[instance.status],
+  'referenceId': instance.referenceId,
 };
+
+_$TransactionOutImpl _$$TransactionOutImplFromJson(Map<String, dynamic> json) =>
+    _$TransactionOutImpl(
+      id: json['id'] as String,
+      type: $enumDecode(_$TransactionTypeEnumMap, json['type']),
+      accountId: json['accountId'] as String,
+      destAccountId: json['destAccountId'] as String?,
+      categoryId: json['categoryId'] as String?,
+      amount: json['amount'] as String,
+      destAmount: json['destAmount'] as String? ?? '0',
+      transactionTime: json['transactionTime'] as String? ?? '0',
+      timezoneUtcOffset: (json['timezoneUtcOffset'] as num?)?.toInt() ?? 0,
+      comment: json['comment'] as String? ?? '',
+      hideAmount: json['hideAmount'] as bool? ?? false,
+      scheduledCreated: json['scheduledCreated'] as bool? ?? false,
+      relatedId: json['relatedId'] as String?,
+      geoLongitude: (json['geoLongitude'] as num?)?.toDouble(),
+      geoLatitude: (json['geoLatitude'] as num?)?.toDouble(),
+      locationName: json['locationName'] as String?,
+      merchant: json['merchant'] as String? ?? '',
+      status:
+          $enumDecodeNullable(_$TransactionStatusEnumMap, json['status']) ??
+          TransactionStatus.cleared,
+      exchangeRate: json['exchangeRate'] as String? ?? '1',
+      referenceId: json['referenceId'] as String?,
+      tags:
+          (json['tags'] as List<dynamic>?)
+              ?.map((e) => TagOut.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <TagOut>[],
+      splitLines:
+          (json['splitLines'] as List<dynamic>?)
+              ?.map(
+                (e) => TransactionSplitLine.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          const <TransactionSplitLine>[],
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$TransactionOutImplToJson(
+  _$TransactionOutImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'type': _$TransactionTypeEnumMap[instance.type]!,
+  'accountId': instance.accountId,
+  'destAccountId': instance.destAccountId,
+  'categoryId': instance.categoryId,
+  'amount': instance.amount,
+  'destAmount': instance.destAmount,
+  'transactionTime': instance.transactionTime,
+  'timezoneUtcOffset': instance.timezoneUtcOffset,
+  'comment': instance.comment,
+  'hideAmount': instance.hideAmount,
+  'scheduledCreated': instance.scheduledCreated,
+  'relatedId': instance.relatedId,
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+  'merchant': instance.merchant,
+  'status': _$TransactionStatusEnumMap[instance.status]!,
+  'exchangeRate': instance.exchangeRate,
+  'referenceId': instance.referenceId,
+  'tags': instance.tags,
+  'splitLines': instance.splitLines,
+  'createdAt': _nullableDateTimeToJson(instance.createdAt),
+  'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+};
+
+_$CalendarOutImpl _$$CalendarOutImplFromJson(Map<String, dynamic> json) =>
+    _$CalendarOutImpl(
+      days:
+          (json['days'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              k,
+              (e as List<dynamic>)
+                  .map(
+                    (e) => TransactionOut.fromJson(e as Map<String, dynamic>),
+                  )
+                  .toList(),
+            ),
+          ) ??
+          const <String, List<TransactionOut>>{},
+    );
+
+Map<String, dynamic> _$$CalendarOutImplToJson(_$CalendarOutImpl instance) =>
+    <String, dynamic>{'days': instance.days};
+
+_$TransactionMapPointImpl _$$TransactionMapPointImplFromJson(
+  Map<String, dynamic> json,
+) => _$TransactionMapPointImpl(
+  id: json['id'] as String,
+  transactionTime: json['transactionTime'] as String? ?? '0',
+  amount: json['amount'] as String? ?? '0',
+  comment: json['comment'] as String? ?? '',
+  geoLongitude: (json['geoLongitude'] as num?)?.toDouble() ?? 0.0,
+  geoLatitude: (json['geoLatitude'] as num?)?.toDouble() ?? 0.0,
+  locationName: json['locationName'] as String? ?? '',
+  type:
+      $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']) ??
+      TransactionType.expense,
+  categoryName: json['category_name'] as String? ?? '',
+);
+
+Map<String, dynamic> _$$TransactionMapPointImplToJson(
+  _$TransactionMapPointImpl instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'transactionTime': instance.transactionTime,
+  'amount': instance.amount,
+  'comment': instance.comment,
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+  'type': _$TransactionTypeEnumMap[instance.type]!,
+  'category_name': instance.categoryName,
+};
+
+_$DuplicateCheckOutImpl _$$DuplicateCheckOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$DuplicateCheckOutImpl(
+  isDuplicate: json['isDuplicate'] as bool? ?? false,
+  existingTransactionId: json['existingTransactionId'] as String?,
+);
+
+Map<String, dynamic> _$$DuplicateCheckOutImplToJson(
+  _$DuplicateCheckOutImpl instance,
+) => <String, dynamic>{
+  'isDuplicate': instance.isDuplicate,
+  'existingTransactionId': instance.existingTransactionId,
+};
+
+_$SetLocationRequestImpl _$$SetLocationRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$SetLocationRequestImpl(
+  geoLongitude: (json['geoLongitude'] as num).toDouble(),
+  geoLatitude: (json['geoLatitude'] as num).toDouble(),
+  locationName: json['locationName'] as String,
+);
+
+Map<String, dynamic> _$$SetLocationRequestImplToJson(
+  _$SetLocationRequestImpl instance,
+) => <String, dynamic>{
+  'geoLongitude': instance.geoLongitude,
+  'geoLatitude': instance.geoLatitude,
+  'locationName': instance.locationName,
+};
+
+_$BatchDeleteRequestImpl _$$BatchDeleteRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$BatchDeleteRequestImpl(
+  ids:
+      (json['ids'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+);
+
+Map<String, dynamic> _$$BatchDeleteRequestImplToJson(
+  _$BatchDeleteRequestImpl instance,
+) => <String, dynamic>{'ids': instance.ids};
+
+_$PictureOutImpl _$$PictureOutImplFromJson(Map<String, dynamic> json) =>
+    _$PictureOutImpl(
+      id: json['id'] as String,
+      transactionId: json['transactionId'] as String,
+      groupId: json['groupId'] as String,
+      storageBackend: json['storageBackend'] as String? ?? '',
+      storagePath: json['storagePath'] as String? ?? '',
+      originalFilename: json['originalFilename'] as String? ?? '',
+      fileSize: json['fileSize'] as String? ?? '0',
+      mimeType: json['mimeType'] as String? ?? '',
+      deleted: json['deleted'] as bool? ?? false,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$PictureOutImplToJson(_$PictureOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'transactionId': instance.transactionId,
+      'groupId': instance.groupId,
+      'storageBackend': instance.storageBackend,
+      'storagePath': instance.storagePath,
+      'originalFilename': instance.originalFilename,
+      'fileSize': instance.fileSize,
+      'mimeType': instance.mimeType,
+      'deleted': instance.deleted,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };
 
 _$BudgetCreateImpl _$$BudgetCreateImplFromJson(Map<String, dynamic> json) =>
     _$BudgetCreateImpl(

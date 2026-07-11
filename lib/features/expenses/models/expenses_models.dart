@@ -134,6 +134,17 @@ enum TransactionType {
   expense,
   @JsonValue('transfer')
   transfer,
+  @JsonValue('modify_balance')
+  modifyBalance,
+}
+
+enum TransactionStatus {
+  @JsonValue('cleared')
+  cleared,
+  @JsonValue('pending')
+  pending,
+  @JsonValue('reconciled')
+  reconciled,
 }
 
 @freezed
@@ -181,46 +192,69 @@ class CategoryOut with _$CategoryOut {
       _$CategoryOutFromJson(json);
 }
 
-// ─── Transaction Models (kept; refined in Phase 102) ────────────────────────
+// ─── Transaction Models (Phase 102 — backend DTO parity) ───────────────────
 
 @freezed
-class TransactionOut with _$TransactionOut {
-  const factory TransactionOut({
+class TagOut with _$TagOut {
+  const factory TagOut({
     required String id,
-    @JsonKey(name: 'accountId') required String accountId,
-    required String amount,
-    required TransactionType type,
-    @JsonKey(name: 'categoryId') String? categoryId,
-    @Default('') String payee,
-    @Default('') String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
-    DateTime? date,
+    required String name,
+    @Default('#9E9E9E') String color,
+    @Default(0) int displayOrder,
+    @Default(false) bool hidden,
+    @Default(false) bool deleted,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? createdAt,
-  }) = _TransactionOut;
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _TagOut;
 
-  factory TransactionOut.fromJson(Map<String, dynamic> json) =>
-      _$TransactionOutFromJson(json);
+  factory TagOut.fromJson(Map<String, dynamic> json) => _$TagOutFromJson(json);
+}
+
+@freezed
+class AssignTagsRequest with _$AssignTagsRequest {
+  const factory AssignTagsRequest({
+    @Default(<String>[]) List<String> tagIds,
+  }) = _AssignTagsRequest;
+
+  factory AssignTagsRequest.fromJson(Map<String, dynamic> json) =>
+      _$AssignTagsRequestFromJson(json);
+}
+
+@freezed
+class TransactionSplitLine with _$TransactionSplitLine {
+  const factory TransactionSplitLine({
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @Default('0') String amount,
+  }) = _TransactionSplitLine;
+
+  factory TransactionSplitLine.fromJson(Map<String, dynamic> json) =>
+      _$TransactionSplitLineFromJson(json);
 }
 
 @freezed
 class TransactionCreate with _$TransactionCreate {
   const factory TransactionCreate({
-    @JsonKey(name: 'accountId') required String accountId,
-    required String amount,
     required TransactionType type,
+    @JsonKey(name: 'accountId') required String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    @Default('') String payee,
+    required String amount,
+    @JsonKey(name: 'destAmount') @Default('0') String destAmount,
+    @JsonKey(name: 'transactionTime') @Default('0') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') @Default(0) int timezoneUtcOffset,
     @Default('') String comment,
-    @JsonKey(name: 'sourceAccountId') String? sourceAccountId,
-    @JsonKey(name: 'destinationAccountId') String? destinationAccountId,
-    @JsonKey(name: 'destinationAmount') String? destinationAmount,
-    @JsonKey(name: 'rate') String? rate,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') @Default(false) bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') @Default(false) bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    @Default('') String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
   }) = _TransactionCreate;
 
   factory TransactionCreate.fromJson(Map<String, dynamic> json) =>
@@ -228,18 +262,188 @@ class TransactionCreate with _$TransactionCreate {
 }
 
 @freezed
+class TransactionCreateWithSplits with _$TransactionCreateWithSplits {
+  const factory TransactionCreateWithSplits({
+    required TransactionType type,
+    @JsonKey(name: 'accountId') required String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    required String amount,
+    @JsonKey(name: 'destAmount') @Default('0') String destAmount,
+    @JsonKey(name: 'transactionTime') @Default('0') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') @Default(0) int timezoneUtcOffset,
+    @Default('') String comment,
+    @JsonKey(name: 'hideAmount') @Default(false) bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') @Default(false) bool scheduledCreated,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    @Default('') String merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @JsonKey(name: 'batchId') String? batchId,
+    @Default(<TransactionSplitLine>[]) List<TransactionSplitLine> splits,
+  }) = _TransactionCreateWithSplits;
+
+  factory TransactionCreateWithSplits.fromJson(Map<String, dynamic> json) =>
+      _$TransactionCreateWithSplitsFromJson(json);
+}
+
+@freezed
 class TransactionUpdate with _$TransactionUpdate {
   const factory TransactionUpdate({
-    String? amount,
-    TransactionType? type,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
     @JsonKey(name: 'categoryId') String? categoryId,
-    String? payee,
+    String? amount,
+    @JsonKey(name: 'destAmount') String? destAmount,
+    @JsonKey(name: 'transactionTime') String? transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') int? timezoneUtcOffset,
     String? comment,
-    DateTime? date,
+    @JsonKey(name: 'hideAmount') bool? hideAmount,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    String? merchant,
+    TransactionStatus? status,
+    @JsonKey(name: 'referenceId') String? referenceId,
   }) = _TransactionUpdate;
 
   factory TransactionUpdate.fromJson(Map<String, dynamic> json) =>
       _$TransactionUpdateFromJson(json);
+}
+
+@freezed
+class TransactionOut with _$TransactionOut {
+  const factory TransactionOut({
+    required String id,
+    required TransactionType type,
+    @JsonKey(name: 'accountId') required String accountId,
+    @JsonKey(name: 'destAccountId') String? destAccountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    required String amount,
+    @JsonKey(name: 'destAmount') @Default('0') String destAmount,
+    @JsonKey(name: 'transactionTime') @Default('0') String transactionTime,
+    @JsonKey(name: 'timezoneUtcOffset') @Default(0) int timezoneUtcOffset,
+    @Default('') String comment,
+    @JsonKey(name: 'hideAmount') @Default(false) bool hideAmount,
+    @JsonKey(name: 'scheduledCreated') @Default(false) bool scheduledCreated,
+    @JsonKey(name: 'relatedId') String? relatedId,
+    @JsonKey(name: 'geoLongitude') double? geoLongitude,
+    @JsonKey(name: 'geoLatitude') double? geoLatitude,
+    @JsonKey(name: 'locationName') String? locationName,
+    @Default('') String merchant,
+    @Default(TransactionStatus.cleared) TransactionStatus status,
+    @JsonKey(name: 'exchangeRate') @Default('1') String exchangeRate,
+    @JsonKey(name: 'referenceId') String? referenceId,
+    @Default(<TagOut>[]) List<TagOut> tags,
+    @JsonKey(name: 'splitLines')
+    @Default(<TransactionSplitLine>[])
+    List<TransactionSplitLine> splitLines,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _TransactionOut;
+
+  factory TransactionOut.fromJson(Map<String, dynamic> json) =>
+      _$TransactionOutFromJson(json);
+}
+
+extension TransactionOutDate on TransactionOut {
+  /// Derived DateTime from Int64String `transactionTime` (ms epoch).
+  /// Returns null for empty or zero values.
+  DateTime? get date {
+    final ts = transactionTime.trim();
+    if (ts.isEmpty || ts == '0') return null;
+    final ms = int.tryParse(ts);
+    if (ms == null || ms == 0) return null;
+    return DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+}
+
+@freezed
+class CalendarOut with _$CalendarOut {
+  const factory CalendarOut({
+    @Default(<String, List<TransactionOut>>{})
+    Map<String, List<TransactionOut>> days,
+  }) = _CalendarOut;
+
+  factory CalendarOut.fromJson(Map<String, dynamic> json) =>
+      _$CalendarOutFromJson(json);
+}
+
+@freezed
+class TransactionMapPoint with _$TransactionMapPoint {
+  const factory TransactionMapPoint({
+    required String id,
+    @JsonKey(name: 'transactionTime') @Default('0') String transactionTime,
+    @Default('0') String amount,
+    @Default('') String comment,
+    @JsonKey(name: 'geoLongitude') @Default(0.0) double geoLongitude,
+    @JsonKey(name: 'geoLatitude') @Default(0.0) double geoLatitude,
+    @JsonKey(name: 'locationName') @Default('') String locationName,
+    @Default(TransactionType.expense) TransactionType type,
+    @JsonKey(name: 'category_name') @Default('') String categoryName,
+  }) = _TransactionMapPoint;
+
+  factory TransactionMapPoint.fromJson(Map<String, dynamic> json) =>
+      _$TransactionMapPointFromJson(json);
+}
+
+@freezed
+class DuplicateCheckOut with _$DuplicateCheckOut {
+  const factory DuplicateCheckOut({
+    @JsonKey(name: 'isDuplicate') @Default(false) bool isDuplicate,
+    @JsonKey(name: 'existingTransactionId') String? existingTransactionId,
+  }) = _DuplicateCheckOut;
+
+  factory DuplicateCheckOut.fromJson(Map<String, dynamic> json) =>
+      _$DuplicateCheckOutFromJson(json);
+}
+
+@freezed
+class SetLocationRequest with _$SetLocationRequest {
+  const factory SetLocationRequest({
+    @JsonKey(name: 'geoLongitude') required double geoLongitude,
+    @JsonKey(name: 'geoLatitude') required double geoLatitude,
+    @JsonKey(name: 'locationName') required String locationName,
+  }) = _SetLocationRequest;
+
+  factory SetLocationRequest.fromJson(Map<String, dynamic> json) =>
+      _$SetLocationRequestFromJson(json);
+}
+
+@freezed
+class BatchDeleteRequest with _$BatchDeleteRequest {
+  const factory BatchDeleteRequest({
+    @Default(<String>[]) List<String> ids,
+  }) = _BatchDeleteRequest;
+
+  factory BatchDeleteRequest.fromJson(Map<String, dynamic> json) =>
+      _$BatchDeleteRequestFromJson(json);
+}
+
+@freezed
+class PictureOut with _$PictureOut {
+  const factory PictureOut({
+    required String id,
+    @JsonKey(name: 'transactionId') required String transactionId,
+    @JsonKey(name: 'groupId') required String groupId,
+    @JsonKey(name: 'storageBackend') @Default('') String storageBackend,
+    @JsonKey(name: 'storagePath') @Default('') String storagePath,
+    @JsonKey(name: 'originalFilename') @Default('') String originalFilename,
+    @JsonKey(name: 'fileSize') @Default('0') String fileSize,
+    @JsonKey(name: 'mimeType') @Default('') String mimeType,
+    @Default(false) bool deleted,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _PictureOut;
+
+  factory PictureOut.fromJson(Map<String, dynamic> json) =>
+      _$PictureOutFromJson(json);
 }
 
 // ─── Budget Models (kept; refined in Phase 110) ─────────────────────────────
