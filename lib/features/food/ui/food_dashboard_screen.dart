@@ -14,7 +14,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/appearance_notifier.dart';
 import '../data/food_controller.dart';
 import '../data/food_stats_provider.dart';
+import '../data/food_warnings_refresh_provider.dart';
 import 'widgets/food_expiry_alert_row.dart';
+import 'widgets/food_expiry_stats_chip.dart';
 import 'widgets/food_recent_items_section.dart';
 import 'widgets/food_stats_grid.dart';
 import 'widgets/food_warning_banner.dart';
@@ -127,6 +129,34 @@ class FoodDashboardScreen extends ConsumerWidget {
                         tooltip: l10n.viewAllFoodItems,
                         onPressed: () => context.push(AppRoutes.pantryFood),
                       ),
+                      PopupMenuButton<String>(
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(
+                            value: 'audit',
+                            child: ListTile(
+                              leading: Icon(Icons.history),
+                              title: Text('Audit log'),
+                              dense: true,
+                            ),
+                          ),
+                          PopupMenuItem(
+                            value: 'byLocation',
+                            child: ListTile(
+                              leading: Icon(Icons.place_outlined),
+                              title: Text('By location'),
+                              dense: true,
+                            ),
+                          ),
+                        ],
+                        onSelected: (v) {
+                          if (v == 'audit') {
+                            context.push(AppRoutes.pantryFoodAuditGlobal);
+                          }
+                          if (v == 'byLocation') {
+                            context.push(AppRoutes.foodByLocation);
+                          }
+                        },
+                      ),
                     ],
                   ),
                   SliverPadding(
@@ -140,6 +170,8 @@ class FoodDashboardScreen extends ConsumerWidget {
                       delegate: SliverChildListDelegate([
                         // Stats grid
                         FoodStatsGrid(statsAsync: statsAsync),
+                        SizedBox(height: density.gap),
+                        const FoodExpiryStatsChip(),
                         SizedBox(height: density.gap),
 
                         // Expiring soon section
@@ -175,7 +207,24 @@ class FoodDashboardScreen extends ConsumerWidget {
 
                         // Safety warnings (conditional)
                         if (allWarnings.isNotEmpty) ...[
-                          FoodWarningBanner(warnings: allWarnings),
+                          FoodWarningBanner(
+                            warnings: allWarnings,
+                            onRefresh: () async {
+                              ref.invalidate(foodWarningsRefreshProvider);
+                              try {
+                                await ref.read(foodWarningsRefreshProvider.future);
+                                ref.invalidate(foodControllerProvider);
+                              } catch (_) {
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Could not refresh warnings.'),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                          ),
                           SizedBox(height: density.gap),
                         ],
 

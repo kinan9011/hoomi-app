@@ -8624,4 +8624,145 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mealPlanNotesLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get shoppingSaveAsTemplate => 'حفظ كقالب';
+
+  @override
+  String get shoppingSyncToTemplate => 'مزامنة العناصر الجديدة مع القالب';
+
+  @override
+  String get shoppingMoveToList => 'نقل إلى قائمة';
+
+  @override
+  String get shoppingUploadPhoto => 'رفع صورة';
+
+  @override
+  String get shoppingReplacePhoto => 'استبدال الصورة';
+
+  @override
+  String get shoppingDeletePhoto => 'حذف الصورة';
+
+  @override
+  String get shoppingDeletePhotoConfirmTitle => 'حذف الصورة؟';
+
+  @override
+  String get shoppingDeletePhotoConfirmBody =>
+      'ستتم إزالة الصورة من هذا العنصر.';
+
+  @override
+  String get shoppingCaptureActualsTitle => 'تسجيل الكميات الفعلية';
+
+  @override
+  String get shoppingActualQuantity => 'الكمية الفعلية';
+
+  @override
+  String get shoppingActualPrice => 'السعر الفعلي';
+
+  @override
+  String get shoppingCaptureSkip => 'تخطي';
+
+  @override
+  String get shoppingCaptureSave => 'حفظ';
+
+  @override
+  String get shoppingMoveCurrentList => 'الحالية';
+
+  @override
+  String get shoppingNoOtherLists => 'لا توجد قوائم أخرى. أنشئ قائمة أولاً.';
+
+  @override
+  String get shoppingUnlinkedItemsTitle => 'عناصر غير مربوطة';
+
+  @override
+  String get shoppingUnlinkedItemsBody =>
+      'لم يتم ربط هذه العناصر بمخزونك. عالجها الآن.';
+
+  @override
+  String get shoppingUnlinkedItemsSkipAll => 'تخطي الكل';
+
+  @override
+  String get shoppingUnlinkedItemsSave => 'حفظ التحديدات';
+
+  @override
+  String get shoppingNewItemsTitle => 'عناصر جديدة منذ القالب';
+
+  @override
+  String get shoppingNewItemsBody =>
+      'لم تكن هذه العناصر في القالب الأصلي. هل تريد مزامنتها؟';
+
+  @override
+  String shoppingNewItemsSnackbar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر جديدة منذ القالب',
+      two: 'عنصران جديدان منذ القالب',
+      one: 'عنصر جديد منذ القالب',
+      zero: 'لا توجد عناصر جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingNewItemsSync => 'مزامنة مع القالب';
+
+  @override
+  String get shoppingAisleCategoryMapTitle => 'ربط الفئة بالممر';
+
+  @override
+  String get shoppingAisleCategoryMapEdit => 'تعديل';
+
+  @override
+  String get shoppingAisleCategoryMapNone => '(بدون)';
+
+  @override
+  String get shoppingAisleCategoryMapSave => 'حفظ الربط';
+
+  @override
+  String get shoppingAisleCategoryMapEmpty =>
+      'لا توجد فئات للربط. أضف بعض الفئات أولاً.';
+
+  @override
+  String get foodAuditTitle => 'سجل تدقيق الطعام';
+
+  @override
+  String get foodAuditLoadMore => 'تحميل المزيد';
+
+  @override
+  String get foodAuditEmpty => 'لا توجد سجلات تدقيق بعد.';
+
+  @override
+  String get foodRefreshWarnings => 'إعادة فحص التنبيهات';
+
+  @override
+  String get foodRefreshWarningsFailed => 'تعذر تحديث التنبيهات.';
+
+  @override
+  String foodExpiryStatsExpired(int count) {
+    return 'منتهية: $count';
+  }
+
+  @override
+  String foodExpiryStatsSoon(int count) {
+    return 'قريباً: $count';
+  }
+
+  @override
+  String get foodByLocationTitle => 'عناصر حسب الموقع';
+
+  @override
+  String get foodByLocationEmpty => 'لا توجد مواقع مستخدمة بعد.';
+
+  @override
+  String get foodByLocationNoLocation => 'بدون موقع';
+
+  @override
+  String get foodViewHistory => 'عرض السجل';
+
+  @override
+  String get foodAuditGlobal => 'سجل التدقيق';
+
+  @override
+  String get foodAuditByLocation => 'حسب الموقع';
 }

@@ -2902,6 +2902,7 @@ mixin _$ShoppingListOut {
   int get checkedCount => throw _privateConstructorUsedError;
   String? get defaultCategory => throw _privateConstructorUsedError;
   bool get isTemplate => throw _privateConstructorUsedError;
+  String? get sourceTemplateId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get estimatedTotal => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -2950,6 +2951,7 @@ abstract class $ShoppingListOutCopyWith<$Res> {
     int checkedCount,
     String? defaultCategory,
     bool isTemplate,
+    String? sourceTemplateId,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? estimatedTotal,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3002,6 +3004,7 @@ class _$ShoppingListOutCopyWithImpl<$Res, $Val extends ShoppingListOut>
     Object? checkedCount = null,
     Object? defaultCategory = freezed,
     Object? isTemplate = null,
+    Object? sourceTemplateId = freezed,
     Object? estimatedTotal = freezed,
     Object? actualTotal = freezed,
     Object? completedAt = freezed,
@@ -3062,6 +3065,10 @@ class _$ShoppingListOutCopyWithImpl<$Res, $Val extends ShoppingListOut>
                 ? _value.isTemplate
                 : isTemplate // ignore: cast_nullable_to_non_nullable
                       as bool,
+            sourceTemplateId: freezed == sourceTemplateId
+                ? _value.sourceTemplateId
+                : sourceTemplateId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             estimatedTotal: freezed == estimatedTotal
                 ? _value.estimatedTotal
                 : estimatedTotal // ignore: cast_nullable_to_non_nullable
@@ -3131,6 +3138,7 @@ abstract class _$$ShoppingListOutImplCopyWith<$Res>
     int checkedCount,
     String? defaultCategory,
     bool isTemplate,
+    String? sourceTemplateId,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? estimatedTotal,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3183,6 +3191,7 @@ class __$$ShoppingListOutImplCopyWithImpl<$Res>
     Object? checkedCount = null,
     Object? defaultCategory = freezed,
     Object? isTemplate = null,
+    Object? sourceTemplateId = freezed,
     Object? estimatedTotal = freezed,
     Object? actualTotal = freezed,
     Object? completedAt = freezed,
@@ -3243,6 +3252,10 @@ class __$$ShoppingListOutImplCopyWithImpl<$Res>
             ? _value.isTemplate
             : isTemplate // ignore: cast_nullable_to_non_nullable
                   as bool,
+        sourceTemplateId: freezed == sourceTemplateId
+            ? _value.sourceTemplateId
+            : sourceTemplateId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         estimatedTotal: freezed == estimatedTotal
             ? _value.estimatedTotal
             : estimatedTotal // ignore: cast_nullable_to_non_nullable
@@ -3292,6 +3305,7 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
     this.checkedCount = 0,
     this.defaultCategory,
     this.isTemplate = false,
+    this.sourceTemplateId,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     this.estimatedTotal,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3359,6 +3373,8 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
   @JsonKey()
   final bool isTemplate;
   @override
+  final String? sourceTemplateId;
+  @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   final num? estimatedTotal;
   @override
@@ -3376,7 +3392,7 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
 
   @override
   String toString() {
-    return 'ShoppingListOut(id: $id, name: $name, description: $description, status: $status, budget: $budget, spent: $spent, storeId: $storeId, store: $store, items: $items, itemCount: $itemCount, checkedCount: $checkedCount, defaultCategory: $defaultCategory, isTemplate: $isTemplate, estimatedTotal: $estimatedTotal, actualTotal: $actualTotal, completedAt: $completedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'ShoppingListOut(id: $id, name: $name, description: $description, status: $status, budget: $budget, spent: $spent, storeId: $storeId, store: $store, items: $items, itemCount: $itemCount, checkedCount: $checkedCount, defaultCategory: $defaultCategory, isTemplate: $isTemplate, sourceTemplateId: $sourceTemplateId, estimatedTotal: $estimatedTotal, actualTotal: $actualTotal, completedAt: $completedAt, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -3402,6 +3418,8 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
                 other.defaultCategory == defaultCategory) &&
             (identical(other.isTemplate, isTemplate) ||
                 other.isTemplate == isTemplate) &&
+            (identical(other.sourceTemplateId, sourceTemplateId) ||
+                other.sourceTemplateId == sourceTemplateId) &&
             (identical(other.estimatedTotal, estimatedTotal) ||
                 other.estimatedTotal == estimatedTotal) &&
             (identical(other.actualTotal, actualTotal) ||
@@ -3416,7 +3434,7 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runtimeType,
     id,
     name,
@@ -3431,12 +3449,13 @@ class _$ShoppingListOutImpl implements _ShoppingListOut {
     checkedCount,
     defaultCategory,
     isTemplate,
+    sourceTemplateId,
     estimatedTotal,
     actualTotal,
     completedAt,
     createdAt,
     updatedAt,
-  );
+  ]);
 
   /// Create a copy of ShoppingListOut
   /// with the given fields replaced by the non-null parameter values.
@@ -3476,6 +3495,7 @@ abstract class _ShoppingListOut implements ShoppingListOut {
     final int checkedCount,
     final String? defaultCategory,
     final bool isTemplate,
+    final String? sourceTemplateId,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     final num? estimatedTotal,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -3532,6 +3552,8 @@ abstract class _ShoppingListOut implements ShoppingListOut {
   String? get defaultCategory;
   @override
   bool get isTemplate;
+  @override
+  String? get sourceTemplateId;
   @override
   @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
   num? get estimatedTotal;
@@ -4984,6 +5006,7 @@ mixin _$ShoppingItemOut {
   ShoppingFoodItemSummary? get foodItem => throw _privateConstructorUsedError;
   ShoppingSuppliesItemSummary? get suppliesItem =>
       throw _privateConstructorUsedError;
+  String? get sourceItemId => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
@@ -5036,6 +5059,7 @@ abstract class $ShoppingItemOutCopyWith<$Res> {
     String? origin,
     ShoppingFoodItemSummary? foodItem,
     ShoppingSuppliesItemSummary? suppliesItem,
+    String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -5087,6 +5111,7 @@ class _$ShoppingItemOutCopyWithImpl<$Res, $Val extends ShoppingItemOut>
     Object? origin = freezed,
     Object? foodItem = freezed,
     Object? suppliesItem = freezed,
+    Object? sourceItemId = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -5172,6 +5197,10 @@ class _$ShoppingItemOutCopyWithImpl<$Res, $Val extends ShoppingItemOut>
                 ? _value.suppliesItem
                 : suppliesItem // ignore: cast_nullable_to_non_nullable
                       as ShoppingSuppliesItemSummary?,
+            sourceItemId: freezed == sourceItemId
+                ? _value.sourceItemId
+                : sourceItemId // ignore: cast_nullable_to_non_nullable
+                      as String?,
             createdAt: freezed == createdAt
                 ? _value.createdAt
                 : createdAt // ignore: cast_nullable_to_non_nullable
@@ -5255,6 +5284,7 @@ abstract class _$$ShoppingItemOutImplCopyWith<$Res>
     String? origin,
     ShoppingFoodItemSummary? foodItem,
     ShoppingSuppliesItemSummary? suppliesItem,
+    String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -5307,6 +5337,7 @@ class __$$ShoppingItemOutImplCopyWithImpl<$Res>
     Object? origin = freezed,
     Object? foodItem = freezed,
     Object? suppliesItem = freezed,
+    Object? sourceItemId = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
@@ -5392,6 +5423,10 @@ class __$$ShoppingItemOutImplCopyWithImpl<$Res>
             ? _value.suppliesItem
             : suppliesItem // ignore: cast_nullable_to_non_nullable
                   as ShoppingSuppliesItemSummary?,
+        sourceItemId: freezed == sourceItemId
+            ? _value.sourceItemId
+            : sourceItemId // ignore: cast_nullable_to_non_nullable
+                  as String?,
         createdAt: freezed == createdAt
             ? _value.createdAt
             : createdAt // ignore: cast_nullable_to_non_nullable
@@ -5439,6 +5474,7 @@ class _$ShoppingItemOutImpl implements _ShoppingItemOut {
     this.origin,
     this.foodItem,
     this.suppliesItem,
+    this.sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -5512,6 +5548,8 @@ class _$ShoppingItemOutImpl implements _ShoppingItemOut {
   @override
   final ShoppingSuppliesItemSummary? suppliesItem;
   @override
+  final String? sourceItemId;
+  @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? createdAt;
   @override
@@ -5520,7 +5558,7 @@ class _$ShoppingItemOutImpl implements _ShoppingItemOut {
 
   @override
   String toString() {
-    return 'ShoppingItemOut(id: $id, listId: $listId, name: $name, quantity: $quantity, unit: $unit, status: $status, notes: $notes, linkedFoodItemId: $linkedFoodItemId, linkedSupplyItemId: $linkedSupplyItemId, categoryId: $categoryId, aisleId: $aisleId, stores: $stores, estimatedPrice: $estimatedPrice, actualPrice: $actualPrice, actualQuantity: $actualQuantity, photoPath: $photoPath, category: $category, origin: $origin, foodItem: $foodItem, suppliesItem: $suppliesItem, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'ShoppingItemOut(id: $id, listId: $listId, name: $name, quantity: $quantity, unit: $unit, status: $status, notes: $notes, linkedFoodItemId: $linkedFoodItemId, linkedSupplyItemId: $linkedSupplyItemId, categoryId: $categoryId, aisleId: $aisleId, stores: $stores, estimatedPrice: $estimatedPrice, actualPrice: $actualPrice, actualQuantity: $actualQuantity, photoPath: $photoPath, category: $category, origin: $origin, foodItem: $foodItem, suppliesItem: $suppliesItem, sourceItemId: $sourceItemId, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -5559,6 +5597,8 @@ class _$ShoppingItemOutImpl implements _ShoppingItemOut {
                 other.foodItem == foodItem) &&
             (identical(other.suppliesItem, suppliesItem) ||
                 other.suppliesItem == suppliesItem) &&
+            (identical(other.sourceItemId, sourceItemId) ||
+                other.sourceItemId == sourceItemId) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) ||
@@ -5589,6 +5629,7 @@ class _$ShoppingItemOutImpl implements _ShoppingItemOut {
     origin,
     foodItem,
     suppliesItem,
+    sourceItemId,
     createdAt,
     updatedAt,
   ]);
@@ -5642,6 +5683,7 @@ abstract class _ShoppingItemOut implements ShoppingItemOut {
     final String? origin,
     final ShoppingFoodItemSummary? foodItem,
     final ShoppingSuppliesItemSummary? suppliesItem,
+    final String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,
@@ -5707,6 +5749,8 @@ abstract class _ShoppingItemOut implements ShoppingItemOut {
   ShoppingFoodItemSummary? get foodItem;
   @override
   ShoppingSuppliesItemSummary? get suppliesItem;
+  @override
+  String? get sourceItemId;
   @override
   @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get createdAt;

@@ -226,8 +226,10 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
   /// Optimistically updates the item status, then syncs with server.
   Future<void> toggleItemChecked(
     String itemId,
-    ShoppingItemStatus newStatus,
-  ) async {
+    ShoppingItemStatus newStatus, {
+    int? actualQuantity,
+    int? actualPrice,
+  }) async {
     // Optimistic update — replace item in list immediately.
     final optimisticItems = state.items.map((item) {
       return item.id == itemId ? item.copyWith(status: newStatus) : item;
@@ -240,7 +242,13 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.toggleItem(state.listId, itemId, cancelToken: _cancelToken);
+      await _repository.toggleItem(
+        state.listId,
+        itemId,
+        actualQuantity: actualQuantity,
+        actualPrice: actualPrice,
+        cancelToken: _cancelToken,
+      );
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -322,7 +330,7 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
     );
 
     try {
-      await _repository.uploadItemPhoto(state.listId, itemId, bytes, filename, cancelToken: _cancelToken);
+      await _repository.uploadItemPhoto(itemId, bytes, filename, cancelToken: _cancelToken);
       await _loadDetail(refreshing: true);
       if (!mounted) return;
       if (state.status != ShoppingDetailStatus.failure) {
@@ -350,6 +358,132 @@ class ShoppingDetailController extends StateNotifier<ShoppingDetailState> {
         itemMutationError: error,
       );
     }
+  }
+
+  Future<void> deleteItemPhoto(String itemId) async {
+    try {
+      await _repository.deleteItemPhoto(itemId, cancelToken: _cancelToken);
+      await _loadDetail(refreshing: true);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] deleteItemPhoto failed');
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] deleteItemPhoto failed');
+    }
+  }
+
+  // ─── Toggle with Actuals (divergence #8) ──────────────────────────────────────
+
+  Future<void> toggleItemCheckedWithActuals(
+    String itemId,
+    ShoppingItemStatus newStatus, {
+    int? actualQuantity,
+    int? actualPrice,
+  }) async {
+    final optimisticItems = state.items.map((item) {
+      return item.id == itemId ? item.copyWith(status: newStatus) : item;
+    }).toList(growable: false);
+
+    state = state.copyWith(
+      items: optimisticItems,
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.toggleItem(
+        state.listId,
+        itemId,
+        actualQuantity: actualQuantity,
+        actualPrice: actualPrice,
+        cancelToken: _cancelToken,
+      );
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      if (state.status != ShoppingDetailStatus.failure) {
+        state = state.copyWith(
+          itemMutationStatus: ShoppingMutationStatus.success,
+        );
+      }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] toggleActuals failed');
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] toggleActuals failed');
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  // ─── Move Item ────────────────────────────────────────────────────────────────
+
+  Future<void> moveItemTo(String itemId, String targetListId) async {
+    if (state.itemMutationStatus == ShoppingMutationStatus.submitting) return;
+    state = state.copyWith(
+      itemMutationStatus: ShoppingMutationStatus.submitting,
+      clearItemMutationError: true,
+    );
+
+    try {
+      await _repository.moveItem(itemId, targetListId, cancelToken: _cancelToken);
+      await _loadDetail(refreshing: true);
+      if (!mounted) return;
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.success,
+      );
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingDetailController] moveItemTo failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: e,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingDetailController] moveItemTo failed');
+      state = state.copyWith(
+        itemMutationStatus: ShoppingMutationStatus.failure,
+        itemMutationError: error,
+      );
+    }
+  }
+
+  // ─── Unlinked / New / Sync Items ──────────────────────────────────────────────
+
+  Future<List<ShoppingItemOut>> loadUnlinkedItems() async {
+    return _repository.fetchUnlinkedItems(state.listId, cancelToken: _cancelToken);
+  }
+
+  Future<List<ShoppingItemOut>> loadNewItems() async {
+    return _repository.fetchNewItems(state.listId, cancelToken: _cancelToken);
+  }
+
+  Future<void> syncNewItems(List<String> itemIds) async {
+    await _repository.syncItems(state.listId, itemIds, cancelToken: _cancelToken);
+    await _loadDetail(refreshing: true);
+  }
+
+  // ─── Complete List (returns the updated list) ─────────────────────────────────
+
+  Future<ShoppingListOut> completeList() async {
+    final result = await _repository.completeList(state.listId, cancelToken: _cancelToken);
+    await _loadDetail(refreshing: true);
+    return result;
   }
 
   void clearItemMutationFeedback() {

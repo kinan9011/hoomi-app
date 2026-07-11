@@ -8655,4 +8655,144 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mealPlanNotesLabel => 'Notizen (optional)';
+
+  @override
+  String get shoppingSaveAsTemplate => 'Save as template';
+
+  @override
+  String get shoppingSyncToTemplate => 'Sync new items to template';
+
+  @override
+  String get shoppingMoveToList => 'Move to list';
+
+  @override
+  String get shoppingUploadPhoto => 'Upload photo';
+
+  @override
+  String get shoppingReplacePhoto => 'Replace photo';
+
+  @override
+  String get shoppingDeletePhoto => 'Delete photo';
+
+  @override
+  String get shoppingDeletePhotoConfirmTitle => 'Delete photo?';
+
+  @override
+  String get shoppingDeletePhotoConfirmBody =>
+      'The photo will be removed from this item.';
+
+  @override
+  String get shoppingCaptureActualsTitle => 'Capture actuals';
+
+  @override
+  String get shoppingActualQuantity => 'Actual quantity';
+
+  @override
+  String get shoppingActualPrice => 'Actual price';
+
+  @override
+  String get shoppingCaptureSkip => 'Skip';
+
+  @override
+  String get shoppingCaptureSave => 'Save';
+
+  @override
+  String get shoppingMoveCurrentList => 'Current';
+
+  @override
+  String get shoppingNoOtherLists => 'No other lists. Create one first.';
+
+  @override
+  String get shoppingUnlinkedItemsTitle => 'Unlinked items';
+
+  @override
+  String get shoppingUnlinkedItemsBody =>
+      'These items weren\'t linked to your pantry. Resolve them now.';
+
+  @override
+  String get shoppingUnlinkedItemsSkipAll => 'Skip all';
+
+  @override
+  String get shoppingUnlinkedItemsSave => 'Save selections';
+
+  @override
+  String get shoppingNewItemsTitle => 'New items since template';
+
+  @override
+  String get shoppingNewItemsBody =>
+      'These items weren\'t on the original template. Sync them back?';
+
+  @override
+  String shoppingNewItemsSnackbar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new items since template',
+      one: '1 new item since template',
+      zero: 'No new items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shoppingNewItemsSync => 'Sync to template';
+
+  @override
+  String get shoppingAisleCategoryMapTitle => 'Category ↔ Aisle mapping';
+
+  @override
+  String get shoppingAisleCategoryMapEdit => 'Edit';
+
+  @override
+  String get shoppingAisleCategoryMapNone => '(none)';
+
+  @override
+  String get shoppingAisleCategoryMapSave => 'Save mapping';
+
+  @override
+  String get shoppingAisleCategoryMapEmpty =>
+      'No categories to map. Add some first.';
+
+  @override
+  String get foodAuditTitle => 'Food audit log';
+
+  @override
+  String get foodAuditLoadMore => 'Load more';
+
+  @override
+  String get foodAuditEmpty => 'No audit entries yet.';
+
+  @override
+  String get foodRefreshWarnings => 'Re-check warnings';
+
+  @override
+  String get foodRefreshWarningsFailed => 'Could not refresh warnings.';
+
+  @override
+  String foodExpiryStatsExpired(int count) {
+    return 'Expired: $count';
+  }
+
+  @override
+  String foodExpiryStatsSoon(int count) {
+    return 'Soon: $count';
+  }
+
+  @override
+  String get foodByLocationTitle => 'Items by location';
+
+  @override
+  String get foodByLocationEmpty => 'No locations in use yet.';
+
+  @override
+  String get foodByLocationNoLocation => 'No Location';
+
+  @override
+  String get foodViewHistory => 'View history';
+
+  @override
+  String get foodAuditGlobal => 'Audit log';
+
+  @override
+  String get foodAuditByLocation => 'By location';
 }

@@ -1,3 +1,18 @@
+// ─── DIVERGENCE GUARD #4 ────────────────────────────────────────────────────
+// SuppliesItemUpdate silently ignores `quantity`, `expiryDate`, `price` on
+// PUT /api/v1/supplies/items/{id}. The Go struct in
+// backend/repo/repo_supplies_items.go:72-82 only writes metadata fields.
+// Aggregate stock is derived from active batches server-side.
+//
+// To change stock:
+//   - ADD stock: PATCH /supplies/items/{id}/restock (creates a new batch)
+//   - REMOVE stock: delete a batch via batch sub-routes
+//
+// This screen MUST NOT send quantity/expiryDate/price in SupplyItemCreate.
+// See _doSubmit below for the explicit field whitelist.
+// Reference: Hoomi-Test/hoomi/modules/pantry/docs/api/divergences.md (#4)
+// ──────────────────────────────────────────────────────────────────────────
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -268,9 +283,11 @@ class _SupplyItemCreateScreenState
     final l10n = AppLocalizations.of(context)!;
 
     // NOTE: Initial stock expansion tile data is NOT sent in the create request.
-    // The Supplies backend does not support firstBatch on create (unlike Food).
-    // Batches are added from the detail screen after item creation.
-    // The ExpansionTile fields are shown in the UI per UI-SPEC but data is ignored here.
+// The Supplies backend does not support firstBatch on create (unlike Food).
+// Batches are added from the detail screen after item creation.
+// The ExpansionTile fields are shown in the UI per UI-SPEC but data is ignored here.
+// ponytail: divergence #4 — supplies update ignores stock fields. We only
+// send metadata here. Stock changes go through restock / batch endpoints.
     final request = SupplyItemCreate(
       name: _nameCtrl.text.trim(),
       description: _descCtrl.text.trim(),

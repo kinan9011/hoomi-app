@@ -190,6 +190,37 @@ class FoodRepository {
         .toList(growable: false);
   }
 
+  Future<List<FoodWarningOut>> checkWarnings({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.post<List<dynamic>>(PantryApiPaths.foodWarningsCheck, cancelToken: cancelToken),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(FoodWarningOut.fromJson)
+        .toList(growable: false);
+  }
+
+  // ─── Expiry + By-Location ────────────────────────────────────────────────────
+
+  Future<FoodExpiryStats> fetchExpiryStats({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(PantryApiPaths.foodExpiryStats, cancelToken: cancelToken),
+    );
+    return FoodExpiryStats.fromJson(response.data ?? const {});
+  }
+
+  Future<List<LocationCount>> fetchItemsByLocation({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(PantryApiPaths.foodItemsByLocation, cancelToken: cancelToken),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(LocationCount.fromJson)
+        .toList(growable: false);
+  }
+
   // ─── Audit Log ────────────────────────────────────────────────────────────────
 
   Future<FoodAuditLogPaginatedResult> fetchAuditLog(

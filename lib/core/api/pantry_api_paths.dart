@@ -14,6 +14,15 @@ abstract final class PantryApiPaths {
   /// Food safety alerts feed.
   static const String foodSafetyAlerts = '/api/v1/food/warnings';
 
+  /// Trigger a full-group warning re-match and return refreshed list.
+  static const String foodWarningsCheck = '/api/v1/food/warnings/check';
+
+  /// Expired + soon counters for food.
+  static const String foodExpiryStats = '/api/v1/food/expiry-stats';
+
+  /// Items per location.
+  static const String foodItemsByLocation = '/api/v1/food/items/by-location';
+
   /// Food audit log.
   static const String foodAuditLog = '/api/v1/food/audit';
 
@@ -131,6 +140,25 @@ abstract final class PantryApiPaths {
 
   /// SSE stream for real-time collaboration on a shopping list.
   static String shoppingListSse(String id) => '/api/v1/shopping/lists/$id/sse';
+
+  /// Items without food/supplies link after complete (foodItemId == null && suppliesItemId == null).
+  static String shoppingListUnlinkedItems(String id) =>
+      '/api/v1/shopping/lists/$id/unlinked-items';
+
+  /// Items added since template creation.
+  static String shoppingListNewItems(String id) =>
+      '/api/v1/shopping/lists/$id/new-items';
+
+  /// Push selected items back to source template.
+  static String shoppingListSyncItems(String id) =>
+      '/api/v1/shopping/lists/$id/sync-items';
+
+  /// Move item to another list (single id, no list_id).
+  static String shoppingItemMove(String id) => '/api/v1/shopping/items/$id/move';
+
+  /// Item photo upload / serve / delete (single id, no list_id).
+  static String shoppingItemPhoto(String id) =>
+      '/api/v1/shopping/items/$id/photo';
 
   // --- Recipes ---
 

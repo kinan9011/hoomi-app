@@ -5602,5 +5602,187 @@
   "mealPlanNotesLabel": "Notes (optional)",
   "@mealPlanNotesLabel": {
     "description": "Notes field label on the meal plan day sheet"
+  },
+  "shoppingSaveAsTemplate": "Save as template",
+  "@shoppingSaveAsTemplate": {
+    "description": "Save current shopping list as a reusable template"
+  },
+  "shoppingSyncToTemplate": "Sync new items to template",
+  "@shoppingSyncToTemplate": {
+    "description": "Push newly added items back to source template"
+  },
+  "shoppingMoveToList": "Move to list",
+  "@shoppingMoveToList": {
+    "description": "Move shopping item to another list"
+  },
+  "shoppingUploadPhoto": "Upload photo",
+  "@shoppingUploadPhoto": {
+    "description": "Upload a photo for a shopping item"
+  },
+  "shoppingReplacePhoto": "Replace photo",
+  "@shoppingReplacePhoto": {
+    "description": "Replace existing photo"
+  },
+  "shoppingDeletePhoto": "Delete photo",
+  "@shoppingDeletePhoto": {
+    "description": "Delete shopping item photo"
+  },
+  "shoppingDeletePhotoConfirmTitle": "Delete photo?",
+  "@shoppingDeletePhotoConfirmTitle": {
+    "description": "Confirm delete photo title"
+  },
+  "shoppingDeletePhotoConfirmBody": "The photo will be removed from this item.",
+  "@shoppingDeletePhotoConfirmBody": {
+    "description": "Confirm delete photo body"
+  },
+  "shoppingCaptureActualsTitle": "Capture actuals",
+  "@shoppingCaptureActualsTitle": {
+    "description": "Title for capture-actuals dialog on check-on"
+  },
+  "shoppingActualQuantity": "Actual quantity",
+  "@shoppingActualQuantity": {
+    "description": "Actual quantity label"
+  },
+  "shoppingActualPrice": "Actual price",
+  "@shoppingActualPrice": {
+    "description": "Actual price label"
+  },
+  "shoppingCaptureSkip": "Skip",
+  "@shoppingCaptureSkip": {
+    "description": "Skip capture actuals"
+  },
+  "shoppingCaptureSave": "Save",
+  "@shoppingCaptureSave": {
+    "description": "Save capture actuals"
+  },
+  "shoppingMoveCurrentList": "Current",
+  "@shoppingMoveCurrentList": {
+    "description": "Tag for current list in move picker"
+  },
+  "shoppingNoOtherLists": "No other lists. Create one first.",
+  "@shoppingNoOtherLists": {
+    "description": "Empty state for move-to-list sheet"
+  },
+  "shoppingUnlinkedItemsTitle": "Unlinked items",
+  "@shoppingUnlinkedItemsTitle": {
+    "description": "Title for unlinked-items sheet"
+  },
+  "shoppingUnlinkedItemsBody": "These items weren't linked to your pantry. Resolve them now.",
+  "@shoppingUnlinkedItemsBody": {
+    "description": "Body for unlinked-items sheet"
+  },
+  "shoppingUnlinkedItemsSkipAll": "Skip all",
+  "@shoppingUnlinkedItemsSkipAll": {
+    "description": "Skip all unlinked items"
+  },
+  "shoppingUnlinkedItemsSave": "Save selections",
+  "@shoppingUnlinkedItemsSave": {
+    "description": "Save resolutions for unlinked items"
+  },
+  "shoppingNewItemsTitle": "New items since template",
+  "@shoppingNewItemsTitle": {
+    "description": "Title for new-items sheet"
+  },
+  "shoppingNewItemsBody": "These items weren't on the original template. Sync them back?",
+  "@shoppingNewItemsBody": {
+    "description": "Body for new-items sheet"
+  },
+  "shoppingNewItemsSnackbar": "{count, plural, =0{No new items} =1{1 new item since template} other{{count} new items since template}}",
+  "@shoppingNewItemsSnackbar": {
+    "description": "Snackbar showing count of new items",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "shoppingNewItemsSync": "Sync to template",
+  "@shoppingNewItemsSync": {
+    "description": "Sync selected items back to source template"
+  },
+  "shoppingAisleCategoryMapTitle": "Category ↔ Aisle mapping",
+  "@shoppingAisleCategoryMapTitle": {
+    "description": "Title for aisle category mapping editor"
+  },
+  "shoppingAisleCategoryMapEdit": "Edit",
+  "@shoppingAisleCategoryMapEdit": {
+    "description": "Edit mapping button"
+  },
+  "shoppingAisleCategoryMapNone": "(none)",
+  "@shoppingAisleCategoryMapNone": {
+    "description": "No aisle mapped"
+  },
+  "shoppingAisleCategoryMapSave": "Save mapping",
+  "@shoppingAisleCategoryMapSave": {
+    "description": "Save aisle mapping"
+  },
+  "shoppingAisleCategoryMapEmpty": "No categories to map. Add some first.",
+  "@shoppingAisleCategoryMapEmpty": {
+    "description": "Empty state for aisle category map editor"
+  },
+  "foodAuditTitle": "Food audit log",
+  "@foodAuditTitle": {
+    "description": "Title for food audit log screen"
+  },
+  "foodAuditLoadMore": "Load more",
+  "@foodAuditLoadMore": {
+    "description": "Load more audit entries"
+  },
+  "foodAuditEmpty": "No audit entries yet.",
+  "@foodAuditEmpty": {
+    "description": "Empty audit log"
+  },
+  "foodRefreshWarnings": "Re-check warnings",
+  "@foodRefreshWarnings": {
+    "description": "Tooltip for refresh warnings button"
+  },
+  "foodRefreshWarningsFailed": "Could not refresh warnings.",
+  "@foodRefreshWarningsFailed": {
+    "description": "Refresh warnings failure"
+  },
+  "foodExpiryStatsExpired": "Expired: {count}",
+  "@foodExpiryStatsExpired": {
+    "description": "Expired count chip",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "foodExpiryStatsSoon": "Soon: {count}",
+  "@foodExpiryStatsSoon": {
+    "description": "Soon count chip",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "foodByLocationTitle": "Items by location",
+  "@foodByLocationTitle": {
+    "description": "Title for by-location screen"
+  },
+  "foodByLocationEmpty": "No locations in use yet.",
+  "@foodByLocationEmpty": {
+    "description": "Empty by-location"
+  },
+  "foodByLocationNoLocation": "No Location",
+  "@foodByLocationNoLocation": {
+    "description": "Synthetic bucket for items without location"
+  },
+  "foodViewHistory": "View history",
+  "@foodViewHistory": {
+    "description": "Button to view item audit history"
+  },
+  "foodAuditGlobal": "Audit log",
+  "@foodAuditGlobal": {
+    "description": "Audit log menu item on dashboard"
+  },
+  "foodAuditByLocation": "By location",
+  "@foodAuditByLocation": {
+    "description": "By location menu item on dashboard"
   }
 }

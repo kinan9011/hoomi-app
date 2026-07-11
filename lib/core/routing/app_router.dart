@@ -57,11 +57,15 @@ import '../../features/food/ui/food_item_create_screen.dart';
 import '../../features/food/ui/food_item_detail_screen.dart';
 import '../../features/food/ui/food_items_list_screen.dart';
 import '../../features/food/ui/food_categories_screen.dart';
+import '../../features/food/ui/food_batches_screen.dart';
+import '../../features/food/ui/food_audit_screen.dart';
+import '../../features/food/ui/food_by_location_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
 import '../../features/supplies/ui/supplies_list_screen.dart';
 import '../../features/supplies/ui/supply_item_create_screen.dart';
 import '../../features/supplies/ui/supply_item_detail_screen.dart';
 import '../../features/supplies/ui/supplies_categories_screen.dart';
+import '../../features/supplies/ui/supplies_batches_screen.dart';
 import '../../features/shopping/ui/shopping_analytics_screen.dart';
 import '../../features/shopping/ui/shopping_list_detail_screen.dart';
 import '../../features/shopping/ui/shopping_lists_screen.dart';
@@ -384,6 +388,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         builder: (c, s) => const FoodCategoriesScreen(),
                       ),
                       GoRoute(
+                        path: 'audit',
+                        builder: (c, s) => const FoodAuditScreen(),
+                      ),
+                      GoRoute(
+                        path: 'by-location',
+                        builder: (c, s) => const FoodByLocationScreen(),
+                      ),
+                      GoRoute(
                         path: ':id',
                         builder: (c, s) => FoodItemDetailScreen(
                           itemId: s.pathParameters['id']!,
@@ -391,15 +403,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         routes: [
                           GoRoute(
                             path: 'batches',
-                            builder: (c, s) => _buildPlaceholderScreen(
-                              c,
-                              '/pantry/food/:id/batches',
+                            builder: (c, s) => FoodBatchesScreen(
+                              itemId: s.pathParameters['id']!,
                             ),
                           ),
                           GoRoute(
                             path: 'edit',
                             builder: (c, s) => FoodItemCreateScreen(
                               itemId: s.pathParameters['id']!,
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'audit',
+                            builder: (c, s) => FoodAuditScreen(
+                              itemId: s.pathParameters['id'],
                             ),
                           ),
                         ],
@@ -426,9 +443,8 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         routes: [
                           GoRoute(
                             path: 'batches',
-                            builder: (c, s) => _buildPlaceholderScreen(
-                              c,
-                              '/pantry/supplies/:id/batches',
+                            builder: (c, s) => SuppliesBatchesScreen(
+                              itemId: s.pathParameters['id']!,
                             ),
                           ),
                         ],
@@ -1246,6 +1262,8 @@ abstract final class AppRoutes {
   static const String pantryFoodNew = '/pantry/food/new';
   static const String pantryFoodCategories = '/pantry/food/categories';
   static const String foodBarcodeScan = '/pantry/food/barcode-scan';
+  static const String pantryFoodAuditGlobal = '/pantry/food/audit';
+  static const String foodByLocation = '/pantry/food/by-location';
   static const String pantrySupplies = '/pantry/supplies';
   static const String pantrySuppliesNew = '/pantry/supplies/new';
   static const String pantrySuppliesCategories = '/pantry/supplies/categories';
@@ -1263,6 +1281,7 @@ abstract final class AppRoutes {
   static String pantryFoodDetail(String id) => '/pantry/food/$id';
   static String pantryFoodBatches(String id) => '/pantry/food/$id/batches';
   static String pantryFoodEdit(String id) => '/pantry/food/$id/edit';
+  static String pantryFoodItemAudit(String id) => '/pantry/food/$id/audit';
   static String pantrySuppliesDetail(String id) => '/pantry/supplies/$id';
   static String pantrySuppliesBatches(String id) =>
       '/pantry/supplies/$id/batches';

@@ -337,6 +337,19 @@ class FoodStats with _$FoodStats {
       _$FoodStatsFromJson(json);
 }
 
+// ─── Expiry Stats (PAN-21) ──────────────────────────────────────────────────
+
+@freezed
+class FoodExpiryStats with _$FoodExpiryStats {
+  const factory FoodExpiryStats({
+    @Default(0) int expiredCount,
+    @Default(0) int expiringSoonCount,
+  }) = _FoodExpiryStats;
+
+  factory FoodExpiryStats.fromJson(Map<String, dynamic> json) =>
+      _$FoodExpiryStatsFromJson(json);
+}
+
 @freezed
 class LocationCount with _$LocationCount {
   const factory LocationCount({

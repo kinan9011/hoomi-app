@@ -236,6 +236,7 @@ _$ShoppingListOutImpl _$$ShoppingListOutImplFromJson(
   checkedCount: (json['checkedCount'] as num?)?.toInt() ?? 0,
   defaultCategory: json['defaultCategory'] as String?,
   isTemplate: json['isTemplate'] as bool? ?? false,
+  sourceTemplateId: json['sourceTemplateId'] as String?,
   estimatedTotal: _nullableNumFromJson(json['estimatedTotal']),
   actualTotal: _nullableNumFromJson(json['actualTotal']),
   completedAt: _nullableDateTimeFromJson(json['completedAt']),
@@ -259,6 +260,7 @@ Map<String, dynamic> _$$ShoppingListOutImplToJson(
   'checkedCount': instance.checkedCount,
   'defaultCategory': instance.defaultCategory,
   'isTemplate': instance.isTemplate,
+  'sourceTemplateId': instance.sourceTemplateId,
   'estimatedTotal': _nullableNumToJson(instance.estimatedTotal),
   'actualTotal': _nullableNumToJson(instance.actualTotal),
   'completedAt': _nullableDateTimeToJson(instance.completedAt),
@@ -409,6 +411,7 @@ _$ShoppingItemOutImpl _$$ShoppingItemOutImplFromJson(
       : ShoppingSuppliesItemSummary.fromJson(
           json['suppliesItem'] as Map<String, dynamic>,
         ),
+  sourceItemId: json['sourceItemId'] as String?,
   createdAt: _nullableDateTimeFromJson(json['createdAt']),
   updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
 );
@@ -436,6 +439,7 @@ Map<String, dynamic> _$$ShoppingItemOutImplToJson(
   'origin': instance.origin,
   'foodItem': instance.foodItem?.toJson(),
   'suppliesItem': instance.suppliesItem?.toJson(),
+  'sourceItemId': instance.sourceItemId,
   'createdAt': _nullableDateTimeToJson(instance.createdAt),
   'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
 };

@@ -4696,6 +4696,184 @@ abstract class _FoodStats implements FoodStats {
       throw _privateConstructorUsedError;
 }
 
+FoodExpiryStats _$FoodExpiryStatsFromJson(Map<String, dynamic> json) {
+  return _FoodExpiryStats.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FoodExpiryStats {
+  int get expiredCount => throw _privateConstructorUsedError;
+  int get expiringSoonCount => throw _privateConstructorUsedError;
+
+  /// Serializes this FoodExpiryStats to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FoodExpiryStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FoodExpiryStatsCopyWith<FoodExpiryStats> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FoodExpiryStatsCopyWith<$Res> {
+  factory $FoodExpiryStatsCopyWith(
+    FoodExpiryStats value,
+    $Res Function(FoodExpiryStats) then,
+  ) = _$FoodExpiryStatsCopyWithImpl<$Res, FoodExpiryStats>;
+  @useResult
+  $Res call({int expiredCount, int expiringSoonCount});
+}
+
+/// @nodoc
+class _$FoodExpiryStatsCopyWithImpl<$Res, $Val extends FoodExpiryStats>
+    implements $FoodExpiryStatsCopyWith<$Res> {
+  _$FoodExpiryStatsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FoodExpiryStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? expiredCount = null, Object? expiringSoonCount = null}) {
+    return _then(
+      _value.copyWith(
+            expiredCount: null == expiredCount
+                ? _value.expiredCount
+                : expiredCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            expiringSoonCount: null == expiringSoonCount
+                ? _value.expiringSoonCount
+                : expiringSoonCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FoodExpiryStatsImplCopyWith<$Res>
+    implements $FoodExpiryStatsCopyWith<$Res> {
+  factory _$$FoodExpiryStatsImplCopyWith(
+    _$FoodExpiryStatsImpl value,
+    $Res Function(_$FoodExpiryStatsImpl) then,
+  ) = __$$FoodExpiryStatsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int expiredCount, int expiringSoonCount});
+}
+
+/// @nodoc
+class __$$FoodExpiryStatsImplCopyWithImpl<$Res>
+    extends _$FoodExpiryStatsCopyWithImpl<$Res, _$FoodExpiryStatsImpl>
+    implements _$$FoodExpiryStatsImplCopyWith<$Res> {
+  __$$FoodExpiryStatsImplCopyWithImpl(
+    _$FoodExpiryStatsImpl _value,
+    $Res Function(_$FoodExpiryStatsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FoodExpiryStats
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? expiredCount = null, Object? expiringSoonCount = null}) {
+    return _then(
+      _$FoodExpiryStatsImpl(
+        expiredCount: null == expiredCount
+            ? _value.expiredCount
+            : expiredCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        expiringSoonCount: null == expiringSoonCount
+            ? _value.expiringSoonCount
+            : expiringSoonCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FoodExpiryStatsImpl implements _FoodExpiryStats {
+  const _$FoodExpiryStatsImpl({
+    this.expiredCount = 0,
+    this.expiringSoonCount = 0,
+  });
+
+  factory _$FoodExpiryStatsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FoodExpiryStatsImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final int expiredCount;
+  @override
+  @JsonKey()
+  final int expiringSoonCount;
+
+  @override
+  String toString() {
+    return 'FoodExpiryStats(expiredCount: $expiredCount, expiringSoonCount: $expiringSoonCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FoodExpiryStatsImpl &&
+            (identical(other.expiredCount, expiredCount) ||
+                other.expiredCount == expiredCount) &&
+            (identical(other.expiringSoonCount, expiringSoonCount) ||
+                other.expiringSoonCount == expiringSoonCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, expiredCount, expiringSoonCount);
+
+  /// Create a copy of FoodExpiryStats
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FoodExpiryStatsImplCopyWith<_$FoodExpiryStatsImpl> get copyWith =>
+      __$$FoodExpiryStatsImplCopyWithImpl<_$FoodExpiryStatsImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FoodExpiryStatsImplToJson(this);
+  }
+}
+
+abstract class _FoodExpiryStats implements FoodExpiryStats {
+  const factory _FoodExpiryStats({
+    final int expiredCount,
+    final int expiringSoonCount,
+  }) = _$FoodExpiryStatsImpl;
+
+  factory _FoodExpiryStats.fromJson(Map<String, dynamic> json) =
+      _$FoodExpiryStatsImpl.fromJson;
+
+  @override
+  int get expiredCount;
+  @override
+  int get expiringSoonCount;
+
+  /// Create a copy of FoodExpiryStats
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FoodExpiryStatsImplCopyWith<_$FoodExpiryStatsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 LocationCount _$LocationCountFromJson(Map<String, dynamic> json) {
   return _LocationCount.fromJson(json);
 }

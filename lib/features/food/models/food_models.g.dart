@@ -357,6 +357,20 @@ Map<String, dynamic> _$$FoodStatsImplToJson(_$FoodStatsImpl instance) =>
       'healthScore': _numToJson(instance.healthScore),
     };
 
+_$FoodExpiryStatsImpl _$$FoodExpiryStatsImplFromJson(
+  Map<String, dynamic> json,
+) => _$FoodExpiryStatsImpl(
+  expiredCount: (json['expiredCount'] as num?)?.toInt() ?? 0,
+  expiringSoonCount: (json['expiringSoonCount'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$FoodExpiryStatsImplToJson(
+  _$FoodExpiryStatsImpl instance,
+) => <String, dynamic>{
+  'expiredCount': instance.expiredCount,
+  'expiringSoonCount': instance.expiringSoonCount,
+};
+
 _$LocationCountImpl _$$LocationCountImplFromJson(Map<String, dynamic> json) =>
     _$LocationCountImpl(
       locationId: json['locationId'] as String,

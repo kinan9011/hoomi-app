@@ -16053,6 +16053,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes (optional)'**
   String get mealPlanNotesLabel;
+
+  /// Save current shopping list as a reusable template
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get shoppingSaveAsTemplate;
+
+  /// Push newly added items back to source template
+  ///
+  /// In en, this message translates to:
+  /// **'Sync new items to template'**
+  String get shoppingSyncToTemplate;
+
+  /// Move shopping item to another list
+  ///
+  /// In en, this message translates to:
+  /// **'Move to list'**
+  String get shoppingMoveToList;
+
+  /// Upload a photo for a shopping item
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photo'**
+  String get shoppingUploadPhoto;
+
+  /// Replace existing photo
+  ///
+  /// In en, this message translates to:
+  /// **'Replace photo'**
+  String get shoppingReplacePhoto;
+
+  /// Delete shopping item photo
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get shoppingDeletePhoto;
+
+  /// Confirm delete photo title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo?'**
+  String get shoppingDeletePhotoConfirmTitle;
+
+  /// Confirm delete photo body
+  ///
+  /// In en, this message translates to:
+  /// **'The photo will be removed from this item.'**
+  String get shoppingDeletePhotoConfirmBody;
+
+  /// Title for capture-actuals dialog on check-on
+  ///
+  /// In en, this message translates to:
+  /// **'Capture actuals'**
+  String get shoppingCaptureActualsTitle;
+
+  /// Actual quantity label
+  ///
+  /// In en, this message translates to:
+  /// **'Actual quantity'**
+  String get shoppingActualQuantity;
+
+  /// Actual price label
+  ///
+  /// In en, this message translates to:
+  /// **'Actual price'**
+  String get shoppingActualPrice;
+
+  /// Skip capture actuals
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get shoppingCaptureSkip;
+
+  /// Save capture actuals
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get shoppingCaptureSave;
+
+  /// Tag for current list in move picker
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get shoppingMoveCurrentList;
+
+  /// Empty state for move-to-list sheet
+  ///
+  /// In en, this message translates to:
+  /// **'No other lists. Create one first.'**
+  String get shoppingNoOtherLists;
+
+  /// Title for unlinked-items sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Unlinked items'**
+  String get shoppingUnlinkedItemsTitle;
+
+  /// Body for unlinked-items sheet
+  ///
+  /// In en, this message translates to:
+  /// **'These items weren\'t linked to your pantry. Resolve them now.'**
+  String get shoppingUnlinkedItemsBody;
+
+  /// Skip all unlinked items
+  ///
+  /// In en, this message translates to:
+  /// **'Skip all'**
+  String get shoppingUnlinkedItemsSkipAll;
+
+  /// Save resolutions for unlinked items
+  ///
+  /// In en, this message translates to:
+  /// **'Save selections'**
+  String get shoppingUnlinkedItemsSave;
+
+  /// Title for new-items sheet
+  ///
+  /// In en, this message translates to:
+  /// **'New items since template'**
+  String get shoppingNewItemsTitle;
+
+  /// Body for new-items sheet
+  ///
+  /// In en, this message translates to:
+  /// **'These items weren\'t on the original template. Sync them back?'**
+  String get shoppingNewItemsBody;
+
+  /// Snackbar showing count of new items
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new items} =1{1 new item since template} other{{count} new items since template}}'**
+  String shoppingNewItemsSnackbar(int count);
+
+  /// Sync selected items back to source template
+  ///
+  /// In en, this message translates to:
+  /// **'Sync to template'**
+  String get shoppingNewItemsSync;
+
+  /// Title for aisle category mapping editor
+  ///
+  /// In en, this message translates to:
+  /// **'Category ↔ Aisle mapping'**
+  String get shoppingAisleCategoryMapTitle;
+
+  /// Edit mapping button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get shoppingAisleCategoryMapEdit;
+
+  /// No aisle mapped
+  ///
+  /// In en, this message translates to:
+  /// **'(none)'**
+  String get shoppingAisleCategoryMapNone;
+
+  /// Save aisle mapping
+  ///
+  /// In en, this message translates to:
+  /// **'Save mapping'**
+  String get shoppingAisleCategoryMapSave;
+
+  /// Empty state for aisle category map editor
+  ///
+  /// In en, this message translates to:
+  /// **'No categories to map. Add some first.'**
+  String get shoppingAisleCategoryMapEmpty;
+
+  /// Title for food audit log screen
+  ///
+  /// In en, this message translates to:
+  /// **'Food audit log'**
+  String get foodAuditTitle;
+
+  /// Load more audit entries
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get foodAuditLoadMore;
+
+  /// Empty audit log
+  ///
+  /// In en, this message translates to:
+  /// **'No audit entries yet.'**
+  String get foodAuditEmpty;
+
+  /// Tooltip for refresh warnings button
+  ///
+  /// In en, this message translates to:
+  /// **'Re-check warnings'**
+  String get foodRefreshWarnings;
+
+  /// Refresh warnings failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh warnings.'**
+  String get foodRefreshWarningsFailed;
+
+  /// Expired count chip
+  ///
+  /// In en, this message translates to:
+  /// **'Expired: {count}'**
+  String foodExpiryStatsExpired(int count);
+
+  /// Soon count chip
+  ///
+  /// In en, this message translates to:
+  /// **'Soon: {count}'**
+  String foodExpiryStatsSoon(int count);
+
+  /// Title for by-location screen
+  ///
+  /// In en, this message translates to:
+  /// **'Items by location'**
+  String get foodByLocationTitle;
+
+  /// Empty by-location
+  ///
+  /// In en, this message translates to:
+  /// **'No locations in use yet.'**
+  String get foodByLocationEmpty;
+
+  /// Synthetic bucket for items without location
+  ///
+  /// In en, this message translates to:
+  /// **'No Location'**
+  String get foodByLocationNoLocation;
+
+  /// Button to view item audit history
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get foodViewHistory;
+
+  /// Audit log menu item on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get foodAuditGlobal;
+
+  /// By location menu item on dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'By location'**
+  String get foodAuditByLocation;
 }
 
 class _AppLocalizationsDelegate

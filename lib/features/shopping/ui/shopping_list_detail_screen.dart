@@ -5,40 +5,109 @@ import 'package:go_router/go_router.dart';
 import '../../../core/pantry/pantry_enums.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
-import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../data/shopping_detail_controller.dart';
-import '../data/shopping_lists_controller.dart';
+import '../data/shopping_repository.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_add_item_sheet.dart';
 import 'widgets/shopping_budget_bar.dart';
-import 'widgets/shopping_complete_sheet.dart';
+import 'widgets/shopping_item_photo_sheet.dart';
 import 'widgets/shopping_item_row.dart';
+import 'widgets/shopping_move_item_sheet.dart';
+import 'widgets/shopping_new_items_sheet.dart';
 import 'widgets/shopping_sse_indicator.dart';
+import 'widgets/shopping_toggle_capture_dialog.dart';
+import 'widgets/shopping_unlinked_items_sheet.dart';
 
-enum _DetailAction { complete, delete }
+enum _DetailAction { complete, saveAsTemplate, syncNewItems, delete }
 
 class ShoppingListDetailScreen extends ConsumerWidget {
   const ShoppingListDetailScreen({super.key, required this.listId});
 
   final String listId;
 
-  void _showCompleteSheet(
+  Future<void> _completeWithUnlinkedSheet(
     BuildContext context,
-    ShoppingDetailState state,
-  ) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => ShoppingCompleteSheet(
-        listId: listId,
-        uncheckedItems: state.items
-            .where((i) => i.status != ShoppingItemStatus.checked)
-            .toList(),
-      ),
-    );
+    WidgetRef ref,
+  ) async {
+    try {
+      await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .completeList();
+      if (!context.mounted) return;
+      final unlinked = await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .loadUnlinkedItems();
+      if (!context.mounted) return;
+      if (unlinked.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('List marked complete')),
+        );
+        return;
+      }
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => ShoppingUnlinkedItemsSheet(
+          listId: listId,
+          unlinkedItems: unlinked,
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not complete list. Try again.')),
+      );
+    }
+  }
+
+  Future<void> _saveAsTemplate(BuildContext context, WidgetRef ref) async {
+    try {
+      final template = await ref
+          .read(shoppingRepositoryProvider)
+          .saveListAsTemplate(listId);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Saved as "${template.name}". Open Templates to rename.'),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not save template. Try again.')),
+      );
+    }
+  }
+
+  Future<void> _openSyncNewItemsSheet(BuildContext context, WidgetRef ref) async {
+    try {
+      final newItems = await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .loadNewItems();
+      if (!context.mounted) return;
+      if (newItems.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No new items to sync.')),
+        );
+        return;
+      }
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (_) => ShoppingNewItemsSheet(
+          listId: listId,
+          newItems: newItems,
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load new items. Try again.')),
+      );
+    }
   }
 
   void _showDeleteConfirm(BuildContext context, WidgetRef ref, String? name) {
@@ -76,6 +145,51 @@ class ShoppingListDetailScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _onToggleItem(
+    BuildContext context,
+    WidgetRef ref,
+    ShoppingItemOut item,
+  ) async {
+    final wasChecked = item.status == ShoppingItemStatus.checked;
+    if (wasChecked) {
+      // Uncheck: server clears actuals automatically (divergence #8).
+      await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .toggleItemChecked(item.id, ShoppingItemStatus.pending);
+      return;
+    }
+    // Check on: open capture dialog.
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (_) => ShoppingToggleCaptureDialog(listId: listId, item: item),
+    );
+    if (saved == null) {
+      // User dismissed without saving — revert optimistic toggle.
+      await ref
+          .read(shoppingDetailControllerProvider(listId).notifier)
+          .toggleItemChecked(item.id, ShoppingItemStatus.pending);
+    }
+  }
+
+  void _showMoveSheet(BuildContext context, String itemId) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ShoppingMoveItemSheet(
+        currentListId: listId,
+        itemId: itemId,
+      ),
+    );
+  }
+
+  void _showPhotoSheet(BuildContext context, ShoppingItemOut item) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ShoppingItemPhotoSheet(listId: listId, item: item),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).extension<HoomiColors>()!;
@@ -99,6 +213,27 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       );
     }
 
+    final isTemplateDerived = state.list?.sourceTemplateId != null;
+    final menuItems = <PopupMenuEntry<_DetailAction>>[
+      const PopupMenuItem(
+        value: _DetailAction.complete,
+        child: Text('Complete list'),
+      ),
+      const PopupMenuItem(
+        value: _DetailAction.saveAsTemplate,
+        child: Text('Save as template'),
+      ),
+      if (isTemplateDerived)
+        const PopupMenuItem(
+          value: _DetailAction.syncNewItems,
+          child: Text('Sync new items to template'),
+        ),
+      const PopupMenuItem(
+        value: _DetailAction.delete,
+        child: Text('Delete list'),
+      ),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text(state.list?.name ?? 'Shopping List'),
@@ -111,19 +246,14 @@ class ShoppingListDetailScreen extends ConsumerWidget {
                 context.push(AppRoutes.shoppingListTrip(listId)),
           ),
           PopupMenuButton<_DetailAction>(
-            itemBuilder: (_) => const [
-              PopupMenuItem(
-                value: _DetailAction.complete,
-                child: Text('Complete list'),
-              ),
-              PopupMenuItem(
-                value: _DetailAction.delete,
-                child: Text('Delete list'),
-              ),
-            ],
+            itemBuilder: (_) => menuItems,
             onSelected: (action) {
               if (action == _DetailAction.complete) {
-                _showCompleteSheet(context, state);
+                _completeWithUnlinkedSheet(context, ref);
+              } else if (action == _DetailAction.saveAsTemplate) {
+                _saveAsTemplate(context, ref);
+              } else if (action == _DetailAction.syncNewItems) {
+                _openSyncNewItemsSheet(context, ref);
               } else if (action == _DetailAction.delete) {
                 _showDeleteConfirm(context, ref, state.list?.name);
               }
@@ -143,7 +273,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
       body: Column(
         children: [
           if (state.list != null) ShoppingBudgetBar(list: state.list!),
-          Expanded(child: _buildItemList(context, state, colors, controller)),
+          Expanded(child: _buildItemList(context, ref, state, colors, controller)),
         ],
       ),
     );
@@ -151,6 +281,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
 
   Widget _buildItemList(
     BuildContext context,
+    WidgetRef ref,
     ShoppingDetailState state,
     HoomiColors colors,
     ShoppingDetailController controller,
@@ -172,12 +303,7 @@ class ShoppingListDetailScreen extends ConsumerWidget {
         final item = state.items[i];
         return ShoppingItemRow(
           item: item,
-          onToggle: () => controller.toggleItemChecked(
-            item.id,
-            item.status == ShoppingItemStatus.checked
-                ? ShoppingItemStatus.pending
-                : ShoppingItemStatus.checked,
-          ),
+          onToggle: () => _onToggleItem(context, ref, item),
           onDelete: () => controller.removeItem(item.id),
           onEdit: () => showModalBottomSheet<void>(
             context: context,
@@ -187,6 +313,8 @@ class ShoppingListDetailScreen extends ConsumerWidget {
               existingItem: item,
             ),
           ),
+          onMove: () => _showMoveSheet(context, item.id),
+          onPhoto: () => _showPhotoSheet(context, item),
         );
       },
       separatorBuilder: (_, __) =>

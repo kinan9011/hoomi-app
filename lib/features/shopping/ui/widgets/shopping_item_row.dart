@@ -13,12 +13,16 @@ class ShoppingItemRow extends StatelessWidget {
     required this.onToggle,
     required this.onDelete,
     this.onEdit,
+    this.onMove,
+    this.onPhoto,
   });
 
   final ShoppingItemOut item;
   final VoidCallback onToggle;
   final VoidCallback onDelete;
   final VoidCallback? onEdit;
+  final VoidCallback? onMove;
+  final VoidCallback? onPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -161,6 +165,20 @@ class ShoppingItemRow extends StatelessWidget {
                 if (item.linkedFoodItemId != null ||
                     item.linkedSupplyItemId != null)
                   Icon(Icons.link_outlined, size: 16, color: colors.info),
+                if (onPhoto != null)
+                  IconButton(
+                    icon: const Icon(Icons.image_outlined),
+                    tooltip: 'Photo',
+                    onPressed: onPhoto,
+                    iconSize: 20,
+                  ),
+                if (onMove != null)
+                  IconButton(
+                    icon: const Icon(Icons.drive_file_move_outlined),
+                    tooltip: 'Move to list',
+                    onPressed: onMove,
+                    iconSize: 20,
+                  ),
                 IconButton(
                   icon: const Icon(Icons.delete_outline),
                   tooltip: 'Remove item',

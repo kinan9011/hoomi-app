@@ -11,6 +11,7 @@ import '../data/shopping_stores_controller.dart';
 import '../models/shopping_models.dart';
 import 'widgets/shopping_aisle_row.dart';
 import 'widgets/shopping_store_header_card.dart';
+import 'widgets/store_aisle_category_map_sheet.dart';
 
 class ShoppingStoreDetailScreen extends ConsumerStatefulWidget {
   const ShoppingStoreDetailScreen({super.key, required this.storeId});
@@ -137,8 +138,57 @@ class _ShoppingStoreDetailScreenState
             const SliverToBoxAdapter(
               child: SizedBox(height: HoomiSpacing.xl2),
             ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md, vertical: HoomiSpacing.sm),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: SectionHeader(
+                        label: 'Category ↔ Aisle mapping',
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _openMappingEditor(context, aisles),
+                      child: const Text('Edit'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  Future<void> _openMappingEditor(
+    BuildContext context,
+    List<AisleOut> aisles,
+  ) async {
+    await ref
+        .read(shoppingStoresControllerProvider.notifier)
+        .loadAisleMapping(widget.storeId);
+    if (!mounted) return;
+    final mapping = ref
+        .read(shoppingStoresControllerProvider)
+        .aisleMappingCache[widget.storeId];
+    if (mapping == null) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load mapping.')),
+      );
+      return;
+    }
+    if (!context.mounted) return;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => StoreAisleCategoryMapSheet(
+        storeId: widget.storeId,
+        aisles: aisles,
+        mapping: mapping,
       ),
     );
   }

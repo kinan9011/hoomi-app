@@ -227,6 +227,16 @@ class FoodItemDetailScreen extends ConsumerWidget {
               const SizedBox(height: HoomiSpacing.sm),
               FoodWarningBanner(warnings: item.warnings),
             ],
+            const SizedBox(height: HoomiSpacing.sm),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                icon: const Icon(Icons.history, size: 18),
+                label: const Text('View history'),
+                onPressed: () =>
+                    context.push(AppRoutes.pantryFoodItemAudit(itemId)),
+              ),
+            ),
           ],
         ),
       ),

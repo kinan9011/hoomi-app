@@ -215,6 +215,7 @@ class ShoppingListOut with _$ShoppingListOut {
     @Default(0) int checkedCount,
     String? defaultCategory,
     @Default(false) bool isTemplate,
+    String? sourceTemplateId,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
     num? estimatedTotal,
     @JsonKey(fromJson: _nullableNumFromJson, toJson: _nullableNumToJson)
@@ -368,6 +369,7 @@ class ShoppingItemOut with _$ShoppingItemOut {
     String? origin,
     ShoppingFoodItemSummary? foodItem,
     ShoppingSuppliesItemSummary? suppliesItem,
+    String? sourceItemId,
     @JsonKey(
       fromJson: _nullableDateTimeFromJson,
       toJson: _nullableDateTimeToJson,

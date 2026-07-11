@@ -20,6 +20,7 @@ class ShoppingStoresState {
     required this.mutationStatus,
     this.mutationError,
     required this.aislesCache,
+    required this.aisleMappingCache,
   });
 
   const ShoppingStoresState.initial()
@@ -28,7 +29,8 @@ class ShoppingStoresState {
       error = null,
       mutationStatus = ShoppingMutationStatus.idle,
       mutationError = null,
-      aislesCache = const <String, List<AisleOut>>{};
+      aislesCache = const <String, List<AisleOut>>{},
+      aisleMappingCache = const <String, StoreCategoryMapping>{};
 
   final List<StoreOut> stores;
   final ShoppingStoresStatus status;
@@ -36,6 +38,7 @@ class ShoppingStoresState {
   final ShoppingMutationStatus mutationStatus;
   final Object? mutationError;
   final Map<String, List<AisleOut>> aislesCache;
+  final Map<String, StoreCategoryMapping> aisleMappingCache;
 
   ShoppingStoresState copyWith({
     List<StoreOut>? stores,
@@ -46,6 +49,7 @@ class ShoppingStoresState {
     Object? mutationError,
     bool clearMutationError = false,
     Map<String, List<AisleOut>>? aislesCache,
+    Map<String, StoreCategoryMapping>? aisleMappingCache,
   }) {
     return ShoppingStoresState(
       stores: stores ?? this.stores,
@@ -55,6 +59,7 @@ class ShoppingStoresState {
       mutationError:
           clearMutationError ? null : (mutationError ?? this.mutationError),
       aislesCache: aislesCache ?? this.aislesCache,
+      aisleMappingCache: aisleMappingCache ?? this.aisleMappingCache,
     );
   }
 }
@@ -168,6 +173,35 @@ class ShoppingStoresController extends StateNotifier<ShoppingStoresState> {
   Future<void> deleteAisle(String storeId, String aisleId) async {
     await _runMutation(() => _repository.deleteAisle(storeId, aisleId, cancelToken: _cancelToken));
     await loadAisles(storeId, forceRefresh: true);
+  }
+
+  // ─── Aisle Category Mapping ────────────────────────────────────────────────────
+
+  Future<void> loadAisleMapping(String storeId) async {
+    try {
+      final mapping = await _repository.fetchAisleMapping(storeId, cancelToken: _cancelToken);
+      if (!mounted) return;
+      final updated = Map<String, StoreCategoryMapping>.of(state.aisleMappingCache)
+        ..[storeId] = mapping;
+      state = state.copyWith(aisleMappingCache: updated);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.cancel) return;
+      if (!mounted) return;
+      printError(e, null, '[ShoppingStoresController] loadAisleMapping failed');
+    } catch (error) {
+      if (!mounted) return;
+      printError(error, null, '[ShoppingStoresController] loadAisleMapping failed');
+    }
+  }
+
+  Future<void> updateAisleMappingStore(
+    String storeId,
+    StoreCategoryMapping mapping,
+  ) async {
+    await _runMutation(
+      () => _repository.updateAisleMapping(storeId, mapping, cancelToken: _cancelToken),
+    );
+    await loadAisleMapping(storeId);
   }
 
   void clearMutationFeedback() {

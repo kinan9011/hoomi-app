@@ -9,9 +9,11 @@ class FoodWarningBanner extends StatelessWidget {
   const FoodWarningBanner({
     super.key,
     required this.warnings,
+    this.onRefresh,
   });
 
   final List<FoodWarningOut> warnings;
+  final VoidCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +60,12 @@ class FoodWarningBanner extends StatelessWidget {
               ],
             ),
           ),
+          if (onRefresh != null)
+            IconButton(
+              icon: const Icon(Icons.refresh_outlined, size: 18),
+              tooltip: 'Re-check warnings',
+              onPressed: onRefresh,
+            ),
         ],
       ),
     );
