@@ -22,6 +22,38 @@ void main() {
     expect(repository.statsCalls, ['meter-1', 'meter-2']);
     expect(controller.state.status, UtilitiesMetersStatus.loaded);
   });
+
+  test(
+    'refresh() re-runs load() so pull-to-refresh updates the list',
+    () async {
+      final repository = _FakeUtilitiesRepository(
+        meters: [_meter('meter-1', 'Kitchen Power', MeterType.electricity)],
+      );
+      final controller = UtilitiesMetersController(
+        repository: repository,
+        cancelToken: CancelToken(),
+      );
+
+      await controller.refresh();
+
+      expect(repository.fetchMetersCalls, 1);
+      expect(controller.state.status, UtilitiesMetersStatus.loaded);
+      expect(controller.state.meters, hasLength(1));
+    },
+  );
+
+  test('clearBackgroundError() flips backgroundError back to false', () async {
+    final repository = _FakeUtilitiesRepository(meters: const []);
+    final controller = UtilitiesMetersController(
+      repository: repository,
+      cancelToken: CancelToken(),
+    );
+
+    controller.state = controller.state.copyWith(backgroundError: true);
+    controller.clearBackgroundError();
+
+    expect(controller.state.backgroundError, isFalse);
+  });
 }
 
 class _FakeUtilitiesRepository extends UtilitiesRepository {
@@ -29,10 +61,13 @@ class _FakeUtilitiesRepository extends UtilitiesRepository {
 
   final List<MeterOut> meters;
   final statsCalls = <String>[];
+  int fetchMetersCalls = 0;
 
   @override
-  Future<List<MeterOut>> fetchMeters({CancelToken? cancelToken}) async =>
-      meters;
+  Future<List<MeterOut>> fetchMeters({CancelToken? cancelToken}) async {
+    fetchMetersCalls += 1;
+    return meters;
+  }
 
   @override
   Future<MeterStatsOut> fetchMeterStats(

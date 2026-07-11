@@ -602,7 +602,8 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
   return null;
 }
 
-String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
+String? _nullableDateTimeToJson(DateTime? value) =>
+    value?.toUtc().toIso8601String();
 
 DateTime _dateTimeFromJson(Object? value) {
   final parsed = _nullableDateTimeFromJson(value);
@@ -614,7 +615,7 @@ DateTime _dateTimeFromJson(Object? value) {
   return parsed;
 }
 
-String _dateTimeToJson(DateTime value) => value.toIso8601String();
+String _dateTimeToJson(DateTime value) => value.toUtc().toIso8601String();
 
 // ─── Stats Sub-Types ──────────────────────────────────────────────────────────
 

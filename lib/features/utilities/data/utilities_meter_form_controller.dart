@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logging/logs.dart';
 import '../models/utilities_models.dart';
+import 'utilities_meters_controller.dart';
 import 'utilities_repository.dart';
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
@@ -41,6 +42,7 @@ final utilitiesMeterFormControllerProvider =
       UtilitiesMeterFormState
     >((ref) {
       return UtilitiesMeterFormController(
+        ref: ref,
         repository: ref.read(utilitiesRepositoryProvider),
       );
     });
@@ -49,11 +51,19 @@ final utilitiesMeterFormControllerProvider =
 
 class UtilitiesMeterFormController
     extends StateNotifier<UtilitiesMeterFormState> {
-  UtilitiesMeterFormController({required UtilitiesRepository repository})
-    : _repository = repository,
-      super(const UtilitiesMeterFormState.initial());
+  UtilitiesMeterFormController({
+    required Ref ref,
+    required UtilitiesRepository repository,
+  }) : _ref = ref,
+       _repository = repository,
+       super(const UtilitiesMeterFormState.initial());
 
+  final Ref _ref;
   final UtilitiesRepository _repository;
+
+  void _invalidateMeterLists() {
+    _ref.invalidate(utilitiesMetersControllerProvider);
+  }
 
   Future<MeterOut> createMeter(MeterCreate request) async {
     state = state.copyWith(
@@ -64,6 +74,7 @@ class UtilitiesMeterFormController
       final meter = await _repository.createMeter(request);
       if (mounted) {
         state = state.copyWith(status: UtilitiesMeterFormStatus.success);
+        _invalidateMeterLists();
       }
       return meter;
     } on DioException catch (error) {
@@ -103,6 +114,7 @@ class UtilitiesMeterFormController
       final meter = await _repository.updateMeter(id, request);
       if (mounted) {
         state = state.copyWith(status: UtilitiesMeterFormStatus.success);
+        _invalidateMeterLists();
       }
       return meter;
     } on DioException catch (error) {
@@ -142,6 +154,7 @@ class UtilitiesMeterFormController
       await _repository.deleteMeter(id);
       if (mounted) {
         state = state.copyWith(status: UtilitiesMeterFormStatus.success);
+        _invalidateMeterLists();
       }
     } on DioException catch (error) {
       if (error.type == DioExceptionType.cancel) return;

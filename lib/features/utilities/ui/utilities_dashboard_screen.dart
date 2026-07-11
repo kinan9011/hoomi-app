@@ -148,7 +148,10 @@ class _UtilitiesDashboardScreenState
         metersState.meters.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesTitle)),
-        body: _buildLoadingSkeleton(context, colors),
+        body: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: _buildScrollableSingle(_buildLoadingSkeleton(context, colors)),
+        ),
       );
     }
 
@@ -156,28 +159,40 @@ class _UtilitiesDashboardScreenState
         metersState.meters.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.utilitiesTitle)),
-        body: ErrorView(
-          message: l10n.utilitiesErrorState,
-          retryLabel: l10n.retry,
-          onRetry: controller.load,
+        body: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: _buildScrollableSingle(
+            ErrorView(
+              message: l10n.utilitiesErrorState,
+              retryLabel: l10n.retry,
+              onRetry: controller.load,
+            ),
+          ),
         ),
       );
     }
 
     if (metersState.status == UtilitiesMetersStatus.empty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesTitle),
+        appBar: AppBar(
+          title: Text(l10n.utilitiesTitle),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () => context.go(AppRoutes.dashboard),
-          ),),
-        body: EmptyStateView(
-          icon: Icons.electrical_services_outlined,
-          title: l10n.utilitiesEmptyHeading,
-          subtitle: l10n.utilitiesEmptyBody,
-          action: FilledButton(
-            onPressed: () => context.push(AppRoutes.utilitiesMeterCreate),
-            child: Text(l10n.utilitiesEmptyCta),
+          ),
+        ),
+        body: RefreshIndicator(
+          onRefresh: controller.refresh,
+          child: _buildScrollableSingle(
+            EmptyStateView(
+              icon: Icons.electrical_services_outlined,
+              title: l10n.utilitiesEmptyHeading,
+              subtitle: l10n.utilitiesEmptyBody,
+              action: FilledButton(
+                onPressed: () => context.push(AppRoutes.utilitiesMeterCreate),
+                child: Text(l10n.utilitiesEmptyCta),
+              ),
+            ),
           ),
         ),
         floatingActionButton: _buildFab(context, l10n, colors),
@@ -399,6 +414,18 @@ class _UtilitiesDashboardScreenState
         onPressed: _clearFilters,
         icon: const Icon(Icons.filter_alt_off_outlined),
         label: Text(l10n.utilitiesClearFilters),
+      ),
+    );
+  }
+
+  Widget _buildScrollableSingle(Widget child) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: child,
+        ),
       ),
     );
   }

@@ -309,10 +309,25 @@ void main() {
       },
     );
 
+    test(
+      'REGRESSION: reading create JSON sends RFC3339 timestamp with timezone',
+      () {
+        final readingAt = DateTime(2026, 1, 4, 9, 45);
+
+        final json = MeterReadingCreate(
+          value: 12345.0,
+          readingType: ReadingType.cumulative,
+          readingAt: readingAt,
+        ).toJson();
+
+        expect(json['readingAt'], readingAt.toUtc().toIso8601String());
+      },
+    );
+
     // ─── Readings CSV export ──────────────────────────────────────────────────
 
     test(
-      'REPO85-03-10: exportReadingsCsv calls GET with responseType.bytes + from/to params',
+      'REPO85-03-11: exportReadingsCsv calls GET with responseType.bytes + from/to params',
       () async {
         when(
           () => mockDio.get<List<int>>(
