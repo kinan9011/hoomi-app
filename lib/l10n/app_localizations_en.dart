@@ -7676,8 +7676,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get utilitiesStatsLoadError =>
-      'Could not load stats. Pull to refresh.';
+  String get utilitiesStatsLoadError => 'Could not load meter stats.';
 
   @override
   String get utilitiesStatsEmpty => 'No readings in this period';
@@ -8052,4 +8051,291 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get utilitiesContractValidFromFutureError => 'Cannot be in the future';
+
+  @override
+  String get utilitiesReadingSourceManual => 'Manual';
+
+  @override
+  String get utilitiesReadingSourceApi => 'API';
+
+  @override
+  String get utilitiesReadingSourceHomeAssistant => 'HomeAssistant';
+
+  @override
+  String get utilitiesReadingSourceImport => 'Import';
+
+  @override
+  String get utilitiesMeterHeaderDelete => 'Delete meter';
+
+  @override
+  String utilitiesMeterHeaderDeleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get utilitiesMeterDeleteBody =>
+      'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.';
+
+  @override
+  String get utilitiesEditMeterLabel => 'Edit';
+
+  @override
+  String get utilitiesStatsSectionTitle => 'Stats';
+
+  @override
+  String get utilitiesStatsConsumedTile => 'Consumed';
+
+  @override
+  String get utilitiesStatsMtdCostTile => 'MTD cost';
+
+  @override
+  String get utilitiesStatsPrepaidTile => 'Prepaid-to-date';
+
+  @override
+  String get utilitiesStatsBalanceTile => 'Prepayment balance';
+
+  @override
+  String get utilitiesStatsProjectionTile => 'Projected settlement';
+
+  @override
+  String get utilitiesPriorPeriodStripTitle => 'vs prior period';
+
+  @override
+  String utilitiesComparisonDelta(Object percent) {
+    return '$percent';
+  }
+
+  @override
+  String get utilitiesUsageSectionTitle => 'Usage';
+
+  @override
+  String get utilitiesDevicesSectionTitle => 'Devices';
+
+  @override
+  String get utilitiesDevicesEmptyInline =>
+      'No devices yet — devices will appear once added.';
+
+  @override
+  String get utilitiesContractsSectionTitle => 'Contracts';
+
+  @override
+  String get utilitiesContractsEmptyInline =>
+      'No contracts attached to this meter.';
+
+  @override
+  String get utilitiesContractsManageCta => 'Manage contracts';
+
+  @override
+  String get utilitiesReadingsSectionTitle => 'Readings';
+
+  @override
+  String get utilitiesReadingsEmptyInline =>
+      'No readings recorded yet for this meter.';
+
+  @override
+  String utilitiesReadingsPagination(Object page, Object pages) {
+    return 'Page $page of $pages';
+  }
+
+  @override
+  String get utilitiesReadingsPagePrev => 'Previous';
+
+  @override
+  String get utilitiesReadingsPageNext => 'Next';
+
+  @override
+  String get utilitiesReadingRowEditTooltip => 'Edit reading';
+
+  @override
+  String get utilitiesReadingRowDeleteTooltip => 'Delete reading';
+
+  @override
+  String get utilitiesReadingDeleteTitle => 'Delete this reading?';
+
+  @override
+  String utilitiesReadingDeleteBody(String value, String date) {
+    return 'Reading value $value on $date will be removed permanently.';
+  }
+
+  @override
+  String get utilitiesReadingDeleteSuccess => 'Reading deleted';
+
+  @override
+  String get utilitiesReadingDeleteError =>
+      'Could not delete reading. Try again.';
+
+  @override
+  String get utilitiesReadingEditTitle => 'Edit reading';
+
+  @override
+  String get utilitiesReadingSaveChanges => 'Save changes';
+
+  @override
+  String get utilitiesReadingEditError =>
+      'Could not update reading. Try again.';
+
+  @override
+  String get utilitiesDownloadCsvAction => 'Download CSV';
+
+  @override
+  String get utilitiesImportCsvAction => 'Import CSV';
+
+  @override
+  String get utilitiesCsvImportTitle => 'Import CSV readings';
+
+  @override
+  String get utilitiesCsvImportHint =>
+      'Paste CSV with header row: readingAt,value,readingType,source,deviceId,note';
+
+  @override
+  String get utilitiesCsvImportPasteLabel => 'Paste CSV';
+
+  @override
+  String utilitiesCsvImportHeaderMissing(String columns) {
+    return 'Header is missing required column(s): $columns';
+  }
+
+  @override
+  String get utilitiesCsvImportHeaderValid => 'Header looks good';
+
+  @override
+  String get utilitiesCsvImportPreviewTitle => 'Preview (first 10 rows)';
+
+  @override
+  String utilitiesCsvImportRowSummary(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total rows',
+      one: '1 row',
+      zero: 'No rows',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesCsvImportSubmitAction => 'Import';
+
+  @override
+  String get utilitiesCsvImportCancelAction => 'Cancel';
+
+  @override
+  String get utilitiesCsvImportDownloadTemplate => 'Download template';
+
+  @override
+  String get utilitiesCsvImportSubmitting => 'Importing…';
+
+  @override
+  String get utilitiesCsvImportParsing => 'Validating…';
+
+  @override
+  String utilitiesCsvImportResultImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows imported',
+      one: '1 row imported',
+      zero: 'No rows imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String utilitiesCsvImportResultFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count failed rows',
+      one: '1 failed row',
+      zero: 'No failures',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get utilitiesCsvImportResultErrorsTitle => 'Errors';
+
+  @override
+  String get utilitiesCsvImportSuccess => 'Readings imported';
+
+  @override
+  String get utilitiesCsvImportFailure => 'Could not import CSV. Try again.';
+
+  @override
+  String get utilitiesPrepaymentSectionTitle => 'Prepayment adjustments';
+
+  @override
+  String get utilitiesPrepaymentEmptyInline => 'No prepayment adjustments yet.';
+
+  @override
+  String get utilitiesPrepaymentAddCta => 'Add adjustment';
+
+  @override
+  String get utilitiesPrepaymentDeleteSuccess => 'Adjustment removed';
+
+  @override
+  String get utilitiesPrepaymentDeleteError =>
+      'Could not remove adjustment. Try again.';
+
+  @override
+  String get utilitiesPrepaymentAddError =>
+      'Could not add adjustment. Try again.';
+
+  @override
+  String get utilitiesPrepaymentUpdateError =>
+      'Could not update adjustment. Try again.';
+
+  @override
+  String get utilitiesPaymentSectionTitle => 'Manual payments';
+
+  @override
+  String get utilitiesPaymentEmptyInline => 'No manual payments yet.';
+
+  @override
+  String get utilitiesPaymentAddCta => 'Add payment';
+
+  @override
+  String get utilitiesPaymentTotalLabel => 'Total';
+
+  @override
+  String get utilitiesPaymentDeleteSuccess => 'Payment removed';
+
+  @override
+  String get utilitiesPaymentDeleteError =>
+      'Could not remove payment. Try again.';
+
+  @override
+  String get utilitiesPaymentAddError => 'Could not add payment. Try again.';
+
+  @override
+  String get utilitiesPaymentUpdateError =>
+      'Could not update payment. Try again.';
+
+  @override
+  String get utilitiesInlineEditTooltip => 'Edit';
+
+  @override
+  String get utilitiesInlineDeleteTooltip => 'Delete';
+
+  @override
+  String get utilitiesInlineAmountLabel => 'Amount';
+
+  @override
+  String get utilitiesInlineNoteLabel => 'Note';
+
+  @override
+  String get utilitiesInlineDateLabel => 'Date';
+
+  @override
+  String get utilitiesInlineAddAction => 'Add';
+
+  @override
+  String get utilitiesInlineCancelAction => 'Cancel';
+
+  @override
+  String get utilitiesDetailLoading => 'Loading…';
+
+  @override
+  String get utilitiesContractsNoContractSelected =>
+      'No contract selected — adjustments and payments are unavailable until you attach a contract.';
 }

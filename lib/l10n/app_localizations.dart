@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 
 // ignore_for_file: type=lint
@@ -95,6 +96,7 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('de'),
     Locale('en'),
   ];
 
@@ -14352,10 +14354,10 @@ abstract class AppLocalizations {
   /// **'{label} period'**
   String utilitiesStatsPeriodTabSemantics(String label);
 
-  /// Error state on the stats screen
+  /// Error label when the stats fetch fails on the detail screen
   ///
   /// In en, this message translates to:
-  /// **'Could not load stats. Pull to refresh.'**
+  /// **'Could not load meter stats.'**
   String get utilitiesStatsLoadError;
 
   /// Empty state on the stats screen
@@ -14983,6 +14985,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cannot be in the future'**
   String get utilitiesContractValidFromFutureError;
+
+  /// ReadingSource enum label: manual
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get utilitiesReadingSourceManual;
+
+  /// ReadingSource enum label: api
+  ///
+  /// In en, this message translates to:
+  /// **'API'**
+  String get utilitiesReadingSourceApi;
+
+  /// ReadingSource enum label: homeassistant
+  ///
+  /// In en, this message translates to:
+  /// **'HomeAssistant'**
+  String get utilitiesReadingSourceHomeAssistant;
+
+  /// ReadingSource enum label: import
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get utilitiesReadingSourceImport;
+
+  /// Tooltip + button label that opens the meter deletion confirm sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meter'**
+  String get utilitiesMeterHeaderDelete;
+
+  /// Title above the meter delete confirm body
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String utilitiesMeterHeaderDeleteTitle(String name);
+
+  /// Body of the meter delete confirm sheet
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.'**
+  String get utilitiesMeterDeleteBody;
+
+  /// Edit button label in the meter header
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get utilitiesEditMeterLabel;
+
+  /// Section header for the stats summary tiles on the meter detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get utilitiesStatsSectionTitle;
+
+  /// Stats tile: consumed this period
+  ///
+  /// In en, this message translates to:
+  /// **'Consumed'**
+  String get utilitiesStatsConsumedTile;
+
+  /// Stats tile: month-to-date cost-to-date
+  ///
+  /// In en, this message translates to:
+  /// **'MTD cost'**
+  String get utilitiesStatsMtdCostTile;
+
+  /// Stats tile: prepaid-to-date
+  ///
+  /// In en, this message translates to:
+  /// **'Prepaid-to-date'**
+  String get utilitiesStatsPrepaidTile;
+
+  /// Stats tile: prepayment balance
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment balance'**
+  String get utilitiesStatsBalanceTile;
+
+  /// Stats tile: projected settlement from projection
+  ///
+  /// In en, this message translates to:
+  /// **'Projected settlement'**
+  String get utilitiesStatsProjectionTile;
+
+  /// Strip title above the prior-period consumption/cost deltas
+  ///
+  /// In en, this message translates to:
+  /// **'vs prior period'**
+  String get utilitiesPriorPeriodStripTitle;
+
+  /// Numeric delta vs prior period rendered with explicit sign (caller formats).
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}'**
+  String utilitiesComparisonDelta(Object percent);
+
+  /// Section header for the usage chart on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get utilitiesUsageSectionTitle;
+
+  /// Section header for the device breakdown list on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get utilitiesDevicesSectionTitle;
+
+  /// Empty state shown inside the device section on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No devices yet — devices will appear once added.'**
+  String get utilitiesDevicesEmptyInline;
+
+  /// Section header for the contract list on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get utilitiesContractsSectionTitle;
+
+  /// Empty state shown inside the contract section on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No contracts attached to this meter.'**
+  String get utilitiesContractsEmptyInline;
+
+  /// CTA to open the contracts list/edit screen from the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Manage contracts'**
+  String get utilitiesContractsManageCta;
+
+  /// Section header for the readings list on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get utilitiesReadingsSectionTitle;
+
+  /// Empty state shown inside the readings section on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No readings recorded yet for this meter.'**
+  String get utilitiesReadingsEmptyInline;
+
+  /// No description provided for @utilitiesReadingsPagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String utilitiesReadingsPagination(Object page, Object pages);
+
+  /// Previous-page button on the readings pagination control
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get utilitiesReadingsPagePrev;
+
+  /// Next-page button on the readings pagination control
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get utilitiesReadingsPageNext;
+
+  /// Tooltip + accessibility label on the reading row edit button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reading'**
+  String get utilitiesReadingRowEditTooltip;
+
+  /// Tooltip + accessibility label on the reading row delete button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reading'**
+  String get utilitiesReadingRowDeleteTooltip;
+
+  /// Title of the reading-delete confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this reading?'**
+  String get utilitiesReadingDeleteTitle;
+
+  /// Body of the reading-delete confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Reading value {value} on {date} will be removed permanently.'**
+  String utilitiesReadingDeleteBody(String value, String date);
+
+  /// Snackbar after a reading is successfully deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Reading deleted'**
+  String get utilitiesReadingDeleteSuccess;
+
+  /// Snackbar after reading deletion fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete reading. Try again.'**
+  String get utilitiesReadingDeleteError;
+
+  /// Title of the bottom sheet used to edit a single reading value/timestamp
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reading'**
+  String get utilitiesReadingEditTitle;
+
+  /// Save button label inside the reading edit sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get utilitiesReadingSaveChanges;
+
+  /// Snackbar shown when reading edit save fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update reading. Try again.'**
+  String get utilitiesReadingEditError;
+
+  /// Button that triggers CSV export of the meter readings via SharePlus
+  ///
+  /// In en, this message translates to:
+  /// **'Download CSV'**
+  String get utilitiesDownloadCsvAction;
+
+  /// Button that opens the CSV import bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get utilitiesImportCsvAction;
+
+  /// Title of the CSV import bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV readings'**
+  String get utilitiesCsvImportTitle;
+
+  /// Hint text inside the CSV import sheet describing the expected header
+  ///
+  /// In en, this message translates to:
+  /// **'Paste CSV with header row: readingAt,value,readingType,source,deviceId,note'**
+  String get utilitiesCsvImportHint;
+
+  /// Label above the CSV paste textarea
+  ///
+  /// In en, this message translates to:
+  /// **'Paste CSV'**
+  String get utilitiesCsvImportPasteLabel;
+
+  /// Inline header-validation error inside the CSV import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Header is missing required column(s): {columns}'**
+  String utilitiesCsvImportHeaderMissing(String columns);
+
+  /// Inline header-validation success message
+  ///
+  /// In en, this message translates to:
+  /// **'Header looks good'**
+  String get utilitiesCsvImportHeaderValid;
+
+  /// Title of the preview table inside the CSV import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Preview (first 10 rows)'**
+  String get utilitiesCsvImportPreviewTitle;
+
+  /// Summary of total CSV row count
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =0{No rows} =1{1 row} other{{total} rows}}'**
+  String utilitiesCsvImportRowSummary(int total);
+
+  /// Primary action button label inside the CSV import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get utilitiesCsvImportSubmitAction;
+
+  /// Secondary action button label inside the CSV import sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get utilitiesCsvImportCancelAction;
+
+  /// Action that downloads a CSV template to the device
+  ///
+  /// In en, this message translates to:
+  /// **'Download template'**
+  String get utilitiesCsvImportDownloadTemplate;
+
+  /// Loading label while the import POST is in-flight
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get utilitiesCsvImportSubmitting;
+
+  /// Loading label while parsing/validating pasted CSV
+  ///
+  /// In en, this message translates to:
+  /// **'Validating…'**
+  String get utilitiesCsvImportParsing;
+
+  /// Imported count in the CSV import result block
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No rows imported} =1{1 row imported} other{{count} rows imported}}'**
+  String utilitiesCsvImportResultImported(int count);
+
+  /// Failed count in the CSV import result block
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No failures} =1{1 failed row} other{{count} failed rows}}'**
+  String utilitiesCsvImportResultFailed(int count);
+
+  /// Heading for the per-row error list in the CSV import result block
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get utilitiesCsvImportResultErrorsTitle;
+
+  /// Snackbar after a successful CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Readings imported'**
+  String get utilitiesCsvImportSuccess;
+
+  /// Snackbar after a CSV import fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import CSV. Try again.'**
+  String get utilitiesCsvImportFailure;
+
+  /// Section header for the prepayment adjustments list on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Prepayment adjustments'**
+  String get utilitiesPrepaymentSectionTitle;
+
+  /// Empty state inside the prepayment section on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No prepayment adjustments yet.'**
+  String get utilitiesPrepaymentEmptyInline;
+
+  /// Add-button label inside the prepayment inline-add form
+  ///
+  /// In en, this message translates to:
+  /// **'Add adjustment'**
+  String get utilitiesPrepaymentAddCta;
+
+  /// Snackbar after a prepayment adjustment is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment removed'**
+  String get utilitiesPrepaymentDeleteSuccess;
+
+  /// Snackbar after prepayment delete fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove adjustment. Try again.'**
+  String get utilitiesPrepaymentDeleteError;
+
+  /// Snackbar after prepayment add fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add adjustment. Try again.'**
+  String get utilitiesPrepaymentAddError;
+
+  /// Snackbar after prepayment update fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update adjustment. Try again.'**
+  String get utilitiesPrepaymentUpdateError;
+
+  /// Section header for manual payments list on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Manual payments'**
+  String get utilitiesPaymentSectionTitle;
+
+  /// Empty state inside the payments section on the detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No manual payments yet.'**
+  String get utilitiesPaymentEmptyInline;
+
+  /// Add-button label inside the payment inline-add form
+  ///
+  /// In en, this message translates to:
+  /// **'Add payment'**
+  String get utilitiesPaymentAddCta;
+
+  /// Label for the running total at the top of the payments section
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get utilitiesPaymentTotalLabel;
+
+  /// Snackbar after a manual payment is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Payment removed'**
+  String get utilitiesPaymentDeleteSuccess;
+
+  /// Snackbar after payment delete fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove payment. Try again.'**
+  String get utilitiesPaymentDeleteError;
+
+  /// Snackbar after payment add fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add payment. Try again.'**
+  String get utilitiesPaymentAddError;
+
+  /// Snackbar after payment update fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update payment. Try again.'**
+  String get utilitiesPaymentUpdateError;
+
+  /// Generic edit-row tooltip used in prepayment/payment rows
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get utilitiesInlineEditTooltip;
+
+  /// Generic delete-row tooltip used in prepayment/payment rows
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get utilitiesInlineDeleteTooltip;
+
+  /// Amount label used in the prepayment/payment inline-add forms
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get utilitiesInlineAmountLabel;
+
+  /// Note label used in the prepayment/payment inline-add forms
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get utilitiesInlineNoteLabel;
+
+  /// Date label used in the prepayment/payment inline-add forms
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get utilitiesInlineDateLabel;
+
+  /// Generic add action label
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get utilitiesInlineAddAction;
+
+  /// Generic cancel action label
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get utilitiesInlineCancelAction;
+
+  /// Loading label inside a section on the meter detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get utilitiesDetailLoading;
+
+  /// Hint inside prepayment/payment sections when the meter has no contract
+  ///
+  /// In en, this message translates to:
+  /// **'No contract selected — adjustments and payments are unavailable until you attach a contract.'**
+  String get utilitiesContractsNoContractSelected;
 }
 
 class _AppLocalizationsDelegate
@@ -14996,7 +15472,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'en'].contains(locale.languageCode);
+      <String>['ar', 'de', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -15007,6 +15483,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
   }

@@ -5049,5 +5049,366 @@
   "utilitiesContractValidFromFutureError": "Cannot be in the future",
   "@utilitiesContractValidFromFutureError": {
     "description": "Validation error when validFrom is later than today"
+  },
+  "utilitiesReadingSourceManual": "Manual",
+  "@utilitiesReadingSourceManual": {
+    "description": "ReadingSource enum label: manual"
+  },
+  "utilitiesReadingSourceApi": "API",
+  "@utilitiesReadingSourceApi": {
+    "description": "ReadingSource enum label: api"
+  },
+  "utilitiesReadingSourceHomeAssistant": "HomeAssistant",
+  "@utilitiesReadingSourceHomeAssistant": {
+    "description": "ReadingSource enum label: homeassistant"
+  },
+  "utilitiesReadingSourceImport": "Import",
+  "@utilitiesReadingSourceImport": {
+    "description": "ReadingSource enum label: import"
+  },
+  "utilitiesMeterHeaderDelete": "Delete meter",
+  "@utilitiesMeterHeaderDelete": {
+    "description": "Tooltip + button label that opens the meter deletion confirm sheet"
+  },
+  "utilitiesMeterHeaderDeleteTitle": "Delete {name}?",
+  "@utilitiesMeterHeaderDeleteTitle": {
+    "description": "Title above the meter delete confirm body",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesMeterDeleteBody": "This permanently removes the meter and all its readings, contracts, devices, prepayments, and payments.",
+  "@utilitiesMeterDeleteBody": {
+    "description": "Body of the meter delete confirm sheet"
+  },
+  "utilitiesEditMeterLabel": "Edit",
+  "@utilitiesEditMeterLabel": {
+    "description": "Edit button label in the meter header"
+  },
+  "utilitiesStatsSectionTitle": "Stats",
+  "@utilitiesStatsSectionTitle": {
+    "description": "Section header for the stats summary tiles on the meter detail screen"
+  },
+  "utilitiesStatsConsumedTile": "Consumed",
+  "@utilitiesStatsConsumedTile": {
+    "description": "Stats tile: consumed this period"
+  },
+  "utilitiesStatsMtdCostTile": "MTD cost",
+  "@utilitiesStatsMtdCostTile": {
+    "description": "Stats tile: month-to-date cost-to-date"
+  },
+  "utilitiesStatsPrepaidTile": "Prepaid-to-date",
+  "@utilitiesStatsPrepaidTile": {
+    "description": "Stats tile: prepaid-to-date"
+  },
+  "utilitiesStatsBalanceTile": "Prepayment balance",
+  "@utilitiesStatsBalanceTile": {
+    "description": "Stats tile: prepayment balance"
+  },
+  "utilitiesStatsProjectionTile": "Projected settlement",
+  "@utilitiesStatsProjectionTile": {
+    "description": "Stats tile: projected settlement from projection"
+  },
+  "utilitiesStatsLoadError": "Could not load meter stats.",
+  "@utilitiesStatsLoadError": {
+    "description": "Error label when the stats fetch fails on the detail screen"
+  },
+  "utilitiesPriorPeriodStripTitle": "vs prior period",
+  "@utilitiesPriorPeriodStripTitle": {
+    "description": "Strip title above the prior-period consumption/cost deltas"
+  },
+  "utilitiesComparisonDelta": "{percent}",
+  "@utilitiesComparisonDelta": {
+    "description": "Numeric delta vs prior period rendered with explicit sign (caller formats)."
+  },
+  "utilitiesUsageSectionTitle": "Usage",
+  "@utilitiesUsageSectionTitle": {
+    "description": "Section header for the usage chart on the detail screen"
+  },
+  "utilitiesDevicesSectionTitle": "Devices",
+  "@utilitiesDevicesSectionTitle": {
+    "description": "Section header for the device breakdown list on the detail screen"
+  },
+  "utilitiesDevicesEmptyInline": "No devices yet — devices will appear once added.",
+  "@utilitiesDevicesEmptyInline": {
+    "description": "Empty state shown inside the device section on the detail screen"
+  },
+  "utilitiesContractsSectionTitle": "Contracts",
+  "@utilitiesContractsSectionTitle": {
+    "description": "Section header for the contract list on the detail screen"
+  },
+  "utilitiesContractsEmptyInline": "No contracts attached to this meter.",
+  "@utilitiesContractsEmptyInline": {
+    "description": "Empty state shown inside the contract section on the detail screen"
+  },
+  "utilitiesContractsManageCta": "Manage contracts",
+  "@utilitiesContractsManageCta": {
+    "description": "CTA to open the contracts list/edit screen from the detail screen"
+  },
+  "utilitiesReadingsSectionTitle": "Readings",
+  "@utilitiesReadingsSectionTitle": {
+    "description": "Section header for the readings list on the detail screen"
+  },
+  "utilitiesReadingsEmptyInline": "No readings recorded yet for this meter.",
+  "@utilitiesReadingsEmptyInline": {
+    "description": "Empty state shown inside the readings section on the detail screen"
+  },
+  "utilitiesReadingsPagination": "Page {page} of {pages}",
+  "@utilitiesReadingsReadingsPagination": {
+    "description": "Pagination indicator for the readings list",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesReadingsPagePrev": "Previous",
+  "@utilitiesReadingsPagePrev": {
+    "description": "Previous-page button on the readings pagination control"
+  },
+  "utilitiesReadingsPageNext": "Next",
+  "@utilitiesReadingsPageNext": {
+    "description": "Next-page button on the readings pagination control"
+  },
+  "utilitiesReadingRowEditTooltip": "Edit reading",
+  "@utilitiesReadingRowEditTooltip": {
+    "description": "Tooltip + accessibility label on the reading row edit button"
+  },
+  "utilitiesReadingRowDeleteTooltip": "Delete reading",
+  "@utilitiesReadingRowDeleteTooltip": {
+    "description": "Tooltip + accessibility label on the reading row delete button"
+  },
+  "utilitiesReadingDeleteTitle": "Delete this reading?",
+  "@utilitiesReadingDeleteTitle": {
+    "description": "Title of the reading-delete confirm dialog"
+  },
+  "utilitiesReadingDeleteBody": "Reading value {value} on {date} will be removed permanently.",
+  "@utilitiesReadingDeleteBody": {
+    "description": "Body of the reading-delete confirm dialog",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesReadingDeleteSuccess": "Reading deleted",
+  "@utilitiesReadingDeleteSuccess": {
+    "description": "Snackbar after a reading is successfully deleted"
+  },
+  "utilitiesReadingDeleteError": "Could not delete reading. Try again.",
+  "@utilitiesReadingDeleteError": {
+    "description": "Snackbar after reading deletion fails"
+  },
+  "utilitiesReadingEditTitle": "Edit reading",
+  "@utilitiesReadingEditTitle": {
+    "description": "Title of the bottom sheet used to edit a single reading value/timestamp"
+  },
+  "utilitiesReadingSaveChanges": "Save changes",
+  "@utilitiesReadingSaveChanges": {
+    "description": "Save button label inside the reading edit sheet"
+  },
+  "utilitiesReadingEditError": "Could not update reading. Try again.",
+  "@utilitiesReadingEditError": {
+    "description": "Snackbar shown when reading edit save fails"
+  },
+  "utilitiesDownloadCsvAction": "Download CSV",
+  "@utilitiesDownloadCsvAction": {
+    "description": "Button that triggers CSV export of the meter readings via SharePlus"
+  },
+  "utilitiesImportCsvAction": "Import CSV",
+  "@utilitiesImportCsvAction": {
+    "description": "Button that opens the CSV import bottom sheet"
+  },
+  "utilitiesCsvImportTitle": "Import CSV readings",
+  "@utilitiesCsvImportTitle": {
+    "description": "Title of the CSV import bottom sheet"
+  },
+  "utilitiesCsvImportHint": "Paste CSV with header row: readingAt,value,readingType,source,deviceId,note",
+  "@utilitiesCsvImportHint": {
+    "description": "Hint text inside the CSV import sheet describing the expected header"
+  },
+  "utilitiesCsvImportPasteLabel": "Paste CSV",
+  "@utilitiesCsvImportPasteLabel": {
+    "description": "Label above the CSV paste textarea"
+  },
+  "utilitiesCsvImportHeaderMissing": "Header is missing required column(s): {columns}",
+  "@utilitiesCsvImportHeaderMissing": {
+    "description": "Inline header-validation error inside the CSV import sheet",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "utilitiesCsvImportHeaderValid": "Header looks good",
+  "@utilitiesCsvImportHeaderValid": {
+    "description": "Inline header-validation success message"
+  },
+  "utilitiesCsvImportPreviewTitle": "Preview (first 10 rows)",
+  "@utilitiesCsvImportPreviewTitle": {
+    "description": "Title of the preview table inside the CSV import sheet"
+  },
+  "utilitiesCsvImportRowSummary": "{total, plural, =0{No rows} =1{1 row} other{{total} rows}}",
+  "@utilitiesCsvImportRowSummary": {
+    "description": "Summary of total CSV row count",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesCsvImportSubmitAction": "Import",
+  "@utilitiesCsvImportSubmitAction": {
+    "description": "Primary action button label inside the CSV import sheet"
+  },
+  "utilitiesCsvImportCancelAction": "Cancel",
+  "@utilitiesCsvImportCancelAction": {
+    "description": "Secondary action button label inside the CSV import sheet"
+  },
+  "utilitiesCsvImportDownloadTemplate": "Download template",
+  "@utilitiesCsvImportDownloadTemplate": {
+    "description": "Action that downloads a CSV template to the device"
+  },
+  "utilitiesCsvImportSubmitting": "Importing…",
+  "@utilitiesCsvImportSubmitting": {
+    "description": "Loading label while the import POST is in-flight"
+  },
+  "utilitiesCsvImportParsing": "Validating…",
+  "@utilitiesCsvImportParsing": {
+    "description": "Loading label while parsing/validating pasted CSV"
+  },
+  "utilitiesCsvImportResultImported": "{count, plural, =0{No rows imported} =1{1 row imported} other{{count} rows imported}}",
+  "@utilitiesCsvImportResultImported": {
+    "description": "Imported count in the CSV import result block",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesCsvImportResultFailed": "{count, plural, =0{No failures} =1{1 failed row} other{{count} failed rows}}",
+  "@utilitiesCsvImportResultFailed": {
+    "description": "Failed count in the CSV import result block",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "utilitiesCsvImportResultErrorsTitle": "Errors",
+  "@utilitiesCsvImportResultErrorsTitle": {
+    "description": "Heading for the per-row error list in the CSV import result block"
+  },
+  "utilitiesCsvImportSuccess": "Readings imported",
+  "@utilitiesCsvImportSuccess": {
+    "description": "Snackbar after a successful CSV import"
+  },
+  "utilitiesCsvImportFailure": "Could not import CSV. Try again.",
+  "@utilitiesCsvImportFailure": {
+    "description": "Snackbar after a CSV import fails"
+  },
+  "utilitiesPrepaymentSectionTitle": "Prepayment adjustments",
+  "@utilitiesPrepaymentSectionTitle": {
+    "description": "Section header for the prepayment adjustments list on the detail screen"
+  },
+  "utilitiesPrepaymentEmptyInline": "No prepayment adjustments yet.",
+  "@utilitiesPrepaymentEmptyInline": {
+    "description": "Empty state inside the prepayment section on the detail screen"
+  },
+  "utilitiesPrepaymentAddCta": "Add adjustment",
+  "@utilitiesPrepaymentAddCta": {
+    "description": "Add-button label inside the prepayment inline-add form"
+  },
+  "utilitiesPrepaymentDeleteSuccess": "Adjustment removed",
+  "@utilitiesPrepaymentDeleteSuccess": {
+    "description": "Snackbar after a prepayment adjustment is deleted"
+  },
+  "utilitiesPrepaymentDeleteError": "Could not remove adjustment. Try again.",
+  "@utilitiesPrepaymentDeleteError": {
+    "description": "Snackbar after prepayment delete fails"
+  },
+  "utilitiesPrepaymentAddError": "Could not add adjustment. Try again.",
+  "@utilitiesPrepaymentAddError": {
+    "description": "Snackbar after prepayment add fails"
+  },
+  "utilitiesPrepaymentUpdateError": "Could not update adjustment. Try again.",
+  "@utilitiesPrepaymentUpdateError": {
+    "description": "Snackbar after prepayment update fails"
+  },
+  "utilitiesPaymentSectionTitle": "Manual payments",
+  "@utilitiesPaymentSectionTitle": {
+    "description": "Section header for manual payments list on the detail screen"
+  },
+  "utilitiesPaymentEmptyInline": "No manual payments yet.",
+  "@utilitiesPaymentEmptyInline": {
+    "description": "Empty state inside the payments section on the detail screen"
+  },
+  "utilitiesPaymentAddCta": "Add payment",
+  "@utilitiesPaymentAddCta": {
+    "description": "Add-button label inside the payment inline-add form"
+  },
+  "utilitiesPaymentTotalLabel": "Total",
+  "@utilitiesPaymentTotalLabel": {
+    "description": "Label for the running total at the top of the payments section"
+  },
+  "utilitiesPaymentDeleteSuccess": "Payment removed",
+  "@utilitiesPaymentDeleteSuccess": {
+    "description": "Snackbar after a manual payment is deleted"
+  },
+  "utilitiesPaymentDeleteError": "Could not remove payment. Try again.",
+  "@utilitiesPaymentDeleteError": {
+    "description": "Snackbar after payment delete fails"
+  },
+  "utilitiesPaymentAddError": "Could not add payment. Try again.",
+  "@utilitiesPaymentAddError": {
+    "description": "Snackbar after payment add fails"
+  },
+  "utilitiesPaymentUpdateError": "Could not update payment. Try again.",
+  "@utilitiesPaymentUpdateError": {
+    "description": "Snackbar after payment update fails"
+  },
+  "utilitiesInlineEditTooltip": "Edit",
+  "@utilitiesInlineEditTooltip": {
+    "description": "Generic edit-row tooltip used in prepayment/payment rows"
+  },
+  "utilitiesInlineDeleteTooltip": "Delete",
+  "@utilitiesInlineDeleteTooltip": {
+    "description": "Generic delete-row tooltip used in prepayment/payment rows"
+  },
+  "utilitiesInlineAmountLabel": "Amount",
+  "@utilitiesInlineAmountLabel": {
+    "description": "Amount label used in the prepayment/payment inline-add forms"
+  },
+  "utilitiesInlineNoteLabel": "Note",
+  "@utilitiesInlineNoteLabel": {
+    "description": "Note label used in the prepayment/payment inline-add forms"
+  },
+  "utilitiesInlineDateLabel": "Date",
+  "@utilitiesInlineDateLabel": {
+    "description": "Date label used in the prepayment/payment inline-add forms"
+  },
+  "utilitiesInlineAddAction": "Add",
+  "@utilitiesInlineAddAction": {
+    "description": "Generic add action label"
+  },
+  "utilitiesInlineCancelAction": "Cancel",
+  "@utilitiesInlineCancelAction": {
+    "description": "Generic cancel action label"
+  },
+  "utilitiesDetailLoading": "Loading…",
+  "@utilitiesDetailLoading": {
+    "description": "Loading label inside a section on the meter detail screen"
+  },
+  "utilitiesContractsNoContractSelected": "No contract selected — adjustments and payments are unavailable until you attach a contract.",
+  "@utilitiesContractsNoContractSelected": {
+    "description": "Hint inside prepayment/payment sections when the meter has no contract"
   }
 }
