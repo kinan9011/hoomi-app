@@ -181,7 +181,6 @@ class _LendItemSheetState extends ConsumerState<LendItemSheet> {
     if (picked != null) {
       setState(() {
         _lentDate = picked;
-        print(_lentDate);
         _lentDateError = null;
       });
     }

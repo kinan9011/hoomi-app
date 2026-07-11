@@ -166,7 +166,11 @@ class _UtilitiesDashboardScreenState
 
     if (metersState.status == UtilitiesMetersStatus.empty) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.utilitiesTitle)),
+        appBar: AppBar(title: Text(l10n.utilitiesTitle),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppRoutes.dashboard),
+          ),),
         body: EmptyStateView(
           icon: Icons.electrical_services_outlined,
           title: l10n.utilitiesEmptyHeading,
