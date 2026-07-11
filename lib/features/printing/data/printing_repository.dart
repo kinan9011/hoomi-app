@@ -89,44 +89,56 @@ class PrintingRepository {
   }
 
   // ─── Manufacturers ─────────────────────────────────────────────────────────
+// Backend `repo_manufacturer.go`. List endpoint uses the standard
+// pagination envelope; single GET /manufacturers/{id} returns the full DTO.
 
-  Future<List<dynamic>> fetchManufacturers({CancelToken? cancelToken}) async {
+  Future<List<ManufacturerOut>> fetchManufacturers({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
-        PrintingApiPaths.manufacturers,
+      () => _dio.get<dynamic>(PrintingApiPaths.manufacturers, cancelToken: cancelToken),
+    );
+    return _parseListOrEnvelope<ManufacturerOut>(
+      response.data,
+      ManufacturerOut.fromJson,
+    );
+  }
+
+  Future<ManufacturerOut> fetchManufacturer(String id, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        PrintingApiPaths.manufacturer(id),
         cancelToken: cancelToken,
       ),
     );
-    return response.data ?? const <dynamic>[];
+    return ManufacturerOut.fromJson(response.data ?? const {});
   }
 
-  Future<Map<String, dynamic>> createManufacturer(
-    Map<String, dynamic> request, {
+  Future<ManufacturerOut> createManufacturer(
+    ManufacturerCreate request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
         PrintingApiPaths.manufacturers,
-        data: request,
+        data: request.toJson(),
         cancelToken: cancelToken,
       ),
     );
-    return response.data ?? const {};
+    return ManufacturerOut.fromJson(response.data ?? const {});
   }
 
-  Future<Map<String, dynamic>> updateManufacturer(
+  Future<ManufacturerOut> updateManufacturer(
     String id,
-    Map<String, dynamic> request, {
+    ManufacturerUpdate request, {
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.manufacturer(id),
-        data: request,
+        data: manufacturerUpdateToJson(request),
         cancelToken: cancelToken,
       ),
     );
-    return response.data ?? const {};
+    return ManufacturerOut.fromJson(response.data ?? const {});
   }
 
   /// DELETE a manufacturer by id. Maps HTTP 409 to
@@ -195,11 +207,15 @@ class PrintingRepository {
     return SpoolOut.fromJson(response.data ?? const {});
   }
 
-  Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cancelToken}) async {
+  /// PUT /spools/{id}. Routes the body through [spoolUpdateToJson] so the
+/// triple-state rules for `locationId` and `extraFields` apply (parallels
+/// PrinterUpdate.clearApiKey). Never call the auto-generated
+/// `SpoolUpdate.toJson` here.
+Future<SpoolOut> updateSpool(String id, SpoolUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
         PrintingApiPaths.spool(id),
-        data: request.toJson(),
+        data: spoolUpdateToJson(request),
         cancelToken: cancelToken,
       ),
     );
@@ -227,13 +243,13 @@ class PrintingRepository {
 
   // ─── Print Jobs ─────────────────────────────────────────────────────────────
 
-  /// List jobs for a spool. Pass [limit] to bound the response size
-  /// (divergence #14: omitting `?limit=` returns ALL jobs for the spool —
-  /// thousands of jobs on active spools will block the response).
-  /// When [limit] is null, no `?limit` is sent.
-  Future<List<PrintJobOut>> fetchSpoolJobs(
+  /// List jobs for a spool. Defaults to 100 so the round-trip stays bounded
+/// (divergence #14: omitting `?limit=` returns ALL jobs for the spool —
+/// thousands of jobs on active spools block the response). Caller can pass
+/// a different [limit] or `null` to suppress.
+Future<List<PrintJobOut>> fetchSpoolJobs(
     String spoolId, {
-    int? limit,
+    int? limit = 100,
     CancelToken? cancelToken,
   }) async {
     final queryParameters =
@@ -305,11 +321,16 @@ class PrintingRepository {
     return AnalyticsSummary.fromJson(response.data ?? const {});
   }
 
-  Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cancelToken}) async {
+  /// GET /analytics/consumption?months=N. [months] is clamped client-side
+/// to the backend's accepted range of [1, 120] (divergence #23 — server
+/// returns 400 on out-of-range; we send a valid value to keep the round-trip
+/// cheap and the UX predictable).
+Future<ConsumptionResponse> fetchConsumption({int months = 6, CancelToken? cancelToken}) async {
+    final clamped = months < 1 ? 1 : (months > 120 ? 120 : months);
     final response = await _guard(
       () => _dio.get<Map<String, dynamic>>(
         PrintingApiPaths.analyticsConsumption,
-        queryParameters: {'months': months},
+        queryParameters: {'months': clamped},
         cancelToken: cancelToken,
       ),
     );
@@ -580,23 +601,28 @@ class PrintingRepository {
   // re-listing; see also `bulkDeleteSpools` below.
 
   /// GET /spools/{id}/weight-history?page=&limit= — newest first.
-  /// Limit is server-clamped to 1..200. We default to
-  /// [kPrintingDefaultPageSize] (50) to match the rest of the module;
-  /// the weight-history screen requests 20 to keep render work small.
-  Future<WeightHistoryList> fetchSpoolWeightHistory(
+/// Backend returns the standard pagination envelope (`{items:[...],total,...}`),
+/// not the legacy `{entries:[...]}` shape the prior client parsed. The
+/// envelope helper handles both, but in practice only the new shape will
+/// come over the wire (post-95). Limit is server-clamped to 1..200; we
+/// default to [kPrintingDefaultPageSize] (50) and the screen requests 20.
+Future<List<WeightHistoryEntry>> fetchSpoolWeightHistory(
     String spoolId, {
     int page = 1,
     int limit = kPrintingDefaultPageSize,
     CancelToken? cancelToken,
   }) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(
+      () => _dio.get<dynamic>(
         PrintingApiPaths.spoolWeightHistory(spoolId),
         queryParameters: <String, dynamic>{'page': page, 'limit': limit},
         cancelToken: cancelToken,
       ),
     );
-    return WeightHistoryList.fromJson(response.data ?? const {});
+    return _parseListOrEnvelope<WeightHistoryEntry>(
+      response.data,
+      WeightHistoryEntry.fromJson,
+    );
   }
 
   /// POST /spools/bulk with `{action: 'delete', ids}` — returns
