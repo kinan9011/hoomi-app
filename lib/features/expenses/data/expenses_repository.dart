@@ -263,6 +263,179 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Transaction sub-resources (Phase 102 — API-03) ─────────────────────
+
+  Future<void> batchDeleteTransactions(
+    BatchDeleteRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.transactionsBatchDelete,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<CalendarOut> fetchTransactionCalendar({
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.transactionsCalendar,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    return CalendarOut.fromJson(response.data ?? const {});
+  }
+
+  Future<String> exportTransactionsCsv({
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+    ResponseType responseType = ResponseType.plain,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<String>(
+        ExpensesApiPaths.transactionsExport,
+        queryParameters: query,
+        options: Options(responseType: responseType),
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? '';
+  }
+
+  Future<List<TransactionMapPoint>> fetchTransactionsMap({
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.transactionsMap,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TransactionMapPoint.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<DuplicateCheckOut> checkTransactionDuplicate({
+    required Map<String, dynamic> query,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.transactionsDuplicateCheck,
+        queryParameters: query,
+        cancelToken: cancelToken,
+      ),
+    );
+    return DuplicateCheckOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> setTransactionLocation(
+    String id,
+    SetLocationRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        ExpensesApiPaths.transactionLocation(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<void> assignTransactionTags(
+    String id,
+    AssignTagsRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        ExpensesApiPaths.transactionTagsAssign(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<List<TagOut>> getTransactionTags(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.transactionTags(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TagOut.fromJson)
+        .toList(growable: false);
+  }
+
+  // ─── Picture sub-resources (Phase 102 — API-04) ─────────────────────────
+
+  Future<List<PictureOut>> fetchPictures(
+    String txId, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.transactionPictures(txId),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(PictureOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<PictureOut> uploadPicture(
+    String txId,
+    String filePath, {
+    String? filename,
+    CancelToken? cancelToken,
+  }) async {
+    final multipartFile = filename == null
+        ? await MultipartFile.fromFile(filePath)
+        : await MultipartFile.fromFile(filePath, filename: filename);
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.transactionPictures(txId),
+        data: FormData.fromMap({'file': multipartFile}),
+        cancelToken: cancelToken,
+      ),
+    );
+    return PictureOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deletePicture(
+    String txId,
+    String pictureId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.transactionPicture(txId, pictureId),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Budgets (basic CRUD; progress added in Phase 110) ────────────────────
 
   Future<List<BudgetOut>> fetchBudgets({CancelToken? cancelToken}) async {
