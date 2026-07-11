@@ -8827,4 +8827,101 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesLowBalanceTitle => 'Low balance';
+
+  @override
+  String get expensesTagsTitle => 'الوسوم';
+
+  @override
+  String get expensesTagGroupsTitle => 'مجموعات الوسوم';
+
+  @override
+  String get expensesTagsEmpty => 'لا توجد وسوم بعد';
+
+  @override
+  String get expensesTagsEmptyBody => 'أضف وسومًا لتنظيم معاملاتك وتصفيتها.';
+
+  @override
+  String get expensesTagGroupsEmpty => 'لا توجد مجموعات وسوم';
+
+  @override
+  String get expensesTagGroupsEmptyBody =>
+      'اجمع الوسوم المتشابهة لتسهيل التصفية.';
+
+  @override
+  String get expensesAddTagGroupCta => 'إضافة مجموعة';
+
+  @override
+  String get expensesAddTagCta => 'إضافة وسم';
+
+  @override
+  String get expensesTagGroupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get expensesTagGroupNameRequired => 'اسم المجموعة مطلوب';
+
+  @override
+  String get expensesTagNameLabel => 'اسم الوسم';
+
+  @override
+  String get expensesTagNameRequired => 'اسم الوسم مطلوب';
+
+  @override
+  String get expensesTagColorLabel => 'اللون';
+
+  @override
+  String get expensesDeleteTagGroupTitle => 'حذف مجموعة الوسوم؟';
+
+  @override
+  String get expensesDeleteTagGroupBody =>
+      'ستبقى الوسوم داخل المجموعة لكنها تصبح غير مرتبطة.';
+
+  @override
+  String get expensesDeleteTagGroupConfirm => 'حذف المجموعة';
+
+  @override
+  String get expensesDeleteTagGroupCancel => 'إبقاء المجموعة';
+
+  @override
+  String get expensesDeleteTagTitle => 'حذف الوسم؟';
+
+  @override
+  String get expensesDeleteTagConfirm => 'حذف الوسم';
+
+  @override
+  String get expensesDeleteTagCancel => 'إبقاء الوسم';
+
+  @override
+  String get expensesTagGroupsLoadError =>
+      'تعذّر تحميل مجموعات الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagsLoadError => 'تعذّر تحميل الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagGroupSaved => 'تم حفظ مجموعة الوسوم';
+
+  @override
+  String get expensesTagSaved => 'تم حفظ الوسم';
+
+  @override
+  String get expensesTagGroupSaveError =>
+      'تعذّر حفظ مجموعة الوسوم. حاول مجدداً.';
+
+  @override
+  String get expensesTagSaveError => 'تعذّر حفظ الوسم. حاول مجدداً.';
+
+  @override
+  String expensesTagCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وسم',
+      many: '$count وسماً',
+      few: '$count وسوم',
+      two: 'وسمان',
+      one: 'وسم واحد',
+      zero: 'لا وسوم',
+    );
+    return '$_temp0';
+  }
 }

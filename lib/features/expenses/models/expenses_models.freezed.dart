@@ -3513,6 +3513,1556 @@ abstract class _AssignTagsRequest implements AssignTagsRequest {
       throw _privateConstructorUsedError;
 }
 
+TagGroupCreate _$TagGroupCreateFromJson(Map<String, dynamic> json) {
+  return _TagGroupCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TagGroupCreate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this TagGroupCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TagGroupCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TagGroupCreateCopyWith<TagGroupCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TagGroupCreateCopyWith<$Res> {
+  factory $TagGroupCreateCopyWith(
+    TagGroupCreate value,
+    $Res Function(TagGroupCreate) then,
+  ) = _$TagGroupCreateCopyWithImpl<$Res, TagGroupCreate>;
+  @useResult
+  $Res call({String name, @JsonKey(name: 'displayOrder') int displayOrder});
+}
+
+/// @nodoc
+class _$TagGroupCreateCopyWithImpl<$Res, $Val extends TagGroupCreate>
+    implements $TagGroupCreateCopyWith<$Res> {
+  _$TagGroupCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TagGroupCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? displayOrder = null}) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TagGroupCreateImplCopyWith<$Res>
+    implements $TagGroupCreateCopyWith<$Res> {
+  factory _$$TagGroupCreateImplCopyWith(
+    _$TagGroupCreateImpl value,
+    $Res Function(_$TagGroupCreateImpl) then,
+  ) = __$$TagGroupCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String name, @JsonKey(name: 'displayOrder') int displayOrder});
+}
+
+/// @nodoc
+class __$$TagGroupCreateImplCopyWithImpl<$Res>
+    extends _$TagGroupCreateCopyWithImpl<$Res, _$TagGroupCreateImpl>
+    implements _$$TagGroupCreateImplCopyWith<$Res> {
+  __$$TagGroupCreateImplCopyWithImpl(
+    _$TagGroupCreateImpl _value,
+    $Res Function(_$TagGroupCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TagGroupCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? name = null, Object? displayOrder = null}) {
+    return _then(
+      _$TagGroupCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TagGroupCreateImpl implements _TagGroupCreate {
+  const _$TagGroupCreateImpl({
+    required this.name,
+    @JsonKey(name: 'displayOrder') this.displayOrder = 0,
+  });
+
+  factory _$TagGroupCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagGroupCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+
+  @override
+  String toString() {
+    return 'TagGroupCreate(name: $name, displayOrder: $displayOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TagGroupCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, displayOrder);
+
+  /// Create a copy of TagGroupCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TagGroupCreateImplCopyWith<_$TagGroupCreateImpl> get copyWith =>
+      __$$TagGroupCreateImplCopyWithImpl<_$TagGroupCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagGroupCreateImplToJson(this);
+  }
+}
+
+abstract class _TagGroupCreate implements TagGroupCreate {
+  const factory _TagGroupCreate({
+    required final String name,
+    @JsonKey(name: 'displayOrder') final int displayOrder,
+  }) = _$TagGroupCreateImpl;
+
+  factory _TagGroupCreate.fromJson(Map<String, dynamic> json) =
+      _$TagGroupCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+
+  /// Create a copy of TagGroupCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagGroupCreateImplCopyWith<_$TagGroupCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TagGroupUpdate _$TagGroupUpdateFromJson(Map<String, dynamic> json) {
+  return _TagGroupUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TagGroupUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder => throw _privateConstructorUsedError;
+  bool? get hidden => throw _privateConstructorUsedError;
+
+  /// Serializes this TagGroupUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TagGroupUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TagGroupUpdateCopyWith<TagGroupUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TagGroupUpdateCopyWith<$Res> {
+  factory $TagGroupUpdateCopyWith(
+    TagGroupUpdate value,
+    $Res Function(TagGroupUpdate) then,
+  ) = _$TagGroupUpdateCopyWithImpl<$Res, TagGroupUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+  });
+}
+
+/// @nodoc
+class _$TagGroupUpdateCopyWithImpl<$Res, $Val extends TagGroupUpdate>
+    implements $TagGroupUpdateCopyWith<$Res> {
+  _$TagGroupUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TagGroupUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? displayOrder = freezed,
+    Object? hidden = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            displayOrder: freezed == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            hidden: freezed == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TagGroupUpdateImplCopyWith<$Res>
+    implements $TagGroupUpdateCopyWith<$Res> {
+  factory _$$TagGroupUpdateImplCopyWith(
+    _$TagGroupUpdateImpl value,
+    $Res Function(_$TagGroupUpdateImpl) then,
+  ) = __$$TagGroupUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+  });
+}
+
+/// @nodoc
+class __$$TagGroupUpdateImplCopyWithImpl<$Res>
+    extends _$TagGroupUpdateCopyWithImpl<$Res, _$TagGroupUpdateImpl>
+    implements _$$TagGroupUpdateImplCopyWith<$Res> {
+  __$$TagGroupUpdateImplCopyWithImpl(
+    _$TagGroupUpdateImpl _value,
+    $Res Function(_$TagGroupUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TagGroupUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? displayOrder = freezed,
+    Object? hidden = freezed,
+  }) {
+    return _then(
+      _$TagGroupUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        displayOrder: freezed == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        hidden: freezed == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TagGroupUpdateImpl implements _TagGroupUpdate {
+  const _$TagGroupUpdateImpl({
+    this.name,
+    @JsonKey(name: 'displayOrder') this.displayOrder,
+    this.hidden,
+  });
+
+  factory _$TagGroupUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagGroupUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int? displayOrder;
+  @override
+  final bool? hidden;
+
+  @override
+  String toString() {
+    return 'TagGroupUpdate(name: $name, displayOrder: $displayOrder, hidden: $hidden)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TagGroupUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name, displayOrder, hidden);
+
+  /// Create a copy of TagGroupUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TagGroupUpdateImplCopyWith<_$TagGroupUpdateImpl> get copyWith =>
+      __$$TagGroupUpdateImplCopyWithImpl<_$TagGroupUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagGroupUpdateImplToJson(this);
+  }
+}
+
+abstract class _TagGroupUpdate implements TagGroupUpdate {
+  const factory _TagGroupUpdate({
+    final String? name,
+    @JsonKey(name: 'displayOrder') final int? displayOrder,
+    final bool? hidden,
+  }) = _$TagGroupUpdateImpl;
+
+  factory _TagGroupUpdate.fromJson(Map<String, dynamic> json) =
+      _$TagGroupUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder;
+  @override
+  bool? get hidden;
+
+  /// Create a copy of TagGroupUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagGroupUpdateImplCopyWith<_$TagGroupUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TagGroupOut _$TagGroupOutFromJson(Map<String, dynamic> json) {
+  return _TagGroupOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TagGroupOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hidden')
+  bool get hidden => throw _privateConstructorUsedError;
+  @JsonKey(name: 'deleted')
+  bool get deleted => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this TagGroupOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TagGroupOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TagGroupOutCopyWith<TagGroupOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TagGroupOutCopyWith<$Res> {
+  factory $TagGroupOutCopyWith(
+    TagGroupOut value,
+    $Res Function(TagGroupOut) then,
+  ) = _$TagGroupOutCopyWithImpl<$Res, TagGroupOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'hidden') bool hidden,
+    @JsonKey(name: 'deleted') bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$TagGroupOutCopyWithImpl<$Res, $Val extends TagGroupOut>
+    implements $TagGroupOutCopyWith<$Res> {
+  _$TagGroupOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TagGroupOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            hidden: null == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            deleted: null == deleted
+                ? _value.deleted
+                : deleted // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TagGroupOutImplCopyWith<$Res>
+    implements $TagGroupOutCopyWith<$Res> {
+  factory _$$TagGroupOutImplCopyWith(
+    _$TagGroupOutImpl value,
+    $Res Function(_$TagGroupOutImpl) then,
+  ) = __$$TagGroupOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'hidden') bool hidden,
+    @JsonKey(name: 'deleted') bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$TagGroupOutImplCopyWithImpl<$Res>
+    extends _$TagGroupOutCopyWithImpl<$Res, _$TagGroupOutImpl>
+    implements _$$TagGroupOutImplCopyWith<$Res> {
+  __$$TagGroupOutImplCopyWithImpl(
+    _$TagGroupOutImpl _value,
+    $Res Function(_$TagGroupOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TagGroupOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? displayOrder = null,
+    Object? hidden = null,
+    Object? deleted = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$TagGroupOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        hidden: null == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        deleted: null == deleted
+            ? _value.deleted
+            : deleted // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TagGroupOutImpl implements _TagGroupOut {
+  const _$TagGroupOutImpl({
+    required this.id,
+    required this.name,
+    @JsonKey(name: 'displayOrder') this.displayOrder = 0,
+    @JsonKey(name: 'hidden') this.hidden = false,
+    @JsonKey(name: 'deleted') this.deleted = false,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  });
+
+  factory _$TagGroupOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagGroupOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+  @override
+  @JsonKey(name: 'hidden')
+  final bool hidden;
+  @override
+  @JsonKey(name: 'deleted')
+  final bool deleted;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'TagGroupOut(id: $id, name: $name, displayOrder: $displayOrder, hidden: $hidden, deleted: $deleted, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TagGroupOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
+            (identical(other.deleted, deleted) || other.deleted == deleted) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    displayOrder,
+    hidden,
+    deleted,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of TagGroupOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TagGroupOutImplCopyWith<_$TagGroupOutImpl> get copyWith =>
+      __$$TagGroupOutImplCopyWithImpl<_$TagGroupOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagGroupOutImplToJson(this);
+  }
+}
+
+abstract class _TagGroupOut implements TagGroupOut {
+  const factory _TagGroupOut({
+    required final String id,
+    required final String name,
+    @JsonKey(name: 'displayOrder') final int displayOrder,
+    @JsonKey(name: 'hidden') final bool hidden,
+    @JsonKey(name: 'deleted') final bool deleted,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$TagGroupOutImpl;
+
+  factory _TagGroupOut.fromJson(Map<String, dynamic> json) =
+      _$TagGroupOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+  @override
+  @JsonKey(name: 'hidden')
+  bool get hidden;
+  @override
+  @JsonKey(name: 'deleted')
+  bool get deleted;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of TagGroupOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagGroupOutImplCopyWith<_$TagGroupOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TagCreate _$TagCreateFromJson(Map<String, dynamic> json) {
+  return _TagCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TagCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId => throw _privateConstructorUsedError;
+
+  /// Serializes this TagCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TagCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TagCreateCopyWith<TagCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TagCreateCopyWith<$Res> {
+  factory $TagCreateCopyWith(TagCreate value, $Res Function(TagCreate) then) =
+      _$TagCreateCopyWithImpl<$Res, TagCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String color,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  });
+}
+
+/// @nodoc
+class _$TagCreateCopyWithImpl<$Res, $Val extends TagCreate>
+    implements $TagCreateCopyWith<$Res> {
+  _$TagCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TagCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? color = null,
+    Object? displayOrder = null,
+    Object? tagGroupId = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            color: null == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            tagGroupId: freezed == tagGroupId
+                ? _value.tagGroupId
+                : tagGroupId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TagCreateImplCopyWith<$Res>
+    implements $TagCreateCopyWith<$Res> {
+  factory _$$TagCreateImplCopyWith(
+    _$TagCreateImpl value,
+    $Res Function(_$TagCreateImpl) then,
+  ) = __$$TagCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String color,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  });
+}
+
+/// @nodoc
+class __$$TagCreateImplCopyWithImpl<$Res>
+    extends _$TagCreateCopyWithImpl<$Res, _$TagCreateImpl>
+    implements _$$TagCreateImplCopyWith<$Res> {
+  __$$TagCreateImplCopyWithImpl(
+    _$TagCreateImpl _value,
+    $Res Function(_$TagCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TagCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? color = null,
+    Object? displayOrder = null,
+    Object? tagGroupId = freezed,
+  }) {
+    return _then(
+      _$TagCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        color: null == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        tagGroupId: freezed == tagGroupId
+            ? _value.tagGroupId
+            : tagGroupId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TagCreateImpl implements _TagCreate {
+  const _$TagCreateImpl({
+    required this.name,
+    this.color = '#9E9E9E',
+    @JsonKey(name: 'displayOrder') this.displayOrder = 0,
+    @JsonKey(name: 'tagGroupId') this.tagGroupId,
+  });
+
+  factory _$TagCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String color;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+  @override
+  @JsonKey(name: 'tagGroupId')
+  final String? tagGroupId;
+
+  @override
+  String toString() {
+    return 'TagCreate(name: $name, color: $color, displayOrder: $displayOrder, tagGroupId: $tagGroupId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TagCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.tagGroupId, tagGroupId) ||
+                other.tagGroupId == tagGroupId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, color, displayOrder, tagGroupId);
+
+  /// Create a copy of TagCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TagCreateImplCopyWith<_$TagCreateImpl> get copyWith =>
+      __$$TagCreateImplCopyWithImpl<_$TagCreateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagCreateImplToJson(this);
+  }
+}
+
+abstract class _TagCreate implements TagCreate {
+  const factory _TagCreate({
+    required final String name,
+    final String color,
+    @JsonKey(name: 'displayOrder') final int displayOrder,
+    @JsonKey(name: 'tagGroupId') final String? tagGroupId,
+  }) = _$TagCreateImpl;
+
+  factory _TagCreate.fromJson(Map<String, dynamic> json) =
+      _$TagCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get color;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+  @override
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId;
+
+  /// Create a copy of TagCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagCreateImplCopyWith<_$TagCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TagUpdate _$TagUpdateFromJson(Map<String, dynamic> json) {
+  return _TagUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TagUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  String? get color => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder => throw _privateConstructorUsedError;
+  bool? get hidden => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId => throw _privateConstructorUsedError;
+
+  /// Serializes this TagUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TagUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TagUpdateCopyWith<TagUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TagUpdateCopyWith<$Res> {
+  factory $TagUpdateCopyWith(TagUpdate value, $Res Function(TagUpdate) then) =
+      _$TagUpdateCopyWithImpl<$Res, TagUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    String? color,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  });
+}
+
+/// @nodoc
+class _$TagUpdateCopyWithImpl<$Res, $Val extends TagUpdate>
+    implements $TagUpdateCopyWith<$Res> {
+  _$TagUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TagUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? color = freezed,
+    Object? displayOrder = freezed,
+    Object? hidden = freezed,
+    Object? tagGroupId = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            color: freezed == color
+                ? _value.color
+                : color // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            displayOrder: freezed == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            hidden: freezed == hidden
+                ? _value.hidden
+                : hidden // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            tagGroupId: freezed == tagGroupId
+                ? _value.tagGroupId
+                : tagGroupId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TagUpdateImplCopyWith<$Res>
+    implements $TagUpdateCopyWith<$Res> {
+  factory _$$TagUpdateImplCopyWith(
+    _$TagUpdateImpl value,
+    $Res Function(_$TagUpdateImpl) then,
+  ) = __$$TagUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    String? color,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  });
+}
+
+/// @nodoc
+class __$$TagUpdateImplCopyWithImpl<$Res>
+    extends _$TagUpdateCopyWithImpl<$Res, _$TagUpdateImpl>
+    implements _$$TagUpdateImplCopyWith<$Res> {
+  __$$TagUpdateImplCopyWithImpl(
+    _$TagUpdateImpl _value,
+    $Res Function(_$TagUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TagUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? color = freezed,
+    Object? displayOrder = freezed,
+    Object? hidden = freezed,
+    Object? tagGroupId = freezed,
+  }) {
+    return _then(
+      _$TagUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        color: freezed == color
+            ? _value.color
+            : color // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        displayOrder: freezed == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        hidden: freezed == hidden
+            ? _value.hidden
+            : hidden // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        tagGroupId: freezed == tagGroupId
+            ? _value.tagGroupId
+            : tagGroupId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TagUpdateImpl implements _TagUpdate {
+  const _$TagUpdateImpl({
+    this.name,
+    this.color,
+    @JsonKey(name: 'displayOrder') this.displayOrder,
+    this.hidden,
+    @JsonKey(name: 'tagGroupId') this.tagGroupId,
+  });
+
+  factory _$TagUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TagUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  final String? color;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int? displayOrder;
+  @override
+  final bool? hidden;
+  @override
+  @JsonKey(name: 'tagGroupId')
+  final String? tagGroupId;
+
+  @override
+  String toString() {
+    return 'TagUpdate(name: $name, color: $color, displayOrder: $displayOrder, hidden: $hidden, tagGroupId: $tagGroupId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TagUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.hidden, hidden) || other.hidden == hidden) &&
+            (identical(other.tagGroupId, tagGroupId) ||
+                other.tagGroupId == tagGroupId));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, color, displayOrder, hidden, tagGroupId);
+
+  /// Create a copy of TagUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TagUpdateImplCopyWith<_$TagUpdateImpl> get copyWith =>
+      __$$TagUpdateImplCopyWithImpl<_$TagUpdateImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TagUpdateImplToJson(this);
+  }
+}
+
+abstract class _TagUpdate implements TagUpdate {
+  const factory _TagUpdate({
+    final String? name,
+    final String? color,
+    @JsonKey(name: 'displayOrder') final int? displayOrder,
+    final bool? hidden,
+    @JsonKey(name: 'tagGroupId') final String? tagGroupId,
+  }) = _$TagUpdateImpl;
+
+  factory _TagUpdate.fromJson(Map<String, dynamic> json) =
+      _$TagUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  String? get color;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder;
+  @override
+  bool? get hidden;
+  @override
+  @JsonKey(name: 'tagGroupId')
+  String? get tagGroupId;
+
+  /// Create a copy of TagUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TagUpdateImplCopyWith<_$TagUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ReorderItem _$ReorderItemFromJson(Map<String, dynamic> json) {
+  return _ReorderItem.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ReorderItem {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this ReorderItem to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ReorderItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ReorderItemCopyWith<ReorderItem> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ReorderItemCopyWith<$Res> {
+  factory $ReorderItemCopyWith(
+    ReorderItem value,
+    $Res Function(ReorderItem) then,
+  ) = _$ReorderItemCopyWithImpl<$Res, ReorderItem>;
+  @useResult
+  $Res call({String id, @JsonKey(name: 'displayOrder') int displayOrder});
+}
+
+/// @nodoc
+class _$ReorderItemCopyWithImpl<$Res, $Val extends ReorderItem>
+    implements $ReorderItemCopyWith<$Res> {
+  _$ReorderItemCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ReorderItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? displayOrder = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ReorderItemImplCopyWith<$Res>
+    implements $ReorderItemCopyWith<$Res> {
+  factory _$$ReorderItemImplCopyWith(
+    _$ReorderItemImpl value,
+    $Res Function(_$ReorderItemImpl) then,
+  ) = __$$ReorderItemImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String id, @JsonKey(name: 'displayOrder') int displayOrder});
+}
+
+/// @nodoc
+class __$$ReorderItemImplCopyWithImpl<$Res>
+    extends _$ReorderItemCopyWithImpl<$Res, _$ReorderItemImpl>
+    implements _$$ReorderItemImplCopyWith<$Res> {
+  __$$ReorderItemImplCopyWithImpl(
+    _$ReorderItemImpl _value,
+    $Res Function(_$ReorderItemImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ReorderItem
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? id = null, Object? displayOrder = null}) {
+    return _then(
+      _$ReorderItemImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ReorderItemImpl implements _ReorderItem {
+  const _$ReorderItemImpl({
+    required this.id,
+    @JsonKey(name: 'displayOrder') required this.displayOrder,
+  });
+
+  factory _$ReorderItemImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ReorderItemImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+
+  @override
+  String toString() {
+    return 'ReorderItem(id: $id, displayOrder: $displayOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReorderItemImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, displayOrder);
+
+  /// Create a copy of ReorderItem
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReorderItemImplCopyWith<_$ReorderItemImpl> get copyWith =>
+      __$$ReorderItemImplCopyWithImpl<_$ReorderItemImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ReorderItemImplToJson(this);
+  }
+}
+
+abstract class _ReorderItem implements ReorderItem {
+  const factory _ReorderItem({
+    required final String id,
+    @JsonKey(name: 'displayOrder') required final int displayOrder,
+  }) = _$ReorderItemImpl;
+
+  factory _ReorderItem.fromJson(Map<String, dynamic> json) =
+      _$ReorderItemImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+
+  /// Create a copy of ReorderItem
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ReorderItemImplCopyWith<_$ReorderItemImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ReorderRequest _$ReorderRequestFromJson(Map<String, dynamic> json) {
+  return _ReorderRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ReorderRequest {
+  List<ReorderItem> get items => throw _privateConstructorUsedError;
+
+  /// Serializes this ReorderRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ReorderRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ReorderRequestCopyWith<ReorderRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ReorderRequestCopyWith<$Res> {
+  factory $ReorderRequestCopyWith(
+    ReorderRequest value,
+    $Res Function(ReorderRequest) then,
+  ) = _$ReorderRequestCopyWithImpl<$Res, ReorderRequest>;
+  @useResult
+  $Res call({List<ReorderItem> items});
+}
+
+/// @nodoc
+class _$ReorderRequestCopyWithImpl<$Res, $Val extends ReorderRequest>
+    implements $ReorderRequestCopyWith<$Res> {
+  _$ReorderRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ReorderRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null}) {
+    return _then(
+      _value.copyWith(
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<ReorderItem>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ReorderRequestImplCopyWith<$Res>
+    implements $ReorderRequestCopyWith<$Res> {
+  factory _$$ReorderRequestImplCopyWith(
+    _$ReorderRequestImpl value,
+    $Res Function(_$ReorderRequestImpl) then,
+  ) = __$$ReorderRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<ReorderItem> items});
+}
+
+/// @nodoc
+class __$$ReorderRequestImplCopyWithImpl<$Res>
+    extends _$ReorderRequestCopyWithImpl<$Res, _$ReorderRequestImpl>
+    implements _$$ReorderRequestImplCopyWith<$Res> {
+  __$$ReorderRequestImplCopyWithImpl(
+    _$ReorderRequestImpl _value,
+    $Res Function(_$ReorderRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ReorderRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? items = null}) {
+    return _then(
+      _$ReorderRequestImpl(
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<ReorderItem>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ReorderRequestImpl implements _ReorderRequest {
+  const _$ReorderRequestImpl({
+    final List<ReorderItem> items = const <ReorderItem>[],
+  }) : _items = items;
+
+  factory _$ReorderRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ReorderRequestImplFromJson(json);
+
+  final List<ReorderItem> _items;
+  @override
+  @JsonKey()
+  List<ReorderItem> get items {
+    if (_items is EqualUnmodifiableListView) return _items;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_items);
+  }
+
+  @override
+  String toString() {
+    return 'ReorderRequest(items: $items)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ReorderRequestImpl &&
+            const DeepCollectionEquality().equals(other._items, _items));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_items));
+
+  /// Create a copy of ReorderRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ReorderRequestImplCopyWith<_$ReorderRequestImpl> get copyWith =>
+      __$$ReorderRequestImplCopyWithImpl<_$ReorderRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ReorderRequestImplToJson(this);
+  }
+}
+
+abstract class _ReorderRequest implements ReorderRequest {
+  const factory _ReorderRequest({final List<ReorderItem> items}) =
+      _$ReorderRequestImpl;
+
+  factory _ReorderRequest.fromJson(Map<String, dynamic> json) =
+      _$ReorderRequestImpl.fromJson;
+
+  @override
+  List<ReorderItem> get items;
+
+  /// Create a copy of ReorderRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ReorderRequestImplCopyWith<_$ReorderRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 TransactionSplitLine _$TransactionSplitLineFromJson(Map<String, dynamic> json) {
   return _TransactionSplitLine.fromJson(json);
 }

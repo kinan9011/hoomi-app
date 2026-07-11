@@ -224,6 +224,108 @@ class AssignTagsRequest with _$AssignTagsRequest {
 }
 
 @freezed
+class TagGroupCreate with _$TagGroupCreate {
+  const factory TagGroupCreate({
+    required String name,
+    @JsonKey(name: 'displayOrder') @Default(0) int displayOrder,
+  }) = _TagGroupCreate;
+
+  factory TagGroupCreate.fromJson(Map<String, dynamic> json) =>
+      _$TagGroupCreateFromJson(json);
+}
+
+@freezed
+class TagGroupUpdate with _$TagGroupUpdate {
+  const factory TagGroupUpdate({
+    String? name,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+  }) = _TagGroupUpdate;
+
+  factory TagGroupUpdate.fromJson(Map<String, dynamic> json) =>
+      _$TagGroupUpdateFromJson(json);
+}
+
+@freezed
+class TagGroupOut with _$TagGroupOut {
+  const factory TagGroupOut({
+    required String id,
+    required String name,
+    @JsonKey(name: 'displayOrder') @Default(0) int displayOrder,
+    @JsonKey(name: 'hidden') @Default(false) bool hidden,
+    @JsonKey(name: 'deleted') @Default(false) bool deleted,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _TagGroupOut;
+
+  factory TagGroupOut.fromJson(Map<String, dynamic> json) =>
+      _$TagGroupOutFromJson(json);
+}
+
+@freezed
+class TagCreate with _$TagCreate {
+  const factory TagCreate({
+    required String name,
+    @Default('#9E9E9E') String color,
+    @JsonKey(name: 'displayOrder') @Default(0) int displayOrder,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  }) = _TagCreate;
+
+  factory TagCreate.fromJson(Map<String, dynamic> json) =>
+      _$TagCreateFromJson(json);
+}
+
+@freezed
+class TagUpdate with _$TagUpdate {
+  const factory TagUpdate({
+    String? name,
+    String? color,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+    bool? hidden,
+    @JsonKey(name: 'tagGroupId') String? tagGroupId,
+  }) = _TagUpdate;
+
+  factory TagUpdate.fromJson(Map<String, dynamic> json) =>
+      _$TagUpdateFromJson(json);
+}
+
+@freezed
+class ReorderItem with _$ReorderItem {
+  const factory ReorderItem({
+    required String id,
+    @JsonKey(name: 'displayOrder') required int displayOrder,
+  }) = _ReorderItem;
+
+  factory ReorderItem.fromJson(Map<String, dynamic> json) =>
+      _$ReorderItemFromJson(json);
+}
+
+@freezed
+class ReorderRequest with _$ReorderRequest {
+  const factory ReorderRequest({
+    @Default(<ReorderItem>[]) List<ReorderItem> items,
+  }) = _ReorderRequest;
+
+  factory ReorderRequest.fromJson(Map<String, dynamic> json) =>
+      _$ReorderRequestFromJson(json);
+}
+
+enum ScheduleType {
+  @JsonValue('daily')
+  daily,
+  @JsonValue('weekly')
+  weekly,
+  @JsonValue('monthly')
+  monthly,
+  @JsonValue('yearly')
+  yearly,
+  @JsonValue('every-n-days')
+  everyNdays,
+}
+
+@freezed
 class TransactionSplitLine with _$TransactionSplitLine {
   const factory TransactionSplitLine({
     @JsonKey(name: 'categoryId') String? categoryId,

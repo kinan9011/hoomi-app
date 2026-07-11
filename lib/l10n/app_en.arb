@@ -5852,5 +5852,116 @@
   "expensesLowBalanceTitle": "Low balance",
   "@expensesLowBalanceTitle": {
     "description": "Low balance alert widget header"
+  },
+  "expensesTagsTitle": "Tags",
+  "@expensesTagsTitle": {
+    "description": "Tag groups manager screen title"
+  },
+  "expensesTagGroupsTitle": "Tag Groups",
+  "@expensesTagGroupsTitle": {
+    "description": "Tag groups manager header"
+  },
+  "expensesTagsEmpty": "No tags yet",
+  "@expensesTagsEmpty": {
+    "description": "Tag manager empty state title"
+  },
+  "expensesTagsEmptyBody": "Add tags to organize and filter your transactions.",
+  "@expensesTagsEmptyBody": {
+    "description": "Tag manager empty state body"
+  },
+  "expensesTagGroupsEmpty": "No tag groups yet",
+  "@expensesTagGroupsEmpty": {
+    "description": "Tag groups empty state title"
+  },
+  "expensesTagGroupsEmptyBody": "Group related tags together for easier filtering.",
+  "@expensesTagGroupsEmptyBody": {
+    "description": "Tag groups empty state body"
+  },
+  "expensesAddTagGroupCta": "Add Group",
+  "@expensesAddTagGroupCta": {
+    "description": "Add tag group CTA"
+  },
+  "expensesAddTagCta": "Add Tag",
+  "@expensesAddTagCta": {
+    "description": "Add tag CTA"
+  },
+  "expensesTagGroupNameLabel": "Group name",
+  "@expensesTagGroupNameLabel": {
+    "description": "Tag group name field label"
+  },
+  "expensesTagGroupNameRequired": "Group name is required",
+  "@expensesTagGroupNameRequired": {
+    "description": "Tag group name required validator"
+  },
+  "expensesTagNameLabel": "Tag name",
+  "@expensesTagNameLabel": {
+    "description": "Tag name field label"
+  },
+  "expensesTagNameRequired": "Tag name is required",
+  "@expensesTagNameRequired": {
+    "description": "Tag name required validator"
+  },
+  "expensesTagColorLabel": "Color",
+  "@expensesTagColorLabel": {
+    "description": "Tag color field label"
+  },
+  "expensesDeleteTagGroupTitle": "Delete tag group?",
+  "@expensesDeleteTagGroupTitle": {
+    "description": "Delete tag group confirmation title"
+  },
+  "expensesDeleteTagGroupBody": "Tags inside the group will be preserved but orphaned.",
+  "@expensesDeleteTagGroupBody": {
+    "description": "Delete tag group confirmation body"
+  },
+  "expensesDeleteTagGroupConfirm": "Delete Group",
+  "@expensesDeleteTagGroupConfirm": {
+    "description": "Delete tag group confirm button"
+  },
+  "expensesDeleteTagGroupCancel": "Keep Group",
+  "@expensesDeleteTagGroupCancel": {
+    "description": "Delete tag group cancel button"
+  },
+  "expensesDeleteTagTitle": "Delete tag?",
+  "@expensesDeleteTagTitle": {
+    "description": "Delete tag confirmation title"
+  },
+  "expensesDeleteTagConfirm": "Delete Tag",
+  "@expensesDeleteTagConfirm": {
+    "description": "Delete tag confirm button"
+  },
+  "expensesDeleteTagCancel": "Keep Tag",
+  "@expensesDeleteTagCancel": {
+    "description": "Delete tag cancel button"
+  },
+  "expensesTagGroupsLoadError": "Could not load tag groups. Try again.",
+  "@expensesTagGroupsLoadError": {
+    "description": "Tag groups load error"
+  },
+  "expensesTagsLoadError": "Could not load tags. Try again.",
+  "@expensesTagsLoadError": {
+    "description": "Tags load error"
+  },
+  "expensesTagGroupSaved": "Tag group saved",
+  "@expensesTagGroupSaved": {
+    "description": "Tag group save success snackbar"
+  },
+  "expensesTagSaved": "Tag saved",
+  "@expensesTagSaved": {
+    "description": "Tag save success snackbar"
+  },
+  "expensesTagGroupSaveError": "Could not save tag group. Try again.",
+  "@expensesTagGroupSaveError": {
+    "description": "Tag group save error"
+  },
+  "expensesTagSaveError": "Could not save tag. Try again.",
+  "@expensesTagSaveError": {
+    "description": "Tag save error"
+  },
+  "expensesTagCount": "{count, plural, one{1 tag} other{{count} tags}}",
+  "@expensesTagCount": {
+    "description": "Tag count badge label",
+    "placeholders": {
+      "count": { "type": "int", "example": "5" }
+    }
   }
 }

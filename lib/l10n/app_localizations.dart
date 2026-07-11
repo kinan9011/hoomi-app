@@ -16419,6 +16419,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low balance'**
   String get expensesLowBalanceTitle;
+
+  /// Tag groups manager screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get expensesTagsTitle;
+
+  /// Tag groups manager header
+  ///
+  /// In en, this message translates to:
+  /// **'Tag Groups'**
+  String get expensesTagGroupsTitle;
+
+  /// Tag manager empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get expensesTagsEmpty;
+
+  /// Tag manager empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags to organize and filter your transactions.'**
+  String get expensesTagsEmptyBody;
+
+  /// Tag groups empty state title
+  ///
+  /// In en, this message translates to:
+  /// **'No tag groups yet'**
+  String get expensesTagGroupsEmpty;
+
+  /// Tag groups empty state body
+  ///
+  /// In en, this message translates to:
+  /// **'Group related tags together for easier filtering.'**
+  String get expensesTagGroupsEmptyBody;
+
+  /// Add tag group CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Add Group'**
+  String get expensesAddTagGroupCta;
+
+  /// Add tag CTA
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tag'**
+  String get expensesAddTagCta;
+
+  /// Tag group name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get expensesTagGroupNameLabel;
+
+  /// Tag group name required validator
+  ///
+  /// In en, this message translates to:
+  /// **'Group name is required'**
+  String get expensesTagGroupNameRequired;
+
+  /// Tag name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name'**
+  String get expensesTagNameLabel;
+
+  /// Tag name required validator
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name is required'**
+  String get expensesTagNameRequired;
+
+  /// Tag color field label
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get expensesTagColorLabel;
+
+  /// Delete tag group confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag group?'**
+  String get expensesDeleteTagGroupTitle;
+
+  /// Delete tag group confirmation body
+  ///
+  /// In en, this message translates to:
+  /// **'Tags inside the group will be preserved but orphaned.'**
+  String get expensesDeleteTagGroupBody;
+
+  /// Delete tag group confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Group'**
+  String get expensesDeleteTagGroupConfirm;
+
+  /// Delete tag group cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Group'**
+  String get expensesDeleteTagGroupCancel;
+
+  /// Delete tag confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag?'**
+  String get expensesDeleteTagTitle;
+
+  /// Delete tag confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Tag'**
+  String get expensesDeleteTagConfirm;
+
+  /// Delete tag cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Tag'**
+  String get expensesDeleteTagCancel;
+
+  /// Tag groups load error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tag groups. Try again.'**
+  String get expensesTagGroupsLoadError;
+
+  /// Tags load error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tags. Try again.'**
+  String get expensesTagsLoadError;
+
+  /// Tag group save success snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Tag group saved'**
+  String get expensesTagGroupSaved;
+
+  /// Tag save success snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Tag saved'**
+  String get expensesTagSaved;
+
+  /// Tag group save error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save tag group. Try again.'**
+  String get expensesTagGroupSaveError;
+
+  /// Tag save error
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save tag. Try again.'**
+  String get expensesTagSaveError;
+
+  /// Tag count badge label
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 tag} other{{count} tags}}'**
+  String expensesTagCount(int count);
 }
 
 class _AppLocalizationsDelegate

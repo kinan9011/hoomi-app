@@ -2877,5 +2877,37 @@
   "foodByLocationNoLocation": "بدون موقع",
   "foodViewHistory": "عرض السجل",
   "foodAuditGlobal": "سجل التدقيق",
-  "foodAuditByLocation": "حسب الموقع"
+  "foodAuditByLocation": "حسب الموقع",
+  "expensesTagsTitle": "الوسوم",
+  "expensesTagGroupsTitle": "مجموعات الوسوم",
+  "expensesTagsEmpty": "لا توجد وسوم بعد",
+  "expensesTagsEmptyBody": "أضف وسومًا لتنظيم معاملاتك وتصفيتها.",
+  "expensesTagGroupsEmpty": "لا توجد مجموعات وسوم",
+  "expensesTagGroupsEmptyBody": "اجمع الوسوم المتشابهة لتسهيل التصفية.",
+  "expensesAddTagGroupCta": "إضافة مجموعة",
+  "expensesAddTagCta": "إضافة وسم",
+  "expensesTagGroupNameLabel": "اسم المجموعة",
+  "expensesTagGroupNameRequired": "اسم المجموعة مطلوب",
+  "expensesTagNameLabel": "اسم الوسم",
+  "expensesTagNameRequired": "اسم الوسم مطلوب",
+  "expensesTagColorLabel": "اللون",
+  "expensesDeleteTagGroupTitle": "حذف مجموعة الوسوم؟",
+  "expensesDeleteTagGroupBody": "ستبقى الوسوم داخل المجموعة لكنها تصبح غير مرتبطة.",
+  "expensesDeleteTagGroupConfirm": "حذف المجموعة",
+  "expensesDeleteTagGroupCancel": "إبقاء المجموعة",
+  "expensesDeleteTagTitle": "حذف الوسم؟",
+  "expensesDeleteTagConfirm": "حذف الوسم",
+  "expensesDeleteTagCancel": "إبقاء الوسم",
+  "expensesTagGroupsLoadError": "تعذّر تحميل مجموعات الوسوم. حاول مجدداً.",
+  "expensesTagsLoadError": "تعذّر تحميل الوسوم. حاول مجدداً.",
+  "expensesTagGroupSaved": "تم حفظ مجموعة الوسوم",
+  "expensesTagSaved": "تم حفظ الوسم",
+  "expensesTagGroupSaveError": "تعذّر حفظ مجموعة الوسوم. حاول مجدداً.",
+  "expensesTagSaveError": "تعذّر حفظ الوسم. حاول مجدداً.",
+  "expensesTagCount": "{count, plural, zero{لا وسوم} one{وسم واحد} two{وسمان} few{{count} وسوم} many{{count} وسماً} other{{count} وسم}}",
+  "@expensesTagCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

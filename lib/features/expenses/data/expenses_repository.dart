@@ -436,6 +436,146 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Tag Groups (Phase 103 — API-05) ──────────────────────────────────────
+
+  Future<List<TagGroupOut>> fetchTagGroups({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.tagGroups,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TagGroupOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<TagGroupOut> createTagGroup(
+    TagGroupCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.tagGroups,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TagGroupOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TagGroupOut> updateTagGroup(
+    String id,
+    TagGroupUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.tagGroup(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TagGroupOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteTagGroup(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.tagGroup(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<void> reorderTagGroups(
+    ReorderRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        ExpensesApiPaths.tagGroupsReorder,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  // ─── Tags (Phase 103 — API-06) ────────────────────────────────────────────
+
+  Future<List<TagOut>> fetchTags({
+    String? tagGroupId,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.tags,
+        queryParameters: tagGroupId == null
+            ? null
+            : <String, dynamic>{'tagGroupId': tagGroupId},
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TagOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<TagOut> createTag(
+    TagCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.tags,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TagOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TagOut> updateTag(
+    String id,
+    TagUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.tag(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TagOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteTag(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.tag(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<void> reorderTags(
+    ReorderRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.put<void>(
+        ExpensesApiPaths.tagsReorder,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Budgets (basic CRUD; progress added in Phase 110) ────────────────────
 
   Future<List<BudgetOut>> fetchBudgets({CancelToken? cancelToken}) async {

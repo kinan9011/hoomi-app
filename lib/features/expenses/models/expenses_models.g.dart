@@ -262,6 +262,112 @@ Map<String, dynamic> _$$AssignTagsRequestImplToJson(
   _$AssignTagsRequestImpl instance,
 ) => <String, dynamic>{'tagIds': instance.tagIds};
 
+_$TagGroupCreateImpl _$$TagGroupCreateImplFromJson(Map<String, dynamic> json) =>
+    _$TagGroupCreateImpl(
+      name: json['name'] as String,
+      displayOrder: (json['displayOrder'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$$TagGroupCreateImplToJson(
+  _$TagGroupCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'displayOrder': instance.displayOrder,
+};
+
+_$TagGroupUpdateImpl _$$TagGroupUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$TagGroupUpdateImpl(
+      name: json['name'] as String?,
+      displayOrder: (json['displayOrder'] as num?)?.toInt(),
+      hidden: json['hidden'] as bool?,
+    );
+
+Map<String, dynamic> _$$TagGroupUpdateImplToJson(
+  _$TagGroupUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'displayOrder': instance.displayOrder,
+  'hidden': instance.hidden,
+};
+
+_$TagGroupOutImpl _$$TagGroupOutImplFromJson(Map<String, dynamic> json) =>
+    _$TagGroupOutImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      displayOrder: (json['displayOrder'] as num?)?.toInt() ?? 0,
+      hidden: json['hidden'] as bool? ?? false,
+      deleted: json['deleted'] as bool? ?? false,
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$TagGroupOutImplToJson(_$TagGroupOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'displayOrder': instance.displayOrder,
+      'hidden': instance.hidden,
+      'deleted': instance.deleted,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };
+
+_$TagCreateImpl _$$TagCreateImplFromJson(Map<String, dynamic> json) =>
+    _$TagCreateImpl(
+      name: json['name'] as String,
+      color: json['color'] as String? ?? '#9E9E9E',
+      displayOrder: (json['displayOrder'] as num?)?.toInt() ?? 0,
+      tagGroupId: json['tagGroupId'] as String?,
+    );
+
+Map<String, dynamic> _$$TagCreateImplToJson(_$TagCreateImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'color': instance.color,
+      'displayOrder': instance.displayOrder,
+      'tagGroupId': instance.tagGroupId,
+    };
+
+_$TagUpdateImpl _$$TagUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$TagUpdateImpl(
+      name: json['name'] as String?,
+      color: json['color'] as String?,
+      displayOrder: (json['displayOrder'] as num?)?.toInt(),
+      hidden: json['hidden'] as bool?,
+      tagGroupId: json['tagGroupId'] as String?,
+    );
+
+Map<String, dynamic> _$$TagUpdateImplToJson(_$TagUpdateImpl instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'color': instance.color,
+      'displayOrder': instance.displayOrder,
+      'hidden': instance.hidden,
+      'tagGroupId': instance.tagGroupId,
+    };
+
+_$ReorderItemImpl _$$ReorderItemImplFromJson(Map<String, dynamic> json) =>
+    _$ReorderItemImpl(
+      id: json['id'] as String,
+      displayOrder: (json['displayOrder'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$ReorderItemImplToJson(_$ReorderItemImpl instance) =>
+    <String, dynamic>{'id': instance.id, 'displayOrder': instance.displayOrder};
+
+_$ReorderRequestImpl _$$ReorderRequestImplFromJson(Map<String, dynamic> json) =>
+    _$ReorderRequestImpl(
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map((e) => ReorderItem.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <ReorderItem>[],
+    );
+
+Map<String, dynamic> _$$ReorderRequestImplToJson(
+  _$ReorderRequestImpl instance,
+) => <String, dynamic>{'items': instance.items};
+
 _$TransactionSplitLineImpl _$$TransactionSplitLineImplFromJson(
   Map<String, dynamic> json,
 ) => _$TransactionSplitLineImpl(

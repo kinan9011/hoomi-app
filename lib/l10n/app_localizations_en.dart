@@ -8856,4 +8856,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesLowBalanceTitle => 'Low balance';
+
+  @override
+  String get expensesTagsTitle => 'Tags';
+
+  @override
+  String get expensesTagGroupsTitle => 'Tag Groups';
+
+  @override
+  String get expensesTagsEmpty => 'No tags yet';
+
+  @override
+  String get expensesTagsEmptyBody =>
+      'Add tags to organize and filter your transactions.';
+
+  @override
+  String get expensesTagGroupsEmpty => 'No tag groups yet';
+
+  @override
+  String get expensesTagGroupsEmptyBody =>
+      'Group related tags together for easier filtering.';
+
+  @override
+  String get expensesAddTagGroupCta => 'Add Group';
+
+  @override
+  String get expensesAddTagCta => 'Add Tag';
+
+  @override
+  String get expensesTagGroupNameLabel => 'Group name';
+
+  @override
+  String get expensesTagGroupNameRequired => 'Group name is required';
+
+  @override
+  String get expensesTagNameLabel => 'Tag name';
+
+  @override
+  String get expensesTagNameRequired => 'Tag name is required';
+
+  @override
+  String get expensesTagColorLabel => 'Color';
+
+  @override
+  String get expensesDeleteTagGroupTitle => 'Delete tag group?';
+
+  @override
+  String get expensesDeleteTagGroupBody =>
+      'Tags inside the group will be preserved but orphaned.';
+
+  @override
+  String get expensesDeleteTagGroupConfirm => 'Delete Group';
+
+  @override
+  String get expensesDeleteTagGroupCancel => 'Keep Group';
+
+  @override
+  String get expensesDeleteTagTitle => 'Delete tag?';
+
+  @override
+  String get expensesDeleteTagConfirm => 'Delete Tag';
+
+  @override
+  String get expensesDeleteTagCancel => 'Keep Tag';
+
+  @override
+  String get expensesTagGroupsLoadError =>
+      'Could not load tag groups. Try again.';
+
+  @override
+  String get expensesTagsLoadError => 'Could not load tags. Try again.';
+
+  @override
+  String get expensesTagGroupSaved => 'Tag group saved';
+
+  @override
+  String get expensesTagSaved => 'Tag saved';
+
+  @override
+  String get expensesTagGroupSaveError =>
+      'Could not save tag group. Try again.';
+
+  @override
+  String get expensesTagSaveError => 'Could not save tag. Try again.';
+
+  @override
+  String expensesTagCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tags',
+      one: '1 tag',
+    );
+    return '$_temp0';
+  }
 }
