@@ -20,6 +20,7 @@ import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
 import 'utilities_csv_import_sheet.dart';
 import 'widgets/utilities_meter_card.dart';
+import 'widgets/utilities_reading_form_sheet.dart';
 
 // ─── Providers ────────────────────────────────────────────────────────────────
 
@@ -73,6 +74,7 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final meterAsync = ref.watch(_meterDetailProvider(meterId));
+    final query = GoRouterState.of(context).uri.queryParameters;
 
     return meterAsync.when(
       loading: () => const Scaffold(body: LoadingView()),
@@ -83,31 +85,89 @@ class UtilitiesMeterDetailScreen extends ConsumerWidget {
           onRetry: () => ref.refresh(_meterDetailProvider(meterId)),
         ),
       ),
-      data: (meter) => _DetailScaffold(meter: meter, meterId: meterId),
+      data: (meter) => _DetailScaffold(
+        meter: meter,
+        meterId: meterId,
+        openReading: query['openReading'] == '1',
+        openContract: query['openContract'] == '1',
+      ),
     );
   }
 }
 
-class _DetailScaffold extends ConsumerWidget {
-  const _DetailScaffold({required this.meter, required this.meterId});
+class _DetailScaffold extends ConsumerStatefulWidget {
+  const _DetailScaffold({
+    required this.meter,
+    required this.meterId,
+    required this.openReading,
+    required this.openContract,
+  });
 
   final MeterOut meter;
   final String meterId;
+  final bool openReading;
+  final bool openContract;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_DetailScaffold> createState() => _DetailScaffoldState();
+}
+
+class _DetailScaffoldState extends ConsumerState<_DetailScaffold> {
+  bool _handledDeepLink = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openDeepLink());
+  }
+
+  @override
+  void didUpdateWidget(covariant _DetailScaffold oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.meterId != oldWidget.meterId ||
+        widget.openReading != oldWidget.openReading ||
+        widget.openContract != oldWidget.openContract) {
+      _handledDeepLink = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openDeepLink());
+    }
+  }
+
+  void _openDeepLink() {
+    if (!mounted || _handledDeepLink) return;
+    if (!widget.openReading && !widget.openContract) return;
+    _handledDeepLink = true;
+    if (widget.openReading) {
+      _showReadingSheet();
+      return;
+    }
+    context.push(AppRoutes.utilitiesContractCreate(widget.meterId));
+  }
+
+  void _showReadingSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HoomiSpacing.radiusLg),
+        ),
+      ),
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: UtilitiesReadingFormSheet(meterId: widget.meterId),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
+    final meter = widget.meter;
     return Scaffold(
       appBar: AppBar(
         title: Text(meter.name),
         actions: [
-          IconButton(
-            tooltip: l10n.utilitiesEditMeterTooltip,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () =>
-                context.push(AppRoutes.utilitiesMeterEdit(meterId)),
-          ),
           IconButton(
             tooltip: l10n.utilitiesMeterHeaderDelete,
             icon: Icon(Icons.delete_outline, color: colors.danger),
@@ -166,7 +226,7 @@ class _DetailScaffold extends ConsumerWidget {
             Icon(Icons.delete_outline, size: 48, color: colors.danger),
             const SizedBox(height: HoomiSpacing.md),
             Text(
-              l10n.utilitiesMeterHeaderDeleteTitle(meter.name),
+              l10n.utilitiesMeterHeaderDeleteTitle(widget.meter.name),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
@@ -207,7 +267,7 @@ class _DetailScaffold extends ConsumerWidget {
     try {
       await ref
           .read(utilitiesMeterFormControllerProvider.notifier)
-          .deleteMeter(meterId);
+          .deleteMeter(widget.meterId);
       if (!context.mounted) return;
       context.pop();
       messenger.showSnackBar(
@@ -350,22 +410,44 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
       TextEditingController(text: widget.meter.name);
   late final TextEditingController _unitController =
       TextEditingController(text: widget.meter.unit);
+  late final TextEditingController _meterNumberController =
+      TextEditingController(text: widget.meter.meterNumber ?? '');
+  late final TextEditingController _notesController =
+      TextEditingController(text: widget.meter.notes);
+  late final TextEditingController _iconController =
+      TextEditingController(text: widget.meter.icon ?? '');
+  late MeterType _type = widget.meter.type;
   bool _saving = false;
   bool _dirty = false;
 
   @override
   void didUpdateWidget(covariant _InlineMeterEditor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.meter.id != oldWidget.meter.id) {
-      _nameController.text = widget.meter.name;
-      _unitController.text = widget.meter.unit;
+    if (widget.meter != oldWidget.meter && !_dirty) {
+      _reset(widget.meter);
     }
+  }
+
+  void _reset(MeterOut meter) {
+    _nameController.text = meter.name;
+    _unitController.text = meter.unit;
+    _meterNumberController.text = meter.meterNumber ?? '';
+    _notesController.text = meter.notes;
+    _iconController.text = meter.icon ?? '';
+    _type = meter.type;
+  }
+
+  void _markDirty() {
+    if (!_dirty) setState(() => _dirty = true);
   }
 
   @override
   void dispose() {
     _nameController.dispose();
     _unitController.dispose();
+    _meterNumberController.dispose();
+    _notesController.dispose();
+    _iconController.dispose();
     super.dispose();
   }
 
@@ -378,11 +460,21 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
       _dirty = false;
     });
     final messenger = ScaffoldMessenger.of(context);
-    final next = widget.meter.copyWith(name: name, unit: unit);
+    final meterNumber = _meterNumberController.text.trim();
+    final icon = _iconController.text.trim();
     try {
-      await ref
-          .read(utilitiesRepositoryProvider)
-          .updateMeter(widget.meter.id, next.toUpdate());
+      await ref.read(utilitiesRepositoryProvider).updateMeter(
+            widget.meter.id,
+            MeterUpdate(
+              name: name,
+              type: _type,
+              unit: unit,
+              icon: icon.isEmpty ? null : icon,
+              meterNumber: meterNumber.isEmpty ? null : meterNumber,
+              notes: _notesController.text.trim(),
+              active: widget.meter.active,
+            ),
+          );
       ref.invalidate(_meterDetailProvider(widget.meter.id));
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.utilitiesMeterUpdatedSuccess)),
@@ -401,22 +493,61 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return SectionCard(
-      title: l10n.utilitiesEditMeterLabel,
-      padding: const EdgeInsets.all(HoomiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(HoomiSpacing.radiusMd),
+        border: Border.all(color: colors.hairlineSoft),
+      ),
+      child: ExpansionTile(
+        initiallyExpanded: true,
+        title: Text(
+          l10n.utilitiesEditMeterLabel,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: colors.ink,
+          ),
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(
+          HoomiSpacing.md,
+          0,
+          HoomiSpacing.md,
+          HoomiSpacing.md,
+        ),
         children: [
           TextField(
             controller: _nameController,
             enabled: !_saving,
+            maxLength: 255,
             decoration: InputDecoration(
               labelText: l10n.utilitiesMeterNameLabel,
               isDense: true,
             ),
-            onChanged: (_) {
-              if (!_dirty) setState(() => _dirty = true);
-            },
+            onChanged: (_) => _markDirty(),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          DropdownButtonFormField<MeterType>(
+            initialValue: _type,
+            decoration: const InputDecoration(labelText: 'Type', isDense: true),
+            items: MeterType.values
+                .map(
+                  (type) => DropdownMenuItem(
+                    value: type,
+                    child: Text(meterTypeLabel(l10n, type)),
+                  ),
+                )
+                .toList(),
+            onChanged: _saving
+                ? null
+                : (type) {
+                    if (type == null) return;
+                    setState(() {
+                      _type = type;
+                      _dirty = true;
+                    });
+                  },
           ),
           const SizedBox(height: HoomiSpacing.sm),
           TextField(
@@ -426,17 +557,58 @@ class _InlineMeterEditorState extends ConsumerState<_InlineMeterEditor> {
               labelText: l10n.utilitiesMeterUnitLabel,
               isDense: true,
             ),
-            onChanged: (_) {
-              if (!_dirty) setState(() => _dirty = true);
-            },
+            onChanged: (_) => _markDirty(),
           ),
           const SizedBox(height: HoomiSpacing.sm),
+          TextField(
+            controller: _meterNumberController,
+            enabled: !_saving,
+            maxLength: 64,
+            decoration: const InputDecoration(
+              labelText: 'Meter number',
+              isDense: true,
+            ),
+            onChanged: (_) => _markDirty(),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextField(
+            controller: _iconController,
+            enabled: !_saving,
+            decoration: const InputDecoration(
+              labelText: 'Icon override',
+              isDense: true,
+            ),
+            onChanged: (_) => _markDirty(),
+          ),
+          const SizedBox(height: HoomiSpacing.sm),
+          TextField(
+            controller: _notesController,
+            enabled: !_saving,
+            maxLength: 500,
+            maxLines: 2,
+            decoration: InputDecoration(
+              labelText: l10n.utilitiesMeterNotesLabel,
+              isDense: true,
+            ),
+            onChanged: (_) => _markDirty(),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
+              TextButton(
+                onPressed: _saving
+                    ? null
+                    : () {
+                        setState(() {
+                          _reset(widget.meter);
+                          _dirty = false;
+                        });
+                      },
+                child: Text(l10n.utilitiesInlineCancelAction),
+              ),
+              const SizedBox(width: HoomiSpacing.sm),
               FilledButton(
-                onPressed:
-                    _dirty && !_saving ? () => _save(l10n) : null,
+                onPressed: _dirty && !_saving ? () => _save(l10n) : null,
                 child: Text(
                   _saving
                       ? l10n.utilitiesContractSaving

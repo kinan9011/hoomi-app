@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/routing/app_router.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../l10n/app_localizations.dart';
@@ -9,23 +11,42 @@ import '../data/utilities_repository.dart';
 import '../models/utilities_models.dart';
 import 'widgets/utilities_meter_card.dart';
 
-/// Predefined icon pool for the icon picker (12 icons).
-const _iconPool = [
-  Icons.bolt,
-  Icons.local_fire_department,
-  Icons.water_drop,
-  Icons.thermostat,
-  Icons.devices_other,
-  Icons.electric_meter,
-  Icons.gas_meter,
-  Icons.heat_pump,
-  Icons.solar_power,
-  Icons.wind_power,
-  Icons.battery_charging_full,
-  Icons.power,
-];
+const _iconPool = <String, IconData>{
+  'bolt': Icons.bolt,
+  'fire': Icons.local_fire_department,
+  'water': Icons.water_drop,
+  'thermostat': Icons.thermostat,
+  'devices': Icons.devices_other,
+  'electric_meter': Icons.electric_meter,
+  'gas_meter': Icons.gas_meter,
+  'heat_pump': Icons.heat_pump,
+  'solar': Icons.solar_power,
+  'wind': Icons.wind_power,
+  'battery': Icons.battery_charging_full,
+  'power': Icons.power,
+};
 
-/// Create and edit form for utility meters.
+const _defaultIconKey = 'bolt';
+
+String _suggestedUnitForType(MeterType type) => switch (type) {
+  MeterType.electricity ||
+  MeterType.heating ||
+  MeterType.heat ||
+  MeterType.solar => 'kWh',
+  MeterType.gas || MeterType.water => 'm³',
+  MeterType.other => '',
+};
+
+String _iconKeyForType(MeterType type) => switch (type) {
+  MeterType.electricity => 'bolt',
+  MeterType.gas => 'fire',
+  MeterType.water => 'water',
+  MeterType.heating => 'thermostat',
+  MeterType.heat => 'heat_pump',
+  MeterType.solar => 'solar',
+  MeterType.other => 'devices',
+};
+
 class UtilitiesMeterFormScreen extends ConsumerStatefulWidget {
   const UtilitiesMeterFormScreen({super.key, this.meterId});
 
@@ -40,18 +61,34 @@ class _UtilitiesMeterFormScreenState
     extends ConsumerState<UtilitiesMeterFormScreen> {
   final _nameController = TextEditingController();
   final _unitController = TextEditingController();
+  final _meterNumberController = TextEditingController();
   final _notesController = TextEditingController();
+  final _iconController = TextEditingController();
   final _nameFocus = FocusNode();
   final _unitFocus = FocusNode();
 
   MeterType? _selectedType;
-  IconData _selectedIcon = Icons.bolt;
+  String _selectedIconKey = _defaultIconKey;
   String? _nameError;
   String? _unitError;
+  String? _meterNumberError;
   String? _typeError;
   bool _hasAttemptedSubmit = false;
+  bool _unitManuallyEdited = false;
+  bool _showOnboarding = false;
+  String? _createdMeterId;
 
   bool get _isEdit => widget.meterId != null;
+
+  String get _iconValue {
+    final override = _iconController.text.trim();
+    return override.isEmpty ? _selectedIconKey : override;
+  }
+
+  String? get _meterNumberValue {
+    final value = _meterNumberController.text.trim();
+    return value.isEmpty ? null : value;
+  }
 
   @override
   void initState() {
@@ -95,9 +132,17 @@ class _UtilitiesMeterFormScreenState
       setState(() {
         _nameController.text = meter.name;
         _unitController.text = meter.unit;
+        _meterNumberController.text = meter.meterNumber ?? '';
         _notesController.text = meter.notes;
         _selectedType = meter.type;
-        _selectedIcon = meterTypeIcon(meter.type);
+        _selectedIconKey = _iconPool.containsKey(meter.icon)
+            ? meter.icon!
+            : _iconKeyForType(meter.type);
+        _iconController.text =
+            meter.icon != null && !_iconPool.containsKey(meter.icon)
+            ? meter.icon!
+            : '';
+        _unitManuallyEdited = true;
       });
     } catch (_) {
       if (!mounted) return;
@@ -113,7 +158,9 @@ class _UtilitiesMeterFormScreenState
   void dispose() {
     _nameController.dispose();
     _unitController.dispose();
+    _meterNumberController.dispose();
     _notesController.dispose();
+    _iconController.dispose();
     _nameFocus.dispose();
     _unitFocus.dispose();
     super.dispose();
@@ -128,6 +175,19 @@ class _UtilitiesMeterFormScreenState
     });
   }
 
+  void _selectType(MeterType type) {
+    final suggestedUnit = _suggestedUnitForType(type);
+    setState(() {
+      _selectedType = type;
+      _selectedIconKey = _iconKeyForType(type);
+      _typeError = null;
+      if (!_unitManuallyEdited && suggestedUnit.isNotEmpty) {
+        _unitController.text = suggestedUnit;
+        _unitError = null;
+      }
+    });
+  }
+
   bool _validateAll() {
     final l10n = AppLocalizations.of(context)!;
     final nameErr = _nameController.text.trim().isEmpty
@@ -136,18 +196,25 @@ class _UtilitiesMeterFormScreenState
     final unitErr = _unitController.text.trim().isEmpty
         ? l10n.utilitiesMeterUnitRequired
         : null;
+    final meterNumberErr = _meterNumberController.text.trim().length > 64
+        ? 'Meter number must be 64 characters or less'
+        : null;
     final typeErr = _selectedType == null
         ? l10n.utilitiesMeterTypeRequired
         : null;
     setState(() {
       _nameError = nameErr;
       _unitError = unitErr;
+      _meterNumberError = meterNumberErr;
       _typeError = typeErr;
     });
-    return nameErr == null && unitErr == null && typeErr == null;
+    return nameErr == null &&
+        unitErr == null &&
+        meterNumberErr == null &&
+        typeErr == null;
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit({bool addAnother = false}) async {
     _hasAttemptedSubmit = true;
     if (!_validateAll()) return;
 
@@ -164,30 +231,58 @@ class _UtilitiesMeterFormScreenState
             name: _nameController.text.trim(),
             type: _selectedType,
             unit: _unitController.text.trim(),
+            icon: _iconValue,
+            meterNumber: _meterNumberValue,
             notes: _notesController.text.trim(),
           ),
         );
       } else {
-        await formController.createMeter(
+        final meter = await formController.createMeter(
           MeterCreate(
             name: _nameController.text.trim(),
             type: _selectedType!,
             unit: _unitController.text.trim(),
+            icon: _iconValue,
+            meterNumber: _meterNumberValue,
             notes: _notesController.text.trim(),
             active: true,
           ),
         );
+        if (!mounted) return;
+        if (addAnother) {
+          _nameController.clear();
+          _unitController.clear();
+          _meterNumberController.clear();
+          _notesController.clear();
+          _iconController.clear();
+          setState(() {
+            _nameError = null;
+            _unitError = null;
+            _meterNumberError = null;
+            _typeError = null;
+            _hasAttemptedSubmit = false;
+            _unitManuallyEdited = false;
+            _showOnboarding = false;
+            _createdMeterId = null;
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.utilitiesMeterSavedSuccess)),
+          );
+          return;
+        }
+        setState(() {
+          _createdMeterId = meter.id;
+          _showOnboarding = true;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.utilitiesMeterSavedSuccess)),
+        );
+        return;
       }
       if (!mounted) return;
-      context.pop();
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isEdit
-                ? l10n.utilitiesMeterUpdatedSuccess
-                : l10n.utilitiesMeterSavedSuccess,
-          ),
-        ),
+        SnackBar(content: Text(l10n.utilitiesMeterUpdatedSuccess)),
       );
     } catch (_) {
       if (!mounted) return;
@@ -205,7 +300,7 @@ class _UtilitiesMeterFormScreenState
     try {
       await formController.deleteMeter(widget.meterId!);
       if (!mounted) return;
-      context.pop();
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(l10n.utilitiesDeleteMeterSuccess)));
@@ -283,12 +378,62 @@ class _UtilitiesMeterFormScreenState
     );
   }
 
+  Widget _buildOnboarding(String meterId) {
+    final colors = Theme.of(context).extension<HoomiColors>()!;
+    final detailRoute = AppRoutes.utilitiesMeterDetail(meterId);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(HoomiSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Spacer(),
+            Icon(Icons.check_circle_outline, size: 56, color: colors.success),
+            const SizedBox(height: HoomiSpacing.md),
+            Text(
+              'Meter created',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
+              ),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            Text(
+              'Add a first reading or contract to continue setup.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: colors.inkMuted),
+            ),
+            const SizedBox(height: HoomiSpacing.xl),
+            FilledButton(
+              onPressed: () => context.go('$detailRoute?openReading=1'),
+              child: const Text('Add first reading'),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            OutlinedButton(
+              onPressed: () => context.go('$detailRoute?openContract=1'),
+              child: const Text('Add first contract'),
+            ),
+            const SizedBox(height: HoomiSpacing.sm),
+            TextButton(
+              onPressed: () => context.go(detailRoute),
+              child: const Text('Skip'),
+            ),
+            const Spacer(),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<HoomiColors>()!;
     final formState = ref.watch(utilitiesMeterFormControllerProvider);
     final submitting = formState.status == UtilitiesMeterFormStatus.submitting;
+    final createdMeterId = _createdMeterId;
 
     return Scaffold(
       appBar: AppBar(
@@ -304,96 +449,134 @@ class _UtilitiesMeterFormScreenState
             ),
         ],
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: HoomiSpacing.md,
-            ).copyWith(top: HoomiSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _TypeChipRow(
-                  selectedType: _selectedType,
-                  typeError: _typeError,
-                  onTypeSelected: (type) {
-                    setState(() {
-                      _selectedType = type;
-                      _selectedIcon = meterTypeIcon(type);
-                      _typeError = null;
-                    });
-                  },
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextField(
-                  controller: _nameController,
-                  focusNode: _nameFocus,
-                  enabled: !submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterNameLabel,
-                    hintText: l10n.utilitiesMeterNameHint,
-                    errorText: _nameError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextField(
-                  controller: _unitController,
-                  focusNode: _unitFocus,
-                  enabled: !submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterUnitLabel,
-                    hintText: l10n.utilitiesMeterUnitHint,
-                    errorText: _unitError,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                _IconPickerGrid(
-                  selectedIcon: _selectedIcon,
-                  onIconSelected: (icon) =>
-                      setState(() => _selectedIcon = icon),
-                ),
-                const SizedBox(height: HoomiSpacing.md),
-                TextField(
-                  controller: _notesController,
-                  maxLines: 3,
-                  enabled: !submitting,
-                  decoration: InputDecoration(
-                    labelText: l10n.utilitiesMeterNotesLabel,
-                    hintText: l10n.utilitiesMeterNotesHint,
-                  ),
-                ),
-                const SizedBox(height: HoomiSpacing.xl),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: submitting ? null : _submit,
-                    child: submitting
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colors.accentInk,
-                            ),
-                          )
-                        : Text(
-                            _isEdit
-                                ? l10n.utilitiesSaveChanges
-                                : l10n.utilitiesSaveMeter,
+      body: _showOnboarding && createdMeterId != null
+          ? _buildOnboarding(createdMeterId)
+          : SafeArea(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ).copyWith(top: HoomiSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _TypeChipRow(
+                        selectedType: _selectedType,
+                        typeError: _typeError,
+                        onTypeSelected: _selectType,
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextField(
+                        controller: _nameController,
+                        focusNode: _nameFocus,
+                        maxLength: 255,
+                        enabled: !submitting,
+                        decoration: InputDecoration(
+                          labelText: l10n.utilitiesMeterNameLabel,
+                          hintText: l10n.utilitiesMeterNameHint,
+                          errorText: _nameError,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextField(
+                        controller: _unitController,
+                        focusNode: _unitFocus,
+                        enabled: !submitting,
+                        onChanged: (_) {
+                          if (!_unitManuallyEdited) {
+                            setState(() => _unitManuallyEdited = true);
+                          }
+                        },
+                        decoration: InputDecoration(
+                          labelText: l10n.utilitiesMeterUnitLabel,
+                          hintText: l10n.utilitiesMeterUnitHint,
+                          errorText: _unitError,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextField(
+                        controller: _meterNumberController,
+                        maxLength: 64,
+                        enabled: !submitting,
+                        decoration: InputDecoration(
+                          labelText: 'Meter number',
+                          hintText: 'e.g. E-123456',
+                          errorText: _meterNumberError,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      _IconPickerGrid(
+                        selectedIconKey: _selectedIconKey,
+                        onIconSelected: (iconKey) => setState(() {
+                          _selectedIconKey = iconKey;
+                          _iconController.clear();
+                        }),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextField(
+                        controller: _iconController,
+                        enabled: !submitting,
+                        decoration: const InputDecoration(
+                          labelText: 'Icon override',
+                          hintText: 'Emoji or icon key',
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.md),
+                      TextField(
+                        controller: _notesController,
+                        maxLines: 3,
+                        maxLength: 500,
+                        enabled: !submitting,
+                        decoration: InputDecoration(
+                          labelText: l10n.utilitiesMeterNotesLabel,
+                          hintText: l10n.utilitiesMeterNotesHint,
+                        ),
+                      ),
+                      const SizedBox(height: HoomiSpacing.xl),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: submitting ? null : () => _submit(),
+                          onLongPress: submitting || _isEdit
+                              ? null
+                              : () => _submit(addAnother: true),
+                          child: submitting
+                              ? SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: colors.accentInk,
+                                  ),
+                                )
+                              : Text(
+                                  _isEdit
+                                      ? l10n.utilitiesSaveChanges
+                                      : l10n.utilitiesSaveMeter,
+                                ),
+                        ),
+                      ),
+                      if (!_isEdit) ...[
+                        const SizedBox(height: HoomiSpacing.sm),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton(
+                            onPressed: submitting
+                                ? null
+                                : () => _submit(addAnother: true),
+                            child: const Text('Create and add another'),
                           ),
+                        ),
+                      ],
+                      const SizedBox(height: HoomiSpacing.xl2),
+                    ],
                   ),
                 ),
-                const SizedBox(height: HoomiSpacing.xl2),
-              ],
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }
-
-// ─── Type Chip Row ────────────────────────────────────────────────────────────
 
 class _TypeChipRow extends StatelessWidget {
   const _TypeChipRow({
@@ -453,16 +636,14 @@ class _TypeChipRow extends StatelessWidget {
   }
 }
 
-// ─── Icon Picker Grid ─────────────────────────────────────────────────────────
-
 class _IconPickerGrid extends StatelessWidget {
   const _IconPickerGrid({
-    required this.selectedIcon,
+    required this.selectedIconKey,
     required this.onIconSelected,
   });
 
-  final IconData selectedIcon;
-  final void Function(IconData) onIconSelected;
+  final String selectedIconKey;
+  final void Function(String) onIconSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -473,10 +654,10 @@ class _IconPickerGrid extends StatelessWidget {
       child: Wrap(
         spacing: HoomiSpacing.sm,
         runSpacing: HoomiSpacing.sm,
-        children: _iconPool.map((icon) {
-          final selected = selectedIcon == icon;
+        children: _iconPool.entries.map((entry) {
+          final selected = selectedIconKey == entry.key;
           return GestureDetector(
-            onTap: () => onIconSelected(icon),
+            onTap: () => onIconSelected(entry.key),
             child: Container(
               width: 48,
               height: 48,
@@ -489,7 +670,7 @@ class _IconPickerGrid extends StatelessWidget {
                 ),
               ),
               child: Icon(
-                icon,
+                entry.value,
                 size: 24,
                 color: selected ? colors.accent : colors.inkSoft,
               ),
@@ -499,10 +680,4 @@ class _IconPickerGrid extends StatelessWidget {
       ),
     );
   }
-}
-
-// ─── Navigator pop extension ──────────────────────────────────────────────────
-
-extension _ContextPop on BuildContext {
-  void pop() => Navigator.of(this).pop();
 }
