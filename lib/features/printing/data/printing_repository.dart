@@ -24,23 +24,22 @@ class PrintingRepository {
 
   final Dio _dio;
 
-  // ─── Filaments ──────────────────────────────────────────────────────────────
+  // ─── Filaments / Materials ──────────────────────────────────────────────────
+  // Backend route is `/printing/materials/*`; Flutter types remain `Filament*`
+  // for historical reasons (divergence #9). The path constants expose both
+  // `materials` (canonical) and `filaments` (alias) so call sites can pick.
 
   Future<List<FilamentOut>> fetchFilaments({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.filaments, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(PrintingApiPaths.materials, cancelToken: cancelToken),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(FilamentOut.fromJson)
-        .toList(growable: false);
+    return _parseListOrEnvelope<FilamentOut>(response.data, FilamentOut.fromJson);
   }
 
   Future<FilamentOut> createFilament(FilamentCreate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        PrintingApiPaths.filaments,
+        PrintingApiPaths.materials,
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -50,7 +49,7 @@ class PrintingRepository {
 
   Future<FilamentOut> fetchFilament(String id, {CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.filament(id), cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(PrintingApiPaths.material(id), cancelToken: cancelToken),
     );
     return FilamentOut.fromJson(response.data ?? const {});
   }
@@ -58,7 +57,7 @@ class PrintingRepository {
   Future<FilamentOut> updateFilament(String id, FilamentUpdate request, {CancelToken? cancelToken}) async {
     final response = await _guard(
       () => _dio.put<Map<String, dynamic>>(
-        PrintingApiPaths.filament(id),
+        PrintingApiPaths.material(id),
         data: request.toJson(),
         cancelToken: cancelToken,
       ),
@@ -69,7 +68,7 @@ class PrintingRepository {
   Future<void> deleteFilament(String id, {CancelToken? cancelToken}) async {
     await _guard<void>(
       () => _dio.delete<void>(
-        PrintingApiPaths.filament(id),
+        PrintingApiPaths.material(id),
         cancelToken: cancelToken,
       ),
       statusMap: {
@@ -157,17 +156,13 @@ class PrintingRepository {
       queryParameters['archived'] = archived;
     }
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
+      () => _dio.get<dynamic>(
         PrintingApiPaths.spools,
         queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(SpoolOut.fromJson)
-        .toList(growable: false);
+    return _parseListOrEnvelope<SpoolOut>(response.data, SpoolOut.fromJson);
   }
 
   Future<SpoolOut> createSpool(SpoolCreate request, {CancelToken? cancelToken}) async {
@@ -183,13 +178,9 @@ class PrintingRepository {
 
   Future<List<SpoolOut>> fetchLowStockSpools({CancelToken? cancelToken}) async {
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(PrintingApiPaths.spoolsLow, cancelToken: cancelToken),
+      () => _dio.get<dynamic>(PrintingApiPaths.spoolsLow, cancelToken: cancelToken),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(SpoolOut.fromJson)
-        .toList(growable: false);
+    return _parseListOrEnvelope<SpoolOut>(response.data, SpoolOut.fromJson);
   }
 
   Future<SpoolOut> fetchSpool(String id, {CancelToken? cancelToken}) async {
@@ -243,17 +234,13 @@ class PrintingRepository {
     final queryParameters =
         limit != null ? <String, dynamic>{'limit': limit} : null;
     final response = await _guard(
-      () => _dio.get<List<dynamic>>(
+      () => _dio.get<dynamic>(
         PrintingApiPaths.spoolJobs(spoolId),
         queryParameters: queryParameters,
         cancelToken: cancelToken,
       ),
     );
-    final data = response.data ?? const <dynamic>[];
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(PrintJobOut.fromJson)
-        .toList(growable: false);
+    return _parseListOrEnvelope<PrintJobOut>(response.data, PrintJobOut.fromJson);
   }
 
   Future<PrintJobOut> createPrintJob(
@@ -682,6 +669,36 @@ class PrintingRepository {
       ),
     );
     return BackupImportResult.fromJson(response.data ?? const {});
+  }
+
+  // ─── Envelope Parser ────────────────────────────────────────────────────────
+
+  /// Ponytail: backend list endpoints mix two wire shapes — some return a
+  /// bare JSON array, others a `{items: [...], total?, page?, pageSize?}`
+  /// envelope. This helper accepts both and returns the inner list typed
+  /// via [fromJson]. Bad shapes (null, Map without `items`, etc.) resolve
+  /// to an empty list rather than throwing — matches the existing behaviour
+  /// of the raw `List<dynamic>` decoders.
+  List<T> _parseListOrEnvelope<T>(
+    Object? data,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    if (data is List) {
+      return data
+          .whereType<Map<String, dynamic>>()
+          .map(fromJson)
+          .toList(growable: false);
+    }
+    if (data is Map) {
+      final items = (data as Map<String, dynamic>)['items'];
+      if (items is List) {
+        return items
+            .whereType<Map<String, dynamic>>()
+            .map(fromJson)
+            .toList(growable: false);
+      }
+    }
+    return const [];
   }
 
   // ─── Guard ──────────────────────────────────────────────────────────────────
