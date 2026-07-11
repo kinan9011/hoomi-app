@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/printing_printer_detail_controller.dart';
 import '../data/printing_printers_controller.dart';
 import '../models/printing_models.dart';
+import 'widgets/printing_printer_auto_jobs_section.dart';
 import 'widgets/printing_printer_card.dart';
 import 'widgets/printing_printer_form_sheet.dart';
 
@@ -215,6 +216,23 @@ class PrintingPrinterDetailScreen extends ConsumerWidget {
                         v,
                       ),
                     ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Auto-tracked jobs section (Phase 98) — fetches jobs for
+            // printer.activeSpoolId and filters by printerId/printerName.
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SectionHeader(label: 'Auto-tracked jobs'),
+                    PrintingPrinterAutoJobsSection(printer: printer),
                   ],
                 ),
               ),

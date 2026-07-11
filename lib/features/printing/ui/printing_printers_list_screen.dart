@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,16 +21,49 @@ import 'widgets/printing_printer_form_sheet.dart';
 
 /// Browsable list of Klipper/Moonraker printers.
 ///
-/// Each row shows a status chip + an inline enabled Switch bound to the
-/// dedicated /toggle endpoint (divergence #7+#19). Tapping the row opens
-/// the detail screen (Phase 89 Plan 03 ships that screen). Pull to refresh
-/// re-fetches the list so the live status overlay (divergence #8) shows
-/// up-to-date values.
-class PrintingPrintersListScreen extends ConsumerWidget {
+/// - 10s `Timer.periodic` calls `notifier.load()` so live status (divergence
+///   #8) stays fresh without user interaction. Pull-to-refresh still works.
+/// - Each row shows status chip + inline enabled Switch bound to the
+///   dedicated /toggle endpoint (divergence #7+#19).
+/// - Tapping the row opens the detail screen.
+class PrintingPrintersListScreen extends ConsumerStatefulWidget {
   const PrintingPrintersListScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PrintingPrintersListScreen> createState() =>
+      _PrintingPrintersListScreenState();
+}
+
+class _PrintingPrintersListScreenState
+    extends ConsumerState<PrintingPrintersListScreen> {
+  /// Period between auto-refreshes. Aligned to a 10-second cycle so a
+  /// user glancing at the list gets fresh Moonraker status within ~one
+  /// status-poll window.
+  static const Duration _refreshInterval = Duration(seconds: 10);
+
+  // ponytail: nullable Timer + cancel on dispose; autoDispose the provider
+  // to also stop the interval when the screen leaves the tree.
+  Timer? _refreshTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshTimer = Timer.periodic(_refreshInterval, (_) {
+      if (!mounted) return;
+      // Trigger a non-blocking refresh; controller ignores in-flight loads.
+      ref.read(printingPrintersControllerProvider.notifier).load();
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    _refreshTimer = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(printingPrintersControllerProvider);
     final notifier = ref.read(printingPrintersControllerProvider.notifier);
