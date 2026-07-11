@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v7.4
 milestone_name: Expenses Module Compliance
 status: executing
-stopped_at: Phases 101 + 112 complete (autonomous run with --from 112 skipped 102-111)
-last_updated: "2026-07-11T23:15:00.000Z"
-last_activity: 2026-07-11
+stopped_at: Phase 106 complete (autonomous run delivered import wizard end-to-end)
+last_updated: "2026-07-12T00:30:00.000Z"
+last_activity: 2026-07-12
 progress:
   total_phases: 12
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 17
+  completed_phases: 7
+  total_plans: 16
+  completed_plans: 16
+  percent: 58
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +25,9 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 112 ✅ COMPLETE (autonomous ship-gate run)
-Status: Phases 101 + 112 complete. Phases 102-111 NOT executed (skipped by --from 112 flag).
-Last activity: 2026-07-11 — Phase 112 ship-gate run completed: 71 new tests (58 path-validity + 13 widget), 4 dashboard widgets, 13 l10n keys, live smoke script.
+Phase: 106 ✅ COMPLETE (autonomous end-to-end run)
+Status: Phases 101-106 + 112 complete. Phases 107-111 NOT executed (deferred).
+Last activity: 2026-07-12 — Phase 106 delivered import wizard: 31 new tests (8 models + 9 repo + 5 batches controller + 5 rules controller + 3 widget smoke + 1 helper), 9 repo methods, 2 controllers, 1 wizard screen, 30 l10n keys, +X-Batch-Id header capture, multipart upload.
 
 ## Milestone v7.4 — EXECUTING (2026-07-11)
 
@@ -43,8 +43,8 @@ Last activity: 2026-07-11 — Phase 112 ship-gate run completed: 71 new tests (5
 | 102 | Transaction model + sub-resource realignment | MOD-04, MOD-05, API-03, API-04 | ✅ Complete |
 | 103 | Tags + Tag-groups | MOD-06, API-05/06, UI-06 | ✅ Complete |
 | 104 | Templates | MOD-07, API-07, UI-07 | ✅ Complete |
-| 105 | Exchange rates | MOD-08, API-08, UI-08 | ⏸ Deferred |
-| 106 | Import wizard | MOD-09, API-09, UI-09 | ⏸ Deferred |
+| 105 | Exchange rates | MOD-08, API-08, UI-08 | ✅ Complete |
+| 106 | Import wizard | MOD-09, API-09, UI-09 | ✅ Complete |
 | 107 | Receipts + pictures | MOD-10, API-10, UI-10 | ⏸ Deferred |
 | 108 | Statistics (6 charts) | MOD-11, API-11, UI-11 | ⏸ Deferred |
 | 109 | Explorers | MOD-12, API-12, UI-12 | ⏸ Deferred |
