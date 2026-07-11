@@ -5779,13 +5779,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subTrackerErrorDetail => 'Could not load subscription. Try again.';
 
   @override
-  String get subTrackerSortName => 'Name A–Z';
+  String get subTrackerSortName => 'Name';
 
   @override
-  String get subTrackerSortNextBilling => 'Next billing (soonest)';
+  String get subTrackerSortNextBilling => 'Next billing';
 
   @override
-  String get subTrackerSortAmount => 'Amount (highest)';
+  String get subTrackerSortAmount => 'Amount';
 
   @override
   String get subTrackerActionsHeader => 'Actions';
@@ -5924,6 +5924,173 @@ class AppLocalizationsEn extends AppLocalizations {
   String subTrackerDeleteConfirmTitleParam(String name) {
     return 'Delete \"$name\"? This cannot be undone.';
   }
+
+  @override
+  String subTrackerRenewalInDays(int days) {
+    return 'Renewal in $days days';
+  }
+
+  @override
+  String get subTrackerInsightsHeader => 'Insights';
+
+  @override
+  String get subTrackerActivityHeader => 'Activity';
+
+  @override
+  String get subTrackerPriceHistoryHeader => 'Price History';
+
+  @override
+  String get subTrackerDocumentsHeader => 'Documents';
+
+  @override
+  String get subTrackerPaymentHealthHeader => 'Payment Health';
+
+  @override
+  String get subTrackerContractsEndingHeader => 'Contracts Ending';
+
+  @override
+  String get subTrackerAddDocument => 'Add Document';
+
+  @override
+  String get subTrackerDocumentTitle => 'Title';
+
+  @override
+  String get subTrackerDocumentUrl => 'URL';
+
+  @override
+  String get subTrackerDocumentNotes => 'Notes';
+
+  @override
+  String get subTrackerBudgetsTitle => 'Budgets';
+
+  @override
+  String get subTrackerBudgetsEmpty => 'No budgets yet';
+
+  @override
+  String get subTrackerBudgetAdd => 'Add Budget';
+
+  @override
+  String get subTrackerBudgetMonthlyLimit => 'Monthly limit';
+
+  @override
+  String get subTrackerBudgetSpent => 'Spent';
+
+  @override
+  String get subTrackerBudgetLimit => 'Limit';
+
+  @override
+  String get subTrackerBudgetSet => 'Set Budget';
+
+  @override
+  String get subTrackerBudgetClearConfirm => 'Clear all budgets?';
+
+  @override
+  String get subTrackerCalendarTitle => 'Renewal Calendar';
+
+  @override
+  String get subTrackerCalendarEmpty => 'No renewals this month';
+
+  @override
+  String get subTrackerSavedViewsTitle => 'Saved Views';
+
+  @override
+  String get subTrackerSavedViewsSaveAs => 'Save current as…';
+
+  @override
+  String get subTrackerSavedViewsApply => 'Apply';
+
+  @override
+  String get subTrackerBulkReminderTitle => 'Bulk Reminder';
+
+  @override
+  String get subTrackerBulkReminderNote => 'Note (optional)';
+
+  @override
+  String get subTrackerBulkReminderApply => 'Stamp reminder';
+
+  @override
+  String get subTrackerImportTitle => 'Import CSV';
+
+  @override
+  String get subTrackerImportPickFile => 'Pick CSV file';
+
+  @override
+  String get subTrackerImportPreview => 'Preview mapping';
+
+  @override
+  String get subTrackerImportCommit => 'Commit import';
+
+  @override
+  String get subTrackerImportHeaderRow => 'CSV column';
+
+  @override
+  String get subTrackerImportFieldRow => 'Field';
+
+  @override
+  String get subTrackerImportFileTooLarge => 'File exceeds 5 MB';
+
+  @override
+  String get subTrackerExportTitle => 'Export';
+
+  @override
+  String get subTrackerExportFormat => 'Format';
+
+  @override
+  String get subTrackerExportScope => 'Scope';
+
+  @override
+  String get subTrackerExportScopeCurrent => 'Current view';
+
+  @override
+  String get subTrackerExportScopeSelected => 'Selected';
+
+  @override
+  String get subTrackerExportScopeAll => 'All (unbounded)';
+
+  @override
+  String get subTrackerExportShare => 'Share file';
+
+  @override
+  String get subTrackerVisibilityHome => 'Home';
+
+  @override
+  String get subTrackerVisibilityHidden => 'Hidden';
+
+  @override
+  String get subTrackerVisibilityShared => 'Shared';
+
+  @override
+  String get subTrackerTags => 'Tags';
+
+  @override
+  String get subTrackerTagAdd => 'Add tag';
+
+  @override
+  String get subTrackerDue => 'Due';
+
+  @override
+  String get subTrackerDue7d => 'Next 7 days';
+
+  @override
+  String get subTrackerDue30d => 'Next 30 days';
+
+  @override
+  String get subTrackerDueNone => 'Any time';
+
+  @override
+  String get subTrackerSortBy => 'Sort by';
+
+  @override
+  String get subTrackerClearCustomDaysNote =>
+      'Switching off custom cycle — change billing cycle too';
+
+  @override
+  String subTrackerImportRowError(int row, String message) {
+    return 'Row $row: $message';
+  }
+
+  @override
+  String get subTrackerUrlInvalid => 'URL must start with http:// or https://';
 
   @override
   String get expensesWalletsTitle => 'Wallets';

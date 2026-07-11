@@ -10851,19 +10851,19 @@ abstract class AppLocalizations {
   /// No description provided for @subTrackerSortName.
   ///
   /// In en, this message translates to:
-  /// **'Name A–Z'**
+  /// **'Name'**
   String get subTrackerSortName;
 
   /// No description provided for @subTrackerSortNextBilling.
   ///
   /// In en, this message translates to:
-  /// **'Next billing (soonest)'**
+  /// **'Next billing'**
   String get subTrackerSortNextBilling;
 
   /// No description provided for @subTrackerSortAmount.
   ///
   /// In en, this message translates to:
-  /// **'Amount (highest)'**
+  /// **'Amount'**
   String get subTrackerSortAmount;
 
   /// No description provided for @subTrackerActionsHeader.
@@ -11129,6 +11129,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete \"{name}\"? This cannot be undone.'**
   String subTrackerDeleteConfirmTitleParam(String name);
+
+  /// No description provided for @subTrackerRenewalInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal in {days} days'**
+  String subTrackerRenewalInDays(int days);
+
+  /// No description provided for @subTrackerInsightsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get subTrackerInsightsHeader;
+
+  /// No description provided for @subTrackerActivityHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get subTrackerActivityHeader;
+
+  /// No description provided for @subTrackerPriceHistoryHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Price History'**
+  String get subTrackerPriceHistoryHeader;
+
+  /// No description provided for @subTrackerDocumentsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get subTrackerDocumentsHeader;
+
+  /// No description provided for @subTrackerPaymentHealthHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Health'**
+  String get subTrackerPaymentHealthHeader;
+
+  /// No description provided for @subTrackerContractsEndingHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts Ending'**
+  String get subTrackerContractsEndingHeader;
+
+  /// No description provided for @subTrackerAddDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Document'**
+  String get subTrackerAddDocument;
+
+  /// No description provided for @subTrackerDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get subTrackerDocumentTitle;
+
+  /// No description provided for @subTrackerDocumentUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get subTrackerDocumentUrl;
+
+  /// No description provided for @subTrackerDocumentNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get subTrackerDocumentNotes;
+
+  /// No description provided for @subTrackerBudgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get subTrackerBudgetsTitle;
+
+  /// No description provided for @subTrackerBudgetsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet'**
+  String get subTrackerBudgetsEmpty;
+
+  /// No description provided for @subTrackerBudgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Budget'**
+  String get subTrackerBudgetAdd;
+
+  /// No description provided for @subTrackerBudgetMonthlyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get subTrackerBudgetMonthlyLimit;
+
+  /// No description provided for @subTrackerBudgetSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get subTrackerBudgetSpent;
+
+  /// No description provided for @subTrackerBudgetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get subTrackerBudgetLimit;
+
+  /// No description provided for @subTrackerBudgetSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Budget'**
+  String get subTrackerBudgetSet;
+
+  /// No description provided for @subTrackerBudgetClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all budgets?'**
+  String get subTrackerBudgetClearConfirm;
+
+  /// No description provided for @subTrackerCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal Calendar'**
+  String get subTrackerCalendarTitle;
+
+  /// No description provided for @subTrackerCalendarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No renewals this month'**
+  String get subTrackerCalendarEmpty;
+
+  /// No description provided for @subTrackerSavedViewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Views'**
+  String get subTrackerSavedViewsTitle;
+
+  /// No description provided for @subTrackerSavedViewsSaveAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Save current as…'**
+  String get subTrackerSavedViewsSaveAs;
+
+  /// No description provided for @subTrackerSavedViewsApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get subTrackerSavedViewsApply;
+
+  /// No description provided for @subTrackerBulkReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk Reminder'**
+  String get subTrackerBulkReminderTitle;
+
+  /// No description provided for @subTrackerBulkReminderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get subTrackerBulkReminderNote;
+
+  /// No description provided for @subTrackerBulkReminderApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp reminder'**
+  String get subTrackerBulkReminderApply;
+
+  /// No description provided for @subTrackerImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get subTrackerImportTitle;
+
+  /// No description provided for @subTrackerImportPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick CSV file'**
+  String get subTrackerImportPickFile;
+
+  /// No description provided for @subTrackerImportPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview mapping'**
+  String get subTrackerImportPreview;
+
+  /// No description provided for @subTrackerImportCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit import'**
+  String get subTrackerImportCommit;
+
+  /// No description provided for @subTrackerImportHeaderRow.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV column'**
+  String get subTrackerImportHeaderRow;
+
+  /// No description provided for @subTrackerImportFieldRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get subTrackerImportFieldRow;
+
+  /// No description provided for @subTrackerImportFileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'File exceeds 5 MB'**
+  String get subTrackerImportFileTooLarge;
+
+  /// No description provided for @subTrackerExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get subTrackerExportTitle;
+
+  /// No description provided for @subTrackerExportFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get subTrackerExportFormat;
+
+  /// No description provided for @subTrackerExportScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get subTrackerExportScope;
+
+  /// No description provided for @subTrackerExportScopeCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current view'**
+  String get subTrackerExportScopeCurrent;
+
+  /// No description provided for @subTrackerExportScopeSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get subTrackerExportScopeSelected;
+
+  /// No description provided for @subTrackerExportScopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All (unbounded)'**
+  String get subTrackerExportScopeAll;
+
+  /// No description provided for @subTrackerExportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get subTrackerExportShare;
+
+  /// No description provided for @subTrackerVisibilityHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get subTrackerVisibilityHome;
+
+  /// No description provided for @subTrackerVisibilityHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get subTrackerVisibilityHidden;
+
+  /// No description provided for @subTrackerVisibilityShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get subTrackerVisibilityShared;
+
+  /// No description provided for @subTrackerTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get subTrackerTags;
+
+  /// No description provided for @subTrackerTagAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tag'**
+  String get subTrackerTagAdd;
+
+  /// No description provided for @subTrackerDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get subTrackerDue;
+
+  /// No description provided for @subTrackerDue7d.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 7 days'**
+  String get subTrackerDue7d;
+
+  /// No description provided for @subTrackerDue30d.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 30 days'**
+  String get subTrackerDue30d;
+
+  /// No description provided for @subTrackerDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Any time'**
+  String get subTrackerDueNone;
+
+  /// No description provided for @subTrackerSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get subTrackerSortBy;
+
+  /// No description provided for @subTrackerClearCustomDaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching off custom cycle — change billing cycle too'**
+  String get subTrackerClearCustomDaysNote;
+
+  /// No description provided for @subTrackerImportRowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: {message}'**
+  String subTrackerImportRowError(int row, String message);
+
+  /// No description provided for @subTrackerUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'URL must start with http:// or https://'**
+  String get subTrackerUrlInvalid;
 
   /// No description provided for @expensesWalletsTitle.
   ///

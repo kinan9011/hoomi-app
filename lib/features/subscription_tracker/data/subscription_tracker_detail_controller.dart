@@ -31,6 +31,8 @@ class SubscriptionTrackerDetailState {
     required this.status,
     this.detail,
     required this.mutationStatus,
+    required this.insightsStatus,
+    this.insights,
     this.error,
   });
 
@@ -38,18 +40,24 @@ class SubscriptionTrackerDetailState {
     : status = SubscriptionTrackerDetailStatus.initial,
       detail = null,
       mutationStatus = SubscriptionTrackerDetailMutationStatus.idle,
+      insightsStatus = InsightsLoadStatus.initial,
+      insights = null,
       error = null;
 
   final String subscriptionId;
   final SubscriptionTrackerDetailStatus status;
   final TrackedSubscriptionOut? detail;
   final SubscriptionTrackerDetailMutationStatus mutationStatus;
+  final InsightsLoadStatus insightsStatus;
+  final SubscriptionDetailInsights? insights;
   final Object? error;
 
   SubscriptionTrackerDetailState copyWith({
     SubscriptionTrackerDetailStatus? status,
     TrackedSubscriptionOut? detail,
     SubscriptionTrackerDetailMutationStatus? mutationStatus,
+    InsightsLoadStatus? insightsStatus,
+    SubscriptionDetailInsights? insights,
     Object? error,
     bool clearError = false,
   }) {
@@ -58,10 +66,14 @@ class SubscriptionTrackerDetailState {
       status: status ?? this.status,
       detail: detail ?? this.detail,
       mutationStatus: mutationStatus ?? this.mutationStatus,
+      insightsStatus: insightsStatus ?? this.insightsStatus,
+      insights: insights ?? this.insights,
       error: clearError ? null : (error ?? this.error),
     );
   }
 }
+
+enum InsightsLoadStatus { initial, loading, loaded, failure }
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
@@ -100,35 +112,46 @@ class SubscriptionTrackerDetailController
       status: state.detail == null
           ? SubscriptionTrackerDetailStatus.loading
           : state.status,
+      insightsStatus: state.insights == null
+          ? InsightsLoadStatus.loading
+          : state.insightsStatus,
       clearError: true,
     );
 
-    try {
-      final subscription =
-          await _repository.fetchSubscription(state.subscriptionId, cancelToken: _cancelToken);
-      if (!mounted) return;
-      state = state.copyWith(
-        status: SubscriptionTrackerDetailStatus.loaded,
-        detail: subscription,
-        clearError: true,
-      );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.cancel) return;
-      if (!mounted) return;
-      printError(e, null, '[SubscriptionTrackerDetailController] load failed');
-      state = state.copyWith(
-        status: state.detail == null
-            ? SubscriptionTrackerDetailStatus.failure
-            : state.status,
-        error: e,
-      );
-    } catch (error) {
-      if (!mounted) return;
-      printError(error, null, '[SubscriptionTrackerDetailController] load failed');
-      if (error is NotFoundException) {
+    final subFuture = _repository
+        .fetchSubscription(state.subscriptionId, cancelToken: _cancelToken)
+        .then((s) => _SubResult(s: s))
+        .catchError((Object e) {
+      if (e is DioException && e.type == DioExceptionType.cancel) {
+        throw e;
+      }
+      return _SubResult(error: e);
+    });
+    final insightsFuture = _repository
+        .fetchInsights(state.subscriptionId, cancelToken: _cancelToken)
+        .then((i) => _InsightsResult(i: i))
+        .catchError((Object e) {
+      if (e is DioException && e.type == DioExceptionType.cancel) {
+        throw e;
+      }
+      return _InsightsResult(error: e);
+    });
+
+    final results = await Future.wait<Object?>(
+      [subFuture, insightsFuture],
+      eagerError: false,
+    );
+
+    if (!mounted) return;
+    final subResult = results[0] as _SubResult;
+    final insightsResult = results[1] as _InsightsResult;
+
+    // Subscription: 404 is fatal; other errors preserve existing data.
+    if (subResult.error != null) {
+      if (subResult.error is NotFoundException) {
         state = state.copyWith(
           status: SubscriptionTrackerDetailStatus.notFound,
-          error: error,
+          error: subResult.error,
         );
         return;
       }
@@ -136,7 +159,30 @@ class SubscriptionTrackerDetailController
         status: state.detail == null
             ? SubscriptionTrackerDetailStatus.failure
             : state.status,
-        error: error,
+        error: subResult.error,
+      );
+    } else if (subResult.s != null) {
+      state = state.copyWith(
+        status: SubscriptionTrackerDetailStatus.loaded,
+        detail: subResult.s,
+        clearError: true,
+      );
+    }
+
+    // Insights: never fatal; UI degrades to base detail if absent.
+    if (insightsResult.error != null) {
+      printError(
+        insightsResult.error!,
+        null,
+        '[SubscriptionTrackerDetailController] insights load failed',
+      );
+      state = state.copyWith(
+        insightsStatus: InsightsLoadStatus.failure,
+      );
+    } else if (insightsResult.i != null) {
+      state = state.copyWith(
+        insightsStatus: InsightsLoadStatus.loaded,
+        insights: insightsResult.i,
       );
     }
   }
@@ -339,4 +385,16 @@ class SubscriptionTrackerDetailController
       clearError: true,
     );
   }
+}
+
+class _SubResult {
+  const _SubResult({this.s, this.error});
+  final TrackedSubscriptionOut? s;
+  final Object? error;
+}
+
+class _InsightsResult {
+  const _InsightsResult({this.i, this.error});
+  final SubscriptionDetailInsights? i;
+  final Object? error;
 }

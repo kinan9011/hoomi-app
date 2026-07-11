@@ -1,9 +1,22 @@
 // ignore_for_file: invalid_annotation_target
 
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'subscription_tracker_models.freezed.dart';
 part 'subscription_tracker_models.g.dart';
+
+// ─── Visibility ───────────────────────────────────────────────────────────────
+
+enum SubscriptionVisibility {
+  @JsonValue('home')
+  home,
+  @JsonValue('hidden')
+  hidden,
+  @JsonValue('shared')
+  shared,
+}
 
 // ─── Create ──────────────────────────────────────────────────────────────────
 
@@ -28,7 +41,8 @@ class TrackedSubscriptionCreate with _$TrackedSubscriptionCreate {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? cancelBy,
     @Default('') String notes,
-    @Default('home') String visibility,
+    @Default(<String>[]) List<String> tags,
+    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
   }) = _TrackedSubscriptionCreate;
 
   factory TrackedSubscriptionCreate.fromJson(Map<String, dynamic> json) =>
@@ -43,22 +57,28 @@ class TrackedSubscriptionUpdate with _$TrackedSubscriptionUpdate {
     String? name,
     String? provider,
     String? url,
+    bool? clearUrl,
     String? icon,
+    bool? clearIcon,
     String? category,
     @JsonKey(fromJson: _nullableDoubleFromJson, toJson: _nullableDoubleToJson)
     double? amount,
     String? currency,
     String? billingCycle,
     int? customDays,
+    bool? clearCustomDays,
     DateTime? nextBilling,
     DateTime? startedAt,
     bool? autoRenew,
     String? paymentMethod,
+    bool? clearPaymentMethod,
     String? contractDuration,
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? cancelBy,
+    bool? clearCancelBy,
     String? notes,
-    String? visibility,
+    List<String>? tags,
+    SubscriptionVisibility? visibility,
   }) = _TrackedSubscriptionUpdate;
 
   factory TrackedSubscriptionUpdate.fromJson(Map<String, dynamic> json) =>
@@ -78,7 +98,7 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     required String category,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     required double amount,
-    @Default('usd') String currency,
+    @Default('USD') String currency,
     @Default('monthly') String billingCycle,
     int? customDays,
     required DateTime nextBilling,
@@ -96,7 +116,8 @@ class TrackedSubscriptionOut with _$TrackedSubscriptionOut {
     @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
     DateTime? cancelBy,
     @Default('') String notes,
-    @Default('home') String visibility,
+    @Default(<String>[]) List<String> tags,
+    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
     @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
     @Default(0)
     double monthlyAmount,
@@ -121,6 +142,73 @@ class TrackedSubscriptionPauseInput with _$TrackedSubscriptionPauseInput {
 
   factory TrackedSubscriptionPauseInput.fromJson(Map<String, dynamic> json) =>
       _$TrackedSubscriptionPauseInputFromJson(json);
+}
+
+// ─── Paginated envelope ──────────────────────────────────────────────────────
+
+@freezed
+class PaginatedSubscriptions with _$PaginatedSubscriptions {
+  const factory PaginatedSubscriptions({
+    @Default(<TrackedSubscriptionOut>[]) List<TrackedSubscriptionOut> data,
+    @Default(0) int total,
+  }) = _PaginatedSubscriptions;
+
+  factory PaginatedSubscriptions.fromJson(Map<String, dynamic> json) =>
+      _$PaginatedSubscriptionsFromJson(json);
+}
+
+// ─── List query ──────────────────────────────────────────────────────────────
+
+class SubscriptionListQuery {
+  const SubscriptionListQuery({
+    this.search,
+    this.category,
+    this.tag,
+    this.status,
+    this.due,
+    this.active,
+    this.pausedOnly,
+    this.risk,
+    this.sortKey,
+    this.sortAsc,
+    this.visibility,
+    this.limit,
+    this.offset,
+    this.unbounded = false,
+  });
+
+  final String? search;
+  final String? category;
+  final String? tag;
+  final String? status; // all | active | cancelled
+  final String? due; // 7d | 30d | none
+  final bool? active;
+  final bool? pausedOnly;
+  final bool? risk;
+  final String? sortKey;
+  final bool? sortAsc;
+  final SubscriptionVisibility? visibility;
+  final int? limit;
+  final int? offset;
+  final bool unbounded;
+
+  Map<String, dynamic> toQueryParameters() {
+    final params = <String, dynamic>{};
+    if (search != null && search!.isNotEmpty) params['search'] = search;
+    if (category != null) params['category'] = category;
+    if (tag != null) params['tag'] = tag;
+    if (status != null) params['status'] = status;
+    if (due != null) params['due'] = due;
+    if (active != null) params['active'] = active;
+    if (risk != null) params['risk'] = risk;
+    if (sortKey != null) params['sortKey'] = sortKey;
+    if (sortAsc != null) params['sortAsc'] = sortAsc;
+    if (visibility != null) params['visibility'] = visibility!.name;
+    if (limit != null) params['limit'] = limit;
+    if (offset != null) params['offset'] = offset;
+    if (unbounded) params['unbounded'] = 'true';
+    return params;
+  }
 }
 
 // ─── Stats ───────────────────────────────────────────────────────────────────
@@ -149,8 +237,6 @@ class SubscriptionTrackerStats with _$SubscriptionTrackerStats {
       _$SubscriptionTrackerStatsFromJson(json);
 }
 
-// ─── Category Total ──────────────────────────────────────────────────────────
-
 @freezed
 class CategoryTotal with _$CategoryTotal {
   const factory CategoryTotal({
@@ -164,8 +250,6 @@ class CategoryTotal with _$CategoryTotal {
   factory CategoryTotal.fromJson(Map<String, dynamic> json) =>
       _$CategoryTotalFromJson(json);
 }
-
-// ─── Currency Total ──────────────────────────────────────────────────────────
 
 @freezed
 class CurrencyTotal with _$CurrencyTotal {
@@ -181,8 +265,6 @@ class CurrencyTotal with _$CurrencyTotal {
       _$CurrencyTotalFromJson(json);
 }
 
-// ─── Monthly Spend ───────────────────────────────────────────────────────────
-
 @freezed
 class MonthlySpend with _$MonthlySpend {
   const factory MonthlySpend({
@@ -196,33 +278,444 @@ class MonthlySpend with _$MonthlySpend {
       _$MonthlySpendFromJson(json);
 }
 
-// ─── Query (plain Dart) ──────────────────────────────────────────────────────
+// ─── Detail Insights ─────────────────────────────────────────────────────────
 
-class TrackedSubscriptionQuery {
-  const TrackedSubscriptionQuery({
-    this.category,
-    this.active,
-    this.pausedOnly,
-  });
+@freezed
+class SubscriptionRenewalForecast with _$SubscriptionRenewalForecast {
+  const factory SubscriptionRenewalForecast({
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? nextBilling,
+    @Default(0) int daysUntil,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double monthlyAmount,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double annualizedAmount,
+  }) = _SubscriptionRenewalForecast;
 
-  final String? category;
-  final bool? active;
-  final bool? pausedOnly;
-
-  TrackedSubscriptionQuery copyWith({
-    String? category,
-    bool? active,
-    bool? pausedOnly,
-  }) {
-    return TrackedSubscriptionQuery(
-      category: category ?? this.category,
-      active: active ?? this.active,
-      pausedOnly: pausedOnly ?? this.pausedOnly,
-    );
-  }
+  factory SubscriptionRenewalForecast.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionRenewalForecastFromJson(json);
 }
 
-// ─── Serialization Helpers ───────────────────────────────────────────────────
+@freezed
+class SubscriptionPriceEventOut with _$SubscriptionPriceEventOut {
+  const factory SubscriptionPriceEventOut({
+    required String id,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double amount,
+    @Default('USD') String currency,
+    @Default('monthly') String billingCycle,
+    int? customDays,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+  }) = _SubscriptionPriceEventOut;
+
+  factory SubscriptionPriceEventOut.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionPriceEventOutFromJson(json);
+}
+
+@freezed
+class SubscriptionActivityEventOut
+    with _$SubscriptionActivityEventOut {
+  const factory SubscriptionActivityEventOut({
+    required String id,
+    required String eventType,
+    @Default('') String message,
+    @JsonKey(fromJson: _activityMetadataFromJson, toJson: _activityMetadataToJson)
+    @Default(<String, dynamic>{})
+    Map<String, dynamic> metadata,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+  }) = _SubscriptionActivityEventOut;
+
+  factory SubscriptionActivityEventOut.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionActivityEventOutFromJson(json);
+}
+
+@freezed
+class SubscriptionDetailInsights with _$SubscriptionDetailInsights {
+  const factory SubscriptionDetailInsights({
+    @Default(SubscriptionRenewalForecast())
+    SubscriptionRenewalForecast renewalForecast,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? cancelReminder,
+    @Default('') String paymentHealth,
+    @Default(SubscriptionDocumentsSummary())
+    SubscriptionDocumentsSummary documents,
+    @Default(<SubscriptionPriceEventOut>[])
+    List<SubscriptionPriceEventOut> priceHistory,
+    @Default(<SubscriptionActivityEventOut>[])
+    List<SubscriptionActivityEventOut> activity,
+  }) = _SubscriptionDetailInsights;
+
+  factory SubscriptionDetailInsights.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDetailInsightsFromJson(json);
+}
+
+// ─── Documents ───────────────────────────────────────────────────────────────
+
+@freezed
+class SubscriptionDocumentOut with _$SubscriptionDocumentOut {
+  const factory SubscriptionDocumentOut({
+    required String id,
+    required String title,
+    @Default('document') String documentType,
+    String? url,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? documentDate,
+    @Default('') String notes,
+  }) = _SubscriptionDocumentOut;
+
+  factory SubscriptionDocumentOut.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDocumentOutFromJson(json);
+}
+
+@freezed
+class SubscriptionDocumentCreate with _$SubscriptionDocumentCreate {
+  const factory SubscriptionDocumentCreate({
+    required String title,
+    @Default('document') String documentType,
+    String? url,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? documentDate,
+    @Default('') String notes,
+  }) = _SubscriptionDocumentCreate;
+
+  factory SubscriptionDocumentCreate.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDocumentCreateFromJson(json);
+}
+
+@freezed
+class SubscriptionDocumentsSummary with _$SubscriptionDocumentsSummary {
+  const factory SubscriptionDocumentsSummary({
+    @Default(0) int count,
+    SubscriptionDocumentOut? latest,
+    @Default(<SubscriptionDocumentOut>[])
+    List<SubscriptionDocumentOut> documents,
+  }) = _SubscriptionDocumentsSummary;
+
+  factory SubscriptionDocumentsSummary.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDocumentsSummaryFromJson(json);
+}
+
+// ─── Dashboard Insights ─────────────────────────────────────────────────────
+
+@freezed
+class SubscriptionRadarBucket with _$SubscriptionRadarBucket {
+  const factory SubscriptionRadarBucket({
+    @Default(0) int days,
+    @Default(0) int count,
+    @Default(<CurrencyTotal>[]) List<CurrencyTotal> byCurrency,
+  }) = _SubscriptionRadarBucket;
+
+  factory SubscriptionRadarBucket.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionRadarBucketFromJson(json);
+}
+
+@freezed
+class SubscriptionPaymentExposure with _$SubscriptionPaymentExposure {
+  const factory SubscriptionPaymentExposure({
+    @Default('') String method,
+    @Default(0) int count,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double monthlyTotal,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double percent,
+  }) = _SubscriptionPaymentExposure;
+
+  factory SubscriptionPaymentExposure.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionPaymentExposureFromJson(json);
+}
+
+@freezed
+class SubscriptionSavingsOpportunity
+    with _$SubscriptionSavingsOpportunity {
+  const factory SubscriptionSavingsOpportunity({
+    @Default('') String key,
+    @Default('') String label,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double estimatedAnnual,
+    String? subscriptionId,
+  }) = _SubscriptionSavingsOpportunity;
+
+  factory SubscriptionSavingsOpportunity.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionSavingsOpportunityFromJson(json);
+}
+
+@freezed
+class SubscriptionContractEndingOut
+    with _$SubscriptionContractEndingOut {
+  const factory SubscriptionContractEndingOut({
+    required String id,
+    required String name,
+    @Default('') String provider,
+    String? url,
+    String? icon,
+    required String category,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required double amount,
+    @Default('USD') String currency,
+    @Default('monthly') String billingCycle,
+    int? customDays,
+    required DateTime nextBilling,
+    required DateTime startedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? cancelledAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? pausedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? pausedUntil,
+    @Default(false) bool isPaused,
+    @Default(true) bool autoRenew,
+    String? paymentMethod,
+    @Default('') String contractDuration,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? cancelBy,
+    @Default('') String notes,
+    @Default(<String>[]) List<String> tags,
+    @Default(SubscriptionVisibility.home) SubscriptionVisibility visibility,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double monthlyAmount,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? contractEndDate,
+  }) = _SubscriptionContractEndingOut;
+
+  factory SubscriptionContractEndingOut.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionContractEndingOutFromJson(json);
+}
+
+@freezed
+class SubscriptionDashboardInsights
+    with _$SubscriptionDashboardInsights {
+  const factory SubscriptionDashboardInsights({
+    @Default(<SubscriptionRadarBucket>[])
+    List<SubscriptionRadarBucket> renewalRadar,
+    @Default(<MonthlySpend>[]) List<MonthlySpend> spendTrend,
+    @Default(<SubscriptionPaymentExposure>[])
+    List<SubscriptionPaymentExposure> paymentExposure,
+    @Default(<SubscriptionSavingsOpportunity>[])
+    List<SubscriptionSavingsOpportunity> savingsOpportunities,
+    @Default(<TrackedSubscriptionOut>[])
+    List<TrackedSubscriptionOut> cancellationDeadlines,
+    @Default(<SubscriptionContractEndingOut>[])
+    List<SubscriptionContractEndingOut> contractsEnding,
+    @Default(<TrackedSubscriptionOut>[])
+    List<TrackedSubscriptionOut> pausedSubscriptions,
+  }) = _SubscriptionDashboardInsights;
+
+  factory SubscriptionDashboardInsights.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDashboardInsightsFromJson(json);
+}
+
+// ─── Calendar ────────────────────────────────────────────────────────────────
+
+@freezed
+class SubscriptionCalendarOut with _$SubscriptionCalendarOut {
+  const factory SubscriptionCalendarOut({
+    @Default(<String, List<TrackedSubscriptionOut>>{})
+    Map<String, List<TrackedSubscriptionOut>> days,
+  }) = _SubscriptionCalendarOut;
+
+  factory SubscriptionCalendarOut.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionCalendarOutFromJson(json);
+}
+
+// ─── Categories (managed) ────────────────────────────────────────────────────
+
+@freezed
+class ManagedCategory with _$ManagedCategory {
+  const factory ManagedCategory({
+    required String name,
+    @Default(0) int count,
+    @Default(false) bool isCustom,
+    @Default('') String color,
+  }) = _ManagedCategory;
+
+  factory ManagedCategory.fromJson(Map<String, dynamic> json) =>
+      _$ManagedCategoryFromJson(json);
+}
+
+// ─── Budgets ─────────────────────────────────────────────────────────────────
+
+@freezed
+class BudgetStatusOut with _$BudgetStatusOut {
+  const factory BudgetStatusOut({
+    @Default(false) bool set,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double limit,
+    @Default('USD') String currency,
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    @Default(0)
+    double spent,
+    @Default(<String>[]) List<String> excludedCurrencies,
+  }) = _BudgetStatusOut;
+
+  factory BudgetStatusOut.fromJson(Map<String, dynamic> json) =>
+      _$BudgetStatusOutFromJson(json);
+}
+
+@freezed
+class BudgetsStatusOut with _$BudgetsStatusOut {
+  const factory BudgetsStatusOut({
+    @Default(<BudgetStatusOut>[]) List<BudgetStatusOut> budgets,
+  }) = _BudgetsStatusOut;
+
+  factory BudgetsStatusOut.fromJson(Map<String, dynamic> json) =>
+      _$BudgetsStatusOutFromJson(json);
+}
+
+@freezed
+class BudgetSetInput with _$BudgetSetInput {
+  const factory BudgetSetInput({
+    @JsonKey(fromJson: _doubleFromJson, toJson: _doubleToJson)
+    required double monthlyLimit,
+    required String currency,
+  }) = _BudgetSetInput;
+
+  factory BudgetSetInput.fromJson(Map<String, dynamic> json) =>
+      _$BudgetSetInputFromJson(json);
+}
+
+@freezed
+class BudgetsSetInput with _$BudgetsSetInput {
+  const factory BudgetsSetInput({
+    @Default(<BudgetSetInput>[]) List<BudgetSetInput> budgets,
+  }) = _BudgetsSetInput;
+
+  factory BudgetsSetInput.fromJson(Map<String, dynamic> json) =>
+      _$BudgetsSetInputFromJson(json);
+}
+
+// ─── Saved Views ─────────────────────────────────────────────────────────────
+
+@freezed
+class SubscriptionSavedView with _$SubscriptionSavedView {
+  const factory SubscriptionSavedView({
+    required String key,
+    required String label,
+    @Default('') String search,
+    @Default('') String category,
+    @Default('all') String status,
+    @Default('') String due,
+    @Default(false) bool risk,
+    @Default('nextBilling') String sortKey,
+    @Default(true) bool sortAsc,
+  }) = _SubscriptionSavedView;
+
+  factory SubscriptionSavedView.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionSavedViewFromJson(json);
+}
+
+// ─── Bulk Reminder ───────────────────────────────────────────────────────────
+
+@freezed
+class SubscriptionBulkReminderRequest
+    with _$SubscriptionBulkReminderRequest {
+  const factory SubscriptionBulkReminderRequest({
+    required List<String> subscriptionIds,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? reminderAt,
+    @Default('') String note,
+  }) = _SubscriptionBulkReminderRequest;
+
+  factory SubscriptionBulkReminderRequest.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionBulkReminderRequestFromJson(json);
+}
+
+@freezed
+class SubscriptionBulkReminderResponse
+    with _$SubscriptionBulkReminderResponse {
+  const factory SubscriptionBulkReminderResponse({
+    @Default(0) int count,
+  }) = _SubscriptionBulkReminderResponse;
+
+  factory SubscriptionBulkReminderResponse.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionBulkReminderResponseFromJson(json);
+}
+
+// ─── Export ──────────────────────────────────────────────────────────────────
+
+enum SubscriptionExportFormat { csv, json }
+
+@freezed
+class SubscriptionExportRequest with _$SubscriptionExportRequest {
+  const factory SubscriptionExportRequest({
+    @Default(SubscriptionExportFormat.csv) SubscriptionExportFormat format,
+    String? presetKey,
+    @Default(<String>[]) List<String> subscriptionIds,
+    String? search,
+    String? category,
+    String? status,
+    String? due,
+    bool? risk,
+  }) = _SubscriptionExportRequest;
+
+  factory SubscriptionExportRequest.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionExportRequestFromJson(json);
+}
+
+@freezed
+class SubscriptionExportResponse with _$SubscriptionExportResponse {
+  const factory SubscriptionExportResponse({
+    required String filename,
+    required String mimeType,
+    required String content,
+  }) = _SubscriptionExportResponse;
+
+  factory SubscriptionExportResponse.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionExportResponseFromJson(json);
+}
+
+// ─── Import ──────────────────────────────────────────────────────────────────
+
+@freezed
+class ImportPreview with _$ImportPreview {
+  const factory ImportPreview({
+    @Default(<String>[]) List<String> headers,
+    @Default(<List<String>>[]) List<List<String>> rows,
+    @Default(0) int totalRows,
+    @Default(<String, String>{}) Map<String, String> autoMapping,
+  }) = _ImportPreview;
+
+  factory ImportPreview.fromJson(Map<String, dynamic> json) =>
+      _$ImportPreviewFromJson(json);
+}
+
+@freezed
+class ImportError with _$ImportError {
+  const factory ImportError({
+    required int row,
+    required String message,
+  }) = _ImportError;
+
+  factory ImportError.fromJson(Map<String, dynamic> json) =>
+      _$ImportErrorFromJson(json);
+}
+
+@freezed
+class SubscriptionsImportResult with _$SubscriptionsImportResult {
+  const factory SubscriptionsImportResult({
+    @Default(0) int created,
+    @Default(0) int failed,
+    @Default(<ImportError>[]) List<ImportError> errors,
+  }) = _SubscriptionsImportResult;
+
+  factory SubscriptionsImportResult.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionsImportResultFromJson(json);
+}
+
+// ─── Serialization helpers ──────────────────────────────────────────────────
 
 DateTime? _nullableDateTimeFromJson(Object? value) {
   if (value == null) return null;
@@ -268,3 +761,22 @@ double? _nullableDoubleFromJson(Object? value) {
 }
 
 Object? _nullableDoubleToJson(double? value) => value;
+
+// ponytail: divergence #12 — server returns metadata as JSON-encoded string.
+// Decode defensively: dict / list / string-of-json / null.
+Map<String, dynamic> _activityMetadataFromJson(Object? value) {
+  if (value == null) return <String, dynamic>{};
+  if (value is Map) return Map<String, dynamic>.from(value);
+  if (value is String && value.trim().isNotEmpty) {
+    try {
+      final decoded = jsonDecode(value);
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } catch (_) {
+      // fall through
+    }
+  }
+  return <String, dynamic>{};
+}
+
+String _activityMetadataToJson(Map<String, dynamic> value) =>
+    jsonEncode(value);

@@ -14,6 +14,9 @@ import '../../../l10n/app_localizations.dart';
 import '../data/subscription_tracker_detail_controller.dart';
 import '../models/subscription_tracker_models.dart';
 import 'widgets/pause_subscription_sheet.dart';
+import 'widgets/insights_widgets.dart';
+import 'widgets/subscription_tracker_sheets.dart';
+import '../../../core/auth/is_owner_provider.dart';
 
 // ─── Status enum (local) ──────────────────────────────────────────────────────
 
@@ -240,6 +243,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
     final bannerTextColor = _statusBannerTextColor(status, colors);
     final statusIcon = _statusIcon(status);
     final statusLabel = _statusLabel(status, l10n);
+    final isOwner = ref.watch(isOwnerProvider).valueOrNull ?? false;
 
     final dateFormat = DateFormat('MMM d, y');
     String fmtDate(DateTime? d) => d != null ? dateFormat.format(d) : '—';
@@ -257,21 +261,23 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
         ),
         backgroundColor: colors.bgRaised,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.edit_outlined),
-            tooltip: l10n.subTrackerEditTooltip,
-            onPressed:
-                () =>
-                    context.push(AppRoutes.subscriptionTrackerEdit(subscriptionId)),
-          ),
-          IconButton(
-            icon: const Icon(Icons.delete_outline),
-            tooltip: l10n.subTrackerDeleteTooltip,
-            onPressed:
-                isSubmitting
-                    ? null
-                    : () => _showDeleteSheet(context, ref, l10n, sub),
-          ),
+          if (isOwner)
+            IconButton(
+              icon: const Icon(Icons.edit_outlined),
+              tooltip: l10n.subTrackerEditTooltip,
+              onPressed:
+                  () =>
+                      context.push(AppRoutes.subscriptionTrackerEdit(subscriptionId)),
+            ),
+          if (isOwner)
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.subTrackerDeleteTooltip,
+              onPressed:
+                  isSubmitting
+                      ? null
+                      : () => _showDeleteSheet(context, ref, l10n, sub),
+            ),
         ],
       ),
       body: SingleChildScrollView(
@@ -305,6 +311,68 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                 ),
               ),
             ),
+
+            // ─── Insights bundle ─────────────────────────────────────────────
+            if (state.insights != null) ...[
+              RenewalForecastHeader(
+                forecast: state.insights!.renewalForecast,
+              ),
+              CancelReminderBanner(deadline: state.insights!.cancelReminder),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HoomiSpacing.md,
+                  vertical: HoomiSpacing.xs,
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      l10n.subTrackerPaymentHealthHeader,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    const SizedBox(width: HoomiSpacing.sm),
+                    PaymentHealthPill(health: state.insights!.paymentHealth),
+                  ],
+                ),
+              ),
+              TagsChipRow(tags: sub.tags),
+              DocumentsSummaryTile(
+                summary: state.insights!.documents,
+                onTap: () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => SubscriptionDocumentsSheet(
+                    subscriptionId: subscriptionId,
+                  ),
+                ),
+              ),
+              if (state.insights!.priceHistory.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.sm),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Text(
+                    l10n.subTrackerPriceHistoryHeader,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                PriceHistoryList(events: state.insights!.priceHistory),
+              ],
+              if (state.insights!.activity.isNotEmpty) ...[
+                const SizedBox(height: HoomiSpacing.md),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HoomiSpacing.md,
+                  ),
+                  child: Text(
+                    l10n.subTrackerActivityHeader,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                ActivityTimeline(events: state.insights!.activity),
+              ],
+              const SizedBox(height: HoomiSpacing.md),
+            ],
 
             // ─── Info section ─────────────────────────────────────────────────
             Padding(
@@ -364,9 +432,10 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                   const SizedBox(height: HoomiSpacing.lg),
 
                   // ─── Lifecycle actions (D-02) ─────────────────────────────
-                  SectionHeader(label: l10n.subTrackerActionsHeader),
-                  const SizedBox(height: HoomiSpacing.sm),
-                  _LifecycleActions(
+                  if (isOwner) ...[
+                    SectionHeader(label: l10n.subTrackerActionsHeader),
+                    const SizedBox(height: HoomiSpacing.sm),
+                    _LifecycleActions(
                     status: status,
                     isSubmitting: isSubmitting,
                     onPause: () => _showPauseSheet(context),
@@ -408,6 +477,7 @@ class SubscriptionTrackerDetailScreen extends ConsumerWidget {
                       });
                     },
                   ),
+                  ],
 
                   const SizedBox(height: HoomiSpacing.xl2),
                 ],

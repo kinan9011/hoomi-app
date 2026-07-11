@@ -102,9 +102,7 @@ _$MeterContractCreateImpl _$$MeterContractCreateImplFromJson(
   periodKind: $enumDecode(_$PeriodKindEnumMap, json['periodKind']),
   periodStart: _dateTimeFromJson(json['periodStart']),
   validFrom: _dateTimeFromJson(json['validFrom']),
-  validUntil: json['validUntil'] == null
-      ? null
-      : DateTime.parse(json['validUntil'] as String),
+  validUntil: _nullableDateTimeFromJson(json['validUntil']),
   autoRenew: json['autoRenew'] as bool? ?? false,
   basePrice: (json['basePrice'] as num?)?.toDouble() ?? 0.0,
   includedUnits: (json['includedUnits'] as num?)?.toDouble() ?? 0.0,
@@ -479,7 +477,7 @@ Map<String, dynamic> _$$MeterDeviceOutImplToJson(
 _$MeterReadingCreateImpl _$$MeterReadingCreateImplFromJson(
   Map<String, dynamic> json,
 ) => _$MeterReadingCreateImpl(
-  meterId: json['meterId'] as String?,
+  meterId: json['MeterID'] as String?,
   deviceId: json['deviceId'] as String?,
   value: (json['value'] as num).toDouble(),
   readingType: $enumDecode(_$ReadingTypeEnumMap, json['readingType']),

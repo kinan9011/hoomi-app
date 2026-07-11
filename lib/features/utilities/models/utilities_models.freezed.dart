@@ -1077,6 +1077,7 @@ mixin _$MeterContractCreate {
   DateTime get periodStart => throw _privateConstructorUsedError;
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get validFrom => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get validUntil => throw _privateConstructorUsedError;
   bool get autoRenew => throw _privateConstructorUsedError;
   double get basePrice => throw _privateConstructorUsedError;
@@ -1117,6 +1118,10 @@ abstract class $MeterContractCreateCopyWith<$Res> {
     DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -1264,6 +1269,10 @@ abstract class _$$MeterContractCreateImplCopyWith<$Res>
     DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     DateTime? validUntil,
     bool autoRenew,
     double basePrice,
@@ -1403,6 +1412,10 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
     required this.periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required this.validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     this.validUntil,
     this.autoRenew = false,
     this.basePrice = 0.0,
@@ -1438,6 +1451,7 @@ class _$MeterContractCreateImpl implements _MeterContractCreate {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime validFrom;
   @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   final DateTime? validUntil;
   @override
   @JsonKey()
@@ -1569,6 +1583,10 @@ abstract class _MeterContractCreate implements MeterContractCreate {
     required final DateTime periodStart,
     @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
     required final DateTime validFrom,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
     final DateTime? validUntil,
     final bool autoRenew,
     final double basePrice,
@@ -1602,6 +1620,7 @@ abstract class _MeterContractCreate implements MeterContractCreate {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime get validFrom;
   @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
   DateTime? get validUntil;
   @override
   bool get autoRenew;
@@ -5467,6 +5486,7 @@ MeterReadingCreate _$MeterReadingCreateFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MeterReadingCreate {
+  @JsonKey(name: 'MeterID')
   String? get meterId => throw _privateConstructorUsedError;
   String? get deviceId => throw _privateConstructorUsedError;
   double get value => throw _privateConstructorUsedError;
@@ -5493,7 +5513,7 @@ abstract class $MeterReadingCreateCopyWith<$Res> {
   ) = _$MeterReadingCreateCopyWithImpl<$Res, MeterReadingCreate>;
   @useResult
   $Res call({
-    String? meterId,
+    @JsonKey(name: 'MeterID') String? meterId,
     String? deviceId,
     double value,
     ReadingType readingType,
@@ -5567,7 +5587,7 @@ abstract class _$$MeterReadingCreateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String? meterId,
+    @JsonKey(name: 'MeterID') String? meterId,
     String? deviceId,
     double value,
     ReadingType readingType,
@@ -5633,7 +5653,7 @@ class __$$MeterReadingCreateImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MeterReadingCreateImpl implements _MeterReadingCreate {
   const _$MeterReadingCreateImpl({
-    this.meterId,
+    @JsonKey(name: 'MeterID') this.meterId,
     this.deviceId,
     required this.value,
     required this.readingType,
@@ -5646,6 +5666,7 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
       _$$MeterReadingCreateImplFromJson(json);
 
   @override
+  @JsonKey(name: 'MeterID')
   final String? meterId;
   @override
   final String? deviceId;
@@ -5712,7 +5733,7 @@ class _$MeterReadingCreateImpl implements _MeterReadingCreate {
 
 abstract class _MeterReadingCreate implements MeterReadingCreate {
   const factory _MeterReadingCreate({
-    final String? meterId,
+    @JsonKey(name: 'MeterID') final String? meterId,
     final String? deviceId,
     required final double value,
     required final ReadingType readingType,
@@ -5725,6 +5746,7 @@ abstract class _MeterReadingCreate implements MeterReadingCreate {
       _$MeterReadingCreateImpl.fromJson;
 
   @override
+  @JsonKey(name: 'MeterID')
   String? get meterId;
   @override
   String? get deviceId;

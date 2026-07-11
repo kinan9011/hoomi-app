@@ -137,17 +137,20 @@ class SubscriptionTrackerListController
     );
 
     try {
-      final subscriptions = await _repository.fetchSubscriptions(
+      final query = SubscriptionListQuery(
         category: state.categoryFilter,
         active: state.activeFilter,
+      );
+      final page = await _repository.fetchSubscriptions(
+        query: query,
         cancelToken: _cancelToken,
       );
       if (!mounted) return;
       state = state.copyWith(
-        status: subscriptions.isEmpty
+        status: page.data.isEmpty
             ? SubscriptionTrackerListStatus.empty
             : SubscriptionTrackerListStatus.loaded,
-        allSubscriptions: subscriptions,
+        allSubscriptions: page.data,
         clearError: true,
       );
       _applyLocalFilters();

@@ -106,6 +106,9 @@ import '../../features/printing/ui/printing_weight_history_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_create_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_dashboard_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_expenses_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_calendar_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_budgets_screen.dart';
+import '../../features/subscription_tracker/ui/subscription_tracker_import_screen.dart';
 import '../../features/subscription_tracker/ui/subscription_tracker_detail_screen.dart';
 import '../../features/expenses/ui/expenses_category_form_screen.dart';
 import '../../features/expenses/ui/expenses_category_list_screen.dart';
@@ -728,6 +731,21 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         const SubscriptionTrackerExpensesScreen(),
                   ),
                   GoRoute(
+                    path: 'calendar',
+                    builder: (c, s) =>
+                        const SubscriptionTrackerCalendarScreen(),
+                  ),
+                  GoRoute(
+                    path: 'budgets',
+                    builder: (c, s) =>
+                        const SubscriptionTrackerBudgetsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    builder: (c, s) =>
+                        const SubscriptionTrackerImportScreen(),
+                  ),
+                  GoRoute(
                     path: ':id',
                     builder: (c, s) {
                       final rawId = s.pathParameters['id'] ?? '';
@@ -1276,6 +1294,9 @@ abstract final class AppRoutes {
   static const subscriptionTrackerAll = '/subscription-tracker/all';
   static const subscriptionTrackerCreate = '/subscription-tracker/create';
   static const subscriptionTrackerExpenses = '/subscription-tracker/expenses';
+  static const subscriptionTrackerCalendar = '/subscription-tracker/calendar';
+  static const subscriptionTrackerBudgets = '/subscription-tracker/budgets';
+  static const subscriptionTrackerImport = '/subscription-tracker/import';
   static String subscriptionTrackerDetail(String id) =>
       '/subscription-tracker/$id';
   static String subscriptionTrackerEdit(String id) =>
@@ -1457,6 +1478,9 @@ const _protectedPaths = <String>{
   AppRoutes.subscriptionTrackerAll,
   AppRoutes.subscriptionTrackerCreate,
   AppRoutes.subscriptionTrackerExpenses,
+  AppRoutes.subscriptionTrackerCalendar,
+  AppRoutes.subscriptionTrackerBudgets,
+  AppRoutes.subscriptionTrackerImport,
   AppRoutes.subscriptions,
   AppRoutes.chores,
   AppRoutes.equipment,
