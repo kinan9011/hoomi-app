@@ -17354,3 +17354,1240 @@ abstract class _AmountsQueryRow implements AmountsQueryRow {
   _$$AmountsQueryRowImplCopyWith<_$AmountsQueryRowImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+ExplorerSettings _$ExplorerSettingsFromJson(Map<String, dynamic> json) {
+  return _ExplorerSettings.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExplorerSettings {
+  @JsonKey(name: 'chartType')
+  ExplorerChartType get chartType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'description')
+  String? get description => throw _privateConstructorUsedError;
+  @JsonKey(name: 'startTime')
+  int? get startTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'endTime')
+  int? get endTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountIds')
+  List<String>? get accountIds => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryIds')
+  List<String>? get categoryIds => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds => throw _privateConstructorUsedError;
+  @JsonKey(name: 'type')
+  TransactionType? get type => throw _privateConstructorUsedError;
+  @JsonKey(name: 'favorite')
+  bool? get isFavorite => throw _privateConstructorUsedError;
+  @JsonKey(name: 'pinned')
+  bool? get isPinned => throw _privateConstructorUsedError;
+  @JsonKey(name: 'shared')
+  bool? get isShared => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountScope')
+  List<String>? get accountScope => throw _privateConstructorUsedError;
+
+  /// Serializes this ExplorerSettings to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExplorerSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExplorerSettingsCopyWith<ExplorerSettings> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExplorerSettingsCopyWith<$Res> {
+  factory $ExplorerSettingsCopyWith(
+    ExplorerSettings value,
+    $Res Function(ExplorerSettings) then,
+  ) = _$ExplorerSettingsCopyWithImpl<$Res, ExplorerSettings>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'chartType') ExplorerChartType chartType,
+    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'startTime') int? startTime,
+    @JsonKey(name: 'endTime') int? endTime,
+    @JsonKey(name: 'accountIds') List<String>? accountIds,
+    @JsonKey(name: 'categoryIds') List<String>? categoryIds,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(name: 'type') TransactionType? type,
+    @JsonKey(name: 'favorite') bool? isFavorite,
+    @JsonKey(name: 'pinned') bool? isPinned,
+    @JsonKey(name: 'shared') bool? isShared,
+    @JsonKey(name: 'accountScope') List<String>? accountScope,
+  });
+}
+
+/// @nodoc
+class _$ExplorerSettingsCopyWithImpl<$Res, $Val extends ExplorerSettings>
+    implements $ExplorerSettingsCopyWith<$Res> {
+  _$ExplorerSettingsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExplorerSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? chartType = null,
+    Object? description = freezed,
+    Object? startTime = freezed,
+    Object? endTime = freezed,
+    Object? accountIds = freezed,
+    Object? categoryIds = freezed,
+    Object? tagIds = freezed,
+    Object? type = freezed,
+    Object? isFavorite = freezed,
+    Object? isPinned = freezed,
+    Object? isShared = freezed,
+    Object? accountScope = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            chartType: null == chartType
+                ? _value.chartType
+                : chartType // ignore: cast_nullable_to_non_nullable
+                      as ExplorerChartType,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            startTime: freezed == startTime
+                ? _value.startTime
+                : startTime // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            endTime: freezed == endTime
+                ? _value.endTime
+                : endTime // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            accountIds: freezed == accountIds
+                ? _value.accountIds
+                : accountIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+            categoryIds: freezed == categoryIds
+                ? _value.categoryIds
+                : categoryIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+            tagIds: freezed == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as TransactionType?,
+            isFavorite: freezed == isFavorite
+                ? _value.isFavorite
+                : isFavorite // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isPinned: freezed == isPinned
+                ? _value.isPinned
+                : isPinned // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isShared: freezed == isShared
+                ? _value.isShared
+                : isShared // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            accountScope: freezed == accountScope
+                ? _value.accountScope
+                : accountScope // ignore: cast_nullable_to_non_nullable
+                      as List<String>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExplorerSettingsImplCopyWith<$Res>
+    implements $ExplorerSettingsCopyWith<$Res> {
+  factory _$$ExplorerSettingsImplCopyWith(
+    _$ExplorerSettingsImpl value,
+    $Res Function(_$ExplorerSettingsImpl) then,
+  ) = __$$ExplorerSettingsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'chartType') ExplorerChartType chartType,
+    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'startTime') int? startTime,
+    @JsonKey(name: 'endTime') int? endTime,
+    @JsonKey(name: 'accountIds') List<String>? accountIds,
+    @JsonKey(name: 'categoryIds') List<String>? categoryIds,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(name: 'type') TransactionType? type,
+    @JsonKey(name: 'favorite') bool? isFavorite,
+    @JsonKey(name: 'pinned') bool? isPinned,
+    @JsonKey(name: 'shared') bool? isShared,
+    @JsonKey(name: 'accountScope') List<String>? accountScope,
+  });
+}
+
+/// @nodoc
+class __$$ExplorerSettingsImplCopyWithImpl<$Res>
+    extends _$ExplorerSettingsCopyWithImpl<$Res, _$ExplorerSettingsImpl>
+    implements _$$ExplorerSettingsImplCopyWith<$Res> {
+  __$$ExplorerSettingsImplCopyWithImpl(
+    _$ExplorerSettingsImpl _value,
+    $Res Function(_$ExplorerSettingsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExplorerSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? chartType = null,
+    Object? description = freezed,
+    Object? startTime = freezed,
+    Object? endTime = freezed,
+    Object? accountIds = freezed,
+    Object? categoryIds = freezed,
+    Object? tagIds = freezed,
+    Object? type = freezed,
+    Object? isFavorite = freezed,
+    Object? isPinned = freezed,
+    Object? isShared = freezed,
+    Object? accountScope = freezed,
+  }) {
+    return _then(
+      _$ExplorerSettingsImpl(
+        chartType: null == chartType
+            ? _value.chartType
+            : chartType // ignore: cast_nullable_to_non_nullable
+                  as ExplorerChartType,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        startTime: freezed == startTime
+            ? _value.startTime
+            : startTime // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        endTime: freezed == endTime
+            ? _value.endTime
+            : endTime // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        accountIds: freezed == accountIds
+            ? _value._accountIds
+            : accountIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+        categoryIds: freezed == categoryIds
+            ? _value._categoryIds
+            : categoryIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+        tagIds: freezed == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as TransactionType?,
+        isFavorite: freezed == isFavorite
+            ? _value.isFavorite
+            : isFavorite // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isPinned: freezed == isPinned
+            ? _value.isPinned
+            : isPinned // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isShared: freezed == isShared
+            ? _value.isShared
+            : isShared // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        accountScope: freezed == accountScope
+            ? _value._accountScope
+            : accountScope // ignore: cast_nullable_to_non_nullable
+                  as List<String>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExplorerSettingsImpl extends _ExplorerSettings {
+  const _$ExplorerSettingsImpl({
+    @JsonKey(name: 'chartType') required this.chartType,
+    @JsonKey(name: 'description') this.description,
+    @JsonKey(name: 'startTime') this.startTime,
+    @JsonKey(name: 'endTime') this.endTime,
+    @JsonKey(name: 'accountIds') final List<String>? accountIds,
+    @JsonKey(name: 'categoryIds') final List<String>? categoryIds,
+    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+    @JsonKey(name: 'type') this.type,
+    @JsonKey(name: 'favorite') this.isFavorite,
+    @JsonKey(name: 'pinned') this.isPinned,
+    @JsonKey(name: 'shared') this.isShared,
+    @JsonKey(name: 'accountScope') final List<String>? accountScope,
+  }) : _accountIds = accountIds,
+       _categoryIds = categoryIds,
+       _tagIds = tagIds,
+       _accountScope = accountScope,
+       super._();
+
+  factory _$ExplorerSettingsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExplorerSettingsImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'chartType')
+  final ExplorerChartType chartType;
+  @override
+  @JsonKey(name: 'description')
+  final String? description;
+  @override
+  @JsonKey(name: 'startTime')
+  final int? startTime;
+  @override
+  @JsonKey(name: 'endTime')
+  final int? endTime;
+  final List<String>? _accountIds;
+  @override
+  @JsonKey(name: 'accountIds')
+  List<String>? get accountIds {
+    final value = _accountIds;
+    if (value == null) return null;
+    if (_accountIds is EqualUnmodifiableListView) return _accountIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _categoryIds;
+  @override
+  @JsonKey(name: 'categoryIds')
+  List<String>? get categoryIds {
+    final value = _categoryIds;
+    if (value == null) return null;
+    if (_categoryIds is EqualUnmodifiableListView) return _categoryIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _tagIds;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds {
+    final value = _tagIds;
+    if (value == null) return null;
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(name: 'type')
+  final TransactionType? type;
+  @override
+  @JsonKey(name: 'favorite')
+  final bool? isFavorite;
+  @override
+  @JsonKey(name: 'pinned')
+  final bool? isPinned;
+  @override
+  @JsonKey(name: 'shared')
+  final bool? isShared;
+  final List<String>? _accountScope;
+  @override
+  @JsonKey(name: 'accountScope')
+  List<String>? get accountScope {
+    final value = _accountScope;
+    if (value == null) return null;
+    if (_accountScope is EqualUnmodifiableListView) return _accountScope;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  String toString() {
+    return 'ExplorerSettings(chartType: $chartType, description: $description, startTime: $startTime, endTime: $endTime, accountIds: $accountIds, categoryIds: $categoryIds, tagIds: $tagIds, type: $type, isFavorite: $isFavorite, isPinned: $isPinned, isShared: $isShared, accountScope: $accountScope)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExplorerSettingsImpl &&
+            (identical(other.chartType, chartType) ||
+                other.chartType == chartType) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.startTime, startTime) ||
+                other.startTime == startTime) &&
+            (identical(other.endTime, endTime) || other.endTime == endTime) &&
+            const DeepCollectionEquality().equals(
+              other._accountIds,
+              _accountIds,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._categoryIds,
+              _categoryIds,
+            ) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.isFavorite, isFavorite) ||
+                other.isFavorite == isFavorite) &&
+            (identical(other.isPinned, isPinned) ||
+                other.isPinned == isPinned) &&
+            (identical(other.isShared, isShared) ||
+                other.isShared == isShared) &&
+            const DeepCollectionEquality().equals(
+              other._accountScope,
+              _accountScope,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    chartType,
+    description,
+    startTime,
+    endTime,
+    const DeepCollectionEquality().hash(_accountIds),
+    const DeepCollectionEquality().hash(_categoryIds),
+    const DeepCollectionEquality().hash(_tagIds),
+    type,
+    isFavorite,
+    isPinned,
+    isShared,
+    const DeepCollectionEquality().hash(_accountScope),
+  );
+
+  /// Create a copy of ExplorerSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExplorerSettingsImplCopyWith<_$ExplorerSettingsImpl> get copyWith =>
+      __$$ExplorerSettingsImplCopyWithImpl<_$ExplorerSettingsImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExplorerSettingsImplToJson(this);
+  }
+}
+
+abstract class _ExplorerSettings extends ExplorerSettings {
+  const factory _ExplorerSettings({
+    @JsonKey(name: 'chartType') required final ExplorerChartType chartType,
+    @JsonKey(name: 'description') final String? description,
+    @JsonKey(name: 'startTime') final int? startTime,
+    @JsonKey(name: 'endTime') final int? endTime,
+    @JsonKey(name: 'accountIds') final List<String>? accountIds,
+    @JsonKey(name: 'categoryIds') final List<String>? categoryIds,
+    @JsonKey(name: 'tagIds') final List<String>? tagIds,
+    @JsonKey(name: 'type') final TransactionType? type,
+    @JsonKey(name: 'favorite') final bool? isFavorite,
+    @JsonKey(name: 'pinned') final bool? isPinned,
+    @JsonKey(name: 'shared') final bool? isShared,
+    @JsonKey(name: 'accountScope') final List<String>? accountScope,
+  }) = _$ExplorerSettingsImpl;
+  const _ExplorerSettings._() : super._();
+
+  factory _ExplorerSettings.fromJson(Map<String, dynamic> json) =
+      _$ExplorerSettingsImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'chartType')
+  ExplorerChartType get chartType;
+  @override
+  @JsonKey(name: 'description')
+  String? get description;
+  @override
+  @JsonKey(name: 'startTime')
+  int? get startTime;
+  @override
+  @JsonKey(name: 'endTime')
+  int? get endTime;
+  @override
+  @JsonKey(name: 'accountIds')
+  List<String>? get accountIds;
+  @override
+  @JsonKey(name: 'categoryIds')
+  List<String>? get categoryIds;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String>? get tagIds;
+  @override
+  @JsonKey(name: 'type')
+  TransactionType? get type;
+  @override
+  @JsonKey(name: 'favorite')
+  bool? get isFavorite;
+  @override
+  @JsonKey(name: 'pinned')
+  bool? get isPinned;
+  @override
+  @JsonKey(name: 'shared')
+  bool? get isShared;
+  @override
+  @JsonKey(name: 'accountScope')
+  List<String>? get accountScope;
+
+  /// Create a copy of ExplorerSettings
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExplorerSettingsImplCopyWith<_$ExplorerSettingsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExplorerCreate _$ExplorerCreateFromJson(Map<String, dynamic> json) {
+  return _ExplorerCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExplorerCreate {
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'settingsJson')
+  String get settingsJson => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this ExplorerCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExplorerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExplorerCreateCopyWith<ExplorerCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExplorerCreateCopyWith<$Res> {
+  factory $ExplorerCreateCopyWith(
+    ExplorerCreate value,
+    $Res Function(ExplorerCreate) then,
+  ) = _$ExplorerCreateCopyWithImpl<$Res, ExplorerCreate>;
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(name: 'settingsJson') String settingsJson,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+  });
+}
+
+/// @nodoc
+class _$ExplorerCreateCopyWithImpl<$Res, $Val extends ExplorerCreate>
+    implements $ExplorerCreateCopyWith<$Res> {
+  _$ExplorerCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExplorerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? settingsJson = null,
+    Object? displayOrder = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            settingsJson: null == settingsJson
+                ? _value.settingsJson
+                : settingsJson // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExplorerCreateImplCopyWith<$Res>
+    implements $ExplorerCreateCopyWith<$Res> {
+  factory _$$ExplorerCreateImplCopyWith(
+    _$ExplorerCreateImpl value,
+    $Res Function(_$ExplorerCreateImpl) then,
+  ) = __$$ExplorerCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    @JsonKey(name: 'settingsJson') String settingsJson,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+  });
+}
+
+/// @nodoc
+class __$$ExplorerCreateImplCopyWithImpl<$Res>
+    extends _$ExplorerCreateCopyWithImpl<$Res, _$ExplorerCreateImpl>
+    implements _$$ExplorerCreateImplCopyWith<$Res> {
+  __$$ExplorerCreateImplCopyWithImpl(
+    _$ExplorerCreateImpl _value,
+    $Res Function(_$ExplorerCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExplorerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? settingsJson = null,
+    Object? displayOrder = null,
+  }) {
+    return _then(
+      _$ExplorerCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        settingsJson: null == settingsJson
+            ? _value.settingsJson
+            : settingsJson // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExplorerCreateImpl implements _ExplorerCreate {
+  const _$ExplorerCreateImpl({
+    required this.name,
+    @JsonKey(name: 'settingsJson') required this.settingsJson,
+    @JsonKey(name: 'displayOrder') required this.displayOrder,
+  });
+
+  factory _$ExplorerCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExplorerCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  final String settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+
+  @override
+  String toString() {
+    return 'ExplorerCreate(name: $name, settingsJson: $settingsJson, displayOrder: $displayOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExplorerCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.settingsJson, settingsJson) ||
+                other.settingsJson == settingsJson) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, settingsJson, displayOrder);
+
+  /// Create a copy of ExplorerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExplorerCreateImplCopyWith<_$ExplorerCreateImpl> get copyWith =>
+      __$$ExplorerCreateImplCopyWithImpl<_$ExplorerCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExplorerCreateImplToJson(this);
+  }
+}
+
+abstract class _ExplorerCreate implements ExplorerCreate {
+  const factory _ExplorerCreate({
+    required final String name,
+    @JsonKey(name: 'settingsJson') required final String settingsJson,
+    @JsonKey(name: 'displayOrder') required final int displayOrder,
+  }) = _$ExplorerCreateImpl;
+
+  factory _ExplorerCreate.fromJson(Map<String, dynamic> json) =
+      _$ExplorerCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  String get settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+
+  /// Create a copy of ExplorerCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExplorerCreateImplCopyWith<_$ExplorerCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExplorerUpdate _$ExplorerUpdateFromJson(Map<String, dynamic> json) {
+  return _ExplorerUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExplorerUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'settingsJson')
+  String? get settingsJson => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder => throw _privateConstructorUsedError;
+
+  /// Serializes this ExplorerUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExplorerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExplorerUpdateCopyWith<ExplorerUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExplorerUpdateCopyWith<$Res> {
+  factory $ExplorerUpdateCopyWith(
+    ExplorerUpdate value,
+    $Res Function(ExplorerUpdate) then,
+  ) = _$ExplorerUpdateCopyWithImpl<$Res, ExplorerUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    @JsonKey(name: 'settingsJson') String? settingsJson,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+  });
+}
+
+/// @nodoc
+class _$ExplorerUpdateCopyWithImpl<$Res, $Val extends ExplorerUpdate>
+    implements $ExplorerUpdateCopyWith<$Res> {
+  _$ExplorerUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExplorerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? settingsJson = freezed,
+    Object? displayOrder = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            settingsJson: freezed == settingsJson
+                ? _value.settingsJson
+                : settingsJson // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            displayOrder: freezed == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExplorerUpdateImplCopyWith<$Res>
+    implements $ExplorerUpdateCopyWith<$Res> {
+  factory _$$ExplorerUpdateImplCopyWith(
+    _$ExplorerUpdateImpl value,
+    $Res Function(_$ExplorerUpdateImpl) then,
+  ) = __$$ExplorerUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    @JsonKey(name: 'settingsJson') String? settingsJson,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+  });
+}
+
+/// @nodoc
+class __$$ExplorerUpdateImplCopyWithImpl<$Res>
+    extends _$ExplorerUpdateCopyWithImpl<$Res, _$ExplorerUpdateImpl>
+    implements _$$ExplorerUpdateImplCopyWith<$Res> {
+  __$$ExplorerUpdateImplCopyWithImpl(
+    _$ExplorerUpdateImpl _value,
+    $Res Function(_$ExplorerUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExplorerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? settingsJson = freezed,
+    Object? displayOrder = freezed,
+  }) {
+    return _then(
+      _$ExplorerUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        settingsJson: freezed == settingsJson
+            ? _value.settingsJson
+            : settingsJson // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        displayOrder: freezed == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExplorerUpdateImpl implements _ExplorerUpdate {
+  const _$ExplorerUpdateImpl({
+    this.name,
+    @JsonKey(name: 'settingsJson') this.settingsJson,
+    @JsonKey(name: 'displayOrder') this.displayOrder,
+  });
+
+  factory _$ExplorerUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExplorerUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  final String? settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int? displayOrder;
+
+  @override
+  String toString() {
+    return 'ExplorerUpdate(name: $name, settingsJson: $settingsJson, displayOrder: $displayOrder)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExplorerUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.settingsJson, settingsJson) ||
+                other.settingsJson == settingsJson) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, name, settingsJson, displayOrder);
+
+  /// Create a copy of ExplorerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExplorerUpdateImplCopyWith<_$ExplorerUpdateImpl> get copyWith =>
+      __$$ExplorerUpdateImplCopyWithImpl<_$ExplorerUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExplorerUpdateImplToJson(this);
+  }
+}
+
+abstract class _ExplorerUpdate implements ExplorerUpdate {
+  const factory _ExplorerUpdate({
+    final String? name,
+    @JsonKey(name: 'settingsJson') final String? settingsJson,
+    @JsonKey(name: 'displayOrder') final int? displayOrder,
+  }) = _$ExplorerUpdateImpl;
+
+  factory _ExplorerUpdate.fromJson(Map<String, dynamic> json) =
+      _$ExplorerUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  String? get settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int? get displayOrder;
+
+  /// Create a copy of ExplorerUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExplorerUpdateImplCopyWith<_$ExplorerUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ExplorerOut _$ExplorerOutFromJson(Map<String, dynamic> json) {
+  return _ExplorerOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ExplorerOut {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'settingsJson')
+  String get settingsJson => throw _privateConstructorUsedError;
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ExplorerOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ExplorerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ExplorerOutCopyWith<ExplorerOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ExplorerOutCopyWith<$Res> {
+  factory $ExplorerOutCopyWith(
+    ExplorerOut value,
+    $Res Function(ExplorerOut) then,
+  ) = _$ExplorerOutCopyWithImpl<$Res, ExplorerOut>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'settingsJson') String settingsJson,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$ExplorerOutCopyWithImpl<$Res, $Val extends ExplorerOut>
+    implements $ExplorerOutCopyWith<$Res> {
+  _$ExplorerOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ExplorerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? settingsJson = null,
+    Object? displayOrder = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            settingsJson: null == settingsJson
+                ? _value.settingsJson
+                : settingsJson // ignore: cast_nullable_to_non_nullable
+                      as String,
+            displayOrder: null == displayOrder
+                ? _value.displayOrder
+                : displayOrder // ignore: cast_nullable_to_non_nullable
+                      as int,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ExplorerOutImplCopyWith<$Res>
+    implements $ExplorerOutCopyWith<$Res> {
+  factory _$$ExplorerOutImplCopyWith(
+    _$ExplorerOutImpl value,
+    $Res Function(_$ExplorerOutImpl) then,
+  ) = __$$ExplorerOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    @JsonKey(name: 'settingsJson') String settingsJson,
+    @JsonKey(name: 'displayOrder') int displayOrder,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$ExplorerOutImplCopyWithImpl<$Res>
+    extends _$ExplorerOutCopyWithImpl<$Res, _$ExplorerOutImpl>
+    implements _$$ExplorerOutImplCopyWith<$Res> {
+  __$$ExplorerOutImplCopyWithImpl(
+    _$ExplorerOutImpl _value,
+    $Res Function(_$ExplorerOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ExplorerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? settingsJson = null,
+    Object? displayOrder = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$ExplorerOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        settingsJson: null == settingsJson
+            ? _value.settingsJson
+            : settingsJson // ignore: cast_nullable_to_non_nullable
+                  as String,
+        displayOrder: null == displayOrder
+            ? _value.displayOrder
+            : displayOrder // ignore: cast_nullable_to_non_nullable
+                  as int,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ExplorerOutImpl extends _ExplorerOut {
+  const _$ExplorerOutImpl({
+    required this.id,
+    required this.name,
+    @JsonKey(name: 'settingsJson') required this.settingsJson,
+    @JsonKey(name: 'displayOrder') required this.displayOrder,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  }) : super._();
+
+  factory _$ExplorerOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ExplorerOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  final String settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  final int displayOrder;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'ExplorerOut(id: $id, name: $name, settingsJson: $settingsJson, displayOrder: $displayOrder, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ExplorerOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.settingsJson, settingsJson) ||
+                other.settingsJson == settingsJson) &&
+            (identical(other.displayOrder, displayOrder) ||
+                other.displayOrder == displayOrder) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    settingsJson,
+    displayOrder,
+    createdAt,
+    updatedAt,
+  );
+
+  /// Create a copy of ExplorerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ExplorerOutImplCopyWith<_$ExplorerOutImpl> get copyWith =>
+      __$$ExplorerOutImplCopyWithImpl<_$ExplorerOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ExplorerOutImplToJson(this);
+  }
+}
+
+abstract class _ExplorerOut extends ExplorerOut {
+  const factory _ExplorerOut({
+    required final String id,
+    required final String name,
+    @JsonKey(name: 'settingsJson') required final String settingsJson,
+    @JsonKey(name: 'displayOrder') required final int displayOrder,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$ExplorerOutImpl;
+  const _ExplorerOut._() : super._();
+
+  factory _ExplorerOut.fromJson(Map<String, dynamic> json) =
+      _$ExplorerOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(name: 'settingsJson')
+  String get settingsJson;
+  @override
+  @JsonKey(name: 'displayOrder')
+  int get displayOrder;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of ExplorerOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ExplorerOutImplCopyWith<_$ExplorerOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

@@ -6395,5 +6395,154 @@
   "expensesStatisticsAmountsEmpty": "No amount data for this filter.",
   "@expensesStatisticsAmountsEmpty": {
     "description": "Empty state for the amounts chart"
+  },
+
+  "expensesExplorersTitle": "Explorers",
+  "@expensesExplorersTitle": {
+    "description": "Screen title for the explorers list"
+  },
+  "expensesExplorersLoadError": "Could not load explorers.",
+  "@expensesExplorersLoadError": {
+    "description": "Error message when the explorers list fails to load"
+  },
+  "expensesExplorersEmpty": "No explorers yet",
+  "@expensesExplorersEmpty": {
+    "description": "Empty state headline for the explorers list"
+  },
+  "expensesExplorersEmptyBody": "Save a statistics query as an explorer and re-run it any time from here.",
+  "@expensesExplorersEmptyBody": {
+    "description": "Empty state body for the explorers list"
+  },
+  "expensesAddExplorerCta": "New explorer",
+  "@expensesAddExplorerCta": {
+    "description": "FAB / button label to create a new explorer"
+  },
+  "expensesExplorerFormCreateTitle": "New explorer",
+  "@expensesExplorerFormCreateTitle": {
+    "description": "Form title when creating a new explorer"
+  },
+  "expensesExplorerFormEditTitle": "Edit explorer",
+  "@expensesExplorerFormEditTitle": {
+    "description": "Form title when editing an existing explorer"
+  },
+  "expensesExplorerNameLabel": "Name",
+  "@expensesExplorerNameLabel": {
+    "description": "Label for the explorer name field"
+  },
+  "expensesExplorerChartTypeLabel": "Chart type",
+  "@expensesExplorerChartTypeLabel": {
+    "description": "Label for the chart-type dropdown"
+  },
+  "expensesExplorerChartTypeCategory": "Category breakdown",
+  "@expensesExplorerChartTypeCategory": {
+    "description": "Display label for chartType=category"
+  },
+  "expensesExplorerChartTypeTrend": "Monthly trend",
+  "@expensesExplorerChartTypeTrend": {
+    "description": "Display label for chartType=trend"
+  },
+  "expensesExplorerChartTypeAsset": "Asset trends",
+  "@expensesExplorerChartTypeAsset": {
+    "description": "Display label for chartType=asset"
+  },
+  "expensesExplorerChartTypeSankey": "Income → expense flow",
+  "@expensesExplorerChartTypeSankey": {
+    "description": "Display label for chartType=sankey"
+  },
+  "expensesExplorerChartTypeHeatmap": "Activity heatmap",
+  "@expensesExplorerChartTypeHeatmap": {
+    "description": "Display label for chartType=heatmap"
+  },
+  "expensesExplorerDescriptionLabel": "Description (optional)",
+  "@expensesExplorerDescriptionLabel": {
+    "description": "Label for the description text field"
+  },
+  "expensesExplorerDisplayOrderLabel": "Display order",
+  "@expensesExplorerDisplayOrderLabel": {
+    "description": "Label for the displayOrder field"
+  },
+  "expensesExplorerStartTimeLabel": "Start date",
+  "@expensesExplorerStartTimeLabel": {
+    "description": "Label for the start date picker"
+  },
+  "expensesExplorerEndTimeLabel": "End date",
+  "@expensesExplorerEndTimeLabel": {
+    "description": "Label for the end date picker"
+  },
+  "expensesExplorerTypeLabel": "Transaction type",
+  "@expensesExplorerTypeLabel": {
+    "description": "Label for the transaction type filter dropdown"
+  },
+  "expensesExplorerFavoriteLabel": "Mark as favorite",
+  "@expensesExplorerFavoriteLabel": {
+    "description": "Label for the favorite toggle"
+  },
+  "expensesExplorerPinnedLabel": "Pin to top",
+  "@expensesExplorerPinnedLabel": {
+    "description": "Label for the pin toggle"
+  },
+  "expensesExplorerSave": "Save",
+  "@expensesExplorerSave": {
+    "description": "Save button on the explorer form"
+  },
+  "expensesExplorerSaveError": "Could not save the explorer.",
+  "@expensesExplorerSaveError": {
+    "description": "Error message when saving an explorer fails"
+  },
+  "expensesExplorerDeleteCta": "Delete",
+  "@expensesExplorerDeleteCta": {
+    "description": "Delete button on the explorer form"
+  },
+  "expensesExplorerDeleteConfirmTitle": "Delete explorer?",
+  "@expensesExplorerDeleteConfirmTitle": {
+    "description": "Title of the delete confirmation dialog"
+  },
+  "expensesExplorerDeleteConfirmBody": "This will permanently remove the explorer and its results.",
+  "@expensesExplorerDeleteConfirmBody": {
+    "description": "Body of the delete confirmation dialog"
+  },
+  "expensesExplorerCancel": "Cancel",
+  "@expensesExplorerCancel": {
+    "description": "Cancel button"
+  },
+  "expensesExplorerResultsTitle": "Explorer results",
+  "@expensesExplorerResultsTitle": {
+    "description": "Screen title for the explorer results viewer"
+  },
+  "expensesExplorerResultsColumnDimension": "Dimension",
+  "@expensesExplorerResultsColumnDimension": {
+    "description": "DataTable column header for the dimension name"
+  },
+  "expensesExplorerResultsColumnIncome": "Income",
+  "@expensesExplorerResultsColumnIncome": {
+    "description": "DataTable column header for total income"
+  },
+  "expensesExplorerResultsColumnExpense": "Expense",
+  "@expensesExplorerResultsColumnExpense": {
+    "description": "DataTable column header for total expense"
+  },
+  "expensesExplorerResultsColumnNet": "Net",
+  "@expensesExplorerResultsColumnNet": {
+    "description": "DataTable column header for net amount"
+  },
+  "expensesExplorerResultsColumnCount": "Count",
+  "@expensesExplorerResultsColumnCount": {
+    "description": "DataTable column header for transaction count"
+  },
+  "expensesExplorerResultsEmpty": "No results yet",
+  "@expensesExplorerResultsEmpty": {
+    "description": "Empty state for the results viewer"
+  },
+  "expensesExplorerResultsEmptyBody": "Re-run this explorer to populate rows.",
+  "@expensesExplorerResultsEmptyBody": {
+    "description": "Empty state body for the results viewer"
+  },
+  "expensesExplorerResultsLoadError": "Could not load results.",
+  "@expensesExplorerResultsLoadError": {
+    "description": "Error message when the results viewer fails to load"
+  },
+  "expensesExplorerResultsRerun": "Re-run",
+  "@expensesExplorerResultsRerun": {
+    "description": "Re-run button on the results screen"
   }
 }

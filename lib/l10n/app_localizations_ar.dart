@@ -9313,4 +9313,118 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get expensesStatisticsAmountsEmpty =>
       'لا توجد بيانات مبالغ لهذا التصفية.';
+
+  @override
+  String get expensesExplorersTitle => 'المستكشفات';
+
+  @override
+  String get expensesExplorersLoadError => 'تعذّر تحميل المستكشفات.';
+
+  @override
+  String get expensesExplorersEmpty => 'لا توجد مستكشفات بعد';
+
+  @override
+  String get expensesExplorersEmptyBody =>
+      'احفظ استعلام إحصاءات كمستشف وأعد تشغيله من هنا في أي وقت.';
+
+  @override
+  String get expensesAddExplorerCta => 'مستكشف جديد';
+
+  @override
+  String get expensesExplorerFormCreateTitle => 'مستكشف جديد';
+
+  @override
+  String get expensesExplorerFormEditTitle => 'تعديل المستكشف';
+
+  @override
+  String get expensesExplorerNameLabel => 'الاسم';
+
+  @override
+  String get expensesExplorerChartTypeLabel => 'نوع الرسم البياني';
+
+  @override
+  String get expensesExplorerChartTypeCategory => 'توزيع الفئات';
+
+  @override
+  String get expensesExplorerChartTypeTrend => 'الاتجاه الشهري';
+
+  @override
+  String get expensesExplorerChartTypeAsset => 'اتجاهات الأصول';
+
+  @override
+  String get expensesExplorerChartTypeSankey => 'تدفق الدخل → المصروف';
+
+  @override
+  String get expensesExplorerChartTypeHeatmap => 'خريطة النشاط الحرارية';
+
+  @override
+  String get expensesExplorerDescriptionLabel => 'الوصف (اختياري)';
+
+  @override
+  String get expensesExplorerDisplayOrderLabel => 'ترتيب العرض';
+
+  @override
+  String get expensesExplorerStartTimeLabel => 'تاريخ البدء';
+
+  @override
+  String get expensesExplorerEndTimeLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get expensesExplorerTypeLabel => 'نوع المعاملة';
+
+  @override
+  String get expensesExplorerFavoriteLabel => 'وضع علامة كمفضلة';
+
+  @override
+  String get expensesExplorerPinnedLabel => 'تثبيت في الأعلى';
+
+  @override
+  String get expensesExplorerSave => 'حفظ';
+
+  @override
+  String get expensesExplorerSaveError => 'تعذّر حفظ المستكشف.';
+
+  @override
+  String get expensesExplorerDeleteCta => 'حذف';
+
+  @override
+  String get expensesExplorerDeleteConfirmTitle => 'حذف المستكشف؟';
+
+  @override
+  String get expensesExplorerDeleteConfirmBody =>
+      'سيؤدي ذلك إلى إزالة المستكشف ونتائجه نهائيًا.';
+
+  @override
+  String get expensesExplorerCancel => 'إلغاء';
+
+  @override
+  String get expensesExplorerResultsTitle => 'نتائج المستكشف';
+
+  @override
+  String get expensesExplorerResultsColumnDimension => 'البُعد';
+
+  @override
+  String get expensesExplorerResultsColumnIncome => 'الدخل';
+
+  @override
+  String get expensesExplorerResultsColumnExpense => 'المصروف';
+
+  @override
+  String get expensesExplorerResultsColumnNet => 'الصافي';
+
+  @override
+  String get expensesExplorerResultsColumnCount => 'العدد';
+
+  @override
+  String get expensesExplorerResultsEmpty => 'لا توجد نتائج بعد';
+
+  @override
+  String get expensesExplorerResultsEmptyBody =>
+      'أعد تشغيل هذا المستكشف لملء الصفوف.';
+
+  @override
+  String get expensesExplorerResultsLoadError => 'تعذّر تحميل النتائج.';
+
+  @override
+  String get expensesExplorerResultsRerun => 'إعادة التشغيل';
 }

@@ -1,6 +1,8 @@
 // Expenses module — Freezed models aligned with Hoomi backend v1.0.0.
 // ignore_for_file: invalid_annotation_target
 
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'expenses_models.freezed.dart';
@@ -1223,6 +1225,121 @@ enum AmountsGroupBy {
         return 'tag';
     }
   }
+}
+
+// ─── Explorers (Phase 109 — MOD-12) ──────────────────────────────────────────
+
+enum ExplorerChartType {
+  @JsonValue('category')
+  category,
+  @JsonValue('trend')
+  trend,
+  @JsonValue('asset')
+  asset,
+  @JsonValue('sankey')
+  sankey,
+  @JsonValue('heatmap')
+  heatmap;
+
+  String get wireValue {
+    switch (this) {
+      case ExplorerChartType.category:
+        return 'category';
+      case ExplorerChartType.trend:
+        return 'trend';
+      case ExplorerChartType.asset:
+        return 'asset';
+      case ExplorerChartType.sankey:
+        return 'sankey';
+      case ExplorerChartType.heatmap:
+        return 'heatmap';
+    }
+  }
+}
+
+/// In-memory representation of the JSON-string blob stored in
+/// `ExplorerOut.settingsJson`. See OpenAPI Appendix B.
+@freezed
+class ExplorerSettings with _$ExplorerSettings {
+  const ExplorerSettings._();
+
+  const factory ExplorerSettings({
+    @JsonKey(name: 'chartType') required ExplorerChartType chartType,
+    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'startTime') int? startTime,
+    @JsonKey(name: 'endTime') int? endTime,
+    @JsonKey(name: 'accountIds') List<String>? accountIds,
+    @JsonKey(name: 'categoryIds') List<String>? categoryIds,
+    @JsonKey(name: 'tagIds') List<String>? tagIds,
+    @JsonKey(name: 'type') TransactionType? type,
+    @JsonKey(name: 'favorite') bool? isFavorite,
+    @JsonKey(name: 'pinned') bool? isPinned,
+    @JsonKey(name: 'shared') bool? isShared,
+    @JsonKey(name: 'accountScope') List<String>? accountScope,
+  }) = _ExplorerSettings;
+
+  factory ExplorerSettings.fromJson(Map<String, dynamic> json) =>
+      _$ExplorerSettingsFromJson(json);
+
+  /// Serialise to the JSON-string wire shape stored in `settingsJson`.
+  String encode() => jsonEncode(toJson());
+
+  static ExplorerSettings decode(String s) {
+    final raw = jsonDecode(s);
+    if (raw is! Map<String, dynamic>) {
+      throw FormatException(
+        'ExplorerSettings expected JSON object, got ${raw.runtimeType}',
+      );
+    }
+    return ExplorerSettings.fromJson(raw);
+  }
+}
+
+@freezed
+class ExplorerCreate with _$ExplorerCreate {
+  const factory ExplorerCreate({
+    required String name,
+    @JsonKey(name: 'settingsJson') required String settingsJson,
+    @JsonKey(name: 'displayOrder') required int displayOrder,
+  }) = _ExplorerCreate;
+
+  factory ExplorerCreate.fromJson(Map<String, dynamic> json) =>
+      _$ExplorerCreateFromJson(json);
+}
+
+@freezed
+class ExplorerUpdate with _$ExplorerUpdate {
+  const factory ExplorerUpdate({
+    String? name,
+    @JsonKey(name: 'settingsJson') String? settingsJson,
+    @JsonKey(name: 'displayOrder') int? displayOrder,
+  }) = _ExplorerUpdate;
+
+  factory ExplorerUpdate.fromJson(Map<String, dynamic> json) =>
+      _$ExplorerUpdateFromJson(json);
+}
+
+@freezed
+class ExplorerOut with _$ExplorerOut {
+  const ExplorerOut._();
+
+  const factory ExplorerOut({
+    required String id,
+    required String name,
+    @JsonKey(name: 'settingsJson') required String settingsJson,
+    @JsonKey(name: 'displayOrder') required int displayOrder,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _ExplorerOut;
+
+  factory ExplorerOut.fromJson(Map<String, dynamic> json) =>
+      _$ExplorerOutFromJson(json);
+
+  /// Parsed view of `settingsJson`. Throws `FormatException` on malformed JSON.
+  ExplorerSettings get decodedSettings =>
+      ExplorerSettings.decode(settingsJson);
 }
 
 // ─── Private Serialization Helpers ───────────────────────────────────────────

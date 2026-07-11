@@ -134,6 +134,9 @@ import '../../features/expenses/ui/expenses_template_form_screen.dart';
 import '../../features/expenses/ui/expenses_exchange_rates_screen.dart';
 import '../../features/expenses/ui/expenses_import_screen.dart';
 import '../../features/expenses/ui/expenses_statistics_screen.dart';
+import '../../features/expenses/ui/expenses_explorers_screen.dart';
+import '../../features/expenses/ui/expenses_explorer_form_screen.dart';
+import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -941,6 +944,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 path: 'expenses/statistics',
                 builder: (c, s) => const ExpensesStatisticsScreen(),
               ),
+              GoRoute(
+                path: 'expenses/explorers',
+                builder: (c, s) => const ExpensesExplorersScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'create',
+                    builder: (c, s) => const ExpensesExplorerFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':explorerId/edit',
+                    builder: (c, s) => ExpensesExplorerFormScreen(
+                      explorerId: s.pathParameters['explorerId']!,
+                    ),
+                  ),
+                  GoRoute(
+                    path: ':explorerId/results',
+                    builder: (c, s) => ExpensesExplorerResultsScreen(
+                      explorerId: s.pathParameters['explorerId']!,
+                    ),
+                  ),
+                ],
+              ),
               // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
               GoRoute(
                 path: AppRoutes.subscriptions,
@@ -1417,6 +1442,14 @@ abstract final class AppRoutes {
   // Expenses — Statistics dashboard (Phase 108)
   static const String expensesStatistics = '/expenses/statistics';
 
+  // Expenses — Explorers (Phase 109)
+  static const String expensesExplorers = '/expenses/explorers';
+  static String expensesExplorersCreate() => '/expenses/explorers/create';
+  static String expensesExplorerEdit(String id) =>
+      '/expenses/explorers/$id/edit';
+  static String expensesExplorerResults(String id) =>
+      '/expenses/explorers/$id/results';
+
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';
   static String recurringRuleCreate() => '/expenses/recurring-rules/create';
@@ -1496,6 +1529,7 @@ const _protectedPaths = <String>{
   AppRoutes.expensesExchangeRates,
   AppRoutes.expensesImport,
   AppRoutes.expensesStatistics,
+  AppRoutes.expensesExplorers,
   AppRoutes.utilities,
   AppRoutes.utilitiesMeterCreate,
   '/utilities/meters',

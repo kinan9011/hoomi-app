@@ -9342,4 +9342,118 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expensesStatisticsAmountsEmpty =>
       'No amount data for this filter.';
+
+  @override
+  String get expensesExplorersTitle => 'Explorers';
+
+  @override
+  String get expensesExplorersLoadError => 'Could not load explorers.';
+
+  @override
+  String get expensesExplorersEmpty => 'No explorers yet';
+
+  @override
+  String get expensesExplorersEmptyBody =>
+      'Save a statistics query as an explorer and re-run it any time from here.';
+
+  @override
+  String get expensesAddExplorerCta => 'New explorer';
+
+  @override
+  String get expensesExplorerFormCreateTitle => 'New explorer';
+
+  @override
+  String get expensesExplorerFormEditTitle => 'Edit explorer';
+
+  @override
+  String get expensesExplorerNameLabel => 'Name';
+
+  @override
+  String get expensesExplorerChartTypeLabel => 'Chart type';
+
+  @override
+  String get expensesExplorerChartTypeCategory => 'Category breakdown';
+
+  @override
+  String get expensesExplorerChartTypeTrend => 'Monthly trend';
+
+  @override
+  String get expensesExplorerChartTypeAsset => 'Asset trends';
+
+  @override
+  String get expensesExplorerChartTypeSankey => 'Income → expense flow';
+
+  @override
+  String get expensesExplorerChartTypeHeatmap => 'Activity heatmap';
+
+  @override
+  String get expensesExplorerDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get expensesExplorerDisplayOrderLabel => 'Display order';
+
+  @override
+  String get expensesExplorerStartTimeLabel => 'Start date';
+
+  @override
+  String get expensesExplorerEndTimeLabel => 'End date';
+
+  @override
+  String get expensesExplorerTypeLabel => 'Transaction type';
+
+  @override
+  String get expensesExplorerFavoriteLabel => 'Mark as favorite';
+
+  @override
+  String get expensesExplorerPinnedLabel => 'Pin to top';
+
+  @override
+  String get expensesExplorerSave => 'Save';
+
+  @override
+  String get expensesExplorerSaveError => 'Could not save the explorer.';
+
+  @override
+  String get expensesExplorerDeleteCta => 'Delete';
+
+  @override
+  String get expensesExplorerDeleteConfirmTitle => 'Delete explorer?';
+
+  @override
+  String get expensesExplorerDeleteConfirmBody =>
+      'This will permanently remove the explorer and its results.';
+
+  @override
+  String get expensesExplorerCancel => 'Cancel';
+
+  @override
+  String get expensesExplorerResultsTitle => 'Explorer results';
+
+  @override
+  String get expensesExplorerResultsColumnDimension => 'Dimension';
+
+  @override
+  String get expensesExplorerResultsColumnIncome => 'Income';
+
+  @override
+  String get expensesExplorerResultsColumnExpense => 'Expense';
+
+  @override
+  String get expensesExplorerResultsColumnNet => 'Net';
+
+  @override
+  String get expensesExplorerResultsColumnCount => 'Count';
+
+  @override
+  String get expensesExplorerResultsEmpty => 'No results yet';
+
+  @override
+  String get expensesExplorerResultsEmptyBody =>
+      'Re-run this explorer to populate rows.';
+
+  @override
+  String get expensesExplorerResultsLoadError => 'Could not load results.';
+
+  @override
+  String get expensesExplorerResultsRerun => 'Re-run';
 }

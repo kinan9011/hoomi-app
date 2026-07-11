@@ -1136,6 +1136,90 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
+  // ─── Explorers (Phase 109, API-12) ────────────────────────────────────────
+
+  Future<List<ExplorerOut>> fetchExplorers({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.explorers,
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(ExplorerOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<ExplorerOut> createExplorer(
+    ExplorerCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.explorers,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExplorerOut.fromJson(response.data ?? const {});
+  }
+
+  Future<ExplorerOut> fetchExplorer(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.explorer(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExplorerOut.fromJson(response.data ?? const {});
+  }
+
+  Future<ExplorerOut> updateExplorer(
+    String id,
+    ExplorerUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.explorer(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ExplorerOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteExplorer(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.explorer(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<List<AmountsQueryRow>> fetchExplorerResults(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.explorerResults(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(AmountsQueryRow.fromJson)
+        .toList(growable: false);
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

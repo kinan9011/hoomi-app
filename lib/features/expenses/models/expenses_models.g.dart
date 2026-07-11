@@ -1348,3 +1348,101 @@ Map<String, dynamic> _$$AmountsQueryRowImplToJson(
   'net': instance.net,
   'transactionCount': instance.transactionCount,
 };
+
+_$ExplorerSettingsImpl _$$ExplorerSettingsImplFromJson(
+  Map<String, dynamic> json,
+) => _$ExplorerSettingsImpl(
+  chartType: $enumDecode(_$ExplorerChartTypeEnumMap, json['chartType']),
+  description: json['description'] as String?,
+  startTime: (json['startTime'] as num?)?.toInt(),
+  endTime: (json['endTime'] as num?)?.toInt(),
+  accountIds: (json['accountIds'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  categoryIds: (json['categoryIds'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  tagIds: (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  type: $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']),
+  isFavorite: json['favorite'] as bool?,
+  isPinned: json['pinned'] as bool?,
+  isShared: json['shared'] as bool?,
+  accountScope: (json['accountScope'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+);
+
+Map<String, dynamic> _$$ExplorerSettingsImplToJson(
+  _$ExplorerSettingsImpl instance,
+) => <String, dynamic>{
+  'chartType': _$ExplorerChartTypeEnumMap[instance.chartType]!,
+  'description': instance.description,
+  'startTime': instance.startTime,
+  'endTime': instance.endTime,
+  'accountIds': instance.accountIds,
+  'categoryIds': instance.categoryIds,
+  'tagIds': instance.tagIds,
+  'type': _$TransactionTypeEnumMap[instance.type],
+  'favorite': instance.isFavorite,
+  'pinned': instance.isPinned,
+  'shared': instance.isShared,
+  'accountScope': instance.accountScope,
+};
+
+const _$ExplorerChartTypeEnumMap = {
+  ExplorerChartType.category: 'category',
+  ExplorerChartType.trend: 'trend',
+  ExplorerChartType.asset: 'asset',
+  ExplorerChartType.sankey: 'sankey',
+  ExplorerChartType.heatmap: 'heatmap',
+};
+
+_$ExplorerCreateImpl _$$ExplorerCreateImplFromJson(Map<String, dynamic> json) =>
+    _$ExplorerCreateImpl(
+      name: json['name'] as String,
+      settingsJson: json['settingsJson'] as String,
+      displayOrder: (json['displayOrder'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$ExplorerCreateImplToJson(
+  _$ExplorerCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'settingsJson': instance.settingsJson,
+  'displayOrder': instance.displayOrder,
+};
+
+_$ExplorerUpdateImpl _$$ExplorerUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$ExplorerUpdateImpl(
+      name: json['name'] as String?,
+      settingsJson: json['settingsJson'] as String?,
+      displayOrder: (json['displayOrder'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$ExplorerUpdateImplToJson(
+  _$ExplorerUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'settingsJson': instance.settingsJson,
+  'displayOrder': instance.displayOrder,
+};
+
+_$ExplorerOutImpl _$$ExplorerOutImplFromJson(Map<String, dynamic> json) =>
+    _$ExplorerOutImpl(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      settingsJson: json['settingsJson'] as String,
+      displayOrder: (json['displayOrder'] as num).toInt(),
+      createdAt: _nullableDateTimeFromJson(json['createdAt']),
+      updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+    );
+
+Map<String, dynamic> _$$ExplorerOutImplToJson(_$ExplorerOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'settingsJson': instance.settingsJson,
+      'displayOrder': instance.displayOrder,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };

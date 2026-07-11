@@ -17311,6 +17311,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No amount data for this filter.'**
   String get expensesStatisticsAmountsEmpty;
+
+  /// Screen title for the explorers list
+  ///
+  /// In en, this message translates to:
+  /// **'Explorers'**
+  String get expensesExplorersTitle;
+
+  /// Error message when the explorers list fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load explorers.'**
+  String get expensesExplorersLoadError;
+
+  /// Empty state headline for the explorers list
+  ///
+  /// In en, this message translates to:
+  /// **'No explorers yet'**
+  String get expensesExplorersEmpty;
+
+  /// Empty state body for the explorers list
+  ///
+  /// In en, this message translates to:
+  /// **'Save a statistics query as an explorer and re-run it any time from here.'**
+  String get expensesExplorersEmptyBody;
+
+  /// FAB / button label to create a new explorer
+  ///
+  /// In en, this message translates to:
+  /// **'New explorer'**
+  String get expensesAddExplorerCta;
+
+  /// Form title when creating a new explorer
+  ///
+  /// In en, this message translates to:
+  /// **'New explorer'**
+  String get expensesExplorerFormCreateTitle;
+
+  /// Form title when editing an existing explorer
+  ///
+  /// In en, this message translates to:
+  /// **'Edit explorer'**
+  String get expensesExplorerFormEditTitle;
+
+  /// Label for the explorer name field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get expensesExplorerNameLabel;
+
+  /// Label for the chart-type dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Chart type'**
+  String get expensesExplorerChartTypeLabel;
+
+  /// Display label for chartType=category
+  ///
+  /// In en, this message translates to:
+  /// **'Category breakdown'**
+  String get expensesExplorerChartTypeCategory;
+
+  /// Display label for chartType=trend
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly trend'**
+  String get expensesExplorerChartTypeTrend;
+
+  /// Display label for chartType=asset
+  ///
+  /// In en, this message translates to:
+  /// **'Asset trends'**
+  String get expensesExplorerChartTypeAsset;
+
+  /// Display label for chartType=sankey
+  ///
+  /// In en, this message translates to:
+  /// **'Income → expense flow'**
+  String get expensesExplorerChartTypeSankey;
+
+  /// Display label for chartType=heatmap
+  ///
+  /// In en, this message translates to:
+  /// **'Activity heatmap'**
+  String get expensesExplorerChartTypeHeatmap;
+
+  /// Label for the description text field
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get expensesExplorerDescriptionLabel;
+
+  /// Label for the displayOrder field
+  ///
+  /// In en, this message translates to:
+  /// **'Display order'**
+  String get expensesExplorerDisplayOrderLabel;
+
+  /// Label for the start date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get expensesExplorerStartTimeLabel;
+
+  /// Label for the end date picker
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get expensesExplorerEndTimeLabel;
+
+  /// Label for the transaction type filter dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction type'**
+  String get expensesExplorerTypeLabel;
+
+  /// Label for the favorite toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as favorite'**
+  String get expensesExplorerFavoriteLabel;
+
+  /// Label for the pin toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to top'**
+  String get expensesExplorerPinnedLabel;
+
+  /// Save button on the explorer form
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get expensesExplorerSave;
+
+  /// Error message when saving an explorer fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the explorer.'**
+  String get expensesExplorerSaveError;
+
+  /// Delete button on the explorer form
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expensesExplorerDeleteCta;
+
+  /// Title of the delete confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete explorer?'**
+  String get expensesExplorerDeleteConfirmTitle;
+
+  /// Body of the delete confirmation dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently remove the explorer and its results.'**
+  String get expensesExplorerDeleteConfirmBody;
+
+  /// Cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get expensesExplorerCancel;
+
+  /// Screen title for the explorer results viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer results'**
+  String get expensesExplorerResultsTitle;
+
+  /// DataTable column header for the dimension name
+  ///
+  /// In en, this message translates to:
+  /// **'Dimension'**
+  String get expensesExplorerResultsColumnDimension;
+
+  /// DataTable column header for total income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get expensesExplorerResultsColumnIncome;
+
+  /// DataTable column header for total expense
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expensesExplorerResultsColumnExpense;
+
+  /// DataTable column header for net amount
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get expensesExplorerResultsColumnNet;
+
+  /// DataTable column header for transaction count
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get expensesExplorerResultsColumnCount;
+
+  /// Empty state for the results viewer
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet'**
+  String get expensesExplorerResultsEmpty;
+
+  /// Empty state body for the results viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Re-run this explorer to populate rows.'**
+  String get expensesExplorerResultsEmptyBody;
+
+  /// Error message when the results viewer fails to load
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load results.'**
+  String get expensesExplorerResultsLoadError;
+
+  /// Re-run button on the results screen
+  ///
+  /// In en, this message translates to:
+  /// **'Re-run'**
+  String get expensesExplorerResultsRerun;
 }
 
 class _AppLocalizationsDelegate
