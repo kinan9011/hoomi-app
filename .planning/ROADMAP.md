@@ -929,11 +929,13 @@ Plans:
 **Depends on:** Nothing (must run first — provides global error infrastructure all subsequent phases depend on)
 **Requirements:** SEC-01, SEC-02, SEC-04, OPS-01, PROD-01
 **Success Criteria** (what must be TRUE):
+
   1. WebSocket connection URI logged during debug shows no `token=` query parameter (SEC-01)
   2. Release APK/AAB is signed with the production keystore — `apksigner verify --print-certs` shows the production certificate fingerprint, not the debug one (SEC-02)
   3. `lib/core/env.dart` default API URL is `https://api.hoomi.app`; a release-mode assertion throws if the URL scheme is not `https` (SEC-04)
   4. `main.dart` wraps `runApp` in `runZonedGuarded` with `FlutterError.onError` and `PlatformDispatcher.instance.onError` both forwarding to crash reporter (OPS-01)
   5. `pubspec.yaml` includes `sentry_flutter`; `SentryFlutter.init` wraps `runApp`; Sentry DSN is injected via `--dart-define=SENTRY_DSN` (PROD-01)
+
 **Plans**: [66-PLAN.md](.planning/phases/66-critical-release-blockers/66-PLAN.md) — 4 tasks, planned 2026-06-13
 
 ### Phase 67: Security Hardening
@@ -942,12 +944,14 @@ Plans:
 **Depends on:** Phase 66 (builds on OPS-01 global error handler)
 **Requirements:** SEC-03, SEC-05, SEC-06, SEC-07, SEC-08, SEC-09
 **Success Criteria** (what must be TRUE):
+
   1. A 401 response from any API endpoint silently refreshes the token and retries the original request; only if refresh itself fails does the app log out (SEC-03)
   2. No WebSocket URI containing query parameters appears in any log output — the logged URI shows path only (SEC-05)
   3. `flutter_secure_storage` is initialized with `AndroidOptions(encryptedSharedPreferences: true)` and `IOSOptions(accessibility: first_unlock)` — verified by reading the `AndroidManifest.xml` for encrypted-shared-prefs flag (SEC-06)
   4. `android/app/src/main/res/xml/network_security_config.xml` exists with cleartext blocked; `AndroidManifest.xml` references it via `android:networkSecurityConfig` (SEC-07)
   5. `android/app/build.gradle.kts` release block has `isMinifyEnabled = true` and `isShrinkResources = true` with a ProGuard rules file present (SEC-08)
   6. `lib/core/api/interceptors/auth_interceptor.dart` sends `Authorization: Bearer $token` (RFC 6750) — no bare token without `Bearer ` prefix (SEC-09)
+
 **Plans**: [67-PLAN.md](.planning/phases/67-security-hardening/67-PLAN.md) — 6 tasks, planned 2026-06-13
 
 ### Phase 68: Architecture & Memory
@@ -956,11 +960,13 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05
 **Success Criteria** (what must be TRUE):
+
   1. `lib/core/events/` directory exists with an abstract `EventBus` interface; `websocket_provider.dart` emits typed events through it; no `core/` file imports from `features/` (ARCH-01)
   2. All 18 family providers (detail screens, tab controllers, floor plan, meal plan, shared viewer) have `.autoDispose` modifier — verified by grep finding zero `.family` providers without `.autoDispose` in `lib/features/` (ARCH-02)
   3. `dioProvider` watches `serverConfigProvider`; changing the server URL in Settings causes subsequent API calls to use the new base URL without app restart (ARCH-03)
   4. WebSocket event routing dispatches through the event bus interface rather than calling feature controllers directly (ARCH-04)
   5. Router redirect callbacks use `RouterNotifier` pattern — no `ProviderScope.containerOf` call exists in `lib/core/routing/` (ARCH-05)
+
 **Plans:** 3 plans
 Plans:
 
@@ -974,12 +980,15 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** BUG-01, BUG-02, BUG-03, BUG-04, BUG-05
 **Success Criteria** (what must be TRUE):
+
   1. `websocket_service.dart` sets `connectionState` to `connected` only after `_channel.ready` resolves (WS handshake complete), not before — `_channel.ready.then((_) { if (!_disposed) connectionState.value = WsConnectionState.connected; })` (BUG-01)
   2. `PaymentRepository` has no `static` subscription field; IAP subscription is an instance field cleaned up in `ref.onDispose` (BUG-02)
   3. A Dio interceptor catches HTTP 401 globally and calls `authControllerProvider.notifier.logout()` before re-throwing — no screen-level 401 handling is needed (BUG-03)
   4. `grep -r '!' lib/` finds no forced unwraps on `state.detail`, `repaintKey.currentContext`, or `byteData` — all replaced with null-safe alternatives (BUG-04)
   5. `_scheduleUserFetchRetry` uses exponential backoff: 2 s → 4 s → 8 s → 16 s → 32 s → max 64 s (5 retries max, reset on success) (BUG-05)
+
 **Plans**: 2 plans
+
 - [ ] 69-01-PLAN.md — Runtime lifecycle bugs: WS connected-state race (BUG-01), IAP subscription leak (BUG-02), auth retry backoff (BUG-05)
 - [ ] 69-02-PLAN.md — Defensive coding: 401 interceptor chain (BUG-03), forced unwrap crashes (BUG-04)
 
@@ -989,10 +998,12 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** PERF-01, PERF-02, PERF-03, PERF-04
 **Success Criteria** (what must be TRUE):
+
   1. No `Image.network` calls exist anywhere in `lib/` — all replaced with `CachedNetworkImage` with shimmer placeholder and error widget (PERF-01)
   2. Dashboard `SliverChildListDelegate` is replaced with `SliverChildBuilderDelegate` or individual `SliverToBoxAdapter` widgets — verified in `lib/features/dashboard/` (PERF-02)
   3. Image URLs served to `CachedNetworkImage` include resize/quality query parameters when the backend supports thumbnails (PERF-03)
   4. A single `Env.SEARCH_DEBOUNCE_MSEC` constant exists in `lib/core/env.dart`; no hardcoded debounce millisecond literals remain in `lib/` (PERF-04)
+
 **Plans**: TBD
 
 ### Phase 71: CI/CD & Environment
@@ -1001,10 +1012,12 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** TEST-02, PROD-04, PROD-05
 **Success Criteria** (what must be TRUE):
+
   1. `.github/workflows/ci.yml` exists and passes on push — runs `flutter pub get`, `flutter analyze`, and `flutter test` (TEST-02)
   2. Three build flavor scripts (`run_dev.sh`, `run_staging.sh`, `run_prod.sh`) exist at repo root; each passes the correct `--dart-define` presets for its environment (PROD-05)
   3. CI pipeline includes a release build job that runs `flutter build appbundle --release` with signing config injected from repository secrets (PROD-04)
   4. A passing CI badge is visible in the repository (green workflow run exists) (TEST-02)
+
 **Plans**: TBD
 
 ### Phase 72: Testing Coverage
@@ -1013,10 +1026,12 @@ Plans:
 **Depends on:** Phase 71 (tests run in CI)
 **Requirements:** TEST-01, TEST-03
 **Success Criteria** (what must be TRUE):
+
   1. `test/features/` contains test files for all 7 previously untested modules: `food`, `onboarding`, `recipes`, `shared`, `shopping`, `subscription_tracker`, `supplies` (TEST-01)
   2. `flutter test` passes with 0 failures across all new test files (TEST-01)
   3. `integration_test/` directory exists with at minimum: `auth_flow_test.dart`, `items_crud_test.dart`, `admin_access_test.dart` (TEST-03)
   4. Integration tests are wired into the CI pipeline and pass (TEST-03)
+
 **Plans**: TBD
 
 ### Phase 73: Input Validation & Security
@@ -1025,6 +1040,7 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** SEC-10, SEC-11, SEC-12, SEC-13, SEC-14, SEC-15, SEC-20
 **Success Criteria** (what must be TRUE):
+
   1. Production API requests fail with a certificate error if the server certificate does not match the pinned SHA-256 fingerprint (SEC-10)
   2. `AndroidManifest.xml` has `android:allowBackup="false"` or a `backup_rules.xml` that excludes shared preferences and databases (SEC-11)
   3. The `hoomi://` deep link intent filter has `android:host="subscription"` — no broad unscoped handler remains (SEC-12)
@@ -1032,6 +1048,7 @@ Plans:
   5. Email fields validate against `^[^@\s]+@[^@\s]+\.[^@\s]+$` — submitting `user@` or `user` shows an inline error (SEC-14)
   6. File upload dialogs reject files over 25 MB (attachments) or 5 MB (CSV) and show an error before constructing `FormData` (SEC-15)
   7. Deep link handler extracts `subscriptionId` and rejects it with an error state if it does not match UUID format `[0-9a-f]{8}-[0-9a-f]{4}-...` (SEC-20)
+
 **Plans**: TBD
 
 ### Phase 74: Code Quality & L10n
@@ -1040,14 +1057,17 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** CQ-01, CQ-02, CQ-03, CQ-04, CQ-05, CQ-06
 **Success Criteria** (what must be TRUE):
+
   1. `grep -r '"[A-Z]' lib/features/` finds no hardcoded Title-case UI strings in the confirmed set — all found cases (4 strings: template, label branding, calendar, location) are in ARB files (CQ-01)
   2. Highest-impact widget files (10+ files with most fontSize/fontWeight occurrences) use `TextTheme` styles instead of inline literals; `pw.*` PDF usages exempt (CQ-02)
   3. `pubspec.yaml` does not list `drift`, `sqlite3_flutter_libs`, or `shimmer` as dependencies (unless PROD-08 has activated them intentionally) (CQ-03)
   4. `lib/core/env.dart` is a typed `Env` class with `String.fromEnvironment` getters — no `Map<String, dynamic>` pattern (CQ-04)
   5. The `/tags` route either renders a `TagsListScreen` or redirects — no stub/blank screen remains (CQ-05)
   6. No empty `catch (_) {}` blocks remain in `lib/features/` — each catch logs at minimum `printLog('error: $e')` (CQ-06)
+
 **Plans**: 6 plans
 Plans:
+
 - [ ] 74-01-PLAN.md — Env typed class refactor (CQ-04)
 - [ ] 74-02-PLAN.md — Remove unused dependencies (CQ-03)
 - [ ] 74-03-PLAN.md — Hardcoded string localization (CQ-01)
@@ -1061,12 +1081,14 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** PROD-02, PROD-03, PROD-06, PROD-08, OPS-02, OPS-03, OPS-04
 **Success Criteria** (what must be TRUE):
+
   1. Analytics SDK is initialized behind `ENABLE_ANALYTICS` flag; screen views and key actions (login, item create, scan) are tracked — verified by checking event logs in debug mode (PROD-02)
   2. App requests push notification permission on first launch; FCM token is registered with the backend on login; a test notification sent from the backend appears in the notification tray (PROD-03)
   3. App fetches `/api/v1/app/min-version` on startup; if the current version is below minimum, a non-dismissible upgrade dialog appears with a store link (PROD-06)
   4. A persistent "No internet connection" banner appears when the device goes offline and disappears when connectivity is restored; cached GET responses are served on connectivity loss (PROD-08, OPS-03)
   5. Every Dio call has a `CancelToken`; navigating away from a screen cancels all in-flight requests for that screen (OPS-02)
   6. App Store and Play Store URLs in settings point to real `apps.apple.com` and `play.google.com` URLs, not placeholder `id000000000` values (OPS-04)
+
 **Plans**: TBD
 
 ### Phase 76: Accessibility
@@ -1075,16 +1097,20 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** A11Y-01, A11Y-02, A11Y-03, A11Y-04
 **Success Criteria** (what must be TRUE):
+
   1. TalkBack/VoiceOver announces a meaningful label for every interactive `GestureDetector`, `InkWell`, and `IconButton` in food, shopping, recipes, supplies, subscription tracker, analytics, notifications, and admin modules (A11Y-01)
   2. Setting system font size to "Largest" does not clip or overflow any text in the app — all text uses `Theme.of(context).textTheme` styles with no hardcoded `fontSize` (A11Y-02)
   3. Every `fl_chart` widget is wrapped in a `Semantics` widget with a label describing the data shown (e.g. "Bar chart: monthly expenses, January $45, February $62") (A11Y-03)
   4. Scanner screen always shows a manual barcode/ISBN text entry field alongside the camera view — users without a camera or with accessibility needs can enter codes manually (A11Y-04)
+
 **Plans**: 4 plans
 Plans:
+
 - [ ] 76-01-PLAN.md — A11Y-01: Semantics pass for interactive widgets
 - [ ] 76-02-PLAN.md — A11Y-02: Remove hardcoded fontSize from feature widgets
 - [ ] 76-03-PLAN.md — A11Y-03: Wrap fl_chart widgets in Semantics with data labels
 - [ ] 76-04-PLAN.md — A11Y-04: Add always-visible manual barcode entry to mobile scanner
+
 **UI hint**: yes
 
 ### Phase 77: Long-Term Polish
@@ -1093,12 +1119,14 @@ Plans:
 **Depends on:** Phase 66
 **Requirements:** SEC-16, SEC-17, SEC-18, SEC-19, PROD-07, PROD-09
 **Success Criteria** (what must be TRUE):
+
   1. App tracks last-active timestamp; after 15 minutes in background, re-opening requires re-authentication (SEC-16)
   2. Admin and API key screens prompt for biometric or device PIN via `local_auth` before revealing sensitive data (SEC-17)
   3. `docs/` or `lib/core/db/` contains a documented migration plan for replacing `sqlite3_flutter_libs` with `sqlcipher_flutter_libs` including key derivation strategy (SEC-18)
   4. Login button is disabled with exponential delay after 3 consecutive failures (5 s), 5 failures (10 s), and 10 failures (30 s) — UI shows countdown (SEC-19)
   5. `workmanager` periodic task runs daily; users with expiring pantry items or upcoming subscription renewals receive a local notification without opening the app (PROD-07)
   6. Deep links `hoomi://items/{id}`, `hoomi://locations/{id}`, and `hoomi://shared/{token}` navigate to the correct screen; Universal Links (iOS) / App Links (Android) are configured in `apple-app-site-association` / `assetlinks.json` (PROD-09)
+
 **Plans**: TBD
 
 ---
@@ -1109,6 +1137,7 @@ Plans:
 **Depends on:** v6.0 complete (Phase 77)
 **Requirements:** UTIL-01, UTIL-02, UTIL-12
 **Success Criteria** (what must be TRUE):
+
   1. User can open a Utilities section and see a list of their meters grouped by type (electricity, gas, water, heating, other) with name, unit, and icon
   2. User can create a new meter by filling in name, type, unit, icon, and optional notes; the meter immediately appears in the list
   3. User can edit any meter's fields and delete a meter with a confirmation prompt; changes persist on re-launch
@@ -1117,6 +1146,7 @@ Plans:
 
 **Plans:** 5 plans
 Plans:
+
 - [ ] 78-01-PLAN.md — Freezed models + API paths + UtilitiesRepository (UTIL-01, UTIL-02)
 - [ ] 78-02-PLAN.md — Localization (44 ARB keys EN+AR) + navigation wiring (UTIL-12)
 - [ ] 78-03-PLAN.md — UtilitiesMetersController + UtilitiesMeterFormController (UTIL-01, UTIL-02)
@@ -1131,6 +1161,7 @@ Plans:
 **Depends on:** Phase 78
 **Requirements:** UTIL-03, UTIL-04, UTIL-05, UTIL-06
 **Success Criteria** (what must be TRUE):
+
   1. User can add, edit, and delete contracts for a meter, specifying allowance units, cost tier rules, standing charge, prepayment amount, and billing cycle
   2. User can record a new reading for a meter in either cumulative or delta mode, with a timestamp picker; the reading is saved and the history updates immediately
   3. User can scroll through a paginated reading history log for any meter, with each entry showing timestamp, value, and entry mode
@@ -1139,6 +1170,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 81-01-PLAN.md — @freezed models (WalletCreate/Update/Out, CategoryCreate/Update/Out) + API paths + all 76 l10n keys (EXP-01, EXP-02, EXP-13)
 - [ ] 81-02-PLAN.md — ExpensesRepository + all 5 StateNotifier controllers (EXP-01, EXP-02)
 - [ ] 81-03-PLAN.md — Wallet UI screens (S1 list+tabs, S2 detail, S3 form) + router wiring (EXP-01)
@@ -1153,6 +1185,7 @@ Plans:
 **Depends on:** Phase 79
 **Requirements:** UTIL-07, UTIL-08, UTIL-09, UTIL-10, UTIL-11
 **Success Criteria** (what must be TRUE):
+
   1. User can view a cost engine panel for any meter showing consumption to date, cost to date, prepayment balance, and a linear run-rate projection for the billing period
   2. User can view a stats screen for any meter with a usage trends chart (fl_chart line or bar) and a list of anomaly-flagged readings highlighted in a distinct color
   3. Home dashboard shows a Utilities widget displaying the current-month cost, consumption, and prepayment balance for the primary meter
@@ -1162,6 +1195,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 80-01-PLAN.md — Data layer: @freezed models (CostEngineOut, MeterStatsOut, AnnotatedReading, MeterStatsPeriod, HaIngestionOut, HaDeviceBreakdown) + API paths + repository methods (UTIL-07..11)
 - [ ] 80-02-PLAN.md — Cost engine screen + utilitiesCostEngineProvider + route + meter detail action row + l10n keys (UTIL-07)
 - [ ] 80-03-PLAN.md — Stats screen + fl_chart LineChart + period tabs + anomaly section + route + meter detail action row + l10n keys (UTIL-08)
@@ -1176,6 +1210,7 @@ Plans:
 **Depends on:** v6.0 complete (Phase 77)
 **Requirements:** EXP-01, EXP-02, EXP-13
 **Success Criteria** (what must be TRUE):
+
   1. User can create, edit, archive, and restore wallets; each wallet shows its currency and running balance; archived wallets are hidden from transaction entry but viewable in a separate list
   2. User can create, rename, recolor, and delete expense categories; each category can have an icon, a color, and an optional parent category to form a hierarchy
   3. All Expenses UI text renders correctly in both English and Arabic, with RTL layout in Arabic mode
@@ -1184,6 +1219,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1198,6 +1234,7 @@ Plans:
 **Depends on:** Phase 81
 **Requirements:** EXP-03, EXP-04, EXP-10, EXP-12
 **Success Criteria** (what must be TRUE):
+
   1. User can create income, expense, and same-currency transfer transactions by selecting type, amount, category, date, payee, notes, and source wallet; the transaction appears in the wallet's history
   2. User can create a cross-currency transfer between two wallets by entering the source amount, destination amount, and explicit FX rate; both wallet balances update correctly
   3. User can attach a photo or file (receipt, invoice) to any transaction from the transaction create/edit form; the attachment is viewable on the transaction detail screen
@@ -1206,6 +1243,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 82-01-PLAN.md — TransactionType enum + @freezed models (TransactionOut/Create/Update/FxTransferCreate) + API paths + 60+ l10n keys (EXP-03, EXP-04, EXP-10, EXP-12)
 - [ ] 82-02-PLAN.md — ExpensesRepository transaction/attachment methods + 4 controllers (TransactionList, TransactionDetail, TransactionForm, FxTransferForm) (EXP-03, EXP-04, EXP-10)
 - [ ] 82-03-PLAN.md — S1 list + S2 detail + S3 form screens (with _CalculatorModal + attachment picker) + GoRouter S1/S2/S3 routes (EXP-03, EXP-10, EXP-12)
@@ -1220,6 +1258,7 @@ Plans:
 **Depends on:** Phase 82
 **Requirements:** EXP-05, EXP-06, EXP-07, EXP-08
 **Success Criteria** (what must be TRUE):
+
   1. User can create a budget for any category with a configurable period (monthly, weekly, custom), spending limit, and alert threshold; a progress bar shows current spend vs limit
   2. User can define a recurring rule (template with schedule: daily/weekly/monthly/yearly) that auto-posts a transaction on the configured schedule; user can pause or delete rules
   3. User can log a debt entry (I owe / owed to me) with counterparty name, amount, currency, and optional due date; user can mark a debt as settled, which records a settlement transaction
@@ -1228,6 +1267,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1242,6 +1282,7 @@ Plans:
 **Depends on:** Phase 83
 **Requirements:** EXP-09, EXP-11
 **Success Criteria** (what must be TRUE):
+
   1. User can import transactions from a CSV file by selecting a file via the system file picker, mapping columns in a preview step, and confirming the import; imported transactions appear in the selected wallet
   2. User can export filtered transactions to CSV (date range, wallet, category filter) and share the file via the system share sheet
   3. Home dashboard shows an Expenses widget displaying wallet balances, current-month income and expense totals, and a budget status indicator (on-track / over-budget count)
@@ -1249,6 +1290,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1263,6 +1305,7 @@ Plans:
 **Depends on:** v6.0 complete (Phase 77)
 **Requirements:** PRINT-01, PRINT-02, PRINT-03, PRINT-04
 **Success Criteria** (what must be TRUE):
+
   1. User can create, edit, and delete filament manufacturers, specifying name, country of origin, website URL, and notes; manufacturers appear in a list screen
   2. The filament create/edit form includes a manufacturer picker that links the filament to a Manufacturers entity; existing filaments show their manufacturer name
   3. The filament form exposes all v1.1 fields: diameter, density, print temperature range (min/max), translucent flag, and gradient support flag
@@ -1271,6 +1314,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1285,6 +1329,7 @@ Plans:
 **Depends on:** Phase 85
 **Requirements:** PRINT-05, PRINT-06
 **Success Criteria** (what must be TRUE):
+
   1. The filament model supports up to 4 color definitions with a display mode selector (gradient, stripe, or section); saving a multi-color filament persists all color entries correctly
   2. The color picker component allows the user to define a single hex color or up to 4 colors; a swatch preview renders a live gradient or stripe visualization matching the selected display mode
   3. Existing single-color filaments display their color swatch correctly; multi-color filaments show the appropriate composite swatch in list views and detail screens
@@ -1292,6 +1337,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1306,6 +1352,7 @@ Plans:
 **Depends on:** Phase 86
 **Requirements:** PRINT-07, PRINT-08, PRINT-09
 **Success Criteria** (what must be TRUE):
+
   1. User can open a Locations dashboard page in the Printing section showing spools grouped by storage location, with per-location stats: spool count, total remaining weight, and low-stock count
   2. Admin user can access an Extra Fields settings screen to define custom field definitions (name, type, required flag) per entity type (filament, spool, print job)
   3. The dynamic form renderer displays all active extra field definitions on the create/edit form for each entity type; users can enter values which are saved and displayed on detail screens
@@ -1313,6 +1360,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
+
 - [ ] 79-01-PLAN.md — Models (@freezed) + API paths + Repository extensions (data layer for all UTIL-03..06)
 - [ ] 79-02-PLAN.md — Contracts screens (list + form) + ContractListController + ContractFormController + routes (UTIL-03)
 - [ ] 79-03-PLAN.md — Reading modal sheet + ReadingHistoryScreen + ReadingFormController + ReadingHistoryController + routes (UTIL-04, UTIL-05)
@@ -1344,6 +1392,7 @@ Plans:
 **Plans:** 4 plans in 2 waves
 
 Plans:
+
 - [ ] 88-01-PLAN.md — Foundations: new freezed models (Settings/DashboardConfig/WeightHistory/BulkOperation) + new PrintingApiPaths constants + extraFieldDefs
 - [ ] 88-02-PLAN.md — Error mapping refactor: typed ManufacturerHasFilaments + FilamentHasSpools exceptions + _guard statusMap hook
 - [ ] 88-03-PLAN.md — Validation UX: weight-adjust sheet cap + job-status confirm dialog + fetchSpoolJobs ?limit
@@ -1371,6 +1420,7 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
+
 - [x] 89-01-PLAN.md — Data layer: freezed Printer* models + printerTestProbe path + 8 repository methods
 - [x] 89-02-PLAN.md — Controllers + list screen with status chip + inline toggle (wave 2)
 - [x] 89-03-PLAN.md — Detail screen + create/edit form sheet with three-state apiKey + unassign + restart banner (wave 2)
@@ -1397,6 +1447,7 @@ Plans:
   8. Analytics time widget renders `hasPrinters` boolean state
 
 **Plans:**
+
 - 90-01: Data layer (settings + dashboard-config repository methods, WidgetConfig field rename to match backend `{visible, order}`)
 - 90-02: Controllers + screens + settings entry sheet
 - 90-03: Dashboard wiring (7-widget gated render) + hasPrinters rendering + ARB (en+ar) + routes
@@ -1425,6 +1476,7 @@ Plans: 90-01, 90-02, 90-03
 **Plans:** 91-01, 91-02, 91-03, 91-04
 
 Plans:
+
 - 91-01: Data layer — weight-history + bulk + batch repository methods
 - 91-02: Weight history screen + controller + route + entry from spool detail
 - 91-03: Spools list multi-select + bulk delete with reconcile snackbar
@@ -1451,6 +1503,7 @@ Plans:
   8. Notification surfaces spool name + percent remaining / empty state
 
 **Plans:**
+
 - 92-01: Backup data + screen — models (BackupExportResponse, BackupImportResult), repository (exportBackup, importBackup), controller with 25 MiB cap, /3d-printing/backup screen with export (save/share) + import (file picker, pre-import preview, merge confirm), settings sheet entry, ARB
 - 92-02: Spool label action — `PrintingRepository.printSpoolLabel` (?print=true), `PrintingLabelSheet` (PNG preview + Save + Print), overflow menu entry on spool detail, ARB
 - 92-03: WS event subscription — extend WsEvent union with `printingSpoolLow` / `printingSpoolEmpty` variants, `PrintingSpoolEventListener` StateNotifier that watches `wsEventStreamProvider` and shows local notifications on a dedicated `printing_spool_events` channel, wired into the adaptive shell
@@ -1704,6 +1757,83 @@ All 8 phases complete. 51/52 requirements satisfied. Archive: `.planning/milesto
 | 86 | PRINT-05, PRINT-06 | 2 |
 | 87 | PRINT-07, PRINT-08, PRINT-09 | 3 |
 | 89 | PRINT-01..07 | 7 |
+
+### Phase 94: 93 Path + DTO foundational fixes (audit-fix bug bash)
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 93
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 94 to break down)
+
+### Phase 95: 94 Path + DTO foundational fixes: audit-fix bug bash — rename /filaments to /materials, fix DTO shapes, fix body keys, fix serializers, add envelope helper, clamp months
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 94
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 95 to break down)
+
+### Phase 96: 95 Missing repository methods: extra-field-defs CRUD + item/asset labels + label GET-vs-POST
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 95
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 96 to break down)
+
+### Phase 97: 96 Form and sheet UX correctness: weight-adjust absolute, job fit-check, full filament form, batch cap 50, printer URL ws support
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 96
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 97 to break down)
+
+### Phase 98: 97 Missing UI surfaces: manufacturers CRUD, extra-field-defs CRUD, polling, bulk archive UI, low-stock endpoint
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 97
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 98 to break down)
+
+### Phase 99: 98 Test coverage: repo unit + controller + widget + live smoke script
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 98
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 99 to break down)
+
+### Phase 100: 99 E2E verification + ship gate: E2E verification + ship gate
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 99
+**Plans:** 0 plans
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 100 to break down)
 
 ---
 

@@ -1,27 +1,33 @@
 ---
 gsd_state_version: 1.0
-milestone: v7.2
-milestone_name: Utilities Parity
-status: complete
-stopped_at: v7.2 complete (sub-plans 85-01..85-11 all green; VER-06 manual smoke deferred to human)
-last_updated: "2026-07-11T03:30:00.000Z"
+milestone: v7.3
+milestone_name: Printing Module Compliance
+status: in_progress
+stopped_at: phase 95 (Path + DTO foundational fixes) ready to plan
+last_updated: "2026-07-11T18:30:00.000Z"
 last_activity: 2026-07-11
 progress:
-  total_phases: 11
-  completed_phases: 11
-  total_plans: 11
-  completed_plans: 11
-  percent: 100
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-07-11)
+See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.2 Utilities Parity
+**Current focus:** v7.3 Printing Module Compliance
+
+## Current Position
+
+Phase: 95 (Path + DTO foundational fixes) — ready to plan
+Status: Milestone v7.3 started; phases 95-100 added to roadmap (initial bug-bash round)
+Last activity: 2026-07-11 — v7.3 milestone kicked off; phase 95 next
 
 ## Current Position
 
