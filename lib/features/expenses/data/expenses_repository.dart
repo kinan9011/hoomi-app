@@ -576,6 +576,111 @@ class ExpensesRepository {
     );
   }
 
+  // ─── Templates (Phase 104 — API-07) ───────────────────────────────────────
+
+  Future<List<TemplateOut>> fetchTemplates({
+    String? templateType,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.templates,
+        queryParameters: templateType == null
+            ? null
+            : <String, dynamic>{'templateType': templateType},
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TemplateOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<TemplateOut> createTemplate(
+    TemplateCreate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.templates,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TemplateOut.fromJson(response.data ?? const {});
+  }
+
+  Future<List<TemplateOut>> matchTemplates({
+    required String keyword,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<dynamic>>(
+        ExpensesApiPaths.templatesMatch,
+        queryParameters: <String, dynamic>{'keyword': keyword},
+        cancelToken: cancelToken,
+      ),
+    );
+    final data = response.data ?? const <dynamic>[];
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map(TemplateOut.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<TemplateOut> fetchTemplate(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.template(id),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TemplateOut.fromJson(response.data ?? const {});
+  }
+
+  Future<TemplateOut> updateTemplate(
+    String id,
+    TemplateUpdate request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.template(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return TemplateOut.fromJson(response.data ?? const {});
+  }
+
+  Future<void> deleteTemplate(String id, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.delete<void>(
+        ExpensesApiPaths.template(id),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  Future<void> assignTemplateTags(
+    String id,
+    AssignTagsRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.post<void>(
+        ExpensesApiPaths.templateTags(id),
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
   // ─── Budgets (basic CRUD; progress added in Phase 110) ────────────────────
 
   Future<List<BudgetOut>> fetchBudgets({CancelToken? cancelToken}) async {

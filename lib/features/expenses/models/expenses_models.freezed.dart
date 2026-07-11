@@ -5063,6 +5063,2154 @@ abstract class _ReorderRequest implements ReorderRequest {
       throw _privateConstructorUsedError;
 }
 
+TemplateCreate _$TemplateCreateFromJson(Map<String, dynamic> json) {
+  return _TemplateCreate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateCreate {
+  String get name => throw _privateConstructorUsedError;
+  String get templateType => throw _privateConstructorUsedError;
+  TransactionType get transactionType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String? get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountId')
+  String? get relatedAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountAmount')
+  String get relatedAccountAmount => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  ScheduleType get scheduleType => throw _privateConstructorUsedError;
+  int get scheduleInterval => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleNextTime')
+  String get scheduleNextTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'autoExecute')
+  bool get autoExecute => throw _privateConstructorUsedError;
+  @JsonKey(name: 'isActive')
+  bool get isActive => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String get scheduleDaysOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int? get scheduleDayOfMonth => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int? get scheduleMonthAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayAnchor')
+  int? get scheduleDayAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleTimezone')
+  String get scheduleTimezone => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleStartDate')
+  String get scheduleStartDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleEndDate')
+  String get scheduleEndDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int? get scheduleOccurrenceCount => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateCreate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateCreateCopyWith<TemplateCreate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateCreateCopyWith<$Res> {
+  factory $TemplateCreateCopyWith(
+    TemplateCreate value,
+    $Res Function(TemplateCreate) then,
+  ) = _$TemplateCreateCopyWithImpl<$Res, TemplateCreate>;
+  @useResult
+  $Res call({
+    String name,
+    String templateType,
+    TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
+    String comment,
+    ScheduleType scheduleType,
+    int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String scheduleNextTime,
+    @JsonKey(name: 'autoExecute') bool autoExecute,
+    @JsonKey(name: 'isActive') bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  });
+}
+
+/// @nodoc
+class _$TemplateCreateCopyWithImpl<$Res, $Val extends TemplateCreate>
+    implements $TemplateCreateCopyWith<$Res> {
+  _$TemplateCreateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? templateType = null,
+    Object? transactionType = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = null,
+    Object? comment = null,
+    Object? scheduleType = null,
+    Object? scheduleInterval = null,
+    Object? scheduleNextTime = null,
+    Object? autoExecute = null,
+    Object? isActive = null,
+    Object? scheduleDaysOfWeek = null,
+    Object? scheduleDayOfMonth = freezed,
+    Object? scheduleMonthAnchor = freezed,
+    Object? scheduleDayAnchor = freezed,
+    Object? scheduleTimezone = null,
+    Object? scheduleStartDate = null,
+    Object? scheduleEndDate = null,
+    Object? scheduleOccurrenceCount = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            templateType: null == templateType
+                ? _value.templateType
+                : templateType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionType: null == transactionType
+                ? _value.transactionType
+                : transactionType // ignore: cast_nullable_to_non_nullable
+                      as TransactionType,
+            accountId: freezed == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            relatedAccountId: freezed == relatedAccountId
+                ? _value.relatedAccountId
+                : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            relatedAccountAmount: null == relatedAccountAmount
+                ? _value.relatedAccountAmount
+                : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleType: null == scheduleType
+                ? _value.scheduleType
+                : scheduleType // ignore: cast_nullable_to_non_nullable
+                      as ScheduleType,
+            scheduleInterval: null == scheduleInterval
+                ? _value.scheduleInterval
+                : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                      as int,
+            scheduleNextTime: null == scheduleNextTime
+                ? _value.scheduleNextTime
+                : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            autoExecute: null == autoExecute
+                ? _value.autoExecute
+                : autoExecute // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            scheduleDaysOfWeek: null == scheduleDaysOfWeek
+                ? _value.scheduleDaysOfWeek
+                : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleDayOfMonth: freezed == scheduleDayOfMonth
+                ? _value.scheduleDayOfMonth
+                : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleMonthAnchor: freezed == scheduleMonthAnchor
+                ? _value.scheduleMonthAnchor
+                : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleDayAnchor: freezed == scheduleDayAnchor
+                ? _value.scheduleDayAnchor
+                : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleTimezone: null == scheduleTimezone
+                ? _value.scheduleTimezone
+                : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleStartDate: null == scheduleStartDate
+                ? _value.scheduleStartDate
+                : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleEndDate: null == scheduleEndDate
+                ? _value.scheduleEndDate
+                : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
+                ? _value.scheduleOccurrenceCount
+                : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateCreateImplCopyWith<$Res>
+    implements $TemplateCreateCopyWith<$Res> {
+  factory _$$TemplateCreateImplCopyWith(
+    _$TemplateCreateImpl value,
+    $Res Function(_$TemplateCreateImpl) then,
+  ) = __$$TemplateCreateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String name,
+    String templateType,
+    TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
+    String comment,
+    ScheduleType scheduleType,
+    int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String scheduleNextTime,
+    @JsonKey(name: 'autoExecute') bool autoExecute,
+    @JsonKey(name: 'isActive') bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  });
+}
+
+/// @nodoc
+class __$$TemplateCreateImplCopyWithImpl<$Res>
+    extends _$TemplateCreateCopyWithImpl<$Res, _$TemplateCreateImpl>
+    implements _$$TemplateCreateImplCopyWith<$Res> {
+  __$$TemplateCreateImplCopyWithImpl(
+    _$TemplateCreateImpl _value,
+    $Res Function(_$TemplateCreateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = null,
+    Object? templateType = null,
+    Object? transactionType = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = null,
+    Object? comment = null,
+    Object? scheduleType = null,
+    Object? scheduleInterval = null,
+    Object? scheduleNextTime = null,
+    Object? autoExecute = null,
+    Object? isActive = null,
+    Object? scheduleDaysOfWeek = null,
+    Object? scheduleDayOfMonth = freezed,
+    Object? scheduleMonthAnchor = freezed,
+    Object? scheduleDayAnchor = freezed,
+    Object? scheduleTimezone = null,
+    Object? scheduleStartDate = null,
+    Object? scheduleEndDate = null,
+    Object? scheduleOccurrenceCount = freezed,
+  }) {
+    return _then(
+      _$TemplateCreateImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        templateType: null == templateType
+            ? _value.templateType
+            : templateType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionType: null == transactionType
+            ? _value.transactionType
+            : transactionType // ignore: cast_nullable_to_non_nullable
+                  as TransactionType,
+        accountId: freezed == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        relatedAccountId: freezed == relatedAccountId
+            ? _value.relatedAccountId
+            : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        relatedAccountAmount: null == relatedAccountAmount
+            ? _value.relatedAccountAmount
+            : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleType: null == scheduleType
+            ? _value.scheduleType
+            : scheduleType // ignore: cast_nullable_to_non_nullable
+                  as ScheduleType,
+        scheduleInterval: null == scheduleInterval
+            ? _value.scheduleInterval
+            : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleNextTime: null == scheduleNextTime
+            ? _value.scheduleNextTime
+            : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        autoExecute: null == autoExecute
+            ? _value.autoExecute
+            : autoExecute // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scheduleDaysOfWeek: null == scheduleDaysOfWeek
+            ? _value.scheduleDaysOfWeek
+            : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleDayOfMonth: freezed == scheduleDayOfMonth
+            ? _value.scheduleDayOfMonth
+            : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleMonthAnchor: freezed == scheduleMonthAnchor
+            ? _value.scheduleMonthAnchor
+            : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleDayAnchor: freezed == scheduleDayAnchor
+            ? _value.scheduleDayAnchor
+            : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleTimezone: null == scheduleTimezone
+            ? _value.scheduleTimezone
+            : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleStartDate: null == scheduleStartDate
+            ? _value.scheduleStartDate
+            : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleEndDate: null == scheduleEndDate
+            ? _value.scheduleEndDate
+            : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
+            ? _value.scheduleOccurrenceCount
+            : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateCreateImpl implements _TemplateCreate {
+  const _$TemplateCreateImpl({
+    required this.name,
+    this.templateType = '',
+    this.transactionType = TransactionType.expense,
+    @JsonKey(name: 'accountId') this.accountId,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    this.amount = '0',
+    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
+    this.comment = '',
+    required this.scheduleType,
+    required this.scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required this.scheduleNextTime,
+    @JsonKey(name: 'autoExecute') this.autoExecute = false,
+    @JsonKey(name: 'isActive') this.isActive = true,
+    @JsonKey(name: 'scheduleDaysOfWeek') this.scheduleDaysOfWeek = '',
+    @JsonKey(name: 'scheduleDayOfMonth') this.scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') this.scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') this.scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') this.scheduleTimezone = '',
+    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = '0',
+    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = '0',
+    @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount,
+  });
+
+  factory _$TemplateCreateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateCreateImplFromJson(json);
+
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final String templateType;
+  @override
+  @JsonKey()
+  final TransactionType transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  final String? accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  @JsonKey()
+  final String amount;
+  @override
+  @JsonKey(name: 'relatedAccountId')
+  final String? relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount')
+  final String relatedAccountAmount;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  final ScheduleType scheduleType;
+  @override
+  final int scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  final String scheduleNextTime;
+  @override
+  @JsonKey(name: 'autoExecute')
+  final bool autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  final bool isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  final String scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  final int? scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  final int? scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  final int? scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  final String scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  final String scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  final String scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  final int? scheduleOccurrenceCount;
+
+  @override
+  String toString() {
+    return 'TemplateCreate(name: $name, templateType: $templateType, transactionType: $transactionType, accountId: $accountId, categoryId: $categoryId, amount: $amount, relatedAccountId: $relatedAccountId, relatedAccountAmount: $relatedAccountAmount, comment: $comment, scheduleType: $scheduleType, scheduleInterval: $scheduleInterval, scheduleNextTime: $scheduleNextTime, autoExecute: $autoExecute, isActive: $isActive, scheduleDaysOfWeek: $scheduleDaysOfWeek, scheduleDayOfMonth: $scheduleDayOfMonth, scheduleMonthAnchor: $scheduleMonthAnchor, scheduleDayAnchor: $scheduleDayAnchor, scheduleTimezone: $scheduleTimezone, scheduleStartDate: $scheduleStartDate, scheduleEndDate: $scheduleEndDate, scheduleOccurrenceCount: $scheduleOccurrenceCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateCreateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.templateType, templateType) ||
+                other.templateType == templateType) &&
+            (identical(other.transactionType, transactionType) ||
+                other.transactionType == transactionType) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.relatedAccountId, relatedAccountId) ||
+                other.relatedAccountId == relatedAccountId) &&
+            (identical(other.relatedAccountAmount, relatedAccountAmount) ||
+                other.relatedAccountAmount == relatedAccountAmount) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.scheduleType, scheduleType) ||
+                other.scheduleType == scheduleType) &&
+            (identical(other.scheduleInterval, scheduleInterval) ||
+                other.scheduleInterval == scheduleInterval) &&
+            (identical(other.scheduleNextTime, scheduleNextTime) ||
+                other.scheduleNextTime == scheduleNextTime) &&
+            (identical(other.autoExecute, autoExecute) ||
+                other.autoExecute == autoExecute) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.scheduleDaysOfWeek, scheduleDaysOfWeek) ||
+                other.scheduleDaysOfWeek == scheduleDaysOfWeek) &&
+            (identical(other.scheduleDayOfMonth, scheduleDayOfMonth) ||
+                other.scheduleDayOfMonth == scheduleDayOfMonth) &&
+            (identical(other.scheduleMonthAnchor, scheduleMonthAnchor) ||
+                other.scheduleMonthAnchor == scheduleMonthAnchor) &&
+            (identical(other.scheduleDayAnchor, scheduleDayAnchor) ||
+                other.scheduleDayAnchor == scheduleDayAnchor) &&
+            (identical(other.scheduleTimezone, scheduleTimezone) ||
+                other.scheduleTimezone == scheduleTimezone) &&
+            (identical(other.scheduleStartDate, scheduleStartDate) ||
+                other.scheduleStartDate == scheduleStartDate) &&
+            (identical(other.scheduleEndDate, scheduleEndDate) ||
+                other.scheduleEndDate == scheduleEndDate) &&
+            (identical(
+                  other.scheduleOccurrenceCount,
+                  scheduleOccurrenceCount,
+                ) ||
+                other.scheduleOccurrenceCount == scheduleOccurrenceCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    name,
+    templateType,
+    transactionType,
+    accountId,
+    categoryId,
+    amount,
+    relatedAccountId,
+    relatedAccountAmount,
+    comment,
+    scheduleType,
+    scheduleInterval,
+    scheduleNextTime,
+    autoExecute,
+    isActive,
+    scheduleDaysOfWeek,
+    scheduleDayOfMonth,
+    scheduleMonthAnchor,
+    scheduleDayAnchor,
+    scheduleTimezone,
+    scheduleStartDate,
+    scheduleEndDate,
+    scheduleOccurrenceCount,
+  ]);
+
+  /// Create a copy of TemplateCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateCreateImplCopyWith<_$TemplateCreateImpl> get copyWith =>
+      __$$TemplateCreateImplCopyWithImpl<_$TemplateCreateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateCreateImplToJson(this);
+  }
+}
+
+abstract class _TemplateCreate implements TemplateCreate {
+  const factory _TemplateCreate({
+    required final String name,
+    final String templateType,
+    final TransactionType transactionType,
+    @JsonKey(name: 'accountId') final String? accountId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    final String amount,
+    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
+    final String comment,
+    required final ScheduleType scheduleType,
+    required final int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required final String scheduleNextTime,
+    @JsonKey(name: 'autoExecute') final bool autoExecute,
+    @JsonKey(name: 'isActive') final bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') final String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') final int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') final int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') final int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') final String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') final String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount')
+    final int? scheduleOccurrenceCount,
+  }) = _$TemplateCreateImpl;
+
+  factory _TemplateCreate.fromJson(Map<String, dynamic> json) =
+      _$TemplateCreateImpl.fromJson;
+
+  @override
+  String get name;
+  @override
+  String get templateType;
+  @override
+  TransactionType get transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  String? get accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  String get amount;
+  @override
+  @JsonKey(name: 'relatedAccountId')
+  String? get relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount')
+  String get relatedAccountAmount;
+  @override
+  String get comment;
+  @override
+  ScheduleType get scheduleType;
+  @override
+  int get scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  String get scheduleNextTime;
+  @override
+  @JsonKey(name: 'autoExecute')
+  bool get autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  bool get isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String get scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int? get scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int? get scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  int? get scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  String get scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  String get scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  String get scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int? get scheduleOccurrenceCount;
+
+  /// Create a copy of TemplateCreate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateCreateImplCopyWith<_$TemplateCreateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TemplateUpdate _$TemplateUpdateFromJson(Map<String, dynamic> json) {
+  return _TemplateUpdate.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateUpdate {
+  String? get name => throw _privateConstructorUsedError;
+  TransactionType? get transactionType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String? get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String? get amount => throw _privateConstructorUsedError;
+  String? get comment => throw _privateConstructorUsedError;
+  ScheduleType? get scheduleType => throw _privateConstructorUsedError;
+  int? get scheduleInterval => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleNextTime')
+  String? get scheduleNextTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'autoExecute')
+  bool? get autoExecute => throw _privateConstructorUsedError;
+  @JsonKey(name: 'isActive')
+  bool? get isActive => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String? get scheduleDaysOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int? get scheduleDayOfMonth => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int? get scheduleMonthAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayAnchor')
+  int? get scheduleDayAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleTimezone')
+  String? get scheduleTimezone => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleStartDate')
+  String? get scheduleStartDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleEndDate')
+  String? get scheduleEndDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int? get scheduleOccurrenceCount => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateUpdate to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateUpdateCopyWith<TemplateUpdate> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateUpdateCopyWith<$Res> {
+  factory $TemplateUpdateCopyWith(
+    TemplateUpdate value,
+    $Res Function(TemplateUpdate) then,
+  ) = _$TemplateUpdateCopyWithImpl<$Res, TemplateUpdate>;
+  @useResult
+  $Res call({
+    String? name,
+    TransactionType? transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String? amount,
+    String? comment,
+    ScheduleType? scheduleType,
+    int? scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String? scheduleNextTime,
+    @JsonKey(name: 'autoExecute') bool? autoExecute,
+    @JsonKey(name: 'isActive') bool? isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String? scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  });
+}
+
+/// @nodoc
+class _$TemplateUpdateCopyWithImpl<$Res, $Val extends TemplateUpdate>
+    implements $TemplateUpdateCopyWith<$Res> {
+  _$TemplateUpdateCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? transactionType = freezed,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = freezed,
+    Object? comment = freezed,
+    Object? scheduleType = freezed,
+    Object? scheduleInterval = freezed,
+    Object? scheduleNextTime = freezed,
+    Object? autoExecute = freezed,
+    Object? isActive = freezed,
+    Object? scheduleDaysOfWeek = freezed,
+    Object? scheduleDayOfMonth = freezed,
+    Object? scheduleMonthAnchor = freezed,
+    Object? scheduleDayAnchor = freezed,
+    Object? scheduleTimezone = freezed,
+    Object? scheduleStartDate = freezed,
+    Object? scheduleEndDate = freezed,
+    Object? scheduleOccurrenceCount = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            transactionType: freezed == transactionType
+                ? _value.transactionType
+                : transactionType // ignore: cast_nullable_to_non_nullable
+                      as TransactionType?,
+            accountId: freezed == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: freezed == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            comment: freezed == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scheduleType: freezed == scheduleType
+                ? _value.scheduleType
+                : scheduleType // ignore: cast_nullable_to_non_nullable
+                      as ScheduleType?,
+            scheduleInterval: freezed == scheduleInterval
+                ? _value.scheduleInterval
+                : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleNextTime: freezed == scheduleNextTime
+                ? _value.scheduleNextTime
+                : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            autoExecute: freezed == autoExecute
+                ? _value.autoExecute
+                : autoExecute // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            isActive: freezed == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            scheduleDaysOfWeek: freezed == scheduleDaysOfWeek
+                ? _value.scheduleDaysOfWeek
+                : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scheduleDayOfMonth: freezed == scheduleDayOfMonth
+                ? _value.scheduleDayOfMonth
+                : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleMonthAnchor: freezed == scheduleMonthAnchor
+                ? _value.scheduleMonthAnchor
+                : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleDayAnchor: freezed == scheduleDayAnchor
+                ? _value.scheduleDayAnchor
+                : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            scheduleTimezone: freezed == scheduleTimezone
+                ? _value.scheduleTimezone
+                : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scheduleStartDate: freezed == scheduleStartDate
+                ? _value.scheduleStartDate
+                : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scheduleEndDate: freezed == scheduleEndDate
+                ? _value.scheduleEndDate
+                : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
+                ? _value.scheduleOccurrenceCount
+                : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateUpdateImplCopyWith<$Res>
+    implements $TemplateUpdateCopyWith<$Res> {
+  factory _$$TemplateUpdateImplCopyWith(
+    _$TemplateUpdateImpl value,
+    $Res Function(_$TemplateUpdateImpl) then,
+  ) = __$$TemplateUpdateImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String? name,
+    TransactionType? transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String? amount,
+    String? comment,
+    ScheduleType? scheduleType,
+    int? scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String? scheduleNextTime,
+    @JsonKey(name: 'autoExecute') bool? autoExecute,
+    @JsonKey(name: 'isActive') bool? isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String? scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  });
+}
+
+/// @nodoc
+class __$$TemplateUpdateImplCopyWithImpl<$Res>
+    extends _$TemplateUpdateCopyWithImpl<$Res, _$TemplateUpdateImpl>
+    implements _$$TemplateUpdateImplCopyWith<$Res> {
+  __$$TemplateUpdateImplCopyWithImpl(
+    _$TemplateUpdateImpl _value,
+    $Res Function(_$TemplateUpdateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? name = freezed,
+    Object? transactionType = freezed,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = freezed,
+    Object? comment = freezed,
+    Object? scheduleType = freezed,
+    Object? scheduleInterval = freezed,
+    Object? scheduleNextTime = freezed,
+    Object? autoExecute = freezed,
+    Object? isActive = freezed,
+    Object? scheduleDaysOfWeek = freezed,
+    Object? scheduleDayOfMonth = freezed,
+    Object? scheduleMonthAnchor = freezed,
+    Object? scheduleDayAnchor = freezed,
+    Object? scheduleTimezone = freezed,
+    Object? scheduleStartDate = freezed,
+    Object? scheduleEndDate = freezed,
+    Object? scheduleOccurrenceCount = freezed,
+  }) {
+    return _then(
+      _$TemplateUpdateImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        transactionType: freezed == transactionType
+            ? _value.transactionType
+            : transactionType // ignore: cast_nullable_to_non_nullable
+                  as TransactionType?,
+        accountId: freezed == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: freezed == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        comment: freezed == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scheduleType: freezed == scheduleType
+            ? _value.scheduleType
+            : scheduleType // ignore: cast_nullable_to_non_nullable
+                  as ScheduleType?,
+        scheduleInterval: freezed == scheduleInterval
+            ? _value.scheduleInterval
+            : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleNextTime: freezed == scheduleNextTime
+            ? _value.scheduleNextTime
+            : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        autoExecute: freezed == autoExecute
+            ? _value.autoExecute
+            : autoExecute // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        isActive: freezed == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        scheduleDaysOfWeek: freezed == scheduleDaysOfWeek
+            ? _value.scheduleDaysOfWeek
+            : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scheduleDayOfMonth: freezed == scheduleDayOfMonth
+            ? _value.scheduleDayOfMonth
+            : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleMonthAnchor: freezed == scheduleMonthAnchor
+            ? _value.scheduleMonthAnchor
+            : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleDayAnchor: freezed == scheduleDayAnchor
+            ? _value.scheduleDayAnchor
+            : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        scheduleTimezone: freezed == scheduleTimezone
+            ? _value.scheduleTimezone
+            : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scheduleStartDate: freezed == scheduleStartDate
+            ? _value.scheduleStartDate
+            : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scheduleEndDate: freezed == scheduleEndDate
+            ? _value.scheduleEndDate
+            : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        scheduleOccurrenceCount: freezed == scheduleOccurrenceCount
+            ? _value.scheduleOccurrenceCount
+            : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateUpdateImpl implements _TemplateUpdate {
+  const _$TemplateUpdateImpl({
+    this.name,
+    this.transactionType,
+    @JsonKey(name: 'accountId') this.accountId,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    this.amount,
+    this.comment,
+    this.scheduleType,
+    this.scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') this.scheduleNextTime,
+    @JsonKey(name: 'autoExecute') this.autoExecute,
+    @JsonKey(name: 'isActive') this.isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') this.scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') this.scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') this.scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') this.scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') this.scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount,
+  });
+
+  factory _$TemplateUpdateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateUpdateImplFromJson(json);
+
+  @override
+  final String? name;
+  @override
+  final TransactionType? transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  final String? accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  final String? amount;
+  @override
+  final String? comment;
+  @override
+  final ScheduleType? scheduleType;
+  @override
+  final int? scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  final String? scheduleNextTime;
+  @override
+  @JsonKey(name: 'autoExecute')
+  final bool? autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  final bool? isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  final String? scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  final int? scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  final int? scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  final int? scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  final String? scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  final String? scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  final String? scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  final int? scheduleOccurrenceCount;
+
+  @override
+  String toString() {
+    return 'TemplateUpdate(name: $name, transactionType: $transactionType, accountId: $accountId, categoryId: $categoryId, amount: $amount, comment: $comment, scheduleType: $scheduleType, scheduleInterval: $scheduleInterval, scheduleNextTime: $scheduleNextTime, autoExecute: $autoExecute, isActive: $isActive, scheduleDaysOfWeek: $scheduleDaysOfWeek, scheduleDayOfMonth: $scheduleDayOfMonth, scheduleMonthAnchor: $scheduleMonthAnchor, scheduleDayAnchor: $scheduleDayAnchor, scheduleTimezone: $scheduleTimezone, scheduleStartDate: $scheduleStartDate, scheduleEndDate: $scheduleEndDate, scheduleOccurrenceCount: $scheduleOccurrenceCount)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateUpdateImpl &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.transactionType, transactionType) ||
+                other.transactionType == transactionType) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.scheduleType, scheduleType) ||
+                other.scheduleType == scheduleType) &&
+            (identical(other.scheduleInterval, scheduleInterval) ||
+                other.scheduleInterval == scheduleInterval) &&
+            (identical(other.scheduleNextTime, scheduleNextTime) ||
+                other.scheduleNextTime == scheduleNextTime) &&
+            (identical(other.autoExecute, autoExecute) ||
+                other.autoExecute == autoExecute) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.scheduleDaysOfWeek, scheduleDaysOfWeek) ||
+                other.scheduleDaysOfWeek == scheduleDaysOfWeek) &&
+            (identical(other.scheduleDayOfMonth, scheduleDayOfMonth) ||
+                other.scheduleDayOfMonth == scheduleDayOfMonth) &&
+            (identical(other.scheduleMonthAnchor, scheduleMonthAnchor) ||
+                other.scheduleMonthAnchor == scheduleMonthAnchor) &&
+            (identical(other.scheduleDayAnchor, scheduleDayAnchor) ||
+                other.scheduleDayAnchor == scheduleDayAnchor) &&
+            (identical(other.scheduleTimezone, scheduleTimezone) ||
+                other.scheduleTimezone == scheduleTimezone) &&
+            (identical(other.scheduleStartDate, scheduleStartDate) ||
+                other.scheduleStartDate == scheduleStartDate) &&
+            (identical(other.scheduleEndDate, scheduleEndDate) ||
+                other.scheduleEndDate == scheduleEndDate) &&
+            (identical(
+                  other.scheduleOccurrenceCount,
+                  scheduleOccurrenceCount,
+                ) ||
+                other.scheduleOccurrenceCount == scheduleOccurrenceCount));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    name,
+    transactionType,
+    accountId,
+    categoryId,
+    amount,
+    comment,
+    scheduleType,
+    scheduleInterval,
+    scheduleNextTime,
+    autoExecute,
+    isActive,
+    scheduleDaysOfWeek,
+    scheduleDayOfMonth,
+    scheduleMonthAnchor,
+    scheduleDayAnchor,
+    scheduleTimezone,
+    scheduleStartDate,
+    scheduleEndDate,
+    scheduleOccurrenceCount,
+  ]);
+
+  /// Create a copy of TemplateUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateUpdateImplCopyWith<_$TemplateUpdateImpl> get copyWith =>
+      __$$TemplateUpdateImplCopyWithImpl<_$TemplateUpdateImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateUpdateImplToJson(this);
+  }
+}
+
+abstract class _TemplateUpdate implements TemplateUpdate {
+  const factory _TemplateUpdate({
+    final String? name,
+    final TransactionType? transactionType,
+    @JsonKey(name: 'accountId') final String? accountId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    final String? amount,
+    final String? comment,
+    final ScheduleType? scheduleType,
+    final int? scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') final String? scheduleNextTime,
+    @JsonKey(name: 'autoExecute') final bool? autoExecute,
+    @JsonKey(name: 'isActive') final bool? isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') final String? scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') final int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') final int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') final int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') final String? scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') final String? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final String? scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount')
+    final int? scheduleOccurrenceCount,
+  }) = _$TemplateUpdateImpl;
+
+  factory _TemplateUpdate.fromJson(Map<String, dynamic> json) =
+      _$TemplateUpdateImpl.fromJson;
+
+  @override
+  String? get name;
+  @override
+  TransactionType? get transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  String? get accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  String? get amount;
+  @override
+  String? get comment;
+  @override
+  ScheduleType? get scheduleType;
+  @override
+  int? get scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  String? get scheduleNextTime;
+  @override
+  @JsonKey(name: 'autoExecute')
+  bool? get autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  bool? get isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String? get scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int? get scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int? get scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  int? get scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  String? get scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  String? get scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  String? get scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int? get scheduleOccurrenceCount;
+
+  /// Create a copy of TemplateUpdate
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateUpdateImplCopyWith<_$TemplateUpdateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+TemplateOut _$TemplateOutFromJson(Map<String, dynamic> json) {
+  return _TemplateOut.fromJson(json);
+}
+
+/// @nodoc
+mixin _$TemplateOut {
+  String get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'groupId')
+  String get groupId => throw _privateConstructorUsedError;
+  String get templateType => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  TransactionType get transactionType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'accountId')
+  String? get accountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'categoryId')
+  String? get categoryId => throw _privateConstructorUsedError;
+  String get amount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountId')
+  String? get relatedAccountId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'relatedAccountAmount')
+  String get relatedAccountAmount => throw _privateConstructorUsedError;
+  String get comment => throw _privateConstructorUsedError;
+  ScheduleType get scheduleType => throw _privateConstructorUsedError;
+  int get scheduleInterval => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleNextTime')
+  String get scheduleNextTime => throw _privateConstructorUsedError;
+  @JsonKey(name: 'lastPostedAt')
+  String get lastPostedAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'autoExecute')
+  bool get autoExecute => throw _privateConstructorUsedError;
+  @JsonKey(name: 'isActive')
+  bool get isActive => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String get scheduleDaysOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int get scheduleDayOfMonth => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int get scheduleMonthAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleDayAnchor')
+  int get scheduleDayAnchor => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleTimezone')
+  String get scheduleTimezone => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleStartDate')
+  String get scheduleStartDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleEndDate')
+  String get scheduleEndDate => throw _privateConstructorUsedError;
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int get scheduleOccurrenceCount => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tagIds')
+  List<String> get tagIds => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this TemplateOut to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of TemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $TemplateOutCopyWith<TemplateOut> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $TemplateOutCopyWith<$Res> {
+  factory $TemplateOutCopyWith(
+    TemplateOut value,
+    $Res Function(TemplateOut) then,
+  ) = _$TemplateOutCopyWithImpl<$Res, TemplateOut>;
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'groupId') String groupId,
+    String templateType,
+    String name,
+    TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
+    String comment,
+    ScheduleType scheduleType,
+    int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String scheduleNextTime,
+    @JsonKey(name: 'lastPostedAt') String lastPostedAt,
+    @JsonKey(name: 'autoExecute') bool autoExecute,
+    @JsonKey(name: 'isActive') bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
+    @JsonKey(name: 'tagIds') List<String> tagIds,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class _$TemplateOutCopyWithImpl<$Res, $Val extends TemplateOut>
+    implements $TemplateOutCopyWith<$Res> {
+  _$TemplateOutCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of TemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? groupId = null,
+    Object? templateType = null,
+    Object? name = null,
+    Object? transactionType = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = null,
+    Object? comment = null,
+    Object? scheduleType = null,
+    Object? scheduleInterval = null,
+    Object? scheduleNextTime = null,
+    Object? lastPostedAt = null,
+    Object? autoExecute = null,
+    Object? isActive = null,
+    Object? scheduleDaysOfWeek = null,
+    Object? scheduleDayOfMonth = null,
+    Object? scheduleMonthAnchor = null,
+    Object? scheduleDayAnchor = null,
+    Object? scheduleTimezone = null,
+    Object? scheduleStartDate = null,
+    Object? scheduleEndDate = null,
+    Object? scheduleOccurrenceCount = null,
+    Object? tagIds = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            groupId: null == groupId
+                ? _value.groupId
+                : groupId // ignore: cast_nullable_to_non_nullable
+                      as String,
+            templateType: null == templateType
+                ? _value.templateType
+                : templateType // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            transactionType: null == transactionType
+                ? _value.transactionType
+                : transactionType // ignore: cast_nullable_to_non_nullable
+                      as TransactionType,
+            accountId: freezed == accountId
+                ? _value.accountId
+                : accountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            categoryId: freezed == categoryId
+                ? _value.categoryId
+                : categoryId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            amount: null == amount
+                ? _value.amount
+                : amount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            relatedAccountId: freezed == relatedAccountId
+                ? _value.relatedAccountId
+                : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            relatedAccountAmount: null == relatedAccountAmount
+                ? _value.relatedAccountAmount
+                : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
+                      as String,
+            comment: null == comment
+                ? _value.comment
+                : comment // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleType: null == scheduleType
+                ? _value.scheduleType
+                : scheduleType // ignore: cast_nullable_to_non_nullable
+                      as ScheduleType,
+            scheduleInterval: null == scheduleInterval
+                ? _value.scheduleInterval
+                : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                      as int,
+            scheduleNextTime: null == scheduleNextTime
+                ? _value.scheduleNextTime
+                : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lastPostedAt: null == lastPostedAt
+                ? _value.lastPostedAt
+                : lastPostedAt // ignore: cast_nullable_to_non_nullable
+                      as String,
+            autoExecute: null == autoExecute
+                ? _value.autoExecute
+                : autoExecute // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            scheduleDaysOfWeek: null == scheduleDaysOfWeek
+                ? _value.scheduleDaysOfWeek
+                : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleDayOfMonth: null == scheduleDayOfMonth
+                ? _value.scheduleDayOfMonth
+                : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                      as int,
+            scheduleMonthAnchor: null == scheduleMonthAnchor
+                ? _value.scheduleMonthAnchor
+                : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                      as int,
+            scheduleDayAnchor: null == scheduleDayAnchor
+                ? _value.scheduleDayAnchor
+                : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                      as int,
+            scheduleTimezone: null == scheduleTimezone
+                ? _value.scheduleTimezone
+                : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleStartDate: null == scheduleStartDate
+                ? _value.scheduleStartDate
+                : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleEndDate: null == scheduleEndDate
+                ? _value.scheduleEndDate
+                : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                      as String,
+            scheduleOccurrenceCount: null == scheduleOccurrenceCount
+                ? _value.scheduleOccurrenceCount
+                : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                      as int,
+            tagIds: null == tagIds
+                ? _value.tagIds
+                : tagIds // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$TemplateOutImplCopyWith<$Res>
+    implements $TemplateOutCopyWith<$Res> {
+  factory _$$TemplateOutImplCopyWith(
+    _$TemplateOutImpl value,
+    $Res Function(_$TemplateOutImpl) then,
+  ) = __$$TemplateOutImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    @JsonKey(name: 'groupId') String groupId,
+    String templateType,
+    String name,
+    TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') String relatedAccountAmount,
+    String comment,
+    ScheduleType scheduleType,
+    int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String scheduleNextTime,
+    @JsonKey(name: 'lastPostedAt') String lastPostedAt,
+    @JsonKey(name: 'autoExecute') bool autoExecute,
+    @JsonKey(name: 'isActive') bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int scheduleOccurrenceCount,
+    @JsonKey(name: 'tagIds') List<String> tagIds,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    DateTime? updatedAt,
+  });
+}
+
+/// @nodoc
+class __$$TemplateOutImplCopyWithImpl<$Res>
+    extends _$TemplateOutCopyWithImpl<$Res, _$TemplateOutImpl>
+    implements _$$TemplateOutImplCopyWith<$Res> {
+  __$$TemplateOutImplCopyWithImpl(
+    _$TemplateOutImpl _value,
+    $Res Function(_$TemplateOutImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of TemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? groupId = null,
+    Object? templateType = null,
+    Object? name = null,
+    Object? transactionType = null,
+    Object? accountId = freezed,
+    Object? categoryId = freezed,
+    Object? amount = null,
+    Object? relatedAccountId = freezed,
+    Object? relatedAccountAmount = null,
+    Object? comment = null,
+    Object? scheduleType = null,
+    Object? scheduleInterval = null,
+    Object? scheduleNextTime = null,
+    Object? lastPostedAt = null,
+    Object? autoExecute = null,
+    Object? isActive = null,
+    Object? scheduleDaysOfWeek = null,
+    Object? scheduleDayOfMonth = null,
+    Object? scheduleMonthAnchor = null,
+    Object? scheduleDayAnchor = null,
+    Object? scheduleTimezone = null,
+    Object? scheduleStartDate = null,
+    Object? scheduleEndDate = null,
+    Object? scheduleOccurrenceCount = null,
+    Object? tagIds = null,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(
+      _$TemplateOutImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        groupId: null == groupId
+            ? _value.groupId
+            : groupId // ignore: cast_nullable_to_non_nullable
+                  as String,
+        templateType: null == templateType
+            ? _value.templateType
+            : templateType // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        transactionType: null == transactionType
+            ? _value.transactionType
+            : transactionType // ignore: cast_nullable_to_non_nullable
+                  as TransactionType,
+        accountId: freezed == accountId
+            ? _value.accountId
+            : accountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        categoryId: freezed == categoryId
+            ? _value.categoryId
+            : categoryId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        amount: null == amount
+            ? _value.amount
+            : amount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        relatedAccountId: freezed == relatedAccountId
+            ? _value.relatedAccountId
+            : relatedAccountId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        relatedAccountAmount: null == relatedAccountAmount
+            ? _value.relatedAccountAmount
+            : relatedAccountAmount // ignore: cast_nullable_to_non_nullable
+                  as String,
+        comment: null == comment
+            ? _value.comment
+            : comment // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleType: null == scheduleType
+            ? _value.scheduleType
+            : scheduleType // ignore: cast_nullable_to_non_nullable
+                  as ScheduleType,
+        scheduleInterval: null == scheduleInterval
+            ? _value.scheduleInterval
+            : scheduleInterval // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleNextTime: null == scheduleNextTime
+            ? _value.scheduleNextTime
+            : scheduleNextTime // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastPostedAt: null == lastPostedAt
+            ? _value.lastPostedAt
+            : lastPostedAt // ignore: cast_nullable_to_non_nullable
+                  as String,
+        autoExecute: null == autoExecute
+            ? _value.autoExecute
+            : autoExecute // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        scheduleDaysOfWeek: null == scheduleDaysOfWeek
+            ? _value.scheduleDaysOfWeek
+            : scheduleDaysOfWeek // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleDayOfMonth: null == scheduleDayOfMonth
+            ? _value.scheduleDayOfMonth
+            : scheduleDayOfMonth // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleMonthAnchor: null == scheduleMonthAnchor
+            ? _value.scheduleMonthAnchor
+            : scheduleMonthAnchor // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleDayAnchor: null == scheduleDayAnchor
+            ? _value.scheduleDayAnchor
+            : scheduleDayAnchor // ignore: cast_nullable_to_non_nullable
+                  as int,
+        scheduleTimezone: null == scheduleTimezone
+            ? _value.scheduleTimezone
+            : scheduleTimezone // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleStartDate: null == scheduleStartDate
+            ? _value.scheduleStartDate
+            : scheduleStartDate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleEndDate: null == scheduleEndDate
+            ? _value.scheduleEndDate
+            : scheduleEndDate // ignore: cast_nullable_to_non_nullable
+                  as String,
+        scheduleOccurrenceCount: null == scheduleOccurrenceCount
+            ? _value.scheduleOccurrenceCount
+            : scheduleOccurrenceCount // ignore: cast_nullable_to_non_nullable
+                  as int,
+        tagIds: null == tagIds
+            ? _value._tagIds
+            : tagIds // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$TemplateOutImpl implements _TemplateOut {
+  const _$TemplateOutImpl({
+    required this.id,
+    @JsonKey(name: 'groupId') required this.groupId,
+    this.templateType = '',
+    required this.name,
+    this.transactionType = TransactionType.expense,
+    @JsonKey(name: 'accountId') this.accountId,
+    @JsonKey(name: 'categoryId') this.categoryId,
+    this.amount = '0',
+    @JsonKey(name: 'relatedAccountId') this.relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') this.relatedAccountAmount = '0',
+    this.comment = '',
+    required this.scheduleType,
+    required this.scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required this.scheduleNextTime,
+    @JsonKey(name: 'lastPostedAt') this.lastPostedAt = '',
+    @JsonKey(name: 'autoExecute') this.autoExecute = false,
+    @JsonKey(name: 'isActive') this.isActive = true,
+    @JsonKey(name: 'scheduleDaysOfWeek') this.scheduleDaysOfWeek = '',
+    @JsonKey(name: 'scheduleDayOfMonth') this.scheduleDayOfMonth = 0,
+    @JsonKey(name: 'scheduleMonthAnchor') this.scheduleMonthAnchor = 0,
+    @JsonKey(name: 'scheduleDayAnchor') this.scheduleDayAnchor = 0,
+    @JsonKey(name: 'scheduleTimezone') this.scheduleTimezone = '',
+    @JsonKey(name: 'scheduleStartDate') this.scheduleStartDate = '0',
+    @JsonKey(name: 'scheduleEndDate') this.scheduleEndDate = '0',
+    @JsonKey(name: 'scheduleOccurrenceCount') this.scheduleOccurrenceCount = 0,
+    @JsonKey(name: 'tagIds') final List<String> tagIds = const <String>[],
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    this.updatedAt,
+  }) : _tagIds = tagIds;
+
+  factory _$TemplateOutImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TemplateOutImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  @JsonKey(name: 'groupId')
+  final String groupId;
+  @override
+  @JsonKey()
+  final String templateType;
+  @override
+  final String name;
+  @override
+  @JsonKey()
+  final TransactionType transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  final String? accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  final String? categoryId;
+  @override
+  @JsonKey()
+  final String amount;
+  @override
+  @JsonKey(name: 'relatedAccountId')
+  final String? relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount')
+  final String relatedAccountAmount;
+  @override
+  @JsonKey()
+  final String comment;
+  @override
+  final ScheduleType scheduleType;
+  @override
+  final int scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  final String scheduleNextTime;
+  @override
+  @JsonKey(name: 'lastPostedAt')
+  final String lastPostedAt;
+  @override
+  @JsonKey(name: 'autoExecute')
+  final bool autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  final bool isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  final String scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  final int scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  final int scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  final int scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  final String scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  final String scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  final String scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  final int scheduleOccurrenceCount;
+  final List<String> _tagIds;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String> get tagIds {
+    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_tagIds);
+  }
+
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'TemplateOut(id: $id, groupId: $groupId, templateType: $templateType, name: $name, transactionType: $transactionType, accountId: $accountId, categoryId: $categoryId, amount: $amount, relatedAccountId: $relatedAccountId, relatedAccountAmount: $relatedAccountAmount, comment: $comment, scheduleType: $scheduleType, scheduleInterval: $scheduleInterval, scheduleNextTime: $scheduleNextTime, lastPostedAt: $lastPostedAt, autoExecute: $autoExecute, isActive: $isActive, scheduleDaysOfWeek: $scheduleDaysOfWeek, scheduleDayOfMonth: $scheduleDayOfMonth, scheduleMonthAnchor: $scheduleMonthAnchor, scheduleDayAnchor: $scheduleDayAnchor, scheduleTimezone: $scheduleTimezone, scheduleStartDate: $scheduleStartDate, scheduleEndDate: $scheduleEndDate, scheduleOccurrenceCount: $scheduleOccurrenceCount, tagIds: $tagIds, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TemplateOutImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.groupId, groupId) || other.groupId == groupId) &&
+            (identical(other.templateType, templateType) ||
+                other.templateType == templateType) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.transactionType, transactionType) ||
+                other.transactionType == transactionType) &&
+            (identical(other.accountId, accountId) ||
+                other.accountId == accountId) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.relatedAccountId, relatedAccountId) ||
+                other.relatedAccountId == relatedAccountId) &&
+            (identical(other.relatedAccountAmount, relatedAccountAmount) ||
+                other.relatedAccountAmount == relatedAccountAmount) &&
+            (identical(other.comment, comment) || other.comment == comment) &&
+            (identical(other.scheduleType, scheduleType) ||
+                other.scheduleType == scheduleType) &&
+            (identical(other.scheduleInterval, scheduleInterval) ||
+                other.scheduleInterval == scheduleInterval) &&
+            (identical(other.scheduleNextTime, scheduleNextTime) ||
+                other.scheduleNextTime == scheduleNextTime) &&
+            (identical(other.lastPostedAt, lastPostedAt) ||
+                other.lastPostedAt == lastPostedAt) &&
+            (identical(other.autoExecute, autoExecute) ||
+                other.autoExecute == autoExecute) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive) &&
+            (identical(other.scheduleDaysOfWeek, scheduleDaysOfWeek) ||
+                other.scheduleDaysOfWeek == scheduleDaysOfWeek) &&
+            (identical(other.scheduleDayOfMonth, scheduleDayOfMonth) ||
+                other.scheduleDayOfMonth == scheduleDayOfMonth) &&
+            (identical(other.scheduleMonthAnchor, scheduleMonthAnchor) ||
+                other.scheduleMonthAnchor == scheduleMonthAnchor) &&
+            (identical(other.scheduleDayAnchor, scheduleDayAnchor) ||
+                other.scheduleDayAnchor == scheduleDayAnchor) &&
+            (identical(other.scheduleTimezone, scheduleTimezone) ||
+                other.scheduleTimezone == scheduleTimezone) &&
+            (identical(other.scheduleStartDate, scheduleStartDate) ||
+                other.scheduleStartDate == scheduleStartDate) &&
+            (identical(other.scheduleEndDate, scheduleEndDate) ||
+                other.scheduleEndDate == scheduleEndDate) &&
+            (identical(
+                  other.scheduleOccurrenceCount,
+                  scheduleOccurrenceCount,
+                ) ||
+                other.scheduleOccurrenceCount == scheduleOccurrenceCount) &&
+            const DeepCollectionEquality().equals(other._tagIds, _tagIds) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hashAll([
+    runtimeType,
+    id,
+    groupId,
+    templateType,
+    name,
+    transactionType,
+    accountId,
+    categoryId,
+    amount,
+    relatedAccountId,
+    relatedAccountAmount,
+    comment,
+    scheduleType,
+    scheduleInterval,
+    scheduleNextTime,
+    lastPostedAt,
+    autoExecute,
+    isActive,
+    scheduleDaysOfWeek,
+    scheduleDayOfMonth,
+    scheduleMonthAnchor,
+    scheduleDayAnchor,
+    scheduleTimezone,
+    scheduleStartDate,
+    scheduleEndDate,
+    scheduleOccurrenceCount,
+    const DeepCollectionEquality().hash(_tagIds),
+    createdAt,
+    updatedAt,
+  ]);
+
+  /// Create a copy of TemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TemplateOutImplCopyWith<_$TemplateOutImpl> get copyWith =>
+      __$$TemplateOutImplCopyWithImpl<_$TemplateOutImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$TemplateOutImplToJson(this);
+  }
+}
+
+abstract class _TemplateOut implements TemplateOut {
+  const factory _TemplateOut({
+    required final String id,
+    @JsonKey(name: 'groupId') required final String groupId,
+    final String templateType,
+    required final String name,
+    final TransactionType transactionType,
+    @JsonKey(name: 'accountId') final String? accountId,
+    @JsonKey(name: 'categoryId') final String? categoryId,
+    final String amount,
+    @JsonKey(name: 'relatedAccountId') final String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') final String relatedAccountAmount,
+    final String comment,
+    required final ScheduleType scheduleType,
+    required final int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required final String scheduleNextTime,
+    @JsonKey(name: 'lastPostedAt') final String lastPostedAt,
+    @JsonKey(name: 'autoExecute') final bool autoExecute,
+    @JsonKey(name: 'isActive') final bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') final String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') final int scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') final int scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') final int scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') final String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') final String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') final String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') final int scheduleOccurrenceCount,
+    @JsonKey(name: 'tagIds') final List<String> tagIds,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? createdAt,
+    @JsonKey(
+      fromJson: _nullableDateTimeFromJson,
+      toJson: _nullableDateTimeToJson,
+    )
+    final DateTime? updatedAt,
+  }) = _$TemplateOutImpl;
+
+  factory _TemplateOut.fromJson(Map<String, dynamic> json) =
+      _$TemplateOutImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  @JsonKey(name: 'groupId')
+  String get groupId;
+  @override
+  String get templateType;
+  @override
+  String get name;
+  @override
+  TransactionType get transactionType;
+  @override
+  @JsonKey(name: 'accountId')
+  String? get accountId;
+  @override
+  @JsonKey(name: 'categoryId')
+  String? get categoryId;
+  @override
+  String get amount;
+  @override
+  @JsonKey(name: 'relatedAccountId')
+  String? get relatedAccountId;
+  @override
+  @JsonKey(name: 'relatedAccountAmount')
+  String get relatedAccountAmount;
+  @override
+  String get comment;
+  @override
+  ScheduleType get scheduleType;
+  @override
+  int get scheduleInterval;
+  @override
+  @JsonKey(name: 'scheduleNextTime')
+  String get scheduleNextTime;
+  @override
+  @JsonKey(name: 'lastPostedAt')
+  String get lastPostedAt;
+  @override
+  @JsonKey(name: 'autoExecute')
+  bool get autoExecute;
+  @override
+  @JsonKey(name: 'isActive')
+  bool get isActive;
+  @override
+  @JsonKey(name: 'scheduleDaysOfWeek')
+  String get scheduleDaysOfWeek;
+  @override
+  @JsonKey(name: 'scheduleDayOfMonth')
+  int get scheduleDayOfMonth;
+  @override
+  @JsonKey(name: 'scheduleMonthAnchor')
+  int get scheduleMonthAnchor;
+  @override
+  @JsonKey(name: 'scheduleDayAnchor')
+  int get scheduleDayAnchor;
+  @override
+  @JsonKey(name: 'scheduleTimezone')
+  String get scheduleTimezone;
+  @override
+  @JsonKey(name: 'scheduleStartDate')
+  String get scheduleStartDate;
+  @override
+  @JsonKey(name: 'scheduleEndDate')
+  String get scheduleEndDate;
+  @override
+  @JsonKey(name: 'scheduleOccurrenceCount')
+  int get scheduleOccurrenceCount;
+  @override
+  @JsonKey(name: 'tagIds')
+  List<String> get tagIds;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get createdAt;
+  @override
+  @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+  DateTime? get updatedAt;
+
+  /// Create a copy of TemplateOut
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TemplateOutImplCopyWith<_$TemplateOutImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 TransactionSplitLine _$TransactionSplitLineFromJson(Map<String, dynamic> json) {
   return _TransactionSplitLine.fromJson(json);
 }

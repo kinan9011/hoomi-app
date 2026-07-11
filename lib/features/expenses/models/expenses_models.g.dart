@@ -368,6 +368,201 @@ Map<String, dynamic> _$$ReorderRequestImplToJson(
   _$ReorderRequestImpl instance,
 ) => <String, dynamic>{'items': instance.items};
 
+_$TemplateCreateImpl _$$TemplateCreateImplFromJson(
+  Map<String, dynamic> json,
+) => _$TemplateCreateImpl(
+  name: json['name'] as String,
+  templateType: json['templateType'] as String? ?? '',
+  transactionType:
+      $enumDecodeNullable(_$TransactionTypeEnumMap, json['transactionType']) ??
+      TransactionType.expense,
+  accountId: json['accountId'] as String?,
+  categoryId: json['categoryId'] as String?,
+  amount: json['amount'] as String? ?? '0',
+  relatedAccountId: json['relatedAccountId'] as String?,
+  relatedAccountAmount: json['relatedAccountAmount'] as String? ?? '0',
+  comment: json['comment'] as String? ?? '',
+  scheduleType: $enumDecode(_$ScheduleTypeEnumMap, json['scheduleType']),
+  scheduleInterval: (json['scheduleInterval'] as num).toInt(),
+  scheduleNextTime: json['scheduleNextTime'] as String,
+  autoExecute: json['autoExecute'] as bool? ?? false,
+  isActive: json['isActive'] as bool? ?? true,
+  scheduleDaysOfWeek: json['scheduleDaysOfWeek'] as String? ?? '',
+  scheduleDayOfMonth: (json['scheduleDayOfMonth'] as num?)?.toInt(),
+  scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt(),
+  scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt(),
+  scheduleTimezone: json['scheduleTimezone'] as String? ?? '',
+  scheduleStartDate: json['scheduleStartDate'] as String? ?? '0',
+  scheduleEndDate: json['scheduleEndDate'] as String? ?? '0',
+  scheduleOccurrenceCount: (json['scheduleOccurrenceCount'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$$TemplateCreateImplToJson(
+  _$TemplateCreateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'templateType': instance.templateType,
+  'transactionType': _$TransactionTypeEnumMap[instance.transactionType]!,
+  'accountId': instance.accountId,
+  'categoryId': instance.categoryId,
+  'amount': instance.amount,
+  'relatedAccountId': instance.relatedAccountId,
+  'relatedAccountAmount': instance.relatedAccountAmount,
+  'comment': instance.comment,
+  'scheduleType': _$ScheduleTypeEnumMap[instance.scheduleType]!,
+  'scheduleInterval': instance.scheduleInterval,
+  'scheduleNextTime': instance.scheduleNextTime,
+  'autoExecute': instance.autoExecute,
+  'isActive': instance.isActive,
+  'scheduleDaysOfWeek': instance.scheduleDaysOfWeek,
+  'scheduleDayOfMonth': instance.scheduleDayOfMonth,
+  'scheduleMonthAnchor': instance.scheduleMonthAnchor,
+  'scheduleDayAnchor': instance.scheduleDayAnchor,
+  'scheduleTimezone': instance.scheduleTimezone,
+  'scheduleStartDate': instance.scheduleStartDate,
+  'scheduleEndDate': instance.scheduleEndDate,
+  'scheduleOccurrenceCount': instance.scheduleOccurrenceCount,
+};
+
+const _$TransactionTypeEnumMap = {
+  TransactionType.income: 'income',
+  TransactionType.expense: 'expense',
+  TransactionType.transfer: 'transfer',
+  TransactionType.modifyBalance: 'modify_balance',
+};
+
+const _$ScheduleTypeEnumMap = {
+  ScheduleType.daily: 'daily',
+  ScheduleType.weekly: 'weekly',
+  ScheduleType.monthly: 'monthly',
+  ScheduleType.yearly: 'yearly',
+  ScheduleType.everyNdays: 'every-n-days',
+};
+
+_$TemplateUpdateImpl _$$TemplateUpdateImplFromJson(Map<String, dynamic> json) =>
+    _$TemplateUpdateImpl(
+      name: json['name'] as String?,
+      transactionType: $enumDecodeNullable(
+        _$TransactionTypeEnumMap,
+        json['transactionType'],
+      ),
+      accountId: json['accountId'] as String?,
+      categoryId: json['categoryId'] as String?,
+      amount: json['amount'] as String?,
+      comment: json['comment'] as String?,
+      scheduleType: $enumDecodeNullable(
+        _$ScheduleTypeEnumMap,
+        json['scheduleType'],
+      ),
+      scheduleInterval: (json['scheduleInterval'] as num?)?.toInt(),
+      scheduleNextTime: json['scheduleNextTime'] as String?,
+      autoExecute: json['autoExecute'] as bool?,
+      isActive: json['isActive'] as bool?,
+      scheduleDaysOfWeek: json['scheduleDaysOfWeek'] as String?,
+      scheduleDayOfMonth: (json['scheduleDayOfMonth'] as num?)?.toInt(),
+      scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt(),
+      scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt(),
+      scheduleTimezone: json['scheduleTimezone'] as String?,
+      scheduleStartDate: json['scheduleStartDate'] as String?,
+      scheduleEndDate: json['scheduleEndDate'] as String?,
+      scheduleOccurrenceCount: (json['scheduleOccurrenceCount'] as num?)
+          ?.toInt(),
+    );
+
+Map<String, dynamic> _$$TemplateUpdateImplToJson(
+  _$TemplateUpdateImpl instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'transactionType': _$TransactionTypeEnumMap[instance.transactionType],
+  'accountId': instance.accountId,
+  'categoryId': instance.categoryId,
+  'amount': instance.amount,
+  'comment': instance.comment,
+  'scheduleType': _$ScheduleTypeEnumMap[instance.scheduleType],
+  'scheduleInterval': instance.scheduleInterval,
+  'scheduleNextTime': instance.scheduleNextTime,
+  'autoExecute': instance.autoExecute,
+  'isActive': instance.isActive,
+  'scheduleDaysOfWeek': instance.scheduleDaysOfWeek,
+  'scheduleDayOfMonth': instance.scheduleDayOfMonth,
+  'scheduleMonthAnchor': instance.scheduleMonthAnchor,
+  'scheduleDayAnchor': instance.scheduleDayAnchor,
+  'scheduleTimezone': instance.scheduleTimezone,
+  'scheduleStartDate': instance.scheduleStartDate,
+  'scheduleEndDate': instance.scheduleEndDate,
+  'scheduleOccurrenceCount': instance.scheduleOccurrenceCount,
+};
+
+_$TemplateOutImpl _$$TemplateOutImplFromJson(
+  Map<String, dynamic> json,
+) => _$TemplateOutImpl(
+  id: json['id'] as String,
+  groupId: json['groupId'] as String,
+  templateType: json['templateType'] as String? ?? '',
+  name: json['name'] as String,
+  transactionType:
+      $enumDecodeNullable(_$TransactionTypeEnumMap, json['transactionType']) ??
+      TransactionType.expense,
+  accountId: json['accountId'] as String?,
+  categoryId: json['categoryId'] as String?,
+  amount: json['amount'] as String? ?? '0',
+  relatedAccountId: json['relatedAccountId'] as String?,
+  relatedAccountAmount: json['relatedAccountAmount'] as String? ?? '0',
+  comment: json['comment'] as String? ?? '',
+  scheduleType: $enumDecode(_$ScheduleTypeEnumMap, json['scheduleType']),
+  scheduleInterval: (json['scheduleInterval'] as num).toInt(),
+  scheduleNextTime: json['scheduleNextTime'] as String,
+  lastPostedAt: json['lastPostedAt'] as String? ?? '',
+  autoExecute: json['autoExecute'] as bool? ?? false,
+  isActive: json['isActive'] as bool? ?? true,
+  scheduleDaysOfWeek: json['scheduleDaysOfWeek'] as String? ?? '',
+  scheduleDayOfMonth: (json['scheduleDayOfMonth'] as num?)?.toInt() ?? 0,
+  scheduleMonthAnchor: (json['scheduleMonthAnchor'] as num?)?.toInt() ?? 0,
+  scheduleDayAnchor: (json['scheduleDayAnchor'] as num?)?.toInt() ?? 0,
+  scheduleTimezone: json['scheduleTimezone'] as String? ?? '',
+  scheduleStartDate: json['scheduleStartDate'] as String? ?? '0',
+  scheduleEndDate: json['scheduleEndDate'] as String? ?? '0',
+  scheduleOccurrenceCount:
+      (json['scheduleOccurrenceCount'] as num?)?.toInt() ?? 0,
+  tagIds:
+      (json['tagIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  createdAt: _nullableDateTimeFromJson(json['createdAt']),
+  updatedAt: _nullableDateTimeFromJson(json['updatedAt']),
+);
+
+Map<String, dynamic> _$$TemplateOutImplToJson(_$TemplateOutImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'groupId': instance.groupId,
+      'templateType': instance.templateType,
+      'name': instance.name,
+      'transactionType': _$TransactionTypeEnumMap[instance.transactionType]!,
+      'accountId': instance.accountId,
+      'categoryId': instance.categoryId,
+      'amount': instance.amount,
+      'relatedAccountId': instance.relatedAccountId,
+      'relatedAccountAmount': instance.relatedAccountAmount,
+      'comment': instance.comment,
+      'scheduleType': _$ScheduleTypeEnumMap[instance.scheduleType]!,
+      'scheduleInterval': instance.scheduleInterval,
+      'scheduleNextTime': instance.scheduleNextTime,
+      'lastPostedAt': instance.lastPostedAt,
+      'autoExecute': instance.autoExecute,
+      'isActive': instance.isActive,
+      'scheduleDaysOfWeek': instance.scheduleDaysOfWeek,
+      'scheduleDayOfMonth': instance.scheduleDayOfMonth,
+      'scheduleMonthAnchor': instance.scheduleMonthAnchor,
+      'scheduleDayAnchor': instance.scheduleDayAnchor,
+      'scheduleTimezone': instance.scheduleTimezone,
+      'scheduleStartDate': instance.scheduleStartDate,
+      'scheduleEndDate': instance.scheduleEndDate,
+      'scheduleOccurrenceCount': instance.scheduleOccurrenceCount,
+      'tagIds': instance.tagIds,
+      'createdAt': _nullableDateTimeToJson(instance.createdAt),
+      'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
+    };
+
 _$TransactionSplitLineImpl _$$TransactionSplitLineImplFromJson(
   Map<String, dynamic> json,
 ) => _$TransactionSplitLineImpl(
@@ -426,13 +621,6 @@ Map<String, dynamic> _$$TransactionCreateImplToJson(
   'status': _$TransactionStatusEnumMap[instance.status],
   'referenceId': instance.referenceId,
   'batchId': instance.batchId,
-};
-
-const _$TransactionTypeEnumMap = {
-  TransactionType.income: 'income',
-  TransactionType.expense: 'expense',
-  TransactionType.transfer: 'transfer',
-  TransactionType.modifyBalance: 'modify_balance',
 };
 
 const _$TransactionStatusEnumMap = {

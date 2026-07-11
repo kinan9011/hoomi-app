@@ -312,6 +312,106 @@ class ReorderRequest with _$ReorderRequest {
       _$ReorderRequestFromJson(json);
 }
 
+// ─── Template Models (Phase 104) ─────────────────────────────────────────────
+
+@freezed
+class TemplateCreate with _$TemplateCreate {
+  const factory TemplateCreate({
+    required String name,
+    @Default('') String templateType,
+    @Default(TransactionType.expense) TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @Default('0') String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') @Default('0') String relatedAccountAmount,
+    @Default('') String comment,
+    required ScheduleType scheduleType,
+    required int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required String scheduleNextTime,
+    @JsonKey(name: 'autoExecute') @Default(false) bool autoExecute,
+    @JsonKey(name: 'isActive') @Default(true) bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') @Default('') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') @Default('') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') @Default('0') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  }) = _TemplateCreate;
+
+  factory TemplateCreate.fromJson(Map<String, dynamic> json) =>
+      _$TemplateCreateFromJson(json);
+}
+
+@freezed
+class TemplateUpdate with _$TemplateUpdate {
+  const factory TemplateUpdate({
+    String? name,
+    TransactionType? transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    String? amount,
+    String? comment,
+    ScheduleType? scheduleType,
+    int? scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') String? scheduleNextTime,
+    @JsonKey(name: 'autoExecute') bool? autoExecute,
+    @JsonKey(name: 'isActive') bool? isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') String? scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') int? scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') int? scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') int? scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') String? scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') String? scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') String? scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') int? scheduleOccurrenceCount,
+  }) = _TemplateUpdate;
+
+  factory TemplateUpdate.fromJson(Map<String, dynamic> json) =>
+      _$TemplateUpdateFromJson(json);
+}
+
+@freezed
+class TemplateOut with _$TemplateOut {
+  const factory TemplateOut({
+    required String id,
+    @JsonKey(name: 'groupId') required String groupId,
+    @Default('') String templateType,
+    required String name,
+    @Default(TransactionType.expense) TransactionType transactionType,
+    @JsonKey(name: 'accountId') String? accountId,
+    @JsonKey(name: 'categoryId') String? categoryId,
+    @Default('0') String amount,
+    @JsonKey(name: 'relatedAccountId') String? relatedAccountId,
+    @JsonKey(name: 'relatedAccountAmount') @Default('0') String relatedAccountAmount,
+    @Default('') String comment,
+    required ScheduleType scheduleType,
+    required int scheduleInterval,
+    @JsonKey(name: 'scheduleNextTime') required String scheduleNextTime,
+    @JsonKey(name: 'lastPostedAt') @Default('') String lastPostedAt,
+    @JsonKey(name: 'autoExecute') @Default(false) bool autoExecute,
+    @JsonKey(name: 'isActive') @Default(true) bool isActive,
+    @JsonKey(name: 'scheduleDaysOfWeek') @Default('') String scheduleDaysOfWeek,
+    @JsonKey(name: 'scheduleDayOfMonth') @Default(0) int scheduleDayOfMonth,
+    @JsonKey(name: 'scheduleMonthAnchor') @Default(0) int scheduleMonthAnchor,
+    @JsonKey(name: 'scheduleDayAnchor') @Default(0) int scheduleDayAnchor,
+    @JsonKey(name: 'scheduleTimezone') @Default('') String scheduleTimezone,
+    @JsonKey(name: 'scheduleStartDate') @Default('0') String scheduleStartDate,
+    @JsonKey(name: 'scheduleEndDate') @Default('0') String scheduleEndDate,
+    @JsonKey(name: 'scheduleOccurrenceCount') @Default(0) int scheduleOccurrenceCount,
+    @JsonKey(name: 'tagIds') @Default(<String>[]) List<String> tagIds,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: _nullableDateTimeFromJson, toJson: _nullableDateTimeToJson)
+    DateTime? updatedAt,
+  }) = _TemplateOut;
+
+  factory TemplateOut.fromJson(Map<String, dynamic> json) =>
+      _$TemplateOutFromJson(json);
+}
+
 enum ScheduleType {
   @JsonValue('daily')
   daily,
