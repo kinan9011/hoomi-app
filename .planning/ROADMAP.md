@@ -165,7 +165,7 @@
   4. Switching density (compact/comfortable/cozy) repaints row padding and card padding throughout all list screens without restart
   5. Cards render flat/outlined/elevated per user preference; shadows are darker in light mode and near-invisible in dark mode; inkMuted renders correctly for placeholder, disabled, and timestamp text
 
-**Plans:** 5 plans
+**Plans:** 5/5 plans complete
 Plans:
 
 - [x] 33-01-PLAN.md — Add Env keys, rewrite HoomiShadows mode-aware, rewrite HoomiDensityTokens v2
@@ -1586,7 +1586,7 @@ v7.0 has three independent workstreams (Utilities 78-80, Expenses 81-84, Printin
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 33. Design System v2 | 5/5 | Complete | 2026-05-18 |
+| 33. Design System v2 | 5/5 | Complete    | 2026-07-12 |
 | 34. Shell & Navigation | 4/4 | Complete | 2026-05-20 |
 | 35. New & Missing Screens | 7/7 | Complete | 2026-05-19 |
 | 36. Auth UI Restyling | 5/5 | Complete | 2026-05-19 |
@@ -1840,3 +1840,99 @@ Plans:
 
 *Roadmap created: 2026-05-08*
 *Last updated: 2026-07-11 — v7.3 milestone complete (Printing Module Compliance; 6 phases, 235 new tests)*
+
+---
+
+## v7.4 — App-Wide Compliance Cluster (Phases 113–120)
+
+**Goal:** Bring the entire Flutter `lib/` to 100% parity with the
+Hoomi backend Swagger v2.0 spec (176 paths × 233 ops × 282 schemas × 30 tags).
+
+**Source of truth:** `/home/kinan/Other/Develope/Hoomi-Test/hoomi/backend/app/api/static/docs/swagger.json`
+**Audit doc:** `.planning/milestones/v7.4-app-compliance/AUDIT.md`
+**Phase index:** `.planning/milestones/v7.4-app-compliance/PHASES.md`
+
+### Phase 113: App-wide compliance audit baseline
+
+**Goal:** Build the parity matrix tooling and emit the audit data files.
+**Files:** `tool/audit/*.dart` + `AUDIT-APP.md` + `REQUIREMENTS-APP.md`.
+**Plans:** 1 plan (`PLAN.md`).
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 113 to break down)
+
+### Phase 114: Auth + 2FA + OIDC compliance
+
+**Goal:** Audit Authentication + 2FA + Public tags, fix all `✗ MISS` / `⚠ DRIFT`.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 114 to break down)
+
+### Phase 115: User + Group + Sharing + Permissions compliance
+
+**Goal:** Audit User + Group + Sharing + Permissions tags.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 115 to break down)
+
+### Phase 116: Items + Tags + Templates + Attachments compliance
+
+**Goal:** Audit Items + Tags + Item Templates + Items Attachments + Item Maintenance tags.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 116 to break down)
+
+### Phase 117: Locations + Floor Plans + Maintenance compliance
+
+**Goal:** Audit Locations + Floor Plans + Maintenance tags.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 117 to break down)
+
+### Phase 118: Notifications + Notifiers + Webhook + Reporting + MCP + Actions compliance
+
+**Goal:** Audit 7 cross-cutting tag groups.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 118 to break down)
+
+### Phase 119: Backups + Admin + Branding + API Keys + Subscriptions + Statistics compliance
+
+**Goal:** Audit admin / billing / branding surface.
+**Depends on:** Phase 113.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 119 to break down)
+
+### Phase 120: Ship gate + E2E + remaining polish
+
+**Goal:** Close residual gaps from any cluster, l10n sweep, full E2E smoke.
+**Depends on:** Phase 119.
+**Plans:** TBD.
+
+Plans:
+
+- [ ] TBD (run /gsd-plan-phase 120 to break down)
+
+---
+
+*Roadmap created: 2026-05-08*
+*Last updated: 2026-07-12 — App-wide compliance cluster added (Phases 113..120)*
