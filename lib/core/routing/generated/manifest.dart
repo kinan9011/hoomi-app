@@ -317,14 +317,6 @@ class Routes {
   static const String scan_ = '/scan';
   static const utilitiesCostEngine = RouteRef('/utilities/meters/:id/cost-engine', <String>['id']);
   static String utilitiesCostEngine_({required String id}) => '/utilities/meters/$id/cost-engine';
-  static const chores = RouteRef('/chores', []);
-  static const String chores_ = '/chores';
-  static const equipment = RouteRef('/equipment', []);
-  static const String equipment_ = '/equipment';
-  static const backups = RouteRef('/backups', []);
-  static const String backups_ = '/backups';
-  static const collections = RouteRef('/collections', []);
-  static const String collections_ = '/collections';
   static const sharedView = RouteRef('/shared', []);
   static const String sharedView_ = '/shared';
   static const admin = RouteRef('/admin', []);
@@ -564,14 +556,6 @@ final routeManifest = <RouteSpec>[
           (c, s) { throw UnimplementedError('Route scan'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'utilitiesCostEngine', path: '/utilities/meters/:id/cost-engine', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route utilitiesCostEngine'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'chores', path: '/chores', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route chores'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'equipment', path: '/equipment', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route equipment'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'backups', path: '/backups', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route backups'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'collections', path: '/collections', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route collections'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'sharedView', path: '/shared', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route sharedView'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'admin', path: '/admin', module: 'standalone', screenFactory: // ignore: dead_code

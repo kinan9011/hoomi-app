@@ -981,26 +981,6 @@ routes:
     params: { id: uuid }
     show_in_drawer: false
 
-  - id: chores
-    path: /chores
-    module: standalone
-    show_in_drawer: false
-
-  - id: equipment
-    path: /equipment
-    module: standalone
-    show_in_drawer: false
-
-  - id: backups
-    path: /backups
-    module: standalone
-    show_in_drawer: false
-
-  - id: collections
-    path: /collections
-    module: standalone
-    show_in_drawer: false
-
   - id: sharedView
     path: /shared
     module: standalone
