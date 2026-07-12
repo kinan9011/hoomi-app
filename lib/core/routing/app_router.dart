@@ -30,28 +30,14 @@ import '../../features/auth/ui/login_screen.dart';
 import '../../features/auth/ui/register_screen.dart';
 import '../../features/auth/ui/two_factor_screen.dart';
 import '../../features/dashboard/ui/dashboard_screen.dart';
-import '../../features/items/data/item_form_controller.dart';
-import '../../features/items/ui/item_activity_screen.dart';
-import '../../features/items/ui/item_detail_screen.dart';
-import '../../features/items/ui/item_form_screen.dart';
-import '../../features/items/ui/item_lending_screen.dart';
-import '../../features/items/ui/items_list_screen.dart';
-import '../../features/items/ui/trash_bin_screen.dart';
-import '../../features/locations/ui/floor_plan_screen.dart';
-import '../../features/locations/ui/location_detail_screen.dart';
-import '../../features/locations/ui/locations_screen.dart';
 import '../../features/shared/ui/shared_item_viewer_screen.dart';
 import '../../features/scanner/ui/scanner_screen.dart';
 import '../../features/food/ui/food_barcode_scan_screen.dart';
-import '../../features/shell/ui/more_menu_screen.dart';
-import '../../features/settings/ui/settings_screen.dart';
 import '../../features/payments/data/subscription_status_notifier.dart';
 import '../../features/payments/models/subscription_models.dart';
-import '../../features/tags/ui/tag_detail_screen.dart';
-import '../../features/tags/ui/tags_list_screen.dart';
-import 'adaptive_shell.dart';
 import 'generated/manifest.dart';
 import 'screen_factories.dart';
+import 'shell_factory.dart';
 
 final appRouterInitialLocationProvider = Provider<String?>((ref) => null);
 
@@ -187,907 +173,262 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.onboarding,
         builder: (context, state) => const OnboardingScreen(),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return AdaptiveShell(navigationShell: navigationShell);
+      buildShell(
+        () {
+          final tier = ref
+              .read(subscriptionStatusNotifierProvider)
+              .valueOrNull
+              ?.tier;
+          return tier == null ||
+              !tier.hasAccess(SubscriptionTier.premium);
         },
-        branches: [
-          StatefulShellBranch(
+        routeManifest,
+      ),
+      // Standalone siblings — previously wired inside the dashboard branch
+      // before Task 10 extracted each primary root into its own shell branch.
+      GoRoute(
+        path: AppRoutes.expensesWallets,
+        builder: (c, s) => screenFactories['expensesWallets']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) => screenFactories['expensesWalletCreate']!(c, s),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (c, s) => screenFactories['expensesWalletDetail']!(c, s),
             routes: [
               GoRoute(
-                path: AppRoutes.dashboard,
-                builder: (context, state) => const DashboardScreen(),
+                path: 'edit',
+                builder: (c, s) => screenFactories['expensesWalletEdit']!(c, s),
               ),
               GoRoute(
-                path: AppRoutes.settings,
-                builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'change-password',
-                    builder: (c, s) =>
-                        screenFactories['settingsChangePassword']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'edit-profile',
-                    builder: (c, s) =>
-                        screenFactories['settingsEditProfile']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'about',
-                    builder: (c, s) =>
-                        screenFactories['settingsAbout']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'collection',
-                    builder: (c, s) =>
-                        screenFactories['settingsCollection']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'members',
-                    builder: (c, s) =>
-                        screenFactories['settingsMembers']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'invites',
-                    builder: (c, s) =>
-                        screenFactories['settingsInvites']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'roles',
-                    builder: (c, s) =>
-                        screenFactories['settingsRoles']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'notifiers',
-                    builder: (c, s) =>
-                        screenFactories['settingsNotifiers']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'shares',
-                    builder: (c, s) =>
-                        screenFactories['settingsShares']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'tools',
-                    builder: (c, s) =>
-                        screenFactories['settingsTools']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'subscription',
-                    builder: (c, s) =>
-                        screenFactories['settingsSubscription']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'trash',
-                    builder: (c, s) =>
-                        screenFactories['settingsTrash']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'imports',
-                    builder: (c, s) =>
-                        screenFactories['settingsImports']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'notification-log',
-                    builder: (c, s) =>
-                        screenFactories['settingsNotificationLog']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'notification-channels',
-                    builder: (c, s) =>
-                        screenFactories['settingsNotificationChannels']!(c, s),
-                  ),
-                ],
-              ),
-              // Pantry subtree — wired from `manifest.yaml` via the
-              // `screenFactories` registry (Task 3). Other branches remain
-              // hand-typed and are migrated in later tasks.
-              GoRoute(
-                path: routeManifest.firstWhere((r) => r.id == 'pantryRoot').path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
+                path: 'transactions',
                 builder: (c, s) =>
-                    screenFactories['pantryRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'food',
-                    builder: (c, s) => screenFactories['pantryFood']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'new',
-                        builder: (c, s) =>
-                            screenFactories['pantryFoodNew']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'categories',
-                        builder: (c, s) =>
-                            screenFactories['pantryFoodCategories']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'audit',
-                        builder: (c, s) =>
-                            screenFactories['pantryFoodAuditGlobal']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'by-location',
-                        builder: (c, s) =>
-                            screenFactories['pantryFoodByLocation']!(c, s),
-                      ),
-                      GoRoute(
-                        path: ':id',
-                        builder: (c, s) =>
-                            screenFactories['pantryFoodDetail']!(c, s),
-                        routes: [
-                          GoRoute(
-                            path: 'batches',
-                            builder: (c, s) =>
-                                screenFactories['pantryFoodBatches']!(c, s),
-                          ),
-                          GoRoute(
-                            path: 'edit',
-                            builder: (c, s) =>
-                                screenFactories['pantryFoodEdit']!(c, s),
-                          ),
-                          GoRoute(
-                            path: 'audit',
-                            builder: (c, s) =>
-                                screenFactories['pantryFoodItemAudit']!(c, s),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'supplies',
-                    builder: (c, s) =>
-                        screenFactories['pantrySupplies']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'new',
-                        builder: (c, s) =>
-                            screenFactories['pantrySuppliesNew']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'categories',
-                        builder: (c, s) =>
-                            screenFactories['pantrySuppliesCategories']!(c, s),
-                      ),
-                      GoRoute(
-                        path: ':id',
-                        builder: (c, s) =>
-                            screenFactories['pantrySuppliesDetail']!(c, s),
-                        routes: [
-                          GoRoute(
-                            path: 'batches',
-                            builder: (c, s) =>
-                                screenFactories['pantrySuppliesBatches']!(c, s),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              // Shopping subtree — wired from `manifest.yaml` via the
-              // `screenFactories` registry (Task 4).
-              GoRoute(
-                path: routeManifest.firstWhere((r) => r.id == 'shoppingRoot').path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) => screenFactories['shoppingRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'new',
-                    redirect: (context, state) =>
-                        '${AppRoutes.shopping}?showCreate=true',
-                  ),
-                  GoRoute(
-                    path: 'stores',
-                    builder: (c, s) => screenFactories['shoppingStores']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'new',
-                        redirect: (context, state) => AppRoutes.shoppingStores,
-                      ),
-                      GoRoute(
-                        path: ':id',
-                        builder: (c, s) =>
-                            screenFactories['shoppingStoreDetail']!(c, s),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'templates',
-                    builder: (c, s) =>
-                        screenFactories['shoppingTemplates']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'analytics',
-                    builder: (c, s) =>
-                        screenFactories['shoppingAnalytics']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['shoppingListDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'trip',
-                        builder: (c, s) =>
-                            screenFactories['shoppingListTrip']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: routeManifest
-                    .firstWhere((r) => r.id == 'recipesRoot')
-                    .path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) => screenFactories['recipesRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'new',
-                    builder: (c, s) =>
-                        screenFactories['recipesNew']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'categories',
-                    builder: (c, s) =>
-                        screenFactories['recipesCategories']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'tags',
-                    builder: (c, s) =>
-                        screenFactories['recipesTags']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'meal-plan',
-                    builder: (c, s) =>
-                        screenFactories['recipesMealPlan']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['recipesDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) =>
-                            screenFactories['recipesDetailEdit']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              // 3D Printing subtree — wired from `manifest.yaml` via the
-              // `screenFactories` registry (Task 6).
-              GoRoute(
-                path: routeManifest
-                    .firstWhere((r) => r.id == 'printingRoot')
-                    .path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) => screenFactories['printingRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['printingCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'materials',
-                    builder: (c, s) =>
-                        screenFactories['printingMaterials']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'manufacturers',
-                    builder: (c, s) =>
-                        screenFactories['printingManufacturers']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'printers',
-                    builder: (c, s) =>
-                        screenFactories['printingPrinters']!(c, s),
-                    routes: [
-                      // Create + edit are modal sheets triggered from the
-                      // list / detail screens; the sub-routes resolve to the
-                      // nearest shell screen so deep links land somewhere.
-                      GoRoute(
-                        path: 'create',
-                        builder: (c, s) =>
-                            screenFactories['printingPrintersCreate']!(c, s),
-                      ),
-                      GoRoute(
-                        path: ':id',
-                        builder: (c, s) =>
-                            screenFactories['printingPrinterDetail']!(c, s),
-                        routes: [
-                          GoRoute(
-                            path: 'edit',
-                            builder: (c, s) =>
-                                screenFactories['printingPrinterEdit']!(c, s),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  GoRoute(
-                    path: 'settings',
-                    builder: (c, s) =>
-                        screenFactories['printingSettings']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'extra-field-defs',
-                    builder: (c, s) =>
-                        screenFactories['printingExtraFieldDefs']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'backup',
-                    builder: (c, s) =>
-                        screenFactories['printingBackup']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'dashboard-config',
-                    builder: (c, s) =>
-                        screenFactories['printingDashboardConfig']!(c, s),
-                  ),
-                  // Phase N: drawer sub-page targets. Placeholder screens —
-                  // full list views TBD. Existing dashboard already surfaces
-                  // spool widgets; this entry gives the drawer a routable
-                  // destination without faking a navigation.
-                  GoRoute(
-                    path: 'inventory',
-                    builder: (c, s) =>
-                        screenFactories['printingInventory']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'locations',
-                    builder: (c, s) =>
-                        screenFactories['printingLocations']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['printingSpoolDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'weight-history',
-                        builder: (c, s) =>
-                            screenFactories['printingSpoolWeightHistory']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              // Utilities subtree — wired from `manifest.yaml` via the
-              // `screenFactories` registry (Task 7).
-              GoRoute(
-                path: routeManifest
-                    .firstWhere((r) => r.id == 'utilitiesRoot')
-                    .path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) => screenFactories['utilitiesRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'meters/create',
-                    builder: (c, s) => screenFactories['metersCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'meters/:id',
-                    builder: (c, s) => screenFactories['meterDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) => screenFactories['meterEdit']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'contracts',
-                        builder: (c, s) =>
-                            screenFactories['meterContracts']!(c, s),
-                        routes: [
-                          GoRoute(
-                            path: 'create',
-                            builder: (c, s) =>
-                                screenFactories['meterContractCreate']!(c, s),
-                          ),
-                          GoRoute(
-                            path: ':cid/edit',
-                            builder: (c, s) =>
-                                screenFactories['meterContractEdit']!(c, s),
-                          ),
-                        ],
-                      ),
-                      GoRoute(
-                        path: 'readings',
-                        builder: (c, s) =>
-                            screenFactories['meterReadings']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'devices',
-                        builder: (c, s) =>
-                            screenFactories['meterDevices']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'stats',
-                        builder: (c, s) => screenFactories['meterStats']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              // Subscription tracker subtree — wired from `manifest.yaml` via the
-              // `screenFactories` registry (Task 8).
-              GoRoute(
-                path: routeManifest
-                    .firstWhere((r) => r.id == 'subscriptionTrackerRoot')
-                    .path,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) =>
-                    screenFactories['subscriptionTrackerRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'all',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerAll']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'expenses',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerExpenses']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'calendar',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerCalendar']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'budgets',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerBudgets']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'import',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerImport']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['subscriptionTrackerDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) =>
-                            screenFactories['subscriptionTrackerEdit']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesWallets,
-                builder: (c, s) => screenFactories['expensesWallets']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesWalletCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['expensesWalletDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) =>
-                            screenFactories['expensesWalletEdit']!(c, s),
-                      ),
-                      GoRoute(
-                        path: 'transactions',
-                        builder: (c, s) =>
-                            screenFactories['expensesWalletTransactions']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesCategories,
-                builder: (c, s) =>
-                    screenFactories['expensesCategories']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesCategoryCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':id/edit',
-                    builder: (c, s) =>
-                        screenFactories['expensesCategoryEdit']!(c, s),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesTransactions,
-                redirect: (context, state) {
-                  final tier = ref
-                      .read(subscriptionStatusNotifierProvider)
-                      .valueOrNull
-                      ?.tier;
-                  if (tier != null &&
-                      !tier.hasAccess(SubscriptionTier.premium)) {
-                    return AppRoutes.billing;
-                  }
-                  return null;
-                },
-                builder: (c, s) =>
-                    screenFactories['expensesTransactionsList']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesTransactionCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':txId',
-                    builder: (c, s) =>
-                        screenFactories['expensesTransactionDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) =>
-                            screenFactories['expensesTransactionEdit']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesBudgetList(),
-                builder: (c, s) => screenFactories['expensesBudgets']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesBudgetCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: 'categories/reorder',
-                    builder: (c, s) =>
-                        screenFactories['expensesBudgetCategoriesReorder']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':budgetId',
-                    builder: (c, s) =>
-                        screenFactories['expensesBudgetDetail']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (c, s) =>
-                            screenFactories['expensesBudgetEdit']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesTags,
-                builder: (c, s) => screenFactories['expensesTags']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'groups',
-                    builder: (c, s) =>
-                        screenFactories['expensesTagGroups']!(c, s),
-                    routes: [
-                      GoRoute(
-                        path: ':groupId',
-                        builder: (c, s) =>
-                            screenFactories['expensesTagGroupDetail']!(c, s),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: '/expenses/templates',
-                builder: (c, s) =>
-                    screenFactories['expensesTemplates']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesTemplateCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':templateId/edit',
-                    builder: (c, s) =>
-                        screenFactories['expensesTemplateEdit']!(c, s),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.expensesExchangeRates,
-                builder: (c, s) =>
-                    screenFactories['expensesExchangeRates']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesImport,
-                builder: (c, s) =>
-                    screenFactories['expensesImport']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesStatistics,
-                builder: (c, s) =>
-                    screenFactories['expensesStatistics']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesFormat,
-                builder: (c, s) =>
-                    screenFactories['expensesFormat']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesMcp,
-                builder: (c, s) => screenFactories['expensesMcp']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesMap,
-                builder: (c, s) => screenFactories['expensesMap']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.expensesExplorers,
-                builder: (c, s) =>
-                    screenFactories['expensesExplorers']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'create',
-                    builder: (c, s) =>
-                        screenFactories['expensesExplorerCreate']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':explorerId/edit',
-                    builder: (c, s) =>
-                        screenFactories['expensesExplorerEdit']!(c, s),
-                  ),
-                  GoRoute(
-                    path: ':explorerId/results',
-                    builder: (c, s) =>
-                        screenFactories['expensesExplorerResults']!(c, s),
-                  ),
-                ],
-              ),
-              // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
-              GoRoute(
-                path: AppRoutes.billing,
-                builder: (c, s) => screenFactories['billingRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'self-host-purchase',
-                    builder: (c, s) =>
-                        screenFactories['billingSelfHostPurchase']!(c, s),
-                  ),
-                ],
-              ),
-              // Subscriptions module aliases (legacy paths → real /subscription-tracker routes)
-              GoRoute(
-                path: AppRoutes.subscriptions,
-                redirect: (context, state) => AppRoutes.subscriptionTracker,
-              ),
-              GoRoute(
-                path: AppRoutes.subscriptionsAll,
-                redirect: (context, state) => AppRoutes.subscriptionTrackerAll,
-              ),
-              GoRoute(
-                path: AppRoutes.subscriptionsExpenses,
-                redirect: (context, state) =>
-                    AppRoutes.subscriptionTrackerExpenses,
-              ),
-              GoRoute(
-                path: AppRoutes.notifications,
-                builder: (c, s) => screenFactories['notifications']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'preferences',
-                    builder: (c, s) =>
-                        screenFactories['notificationsPreferences']!(c, s),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.maintenance,
-                builder: (c, s) => screenFactories['maintenance']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.templates,
-                builder: (c, s) => screenFactories['templatesRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: ':id',
-                    builder: (c, s) =>
-                        screenFactories['templateDetail']!(c, s),
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.calendar,
-                builder: (c, s) => screenFactories['calendar']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.reports,
-                builder: (c, s) => screenFactories['reports']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.apiKeys,
-                builder: (c, s) => screenFactories['apiKeys']!(c, s),
-              ),
-              GoRoute(
-                path: AppRoutes.profile,
-                builder: (c, s) => screenFactories['profileRoot']!(c, s),
-                routes: [
-                  GoRoute(
-                    path: 'security',
-                    builder: (c, s) =>
-                        screenFactories['profileSecurity']!(c, s),
-                  ),
-                ],
+                    screenFactories['expensesWalletTransactions']!(c, s),
               ),
             ],
           ),
-          StatefulShellBranch(
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.expensesCategories,
+        builder: (c, s) => screenFactories['expensesCategories']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) => screenFactories['expensesCategoryCreate']!(c, s),
+          ),
+          GoRoute(
+            path: ':id/edit',
+            builder: (c, s) => screenFactories['expensesCategoryEdit']!(c, s),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.expensesTransactions,
+        redirect: (context, state) {
+          final tier = ref
+              .read(subscriptionStatusNotifierProvider)
+              .valueOrNull
+              ?.tier;
+          if (tier != null && !tier.hasAccess(SubscriptionTier.premium)) {
+            return AppRoutes.billing;
+          }
+          return null;
+        },
+        builder: (c, s) => screenFactories['expensesTransactionsList']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) =>
+                screenFactories['expensesTransactionCreate']!(c, s),
+          ),
+          GoRoute(
+            path: ':txId',
+            builder: (c, s) =>
+                screenFactories['expensesTransactionDetail']!(c, s),
             routes: [
               GoRoute(
-                path: AppRoutes.items,
-                builder: (context, state) => const ItemsListScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'new',
-                    builder: (context, state) => ItemFormScreen(
-                      args: ItemFormArgs.create(
-                        initialBarcode: state.uri.queryParameters['barcode'],
-                      ),
-                    ),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (context, state) =>
-                        ItemDetailScreen(itemId: state.pathParameters['id']!),
-                    routes: [
-                      GoRoute(
-                        path: 'edit',
-                        builder: (context, state) => ItemFormScreen(
-                          args: ItemFormArgs.edit(state.pathParameters['id']!),
-                        ),
-                      ),
-                      GoRoute(
-                        path: 'activity',
-                        builder: (context, state) => ItemActivityScreen(
-                          itemId: state.pathParameters['id']!,
-                        ),
-                      ),
-                      GoRoute(
-                        path: 'lending',
-                        builder: (context, state) => ItemLendingScreen(
-                          itemId: state.pathParameters['id']!,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              GoRoute(
-                path: AppRoutes.tags,
-                builder: (context, state) => const TagsListScreen(),
-                routes: [
-                  GoRoute(
-                    path: ':id',
-                    builder: (context, state) =>
-                        TagDetailScreen(tagId: state.pathParameters['id']!),
-                  ),
-                ],
+                path: 'edit',
+                builder: (c, s) =>
+                    screenFactories['expensesTransactionEdit']!(c, s),
               ),
             ],
           ),
-          StatefulShellBranch(
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.expensesBudgetList(),
+        builder: (c, s) => screenFactories['expensesBudgets']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) => screenFactories['expensesBudgetCreate']!(c, s),
+          ),
+          GoRoute(
+            path: 'categories/reorder',
+            builder: (c, s) =>
+                screenFactories['expensesBudgetCategoriesReorder']!(c, s),
+          ),
+          GoRoute(
+            path: ':budgetId',
+            builder: (c, s) => screenFactories['expensesBudgetDetail']!(c, s),
             routes: [
               GoRoute(
-                path: AppRoutes.locations,
-                builder: (context, state) => const LocationsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'tags',
-                    builder: (context, state) => const TagsListScreen(),
-                  ),
-                  GoRoute(
-                    path: ':id',
-                    builder: (context, state) => LocationDetailScreen(
-                      locationId: state.pathParameters['id']!,
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'floor-plan',
-                        builder: (context, state) => FloorPlanScreen(
-                          locationId: state.pathParameters['id']!,
-                          locationName: state.extra as String?,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                path: 'edit',
+                builder: (c, s) =>
+                    screenFactories['expensesBudgetEdit']!(c, s),
               ),
             ],
           ),
-          StatefulShellBranch(
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.expensesTags,
+        builder: (c, s) => screenFactories['expensesTags']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'groups',
+            builder: (c, s) => screenFactories['expensesTagGroups']!(c, s),
             routes: [
               GoRoute(
-                path: AppRoutes.more,
-                builder: (context, state) => const MoreMenuScreen(),
+                path: ':groupId',
+                builder: (c, s) =>
+                    screenFactories['expensesTagGroupDetail']!(c, s),
               ),
             ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/expenses/templates',
+        builder: (c, s) => screenFactories['expensesTemplates']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) => screenFactories['expensesTemplateCreate']!(c, s),
+          ),
+          GoRoute(
+            path: ':templateId/edit',
+            builder: (c, s) => screenFactories['expensesTemplateEdit']!(c, s),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.expensesExchangeRates,
+        builder: (c, s) => screenFactories['expensesExchangeRates']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesImport,
+        builder: (c, s) => screenFactories['expensesImport']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesStatistics,
+        builder: (c, s) => screenFactories['expensesStatistics']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesFormat,
+        builder: (c, s) => screenFactories['expensesFormat']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesMcp,
+        builder: (c, s) => screenFactories['expensesMcp']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesMap,
+        builder: (c, s) => screenFactories['expensesMap']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.expensesExplorers,
+        builder: (c, s) => screenFactories['expensesExplorers']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (c, s) =>
+                screenFactories['expensesExplorerCreate']!(c, s),
+          ),
+          GoRoute(
+            path: ':explorerId/edit',
+            builder: (c, s) =>
+                screenFactories['expensesExplorerEdit']!(c, s),
+          ),
+          GoRoute(
+            path: ':explorerId/results',
+            builder: (c, s) =>
+                screenFactories['expensesExplorerResults']!(c, s),
+          ),
+        ],
+      ),
+      // Recurring rules / debts / events / fx-transfer removed in Phase 101 (no backend support).
+      GoRoute(
+        path: AppRoutes.billing,
+        builder: (c, s) => screenFactories['billingRoot']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'self-host-purchase',
+            builder: (c, s) =>
+                screenFactories['billingSelfHostPurchase']!(c, s),
+          ),
+        ],
+      ),
+      // Subscriptions module aliases (legacy paths → real /subscription-tracker routes)
+      GoRoute(
+        path: AppRoutes.subscriptions,
+        redirect: (context, state) => AppRoutes.subscriptionTracker,
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionsAll,
+        redirect: (context, state) => AppRoutes.subscriptionTrackerAll,
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionsExpenses,
+        redirect: (context, state) => AppRoutes.subscriptionTrackerExpenses,
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (c, s) => screenFactories['notifications']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'preferences',
+            builder: (c, s) =>
+                screenFactories['notificationsPreferences']!(c, s),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.maintenance,
+        builder: (c, s) => screenFactories['maintenance']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.templates,
+        builder: (c, s) => screenFactories['templatesRoot']!(c, s),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (c, s) => screenFactories['templateDetail']!(c, s),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.calendar,
+        builder: (c, s) => screenFactories['calendar']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.reports,
+        builder: (c, s) => screenFactories['reports']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.apiKeys,
+        builder: (c, s) => screenFactories['apiKeys']!(c, s),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (c, s) => screenFactories['profileRoot']!(c, s),
+        routes: [
+          GoRoute(
+            path: 'security',
+            builder: (c, s) => screenFactories['profileSecurity']!(c, s),
           ),
         ],
       ),
