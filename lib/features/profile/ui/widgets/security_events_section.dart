@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/hoomi_spacing.dart';
+import '../../../../core/widgets/safe_async_boundary.dart';
 import '../../data/security_repository.dart';
 import '../../models/security_models.dart';
 
@@ -42,32 +43,18 @@ class _SecurityEventsSectionState
           FutureBuilder<List<SecurityEvent>>(
             future: _eventsFuture,
             builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Padding(
-                  padding: EdgeInsets.all(HoomiSpacing.md),
-                  child: Center(child: CircularProgressIndicator()),
-                );
-              }
-              if (snapshot.hasError) {
-                return Padding(
-                  padding: const EdgeInsets.all(HoomiSpacing.md),
-                  child: Text(
-                    'Failed to load security events',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.error,
-                    ),
-                  ),
-                );
-              }
-              final events = (snapshot.data ?? []).take(5).toList();
-              if (events.isEmpty) {
-                return const Padding(
+              return SafeAsyncBoundary<List<SecurityEvent>>(
+                snapshot: snapshot,
+                emptyBuilder: (_) => const Padding(
                   padding: EdgeInsets.all(HoomiSpacing.md),
                   child: Center(child: Text('No recent security events')),
-                );
-              }
-              return Column(
-                children: events.map((e) => _EventTile(event: e)).toList(),
+                ),
+                builder: (_, events) {
+                  final recent = events.take(5).toList();
+                  return Column(
+                    children: recent.map((e) => _EventTile(event: e)).toList(),
+                  );
+                },
               );
             },
           ),
