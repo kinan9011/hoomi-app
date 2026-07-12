@@ -63,13 +63,32 @@ Manifest-driven; drawer-or-back-button per route, never both.
 
 ## Traceability
 
-Filled by roadmap creation. Each requirement maps to exactly one phase.
+Filled by roadmap creation. Each requirement maps to exactly one phase. 25/25 v7.5 requirements mapped.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAV-01..05 | TBD | Pending |
-| API-01..04 | TBD | Pending |
-| TEST-01..05 | TBD | Pending |
-| PERF-01..04 | TBD | Pending |
-| A11Y-01..04 | TBD | Pending |
-| CRASH-01..03 | TBD | Pending |
+| NAV-01 | Phase 122 | Pending |
+| NAV-02 | Phase 122 | Pending |
+| NAV-03 | Phase 122 | Pending |
+| NAV-04 | Phase 122 | Pending |
+| NAV-05 | Phase 122 | Pending |
+| API-01 | Phase 123 | Pending |
+| API-02 | Phase 123 | Pending |
+| API-03 | Phase 123 | Pending |
+| API-04 | Phase 123 | Pending |
+| CRASH-01 | Phase 124 | Pending |
+| CRASH-02 | Phase 124 | Pending |
+| CRASH-03 | Phase 124 | Pending |
+| PERF-01 | Phase 125 | Pending |
+| PERF-02 | Phase 125 | Pending |
+| PERF-03 | Phase 125 | Pending |
+| PERF-04 | Phase 125 | Pending |
+| A11Y-01 | Phase 126 | Pending |
+| A11Y-02 | Phase 126 | Pending |
+| A11Y-03 | Phase 126 | Pending |
+| A11Y-04 | Phase 126 | Pending |
+| TEST-01 | Phase 127 | Pending |
+| TEST-02 | Phase 127 | Pending |
+| TEST-03 | Phase 127 | Pending |
+| TEST-04 | Phase 127 | Pending |
+| TEST-05 | Phase 127 | Pending |

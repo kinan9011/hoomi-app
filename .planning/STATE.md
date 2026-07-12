@@ -6,7 +6,7 @@ status: planning
 last_updated: "2026-07-12T17:36:39.906Z"
 last_activity: 2026-07-12
 progress:
-  total_phases: 0
+  total_phases: 8
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -20,18 +20,18 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 **Core value:** Users can reliably find, manage, and update their home inventory across devices while connected to the existing Hoomi backend.
-**Current focus:** v7.4 App-Wide Compliance Cluster (Phases 113..120) — COMPLETE
+**Current focus:** v7.5 Stability & UX Audit (Phases 121..128) — roadmap defined, planning Phase 121
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 121 — Audit Baseline
 Plan: —
-Status: Defining requirements
-Last activity: 2026-07-12 — Milestone v7.5 started
+Status: Roadmap defined, planning first phase
+Last activity: 2026-07-12 — v7.5 roadmap created (Phases 121-128)
 
 ## Current focus
 
-v7.4 App-Wide Compliance Cluster (Phases 113..120) — milestone complete, ready to archive.
+v7.5 Stability & UX Audit (Phases 121..128) — 25 requirements mapped across 8 phases.
 
 ## Milestone v7.4 App-Compliance Cluster — COMPLETE (2026-07-12)
 
