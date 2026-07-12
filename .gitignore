@@ -48,3 +48,6 @@ app.*.map.json
 android/key.properties
 *.jks
 *.keystore
+
+# Audit tool outputs (generated — do not commit)
+tool/audit/out/
