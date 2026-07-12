@@ -215,6 +215,16 @@ class SettingsScreen extends ConsumerWidget {
               trailing: chevron(),
               onTap: () => context.push(AppRoutes.settingsNotificationLog),
             ),
+            ListTile(
+              leading: iconContainer(Icons.tune_outlined),
+              title: Text(
+                'Notification Channels',
+                style: theme.textTheme.bodyMedium,
+              ),
+              trailing: chevron(),
+              onTap: () =>
+                  context.push(AppRoutes.settingsNotificationChannels),
+            ),
           ]),
 
           const SizedBox(height: HoomiSpacing.md),

@@ -3419,6 +3419,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trashRetry => 'إعادة المحاولة';
 
   @override
+  String get trashViewBin => 'عرض المهملات';
+
+  @override
+  String get trashDeleteForever => 'حذف نهائي';
+
+  @override
+  String get trashDeleteForeverConfirmTitle => 'حذف نهائي؟';
+
+  @override
+  String get trashDeleteForeverConfirmBody =>
+      'سيُحذف هذا العنصر نهائيًا ولا يمكن استرجاعه.';
+
+  @override
+  String get trashDeleteForeverConfirm => 'حذف نهائي';
+
+  @override
+  String get trashDeleteForeverSuccess => 'تم الحذف النهائي للعنصر.';
+
+  @override
+  String get trashDeleteForeverError => 'تعذّر حذف العنصر. حاول مجددًا.';
+
+  @override
   String get adminDrawerLabel => 'الإدارة';
 
   @override
@@ -9603,4 +9625,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesMapOpenExternal => 'فتح في OpenStreetMap';
+
+  @override
+  String get notificationLogExportCsv => 'تصدير CSV';
+
+  @override
+  String get notificationLogRetryFailed => 'إعادة محاولة الفاشلة';
+
+  @override
+  String notificationLogRetried(int count) {
+    return 'تمت إعادة محاولة $count إشعارات';
+  }
+
+  @override
+  String get notificationChannelsTitle => 'قنوات الإشعارات';
+
+  @override
+  String get notificationChannelsPushEnabled => 'الإشعارات الفورية';
+
+  @override
+  String get notificationChannelsEmailDigest => 'ملخص البريد الإلكتروني';
+
+  @override
+  String get notificationChannelsQuietHours => 'ساعات الصمت';
+
+  @override
+  String get notificationChannelsQuietHoursStart => 'البدء';
+
+  @override
+  String get notificationChannelsQuietHoursEnd => 'النهاية';
+
+  @override
+  String get notificationChannelsQuietHoursOff => 'إيقاف';
+
+  @override
+  String get notificationChannelsSaved => 'تم حفظ إعدادات القنوات';
+
+  @override
+  String get notificationChannelsLoadError => 'تعذّر تحميل إعدادات القنوات.';
+
+  @override
+  String get mcpConfigTitle => 'إعدادات MCP';
+
+  @override
+  String get mcpConfigEnabled => 'تفعيل MCP';
+
+  @override
+  String get mcpConfigAccessLevel => 'مستوى الوصول';
+
+  @override
+  String get mcpConfigAccessRead => 'قراءة';
+
+  @override
+  String get mcpConfigAccessWrite => 'كتابة';
+
+  @override
+  String get mcpConfigAccessAdmin => 'مسؤول';
+
+  @override
+  String get mcpConfigAdminOperations => 'السماح بعمليات المسؤول';
+
+  @override
+  String get mcpConfigSaved => 'تم حفظ إعدادات MCP';
+
+  @override
+  String get mcpConfigLoadError => 'تعذّر تحميل إعدادات MCP.';
 }

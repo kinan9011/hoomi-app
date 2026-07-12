@@ -4,10 +4,14 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/actions_api_paths.dart';
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/dio_provider.dart';
+import '../../../core/api/mcp_api_paths.dart';
+import '../../../core/api/notifications_api_paths.dart';
 import '../../../core/logging/logs.dart';
 import '../../auth/models/auth_models.dart';
+import '../models/mcp_models.dart';
 import '../models/settings_models.dart';
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
@@ -445,20 +449,47 @@ class SettingsRepository {
 
   // --- Utilities ---
 
-  /// Runs a server-side maintenance utility via POST /api/v1/utils/{action} (204).
-  /// Valid actions: 'ensure-asset-ids', 'set-primary-photos',
-  ///                'create-thumbnails', 'zero-datetimes'.
-  Future<void> runUtility(String action, {CancelToken? cancelToken}) async {
+  /// POST /api/v1/actions/ensure-asset-ids — backfill missing asset IDs.
+  Future<void> runEnsureAssetIds({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.post<void>('/api/v1/utils/$action', data: {}, cancelToken: cancelToken)
+      () => _dio.post<void>(ActionsApiPaths.ensureAssetIds, data: {}, cancelToken: cancelToken),
     );
   }
 
-  /// Permanently deletes all inventory items via DELETE /api/v1/items (204).
-  /// Requires confirmation payload to prevent accidental invocation.
+  /// POST /api/v1/actions/set-primary-photos — promote one photo per item.
+  Future<void> runSetPrimaryPhotos({CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(ActionsApiPaths.setPrimaryPhotos, data: {}, cancelToken: cancelToken),
+    );
+  }
+
+  /// POST /api/v1/actions/create-missing-thumbnails — generate thumbnails.
+  Future<void> runCreateMissingThumbnails({CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(ActionsApiPaths.createMissingThumbnails, data: {}, cancelToken: cancelToken),
+    );
+  }
+
+  /// POST /api/v1/actions/zero-item-time-fields — zero out invalid timestamps.
+  Future<void> runZeroItemTimeFields({CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(ActionsApiPaths.zeroItemTimeFields, data: {}, cancelToken: cancelToken),
+    );
+  }
+
+  /// POST /api/v1/actions/ensure-import-refs — backfill missing import source IDs.
+  Future<void> runEnsureImportRefs({CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(ActionsApiPaths.ensureImportRefs, data: {}, cancelToken: cancelToken),
+    );
+  }
+
+  /// POST /api/v1/actions/wipe-inventory — permanently deletes all items.
+  /// Server enforces its own confirmation gate; the client-side
+  /// 'DELETE' confirmation is performed by the ToolsController.
   Future<void> wipeInventory({CancelToken? cancelToken}) async {
     await _guard(
-      () => _dio.delete<void>('/api/v1/items', data: {'confirm': 'DELETE'}, cancelToken: cancelToken)
+      () => _dio.post<void>(ActionsApiPaths.wipeInventory, cancelToken: cancelToken),
     );
   }
 
@@ -506,7 +537,7 @@ class SettingsRepository {
   }) async {
     final r = await _guard(
       () => _dio.get<dynamic>(
-        '/api/v1/notifications/log',
+        NotificationsApiPaths.log,
         queryParameters: {
           if (topic != null) 'topic': topic,
           if (status != null) 'status': status,
@@ -527,7 +558,29 @@ class SettingsRepository {
 
   /// Clears all notification log entries via DELETE /api/v1/notifications/log.
   Future<void> clearNotificationLog({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/notifications/log', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(NotificationsApiPaths.log, cancelToken: cancelToken));
+  }
+
+  // ─── MCP (Model Context Protocol) ────────────────────────────────────────────
+
+  /// GET /api/v1/mcp/config.
+  Future<McpConfig> getMcpConfig({CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(McpApiPaths.mcpConfig, cancelToken: cancelToken),
+    );
+    return McpConfig.fromJson(response.data!);
+  }
+
+  /// PUT /api/v1/mcp/config.
+  Future<McpConfig> updateMcpConfig(McpConfig config, {CancelToken? cancelToken}) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        McpApiPaths.mcpConfig,
+        data: config.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return McpConfig.fromJson(response.data!);
   }
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

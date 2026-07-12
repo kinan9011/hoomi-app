@@ -64,3 +64,18 @@ class NotificationTrigger with _$NotificationTrigger {
   factory NotificationTrigger.fromJson(Map<String, dynamic> json) =>
       _$NotificationTriggerFromJson(json);
 }
+
+/// User-level notification channel settings returned by
+/// GET /api/v1/users/self/notification-channels (Phase 118).
+@freezed
+class NotificationChannelSettings with _$NotificationChannelSettings {
+  const factory NotificationChannelSettings({
+    @Default(true) bool pushEnabled,
+    @Default(false) bool emailDigestEnabled,
+    String? quietHoursStart, // HH:MM format, nullable
+    String? quietHoursEnd,   // HH:MM format, nullable
+  }) = _NotificationChannelSettings;
+
+  factory NotificationChannelSettings.fromJson(Map<String, dynamic> json) =>
+      _$NotificationChannelSettingsFromJson(json);
+}

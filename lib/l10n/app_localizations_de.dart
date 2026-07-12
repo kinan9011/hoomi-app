@@ -3419,6 +3419,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get trashRetry => 'Retry';
 
   @override
+  String get trashViewBin => 'View Trash';
+
+  @override
+  String get trashDeleteForever => 'Delete Forever';
+
+  @override
+  String get trashDeleteForeverConfirmTitle => 'Delete Forever?';
+
+  @override
+  String get trashDeleteForeverConfirmBody =>
+      'This item will be permanently deleted and cannot be recovered.';
+
+  @override
+  String get trashDeleteForeverConfirm => 'Delete Forever';
+
+  @override
+  String get trashDeleteForeverSuccess => 'Item permanently deleted.';
+
+  @override
+  String get trashDeleteForeverError => 'Could not delete item. Try again.';
+
+  @override
   String get adminDrawerLabel => 'Admin';
 
   @override
@@ -9635,4 +9657,70 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesMapOpenExternal => 'In OpenStreetMap öffnen';
+
+  @override
+  String get notificationLogExportCsv => 'Export CSV';
+
+  @override
+  String get notificationLogRetryFailed => 'Retry Failed';
+
+  @override
+  String notificationLogRetried(int count) {
+    return 'Retried $count notifications';
+  }
+
+  @override
+  String get notificationChannelsTitle => 'Notification Channels';
+
+  @override
+  String get notificationChannelsPushEnabled => 'Push Notifications';
+
+  @override
+  String get notificationChannelsEmailDigest => 'Email Digest';
+
+  @override
+  String get notificationChannelsQuietHours => 'Quiet Hours';
+
+  @override
+  String get notificationChannelsQuietHoursStart => 'Start';
+
+  @override
+  String get notificationChannelsQuietHoursEnd => 'End';
+
+  @override
+  String get notificationChannelsQuietHoursOff => 'Off';
+
+  @override
+  String get notificationChannelsSaved => 'Channel settings saved';
+
+  @override
+  String get notificationChannelsLoadError =>
+      'Could not load channel settings.';
+
+  @override
+  String get mcpConfigTitle => 'MCP Configuration';
+
+  @override
+  String get mcpConfigEnabled => 'Enable MCP';
+
+  @override
+  String get mcpConfigAccessLevel => 'Access Level';
+
+  @override
+  String get mcpConfigAccessRead => 'Read';
+
+  @override
+  String get mcpConfigAccessWrite => 'Write';
+
+  @override
+  String get mcpConfigAccessAdmin => 'Admin';
+
+  @override
+  String get mcpConfigAdminOperations => 'Allow Admin Operations';
+
+  @override
+  String get mcpConfigSaved => 'MCP configuration saved';
+
+  @override
+  String get mcpConfigLoadError => 'Could not load MCP configuration.';
 }

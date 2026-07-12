@@ -45,7 +45,11 @@ class AdminShell extends ConsumerWidget {
                                                   AppRoutes.adminInstanceSettings,
                                                 )
                                                 ? 11
-                                                : 0;
+                                                : currentRoute.startsWith(
+                                                      AppRoutes.adminMcpConfig,
+                                                    )
+                                                    ? 12
+                                                    : 0;
 
     void onDestinationSelected(int i) => context.go(switch (i) {
       1 => AppRoutes.adminUnblockRequests,
@@ -59,6 +63,7 @@ class AdminShell extends ConsumerWidget {
       9 => AppRoutes.adminModules,
       10 => AppRoutes.adminSupportLinks,
       11 => AppRoutes.adminInstanceSettings,
+      12 => AppRoutes.adminMcpConfig,
       _ => AppRoutes.adminUsers,
     });
 
@@ -122,6 +127,11 @@ class AdminShell extends ConsumerWidget {
         icon: Icon(Icons.settings_outlined),
         selectedIcon: Icon(Icons.settings),
         label: Text('Instance Settings'),
+      ),
+      const NavigationRailDestination(
+        icon: Icon(Icons.smart_toy_outlined),
+        selectedIcon: Icon(Icons.smart_toy),
+        label: Text('MCP Configuration'),
       ),
     ];
 
@@ -230,6 +240,16 @@ class AdminShell extends ConsumerWidget {
         title: const Text('Instance Settings'),
         selected: selectedIndex == 11,
         onTap: () => context.go(AppRoutes.adminInstanceSettings),
+      ),
+      ListTile(
+        leading: Icon(
+          selectedIndex == 12
+              ? Icons.smart_toy
+              : Icons.smart_toy_outlined,
+        ),
+        title: const Text('MCP Configuration'),
+        selected: selectedIndex == 12,
+        onTap: () => context.go(AppRoutes.adminMcpConfig),
       ),
     ];
 

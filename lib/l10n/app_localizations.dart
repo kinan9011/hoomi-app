@@ -6394,6 +6394,48 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get trashRetry;
 
+  /// No description provided for @trashViewBin.
+  ///
+  /// In en, this message translates to:
+  /// **'View Trash'**
+  String get trashViewBin;
+
+  /// No description provided for @trashDeleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forever'**
+  String get trashDeleteForever;
+
+  /// No description provided for @trashDeleteForeverConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forever?'**
+  String get trashDeleteForeverConfirmTitle;
+
+  /// No description provided for @trashDeleteForeverConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item will be permanently deleted and cannot be recovered.'**
+  String get trashDeleteForeverConfirmBody;
+
+  /// No description provided for @trashDeleteForeverConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forever'**
+  String get trashDeleteForeverConfirm;
+
+  /// No description provided for @trashDeleteForeverSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Item permanently deleted.'**
+  String get trashDeleteForeverSuccess;
+
+  /// No description provided for @trashDeleteForeverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete item. Try again.'**
+  String get trashDeleteForeverError;
+
   /// No description provided for @adminDrawerLabel.
   ///
   /// In en, this message translates to:
@@ -17881,6 +17923,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in OpenStreetMap'**
   String get expensesMapOpenExternal;
+
+  /// No description provided for @notificationLogExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get notificationLogExportCsv;
+
+  /// No description provided for @notificationLogRetryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Failed'**
+  String get notificationLogRetryFailed;
+
+  /// No description provided for @notificationLogRetried.
+  ///
+  /// In en, this message translates to:
+  /// **'Retried {count} notifications'**
+  String notificationLogRetried(int count);
+
+  /// Phase 118
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Channels'**
+  String get notificationChannelsTitle;
+
+  /// No description provided for @notificationChannelsPushEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get notificationChannelsPushEnabled;
+
+  /// No description provided for @notificationChannelsEmailDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Digest'**
+  String get notificationChannelsEmailDigest;
+
+  /// No description provided for @notificationChannelsQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet Hours'**
+  String get notificationChannelsQuietHours;
+
+  /// No description provided for @notificationChannelsQuietHoursStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get notificationChannelsQuietHoursStart;
+
+  /// No description provided for @notificationChannelsQuietHoursEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get notificationChannelsQuietHoursEnd;
+
+  /// No description provided for @notificationChannelsQuietHoursOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get notificationChannelsQuietHoursOff;
+
+  /// No description provided for @notificationChannelsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel settings saved'**
+  String get notificationChannelsSaved;
+
+  /// No description provided for @notificationChannelsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load channel settings.'**
+  String get notificationChannelsLoadError;
+
+  /// Phase 118
+  ///
+  /// In en, this message translates to:
+  /// **'MCP Configuration'**
+  String get mcpConfigTitle;
+
+  /// No description provided for @mcpConfigEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable MCP'**
+  String get mcpConfigEnabled;
+
+  /// No description provided for @mcpConfigAccessLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Level'**
+  String get mcpConfigAccessLevel;
+
+  /// No description provided for @mcpConfigAccessRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get mcpConfigAccessRead;
+
+  /// No description provided for @mcpConfigAccessWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get mcpConfigAccessWrite;
+
+  /// No description provided for @mcpConfigAccessAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get mcpConfigAccessAdmin;
+
+  /// No description provided for @mcpConfigAdminOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Admin Operations'**
+  String get mcpConfigAdminOperations;
+
+  /// No description provided for @mcpConfigSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'MCP configuration saved'**
+  String get mcpConfigSaved;
+
+  /// No description provided for @mcpConfigLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load MCP configuration.'**
+  String get mcpConfigLoadError;
 }
 
 class _AppLocalizationsDelegate

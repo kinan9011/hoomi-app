@@ -1,11 +1,17 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../core/logging/logs.dart';
 import '../../../core/theme/hoomi_colors.dart';
 import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../auth/ui/auth_error_banner.dart';
+import '../../notifications/data/notifications_repository.dart';
 import '../controllers/notification_log_controller.dart';
 import '../models/settings_models.dart';
 
@@ -34,6 +40,20 @@ class NotificationLogScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text('Notification Log', style: theme.textTheme.displayLarge),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.download_outlined),
+            tooltip: 'Export CSV',
+            onPressed: state.isClearing
+                ? null
+                : () => _exportCsv(context, ref, state),
+          ),
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Retry failed',
+            onPressed: state.isClearing
+                ? null
+                : () => _retryFailed(context, ref),
+          ),
           IconButton(
             icon: const Icon(Icons.delete_sweep_outlined),
             tooltip: 'Clear history',
@@ -101,6 +121,55 @@ class NotificationLogScreen extends ConsumerWidget {
         );
       },
     );
+  }
+
+  static Future<void> _exportCsv(
+    BuildContext context,
+    WidgetRef ref,
+    NotificationLogState state,
+  ) async {
+    File? tempFile;
+    try {
+      final bytes = await ref
+          .read(notificationsRepositoryProvider)
+          .exportLog(topic: state.topicFilter, status: state.statusFilter);
+      if (!context.mounted) return;
+      final dir = await getTemporaryDirectory();
+      tempFile = File('${dir.path}/notification_log.csv');
+      await tempFile.writeAsBytes(bytes);
+      if (!context.mounted) return;
+      await Share.shareXFiles([XFile(tempFile.path)]);
+    } catch (e) {
+      printLog('[NotificationLogScreen] exportCsv: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Export failed.')),
+      );
+    } finally {
+      await tempFile?.delete().catchError((_) => File(''));
+    }
+  }
+
+  static Future<void> _retryFailed(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    try {
+      final n = await ref
+          .read(notificationsRepositoryProvider)
+          .retryFailedNotifications();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Retried $n notifications.')),
+      );
+      await ref.read(notificationLogControllerProvider.notifier).load();
+    } catch (e) {
+      printLog('[NotificationLogScreen] retryFailed: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.toString())),
+      );
+    }
   }
 }
 
