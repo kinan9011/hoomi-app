@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -215,6 +216,14 @@ bool _isProtectedPath(String path) {
 }
 
 String? _moduleRedirect(Ref ref, String path) {
+  final enabled = ref.read(enabledModulesProvider);
+  return moduleRedirectForPath(path, enabled);
+}
+
+/// Pure helper: returns a redirect path when [path]'s manifest module isn't in
+/// [enabled]; null when navigation is allowed.
+@visibleForTesting
+String? moduleRedirectForPath(String path, Set<String> enabled) {
   // ponytail: linear scan of routeManifest is fine — manifest has ~140 entries
   // and is rarely mutated; upgrade to a Map<path, RouteSpec> if this becomes a
   // hot path. Walk parents to resolve subroute paths like /pantry/food/:id.
@@ -240,12 +249,15 @@ String? _moduleRedirect(Ref ref, String path) {
   final module = spec.module;
   if (module == 'standalone' || module == 'footer') return null;
 
-  final enabled = ref.read(enabledModulesProvider);
-  if (_isModuleAllowed(module, enabled)) return null;
+  if (isManifestModuleAllowed(module, enabled)) return null;
   return Routes.dashboard_;
 }
 
-bool _isModuleAllowed(String manifestModule, Set<String> enabled) {
+/// True if a manifest module string is allowed through for the given enabled
+/// set. Modules that aren't tracked per-user (core app sections, admin,
+/// standalone subroutes, footer) are always allowed.
+@visibleForTesting
+bool isManifestModuleAllowed(String manifestModule, Set<String> enabled) {
   switch (manifestModule) {
     case 'dashboard':
     case 'items':
@@ -259,6 +271,8 @@ bool _isModuleAllowed(String manifestModule, Set<String> enabled) {
     case 'notifications':
     case 'apiKeys':
     case 'admin':
+    case 'standalone':
+    case 'footer':
       return true;
     case 'threeDPrinting':
       return enabled.contains('printing');

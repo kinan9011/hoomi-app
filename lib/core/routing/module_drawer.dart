@@ -44,6 +44,7 @@ List<RouteSpec> drawerEntries({Set<String>? enabled}) {
 bool _isModuleEnabled(String manifestModule, Set<String> enabled) {
   switch (manifestModule) {
     case 'footer':
+    case 'standalone':
     case 'dashboard':
     case 'items':
     case 'locations':
@@ -56,7 +57,6 @@ bool _isModuleEnabled(String manifestModule, Set<String> enabled) {
     case 'notifications':
     case 'apiKeys':
     case 'admin':
-    case 'standalone':
       return true;
     case 'threeDPrinting':
       return enabled.contains('printing');
