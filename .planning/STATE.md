@@ -1,17 +1,16 @@
 ---
 gsd_state_version: 1.1
-milestone: v7.4
-milestone_name: App-Wide Compliance Cluster
-status: complete
-stopped_at: Milestone v7.4 complete (Phase 120 ship gate passed)
-last_updated: "2026-07-12T16:00:00.000Z"
+milestone: v7.5
+milestone_name: Stability & UX Audit
+status: planning
+last_updated: "2026-07-12T17:36:39.906Z"
 last_activity: 2026-07-12
 progress:
-  app_compliance_phases_planned: 8
-  app_compliance_completed: 8
-  total_plans: 25
-  completed_plans: 25
-  percent_app_compliance: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State: Hoomi Flutter App
@@ -25,9 +24,10 @@ See: `.planning/PROJECT.md` (updated 2026-07-11)
 
 ## Current Position
 
-Phase: 120 ✅ COMPLETE (ship gate + E2E + remaining polish)
-Status: v7.4 milestone complete. All 8 compliance phases done.
-Last activity: 2026-07-12
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-07-12 — Milestone v7.5 started
 
 ## Current focus
 

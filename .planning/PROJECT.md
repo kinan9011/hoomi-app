@@ -18,28 +18,17 @@ Users can reliably find, manage, and update their home inventory across devices 
 **Architecture:** Feature-first clean architecture with `core/` for shared infrastructure (including EventBus, AnalyticsService, BackgroundTaskService) and `features/` for 24+ product modules. All family providers use `.autoDispose`. Router uses RouterNotifier pattern. EventBus decouples WebSocket from feature controllers.  
 **Production status:** Crash reporting (Sentry), analytics (Firebase), push notifications (FCM), CI/CD (GitHub Actions), build flavors (dev/staging/prod), accessibility (WCAG Semantics + text scaling), session security (inactivity timeout + biometric gate).
 
-## Current Milestone: v7.4 Expenses Module Compliance
+## Current Milestone: v7.5 Stability & UX Audit
 
-**Goal:** Bring `lib/features/expenses/` to 100% parity with the live Hoomi backend expenses API — fix wrong URL paths (`/wallets` → `/accounts`), delete invented endpoints (`recurring-rules`, `debts`, `events`, `archive`, `fx-transfer`), align Freezed models with backend DTOs (85 schemas → current ~15), add the 48 missing endpoints + UI surfaces, ship-quality test coverage.
-
-**Target features:**
-- Path + DTO fixes: rename Wallet → Account everywhere; delete `wallet_archive`/`wallet_unarchive` invented paths; replace `transactions/{id}/attachment` with `transactions/{id}/pictures`; rename `wallets`/`recurring-rules`/`debts`/`events` paths to actual backend; align models with `AccountOut`/`AccountCreate`/`AccountUpdate`/`TransactionCreate`/`TransactionOut`/`BudgetCreate`/`BudgetOut` shapes
-- New endpoints (48): accounts balance + move-tx + reconciliation; categories reset-defaults + reorder; transactions batch + calendar + export + map + dup-check + tags + location + pictures CRUD; tag-groups + tags CRUD + reorder; templates CRUD + match + assign-tags; exchange-rates list/refresh/history/set-custom; import preview/confirm/batches/rollback/rules + template; receipts recognize; statistics × 6; analysis-configs CRUD + results; budget progress; settings/format get/set; MCP info; map tile proxy
-- New UI surfaces: account balance widget, reconciliation sheet, calendar view, map view, duplicate-check inline indicator, tag/tag-group manager, templates editor + matcher, exchange-rates screen, import wizard (preview→commit), receipt scanner, 6 statistics charts, saved explorers, budget progress inline, format preferences sheet, MCP info, map tile layer
-- Test coverage: repository unit (all 48 added methods), model serialization parity, controller state, widget smoke for each new screen, live-backend integration script, flutter analyze clean
-- Localization: ~80 new keys across en/de/ar
+**Goal:** Bring the existing Flutter app to ship-quality on all client-side surfaces — navigation (manifest-driven drawer + back-button), broken API calls, broad test coverage, performance, accessibility, and crash resilience.
 
 **Target features:**
-- Bug fixes: delete `fetchCostEngine`/`fetchHaIngestion` invented endpoints + `utilities_cost_engine_screen.dart` + `_HaIngestionCard`; fix `/contracts/{c}` and `/devices/{d}` path bugs
-- Model alignment: full 20-field contract shape (`billingModel`, `provider`, `currency`, `periodKind`, `basePrice`, `includedUnits`, `unitRate`, `standingCharge*`, `prepayment*`, `autoRenew`, `allowanceWarnPercent`, …); new `PrepaymentAdjustment`/`MeterPayment`/stats sub-types
-- API additions: prepayments CRUD (4), payments CRUD (4), PATCH reading, CSV export/import, X-API-Key ingest endpoint (11 new endpoints → 30/30)
-- Detail screen: payments + prepayments sections, edit/delete readings, CSV import sheet, CSV export via share sheet
-- List screen: debounced search, type filter chips, per-card stats, balance badge with status dot
-- Contract editor: full backend billing-model selector + currency picker + period/cycle dropdowns + allowance warn slider
-- Stats screen: custom date range + show-cost dual y-axis + peak tiles + device breakdown + prior-period comparison toggle
-- Dashboard widgets: multi-meter summary + per-meter sparkline + cost doughnut + ingestion health badge
-- Polish: onboarding deep links (`?openReading=1`, `?openContract=1`), meter-number field, auto-unit-per-type, create-and-add flow
-- Localization: batch-add ~80 new keys to en/de/ar .arb files
+- **Navigation:** Manifest `show_drawer` / `show_back_button` per route; drawer renders on drawer-pages, back button on sub-pages, never both; drawer routes correctly per context (admin/user/anonymous)
+- **API repair:** Audit and fix all wrong / invented endpoint paths; user-facing error messages on 401/403/404/5xx; defensive handling of optional DTO fields
+- **Test coverage:** Repo unit + controller state + widget smoke for all changed surfaces; `flutter analyze` 0 new errors; live-backend integration smoke script
+- **Performance:** Cold start ≤ 3s, list 60fps at 1000 items, heavy screens ≤ 500ms after load, image cache no flicker
+- **Accessibility:** Semantics labels, 44×44 touch targets, 200% text scaling, WCAG AA contrast
+- **Crash hardening:** Top 10 Sentry crashes fixed/guarded, async error boundaries, nullable-field defenses
 
 ## Requirements
 
@@ -73,7 +62,8 @@ Users can reliably find, manage, and update their home inventory across devices 
 
 - [ ] Utilities module Flutter frontend: meters, contracts, readings, cost engine, devices, stats, dashboard widget, CSV export — v7.0 ✅ v7.2 SHIPPED
 - [ ] Printing v1.1 Flutter frontend: manufacturers CRUD, field enhancements, multi-color system, locations dashboard, extra fields — v7.0 ✅ v7.3 SHIPPED
-- [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ACTIVE
+- [ ] Expenses module Flutter frontend (compliance): accounts (rename from wallets), tags, templates, exchange rates, import, receipts, statistics, explorers, MCP, format preferences — v7.4 ✅ COMPLETE
+- [ ] Stability + UX audit pass: manifest-driven nav, API repair, tests, perf, a11y, crash hardening — v7.5 ACTIVE
 - [ ] Expenses module Flutter frontend (initial): wallets, categories, transactions, budgets, recurring rules, debts, events, CSV, bills, dashboard widget — v7.0 ⚠️ partial; path + endpoint divergences + invented endpoints must be remediated in v7.4
 
 ### Out of Scope
@@ -133,4 +123,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state.
 
 ---
-*Last updated: 2026-07-11 after v7.4 Expenses Module Compliance milestone started*
+*Last updated: 2026-07-12 — v7.4 milestone complete, v7.5 Stability & UX Audit started*
