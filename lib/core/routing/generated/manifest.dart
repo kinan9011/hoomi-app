@@ -315,8 +315,6 @@ class Routes {
   static const String blocked_ = '/blocked';
   static const scan = RouteRef('/scan', []);
   static const String scan_ = '/scan';
-  static const utilitiesCostEngine = RouteRef('/utilities/meters/:id/cost-engine', <String>['id']);
-  static String utilitiesCostEngine_({required String id}) => '/utilities/meters/$id/cost-engine';
   static const sharedView = RouteRef('/shared', []);
   static const String sharedView_ = '/shared';
   static const admin = RouteRef('/admin', []);
@@ -349,34 +347,6 @@ class Routes {
   static const String adminMcpConfig_ = '/admin/mcp-config';
   static const onboarding = RouteRef('/onboarding', []);
   static const String onboarding_ = '/onboarding';
-  static const floorPlan = RouteRef('/locations/:locationId/floor-plan', <String>['locationId']);
-  static String floorPlan_({required String locationId}) => '/locations/$locationId/floor-plan';
-  static const expensesTransactionFxCreate = RouteRef('/expenses/transactions/fx-transfer?walletId=:walletId', []);
-  static const String expensesTransactionFxCreate_ = '/expenses/transactions/fx-transfer?walletId=:walletId';
-  static const recurringRuleList = RouteRef('/expenses/recurring-rules', []);
-  static const String recurringRuleList_ = '/expenses/recurring-rules';
-  static const recurringRuleCreate = RouteRef('/expenses/recurring-rules/create', []);
-  static const String recurringRuleCreate_ = '/expenses/recurring-rules/create';
-  static const recurringRuleDetail = RouteRef('/expenses/recurring-rules/:id', <String>['id']);
-  static String recurringRuleDetail_({required String id}) => '/expenses/recurring-rules/$id';
-  static const recurringRuleEdit = RouteRef('/expenses/recurring-rules/:id/edit', <String>['id']);
-  static String recurringRuleEdit_({required String id}) => '/expenses/recurring-rules/$id/edit';
-  static const debtList = RouteRef('/expenses/debts', []);
-  static const String debtList_ = '/expenses/debts';
-  static const debtCreate = RouteRef('/expenses/debts/create', []);
-  static const String debtCreate_ = '/expenses/debts/create';
-  static const debtDetail = RouteRef('/expenses/debts/:id', <String>['id']);
-  static String debtDetail_({required String id}) => '/expenses/debts/$id';
-  static const debtEdit = RouteRef('/expenses/debts/:id/edit', <String>['id']);
-  static String debtEdit_({required String id}) => '/expenses/debts/$id/edit';
-  static const eventList = RouteRef('/expenses/events', []);
-  static const String eventList_ = '/expenses/events';
-  static const eventCreate = RouteRef('/expenses/events/create', []);
-  static const String eventCreate_ = '/expenses/events/create';
-  static const eventDetail = RouteRef('/expenses/events/:id', <String>['id']);
-  static String eventDetail_({required String id}) => '/expenses/events/$id';
-  static const eventEdit = RouteRef('/expenses/events/:id/edit', <String>['id']);
-  static String eventEdit_({required String id}) => '/expenses/events/$id/edit';
 }
 typedef ScreenFactory = Widget Function(BuildContext, GoRouterState);
 class RouteSpec {
@@ -554,8 +524,6 @@ final routeManifest = <RouteSpec>[
           (c, s) { throw UnimplementedError('Route blocked'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'scan', path: '/scan', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route scan'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'utilitiesCostEngine', path: '/utilities/meters/:id/cost-engine', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route utilitiesCostEngine'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
   RouteSpec(id: 'sharedView', path: '/shared', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route sharedView'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'admin', path: '/admin', module: 'standalone', screenFactory: // ignore: dead_code
@@ -588,32 +556,4 @@ final routeManifest = <RouteSpec>[
           (c, s) { throw UnimplementedError('Route adminMcpConfig'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
   RouteSpec(id: 'onboarding', path: '/onboarding', module: 'standalone', screenFactory: // ignore: dead_code
           (c, s) { throw UnimplementedError('Route onboarding'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'floorPlan', path: '/locations/:locationId/floor-plan', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route floorPlan'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['locationId'], redirectTo: null),
-  RouteSpec(id: 'expensesTransactionFxCreate', path: '/expenses/transactions/fx-transfer?walletId=:walletId', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route expensesTransactionFxCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'recurringRuleList', path: '/expenses/recurring-rules', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route recurringRuleList'); }, fullscreen: true, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'recurringRuleCreate', path: '/expenses/recurring-rules/create', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route recurringRuleCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'recurringRuleDetail', path: '/expenses/recurring-rules/:id', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route recurringRuleDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'recurringRuleEdit', path: '/expenses/recurring-rules/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route recurringRuleEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'debtList', path: '/expenses/debts', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route debtList'); }, fullscreen: true, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'debtCreate', path: '/expenses/debts/create', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route debtCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'debtDetail', path: '/expenses/debts/:id', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route debtDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'debtEdit', path: '/expenses/debts/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route debtEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'eventList', path: '/expenses/events', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route eventList'); }, fullscreen: true, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'eventCreate', path: '/expenses/events/create', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route eventCreate'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: [], redirectTo: null),
-  RouteSpec(id: 'eventDetail', path: '/expenses/events/:id', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route eventDetail'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
-  RouteSpec(id: 'eventEdit', path: '/expenses/events/:id/edit', module: 'standalone', screenFactory: // ignore: dead_code
-          (c, s) { throw UnimplementedError('Route eventEdit'); }, fullscreen: false, showInDrawer: false, primary: false, premium: false, parent: null, params: <String>['id'], redirectTo: null),
 ];

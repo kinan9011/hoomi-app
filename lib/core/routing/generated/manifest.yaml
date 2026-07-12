@@ -975,12 +975,6 @@ routes:
     module: standalone
     show_in_drawer: false
 
-  - id: utilitiesCostEngine
-    path: /utilities/meters/:id/cost-engine
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
   - id: sharedView
     path: /shared
     module: standalone
@@ -1059,85 +1053,5 @@ routes:
   - id: onboarding
     path: /onboarding
     module: standalone
-    show_in_drawer: false
-
-  - id: floorPlan
-    path: /locations/:locationId/floor-plan
-    module: standalone
-    params: { locationId: uuid }
-    show_in_drawer: false
-
-  - id: expensesTransactionFxCreate
-    path: /expenses/transactions/fx-transfer?walletId=:walletId
-    module: standalone
-    show_in_drawer: false
-
-  - id: recurringRuleList
-    path: /expenses/recurring-rules
-    module: standalone
-    fullscreen: true
-    show_in_drawer: false
-
-  - id: recurringRuleCreate
-    path: /expenses/recurring-rules/create
-    module: standalone
-    show_in_drawer: false
-
-  - id: recurringRuleDetail
-    path: /expenses/recurring-rules/:id
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
-  - id: recurringRuleEdit
-    path: /expenses/recurring-rules/:id/edit
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
-  - id: debtList
-    path: /expenses/debts
-    module: standalone
-    fullscreen: true
-    show_in_drawer: false
-
-  - id: debtCreate
-    path: /expenses/debts/create
-    module: standalone
-    show_in_drawer: false
-
-  - id: debtDetail
-    path: /expenses/debts/:id
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
-  - id: debtEdit
-    path: /expenses/debts/:id/edit
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
-  - id: eventList
-    path: /expenses/events
-    module: standalone
-    fullscreen: true
-    show_in_drawer: false
-
-  - id: eventCreate
-    path: /expenses/events/create
-    module: standalone
-    show_in_drawer: false
-
-  - id: eventDetail
-    path: /expenses/events/:id
-    module: standalone
-    params: { id: uuid }
-    show_in_drawer: false
-
-  - id: eventEdit
-    path: /expenses/events/:id/edit
-    module: standalone
-    params: { id: uuid }
     show_in_drawer: false
 
