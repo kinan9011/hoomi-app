@@ -31,8 +31,13 @@ class _DashboardPromptStepState extends ConsumerState<DashboardPromptStep> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
+      // ponytail: localized l10n key not yet added; show a clean message
+      // and let the user retry instead of leaking the raw exception type.
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$e')),
+        SnackBar(
+          content: const Text("Couldn't save preferences. Please try again."),
+          action: SnackBarAction(label: 'Retry', onPressed: _finish),
+        ),
       );
       return;
     }

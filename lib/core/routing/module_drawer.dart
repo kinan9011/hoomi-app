@@ -154,7 +154,7 @@ class ModuleDrawer extends ConsumerWidget {
   }
 }
 
-class ModuleNavigationTree extends StatelessWidget {
+class ModuleNavigationTree extends ConsumerWidget {
   const ModuleNavigationTree({
     super.key,
     this.selectedRoute,
@@ -173,15 +173,19 @@ class ModuleNavigationTree extends StatelessWidget {
   final Set<String>? enabledModules;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return const SizedBox.shrink();
+
+    // ponytail: default to the live provider when caller forgets to pass
+    // enabledModules — otherwise drawerEntries() leaks every manifest entry.
+    final enabled = enabledModules ?? ref.watch(enabledModulesProvider);
 
     return ListView(
       padding: const EdgeInsets.all(HoomiSpacing.md),
       children: [
         if (showHeader) _DrawerHeader(title: l10n.appTitle),
-        ..._drawerTree(selectedRoute, enabled: enabledModules).map(
+        ..._drawerTree(selectedRoute, enabled: enabled).map(
           (node) => node.isLeaf
               ? _DestinationTile(
                   spec: node.spec,
