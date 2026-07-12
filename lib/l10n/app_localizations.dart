@@ -18181,6 +18181,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load MCP configuration.'**
   String get mcpConfigLoadError;
+
+  /// Title shown when async data fetch fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this section'**
+  String get safeAsyncBoundaryErrorTitle;
+
+  /// Subtitle shown when async data fetch fails; instructs the user to retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to retry.'**
+  String get safeAsyncBoundaryErrorSubtitle;
 }
 
 class _AppLocalizationsDelegate

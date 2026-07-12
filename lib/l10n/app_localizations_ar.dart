@@ -9756,4 +9756,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mcpConfigLoadError => 'تعذّر تحميل إعدادات MCP.';
+
+  @override
+  String get safeAsyncBoundaryErrorTitle => 'تعذّر تحميل هذا القسم';
+
+  @override
+  String get safeAsyncBoundaryErrorSubtitle => 'اسحب للأسفل لإعادة المحاولة.';
 }

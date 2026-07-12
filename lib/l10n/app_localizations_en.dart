@@ -9786,4 +9786,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpConfigLoadError => 'Could not load MCP configuration.';
+
+  @override
+  String get safeAsyncBoundaryErrorTitle => 'Couldn\'t load this section';
+
+  @override
+  String get safeAsyncBoundaryErrorSubtitle => 'Pull down to retry.';
 }

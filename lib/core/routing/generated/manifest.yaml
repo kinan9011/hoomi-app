@@ -931,9 +931,9 @@ routes:
   module: expenses
   parent: expensesRoot
   screen: ExpensesCategoryListScreen
-  fullscreen: true
+  fullscreen: false
   show_in_drawer: true
-  show_drawer: false
+  show_drawer: true
   show_back_button: false
 - id: expensesCategoryCreate
   path: /expenses/categories/create
