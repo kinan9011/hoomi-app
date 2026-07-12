@@ -9499,4 +9499,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expensesExplorerResultsRerun => 'Re-run';
+
+  @override
+  String get commonCopy => 'Copy';
+
+  @override
+  String get commonCopied => 'Copied';
+
+  @override
+  String get expensesFormatTitle => 'Format preferences';
+
+  @override
+  String get expensesFormatDateSection => 'Date & time';
+
+  @override
+  String get expensesFormatDateFormatLabel => 'Date format';
+
+  @override
+  String get expensesFormatDateFormatHelper => 'e.g. yyyy-MM-dd, dd/MM/yyyy';
+
+  @override
+  String get expensesFormatTimeFormatLabel => 'Time format';
+
+  @override
+  String get expensesFormatTime12h => '12-hour';
+
+  @override
+  String get expensesFormatTime24h => '24-hour';
+
+  @override
+  String get expensesFormatFirstDayLabel => 'First day of the week';
+
+  @override
+  String get expensesFormatFirstDaySunday => 'Sunday';
+
+  @override
+  String get expensesFormatFirstDayMonday => 'Monday';
+
+  @override
+  String get expensesFormatCalendarLabel => 'Calendar system';
+
+  @override
+  String get expensesFormatCalendarGregorian => 'Gregorian';
+
+  @override
+  String get expensesFormatCalendarJalali => 'Jalali';
+
+  @override
+  String get expensesFormatCalendarLunar => 'Lunar annotation';
+
+  @override
+  String get expensesFormatNumberSection => 'Numbers';
+
+  @override
+  String get expensesFormatNumberFormatLabel => 'Number format';
+
+  @override
+  String get expensesFormatNumberFormatHelper => 'e.g. 1,234.56 or 1.234,56';
+
+  @override
+  String get expensesFormatDecimalPrecisionLabel => 'Decimal precision';
+
+  @override
+  String get expensesFormatNegativeFormatLabel => 'Negative format';
+
+  @override
+  String get expensesFormatNegativeMinus => '-10';
+
+  @override
+  String get expensesFormatNegativeParens => '(10)';
+
+  @override
+  String get expensesFormatNegativeNone => '10';
+
+  @override
+  String get expensesFormatFiscalYearSection => 'Fiscal year';
+
+  @override
+  String get expensesFormatFiscalYearStartLabel => 'Fiscal year start month';
+
+  @override
+  String get expensesFormatFiscalYearNone => 'Not set';
+
+  @override
+  String get expensesFormatLoadError => 'Could not load format preferences.';
+
+  @override
+  String get expensesFormatSaveError => 'Could not save format preferences.';
+
+  @override
+  String get expensesFormatSavedSuccess => 'Format preferences saved';
+
+  @override
+  String get expensesMcpTitle => 'MCP (AI assistants)';
+
+  @override
+  String get expensesMcpEndpointSection => 'Endpoint';
+
+  @override
+  String get expensesMcpCopyEndpoint => 'Copy endpoint';
+
+  @override
+  String get expensesMcpCapabilitiesSection => 'Capabilities';
+
+  @override
+  String get expensesMcpNoTools => 'No tools reported by the server.';
+
+  @override
+  String get expensesMcpProtocolSection => 'Protocol';
+
+  @override
+  String get expensesMcpProtocolVersion => 'JSON-RPC version';
+
+  @override
+  String get expensesMcpHowToConnectSection => 'How to connect';
+
+  @override
+  String get expensesMcpConnectHelpBody =>
+      'Send JSON-RPC 2.0 POST requests to the endpoint below with your bearer token in the Authorization header. Use method \'tools/list\' to discover available tools, then \'tools/call\' to invoke one.';
+
+  @override
+  String get expensesMcpSampleRequest => 'Sample request';
+
+  @override
+  String get expensesMapTitle => 'Map view';
+
+  @override
+  String get expensesMapLoadError => 'Could not load map points.';
+
+  @override
+  String get expensesMapPointsEmpty => 'No geolocated transactions yet.';
+
+  @override
+  String get expensesMapOpenExternal => 'Open in OpenStreetMap';
 }

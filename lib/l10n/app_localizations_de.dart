@@ -9499,4 +9499,140 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expensesExplorerResultsRerun => 'Re-run';
+
+  @override
+  String get commonCopy => 'Kopieren';
+
+  @override
+  String get commonCopied => 'Kopiert';
+
+  @override
+  String get expensesFormatTitle => 'Formateinstellungen';
+
+  @override
+  String get expensesFormatDateSection => 'Datum & Uhrzeit';
+
+  @override
+  String get expensesFormatDateFormatLabel => 'Datumsformat';
+
+  @override
+  String get expensesFormatDateFormatHelper => 'z.B. yyyy-MM-dd, dd.MM.yyyy';
+
+  @override
+  String get expensesFormatTimeFormatLabel => 'Zeitformat';
+
+  @override
+  String get expensesFormatTime12h => '12-Stunden';
+
+  @override
+  String get expensesFormatTime24h => '24-Stunden';
+
+  @override
+  String get expensesFormatFirstDayLabel => 'Erster Wochentag';
+
+  @override
+  String get expensesFormatFirstDaySunday => 'Sonntag';
+
+  @override
+  String get expensesFormatFirstDayMonday => 'Montag';
+
+  @override
+  String get expensesFormatCalendarLabel => 'Kalendersystem';
+
+  @override
+  String get expensesFormatCalendarGregorian => 'Gregorianisch';
+
+  @override
+  String get expensesFormatCalendarJalali => 'Jalali';
+
+  @override
+  String get expensesFormatCalendarLunar => 'Lunar-Annotation';
+
+  @override
+  String get expensesFormatNumberSection => 'Zahlen';
+
+  @override
+  String get expensesFormatNumberFormatLabel => 'Zahlenformat';
+
+  @override
+  String get expensesFormatNumberFormatHelper => 'z.B. 1.234,56';
+
+  @override
+  String get expensesFormatDecimalPrecisionLabel => 'Dezimalstellen';
+
+  @override
+  String get expensesFormatNegativeFormatLabel => 'Negativformat';
+
+  @override
+  String get expensesFormatNegativeMinus => '-10';
+
+  @override
+  String get expensesFormatNegativeParens => '(10)';
+
+  @override
+  String get expensesFormatNegativeNone => '10';
+
+  @override
+  String get expensesFormatFiscalYearSection => 'Geschäftsjahr';
+
+  @override
+  String get expensesFormatFiscalYearStartLabel => 'Startmonat';
+
+  @override
+  String get expensesFormatFiscalYearNone => 'Nicht gesetzt';
+
+  @override
+  String get expensesFormatLoadError =>
+      'Formateinstellungen konnten nicht geladen werden.';
+
+  @override
+  String get expensesFormatSaveError =>
+      'Formateinstellungen konnten nicht gespeichert werden.';
+
+  @override
+  String get expensesFormatSavedSuccess => 'Formateinstellungen gespeichert';
+
+  @override
+  String get expensesMcpTitle => 'MCP (KI-Assistenten)';
+
+  @override
+  String get expensesMcpEndpointSection => 'Endpunkt';
+
+  @override
+  String get expensesMcpCopyEndpoint => 'Endpunkt kopieren';
+
+  @override
+  String get expensesMcpCapabilitiesSection => 'Funktionen';
+
+  @override
+  String get expensesMcpNoTools => 'Keine Tools vom Server gemeldet.';
+
+  @override
+  String get expensesMcpProtocolSection => 'Protokoll';
+
+  @override
+  String get expensesMcpProtocolVersion => 'JSON-RPC-Version';
+
+  @override
+  String get expensesMcpHowToConnectSection => 'Verbindung herstellen';
+
+  @override
+  String get expensesMcpConnectHelpBody =>
+      'Senden Sie JSON-RPC-2.0-POST-Anfragen mit Ihrem Bearer-Token im Authorization-Header. Verwenden Sie \'tools/list\' zum Auflisten und \'tools/call\' zum Ausführen.';
+
+  @override
+  String get expensesMcpSampleRequest => 'Beispielanfrage';
+
+  @override
+  String get expensesMapTitle => 'Kartenansicht';
+
+  @override
+  String get expensesMapLoadError =>
+      'Kartenpunkte konnten nicht geladen werden.';
+
+  @override
+  String get expensesMapPointsEmpty => 'Keine geo-lokalisierten Transaktionen.';
+
+  @override
+  String get expensesMapOpenExternal => 'In OpenStreetMap öffnen';
 }

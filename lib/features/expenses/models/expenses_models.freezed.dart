@@ -19102,3 +19102,1054 @@ abstract class _ExplorerOut extends ExplorerOut {
   _$$ExplorerOutImplCopyWith<_$ExplorerOutImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+FormatPreferences _$FormatPreferencesFromJson(Map<String, dynamic> json) {
+  return _FormatPreferences.fromJson(json);
+}
+
+/// @nodoc
+mixin _$FormatPreferences {
+  @JsonKey(name: 'dateFormat')
+  String get dateFormat => throw _privateConstructorUsedError;
+  @JsonKey(name: 'timeFormat')
+  TimeFormat get timeFormat => throw _privateConstructorUsedError;
+  @JsonKey(name: 'numberFormat')
+  String get numberFormat => throw _privateConstructorUsedError;
+  @JsonKey(name: 'firstDayOfWeek')
+  FirstDayOfWeek get firstDayOfWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'calendarSystem')
+  CalendarSystem get calendarSystem => throw _privateConstructorUsedError;
+  @JsonKey(name: 'decimalPrecision')
+  int get decimalPrecision => throw _privateConstructorUsedError;
+  @JsonKey(name: 'negativeFormat')
+  NegativeFormat get negativeFormat => throw _privateConstructorUsedError;
+  @JsonKey(name: 'fiscalYearStart')
+  int get fiscalYearStart => throw _privateConstructorUsedError;
+
+  /// Serializes this FormatPreferences to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of FormatPreferences
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $FormatPreferencesCopyWith<FormatPreferences> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $FormatPreferencesCopyWith<$Res> {
+  factory $FormatPreferencesCopyWith(
+    FormatPreferences value,
+    $Res Function(FormatPreferences) then,
+  ) = _$FormatPreferencesCopyWithImpl<$Res, FormatPreferences>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'dateFormat') String dateFormat,
+    @JsonKey(name: 'timeFormat') TimeFormat timeFormat,
+    @JsonKey(name: 'numberFormat') String numberFormat,
+    @JsonKey(name: 'firstDayOfWeek') FirstDayOfWeek firstDayOfWeek,
+    @JsonKey(name: 'calendarSystem') CalendarSystem calendarSystem,
+    @JsonKey(name: 'decimalPrecision') int decimalPrecision,
+    @JsonKey(name: 'negativeFormat') NegativeFormat negativeFormat,
+    @JsonKey(name: 'fiscalYearStart') int fiscalYearStart,
+  });
+}
+
+/// @nodoc
+class _$FormatPreferencesCopyWithImpl<$Res, $Val extends FormatPreferences>
+    implements $FormatPreferencesCopyWith<$Res> {
+  _$FormatPreferencesCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of FormatPreferences
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? dateFormat = null,
+    Object? timeFormat = null,
+    Object? numberFormat = null,
+    Object? firstDayOfWeek = null,
+    Object? calendarSystem = null,
+    Object? decimalPrecision = null,
+    Object? negativeFormat = null,
+    Object? fiscalYearStart = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            dateFormat: null == dateFormat
+                ? _value.dateFormat
+                : dateFormat // ignore: cast_nullable_to_non_nullable
+                      as String,
+            timeFormat: null == timeFormat
+                ? _value.timeFormat
+                : timeFormat // ignore: cast_nullable_to_non_nullable
+                      as TimeFormat,
+            numberFormat: null == numberFormat
+                ? _value.numberFormat
+                : numberFormat // ignore: cast_nullable_to_non_nullable
+                      as String,
+            firstDayOfWeek: null == firstDayOfWeek
+                ? _value.firstDayOfWeek
+                : firstDayOfWeek // ignore: cast_nullable_to_non_nullable
+                      as FirstDayOfWeek,
+            calendarSystem: null == calendarSystem
+                ? _value.calendarSystem
+                : calendarSystem // ignore: cast_nullable_to_non_nullable
+                      as CalendarSystem,
+            decimalPrecision: null == decimalPrecision
+                ? _value.decimalPrecision
+                : decimalPrecision // ignore: cast_nullable_to_non_nullable
+                      as int,
+            negativeFormat: null == negativeFormat
+                ? _value.negativeFormat
+                : negativeFormat // ignore: cast_nullable_to_non_nullable
+                      as NegativeFormat,
+            fiscalYearStart: null == fiscalYearStart
+                ? _value.fiscalYearStart
+                : fiscalYearStart // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$FormatPreferencesImplCopyWith<$Res>
+    implements $FormatPreferencesCopyWith<$Res> {
+  factory _$$FormatPreferencesImplCopyWith(
+    _$FormatPreferencesImpl value,
+    $Res Function(_$FormatPreferencesImpl) then,
+  ) = __$$FormatPreferencesImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'dateFormat') String dateFormat,
+    @JsonKey(name: 'timeFormat') TimeFormat timeFormat,
+    @JsonKey(name: 'numberFormat') String numberFormat,
+    @JsonKey(name: 'firstDayOfWeek') FirstDayOfWeek firstDayOfWeek,
+    @JsonKey(name: 'calendarSystem') CalendarSystem calendarSystem,
+    @JsonKey(name: 'decimalPrecision') int decimalPrecision,
+    @JsonKey(name: 'negativeFormat') NegativeFormat negativeFormat,
+    @JsonKey(name: 'fiscalYearStart') int fiscalYearStart,
+  });
+}
+
+/// @nodoc
+class __$$FormatPreferencesImplCopyWithImpl<$Res>
+    extends _$FormatPreferencesCopyWithImpl<$Res, _$FormatPreferencesImpl>
+    implements _$$FormatPreferencesImplCopyWith<$Res> {
+  __$$FormatPreferencesImplCopyWithImpl(
+    _$FormatPreferencesImpl _value,
+    $Res Function(_$FormatPreferencesImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of FormatPreferences
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? dateFormat = null,
+    Object? timeFormat = null,
+    Object? numberFormat = null,
+    Object? firstDayOfWeek = null,
+    Object? calendarSystem = null,
+    Object? decimalPrecision = null,
+    Object? negativeFormat = null,
+    Object? fiscalYearStart = null,
+  }) {
+    return _then(
+      _$FormatPreferencesImpl(
+        dateFormat: null == dateFormat
+            ? _value.dateFormat
+            : dateFormat // ignore: cast_nullable_to_non_nullable
+                  as String,
+        timeFormat: null == timeFormat
+            ? _value.timeFormat
+            : timeFormat // ignore: cast_nullable_to_non_nullable
+                  as TimeFormat,
+        numberFormat: null == numberFormat
+            ? _value.numberFormat
+            : numberFormat // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstDayOfWeek: null == firstDayOfWeek
+            ? _value.firstDayOfWeek
+            : firstDayOfWeek // ignore: cast_nullable_to_non_nullable
+                  as FirstDayOfWeek,
+        calendarSystem: null == calendarSystem
+            ? _value.calendarSystem
+            : calendarSystem // ignore: cast_nullable_to_non_nullable
+                  as CalendarSystem,
+        decimalPrecision: null == decimalPrecision
+            ? _value.decimalPrecision
+            : decimalPrecision // ignore: cast_nullable_to_non_nullable
+                  as int,
+        negativeFormat: null == negativeFormat
+            ? _value.negativeFormat
+            : negativeFormat // ignore: cast_nullable_to_non_nullable
+                  as NegativeFormat,
+        fiscalYearStart: null == fiscalYearStart
+            ? _value.fiscalYearStart
+            : fiscalYearStart // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$FormatPreferencesImpl implements _FormatPreferences {
+  const _$FormatPreferencesImpl({
+    @JsonKey(name: 'dateFormat') required this.dateFormat,
+    @JsonKey(name: 'timeFormat') required this.timeFormat,
+    @JsonKey(name: 'numberFormat') required this.numberFormat,
+    @JsonKey(name: 'firstDayOfWeek') required this.firstDayOfWeek,
+    @JsonKey(name: 'calendarSystem') required this.calendarSystem,
+    @JsonKey(name: 'decimalPrecision') this.decimalPrecision = 2,
+    @JsonKey(name: 'negativeFormat') this.negativeFormat = NegativeFormat.minus,
+    @JsonKey(name: 'fiscalYearStart') this.fiscalYearStart = 0,
+  });
+
+  factory _$FormatPreferencesImpl.fromJson(Map<String, dynamic> json) =>
+      _$$FormatPreferencesImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'dateFormat')
+  final String dateFormat;
+  @override
+  @JsonKey(name: 'timeFormat')
+  final TimeFormat timeFormat;
+  @override
+  @JsonKey(name: 'numberFormat')
+  final String numberFormat;
+  @override
+  @JsonKey(name: 'firstDayOfWeek')
+  final FirstDayOfWeek firstDayOfWeek;
+  @override
+  @JsonKey(name: 'calendarSystem')
+  final CalendarSystem calendarSystem;
+  @override
+  @JsonKey(name: 'decimalPrecision')
+  final int decimalPrecision;
+  @override
+  @JsonKey(name: 'negativeFormat')
+  final NegativeFormat negativeFormat;
+  @override
+  @JsonKey(name: 'fiscalYearStart')
+  final int fiscalYearStart;
+
+  @override
+  String toString() {
+    return 'FormatPreferences(dateFormat: $dateFormat, timeFormat: $timeFormat, numberFormat: $numberFormat, firstDayOfWeek: $firstDayOfWeek, calendarSystem: $calendarSystem, decimalPrecision: $decimalPrecision, negativeFormat: $negativeFormat, fiscalYearStart: $fiscalYearStart)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FormatPreferencesImpl &&
+            (identical(other.dateFormat, dateFormat) ||
+                other.dateFormat == dateFormat) &&
+            (identical(other.timeFormat, timeFormat) ||
+                other.timeFormat == timeFormat) &&
+            (identical(other.numberFormat, numberFormat) ||
+                other.numberFormat == numberFormat) &&
+            (identical(other.firstDayOfWeek, firstDayOfWeek) ||
+                other.firstDayOfWeek == firstDayOfWeek) &&
+            (identical(other.calendarSystem, calendarSystem) ||
+                other.calendarSystem == calendarSystem) &&
+            (identical(other.decimalPrecision, decimalPrecision) ||
+                other.decimalPrecision == decimalPrecision) &&
+            (identical(other.negativeFormat, negativeFormat) ||
+                other.negativeFormat == negativeFormat) &&
+            (identical(other.fiscalYearStart, fiscalYearStart) ||
+                other.fiscalYearStart == fiscalYearStart));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    dateFormat,
+    timeFormat,
+    numberFormat,
+    firstDayOfWeek,
+    calendarSystem,
+    decimalPrecision,
+    negativeFormat,
+    fiscalYearStart,
+  );
+
+  /// Create a copy of FormatPreferences
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$FormatPreferencesImplCopyWith<_$FormatPreferencesImpl> get copyWith =>
+      __$$FormatPreferencesImplCopyWithImpl<_$FormatPreferencesImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$FormatPreferencesImplToJson(this);
+  }
+}
+
+abstract class _FormatPreferences implements FormatPreferences {
+  const factory _FormatPreferences({
+    @JsonKey(name: 'dateFormat') required final String dateFormat,
+    @JsonKey(name: 'timeFormat') required final TimeFormat timeFormat,
+    @JsonKey(name: 'numberFormat') required final String numberFormat,
+    @JsonKey(name: 'firstDayOfWeek')
+    required final FirstDayOfWeek firstDayOfWeek,
+    @JsonKey(name: 'calendarSystem')
+    required final CalendarSystem calendarSystem,
+    @JsonKey(name: 'decimalPrecision') final int decimalPrecision,
+    @JsonKey(name: 'negativeFormat') final NegativeFormat negativeFormat,
+    @JsonKey(name: 'fiscalYearStart') final int fiscalYearStart,
+  }) = _$FormatPreferencesImpl;
+
+  factory _FormatPreferences.fromJson(Map<String, dynamic> json) =
+      _$FormatPreferencesImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'dateFormat')
+  String get dateFormat;
+  @override
+  @JsonKey(name: 'timeFormat')
+  TimeFormat get timeFormat;
+  @override
+  @JsonKey(name: 'numberFormat')
+  String get numberFormat;
+  @override
+  @JsonKey(name: 'firstDayOfWeek')
+  FirstDayOfWeek get firstDayOfWeek;
+  @override
+  @JsonKey(name: 'calendarSystem')
+  CalendarSystem get calendarSystem;
+  @override
+  @JsonKey(name: 'decimalPrecision')
+  int get decimalPrecision;
+  @override
+  @JsonKey(name: 'negativeFormat')
+  NegativeFormat get negativeFormat;
+  @override
+  @JsonKey(name: 'fiscalYearStart')
+  int get fiscalYearStart;
+
+  /// Create a copy of FormatPreferences
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$FormatPreferencesImplCopyWith<_$FormatPreferencesImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+JsonRpcRequest _$JsonRpcRequestFromJson(Map<String, dynamic> json) {
+  return _JsonRpcRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$JsonRpcRequest {
+  String get jsonrpc => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  Object? get id => throw _privateConstructorUsedError;
+  String get method => throw _privateConstructorUsedError;
+  @JsonKey(includeIfNull: false)
+  Map<String, dynamic>? get params => throw _privateConstructorUsedError;
+
+  /// Serializes this JsonRpcRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of JsonRpcRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $JsonRpcRequestCopyWith<JsonRpcRequest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $JsonRpcRequestCopyWith<$Res> {
+  factory $JsonRpcRequestCopyWith(
+    JsonRpcRequest value,
+    $Res Function(JsonRpcRequest) then,
+  ) = _$JsonRpcRequestCopyWithImpl<$Res, JsonRpcRequest>;
+  @useResult
+  $Res call({
+    String jsonrpc,
+    @JsonKey(includeIfNull: false) Object? id,
+    String method,
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? params,
+  });
+}
+
+/// @nodoc
+class _$JsonRpcRequestCopyWithImpl<$Res, $Val extends JsonRpcRequest>
+    implements $JsonRpcRequestCopyWith<$Res> {
+  _$JsonRpcRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of JsonRpcRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? jsonrpc = null,
+    Object? id = freezed,
+    Object? method = null,
+    Object? params = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            jsonrpc: null == jsonrpc
+                ? _value.jsonrpc
+                : jsonrpc // ignore: cast_nullable_to_non_nullable
+                      as String,
+            id: freezed == id ? _value.id : id,
+            method: null == method
+                ? _value.method
+                : method // ignore: cast_nullable_to_non_nullable
+                      as String,
+            params: freezed == params
+                ? _value.params
+                : params // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$JsonRpcRequestImplCopyWith<$Res>
+    implements $JsonRpcRequestCopyWith<$Res> {
+  factory _$$JsonRpcRequestImplCopyWith(
+    _$JsonRpcRequestImpl value,
+    $Res Function(_$JsonRpcRequestImpl) then,
+  ) = __$$JsonRpcRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String jsonrpc,
+    @JsonKey(includeIfNull: false) Object? id,
+    String method,
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? params,
+  });
+}
+
+/// @nodoc
+class __$$JsonRpcRequestImplCopyWithImpl<$Res>
+    extends _$JsonRpcRequestCopyWithImpl<$Res, _$JsonRpcRequestImpl>
+    implements _$$JsonRpcRequestImplCopyWith<$Res> {
+  __$$JsonRpcRequestImplCopyWithImpl(
+    _$JsonRpcRequestImpl _value,
+    $Res Function(_$JsonRpcRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of JsonRpcRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? jsonrpc = null,
+    Object? id = freezed,
+    Object? method = null,
+    Object? params = freezed,
+  }) {
+    return _then(
+      _$JsonRpcRequestImpl(
+        jsonrpc: null == jsonrpc
+            ? _value.jsonrpc
+            : jsonrpc // ignore: cast_nullable_to_non_nullable
+                  as String,
+        id: freezed == id ? _value.id : id,
+        method: null == method
+            ? _value.method
+            : method // ignore: cast_nullable_to_non_nullable
+                  as String,
+        params: freezed == params
+            ? _value._params
+            : params // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$JsonRpcRequestImpl implements _JsonRpcRequest {
+  const _$JsonRpcRequestImpl({
+    this.jsonrpc = '2.0',
+    @JsonKey(includeIfNull: false) this.id,
+    required this.method,
+    @JsonKey(includeIfNull: false) final Map<String, dynamic>? params,
+  }) : _params = params;
+
+  factory _$JsonRpcRequestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$JsonRpcRequestImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String jsonrpc;
+  @override
+  @JsonKey(includeIfNull: false)
+  final Object? id;
+  @override
+  final String method;
+  final Map<String, dynamic>? _params;
+  @override
+  @JsonKey(includeIfNull: false)
+  Map<String, dynamic>? get params {
+    final value = _params;
+    if (value == null) return null;
+    if (_params is EqualUnmodifiableMapView) return _params;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  String toString() {
+    return 'JsonRpcRequest(jsonrpc: $jsonrpc, id: $id, method: $method, params: $params)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$JsonRpcRequestImpl &&
+            (identical(other.jsonrpc, jsonrpc) || other.jsonrpc == jsonrpc) &&
+            const DeepCollectionEquality().equals(other.id, id) &&
+            (identical(other.method, method) || other.method == method) &&
+            const DeepCollectionEquality().equals(other._params, _params));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    jsonrpc,
+    const DeepCollectionEquality().hash(id),
+    method,
+    const DeepCollectionEquality().hash(_params),
+  );
+
+  /// Create a copy of JsonRpcRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$JsonRpcRequestImplCopyWith<_$JsonRpcRequestImpl> get copyWith =>
+      __$$JsonRpcRequestImplCopyWithImpl<_$JsonRpcRequestImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$JsonRpcRequestImplToJson(this);
+  }
+}
+
+abstract class _JsonRpcRequest implements JsonRpcRequest {
+  const factory _JsonRpcRequest({
+    final String jsonrpc,
+    @JsonKey(includeIfNull: false) final Object? id,
+    required final String method,
+    @JsonKey(includeIfNull: false) final Map<String, dynamic>? params,
+  }) = _$JsonRpcRequestImpl;
+
+  factory _JsonRpcRequest.fromJson(Map<String, dynamic> json) =
+      _$JsonRpcRequestImpl.fromJson;
+
+  @override
+  String get jsonrpc;
+  @override
+  @JsonKey(includeIfNull: false)
+  Object? get id;
+  @override
+  String get method;
+  @override
+  @JsonKey(includeIfNull: false)
+  Map<String, dynamic>? get params;
+
+  /// Create a copy of JsonRpcRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$JsonRpcRequestImplCopyWith<_$JsonRpcRequestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+JsonRpcError _$JsonRpcErrorFromJson(Map<String, dynamic> json) {
+  return _JsonRpcError.fromJson(json);
+}
+
+/// @nodoc
+mixin _$JsonRpcError {
+  int get code => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get data => throw _privateConstructorUsedError;
+
+  /// Serializes this JsonRpcError to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of JsonRpcError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $JsonRpcErrorCopyWith<JsonRpcError> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $JsonRpcErrorCopyWith<$Res> {
+  factory $JsonRpcErrorCopyWith(
+    JsonRpcError value,
+    $Res Function(JsonRpcError) then,
+  ) = _$JsonRpcErrorCopyWithImpl<$Res, JsonRpcError>;
+  @useResult
+  $Res call({int code, String message, Map<String, dynamic>? data});
+}
+
+/// @nodoc
+class _$JsonRpcErrorCopyWithImpl<$Res, $Val extends JsonRpcError>
+    implements $JsonRpcErrorCopyWith<$Res> {
+  _$JsonRpcErrorCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of JsonRpcError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? code = null,
+    Object? message = null,
+    Object? data = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            code: null == code
+                ? _value.code
+                : code // ignore: cast_nullable_to_non_nullable
+                      as int,
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
+                      as String,
+            data: freezed == data
+                ? _value.data
+                : data // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$JsonRpcErrorImplCopyWith<$Res>
+    implements $JsonRpcErrorCopyWith<$Res> {
+  factory _$$JsonRpcErrorImplCopyWith(
+    _$JsonRpcErrorImpl value,
+    $Res Function(_$JsonRpcErrorImpl) then,
+  ) = __$$JsonRpcErrorImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int code, String message, Map<String, dynamic>? data});
+}
+
+/// @nodoc
+class __$$JsonRpcErrorImplCopyWithImpl<$Res>
+    extends _$JsonRpcErrorCopyWithImpl<$Res, _$JsonRpcErrorImpl>
+    implements _$$JsonRpcErrorImplCopyWith<$Res> {
+  __$$JsonRpcErrorImplCopyWithImpl(
+    _$JsonRpcErrorImpl _value,
+    $Res Function(_$JsonRpcErrorImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of JsonRpcError
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? code = null,
+    Object? message = null,
+    Object? data = freezed,
+  }) {
+    return _then(
+      _$JsonRpcErrorImpl(
+        code: null == code
+            ? _value.code
+            : code // ignore: cast_nullable_to_non_nullable
+                  as int,
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+        data: freezed == data
+            ? _value._data
+            : data // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$JsonRpcErrorImpl implements _JsonRpcError {
+  const _$JsonRpcErrorImpl({
+    required this.code,
+    required this.message,
+    final Map<String, dynamic>? data,
+  }) : _data = data;
+
+  factory _$JsonRpcErrorImpl.fromJson(Map<String, dynamic> json) =>
+      _$$JsonRpcErrorImplFromJson(json);
+
+  @override
+  final int code;
+  @override
+  final String message;
+  final Map<String, dynamic>? _data;
+  @override
+  Map<String, dynamic>? get data {
+    final value = _data;
+    if (value == null) return null;
+    if (_data is EqualUnmodifiableMapView) return _data;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  String toString() {
+    return 'JsonRpcError(code: $code, message: $message, data: $data)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$JsonRpcErrorImpl &&
+            (identical(other.code, code) || other.code == code) &&
+            (identical(other.message, message) || other.message == message) &&
+            const DeepCollectionEquality().equals(other._data, _data));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    code,
+    message,
+    const DeepCollectionEquality().hash(_data),
+  );
+
+  /// Create a copy of JsonRpcError
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$JsonRpcErrorImplCopyWith<_$JsonRpcErrorImpl> get copyWith =>
+      __$$JsonRpcErrorImplCopyWithImpl<_$JsonRpcErrorImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$JsonRpcErrorImplToJson(this);
+  }
+}
+
+abstract class _JsonRpcError implements JsonRpcError {
+  const factory _JsonRpcError({
+    required final int code,
+    required final String message,
+    final Map<String, dynamic>? data,
+  }) = _$JsonRpcErrorImpl;
+
+  factory _JsonRpcError.fromJson(Map<String, dynamic> json) =
+      _$JsonRpcErrorImpl.fromJson;
+
+  @override
+  int get code;
+  @override
+  String get message;
+  @override
+  Map<String, dynamic>? get data;
+
+  /// Create a copy of JsonRpcError
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$JsonRpcErrorImplCopyWith<_$JsonRpcErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+JsonRpcResponse _$JsonRpcResponseFromJson(Map<String, dynamic> json) {
+  return _JsonRpcResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$JsonRpcResponse {
+  String get jsonrpc => throw _privateConstructorUsedError;
+  Object? get id => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get result => throw _privateConstructorUsedError;
+  JsonRpcError? get error => throw _privateConstructorUsedError;
+
+  /// Serializes this JsonRpcResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $JsonRpcResponseCopyWith<JsonRpcResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $JsonRpcResponseCopyWith<$Res> {
+  factory $JsonRpcResponseCopyWith(
+    JsonRpcResponse value,
+    $Res Function(JsonRpcResponse) then,
+  ) = _$JsonRpcResponseCopyWithImpl<$Res, JsonRpcResponse>;
+  @useResult
+  $Res call({
+    String jsonrpc,
+    Object? id,
+    Map<String, dynamic>? result,
+    JsonRpcError? error,
+  });
+
+  $JsonRpcErrorCopyWith<$Res>? get error;
+}
+
+/// @nodoc
+class _$JsonRpcResponseCopyWithImpl<$Res, $Val extends JsonRpcResponse>
+    implements $JsonRpcResponseCopyWith<$Res> {
+  _$JsonRpcResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? jsonrpc = null,
+    Object? id = freezed,
+    Object? result = freezed,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            jsonrpc: null == jsonrpc
+                ? _value.jsonrpc
+                : jsonrpc // ignore: cast_nullable_to_non_nullable
+                      as String,
+            id: freezed == id ? _value.id : id,
+            result: freezed == result
+                ? _value.result
+                : result // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>?,
+            error: freezed == error
+                ? _value.error
+                : error // ignore: cast_nullable_to_non_nullable
+                      as JsonRpcError?,
+          )
+          as $Val,
+    );
+  }
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $JsonRpcErrorCopyWith<$Res>? get error {
+    if (_value.error == null) {
+      return null;
+    }
+
+    return $JsonRpcErrorCopyWith<$Res>(_value.error!, (value) {
+      return _then(_value.copyWith(error: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$JsonRpcResponseImplCopyWith<$Res>
+    implements $JsonRpcResponseCopyWith<$Res> {
+  factory _$$JsonRpcResponseImplCopyWith(
+    _$JsonRpcResponseImpl value,
+    $Res Function(_$JsonRpcResponseImpl) then,
+  ) = __$$JsonRpcResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String jsonrpc,
+    Object? id,
+    Map<String, dynamic>? result,
+    JsonRpcError? error,
+  });
+
+  @override
+  $JsonRpcErrorCopyWith<$Res>? get error;
+}
+
+/// @nodoc
+class __$$JsonRpcResponseImplCopyWithImpl<$Res>
+    extends _$JsonRpcResponseCopyWithImpl<$Res, _$JsonRpcResponseImpl>
+    implements _$$JsonRpcResponseImplCopyWith<$Res> {
+  __$$JsonRpcResponseImplCopyWithImpl(
+    _$JsonRpcResponseImpl _value,
+    $Res Function(_$JsonRpcResponseImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? jsonrpc = null,
+    Object? id = freezed,
+    Object? result = freezed,
+    Object? error = freezed,
+  }) {
+    return _then(
+      _$JsonRpcResponseImpl(
+        jsonrpc: null == jsonrpc
+            ? _value.jsonrpc
+            : jsonrpc // ignore: cast_nullable_to_non_nullable
+                  as String,
+        id: freezed == id ? _value.id : id,
+        result: freezed == result
+            ? _value._result
+            : result // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>?,
+        error: freezed == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as JsonRpcError?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$JsonRpcResponseImpl implements _JsonRpcResponse {
+  const _$JsonRpcResponseImpl({
+    this.jsonrpc = '2.0',
+    required this.id,
+    final Map<String, dynamic>? result,
+    this.error,
+  }) : _result = result;
+
+  factory _$JsonRpcResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$JsonRpcResponseImplFromJson(json);
+
+  @override
+  @JsonKey()
+  final String jsonrpc;
+  @override
+  final Object? id;
+  final Map<String, dynamic>? _result;
+  @override
+  Map<String, dynamic>? get result {
+    final value = _result;
+    if (value == null) return null;
+    if (_result is EqualUnmodifiableMapView) return _result;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  final JsonRpcError? error;
+
+  @override
+  String toString() {
+    return 'JsonRpcResponse(jsonrpc: $jsonrpc, id: $id, result: $result, error: $error)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$JsonRpcResponseImpl &&
+            (identical(other.jsonrpc, jsonrpc) || other.jsonrpc == jsonrpc) &&
+            const DeepCollectionEquality().equals(other.id, id) &&
+            const DeepCollectionEquality().equals(other._result, _result) &&
+            (identical(other.error, error) || other.error == error));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    jsonrpc,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(_result),
+    error,
+  );
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$JsonRpcResponseImplCopyWith<_$JsonRpcResponseImpl> get copyWith =>
+      __$$JsonRpcResponseImplCopyWithImpl<_$JsonRpcResponseImpl>(
+        this,
+        _$identity,
+      );
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$JsonRpcResponseImplToJson(this);
+  }
+}
+
+abstract class _JsonRpcResponse implements JsonRpcResponse {
+  const factory _JsonRpcResponse({
+    final String jsonrpc,
+    required final Object? id,
+    final Map<String, dynamic>? result,
+    final JsonRpcError? error,
+  }) = _$JsonRpcResponseImpl;
+
+  factory _JsonRpcResponse.fromJson(Map<String, dynamic> json) =
+      _$JsonRpcResponseImpl.fromJson;
+
+  @override
+  String get jsonrpc;
+  @override
+  Object? get id;
+  @override
+  Map<String, dynamic>? get result;
+  @override
+  JsonRpcError? get error;
+
+  /// Create a copy of JsonRpcResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$JsonRpcResponseImplCopyWith<_$JsonRpcResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

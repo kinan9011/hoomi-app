@@ -1422,3 +1422,103 @@ DateTime? _nullableDateTimeFromJson(Object? value) {
 }
 
 String? _nullableDateTimeToJson(DateTime? value) => value?.toIso8601String();
+
+// ─── Format Preferences / JSON-RPC / Map (Phase 111, MOD-14) ────────────────
+
+enum TimeFormat {
+  @JsonValue('12h')
+  h12,
+  @JsonValue('24h')
+  h24,
+}
+
+enum FirstDayOfWeek {
+  @JsonValue(0)
+  sunday,
+  @JsonValue(1)
+  monday,
+}
+
+enum CalendarSystem {
+  @JsonValue('gregorian')
+  gregorian,
+  @JsonValue('jalali')
+  jalali,
+  @JsonValue('lunar-annotation')
+  lunarAnnotation,
+}
+
+enum NegativeFormat {
+  @JsonValue('minus')
+  minus,
+  @JsonValue('parens')
+  parens,
+  @JsonValue('')
+  none,
+}
+
+enum MapTileProvider {
+  @JsonValue('osm')
+  osm,
+  @JsonValue('maptiler')
+  maptiler,
+  @JsonValue('stamen')
+  stamen,
+}
+
+@freezed
+class FormatPreferences with _$FormatPreferences {
+  const factory FormatPreferences({
+    @JsonKey(name: 'dateFormat') required String dateFormat,
+    @JsonKey(name: 'timeFormat') required TimeFormat timeFormat,
+    @JsonKey(name: 'numberFormat') required String numberFormat,
+    @JsonKey(name: 'firstDayOfWeek') required FirstDayOfWeek firstDayOfWeek,
+    @JsonKey(name: 'calendarSystem') required CalendarSystem calendarSystem,
+    @JsonKey(name: 'decimalPrecision') @Default(2) int decimalPrecision,
+    @JsonKey(name: 'negativeFormat')
+    @Default(NegativeFormat.minus)
+    NegativeFormat negativeFormat,
+    @JsonKey(name: 'fiscalYearStart') @Default(0) int fiscalYearStart,
+  }) = _FormatPreferences;
+
+  factory FormatPreferences.fromJson(Map<String, dynamic> json) =>
+      _$FormatPreferencesFromJson(json);
+}
+
+@freezed
+class JsonRpcRequest with _$JsonRpcRequest {
+  const factory JsonRpcRequest({
+    @Default('2.0') String jsonrpc,
+    @JsonKey(includeIfNull: false) Object? id,
+    required String method,
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? params,
+  }) = _JsonRpcRequest;
+
+  factory JsonRpcRequest.fromJson(Map<String, dynamic> json) =>
+      _$JsonRpcRequestFromJson(json);
+}
+
+@freezed
+class JsonRpcError with _$JsonRpcError {
+  const factory JsonRpcError({
+    required int code,
+    required String message,
+    Map<String, dynamic>? data,
+  }) = _JsonRpcError;
+
+  factory JsonRpcError.fromJson(Map<String, dynamic> json) =>
+      _$JsonRpcErrorFromJson(json);
+}
+
+@freezed
+class JsonRpcResponse with _$JsonRpcResponse {
+  const factory JsonRpcResponse({
+    @Default('2.0') String jsonrpc,
+    required Object? id,
+    Map<String, dynamic>? result,
+    JsonRpcError? error,
+  }) = _JsonRpcResponse;
+
+  factory JsonRpcResponse.fromJson(Map<String, dynamic> json) =>
+      _$JsonRpcResponseFromJson(json);
+}

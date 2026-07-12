@@ -138,6 +138,9 @@ import '../../features/expenses/ui/expenses_statistics_screen.dart';
 import '../../features/expenses/ui/expenses_explorers_screen.dart';
 import '../../features/expenses/ui/expenses_explorer_form_screen.dart';
 import '../../features/expenses/ui/expenses_explorer_results_screen.dart';
+import '../../features/expenses/ui/expenses_format_preferences_screen.dart';
+import '../../features/expenses/ui/expenses_mcp_info_screen.dart';
+import '../../features/expenses/ui/expenses_transactions_map_view.dart';
 import '../../features/utilities/ui/utilities_dashboard_screen.dart';
 import '../../features/utilities/ui/utilities_contract_form_screen.dart';
 import '../../features/utilities/ui/utilities_contract_list_screen.dart';
@@ -951,6 +954,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 builder: (c, s) => const ExpensesStatisticsScreen(),
               ),
               GoRoute(
+                path: 'expenses/format',
+                builder: (c, s) => const ExpensesFormatPreferencesScreen(),
+              ),
+              GoRoute(
+                path: 'expenses/mcp',
+                builder: (c, s) => const ExpensesMcpInfoScreen(),
+              ),
+              GoRoute(
+                path: 'expenses/map',
+                builder: (c, s) {
+                  final l10n = AppLocalizations.of(c);
+                  return Scaffold(
+                    appBar: AppBar(
+                      title: Text(l10n?.expensesMapTitle ?? 'Map'),
+                    ),
+                    body: ExpensesTransactionsMapView(
+                      accountId: s.uri.queryParameters['accountId'],
+                    ),
+                  );
+                },
+              ),
+              GoRoute(
                 path: 'expenses/explorers',
                 builder: (c, s) => const ExpensesExplorersScreen(),
                 routes: [
@@ -1455,6 +1480,11 @@ abstract final class AppRoutes {
       '/expenses/explorers/$id/edit';
   static String expensesExplorerResults(String id) =>
       '/expenses/explorers/$id/results';
+
+  // Expenses — Format / MCP / Map (Phase 111)
+  static const String expensesFormat = '/expenses/format';
+  static const String expensesMcp = '/expenses/mcp';
+  static const String expensesMap = '/expenses/map';
 
   // Expenses — Recurring Rules
   static String recurringRuleList() => '/expenses/recurring-rules';

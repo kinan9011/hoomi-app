@@ -17617,6 +17617,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Re-run'**
   String get expensesExplorerResultsRerun;
+
+  /// Copy-to-clipboard action
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get commonCopy;
+
+  /// Snackbar after copy
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get commonCopied;
+
+  /// UI-14 — screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Format preferences'**
+  String get expensesFormatTitle;
+
+  /// UI-14 — section header
+  ///
+  /// In en, this message translates to:
+  /// **'Date & time'**
+  String get expensesFormatDateSection;
+
+  /// UI-14 — date format input label
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get expensesFormatDateFormatLabel;
+
+  /// UI-14 — helper text
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. yyyy-MM-dd, dd/MM/yyyy'**
+  String get expensesFormatDateFormatHelper;
+
+  /// UI-14 — time format choice
+  ///
+  /// In en, this message translates to:
+  /// **'Time format'**
+  String get expensesFormatTimeFormatLabel;
+
+  /// UI-14 — 12h label
+  ///
+  /// In en, this message translates to:
+  /// **'12-hour'**
+  String get expensesFormatTime12h;
+
+  /// UI-14 — 24h label
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour'**
+  String get expensesFormatTime24h;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the week'**
+  String get expensesFormatFirstDayLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get expensesFormatFirstDaySunday;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get expensesFormatFirstDayMonday;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar system'**
+  String get expensesFormatCalendarLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get expensesFormatCalendarGregorian;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Jalali'**
+  String get expensesFormatCalendarJalali;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar annotation'**
+  String get expensesFormatCalendarLunar;
+
+  /// UI-14 — section header
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get expensesFormatNumberSection;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get expensesFormatNumberFormatLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1,234.56 or 1.234,56'**
+  String get expensesFormatNumberFormatHelper;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal precision'**
+  String get expensesFormatDecimalPrecisionLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Negative format'**
+  String get expensesFormatNegativeFormatLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'-10'**
+  String get expensesFormatNegativeMinus;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'(10)'**
+  String get expensesFormatNegativeParens;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'10'**
+  String get expensesFormatNegativeNone;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal year'**
+  String get expensesFormatFiscalYearSection;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal year start month'**
+  String get expensesFormatFiscalYearStartLabel;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get expensesFormatFiscalYearNone;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load format preferences.'**
+  String get expensesFormatLoadError;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save format preferences.'**
+  String get expensesFormatSaveError;
+
+  /// UI-14
+  ///
+  /// In en, this message translates to:
+  /// **'Format preferences saved'**
+  String get expensesFormatSavedSuccess;
+
+  /// UI-15 — screen title
+  ///
+  /// In en, this message translates to:
+  /// **'MCP (AI assistants)'**
+  String get expensesMcpTitle;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get expensesMcpEndpointSection;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Copy endpoint'**
+  String get expensesMcpCopyEndpoint;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Capabilities'**
+  String get expensesMcpCapabilitiesSection;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'No tools reported by the server.'**
+  String get expensesMcpNoTools;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol'**
+  String get expensesMcpProtocolSection;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'JSON-RPC version'**
+  String get expensesMcpProtocolVersion;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'How to connect'**
+  String get expensesMcpHowToConnectSection;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Send JSON-RPC 2.0 POST requests to the endpoint below with your bearer token in the Authorization header. Use method \'tools/list\' to discover available tools, then \'tools/call\' to invoke one.'**
+  String get expensesMcpConnectHelpBody;
+
+  /// UI-15
+  ///
+  /// In en, this message translates to:
+  /// **'Sample request'**
+  String get expensesMcpSampleRequest;
+
+  /// UI-16 — screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Map view'**
+  String get expensesMapTitle;
+
+  /// UI-16
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load map points.'**
+  String get expensesMapLoadError;
+
+  /// UI-16
+  ///
+  /// In en, this message translates to:
+  /// **'No geolocated transactions yet.'**
+  String get expensesMapPointsEmpty;
+
+  /// UI-16
+  ///
+  /// In en, this message translates to:
+  /// **'Open in OpenStreetMap'**
+  String get expensesMapOpenExternal;
 }
 
 class _AppLocalizationsDelegate

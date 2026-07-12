@@ -1268,6 +1268,73 @@ class ExpensesRepository {
         .toList(growable: false);
   }
 
+  // ─── Format Preferences (Phase 111, API-14) ────────────────────────────────
+
+  Future<FormatPreferences> fetchFormatPreferences({
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<Map<String, dynamic>>(
+        ExpensesApiPaths.formatPreferences,
+        cancelToken: cancelToken,
+      ),
+    );
+    return FormatPreferences.fromJson(response.data ?? const {});
+  }
+
+  Future<FormatPreferences> setFormatPreferences(
+    FormatPreferences request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        ExpensesApiPaths.formatPreferences,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return FormatPreferences.fromJson(response.data ?? const {});
+  }
+
+  // ─── MCP JSON-RPC 2.0 (Phase 111, API-15) ──────────────────────────────────
+
+  /// Posts a JSON-RPC 2.0 envelope to `/mcp`. Returns the parsed response.
+  Future<JsonRpcResponse> callMcp(
+    JsonRpcRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        ExpensesApiPaths.mcp,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+    return JsonRpcResponse.fromJson(response.data ?? const {});
+  }
+
+  // ─── Map tile proxy (Phase 111, API-16) ────────────────────────────────────
+
+  /// Fetches a raw tile image (PNG / JPEG) for the given provider + z/x/y.
+  /// The returned bytes are the response body verbatim — pass them straight
+  /// to `Image.memory` or write them to a temp file.
+  Future<List<int>> fetchMapTile(
+    String provider,
+    int z,
+    int x,
+    int y, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _guard(
+      () => _dio.get<List<int>>(
+        ExpensesApiPaths.mapTile(provider, z, x, y),
+        options: Options(responseType: ResponseType.bytes),
+        cancelToken: cancelToken,
+      ),
+    );
+    return response.data ?? const <int>[];
+  }
+
   // ─── Helpers ───────────────────────────────────────────────────────────────
 
   Future<Response<T>> _guard<T>(Future<Response<T>> Function() request) async {

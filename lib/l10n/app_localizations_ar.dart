@@ -9470,4 +9470,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expensesExplorerResultsRerun => 'إعادة التشغيل';
+
+  @override
+  String get commonCopy => 'نسخ';
+
+  @override
+  String get commonCopied => 'تم النسخ';
+
+  @override
+  String get expensesFormatTitle => 'تفضيلات التنسيق';
+
+  @override
+  String get expensesFormatDateSection => 'التاريخ والوقت';
+
+  @override
+  String get expensesFormatDateFormatLabel => 'تنسيق التاريخ';
+
+  @override
+  String get expensesFormatDateFormatHelper => 'مثال: yyyy-MM-dd أو dd/MM/yyyy';
+
+  @override
+  String get expensesFormatTimeFormatLabel => 'تنسيق الوقت';
+
+  @override
+  String get expensesFormatTime12h => '12 ساعة';
+
+  @override
+  String get expensesFormatTime24h => '24 ساعة';
+
+  @override
+  String get expensesFormatFirstDayLabel => 'أول يوم في الأسبوع';
+
+  @override
+  String get expensesFormatFirstDaySunday => 'الأحد';
+
+  @override
+  String get expensesFormatFirstDayMonday => 'الإثنين';
+
+  @override
+  String get expensesFormatCalendarLabel => 'نظام التقويم';
+
+  @override
+  String get expensesFormatCalendarGregorian => 'ميلادي';
+
+  @override
+  String get expensesFormatCalendarJalali => 'هجري شمسي';
+
+  @override
+  String get expensesFormatCalendarLunar => 'تعليق قمري';
+
+  @override
+  String get expensesFormatNumberSection => 'الأرقام';
+
+  @override
+  String get expensesFormatNumberFormatLabel => 'تنسيق الأرقام';
+
+  @override
+  String get expensesFormatNumberFormatHelper => 'مثال: 1,234.56';
+
+  @override
+  String get expensesFormatDecimalPrecisionLabel => 'دقة الكسور العشرية';
+
+  @override
+  String get expensesFormatNegativeFormatLabel => 'تنسيق الأرقام السالبة';
+
+  @override
+  String get expensesFormatNegativeMinus => '-10';
+
+  @override
+  String get expensesFormatNegativeParens => '(10)';
+
+  @override
+  String get expensesFormatNegativeNone => '10';
+
+  @override
+  String get expensesFormatFiscalYearSection => 'السنة المالية';
+
+  @override
+  String get expensesFormatFiscalYearStartLabel => 'شهر بداية السنة المالية';
+
+  @override
+  String get expensesFormatFiscalYearNone => 'غير محدد';
+
+  @override
+  String get expensesFormatLoadError => 'تعذّر تحميل تفضيلات التنسيق.';
+
+  @override
+  String get expensesFormatSaveError => 'تعذّر حفظ تفضيلات التنسيق.';
+
+  @override
+  String get expensesFormatSavedSuccess => 'تم حفظ تفضيلات التنسيق';
+
+  @override
+  String get expensesMcpTitle => 'MCP (مساعدو الذكاء الاصطناعي)';
+
+  @override
+  String get expensesMcpEndpointSection => 'نقطة النهاية';
+
+  @override
+  String get expensesMcpCopyEndpoint => 'نسخ نقطة النهاية';
+
+  @override
+  String get expensesMcpCapabilitiesSection => 'الإمكانات';
+
+  @override
+  String get expensesMcpNoTools => 'لا توجد أدوات يُبلّغ عنها الخادم.';
+
+  @override
+  String get expensesMcpProtocolSection => 'البروتوكول';
+
+  @override
+  String get expensesMcpProtocolVersion => 'إصدار JSON-RPC';
+
+  @override
+  String get expensesMcpHowToConnectSection => 'كيفية الاتصال';
+
+  @override
+  String get expensesMcpConnectHelpBody =>
+      'أرسل طلبات JSON-RPC 2.0 POST مع رمز Bearer في ترويسة Authorization. استخدم \'tools/list\' لاكتشاف الأدوات و\'tools/call\' لتنفيذها.';
+
+  @override
+  String get expensesMcpSampleRequest => 'طلب نموذجي';
+
+  @override
+  String get expensesMapTitle => 'عرض الخريطة';
+
+  @override
+  String get expensesMapLoadError => 'تعذّر تحميل نقاط الخريطة.';
+
+  @override
+  String get expensesMapPointsEmpty => 'لا توجد معاملات جغرافية بعد.';
+
+  @override
+  String get expensesMapOpenExternal => 'فتح في OpenStreetMap';
 }

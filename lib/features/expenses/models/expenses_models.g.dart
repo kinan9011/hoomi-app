@@ -1503,3 +1503,101 @@ Map<String, dynamic> _$$ExplorerOutImplToJson(_$ExplorerOutImpl instance) =>
       'createdAt': _nullableDateTimeToJson(instance.createdAt),
       'updatedAt': _nullableDateTimeToJson(instance.updatedAt),
     };
+
+_$FormatPreferencesImpl _$$FormatPreferencesImplFromJson(
+  Map<String, dynamic> json,
+) => _$FormatPreferencesImpl(
+  dateFormat: json['dateFormat'] as String,
+  timeFormat: $enumDecode(_$TimeFormatEnumMap, json['timeFormat']),
+  numberFormat: json['numberFormat'] as String,
+  firstDayOfWeek: $enumDecode(_$FirstDayOfWeekEnumMap, json['firstDayOfWeek']),
+  calendarSystem: $enumDecode(_$CalendarSystemEnumMap, json['calendarSystem']),
+  decimalPrecision: (json['decimalPrecision'] as num?)?.toInt() ?? 2,
+  negativeFormat:
+      $enumDecodeNullable(_$NegativeFormatEnumMap, json['negativeFormat']) ??
+      NegativeFormat.minus,
+  fiscalYearStart: (json['fiscalYearStart'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$$FormatPreferencesImplToJson(
+  _$FormatPreferencesImpl instance,
+) => <String, dynamic>{
+  'dateFormat': instance.dateFormat,
+  'timeFormat': _$TimeFormatEnumMap[instance.timeFormat]!,
+  'numberFormat': instance.numberFormat,
+  'firstDayOfWeek': _$FirstDayOfWeekEnumMap[instance.firstDayOfWeek]!,
+  'calendarSystem': _$CalendarSystemEnumMap[instance.calendarSystem]!,
+  'decimalPrecision': instance.decimalPrecision,
+  'negativeFormat': _$NegativeFormatEnumMap[instance.negativeFormat]!,
+  'fiscalYearStart': instance.fiscalYearStart,
+};
+
+const _$TimeFormatEnumMap = {TimeFormat.h12: '12h', TimeFormat.h24: '24h'};
+
+const _$FirstDayOfWeekEnumMap = {
+  FirstDayOfWeek.sunday: 0,
+  FirstDayOfWeek.monday: 1,
+};
+
+const _$CalendarSystemEnumMap = {
+  CalendarSystem.gregorian: 'gregorian',
+  CalendarSystem.jalali: 'jalali',
+  CalendarSystem.lunarAnnotation: 'lunar-annotation',
+};
+
+const _$NegativeFormatEnumMap = {
+  NegativeFormat.minus: 'minus',
+  NegativeFormat.parens: 'parens',
+  NegativeFormat.none: '',
+};
+
+_$JsonRpcRequestImpl _$$JsonRpcRequestImplFromJson(Map<String, dynamic> json) =>
+    _$JsonRpcRequestImpl(
+      jsonrpc: json['jsonrpc'] as String? ?? '2.0',
+      id: json['id'],
+      method: json['method'] as String,
+      params: json['params'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic> _$$JsonRpcRequestImplToJson(
+  _$JsonRpcRequestImpl instance,
+) => <String, dynamic>{
+  'jsonrpc': instance.jsonrpc,
+  if (instance.id case final value?) 'id': value,
+  'method': instance.method,
+  if (instance.params case final value?) 'params': value,
+};
+
+_$JsonRpcErrorImpl _$$JsonRpcErrorImplFromJson(Map<String, dynamic> json) =>
+    _$JsonRpcErrorImpl(
+      code: (json['code'] as num).toInt(),
+      message: json['message'] as String,
+      data: json['data'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic> _$$JsonRpcErrorImplToJson(_$JsonRpcErrorImpl instance) =>
+    <String, dynamic>{
+      'code': instance.code,
+      'message': instance.message,
+      'data': instance.data,
+    };
+
+_$JsonRpcResponseImpl _$$JsonRpcResponseImplFromJson(
+  Map<String, dynamic> json,
+) => _$JsonRpcResponseImpl(
+  jsonrpc: json['jsonrpc'] as String? ?? '2.0',
+  id: json['id'],
+  result: json['result'] as Map<String, dynamic>?,
+  error: json['error'] == null
+      ? null
+      : JsonRpcError.fromJson(json['error'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$$JsonRpcResponseImplToJson(
+  _$JsonRpcResponseImpl instance,
+) => <String, dynamic>{
+  'jsonrpc': instance.jsonrpc,
+  'id': instance.id,
+  'result': instance.result,
+  'error': instance.error,
+};
