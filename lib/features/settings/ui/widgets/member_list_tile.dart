@@ -81,7 +81,7 @@ class MemberListTile extends ConsumerWidget {
     bool isSelf,
   ) {
     final chip = Chip(
-      label: Text(_capitalize(member.role)),
+      label: Text(_capitalize(member.role ?? 'Member')),
       backgroundColor: colorScheme.secondaryContainer,
       labelStyle: theme.textTheme.bodySmall?.copyWith(
         fontWeight: FontWeight.w500,

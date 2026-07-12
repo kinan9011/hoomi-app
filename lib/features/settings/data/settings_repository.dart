@@ -98,10 +98,10 @@ class SettingsRepository {
     );
   }
 
-  /// Fetches all group members from GET /api/v1/groups/members/details (includes role + joinedAt).
+  /// Fetches all group members from GET /api/v1/groups/members.
   Future<List<GroupMember>> fetchMembers({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<dynamic>('/api/v1/groups/members/details', cancelToken: cancelToken)
+      () => _dio.get<dynamic>('/api/v1/groups/members', cancelToken: cancelToken)
     );
     final data = r.data;
     final items =
@@ -110,6 +110,17 @@ class SettingsRepository {
         .cast<Map<String, dynamic>>()
         .map(GroupMember.fromJson)
         .toList();
+  }
+
+  /// Adds a member by userId via POST /api/v1/groups/members (204 No Content).
+  Future<void> addMember(String userId, {CancelToken? cancelToken}) async {
+    await _guard(
+      () => _dio.post<void>(
+        '/api/v1/groups/members',
+        data: {'userId': userId},
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   /// Removes a member via DELETE /api/v1/groups/members/{id} (204 No Content).
@@ -128,6 +139,30 @@ class SettingsRepository {
         cancelToken: cancelToken,
       ),
     );
+  }
+
+  /// Fetches group storage quota from GET /api/v1/groups/storage.
+  Future<GroupStorageInfo> fetchGroupStorage({CancelToken? cancelToken}) async {
+    final r = await _guard(
+      () => _dio.get<Map<String, dynamic>>('/api/v1/groups/storage', cancelToken: cancelToken),
+    );
+    return GroupStorageInfo.fromJson(r.data ?? {});
+  }
+
+  /// Updates group storage limit via PUT /api/v1/groups/storage.
+  /// Owner/admin only — enforcement is server-side.
+  Future<GroupStorageInfo> updateGroupStorage(
+    int limitBytes, {
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.put<Map<String, dynamic>>(
+        '/api/v1/groups/storage',
+        data: {'limitBytes': limitBytes},
+        cancelToken: cancelToken,
+      ),
+    );
+    return GroupStorageInfo.fromJson(r.data ?? {});
   }
 
   /// Fetches all group invitations from GET /api/v1/groups/invitations.

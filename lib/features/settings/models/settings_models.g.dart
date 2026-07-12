@@ -38,8 +38,11 @@ _$GroupMemberImpl _$$GroupMemberImplFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       name: json['name'] as String,
       email: json['email'] as String,
-      role: json['role'] as String,
-      joinedAt: DateTime.parse(json['joinedAt'] as String),
+      isOwner: json['isOwner'] as bool? ?? false,
+      role: json['role'] as String? ?? null,
+      joinedAt: json['joinedAt'] == null
+          ? null
+          : DateTime.parse(json['joinedAt'] as String),
     );
 
 Map<String, dynamic> _$$GroupMemberImplToJson(_$GroupMemberImpl instance) =>
@@ -47,9 +50,26 @@ Map<String, dynamic> _$$GroupMemberImplToJson(_$GroupMemberImpl instance) =>
       'id': instance.id,
       'name': instance.name,
       'email': instance.email,
+      'isOwner': instance.isOwner,
       'role': instance.role,
-      'joinedAt': instance.joinedAt.toIso8601String(),
+      'joinedAt': instance.joinedAt?.toIso8601String(),
     };
+
+_$GroupStorageInfoImpl _$$GroupStorageInfoImplFromJson(
+  Map<String, dynamic> json,
+) => _$GroupStorageInfoImpl(
+  usedBytes: (json['usedBytes'] as num).toInt(),
+  limitBytes: (json['limitBytes'] as num).toInt(),
+  percentUsed: (json['percentUsed'] as num).toDouble(),
+);
+
+Map<String, dynamic> _$$GroupStorageInfoImplToJson(
+  _$GroupStorageInfoImpl instance,
+) => <String, dynamic>{
+  'usedBytes': instance.usedBytes,
+  'limitBytes': instance.limitBytes,
+  'percentUsed': instance.percentUsed,
+};
 
 _$GroupInvitationImpl _$$GroupInvitationImplFromJson(
   Map<String, dynamic> json,

@@ -8,10 +8,17 @@ import '../../../core/theme/hoomi_spacing.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
+import '../data/settings_repository.dart';
+import '../models/settings_models.dart';
 import 'widgets/language_selector_tile.dart';
 import 'widgets/notification_toggle_tile.dart';
 import 'widgets/server_url_stub_tile.dart';
 import 'widgets/theme_selector_tile.dart';
+
+final _groupStorageProvider =
+    FutureProvider.autoDispose<GroupStorageInfo>((ref) {
+  return ref.watch(settingsRepositoryProvider).fetchGroupStorage();
+});
 
 /// Full settings screen with seven sections:
 /// Account, Collection, Access Control, Data, Appearance, Notifications, Server.
@@ -120,6 +127,7 @@ class SettingsScreen extends ConsumerWidget {
               trailing: chevron(),
               onTap: () => context.push(AppRoutes.settingsInvites),
             ),
+            _GroupStorageTile(colors: colors, theme: theme),
           ]),
 
           const SizedBox(height: HoomiSpacing.md),
@@ -231,6 +239,42 @@ class SettingsScreen extends ConsumerWidget {
           ]),
         ],
       ),
+    );
+  }
+}
+
+/// Displays group storage usage as a single ListTile with a LinearProgressIndicator.
+/// Only shown when limitBytes > 0 (hides for unlimited/unconfigured groups).
+class _GroupStorageTile extends ConsumerWidget {
+  const _GroupStorageTile({required this.colors, required this.theme});
+
+  final HoomiColors colors;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final storageAsync = ref.watch(_groupStorageProvider);
+    return storageAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (e, s) => const SizedBox.shrink(),
+      data: (info) {
+        if (info.limitBytes <= 0) return const SizedBox.shrink();
+        final usedMb = (info.usedBytes / (1024 * 1024)).toStringAsFixed(1);
+        final limitMb = (info.limitBytes / (1024 * 1024)).toStringAsFixed(1);
+        final pct = info.limitBytes > 0
+            ? (info.usedBytes / info.limitBytes).clamp(0.0, 1.0)
+            : 0.0;
+        return ListTile(
+          leading: Icon(Icons.storage_outlined, color: colors.accent),
+          title: Text('Storage: $usedMb MB / $limitMb MB',
+              style: theme.textTheme.bodyMedium),
+          subtitle: LinearProgressIndicator(
+            value: pct,
+            backgroundColor: colors.accentSoft,
+            color: colors.accent,
+          ),
+        );
+      },
     );
   }
 }
