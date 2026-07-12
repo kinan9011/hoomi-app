@@ -1856,11 +1856,11 @@ Hoomi backend Swagger v2.0 spec (176 paths × 233 ops × 282 schemas × 30 tags)
 
 **Goal:** Build the parity matrix tooling and emit the audit data files.
 **Files:** `tool/audit/*.dart` + `AUDIT-APP.md` + `REQUIREMENTS-APP.md`.
-**Plans:** 1 plan (`PLAN.md`).
+**Plans:** 0/1 plans complete
 
 Plans:
 
-- [ ] TBD (run /gsd-plan-phase 113 to break down)
+- [x] TBD (run /gsd-plan-phase 113 to break down) (completed 2026-07-12)
 
 ### Phase 114: Auth + 2FA + OIDC compliance
 
