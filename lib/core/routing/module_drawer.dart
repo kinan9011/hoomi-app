@@ -36,10 +36,6 @@ List<RouteSpec> footerEntries() {
   ];
 }
 
-extension<T> on Iterable<T> {
-  T? get firstOrNull => isEmpty ? null : first;
-}
-
 class ModuleDrawer extends ConsumerWidget {
   const ModuleDrawer({super.key, this.selectedRoute, this.onNavigate});
 
