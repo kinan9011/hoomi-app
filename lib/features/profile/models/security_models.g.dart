@@ -56,6 +56,26 @@ Map<String, dynamic> _$$AuthLinkImplToJson(_$AuthLinkImpl instance) =>
       'updatedAt': instance.updatedAt.toIso8601String(),
     };
 
+_$WebAuthnRegisterOptionsImpl _$$WebAuthnRegisterOptionsImplFromJson(
+  Map<String, dynamic> json,
+) => _$WebAuthnRegisterOptionsImpl(
+  options: json['options'] as Map<String, dynamic>? ?? const {},
+);
+
+Map<String, dynamic> _$$WebAuthnRegisterOptionsImplToJson(
+  _$WebAuthnRegisterOptionsImpl instance,
+) => <String, dynamic>{'options': instance.options};
+
+_$WebAuthnAttestationRequestImpl _$$WebAuthnAttestationRequestImplFromJson(
+  Map<String, dynamic> json,
+) => _$WebAuthnAttestationRequestImpl(
+  credential: json['credential'] as Map<String, dynamic>,
+);
+
+Map<String, dynamic> _$$WebAuthnAttestationRequestImplToJson(
+  _$WebAuthnAttestationRequestImpl instance,
+) => <String, dynamic>{'credential': instance.credential};
+
 _$WebAuthnCredentialImpl _$$WebAuthnCredentialImplFromJson(
   Map<String, dynamic> json,
 ) => _$WebAuthnCredentialImpl(

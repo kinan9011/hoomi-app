@@ -5,6 +5,7 @@ import '../../../../core/theme/hoomi_colors.dart';
 import '../../../../core/theme/hoomi_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/security_controller.dart';
+import '../../data/security_repository.dart';
 
 class SecurityWebAuthnSection extends ConsumerWidget {
   const SecurityWebAuthnSection({super.key});
@@ -18,12 +19,13 @@ class SecurityWebAuthnSection extends ConsumerWidget {
     return state.status.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Text(l10n.securityLoadError),
-      data: (status) => _buildCard(context, colors, status),
+      data: (status) => _buildCard(context, ref, colors, status),
     );
   }
 
   Widget _buildCard(
     BuildContext context,
+    WidgetRef ref,
     HoomiColors colors,
     dynamic status,
   ) {
@@ -71,7 +73,7 @@ class SecurityWebAuthnSection extends ConsumerWidget {
             Text(
               webauthnCount > 0
                   ? 'You have $webauthnCount passkey${webauthnCount == 1 ? '' : 's'} registered.'
-                  : 'Use a passkey to sign in without a password.',
+                  : 'No passkeys registered.',
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
@@ -79,24 +81,43 @@ class SecurityWebAuthnSection extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: HoomiSpacing.md),
-            // Pattern F: FilledButton (accent)
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Coming soon')),
-                  );
-                },
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.accent,
-                ),
-                child: Text(
-                  webauthnCount == 0 ? 'Register Passkey' : 'Manage Passkeys',
-                  style: TextStyle(color: colors.accentInk),
+            if (webauthnCount == 0) ...[
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Passkey registration requires device biometrics'
+                          ' — full support coming in a future release.',
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text('Register passkey'),
                 ),
               ),
-            ),
+            ] else ...[
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () {
+                    final repo = ref.read(securityRepositoryProvider);
+                    repo.deleteWebAuthnCredential('').catchError((_) {});
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Individual credential management requires listing'
+                          ' support — coming in a future release.',
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text('Remove all passkeys'),
+                ),
+              ),
+            ],
           ],
         ),
       ),

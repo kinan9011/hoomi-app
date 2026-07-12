@@ -669,6 +669,372 @@ abstract class _AuthLink implements AuthLink {
       throw _privateConstructorUsedError;
 }
 
+WebAuthnRegisterOptions _$WebAuthnRegisterOptionsFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WebAuthnRegisterOptions.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WebAuthnRegisterOptions {
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  Map<String, dynamic> get options => throw _privateConstructorUsedError;
+
+  /// Serializes this WebAuthnRegisterOptions to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WebAuthnRegisterOptionsCopyWith<WebAuthnRegisterOptions> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WebAuthnRegisterOptionsCopyWith<$Res> {
+  factory $WebAuthnRegisterOptionsCopyWith(
+    WebAuthnRegisterOptions value,
+    $Res Function(WebAuthnRegisterOptions) then,
+  ) = _$WebAuthnRegisterOptionsCopyWithImpl<$Res, WebAuthnRegisterOptions>;
+  @useResult
+  $Res call({Map<String, dynamic> options});
+}
+
+/// @nodoc
+class _$WebAuthnRegisterOptionsCopyWithImpl<
+  $Res,
+  $Val extends WebAuthnRegisterOptions
+>
+    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
+  _$WebAuthnRegisterOptionsCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? options = null}) {
+    return _then(
+      _value.copyWith(
+            options: null == options
+                ? _value.options
+                : options // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WebAuthnRegisterOptionsImplCopyWith<$Res>
+    implements $WebAuthnRegisterOptionsCopyWith<$Res> {
+  factory _$$WebAuthnRegisterOptionsImplCopyWith(
+    _$WebAuthnRegisterOptionsImpl value,
+    $Res Function(_$WebAuthnRegisterOptionsImpl) then,
+  ) = __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, dynamic> options});
+}
+
+/// @nodoc
+class __$$WebAuthnRegisterOptionsImplCopyWithImpl<$Res>
+    extends
+        _$WebAuthnRegisterOptionsCopyWithImpl<
+          $Res,
+          _$WebAuthnRegisterOptionsImpl
+        >
+    implements _$$WebAuthnRegisterOptionsImplCopyWith<$Res> {
+  __$$WebAuthnRegisterOptionsImplCopyWithImpl(
+    _$WebAuthnRegisterOptionsImpl _value,
+    $Res Function(_$WebAuthnRegisterOptionsImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? options = null}) {
+    return _then(
+      _$WebAuthnRegisterOptionsImpl(
+        options: null == options
+            ? _value._options
+            : options // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WebAuthnRegisterOptionsImpl implements _WebAuthnRegisterOptions {
+  const _$WebAuthnRegisterOptionsImpl({
+    final Map<String, dynamic> options = const {},
+  }) : _options = options;
+
+  factory _$WebAuthnRegisterOptionsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$WebAuthnRegisterOptionsImplFromJson(json);
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  final Map<String, dynamic> _options;
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  @override
+  @JsonKey()
+  Map<String, dynamic> get options {
+    if (_options is EqualUnmodifiableMapView) return _options;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_options);
+  }
+
+  @override
+  String toString() {
+    return 'WebAuthnRegisterOptions(options: $options)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WebAuthnRegisterOptionsImpl &&
+            const DeepCollectionEquality().equals(other._options, _options));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_options));
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
+  get copyWith =>
+      __$$WebAuthnRegisterOptionsImplCopyWithImpl<
+        _$WebAuthnRegisterOptionsImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WebAuthnRegisterOptionsImplToJson(this);
+  }
+}
+
+abstract class _WebAuthnRegisterOptions implements WebAuthnRegisterOptions {
+  const factory _WebAuthnRegisterOptions({final Map<String, dynamic> options}) =
+      _$WebAuthnRegisterOptionsImpl;
+
+  factory _WebAuthnRegisterOptions.fromJson(Map<String, dynamic> json) =
+      _$WebAuthnRegisterOptionsImpl.fromJson;
+
+  /// Raw JSON map of PublicKeyCredentialCreationOptions from backend.
+  /// Stored as-is for future platform channel consumption.
+  @override
+  Map<String, dynamic> get options;
+
+  /// Create a copy of WebAuthnRegisterOptions
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WebAuthnRegisterOptionsImplCopyWith<_$WebAuthnRegisterOptionsImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+WebAuthnAttestationRequest _$WebAuthnAttestationRequestFromJson(
+  Map<String, dynamic> json,
+) {
+  return _WebAuthnAttestationRequest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$WebAuthnAttestationRequest {
+  Map<String, dynamic> get credential => throw _privateConstructorUsedError;
+
+  /// Serializes this WebAuthnAttestationRequest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $WebAuthnAttestationRequestCopyWith<WebAuthnAttestationRequest>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $WebAuthnAttestationRequestCopyWith<$Res> {
+  factory $WebAuthnAttestationRequestCopyWith(
+    WebAuthnAttestationRequest value,
+    $Res Function(WebAuthnAttestationRequest) then,
+  ) =
+      _$WebAuthnAttestationRequestCopyWithImpl<
+        $Res,
+        WebAuthnAttestationRequest
+      >;
+  @useResult
+  $Res call({Map<String, dynamic> credential});
+}
+
+/// @nodoc
+class _$WebAuthnAttestationRequestCopyWithImpl<
+  $Res,
+  $Val extends WebAuthnAttestationRequest
+>
+    implements $WebAuthnAttestationRequestCopyWith<$Res> {
+  _$WebAuthnAttestationRequestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? credential = null}) {
+    return _then(
+      _value.copyWith(
+            credential: null == credential
+                ? _value.credential
+                : credential // ignore: cast_nullable_to_non_nullable
+                      as Map<String, dynamic>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$WebAuthnAttestationRequestImplCopyWith<$Res>
+    implements $WebAuthnAttestationRequestCopyWith<$Res> {
+  factory _$$WebAuthnAttestationRequestImplCopyWith(
+    _$WebAuthnAttestationRequestImpl value,
+    $Res Function(_$WebAuthnAttestationRequestImpl) then,
+  ) = __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({Map<String, dynamic> credential});
+}
+
+/// @nodoc
+class __$$WebAuthnAttestationRequestImplCopyWithImpl<$Res>
+    extends
+        _$WebAuthnAttestationRequestCopyWithImpl<
+          $Res,
+          _$WebAuthnAttestationRequestImpl
+        >
+    implements _$$WebAuthnAttestationRequestImplCopyWith<$Res> {
+  __$$WebAuthnAttestationRequestImplCopyWithImpl(
+    _$WebAuthnAttestationRequestImpl _value,
+    $Res Function(_$WebAuthnAttestationRequestImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? credential = null}) {
+    return _then(
+      _$WebAuthnAttestationRequestImpl(
+        credential: null == credential
+            ? _value._credential
+            : credential // ignore: cast_nullable_to_non_nullable
+                  as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$WebAuthnAttestationRequestImpl implements _WebAuthnAttestationRequest {
+  const _$WebAuthnAttestationRequestImpl({
+    required final Map<String, dynamic> credential,
+  }) : _credential = credential;
+
+  factory _$WebAuthnAttestationRequestImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$WebAuthnAttestationRequestImplFromJson(json);
+
+  final Map<String, dynamic> _credential;
+  @override
+  Map<String, dynamic> get credential {
+    if (_credential is EqualUnmodifiableMapView) return _credential;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_credential);
+  }
+
+  @override
+  String toString() {
+    return 'WebAuthnAttestationRequest(credential: $credential)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$WebAuthnAttestationRequestImpl &&
+            const DeepCollectionEquality().equals(
+              other._credential,
+              _credential,
+            ));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    const DeepCollectionEquality().hash(_credential),
+  );
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
+  get copyWith =>
+      __$$WebAuthnAttestationRequestImplCopyWithImpl<
+        _$WebAuthnAttestationRequestImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$WebAuthnAttestationRequestImplToJson(this);
+  }
+}
+
+abstract class _WebAuthnAttestationRequest
+    implements WebAuthnAttestationRequest {
+  const factory _WebAuthnAttestationRequest({
+    required final Map<String, dynamic> credential,
+  }) = _$WebAuthnAttestationRequestImpl;
+
+  factory _WebAuthnAttestationRequest.fromJson(Map<String, dynamic> json) =
+      _$WebAuthnAttestationRequestImpl.fromJson;
+
+  @override
+  Map<String, dynamic> get credential;
+
+  /// Create a copy of WebAuthnAttestationRequest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$WebAuthnAttestationRequestImplCopyWith<_$WebAuthnAttestationRequestImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
 WebAuthnCredential _$WebAuthnCredentialFromJson(Map<String, dynamic> json) {
   return _WebAuthnCredential.fromJson(json);
 }

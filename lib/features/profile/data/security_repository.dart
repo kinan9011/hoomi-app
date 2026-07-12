@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_error_mapper.dart';
+import '../../../core/api/auth_api_paths.dart';
 import '../../../core/api/dio_provider.dart';
 import '../../../core/logging/logs.dart';
 import '../models/security_models.dart';
@@ -18,7 +19,7 @@ class SecurityRepository {
   /// GET /api/v1/users/self/2fa/status → TwoFactorStatus (direct JSON object)
   Future<TwoFactorStatus> fetch2FAStatus({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.get<Map<String, dynamic>>('/api/v1/users/self/2fa/status', cancelToken: cancelToken),
+      () => _dio.get<Map<String, dynamic>>(AuthApiPaths.twoFaStatus, cancelToken: cancelToken),
     );
     return TwoFactorStatus.fromJson(r.data ?? const {});
   }
@@ -26,7 +27,7 @@ class SecurityRepository {
   /// POST /api/v1/users/self/totp/setup → TotpSetupResponse (direct JSON object)
   Future<TotpSetupResponse> setupTotp({CancelToken? cancelToken}) async {
     final r = await _guard(
-      () => _dio.post<Map<String, dynamic>>('/api/v1/users/self/totp/setup', cancelToken: cancelToken),
+      () => _dio.post<Map<String, dynamic>>(AuthApiPaths.totpSetup, cancelToken: cancelToken),
     );
     return TotpSetupResponse.fromJson(r.data ?? const {});
   }
@@ -36,7 +37,7 @@ class SecurityRepository {
   Future<List<String>> verifyTotp(String code, {CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/users/self/totp/verify',
+        AuthApiPaths.totpVerify,
         data: {'code': code},
         cancelToken: cancelToken,
       ),
@@ -46,7 +47,7 @@ class SecurityRepository {
 
   /// DELETE /api/v1/users/self/totp → 204 No Content
   Future<void> disableTotp({CancelToken? cancelToken}) async {
-    await _guard(() => _dio.delete<void>('/api/v1/users/self/totp', cancelToken: cancelToken));
+    await _guard(() => _dio.delete<void>(AuthApiPaths.totpDisable, cancelToken: cancelToken));
   }
 
   /// POST /api/v1/users/self/2fa/recovery-codes/regenerate → codes list
@@ -54,11 +55,56 @@ class SecurityRepository {
   Future<List<String>> regenerateRecoveryCodes({CancelToken? cancelToken}) async {
     final r = await _guard(
       () => _dio.post<Map<String, dynamic>>(
-        '/api/v1/users/self/2fa/recovery-codes/regenerate',
+        AuthApiPaths.twoFaRecovery,
         cancelToken: cancelToken,
       ),
     );
     return (r.data?['codes'] as List? ?? []).cast<String>();
+  }
+
+  /// POST /api/v1/users/self/webauthn/register/begin
+  /// Returns credential creation options. Client passes these to the platform
+  /// authenticator (future platform channel integration).
+  Future<WebAuthnRegisterOptions> beginWebAuthnRegistration({
+    CancelToken? cancelToken,
+  }) async {
+    final r = await _guard(
+      () => _dio.post<Map<String, dynamic>>(
+        AuthApiPaths.webauthnBegin,
+        cancelToken: cancelToken,
+      ),
+    );
+    // Backend returns the full options object — wrap it.
+    return WebAuthnRegisterOptions(options: r.data ?? const {});
+  }
+
+  /// POST /api/v1/users/self/webauthn/register/finish
+  /// Sends the attestation response from the platform authenticator to the backend.
+  Future<void> finishWebAuthnRegistration(
+    WebAuthnAttestationRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.post<void>(
+        AuthApiPaths.webauthnFinish,
+        data: request.toJson(),
+        cancelToken: cancelToken,
+      ),
+    );
+  }
+
+  /// DELETE /api/v1/users/self/webauthn/{id}
+  /// Removes a registered WebAuthn credential by its ID.
+  Future<void> deleteWebAuthnCredential(
+    String credentialId, {
+    CancelToken? cancelToken,
+  }) async {
+    await _guard(
+      () => _dio.delete<void>(
+        '${AuthApiPaths.webauthnDelete}$credentialId',
+        cancelToken: cancelToken,
+      ),
+    );
   }
 
   /// GET /api/v1/users/self/auth-links → List of AuthLink

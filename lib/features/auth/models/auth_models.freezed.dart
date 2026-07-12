@@ -1821,3 +1821,261 @@ abstract class _UnblockRequest implements UnblockRequest {
   _$$UnblockRequestImplCopyWith<_$UnblockRequestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+PublicTier _$PublicTierFromJson(Map<String, dynamic> json) {
+  return _PublicTier.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PublicTier {
+  String get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  double get price => throw _privateConstructorUsedError;
+  List<String> get features => throw _privateConstructorUsedError;
+
+  /// Serializes this PublicTier to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PublicTier
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PublicTierCopyWith<PublicTier> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PublicTierCopyWith<$Res> {
+  factory $PublicTierCopyWith(
+    PublicTier value,
+    $Res Function(PublicTier) then,
+  ) = _$PublicTierCopyWithImpl<$Res, PublicTier>;
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    double price,
+    List<String> features,
+  });
+}
+
+/// @nodoc
+class _$PublicTierCopyWithImpl<$Res, $Val extends PublicTier>
+    implements $PublicTierCopyWith<$Res> {
+  _$PublicTierCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PublicTier
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? price = null,
+    Object? features = null,
+  }) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: freezed == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            price: null == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as double,
+            features: null == features
+                ? _value.features
+                : features // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$PublicTierImplCopyWith<$Res>
+    implements $PublicTierCopyWith<$Res> {
+  factory _$$PublicTierImplCopyWith(
+    _$PublicTierImpl value,
+    $Res Function(_$PublicTierImpl) then,
+  ) = __$$PublicTierImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    String id,
+    String name,
+    String? description,
+    double price,
+    List<String> features,
+  });
+}
+
+/// @nodoc
+class __$$PublicTierImplCopyWithImpl<$Res>
+    extends _$PublicTierCopyWithImpl<$Res, _$PublicTierImpl>
+    implements _$$PublicTierImplCopyWith<$Res> {
+  __$$PublicTierImplCopyWithImpl(
+    _$PublicTierImpl _value,
+    $Res Function(_$PublicTierImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of PublicTier
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+    Object? description = freezed,
+    Object? price = null,
+    Object? features = null,
+  }) {
+    return _then(
+      _$PublicTierImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: freezed == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        price: null == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as double,
+        features: null == features
+            ? _value._features
+            : features // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PublicTierImpl implements _PublicTier {
+  const _$PublicTierImpl({
+    required this.id,
+    required this.name,
+    this.description,
+    this.price = 0.0,
+    final List<String> features = const [],
+  }) : _features = features;
+
+  factory _$PublicTierImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PublicTierImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String name;
+  @override
+  final String? description;
+  @override
+  @JsonKey()
+  final double price;
+  final List<String> _features;
+  @override
+  @JsonKey()
+  List<String> get features {
+    if (_features is EqualUnmodifiableListView) return _features;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_features);
+  }
+
+  @override
+  String toString() {
+    return 'PublicTier(id: $id, name: $name, description: $description, price: $price, features: $features)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PublicTierImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.price, price) || other.price == price) &&
+            const DeepCollectionEquality().equals(other._features, _features));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    name,
+    description,
+    price,
+    const DeepCollectionEquality().hash(_features),
+  );
+
+  /// Create a copy of PublicTier
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PublicTierImplCopyWith<_$PublicTierImpl> get copyWith =>
+      __$$PublicTierImplCopyWithImpl<_$PublicTierImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PublicTierImplToJson(this);
+  }
+}
+
+abstract class _PublicTier implements PublicTier {
+  const factory _PublicTier({
+    required final String id,
+    required final String name,
+    final String? description,
+    final double price,
+    final List<String> features,
+  }) = _$PublicTierImpl;
+
+  factory _PublicTier.fromJson(Map<String, dynamic> json) =
+      _$PublicTierImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get name;
+  @override
+  String? get description;
+  @override
+  double get price;
+  @override
+  List<String> get features;
+
+  /// Create a copy of PublicTier
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PublicTierImplCopyWith<_$PublicTierImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
