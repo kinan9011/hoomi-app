@@ -41,21 +41,6 @@
 | 127. Test Coverage | TBD | Not started | - |
 | 128. Ship Gate | TBD | Not started | - |
 
-### Phase 129: Audit Baseline
-
-**Goal:** [To be planned]
-**Requirements**: TBD
-**Depends on:** Phase 128
-**Plans:** 0 plans
-
-Plans:
-
-- [ ] TBD (run /gsd-plan-phase 129 to break down)
-
----
-
-## Phase Details
-
 ### Phase 121: Audit Baseline
 
 **Goal:** Capture the pre-milestone state of every surface v7.5 will touch — every manifest route enumerated, every broken or invented API call identified, top Sentry crashes inventoried, baseline `flutter analyze` and cold-start numbers recorded — so subsequent fix phases have a measurable target.
